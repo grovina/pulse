@@ -31,7 +31,7 @@ from .types import (
 )
 from . import incretin
 from .gastric import (
-    EMPTY_KCAL_PER_MIN, simulate, simulate_by_meal, swallow_by_meal, swallow_from_meals,
+    EMPTY_KCAL_PER_MIN, simulate, simulate_by_meal, simulate_meals, swallow_by_meal, swallow_from_meals,
     swallow_from_member_meals,
 )
 from .modules import (
@@ -1448,7 +1448,12 @@ def _meal_outputs(
             torch.zeros(swallow.shape[0], T, DUODENAL_DIM, dtype=torch.float32, device=swallow.device),
         )
     emb_gut = model.embedding_projections["gut"](embedding)
-    left, filled = simulate(swallow, model.gastric.empty_kcal())
+    # With the solid lag off (or no solid meal) this is ``simulate(swallow, rate)``.
+    if meal_lists is None:
+        left, filled = simulate(swallow, model.gastric.empty_kcal())
+    else:
+        left, filled = simulate_meals(
+            int(swallow.shape[1]), meal_lists, model.gastric.empty_kcal(), swallow.device, swallow=swallow)
     gut = model.gut.appearance(left, filled.sum(dim=-1), emb_gut)
     duo = model.duodenal.delivery(left)
     by_meal = None if meal_lists is None else _stomach_by_meal(

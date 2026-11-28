@@ -34,6 +34,47 @@ LOAD_EXPONENT = 0.33
 LOAD_CAP = 10.0
 
 
+# Solid-meal lag (``--solid-lag``, off by default; ``set_solid_lag``). A meal whose recorded
+# ``form`` is "solid" or "mixed" (``MealDetails.form``) is held ``SOLID_LAG_MIN`` minutes before any
+# of it empties, and then empties at a steady ``SOLID_RATE_FACTOR`` times the learned calorie rate,
+# without the load factor, in a pool of its own. Meals whose form is "liquid" or not stated keep
+# the law above. Both numbers are fitted to the one tracer paper that prints the appearance of a
+# meal's oral glucose at 1, 2 and 6 h (polidori-2013, see STATE.md), not taken from a source:
+# the repo holds no printed solid lag or solid rate.
+SOLID_LAG_MIN = 20
+SOLID_RATE_FACTOR = 3.4
+SOLID_LAG = False
+SOLID_FORMS = ("solid", "mixed")
+
+
+def set_solid_lag(on: bool) -> None:
+    """Set the module switch for this process. A run that trains with the lag turns it on, and
+    whatever loads that run's checkpoint sets it the same way."""
+    global SOLID_LAG
+    SOLID_LAG = bool(on)
+
+
+def solid_lag_record() -> dict:
+    """What a checkpoint stores about the switch, so a later change of the constants
+    cannot change what an old checkpoint means."""
+    return {"solid_lag": bool(SOLID_LAG), "solid_lag_params": [SOLID_LAG_MIN, SOLID_RATE_FACTOR]}
+
+
+def apply_solid_lag(ckpt: dict) -> None:
+    """Set the switch and its constants as the checkpoint recorded them (off for a checkpoint
+    that predates it). Every loader calls this beside ``set_incretin_at_glucose``."""
+    global SOLID_LAG_MIN, SOLID_RATE_FACTOR
+    on = bool(ckpt.get("solid_lag", False))
+    if on and ckpt.get("solid_lag_params"):
+        SOLID_LAG_MIN, SOLID_RATE_FACTOR = int(ckpt["solid_lag_params"][0]), float(ckpt["solid_lag_params"][1])
+    set_solid_lag(on)
+
+
+def is_solid_meal(meal) -> bool:
+    details = getattr(meal, "details", None)
+    return details is not None and details.form in SOLID_FORMS
+
+
 def load_factor(held_kcal: torch.Tensor) -> torch.Tensor:
     """Multiplier on the calorie rate for a stomach holding ``held_kcal``."""
     return (held_kcal / LOAD_REF_KCAL).clamp(min=1.0, max=LOAD_CAP) ** LOAD_EXPONENT
@@ -232,3 +273,68 @@ def step_grams(
         return 0.0, 0.0, 0.0
     frac = min(kcal_per_min * load_factor_scalar(kcal), kcal) / kcal
     return carb * frac, protein * frac, fat * frac
+
+
+def simulate_with_solids(
+    liquid: torch.Tensor,
+    solid: torch.Tensor,
+    kcal_per_min: torch.Tensor | float,
+    lag: int | None = None,
+    rate_factor: float | None = None,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """``simulate`` with the solid meals' grams (``solid``, same layout as ``liquid``) held ``lag``
+    minutes and then emptied at ``rate_factor`` x ``kcal_per_min`` steadily, in a pool of their own.
+    Returns ``(outflow, filled)`` as ``simulate`` does; ``filled`` counts what is held in the lag
+    and in the solid pool too, so a flag still sees the food."""
+    lag = SOLID_LAG_MIN if lag is None else int(lag)
+    rate_factor = SOLID_RATE_FACTOR if rate_factor is None else rate_factor
+    out_l, full_l = simulate(liquid, kcal_per_min)
+    batched = solid.dim() == 3
+    if not batched:
+        solid = solid.unsqueeze(0)
+    steps = int(solid.shape[1])
+    delayed = solid if lag <= 0 else torch.cat(
+        [solid.new_zeros(solid.shape[0], min(lag, steps), 3), solid[:, : max(steps - lag, 0)]], dim=1)
+    csum = solid.cumsum(dim=1)
+    held_in_lag = torch.zeros_like(csum) if lag <= 0 else csum - torch.cat(
+        [csum.new_zeros(csum.shape[0], min(lag, steps), 3), csum[:, : max(steps - lag, 0)]], dim=1)
+    pool = solid.new_zeros(solid.shape[0], 3)
+    kcal_g = pool.new_tensor(KCAL_PER_G)
+    rate = torch.as_tensor(kcal_per_min, dtype=pool.dtype, device=pool.device) * rate_factor
+    outs, filled = [], []
+    for t in range(steps):
+        pool = pool + delayed[:, t]
+        filled.append(pool)
+        available = (pool * kcal_g).clamp(min=0)
+        kcal = available.sum(-1)
+        budget = torch.minimum(rate.expand_as(kcal), kcal)
+        left = _allocate_kcal(available, budget, None) / kcal_g
+        outs.append(left)
+        pool = pool - left
+    out_s = torch.stack(outs, dim=1)
+    full_s = torch.stack(filled, dim=1) + held_in_lag
+    out, full = out_l + out_s, full_l + full_s
+    if not batched:
+        out, full = out.squeeze(0), full.squeeze(0)
+    return out, full
+
+
+def simulate_meals(
+    n_steps: int,
+    meal_lists: list[list],
+    kcal_per_min: torch.Tensor | float,
+    device: torch.device,
+    swallow: torch.Tensor | None = None,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """The stomach over ``n_steps`` minutes for ``M`` meal lists, ``(outflow, filled)`` each
+    ``[M, T, 3]``. With the solid lag off, or with no meal of a solid form, this is ``simulate``
+    over ``swallow_from_member_meals`` (or the ``swallow`` given, which is that) bit for bit."""
+    if SOLID_LAG and any(is_solid_meal(m) for meals in meal_lists for m in meals):
+        liquid = swallow_from_member_meals(
+            n_steps, [[m for m in meals if not is_solid_meal(m)] for meals in meal_lists], device)
+        solid = swallow_from_member_meals(
+            n_steps, [[m for m in meals if is_solid_meal(m)] for meals in meal_lists], device)
+        return simulate_with_solids(liquid, solid, kcal_per_min)
+    if swallow is None:
+        swallow = swallow_from_member_meals(n_steps, meal_lists, device)
+    return simulate(swallow, kcal_per_min)

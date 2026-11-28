@@ -17,7 +17,7 @@ import torch
 import torch.nn as nn
 
 from .base import GutModuleBase
-from ..gastric import FLAG_GATE_SCALE_G, EMPTY_KCAL_PER_MIN, simulate, swallow_from_meals
+from ..gastric import FLAG_GATE_SCALE_G, EMPTY_KCAL_PER_MIN, simulate_meals
 from ..types import GUT_OUTPUT_DIM
 
 if TYPE_CHECKING:
@@ -127,8 +127,7 @@ class GutModule(nn.Module):
         # to be stepped from the start of the window to reach it.
         last = int(times.detach().amax().item())
         horizon = max(last + 1, T)
-        swallow = swallow_from_meals(horizon, meals, device)
-        left, filled = simulate(swallow, kcal_per_min)
+        left, filled = (x[0] for x in simulate_meals(horizon, [meals], kcal_per_min, device))
         idx = times.round().to(torch.long).clamp(0, horizon - 1)
         grams = left.index_select(0, idx)                              # [T, 3] carb, protein, fat
         present = filled.index_select(0, idx).sum(dim=-1)              # [T]

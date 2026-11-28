@@ -53,6 +53,8 @@ def load_lab_model(path: str | None = None) -> tuple[ModularPhysiologyNetwork, d
                 model = ModularPhysiologyNetwork.from_checkpoint(ckpt, strict=True)
                 from .incretin import set_incretin_at_glucose
                 set_incretin_at_glucose(bool(ckpt.get("incretin_at_glucose", False)))
+                from .gastric import apply_solid_lag
+                apply_solid_lag(ckpt)
                 model.eval()
                 for p in model.parameters():
                     p.requires_grad_(False)

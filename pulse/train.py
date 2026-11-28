@@ -132,6 +132,8 @@ from .correction import shrinkage_of
 from .training.evidence_step import (
     PAPER_WEIGHTINGS, EvidenceTerm, accumulate_evidence_step, evidence_probabilities, sample_evidence,
 )
+from .anchor import hold_anchor, snapshot_anchor
+from .gastric import set_solid_lag, solid_lag_record
 from .incretin import hold_incretin_gain_nonneg, set_incretin_at_glucose
 from .training.factors import reference_prior_stats, set_fitness_from_vo2max, teacher_tape_weight as tape_weight_at
 from .training.population_prior_signal import PopulationPriorSignal, population_prior_nll
@@ -652,10 +654,17 @@ def train(
     train_only_lr: str | None = None,
     incretin_at_glucose: bool = False,
     incretin_gain_nonneg: bool = False,
+    solid_lag: bool = False,
+    anchor_strength: float = 0.0,
 ):
     _set_runtime(seed, deterministic=deterministic, torch_threads=torch_threads)
     set_fitness_from_vo2max(fitness_from_vo2max)
     set_incretin_at_glucose(incretin_at_glucose)
+    if solid_lag and meal_details:
+        raise ValueError(
+            "--solid-lag and --meal-details both set the stomach's timing for a meal; the meal "
+            "reader steps the stomach meal by meal and does not read the lag. Use one.")
+    set_solid_lag(solid_lag)
     device = torch.device("cpu")
 
     cnames, cprobs = normalize_contribution_weights(contribution_weights)
@@ -828,6 +837,22 @@ def train(
                 flush=True,
             )
 
+    anchor_reference: dict[str, torch.Tensor] | None = None
+    if anchor_strength:
+        if anchor_strength < 0:
+            raise ValueError("--anchor-strength must be positive (0 is off)")
+        if not init_from or resume_from:
+            raise ValueError("--anchor-strength pulls toward the --init-from checkpoint; give it, "
+                             "and no --resume-from")
+        no_reference = {k.split(" ", 1)[0] for k in (*missing, *mismatched)}
+        anchor_reference = snapshot_anchor(model, no_reference)
+        print(
+            f"[ANCHOR] strength {anchor_strength:g} toward {init_from}: "
+            f"{sum(v.numel() for v in anchor_reference.values()):,} elements in {len(anchor_reference)} "
+            f"tensors anchored, {len(no_reference)} without a reference",
+            flush=True,
+        )
+
     train_only_patterns = _parse_train_only(train_only)
     params = _freeze_all_but(model, train_only_patterns)
     lr_rules = _parse_train_only_lr(train_only_lr)
@@ -842,6 +867,8 @@ def train(
     optimizer = _make_adam(params, lr, lr_mults)
     if incretin_gain_nonneg:
         hold_incretin_gain_nonneg(optimizer, model.metabolic.incretin_glu_gain)
+    if anchor_reference is not None:
+        hold_anchor(optimizer, model, anchor_reference, anchor_strength)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer, T_max=scheduler_T, eta_min=lr * 0.05,
     )
@@ -869,6 +896,8 @@ def train(
         optimizer = _make_adam(params, lr_now, lr_mults)
         if incretin_gain_nonneg:
             hold_incretin_gain_nonneg(optimizer, model.metabolic.incretin_glu_gain)
+        if anchor_reference is not None:
+            hold_anchor(optimizer, model, anchor_reference, anchor_strength)
         scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
             optimizer, T_max=max(t_max, 1), eta_min=eta,
         )
@@ -1400,6 +1429,9 @@ def train(
         # Read back by every loader (it sets the incretin module's switch the same way).
         "incretin_at_glucose": bool(incretin_at_glucose),
         "incretin_gain_nonneg": bool(incretin_gain_nonneg),
+        # The solid-meal lag switch and its constants (``gastric.apply_solid_lag`` reads them back).
+        **solid_lag_record(),
+        "anchor_strength": float(anchor_strength),
         # None = every parameter trained; else the fnmatch patterns that chose the trained ones.
         "train_only": list(train_only_patterns) if train_only_patterns else None,
         "train_only_lr": train_only_lr or None,
@@ -2281,6 +2313,30 @@ def build_arg_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--anchor-strength",
+        dest="anchor_strength",
+        type=float,
+        default=0.0,
+        help=(
+            "L2 pull toward the --init-from checkpoint: strength x sum over elements of "
+            "(parameter - its value after the init loaded)^2, its gradient added before every "
+            "optimizer step (pulse/anchor.py). A parameter the init checkpoint lacks is not "
+            "anchored. 0 is off (the default). Needs --init-from; recorded in the checkpoint."
+        ),
+    )
+    parser.add_argument(
+        "--solid-lag",
+        dest="solid_lag",
+        action="store_true",
+        help=(
+            "A meal whose recorded form is solid or mixed is held SOLID_LAG_MIN minutes in the "
+            "stomach and then empties at a steady SOLID_RATE_FACTOR x the learned calorie rate "
+            "(pulse/gastric.py); liquid meals and meals with no stated form keep the shared law. "
+            "Off by default: a run without it is bit for bit the one before. Recorded in the "
+            "checkpoint with its constants; every loader applies it."
+        ),
+    )
+    parser.add_argument(
         "--incretin-at-glucose",
         dest="incretin_at_glucose",
         action="store_true",
@@ -2828,6 +2884,8 @@ def main():
         train_only_lr=args.train_only_lr,
         incretin_at_glucose=args.incretin_at_glucose,
         incretin_gain_nonneg=args.incretin_gain_nonneg,
+        solid_lag=args.solid_lag,
+        anchor_strength=args.anchor_strength,
     )
 
     if exit_code != 0:

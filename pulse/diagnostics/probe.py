@@ -114,6 +114,8 @@ def load_model_from_checkpoint(path: str | Path) -> tuple[ModularPhysiologyNetwo
     set_fitness_from_vo2max(bool(ckpt.get("fitness_from_vo2max", False)))
     from ..incretin import set_incretin_at_glucose
     set_incretin_at_glucose(bool(ckpt.get("incretin_at_glucose", False)))
+    from ..gastric import apply_solid_lag
+    apply_solid_lag(ckpt)
     return model, ckpt
 
 

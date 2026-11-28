@@ -660,12 +660,64 @@ accepted energy density and Brener's law is in calories), and they break the fam
 the glycogen and incretin constants were fitted against. Not adopted; sealed not scored. A real
 fat or form effect needs the meal reader trained.
 
+Solid-meal lag, frozen on iter 120 (2026-11-28, free, `--solid-lag` with lag 20 min and rate
+factor 3.4, 1262 trained-side items, 164 validation, no sealed; scored beside a run of the same
+code with the flag off, whose items are iter 120's). Gate, tracer appearance in plasma of
+polidori-2013's placebo meal (82.5 g carbohydrate; form unstated in the corpus, set to `mixed`
+for this check; 4 people), g at 1, 2 and 6 h after the meal, before to after against measured:
+15.0 to 28.4 against 29.6, 27.0 to 53.5 against 56, 51.3 to 53.5 against 79. Passes: all three
+move toward measured, the first two nearly onto it (they were fitted to it, so that is not
+independent evidence). The 6 h value cannot follow: the model's plasma share of a meal tops out
+at about 0.65 (the direct liver pathway, glycogen, the unabsorbed share), however fast the
+stomach. Liquid appearance is untouched (whelehan-2024's drink: 0.64 at 240 min against 0.71 by
+6 h measured). Independent checks, glucose time to peak, 12 mixed-meal items of 6 papers
+(only items whose meal states a form move; `oberoi-2022`, `thondre-2026`, `watkins-2020` state
+none and are unchanged): median 31 min before, 36 after, against 36 measured; median |z| 0.62 to
+0.37. almoraie-2026 (143 and 124 min measured) 31 to 57; revheim-2024 30 to 40 against 42;
+leone-2022 breaks, 28 to 50 against 21 and 19 measured (|z| 0.66 and 1.21 to 2.69 and 3.71).
+The cost, as expected frozen: trained median |z| 0.589 to 0.707 and validation 0.663 to 0.870,
+all of it in mixed meals (trained 0.496 to 0.791 on 456 items, validation 0.915 to 1.370 on 83);
+no other family moves more than 0.01. Mixed-meal glucose signed median z -0.38 to -0.01, but
+late insulin (from 150 min) -0.32 to +0.92: the meal now reaches the blood faster than the
+insulin head, fitted around the slow stomach, expects. That is the point of a refit, not a
+result; nothing here is tuned to it. Sealed not scored.
+
 `--incretin-gain-nonneg` (2026-11-28, off by default, recorded in the checkpoint as
 `incretin_gain_nonneg`) holds `metabolic.incretin_glu_gain` at or above 0: a post-step hook on
 every Adam optimizer clamps it, so the zero start is reachable with a gradient (a softplus of a
 raw number cannot sit at 0). A step toward negative lands on 0. Rerun of iter 125 = the same
 islet run plus `--incretin-gain-nonneg` (with `--incretin-at-glucose`,
 `--train-only 'metabolic.*incretin_glu_*'` and the other islet scalars).
+
+`--solid-lag` (2026-11-28, off by default, recorded in the checkpoint as `solid_lag` with its
+constants `solid_lag_params`) gives a meal whose recorded `form` is `solid` or `mixed`
+(`MealDetails.form`; 893 of 937 detailed meals state one) a stomach of its own: nothing leaves
+for `SOLID_LAG_MIN` = 20 minutes, then it empties at a steady `SOLID_RATE_FACTOR` = 3.4 times the
+learned calorie rate (2.27 kcal/min in iter 120, so 7.7), without the load factor. `liquid` meals
+and meals with no stated form keep the shared law above. It acts where the stomach is stepped for
+the gut, duodenal and hepatobiliary windows (`gastric.simulate_meals`); the three gastric states
+(an observable, read by nothing) still empty at once. Off, or with no solid meal in the protocol,
+it is `simulate` bit for bit (tests/test_solid_lag.py). The two constants are not from a source:
+the repo holds no printed lag or solid rate. They are a grid fit (lag 10 to 25, factor 2.4 to
+4.0) of the model's plasma appearance of polidori-2013's placebo meal, the only paper that prints
+a meal's oral glucose appearance at 1, 2 and 6 h (381, 723, 1,018 mg/kg RaO, about 29.6, 56 and
+79 g), to the first two; the third cannot be reached by the stomach (below). The lag and the
+rate are one stomach for the whole meal, so polidori's 75 g glucose solution is lagged with its
+solid food. Not combined with `--meal-details` (the reader steps the stomach meal by meal;
+`train()` refuses both). The teacher (`step_grams`, full_body) is unchanged: it has no form.
+
+`--anchor-strength L` (2026-11-28, off by default, recorded as `anchor_strength`; `pulse/anchor.py`)
+pulls the weights toward `--init-from`: the penalty is L x the sum over elements of
+(parameter - its value after the init loaded)^2, its gradient 2L(p - p0) added to each
+parameter's gradient immediately before every optimizer step, after clipping, on every Adam the
+run builds. A parameter the init checkpoint lacks or holds at another shape is not anchored (iter
+120 lacks 6: the three islet and three heart-rate scalars; 35,554 elements in 220 tensors are).
+It needs `--init-from` and refuses `--resume-from`. Local 3-step tests at batch 4, phase-2 lr
+0.001 from iter 120 (`||d||^2`, sum of squared drift from iter 120): L 0 0.131, 0.1 0.096, 0.5
+0.062, 2 0.035, 200 0.007. For scale, iter 122's best-validation epoch (epoch 1) sits at 4.99
+from iter 120 and its last epoch (27) at 41.6; iter 121 at 31.2. At batch 16 the task gradient is
+the same size (pre-clip norm 11 to 15, `--grad-clip` 10, 12 of 16 evidence backwards clipped),
+and 3 steps drift 0.127.
 
 Iter 120, meal-gated muscle share, an epinephrine gate on basal insulin
 and the nutrient gain doubled (2026-11-22; its board against iter 119's):
@@ -1204,6 +1256,8 @@ not fixable frozen):
   mean at 50 g protein), which is what drives the remaining dip; a learned `ins_nut_gain`.
 - Gastric emptying starts at once at 2.13 kcal/min: mixed-meal glucose peaks at 25 to 34 min
   against 36 to 143 min measured (12 items; no solid-food lag in the compartment).
+  `--solid-lag` (2026-11-28, off by default) puts the lag in; frozen on iter 120 it moves the
+  peak time toward measured and breaks mixed-meal insulin, so it waits for a refit (see its entry).
 - Fasted baseline glucose in exercise papers (bradley-2015, sugimoto-2020, tsukamoto-2023) is
   10 mg/dL low at the start of the session (87 against 97): a person-level baseline. Checked
   frozen on iter 120 (2026-11-26): not an init fault. The arms start from the student's own fed

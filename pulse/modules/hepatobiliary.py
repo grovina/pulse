@@ -73,7 +73,7 @@ import torch
 import torch.nn as nn
 
 from .base import ConstantFluxHead, MassActionModule
-from ..gastric import EMPTY_KCAL_PER_MIN, simulate, swallow_from_meals
+from ..gastric import EMPTY_KCAL_PER_MIN, simulate_meals
 from ..types import DUODENAL_DIM, MODULE_COUPLING_CHANNELS, MODULE_MARKER_INDICES, NORM_CENTER, NORM_SCALE
 
 # Species order matches MODULE_MARKER_INDICES["hepatobiliary"]:
@@ -155,8 +155,7 @@ class DuodenalDeliveryKernel(nn.Module):
         times = times.to(device)
         last = int(times.detach().amax().item())
         horizon = max(last + 1, queried)
-        swallow = swallow_from_meals(horizon, meals, device)
-        left, _filled = simulate(swallow, kcal_per_min)
+        left = simulate_meals(horizon, [meals], kcal_per_min, device)[0][0]
         idx = times.round().to(torch.long).clamp(0, horizon - 1)
         return self.delivery(left.index_select(0, idx))
 
