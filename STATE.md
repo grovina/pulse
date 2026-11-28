@@ -584,6 +584,20 @@ the other islet scalars lower late insulin further. The lever is upstream (gluco
 appearance, 2026-11-22: mixed-meal glucose sits under baseline from 1 to 2.5 h, so more
 secretion pulls it lower), not the islet constants.
 
+Iter 127, the meal reader and the stomach rate only (2026-11-28, trainer-r6zq8, 3 h 21 min,
+about $1.30; `--meal-details --train-only 'meal_reader.*,gastric.log_empty_kcal'`, lr 0.01,
+120 steps, warm from iter 120, `gs://grovina-pulse-data/training/jobs/iter127-mealreader/`).
+The guard kept epoch 0 (validation 0.651, 0.665, 0.689, 0.666, 0.667, 0.673). Against iter
+120 on shared items: trained 0.584 to 0.576 (mixed meals 0.476 to 0.456, but their glucose
+signed median z -0.28 to -0.33, lower still); validation 0.657 to 0.623, insulin 0.35 to
+0.24 on 15 points, but validation mixed meals 0.852 to 0.967. Late insulin from 150 min
+median z -0.53 to -0.57. Sealed, reported only: 0.707 to 0.713. Not adopted: it fails the
+no-family-worse bar on validation mixed meals and moves neither mixed-meal glucose nor late
+insulin toward target. With iter 125 and 126, three narrow runs (islet, islet held
+non-negative, meal reader) and four frozen levers (liver direct share, load exponent, fat
+kcal weight, rate and exponent) leave late meal insulin and mixed-meal glucose where they
+were: neither is one subsystem's constant on this evidence.
+
 Glucose appearance on iter 120, and two frozen levers that do not fix it (2026-11-28, free,
 main at 2689f4e; `fz/appear.py`, 4 people per arm, median over arms). Share of the meal's
 carbohydrate, 57 trained-side mixed-meal arms (training + validation papers, not sealed), at
