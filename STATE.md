@@ -667,6 +667,98 @@ losses, not the model, explain a good part of iter 128's "families worse".
   any batch, so this should cut the noise by half for little).
 
 
+How far to trust the scorer (2026-11-29, free, local, trained-side items only: the 1,364 training
+and validation items, sealed never scored; main at 351df00; scripts in the lab scratchpad `nz/`,
+`score.py` is `score_cohorts` on `ALL_COHORT_STATISTICS` with each checkpoint's own recorded flags,
+one process per checkpoint; the board's per-study sample is `n_draws` people drawn from each arm's
+own population from `default_rng(seed)`, the same people for every arm of a population and for every
+checkpoint, so two checkpoints on one seed are paired). Draws changes the level, not just the
+spread (iter 120 trained median 0.62 at 4 and 16 draws, 0.60 at 64): compare only at the same draws
+and seed. Seconds per seed at 2 threads, two jobs running: 4 draws 430, 16 draws 450 to 810, 64
+draws 820 to 1020, so draws are nearly free.
+
+Noise, iter 120 (seeds 0,1,2 at 4 and 16 draws; seeds 0,1 at 64; range = max minus min over seeds):
+
+| Draws | Trained median | Validation median | Validation mean | Family medians, all items (range) | Item moves between seeds 0, 1 | Late insulin z |
+|---|---|---|---|---|---|---|
+| 4 | .620 .627 .636 (0.017) | .663 .777 .675 (0.114) | 1.026 1.101 .959 | clamp .13, exercise .28, fasting .03, mixed .04, oral .06, resting .04 | 0.214 | -.32 -.37 -.41 |
+| 16 | .622 .626 .640 (0.018) | .660 .693 .715 (0.055) | .955 1.043 .978 | clamp .07, exercise .13, fasting .04, mixed .01, oral .02, resting .03 | 0.111 | -.49 -.34 -.41 |
+| 64 | .597 .610 (0.013) | .665 .699 (0.034) | .954 .972 (0.018) | clamp .01, exercise .00, fasting .01, mixed .02, oral .02, resting .01 | 0.054 | -.49 -.46 |
+
+- Sixteen draws does not bring validation or the families under 0.02 (validation median 0.055
+  over three seeds, exercise 0.13); it halves the item noise. At 64 draws the family medians over
+  all items are within 0.02 and the validation mean within 0.02, the validation median is still
+  0.034 (164 items of 15 papers; per family on the validation papers alone, exercise 0.19, mixed
+  meals 0.04), and the (family, marker) medians have a median range of 0.035 with a few over 1.
+  A validation median under 0.02 needs more than 64 draws (not run). Use 64 draws on 2 seeds,
+  compare paired, and call a change real when it has the same sign and is over 0.03 on both seeds.
+- The trained median is the one headline number that is steady at 16 draws (range 0.018, about
+  0.01 at 64), and none of iters 125 to 128 moves it by more than 0.017.
+
+Rescored against iter 120 at the same draws and seeds (seeds 0 / 1; medians |z|; "late insulin" is
+the signed median z of the insulin items from 150 min). At 64 draws:
+
+| Checkpoint | Trained | Validation | Validation mean | Late insulin z |
+|---|---|---|---|---|
+| Iter 120 | .597 / .610 | .665 / .699 | .954 / .972 | -.49 / -.46 |
+| 125 | .599 / .619 | .581 / .602 | .917 / .928 | -.55 / -.49 |
+| 126 | .607 / .619 | .617 / .653 | .939 / .954 | -.57 / -.55 |
+| 127 (`--meal-details`) | .595 / .601 | .636 / .660 | .948 / .970 | -.53 / -.51 |
+| 128 epoch 3 (`model.pt`) | .614 / .606 | .714 / .655 | .975 / .979 | -.54 / -.51 |
+| 128 epoch 5 (`model_last.pt`) | .604 / .614 | .761 / .717 | .982 / .994 | -.49 / -.45 |
+| Iter 120 with `--solid-lag`, frozen | .767 / .756 | .880 / .888 | 1.464 / 1.477 | +.85 / +.85 |
+
+Same, 16 draws (seeds 0 / 1): iter 120 trained .622 / .626, validation .660 / .693, late -.49 /
+-.34; 125 .620 / .627, .564 / .689, -.55 / -.37; 126 .621 / .616, .599 / .689, -.56 / -.49; 127 .619
+/ .618, .632 / .687, -.53 / -.39; 128 epoch 3 .626 / .629, .710 / .719, -.58 / -.44; epoch 5 .617 /
+.637, .743 / .744, -.51 / -.38; lag .742 / .777, .885 / .902, +.84 / +.88.
+
+Family and marker changes against iter 120 that hold on both seeds beyond 0.02 (+ is worse; 16 and
+64 draws agreeing unless said):
+- 125: oral glucose +0.03 to +0.06 (its glucose +0.15 to +0.16); validation mixed meals -0.15 to
+  -0.17 (mixed-meal glucose -0.06; HR +0.11 to +0.15); oral-glucose insulin -0.06. Trained flat.
+  A real validation gain in mixed meals bought with oral-glucose glucose; late insulin does not move.
+- 126: validation mixed meals -0.06 and -0.05; oral-glucose glucose +0.05 to +0.08; validation
+  median -0.05 on both seeds at 64 draws (-0.06 / 0.00 at 16). Late insulin -0.07 / -0.09 lower.
+  A small gain, mostly the mixed-meal validation papers; nothing else moves.
+- 127: no family moves over 0.02 on both seeds at either draw count; validation -0.03 / -0.04 at 64
+  draws (-0.03 / -0.01 at 16), inside the noise; mixed-meal FFA -0.07 on both counts, GLP-1 -0.12 at
+  16 only, oral-glucose glucagon +0.49 at 64 only. Not different from iter 120.
+- 128 epoch 3: validation median +0.05 / -0.04 (64 draws), +0.05 / +0.03 (16): flat, not worse;
+  fasting +0.04 to +0.07 (glucose +0.06), validation fasting +0.07, validation exercise +0.25 to
+  +0.34 (lactate, glucose, RR, VO2 worse; exercise HR and RQ better by 0.2 to 0.45, which makes
+  the all-item exercise family -0.03 to -0.05), oral-glucose glucagon +0.48, mixed-meal HR +0.25
+  to +0.30.
+- 128 epoch 5: validation median +0.10 / +0.02 at 64 draws and +0.08 / +0.05 at 16, validation mean
+  +0.03 / +0.02 and +0.02 / +0.015: worse than iter 120 on both seeds and both draws, by about 0.05.
+  Trained +0.007 / +0.004. It comes from validation exercise (+0.29 at 16, +0.42 at 64), fasting
+  (+0.06 at 64) and mixed-meal HR (+0.16 to +0.22); exercise HR and RQ are better. Late insulin
+  unchanged. The in-run curve (epoch 3 0.634, epoch 5 0.698) was right about the sign and 2 to 3
+  times too large; the earlier 4-draw reading that iter 128 "probably met its bar" was noise: the
+  bar (validation flat or better) is met by epoch 3 and not by epoch 5.
+
+Iter 120 with `--solid-lag` (lag 20 min, factor 3.4; the checkpoint with `solid_lag` set, not a
+refit), against iter 120 on the same people. Nothing outside mixed meals moves (every other family
+is exactly 0.000, so those differences are noise-free):
+- Mixed-meal family median |z| +0.36 / +0.38 (16 draws), +0.35 on both (64); trained 0.62 to 0.74
+  / 0.78, validation 0.66 / 0.69 to 0.89 / 0.90; mixed-meal GLP-1 +1.6, SBP +0.5, glucose +0.4,
+  insulin +0.4, HR +0.3 (16 draws).
+- Mixed-meal glucose (187 items): signed median z -0.41 to
+  -0.21 / -0.18 and -0.37 to -0.17 (the bias moves toward 0, 0 to 60 min -0.37 to -0.04) but
+  median |z| 0.60 / 0.69 to 1.02 / 1.08 and 0.59 / 0.62 to 1.02 / 1.07: 67 to 69 items worse by
+  more than 0.1 in z, 12 or 13 better. 0 to 60 min |z| 0.45 to 0.95; 60 to 120 min 0.9 to 1.0 up to
+  1.8 to 2.2; after 120 min unchanged. The 55 peak and time-to-peak items of mixed-meal arms get
+  0.46 / 0.45 to 0.54 / 0.63 worse. So glucose does not improve on the board: the lag moves
+  glucose onto the late side of the early points, not onto the measured value.
+- Tracer items: the six `polidori-2013` items do not move at all (z -1.5 to -1.75 glucose iAUC, -0.8
+  to -1.1 insulin iAUC, before and after), because the corpus states no form for that meal; the
+  frozen gate set it to `mixed` by hand. The tracer fit the gate reports is not on the board.
+- Late insulin (from 150 min) goes from -0.49 / -0.34 to +0.84 / +0.88 (16) and -0.49 / -0.46 to
+  +0.85 / +0.85 (64): the insulin side, fitted around the slow stomach, now runs ahead of the blood.
+  The 11-28 numbers (trained 0.589 to 0.707, validation 0.663 to 0.870, late -0.32 to +0.92) are
+  reproduced.
+
+
 Glucose appearance on iter 120, and two frozen levers that do not fix it (2026-11-28, free,
 main at 2689f4e; `fz/appear.py`, 4 people per arm, median over arms). Share of the meal's
 carbohydrate, 57 trained-side mixed-meal arms (training + validation papers, not sealed), at
