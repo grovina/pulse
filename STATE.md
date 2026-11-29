@@ -598,6 +598,21 @@ non-negative, meal reader) and four frozen levers (liver direct share, load expo
 kcal weight, rate and exponent) leave late meal insulin and mixed-meal glucose where they
 were: neither is one subsystem's constant on this evidence.
 
+Iter 128, the plan's step 2: the recipe probe (2026-11-28, trainer-rr2wj, 2 h 48 min, about
+$1.05; approved by Gabriel as part of a three-step plan capped at $10.59). Warm from iter 120,
+no model change, `--evidence-batch-size 16 --anchor-strength 1`, lr 0.001 held, 6 epochs of 6
+steps, `--val-fraction 0.1`; `gs://grovina-pulse-data/training/jobs/iter128-recipe/`. Its bar,
+set before the run: validation flat or improving past epoch 1. Validation median by epoch
+0.677, 0.653, 0.672, 0.634, 0.637, 0.698, so the last epoch is above the first: not met. The
+guard kept epoch 3. Against iter 120 on shared items it is better on the medians (trained 0.584
+to 0.569, validation 0.657 to 0.605) but the drift is in the families: trained clamp 0.42 to
+0.50, exercise 1.25 to 1.33, fasting 0.48 to 0.53, oral glucose 0.63 to 0.68, lactate 0.82 to
+1.38; validation exercise 0.38 to 0.46, fasting 0.54 to 0.64, mixed meals 0.85 to 0.97. Late
+insulin median z -0.53 to -0.62. Sealed, reported only: 0.707 to 0.667. Not adopted, and the
+plan's step 3 (the 24 h refit with `--solid-lag`) is not run: a batch of 16 and an L2 pull of
+1 toward iter 120 do not hold the families where they were within 36 steps.
+
+
 Glucose appearance on iter 120, and two frozen levers that do not fix it (2026-11-28, free,
 main at 2689f4e; `fz/appear.py`, 4 people per arm, median over arms). Share of the meal's
 carbohydrate, 57 trained-side mixed-meal arms (training + validation papers, not sealed), at
