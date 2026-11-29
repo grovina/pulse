@@ -383,14 +383,19 @@ def _lr_multipliers(
     return got
 
 
-def _make_adam(params: list[nn.Parameter], lr: float, mults: list[float] | None) -> torch.optim.Adam:
-    """Adam over ``params``; with ``mults``, one group per distinct multiplier (plain-lr group first)."""
+def _make_adam(
+    params: list[nn.Parameter], lr: float, mults: list[float] | None, eps: float = 1e-8,
+) -> torch.optim.Adam:
+    """Adam over ``params``; with ``mults``, one group per distinct multiplier (plain-lr group first).
+
+    ``eps`` is Adam's denominator floor: a parameter whose gradient is far below it moves in
+    proportion to the gradient, not by about ``lr`` whatever the gradient is (``--adam-eps``)."""
     if not mults or all(m == 1.0 for m in mults):
-        return torch.optim.Adam(params, lr=lr)
+        return torch.optim.Adam(params, lr=lr, eps=eps)
     levels = [1.0] + sorted({m for m in mults if m != 1.0})
     groups = [{"params": [p for p, m in zip(params, mults) if m == lv], "lr": lr * lv, "lr_mult": lv}
               for lv in levels]
-    return torch.optim.Adam(groups, lr=lr)
+    return torch.optim.Adam(groups, lr=lr, eps=eps)
 
 
 def _apply_lr_mults(optimizer: torch.optim.Optimizer) -> None:
@@ -656,6 +661,7 @@ def train(
     incretin_gain_nonneg: bool = False,
     solid_lag: bool = False,
     anchor_strength: float = 0.0,
+    adam_eps: float = 1e-8,
 ):
     _set_runtime(seed, deterministic=deterministic, torch_threads=torch_threads)
     set_fitness_from_vo2max(fitness_from_vo2max)
@@ -864,7 +870,7 @@ def train(
     rng = np.random.default_rng(seed)
 
     scheduler_T = phase_boundary if phased else total_epochs
-    optimizer = _make_adam(params, lr, lr_mults)
+    optimizer = _make_adam(params, lr, lr_mults, adam_eps)
     if incretin_gain_nonneg:
         hold_incretin_gain_nonneg(optimizer, model.metabolic.incretin_glu_gain)
     if anchor_reference is not None:
@@ -893,7 +899,7 @@ def train(
             phase, lr_now, t_max, eta = 1, lr, scheduler_T, lr * 0.05
             done = epoch_now
         cur_phase = phase
-        optimizer = _make_adam(params, lr_now, lr_mults)
+        optimizer = _make_adam(params, lr_now, lr_mults, adam_eps)
         if incretin_gain_nonneg:
             hold_incretin_gain_nonneg(optimizer, model.metabolic.incretin_glu_gain)
         if anchor_reference is not None:
@@ -1432,6 +1438,7 @@ def train(
         # The solid-meal lag switch and its constants (``gastric.apply_solid_lag`` reads them back).
         **solid_lag_record(),
         "anchor_strength": float(anchor_strength),
+        "adam_eps": float(adam_eps),
         # None = every parameter trained; else the fnmatch patterns that chose the trained ones.
         "train_only": list(train_only_patterns) if train_only_patterns else None,
         "train_only_lr": train_only_lr or None,
@@ -2325,6 +2332,19 @@ def build_arg_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--adam-eps",
+        dest="adam_eps",
+        type=float,
+        default=1e-8,
+        help=(
+            "Adam's denominator floor (default 1e-8, Adam's own). With the default every parameter "
+            "with a nonzero gradient moves about lr a step, however small the gradient: a fresh Adam "
+            "on a warm start is a sign step on all parameters. An eps near the typical per-parameter "
+            "gradient (0.01 to 0.1) makes a parameter move in proportion to its gradient where that is "
+            "smaller. Recorded in the checkpoint."
+        ),
+    )
+    parser.add_argument(
         "--solid-lag",
         dest="solid_lag",
         action="store_true",
@@ -2886,6 +2906,7 @@ def main():
         incretin_gain_nonneg=args.incretin_gain_nonneg,
         solid_lag=args.solid_lag,
         anchor_strength=args.anchor_strength,
+        adam_eps=args.adam_eps,
     )
 
     if exit_code != 0:

@@ -612,6 +612,60 @@ insulin median z -0.53 to -0.62. Sealed, reported only: 0.707 to 0.667. Not adop
 plan's step 3 (the 24 h refit with `--solid-lag`) is not run: a batch of 16 and an L2 pull of
 1 toward iter 120 do not hold the families where they were within 36 steps.
 
+Why a warm start moves families (2026-11-29, free, local, trained-side items only, sealed never
+scored; scripts in the lab scratchpad `dr/`; iter 120 on main at 35c9b0e). Scoring and training
+losses, not the model, explain a good part of iter 128's "families worse".
+
+- The scorer is noisy at 4 draws. Iter 120 scored on seeds 0 and 1 (all 1,364 trained-side items):
+  an item moves by median |z| 0.21 between seeds; validation median 0.663 to 0.777; clamp 0.428 to
+  0.560, exercise 1.19 to 1.28, fasting 0.51 to 0.54. A random sign perturbation of +-0.0018 on
+  every parameter (norm 0.34, the size of iter 128's displacement, 0.339 at epoch 3 and 0.333 at
+  epoch 5) moves an item by 0.005 on the same people: random weight noise is harmless; the movement
+  is the gradient's. Iter 128 against iter 120 on seeds 0 and 1 (family median shift, + is worse):
+  clamp +0.07/+0.02, exercise +0.08/-0.09, fasting +0.09/+0.02, mixed meals -0.05/-0.02, oral glucose
+  -0.04/+0.07, resting -0.04/0.00; validation median 0.658 to 0.616 and 0.770 to 0.756, validation
+  mean 1.016 to 1.017 and 1.090 to 1.091; train mean 1.006 to 1.006 and 1.056 to 1.033. Only the
+  clamp and fasting shifts keep their sign; the rest flip. Epoch 5's 0.698 against epoch 3's 0.634
+  is inside that noise. Iter 128's "families worse" was mostly scorer noise, and its bar (validation
+  flat or better) was probably met on two seeds. A candidate needs 2 or more scoring seeds (400 s
+  each for the 1,364 items at 2 threads) before a family is called worse; 4 draws of one seed is
+  not enough.
+- The evidence loss does not match the board. It is 0.5 z^2, so its gradient grows with |z|. On
+  iter 120, 120 training items drawn at random (single-item gradients): 5% of items (|z| over 3)
+  carry 75% of the squared gradient norm (on the board's z, 6% of the items carry 72% of sum z^2;
+  `deru-2023` alone 27%); the median item's gradient norm is 17, the over-3 items' 374. Item
+  gradients are orthogonal: mean pairwise cosine 0.001, 27% positive, and ||sum g||^2 / sum
+  ||g||^2 is 1.5 (1.0 is pure noise). Iter 120 is close to a stationary point of this loss: there is
+  almost no common descent direction to follow, so a step is whatever its 4 items want, and with
+  the outliers in it that is one or two items. The auxiliaries are not what pulls: dose response
+  0.4-0.8, carbohydrate balance 0.003-0.007, evidence 2-9 (norm per backward, `[GRADNORM]`).
+  Linearised from these gradients (a step sized to lower the mean |z| of the 120 items by 0.05):
+  the plain loss direction raises the training median 0.688 to 0.713 and lowers the 76 held-out
+  validation items' median only 0.675 to 0.655 (33 worse); the same step on per-item clipped
+  gradients (norm 5) gives 0.605 and 0.625 (30 worse), per-item unit norm 0.671 and 0.618.
+- Adam sets the step size, so no loss weighting can. A fresh Adam moves every parameter with a
+  nonzero gradient by about lr: the median per-parameter |g| of a step is 3e-4, 90% of parameters
+  are under 0.01, and the first step is a sign step on all 35,739 (3 steps of lr 0.001 are
+  already norm 0.36, iter 120 to `plan/b4.pt`). 30 steps, batch 4, lr 0.001, no anchor, same items
+  drawn (seed 42): displacement 1.24, items on the validation papers move by 0.22 and 0.19 (seeds
+  0, 1), validation median 0.658 to 0.687 and 0.770 to 0.905, validation mean 1.016 to 1.041 and
+  1.090 to 1.244. That is the drift of iter 122 (displacement 2.2 at epoch 1, 6.4 at epoch 27).
+- Recipe, `--adam-eps E` (new, default 1e-8 as before, recorded in the checkpoint): with E 0.03 a
+  parameter whose gradient is far under E moves in proportion to the gradient, and the
+  10% with larger gradients still move lr. The same 30 steps: displacement 0.28 (the L2 anchor at 1
+  holds 0.33), validation items move 0.14 and 0.11, validation median 0.658 to 0.581 and 0.770 to
+  0.836, mean 1.016 to 0.996 and 1.090 to 1.154; exercise holds (-0.005/-0.012 against base
+  +0.008/+0.037); fasting +0.05/+0.01. Clamp is the exception in every run (+0.065/+0.059 here,
+  +0.090/+0.075 base, +0.07/+0.02 iter 128): the clamp items are the best-fitted family (median
+  0.43 against 0.62 overall) and what the outlier steps cost them nothing can win back. Not
+  adopted: seed 1's validation still rises (0.770 to 0.836) and 30 steps with batch 4 are not iter 128's
+  36 steps with batch 16 and anchor 1, which moved items less (0.08 on both seeds); the combination
+  (eps, anchor, a bounded per-item loss) is untried, and a run on it should be judged on 2 or more
+  scoring seeds and on paired item movement, not on one 4-draw median.
+- Not tested: a bounded per-item loss in the trainer (Huber or clipped z on the evidence NLL), which
+  the linearisation favours, and 16 draws for the validation scorer (rollouts cost about the same at
+  any batch, so this should cut the noise by half for little).
+
 
 Glucose appearance on iter 120, and two frozen levers that do not fix it (2026-11-28, free,
 main at 2689f4e; `fz/appear.py`, 4 people per arm, median over arms). Share of the meal's
