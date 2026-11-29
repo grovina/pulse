@@ -169,7 +169,8 @@ salt, `sealing.paper_is_validation`; a sealed paper is never drawn) leave the
 evidence step and the rules draw: 14 papers, 152 cohort items of 129 papers
 and 1,241 items. Every `--val-every` epochs (default 1, and the last epoch
 always) they are scored as the board scores cohorts (4 draws, `[VAL]` lines in
-the job log) and the weights with the lowest median |z| are the `model.pt`;
+the job log; `--val-draws N` and `--val-seed S`, defaults 4 and 0, set the people, the same at
+every scoring, so epochs are paired: see "The guard's draws" under The board) and the weights with the lowest median |z| are the `model.pt`;
 the last epoch is `model_last.pt` (when it differs). The curve is in the board
 and in the checkpoint as `validation`. One scoring of the 14 papers takes 61 s
 on iter 121's checkpoint (one core); an epoch with the literature is 3 h, so
@@ -663,8 +664,7 @@ losses, not the model, explain a good part of iter 128's "families worse".
   (eps, anchor, a bounded per-item loss) is untried, and a run on it should be judged on 2 or more
   scoring seeds and on paired item movement, not on one 4-draw median.
 - Not tested: a bounded per-item loss in the trainer (Huber or clipped z on the evidence NLL), which
-  the linearisation favours, and 16 draws for the validation scorer (rollouts cost about the same at
-  any batch, so this should cut the noise by half for little).
+  the linearisation favours (the validation scorer's draws: measured, see "The guard's draws").
 
 
 How far to trust the scorer (2026-11-29, free, local, trained-side items only: the 1,364 training
@@ -737,6 +737,52 @@ Family and marker changes against iter 120 that hold on both seeds beyond 0.02 (
   times too large; the earlier 4-draw reading that iter 128 "probably met its bar" was noise: the
   bar (validation flat or better) is met by epoch 3 and not by epoch 5.
 
+The guard's draws (2026-11-29, free, local, main at 351df00 plus `--val-draws`/`--val-seed`;
+`pulse.train.validation_median_abs_z` on the 164 validation items of 15 papers, none sealed, the
+guard's own function; 2 threads, two other jobs on the box). The in-run guard scored 4 people per
+study and the seed was fixed at 0 at every epoch, so epochs were already paired; they shared one
+small sample. `--val-draws` (default 4) and `--val-seed` (default 0) set both; the defaults are the
+old behaviour, the report in the checkpoint's `validation` now records them. Validation median |z|
+by seed, and the paired difference between two checkpoints on the same seed:
+
+| Draws | Iter 120 | 128 epoch 3 | 128 epoch 5 | epoch 3 - 120 | epoch 5 - epoch 3 |
+|---|---|---|---|---|---|
+| 4 (seeds 0-4) | .663 .777 .675 .675 .802 | .634 .759 .659 .666 .781 | .698 .792 .666 .629 .800 | -.019 (sd .007) | +.017 (sd .037; seeds +.064 +.033 +.007 -.038 +.019) |
+| 16 (0-2) | .660 .693 .715 | .710 .719 .703 | .743 .744 .747 | +.021 (sd .031) | +.034 (sd .010; all three positive) |
+| 64 (0-2) | .665 .699 .696 | .714 .655 .752 | .761 .717 .770 | +.021 (sd .056) | +.042 (sd .022; all three positive) |
+
+- At 4 draws the guard's epoch-to-epoch difference is the size of its noise: the e5 - e3 step is
+  +0.017 with a sd of 0.037 over seeds and one of five seeds has the wrong sign. Seed 0, the
+  guard's, gave +0.064, which is the in-run curve (0.634, 0.698) and about twice the 16- and
+  64-draw value. At 16 and 64 draws the step is +0.034 and +0.042, positive on every seed. So the
+  guard picks the right epoch here at any count, by luck at 4.
+- Pairing removes the shared-people noise from a difference but not the level: at 4 draws epoch 3
+  reads 0.019 better than iter 120 on all five seeds, at 16 and 64 it reads 0.021 worse. A
+  paired 4-draw difference can be steady and still wrong in sign for the 64-draw sample, so a
+  guard comparing a new epoch with the warm start's score (not an epoch with another epoch of
+  the same run) needs 16 or more draws.
+- Time per scoring is flat in draws: 4 draws 107 to 119 s, 16 draws 97 to 111 s, 64 draws 120 to
+  125 s (rollouts cost the same at any batch). So 64 draws (the noise floor of the board, 0.02 to
+  0.03 of the validation median) costs no more than 4. Cloud runs about 1.6 times local per step,
+  so a scoring there is about 3 min (about 190 s); at `--val-every 1` a 58-epoch run adds about
+  3 h (about $1.1 at iter 128's $0.375 per hour), `--val-every 4` about 45 min (about $0.3); a
+  5-epoch probe adds about 16 min (about $0.10). The cloud figure is the local one times 1.6,
+  not measured there; at 4 vCPU the scoring may use more threads and take less.
+
+polidori-2013 states its meal (2026-11-29, `corpus/findings/polidori-2013.json`). Methods: "a
+standard 600-kcal MMTT (55% carbohydrate, 30% fat, 15% protein). The liquid component of the MMTT
+consisted of an oral solution of 75 g glucose" (82.5 g carbohydrate in all, so most of it in the
+drink, and a solid part carries the rest). That is a mixed-meal test with a liquid part, so the
+form is `mixed` (a solid meal with a drink that carries a real part of its grams) and is now in the
+corpus; the gate admits it. The paper is not sealed (trains), so it was scored. Iter 120 frozen,
+64 draws, seeds 0 / 1, the six polidori items (signed z; the lag's 20 min and 3.4 were fitted to
+this paper's appearance, so this is in-sample): glucose iAUC 0-1/0-2/0-6 h -1.49/-1.62/-1.65 and
+-1.47/-1.60/-1.62 without `--solid-lag`, -0.56/-0.43/-0.71 and -0.54/-0.39/-0.67 with it; insulin
+iAUC -0.94/-1.08/-0.86 and -0.91/-1.04/-0.79, with it -0.43/-0.31/-0.56 and -0.37/-0.25/-0.51.
+Median |z| 1.28 / 1.26 without, 0.50 / 0.45 with. Every item moves toward the paper; the
+trained-side polidori items improve under the lag, the mixed-meal family on the board still gets
+worse (below).
+
 Iter 120 with `--solid-lag` (lag 20 min, factor 3.4; the checkpoint with `solid_lag` set, not a
 refit), against iter 120 on the same people. Nothing outside mixed meals moves (every other family
 is exactly 0.000, so those differences are noise-free):
@@ -751,8 +797,9 @@ is exactly 0.000, so those differences are noise-free):
   0.46 / 0.45 to 0.54 / 0.63 worse. So glucose does not improve on the board: the lag moves
   glucose onto the late side of the early points, not onto the measured value.
 - Tracer items: the six `polidori-2013` items do not move at all (z -1.5 to -1.75 glucose iAUC, -0.8
-  to -1.1 insulin iAUC, before and after), because the corpus states no form for that meal; the
-  frozen gate set it to `mixed` by hand. The tracer fit the gate reports is not on the board.
+  to -1.1 insulin iAUC, before and after), because the corpus stated no form for that meal then
+  (it states `mixed` since 2026-11-29, see "The guard's draws"); the frozen gate set it to `mixed`
+  by hand. The tracer fit the gate reports is not on the board.
 - Late insulin (from 150 min) goes from -0.49 / -0.34 to +0.84 / +0.88 (16) and -0.49 / -0.46 to
   +0.85 / +0.85 (64): the insulin side, fitted around the slow stomach, now runs ahead of the blood.
   The 11-28 numbers (trained 0.589 to 0.707, validation 0.663 to 0.870, late -0.32 to +0.92) are
@@ -824,8 +871,8 @@ fat or form effect needs the meal reader trained.
 Solid-meal lag, frozen on iter 120 (2026-11-28, free, `--solid-lag` with lag 20 min and rate
 factor 3.4, 1262 trained-side items, 164 validation, no sealed; scored beside a run of the same
 code with the flag off, whose items are iter 120's). Gate, tracer appearance in plasma of
-polidori-2013's placebo meal (82.5 g carbohydrate; form unstated in the corpus, set to `mixed`
-for this check; 4 people), g at 1, 2 and 6 h after the meal, before to after against measured:
+polidori-2013's placebo meal (82.5 g carbohydrate; form unstated in the corpus then, set to
+`mixed` for this check; 4 people), g at 1, 2 and 6 h after the meal, before to after against measured:
 15.0 to 28.4 against 29.6, 27.0 to 53.5 against 56, 51.3 to 53.5 against 79. Passes: all three
 move toward measured, the first two nearly onto it (they were fitted to it, so that is not
 independent evidence). The 6 h value cannot follow: the model's plasma share of a meal tops out

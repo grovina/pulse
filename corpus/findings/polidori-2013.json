@@ -29,7 +29,8 @@
           "carbs_g": 82.5,
           "fat_g": 20.0,
           "protein_g": 22.5,
-          "food": "600-kcal MMTT: 75 g glucose oral solution with acetaminophen, plus solid food"
+          "form": "mixed",
+     "food": "600-kcal MMTT: 75 g glucose oral solution with acetaminophen, plus solid food"
         }
       ],
       "prefast_hours": 11,

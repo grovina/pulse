@@ -50,6 +50,7 @@ def test_fraction_zero_changes_nothing():
     assert train == list(ALL_COHORT_STATISTICS) and val == [] and rules == list(PHYSIOLOGY_RULES)
     args = build_arg_parser().parse_args([])
     assert args.val_fraction == 0.0 and args.val_every == 1
+    assert args.val_draws == 4 and args.val_seed == 0  # the guard as it was
 
 
 def test_selection_keeps_the_best_scored_checkpoint():
@@ -79,7 +80,13 @@ def test_train_keeps_the_best_epoch_as_model_and_the_last_as_model_last(tmp_path
 
     monkeypatch.setattr(train_mod, "_WATCHDOG_TIMEOUT_S", 0)
     scores = iter([0.5, 0.9])  # epoch 0 validates best; epoch 1 is worse
-    monkeypatch.setattr(train_mod, "validation_median_abs_z", lambda *a, **k: next(scores))
+    calls = []
+
+    def fake_score(*a, **k):
+        calls.append(k)
+        return next(scores)
+
+    monkeypatch.setattr(train_mod, "validation_median_abs_z", fake_score)
     out = tmp_path / "model.pt"
     prev = torch.get_num_threads()
     try:
@@ -88,13 +95,15 @@ def test_train_keeps_the_best_epoch_as_model_and_the_last_as_model_last(tmp_path
             coupling_prior_weight=0.0, verifier_loss_weight=0.0, cohort_statistic_weight=0.0,
             setpoint_supervision_weight=0.5, embedding_prior_weight=0.001,
             contribution_weights={"full_body": 1.0}, output_path=str(out), scoreboard=False,
-            val_fraction=0.1,
+            val_fraction=0.1, val_draws=16, val_seed=3,
         )
     finally:
         torch.set_num_threads(prev)
     assert code == 0
     best = torch.load(out, map_location="cpu", weights_only=False)
     last = torch.load(tmp_path / "model_last.pt", map_location="cpu", weights_only=False)
+    assert calls and all(k == {"n_draws": 16, "seed": 3} for k in calls)  # one pair of people, every epoch
+    assert best["validation"]["draws"] == 16 and best["validation"]["seed"] == 3
     assert best["validation"]["best_epoch"] == 0 and best["validation"]["kept"] == "best"
     assert [c["median_abs_z"] for c in best["validation"]["curve"]] == [0.5, 0.9]
     assert any(not torch.equal(best["model_state"][k], last["model_state"][k]) for k in best["model_state"])

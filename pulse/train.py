@@ -651,6 +651,8 @@ def train(
     final_reserve_min: float = DEFAULT_FINAL_RESERVE_MIN,
     val_fraction: float = 0.0,
     val_every: int = 1,
+    val_draws: int = 4,
+    val_seed: int = 0,
     deterministic: bool = False,
     torch_threads: int = 1,
     compile_steps: bool = False,
@@ -962,7 +964,8 @@ def train(
         val_papers = sorted({s.paper for s in val_specs})
         print(
             f"[VAL] {len(val_papers)} validation papers ({len(val_specs)} items) held out of "
-            f"the evidence step, scored every {val_every} epoch(s): {', '.join(val_papers)}",
+            f"the evidence step, scored every {val_every} epoch(s) on "
+            f"{val_draws} people per study (seed {val_seed}): {', '.join(val_papers)}",
             flush=True,
         )
         if keeper is None:
@@ -1200,7 +1203,7 @@ def train(
 
             if keeper is not None and ((epoch + 1) % val_every == 0 or epoch + 1 == total_epochs):
                 t_val = time.time()
-                score = validation_median_abs_z(model, val_specs)
+                score = validation_median_abs_z(model, val_specs, n_draws=val_draws, seed=val_seed)
                 run_deadline.note_validation(time.time() - t_val)
                 last_scored = epoch
                 kept = keeper.consider(epoch, score, model)
@@ -1306,12 +1309,13 @@ def train(
     validation = None
     if keeper is not None:
         if last_scored != epoch:  # stopped early (deadline): the last epoch is a candidate too
-            score = validation_median_abs_z(model, val_specs)
+            score = validation_median_abs_z(model, val_specs, n_draws=val_draws, seed=val_seed)
             keeper.consider(epoch, score, model)
             print(f"[VAL] epoch={epoch:3d} median_abs_z={score:.4f} (final)", flush=True)
         validation = keeper.report(
             val_fraction, val_every, sorted({s.paper for s in val_specs}), len(val_specs), epoch,
         )
+        validation.update(draws=val_draws, seed=val_seed)
         last_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
         if keeper.best_epoch != epoch:
             model.load_state_dict(keeper.best_state)
@@ -2720,6 +2724,16 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Epochs between validation scorings (the last epoch is always scored).",
     )
     parser.add_argument(
+        "--val-draws", type=int, default=4,
+        help="People sampled per study when the validation guard scores an epoch (default 4, "
+             "as before; the scorer's noise falls with it, see STATE.md). The same people are "
+             "drawn at every scoring, so epochs are compared on a pair.",
+    )
+    parser.add_argument(
+        "--val-seed", type=int, default=0,
+        help="Seed of those people (default 0, fixed across epochs, as before).",
+    )
+    parser.add_argument(
         "--resume-from", type=str, default=None,
         help="Continue a run from last_good.pt (local path or gs://). "
              "Weights must match this model. Training starts at epoch+1. "
@@ -2896,6 +2910,8 @@ def main():
         final_reserve_min=args.final_reserve_min,
         val_fraction=args.val_fraction,
         val_every=args.val_every,
+        val_draws=args.val_draws,
+        val_seed=args.val_seed,
         deterministic=args.deterministic,
         torch_threads=args.torch_threads,
         compile_steps=args.compile_steps,
