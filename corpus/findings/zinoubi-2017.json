@@ -1,0 +1,234 @@
+{
+  "paper": "zinoubi-2017",
+  "citation": {
+    "authors": "Zinoubi B, Zbidi S, Vandewalle H, Chamari K, Driss T",
+    "title": "Relationships between rating of perceived exertion, heart rate and blood lactate during continuous and alternated-intensity cycling exercises",
+    "journal": "Biology of Sport",
+    "year": 2017,
+    "doi": "10.5114/biolsport.2018.70749",
+    "pmid": "30237659",
+    "pmcid": "PMC6135975"
+  },
+  "population": {
+    "n": 11,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.9,
+      "sd": 1.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Eleven active men, physical education students, most of them team-sport players and none specialised in endurance training (Abstract; Participants: 'Eleven physical education students (23.90 +/- 1.9 years; 76.0 +/- 8.3 kg; 1.79 +/- 0.05 m)'). Age SD and all other spreads are SD: the Statistical analysis says 'All data were presented as mean +/- standard deviation (SD)'. Body mass 76.0 kg (SD 8.3) and height 1.79 m are printed but the population has no field for them. No health screening is reported and the paper does not call the men healthy, so status is unselected. No VO2max is printed (the peak aerobic power of 313.0 +/- 11.0 W is a power, not an oxygen uptake), so no vo2max key."
+  },
+  "protocols": [
+    {
+      "name": "continuous_160w",
+      "description": "Continuous cycling at a constant 160 W (2 kg at 80 rpm) for 10 min, the C protocol at 160 W (Methods, Protocol). Level = 160 / 186 = 0.8602 (cycle watts / 186, as the guide gives for a work rate with no oxygen uptake printed). The 5 min warm-up at 120 W and the passive recovery until HR < 110 bpm before the bout are not entered (the recovery length is not printed): the arm starts at rest. Clock hour and fed state are not printed, so init norm_center with no meal. Lactate is capillary fingertip blood (Methods, Material); samples at the 5th and 10th minutes of the bout. The bout is minutes 0 to 10, so the arm runs to minute 11 to hold the minute-10 sample.",
+      "duration_min": 11,
+      "start_hour": 8.0,
+      "init": "norm_center",
+      "meals": [],
+      "activity": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 11,
+            "level": 0.8602
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "duration_min",
+        "activity"
+      ]
+    },
+    {
+      "name": "continuous_240w",
+      "description": "Continuous cycling at a constant 240 W (3 kg at 80 rpm) for 10 min, the C protocol at 240 W (Methods, Protocol). Level = 240 / 186 = 1.2903 (cycle watts / 186); level above 1.0: the model extrapolates here. The 5 min warm-up at 120 W and the passive recovery until HR < 110 bpm before the bout are not entered (the recovery length is not printed): the arm starts at rest. Clock hour and fed state are not printed, so init norm_center with no meal. Lactate is capillary fingertip blood (Methods, Material); samples at the 5th and 10th minutes of the bout. The bout is minutes 0 to 10, so the arm runs to minute 11 to hold the minute-10 sample.",
+      "duration_min": 11,
+      "start_hour": 8.0,
+      "init": "norm_center",
+      "meals": [],
+      "activity": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 11,
+            "level": 1.2903
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "duration_min",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "c160_lactate",
+      "description": "Capillary blood lactate at the 5th and 10th minutes of continuous cycling at 160 W (C protocol), mean and SD of 11 men",
+      "marker": "lactate",
+      "statistic": "curve",
+      "protocols": [
+        "continuous_160w"
+      ],
+      "points": [
+        {
+          "t_min": 5,
+          "value": 4.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.4,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 10,
+          "value": 5.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.8,
+            "n": 11
+          }
+        }
+      ],
+      "unit": "mmol/L",
+      "location": {
+        "where": "Table 1, 160 W block, column C, rows [La] 5 and [La] 10",
+        "quote": "[La] 5 | 4.6 ± 1.4 ; [La] 10 | 5.8 ± 1.8"
+      }
+    },
+    {
+      "id": "c240_lactate",
+      "description": "Capillary blood lactate at the 5th and 10th minutes of continuous cycling at 240 W (C protocol), mean and SD of 11 men",
+      "marker": "lactate",
+      "statistic": "curve",
+      "protocols": [
+        "continuous_240w"
+      ],
+      "points": [
+        {
+          "t_min": 5,
+          "value": 7.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 3.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 10,
+          "value": 11.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.7,
+            "n": 11
+          }
+        }
+      ],
+      "unit": "mmol/L",
+      "location": {
+        "where": "Table 1, 240 W block, column C, rows [La] 5 and [La] 10",
+        "quote": "[La] 5 | 7.4 ± 3.0 ; [La] 10 | 11.8 ± 1.7"
+      }
+    },
+    {
+      "id": "c160_hr",
+      "description": "Heart rate at the 5th and 10th minutes of continuous cycling at 160 W (C protocol), mean and SD of 11 men",
+      "marker": "hr",
+      "statistic": "curve",
+      "protocols": [
+        "continuous_160w"
+      ],
+      "points": [
+        {
+          "t_min": 5,
+          "value": 142.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 17.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 10,
+          "value": 145.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 18.0,
+            "n": 11
+          }
+        }
+      ],
+      "unit": "bpm",
+      "location": {
+        "where": "Table 1, 160 W block, column C, rows HR 5 and HR 10",
+        "quote": "HR 5 | 142 ± 17 ; HR 10 | 145 ± 18"
+      }
+    },
+    {
+      "id": "c240_hr",
+      "description": "Heart rate at the 5th and 10th minutes of continuous cycling at 240 W (C protocol), mean and SD of 11 men",
+      "marker": "hr",
+      "statistic": "curve",
+      "protocols": [
+        "continuous_240w"
+      ],
+      "points": [
+        {
+          "t_min": 5,
+          "value": 170.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 12.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 10,
+          "value": 177.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 12.0,
+            "n": 11
+          }
+        }
+      ],
+      "unit": "bpm",
+      "location": {
+        "where": "Table 1, 240 W block, column C, rows HR 5 and HR 10",
+        "quote": "HR 5 | 170 ± 12 ; HR 10 | 177 ± 12"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "RPE (Borg 6-20) at the 5th and 10th minutes of every bout (Table 1, RPE rows, all protocols and both powers); the RPE-HR and RPE-lactate regressions of Results are the authors' own fits and are not entered",
+      "missing": {
+        "kind": "marker",
+        "name": "rpe"
+      }
+    },
+    {
+      "what": "the S10 and S20 alternated-intensity bouts at 160 W and 240 W (Table 1, columns S10 and S20: HR, lactate and RPE at the 5th and 10th minutes): 10 s or 20 s alternation between 120 and 200 W (160 W block) or 200 and 280 W (240 W block), which the model's single activity level cannot express; the same average power would give the model the continuous arm's inputs",
+      "missing": {
+        "kind": "input",
+        "name": "intermittent_intensity"
+      }
+    },
+    {
+      "what": "blood lactate at rest before each bout (Methods, Protocol: 'at rest'); no resting value is printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}
