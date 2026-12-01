@@ -105,7 +105,8 @@
             "polyunsaturated": 5.4
           },
           "fat_source": "margarine spread",
-          "food": "Golden Grahams, plain bagel, margarine, eggs, nonfat milk"
+          "food": "Golden Grahams, plain bagel, margarine, eggs, nonfat milk",
+          "form": "solid"
         }
       ],
       "assumed": [
@@ -133,7 +134,8 @@
             "polyunsaturated": 5.1
           },
           "fat_source": "margarine spread",
-          "food": "All-Bran Buds, Rice Chex, plain bagel, margarine, eggs, nonfat milk, raisins"
+          "food": "All-Bran Buds, Rice Chex, plain bagel, margarine, eggs, nonfat milk, raisins",
+          "form": "solid"
         }
       ],
       "assumed": [
