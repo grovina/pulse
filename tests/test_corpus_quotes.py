@@ -156,3 +156,10 @@ def test_the_command_line_takes_the_paper(root, capsys, stub_rollouts, monkeypat
     paper = _paper(root, [f["location"]["quote"] for f in data["findings"]])
     assert main([str(_put(root, data, "findings")), "--paper", str(paper)]) == 0
     assert "each quote is in the paper" in capsys.readouterr().out
+
+
+def test_cells_split_by_a_break_on_one_line_do_not_run_together():
+    # zinoubi-2017's Table 1 prints a row's cells on one line separated by <break/>.
+    paper = paper_text("<td>142 ± 17<break/>4.6 ± 1.4</td>")
+    assert "142 +/- 17 4.6 +/- 1.4" in paper
+    assert "174.6" not in paper

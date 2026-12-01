@@ -35,7 +35,7 @@ FOUND, NUMBERS, MISSING = "found", "numbers", "missing"
 
 _NEAR = 400  # characters either side of a quote's first number that must hold its others
 _NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?")
-_CELL_END = re.compile(r"</(td|th|tr|p|title|caption|label)>")
+_CELL_END = re.compile(r"</(td|th|tr|p|title|caption|label)>|<break\s*/>")  # a <break/> separates cells printed on one line
 _TAG = re.compile(r"<[^>]+>")
 _TYPOGRAPHY = (
     ("−", "-"), ("–", "-"), ("—", "-"), ("‐", "-"), ("‑", "-"),
