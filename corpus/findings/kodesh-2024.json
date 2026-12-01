@@ -1,0 +1,181 @@
+{
+  "paper": "kodesh-2024",
+  "citation": {
+    "authors": "Kodesh E, Law P, Haddad F, Stehli A, Falk B, Radom-Aizik S",
+    "title": "Leukocytes and lactate responses to cycling and running at the same target heart rate",
+    "journal": "European Journal of Sport Science",
+    "year": 2024,
+    "doi": "10.1002/ejsc.12072",
+    "pmcid": "PMC11235833"
+  },
+  "population": {
+    "n": 13,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.2,
+      "sd": 3.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Thirteen healthy young male adults, habitually active (hiking, basketball, strength training) but none cyclists or runners; excluded: competitive athletes, obesity, age over 35, chronic disease or medication (Methods, Participants). Age 23.2 +/- 3.5 y and BMI 25.5 +/- 0.7 kg/m2 are printed in the Participants paragraph with no SD or SEM label there. Age is entered as mean 23.2, sd 3.5 (it only shapes the virtual people, no finding is scored against it; an SEM of 3.5 would mean an SD of about 12.6 y, which the exclusion of men over 35 rules out, and every other mean +/- in the paper is labelled SD). BMI is not entered: 0.7 is far too small for an SD (body mass SD 9.1 kg, height SD 6.9 cm) and looks like an SEM, so its label is unknown (bmi null). Body mass 78.3 +/- 9.1 kg (same paragraph, unlabelled) not entered. 'Healthy' rests on the printed screening (no disease, medication or chronic condition) and the paper's own word 'healthy' in its first sentence of Participants: quote 'Thirteen healthy young male adults'. VO2max is left out: the paper prints peak VO2 for each test (cycle 44.2 +/- 8.2, treadmill 52.0 +/- 8.0 ml/kg/min), two maximal tests on the same people and no single group value, so no vo2max key."
+  },
+  "protocols": [
+    {
+      "name": "cycle_30min",
+      "description": "Cycle ergometer, 30 min constant submaximal exercise at 70% HRR (Karvonen target HR, Methods; HR clamped, Results). Blood before the bout (minute 0) and immediately after it, read in the bout's last minute (minute 29, the window of the findings). Fasted: the paper says the participants 'arrive in a fasted state' (Methods, Constant submaximal exercise) with no hours and no meal, so no meal. Visit clock time not stated: start_hour 8.0 and a 10 h fast are assumed. Intensity: the bout's measured VO2 from Table 1, 'Submaximal exercise VO2 (ml/kg/min)', is the mean over the 10-15 and 25-30 min samples of a subgroup of n = 5, not the whole group; level = (VO2 - 3.7) / 31.7 applied to the whole 30-min bout. CE: VO2 29.34 ml/kg/min, level = (29.34 - 3.7) / 31.7 = 0.8088. Duration 30 min: the arm is minutes 0 to 29 and the bout covers all of it.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "activity": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 30,
+            "level": 0.8088
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "activity"
+      ]
+    },
+    {
+      "name": "treadmill_30min",
+      "description": "Treadmill running, 30 min constant submaximal exercise at 70% HRR (the same Karvonen target HR as the cycle bout, HRmax from the treadmill test; Methods). Blood before the bout (minute 0) and immediately after it, read in the bout's last minute (minute 29). Fasted: the paper says the participants 'arrive in a fasted state' (Methods, Constant submaximal exercise) with no hours and no meal, so no meal. Visit clock time not stated: start_hour 8.0 and a 10 h fast are assumed. Intensity: the bout's measured VO2 from Table 1, 'Submaximal exercise VO2 (ml/kg/min)', is the mean over the 10-15 and 25-30 min samples of a subgroup of n = 5, not the whole group; level = (VO2 - 3.7) / 31.7 applied to the whole 30-min bout. TM: VO2 34.18 ml/kg/min, level = (34.18 - 3.7) / 31.7 = 0.9615, below the 1.0 extrapolation line. Duration 30 min as above.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "activity": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 30,
+            "level": 0.9615
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "lactate_change_cycle_30min",
+      "description": "Blood lactate change over the 30-min cycle bout, post minus pre (plasma lactate, YSI 2300), mean and SD. The paper prints the change in the text and the post-pre sampling in Methods (before and immediately after); the SD label comes from the Figure 2 caption, which carries the delta panel. n = 13 is the paper's participant count; the per-measure n is not printed (the mixed model's F(1,11) suggests 12). Pre = minute 0, post = the bout's last minute.",
+      "marker": "lactate",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "cycle_30min"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 4.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.7,
+        "n": 13
+      },
+      "location": {
+        "where": "Results, paragraph on lactate (Figure 2 caption: 'Lactate concentration (Mean ± SD)')",
+        "quote": "following CE (4.4 ± 1.7 mmol/L)"
+      }
+    },
+    {
+      "id": "lactate_change_treadmill_30min",
+      "description": "Blood lactate change over the 30-min treadmill bout, post minus pre (plasma lactate, YSI 2300), mean and SD. Same reasoning as the cycle finding: SD label from the Figure 2 caption; n = 13 as printed for the study, per-measure n not printed. Pre = minute 0, post = the bout's last minute.",
+      "marker": "lactate",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "treadmill_30min"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Results, paragraph on lactate (Figure 2 caption: 'Lactate concentration (Mean ± SD)')",
+        "quote": "than following TM (1.4 ± 1.0 mmol/L"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Post-exercise lactate levels, CE 6.2 ± 0.3 and TM 2.9 ± 0.3 mmol/L (Abstract); the Results print only the change, the pre and post levels are in Figure 2 only, and the Abstract's ± carries no SD or SEM label",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Heart rate during the 30-min bout, CE 156.7 ± 1.0 and TM 159.3 ± 1.6 bpm (Table 1; the Abstract prints 156.7 ± 1.1 for CE): the table does not say which of the six 10-s samples (every 5 min, Methods) it averages, and the time course is in Figure 1 only",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Resting heart rate, the lowest of the two prior laboratory visits, 57.9 ± 5.8 bpm (Results): a selected minimum rather than a rest sample, and the ± is not labelled",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Peak VO2 and peak HR in the two ramp tests to exhaustion (Table 1: cycle 44.2 ± 8.2 ml/kg/min and 187 ± 10.7 bpm; treadmill 52.0 ± 8.0 ml/kg/min and 199 ± 10.6 bpm)",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_to_exhaustion_ramp"
+      }
+    },
+    {
+      "what": "Rating of perceived exertion every 5 min over the 30-min bouts (Results: 12.8 ± 0.4 CE vs 11.6 ± 0.3 TM, ± not labelled; Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "rpe"
+      }
+    },
+    {
+      "what": "Leukocyte, neutrophil, monocyte and lymphocyte counts before and immediately after each bout (Results, Figure 3; the text gives F statistics only)",
+      "missing": {
+        "kind": "marker",
+        "name": "leukocytes"
+      }
+    },
+    {
+      "what": "Plasma IL-6 change after each bout, 21.1 ± 18.3% running and 16.0 ± 17.1% cycling (Results, Figure 4; percent changes, the levels are in Figure 4 only)",
+      "missing": {
+        "kind": "marker",
+        "name": "interleukin_6"
+      }
+    }
+  ]
+}
