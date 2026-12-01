@@ -136,9 +136,10 @@ def _item_nll_of(
     trajs: Sequence[torch.Tensor],
     codes: torch.Tensor,
     n_draws: int,
+    huber_z: float = 0.0,
 ) -> torch.Tensor:
     z2, _pred, _z = _score_arm_trajs(spec, trajs, codes, n_draws)
-    return statistic_nll(z2, _sigma(spec, n_draws))
+    return statistic_nll(z2, _sigma(spec, n_draws), huber_z)
 
 
 def _rule_hinge_of(
@@ -329,6 +330,7 @@ def accumulate_evidence_step(
     fed_day_minutes: int = FED_DAY_MINUTES,
     pad_ratio: float = PAD_RATIO,
     max_row_minutes: int = MAX_ROW_MINUTES,
+    huber_z: float = 0.0,
 ) -> StepReport:
     """Backward the weighted sum of ``terms`` into the shared gradient buffers.
 
@@ -377,7 +379,7 @@ def accumulate_evidence_step(
             if isinstance(u.term.unit, PhysiologyRule):
                 nll = _rule_hinge_of(u.term.unit, u_trajs, n, device)
             else:
-                nll = _item_nll_of(u.term.unit, u_trajs, u.codes[0], n)
+                nll = _item_nll_of(u.term.unit, u_trajs, u.codes[0], n, huber_z)
             report.nll[u.index] = float(nll.detach())
             loss = loss + float(u.term.weight) * nll
         report.rollout_s += time.process_time() - t0

@@ -663,8 +663,20 @@ losses, not the model, explain a good part of iter 128's "families worse".
   36 steps with batch 16 and anchor 1, which moved items less (0.08 on both seeds); the combination
   (eps, anchor, a bounded per-item loss) is untried, and a run on it should be judged on 2 or more
   scoring seeds and on paired item movement, not on one 4-draw median.
-- Not tested: a bounded per-item loss in the trainer (Huber or clipped z on the evidence NLL), which
-  the linearisation favours (the validation scorer's draws: measured, see "The guard's draws").
+- Recipe grid (2026-12-01, free, local; lab scratchpad `rc/`): 30 steps (batch 4, lr 0.001, eps 0.03)
+  from iter 120, every arm scored at 64 draws on seeds 0 and 1, paired, trained-side items only. No
+  arm holds. Anchor 1 (`a1`): trained 0.597/0.610 to 0.616/0.611, validation 0.665/0.699 to
+  0.753/0.640, late insulin -0.49/-0.46 to -0.57/-0.54, clamp +0.058, fasting +0.033, validation
+  exercise +0.268. Anchor 4 (`a4`): trained 0.606/0.605, validation 0.683/0.641, late insulin
+  -0.53/-0.50, clamp +0.036, validation exercise +0.164. `--evidence-huber 3` (new, a Huber loss on
+  each item's z, off by default, recorded) changes neither by more than 0.005 anywhere (`a1h`,
+  `a4h`), so the drift is not a few far items. With `--solid-lag`, against iter 120 with the lag
+  frozen (trained 0.767/0.756, late insulin +0.85): anchor 1/4, with or without Huber, recover only
+  0.01 to 0.015 of the trained median, late insulin falls to +0.54 to +0.68 (the lag overshoots
+  late insulin from too low to too high), validation exercise +0.14 to +0.30. Common to every arm:
+  held-out exercise (VCO2 +0.19 to +0.21, glucose +0.11 to +0.25) gets worse while trained exercise
+  improves (HR -0.06 to -0.37, RQ -0.19 to -0.24), so the steps fit the training exercise papers in
+  a way the validation exercise papers reject; no recipe tried here is a reason to pay for a refit.
 
 
 How far to trust the scorer (2026-11-29, free, local, trained-side items only: the 1,364 training

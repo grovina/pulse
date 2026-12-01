@@ -471,14 +471,24 @@ def population_correlation(x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     return _safe_corr_torch(x, y)
 
 
-def statistic_nll(z2: torch.Tensor, sigma: float) -> torch.Tensor:
+def statistic_nll(z2: torch.Tensor, sigma: float, huber_z: float = 0.0) -> torch.Tensor:
     """Gaussian negative log-likelihood whose quadratic term is ``z2``.
 
     Mean statistics pass the debiased ``score_batch_statistic`` loss and the
     SEM of the mean. Spread and correlation pass their own squared residual
     and the published standard error. The log term is constant in the model.
+
+    ``huber_z`` > 0 (``--evidence-huber``) bounds the pull of an item far from its target: the
+    quadratic ``0.5 z^2`` holds for ``|z| <= huber_z`` and is linear beyond it, so the gradient's
+    size stops growing with ``|z|`` (it is ``huber_z`` times the unit direction). 0 is the plain
+    Gaussian NLL, bit for bit.
     """
     var = float(sigma) * float(sigma)
+    if huber_z > 0.0:
+        z = torch.sqrt(z2 + 1e-12)
+        c = float(huber_z)
+        quad = torch.where(z <= c, 0.5 * z2, c * z - 0.5 * c * c)
+        return quad + 0.5 * math.log(2.0 * math.pi * var)
     return 0.5 * z2 + 0.5 * math.log(2.0 * math.pi * var)
 
 

@@ -664,6 +664,7 @@ def train(
     solid_lag: bool = False,
     anchor_strength: float = 0.0,
     adam_eps: float = 1e-8,
+    evidence_huber: float = 0.0,
 ):
     _set_runtime(seed, deterministic=deterministic, torch_threads=torch_threads)
     set_fitness_from_vo2max(fitness_from_vo2max)
@@ -1075,6 +1076,7 @@ def train(
                     ]
                     step_report = accumulate_evidence_step(
                         model, ctx, [*item_terms, *rule_terms], rng=rng, device=device,
+                        huber_z=evidence_huber,
                     )
                     n_split = len(item_terms)
                     evidence_sum += sum(step_report.nll[:n_split])
@@ -1443,6 +1445,7 @@ def train(
         **solid_lag_record(),
         "anchor_strength": float(anchor_strength),
         "adam_eps": float(adam_eps),
+        "evidence_huber": float(evidence_huber),
         # None = every parameter trained; else the fnmatch patterns that chose the trained ones.
         "train_only": list(train_only_patterns) if train_only_patterns else None,
         "train_only_lr": train_only_lr or None,
@@ -2336,6 +2339,17 @@ def build_arg_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--evidence-huber",
+        dest="evidence_huber",
+        type=float,
+        default=0.0,
+        help=(
+            "Bound on an evidence item's pull: 0.5 z^2 up to |z| = this, linear beyond (a Huber loss on "
+            "z), so the few items far from their target stop dominating the gradient. 0 is off (the "
+            "default, the plain Gaussian NLL). Rules are unchanged. Recorded in the checkpoint."
+        ),
+    )
+    parser.add_argument(
         "--adam-eps",
         dest="adam_eps",
         type=float,
@@ -2923,6 +2937,7 @@ def main():
         solid_lag=args.solid_lag,
         anchor_strength=args.anchor_strength,
         adam_eps=args.adam_eps,
+        evidence_huber=args.evidence_huber,
     )
 
     if exit_code != 0:
