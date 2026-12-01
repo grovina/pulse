@@ -1,0 +1,68 @@
+{
+  "paper": "carinocervantes-2026",
+  "citation": {
+    "authors": "Cariño-Cervantes YY, Guevara-Cruz M, Medina-Campos ON, Pedraza-Chaverri J, Castillo-Martínez L, Ramírez V, Montaño-Benavidez S, Martagón AJ, Almeda-Valdes P, Cisneros-Zevallos L, Aguilar-Salinas CA, Delgadillo-Puga C",
+    "title": "Pilot Trial of Vachellia farnesiana Pod Polyphenol Extract: Feasibility, Acute Postprandial Glycemic Response, and Incretin Hormone Modulation in Healthy Adults",
+    "journal": "Current Developments in Nutrition",
+    "year": 2026,
+    "doi": "10.1016/j.cdnut.2026.107670",
+    "pmid": "42005782",
+    "pmcid": "PMC13089003"
+  },
+  "reported": [
+    {
+      "what": "glucose AUC after the 75 g OGTT, water control vs VF extract, n=30 per arm, mean ± SEM, printed as mg/dL × 120 min",
+      "location": {
+        "where": "Table 4, row 'Glucose AUC'",
+        "quote": "Glucose AUC (mg/dL × 120 min) | 216 ± 6.58 | 201 ± 6.46 | 0.117"
+      }
+    },
+    {
+      "what": "glucose iAUC after the 75 g OGTT, control vs VF extract, n=30 per arm, mean ± SEM, printed as mg/min/dL",
+      "location": {
+        "where": "Table 4, row 'Glucose iAUC'",
+        "quote": "Glucose iAUC (mg/min/dL) | 46.1 ± 6.43 | 29.5 ± 6.31 | 0.080"
+      }
+    },
+    {
+      "what": "insulin AUC after the 75 g OGTT, control vs VF extract, n=30 per arm, mean ± SEM; the control value is printed as '10.6.4' and the unit as mg/dL × 120 min",
+      "location": {
+        "where": "Table 4, row 'insulin AUC'",
+        "quote": "insulin AUC (mg/dL × 120 min) | 10.6.4 ± 7.86 | 88.8 ± 7.71 | 0.128"
+      }
+    },
+    {
+      "what": "insulin iAUC after the 75 g OGTT, control vs VF extract, n=30 per arm, mean ± SEM, printed as mg/min/dL",
+      "location": {
+        "where": "Table 4, row 'insulin iAUC'",
+        "quote": "insulin iAUC (mg/min/dL) | 92.5 ± 7.93 | 75.3 ± 7.79 | 0.139"
+      }
+    },
+    {
+      "what": "GLP-1 AUC after the 75 g OGTT, control vs VF extract, n=10 per arm, mean ± SEM; Methods and Figure 2E say the assay reads active GLP-1",
+      "location": {
+        "where": "Table 4, row 'GLP-1 AUC'",
+        "quote": "GLP-1 AUC (pg/mL × 120 min) | 36.9 ± 9.15 | 52.3 ± 8.51 | 0.288"
+      }
+    },
+    {
+      "what": "total GIP AUC after the 75 g OGTT, control vs VF extract, n=10 per arm, mean ± SEM, printed as pg/mL × 120 min; samples at 0, 60 and 120 min",
+      "location": {
+        "where": "Table 4, row 'Total GIP AUC'",
+        "quote": "Total GIP AUC (pg/mL × 120 min) | 200 ± 47.1 | 334 ± 43.8 | 0.085"
+      }
+    },
+    {
+      "what": "fasting glucose at baseline, control vs VF extract, n=30 per arm, mean ± SD or SEM (the paper labels it both ways)",
+      "location": {
+        "where": "Table 2, row 'Fasting glucose'",
+        "quote": "Fasting glucose (mg/dL) | 90.9 ± 7.5 | 87.9 ± 7.2"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_implausible"
+  },
+  "detail": "Every area in Table 4 is printed in a unit (mg/dL × 120 min, mg/min/dL, pg/mL × 120 min) that the paper's own numbers contradict: a glucose AUC of 216 mg/dL × 120 min is a mean of 1.8 mg/dL over the test, while Table 2 prints a fasting glucose near 90 mg/dL, so the printed unit cannot be used and the correct one is not printed; the fasting glucose of Table 2 is also labelled both SEM (Table 2 footnote) and SD (Methods), and the table's own numbers do not settle which, so it cannot be entered either."
+}

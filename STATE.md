@@ -21,7 +21,7 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 | Coupling priors | 32 |
 | Papers | 213, of which 35 are sealed |
 | Held-out items | 5 |
-| Corpus files | 160 papers as findings, 76 as refusals, 6 queued to be read |
+| Corpus files | 160 papers as findings, 77 as refusals, 5 queued to be read |
 | Queue | 23 (15 integrated, 7 blocked, 1 backlog, 0 ready) in the older Python queue |
 
 ## The model
