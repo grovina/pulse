@@ -1,0 +1,114 @@
+{
+  "paper": "olthof-2011",
+  "citation": {
+    "authors": "Olthof MR, van Dijk AE, Deacon CF, Heine RJ, van Dam RM",
+    "title": "Acute effects of decaffeinated coffee and the major coffee components chlorogenic acid and trigonelline on incretin hormones",
+    "journal": "Nutrition & Metabolism",
+    "year": 2011,
+    "doi": "10.1186/1743-7075-8-10",
+    "pmid": "21299855",
+    "pmcid": "PMC3042906"
+  },
+  "population": {
+    "n": 15,
+    "sex": "male",
+    "age_years": null,
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 25.0,
+      "max": 35.0
+    },
+    "status": "unselected",
+    "description": "Fifteen male, healthy, non-smoking, overweight coffee consumers (Methods: 'body mass index 25.0-35.0 kg/m2'). Only the enrolment range of BMI is printed here, so it is used as min and max with no mean; no age is printed. Status is unselected: the paper calls the men healthy, but no test screened their glucose tolerance (the OGTT is the test under study). Placebo GIP has n = 14 (Table 1 footnote)."
+  },
+  "protocols": [
+    {
+      "name": "placebo_ogtt",
+      "description": "Placebo: 1 g mannitol in 270 mL water at arm minute 0, 30 min before a 75 g OGTT (the 75 g load at minute 30, the paper's OGTT start); samples at arm minutes 0 and 30 (before the OGTT), then 45, 60, 90, 120 and 150 (15, 30, 60, 90, 120 min after the OGTT start). Overnight fast. The 1 g mannitol is a polyol with no printed available carbohydrate, so it is not written as a meal (1 g in 75 g is 1.3%; the guide has no polyol rule, cf. respondek-2014 polyol_carbohydrate_count).",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_gip_auc",
+      "description": "Total GIP area under the curve (the methods and text call the assay 'total GIP'), placebo arm, during the OGTT (Table 1 GIP column, 'Area under the curve ... pmol/L x 120 min'), trapezoid over the six samples at OGTT minutes 0, 15, 30, 60, 90 and 120 (arm minutes 30 to 150). The paper does not list which samples the area spans; the printed unit '120 min' fits only 0 to 120 (with the -30 min sample it would be 150 min), so the two pre-load samples are not in it. It says 'area under the curve' with the trapezoidal method and no subtraction of a baseline, so it is the total area. Mean and SE over 14 men (one value missing at the 15 min sample)",
+      "marker": "gip",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "placebo_ogtt"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 6984.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 566.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, GIP column, Placebo row (caption: 'mean ± SE'; footnote **: 'n = 14')",
+        "quote": "Placebo | 6984 ± 566"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Decaffeinated coffee arm (12 g decaffeinated coffee in 270 mL water 30 min before the OGTT): Table 1 coffee row (total GLP-1, intact GLP-1, GIP areas), Figure 1, and the text's decaffeinated coffee minus placebo total GLP-1 at 30 min (2.7 pmol/L, 95% CI 0.2 to 5.3, p = 0.03)",
+      "missing": {
+        "kind": "input",
+        "name": "coffee_beverage"
+      }
+    },
+    {
+      "what": "Chlorogenic acid (1 g) and trigonelline (500 mg) arms, isolated compounds dissolved in 270 mL water, doses the model has no input for: Table 1 rows (total GLP-1, intact GLP-1, GIP areas) and Figure 1",
+      "missing": {
+        "kind": "input",
+        "name": "drug"
+      }
+    },
+    {
+      "what": "Placebo total GLP-1 area under the curve (Table 1: 1720 ± 180 pmol/L x 120 min, n = 15): an absolute GLP-1 area is assay-dependent, GLP-1 is entered only as a ratio to the same arm's baseline, and no baseline value or area is printed (the baseline is in Figure 1A only)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Placebo intact GLP-1 area under the curve (Table 1: 83 ± 33 pmol/L x 120 min; footnote: intact values near the limit of detection reported as zero)",
+      "missing": {
+        "kind": "marker",
+        "name": "active_glp1"
+      }
+    },
+    {
+      "what": "Placebo total GIP, total GLP-1 and intact GLP-1 at each sampling time (Figure 1A to C; no per-time values are printed in the text or tables)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}
