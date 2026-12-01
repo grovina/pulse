@@ -1,0 +1,203 @@
+{
+  "paper": "watanabe-2021",
+  "citation": {
+    "authors": "Watanabe H, Takahara M, Katakami N, Kanamoto T, Nakata K, Shimomura I",
+    "title": "Acute effects of whole body vibration exercise on post-load glucose metabolism in healthy men: a pilot randomized crossover trial",
+    "journal": "Endocrine",
+    "year": 2021,
+    "doi": "10.1007/s12020-021-02893-w",
+    "pmid": "34599693",
+    "pmcid": "PMC8487236"
+  },
+  "population": {
+    "n": 18,
+    "sex": "male",
+    "age_years": {
+      "mean": 34.0,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.0,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eighteen healthy male volunteers aged 20 to 59 (Methods, Study participants; enrolment range, so min and max left null), with a history of diabetes or glucose intolerance excluded. Results: 'median and mean age of 33 (31-36) and 34 +/- 5 years, and median and mean body mass index levels of 21 (19-23) and 22 +/- 5 kg/m2'; the means and SDs are used. Crossover trial; only the OGTT-alone (control) intervention is entered, and its values are between-person means over all 18."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_alone",
+      "description": "Control day, no exercise: 75 g oral glucose (Methods: '75-g oral glucose tolerance test') after an overnight fast, the OGTT started at approximately 10:00 (approximate, so start_hour 10.0 is assumed) (Methods: 'OGTTs were started at approximately10:00 AM after an overnight fast'). Hormone samples (Methods: 'at the corresponding time points in the OGTT-alone intervention') are taken at minute 60 of the OGTT: in the OGTT -> WBVE arm the 20-min vibration started 30 min after the glucose and the sample was taken 10 min after the end of it (the paper says only '10 min after WBVE'), so 30 + 20 + 10 = 60 min, and the control's corresponding time point is taken as minute 60. Arm ends after that sample.",
+      "duration_min": 61,
+      "start_hour": 10.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted_morning",
+      "description": "Fasting sample of the OGTT-alone control day (Results: serum insulin at 0 min, the draw before the glucose), entered as a short fasted morning: 30 min from approximately 10:00 (Methods: 'OGTTs were started at approximately10:00 AM after an overnight fast') after an overnight fast of unstated length (10 h assumed). No meal.",
+      "duration_min": 30,
+      "start_hour": 10.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_alone_epinephrine_60min",
+      "description": "Plasma adrenaline (epinephrine) at minute 60 of the 75 g OGTT, OGTT-alone control, mean +/- SD of 18 men",
+      "marker": "epinephrine",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_alone"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 25.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.0,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, 'During OGTT' block, row 'Adrenaline (pg/mL)', first column (OGTT-alone intervention; the OGTT -> WBVE column is the vibration arm). Table gives median [IQR], mean +/- SD; mean used.",
+        "quote": "Adrenaline (pg/mL) | 23 [18, 33], 25 ± 11"
+      }
+    },
+    {
+      "id": "ogtt_alone_cortisol_60min",
+      "description": "Plasma cortisol at minute 60 of the 75 g OGTT, OGTT-alone control, mean +/- SD of 18 men (Methods: 'Plasma cortisol, growth hormone (GH), noradrenaline and adrenaline levels were measured...')",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_alone"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 6.9,
+      "unit": "μg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.6,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, 'During OGTT' block, row 'Cortisol (μg/dL)', first column (OGTT-alone intervention). Table gives median [IQR], mean +/- SD; mean used.",
+        "quote": "Cortisol (μg/dL) | 7.4 [4.6, 9.2], 6.9 ± 2.6"
+      }
+    },
+    {
+      "id": "ogtt_alone_insulin_0min",
+      "description": "Serum insulin at 0 min of the OGTT (fasting, before the glucose), OGTT-alone control, mean +/- SD of 18 men",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 4.1,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.2,
+        "n": 18
+      },
+      "location": {
+        "where": "Results, paragraph on Figure 2B: serum insulin at 0 min, the second pair (OGTT-alone; the first pair, 5.3 ± 3.3, is the WBVE → OGTT intervention, stated to be higher). Median [IQR], mean ± SD; mean used.",
+        "quote": "3.7 [2.6–4.9], 4.1 ± 2.2 μU/mL"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "adrenaline and cortisol before the load, OGTT-alone control column (Table 1, 'Before OGTT' block): the control sample is the 'corresponding time point' to 10 min after the WBVE -> OGTT vibration, and that interval was set at random per person (10 to 60 min, median 35), so no single minute is printed for the control",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "noradrenaline (norepinephrine) before the load and at minute 60, OGTT-alone control (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "norepinephrine"
+      }
+    },
+    {
+      "what": "growth hormone before the load and at minute 60, OGTT-alone control (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "growth_hormone"
+      }
+    },
+    {
+      "what": "plasma glucose at 0 to 120 min, OGTT-alone control (Figure 2A; only the 15-min pair is in the text)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "plasma glucose at 15 min, OGTT-alone control (Results, '111 [102-122], 111 +/- 14 mg/dL vs 122 [111-134], 124 +/- 19 mg/dL'): the sentence says the WBVE -> OGTT arm was higher, but the printed order gives it as the lower value, so the control's value is not identifiable from the text",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "serum insulin at 15 to 120 min, OGTT-alone control (Figure 2B only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "plasma glucagon at 0 and 60 min, OGTT-alone control (Results, '19.3 [15.3-27.0], 23.7 +/- 16.3 pg/mL' and '6.9 [5.1-10.6], 10.4 +/- 11.5 pg/mL'): the printed order contradicts the stated direction of each difference, so the control's value is not identifiable from the text",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "plasma glucagon at other times, OGTT-alone control (Figure 2C only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "all values of the two whole-body vibration arms (WBVE -> OGTT, OGTT -> WBVE; Table 1 and Results): a 20-min vibration squat bout with no oxygen uptake or intensity the format reads",
+      "missing": {
+        "kind": "input",
+        "name": "whole_body_vibration"
+      }
+    }
+  ]
+}
