@@ -193,6 +193,18 @@
         "2026-12-01"
       ],
       "hits": 59
+    },
+    {
+      "name": "plasma epinephrine during exercise, fasting and meals",
+      "status": "active",
+      "why": "On pulse's trained side epinephrine is one of the worst-fit markers on very few papers (median |z| 0.84 over 8 items from 3 papers). Needs healthy adults with plasma epinephrine (ideally also norepinephrine, glucose, lactate, free fatty acids, heart rate) printed in tables or text with labelled uncertainty and n at stated minutes, in steady exercise at a stated intensity (measured VO2, percent of VO2max or watts with body mass), prolonged fasting, or after a meal of stated composition; not ramps to exhaustion, hypoglycaemic clamps without a control, drug arms without a placebo or control, patients only, figure-only curves. The suggested query was used unchanged (46 hits, narrow but not far too narrow; most were figure-only or exhaustion tests).",
+      "query": "(epinephrine[Title/Abstract] OR adrenaline[Title/Abstract] OR catecholamines[Title/Abstract]) AND (exercise[Title/Abstract] OR cycling[Title/Abstract] OR fasting[Title/Abstract] OR meal[Title/Abstract]) AND healthy[Title/Abstract] AND humans[MeSH Terms] AND \"open access\"[filter]",
+      "screened": 46,
+      "queued": 3,
+      "batches": [
+        "2026-12-01"
+      ],
+      "hits": 46
     }
   ]
 }

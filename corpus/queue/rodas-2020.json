@@ -1,0 +1,30 @@
+{
+ "paper": "rodas-2020",
+ "citation": "Rodas L, et al. Caffeine supplementation induces higher IL-6 and IL-10 plasma levels in response to a treadmill exercise test. J Int Soc Sports Nutr 2020.",
+ "doi": "10.1186/s12970-020-00375-4",
+ "pmid": "32907591",
+ "pmcid": "PMC7487741",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "protocol": "Placebo arm of a cross-over; treadmill 60 min at 70% VO2max (group VO2max 54.2 mL/kg/min printed); blood before exercise, immediately after, and 2 h after",
+ "protocol_kinds": [
+  "other"
+ ],
+ "population": "n=13 healthy well-trained recreational men, age 36.1 y, weight 75.6 kg, BMI 24.1",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "adrenaline",
+   "where": "Results text (post-exercise, both arms)",
+   "form": "text"
+  },
+  {
+   "marker": "heart rate",
+   "where": "Results text (mean and maximum HR)",
+   "form": "text"
+  }
+ ],
+ "uncertainty": "unlabelled",
+ "figure_only": false,
+ "note": "Steady 70% VO2max run with a measured VO2max, which the exercise rule can convert. Adrenaline is a single post-exercise value per arm in the text (placebo 134 pg/mL); pre-exercise and recovery values are in a figure, and the label of the +/- after the adrenaline pair must be checked. Thin; may end as a refusal."
+}

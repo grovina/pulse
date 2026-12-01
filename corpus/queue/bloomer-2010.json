@@ -1,0 +1,35 @@
+{
+ "paper": "bloomer-2010",
+ "citation": "Bloomer RJ, et al. Effect of oral intake of capsaicinoid beadlets on catecholamine secretion and blood markers of lipolysis in healthy adults: a randomized, placebo controlled, double-blind, cross-over study. Lipids Health Dis 2010.",
+ "doi": "10.1186/1476-511X-9-72",
+ "pmid": "20633266",
+ "pmcid": "PMC2912905",
+ "licence": "CC BY 2.0",
+ "licence_url": "http://creativecommons.org/licenses/by/2.0",
+ "protocol": "Fasted; placebo capsule (cellulose) arm of a cross-over; 30 min of cycling-type exercise at 65% of maximal heart rate reserve (no VO2 printed) 2 h after the capsule; blood at pre (after 30 min rest), 2 h, 2.5 h (1 min after exercise) and 4 h (90 min after)",
+ "protocol_kinds": [
+  "other"
+ ],
+ "population": "n=20 (10 men, 10 women) healthy exercise-trained young adults, age 25.5 and 23.9 y, BMI 25.2 and 21.7",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "epinephrine, norepinephrine",
+   "where": "Table 3 (pre, 2 h, 2.5 h, 4 h, placebo arm)",
+   "form": "table"
+  },
+  {
+   "marker": "free fatty acids, glycerol",
+   "where": "Table 4",
+   "form": "table"
+  },
+  {
+   "marker": "heart rate",
+   "where": "Table 2",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Use the placebo arm only; a table of resting epinephrine and norepinephrine in a fasted morning with a rise after exercise and recovery. The bout is set by heart-rate reserve, which the exercise rule cannot convert, so the bout may have to be left out and only the resting 0-120 min and the 4 h value used. Subject table is mean +/- SEM, hormone tables SD. Units pg/mL."
+}
