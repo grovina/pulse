@@ -1,0 +1,233 @@
+{
+  "paper": "koopman-2018",
+  "citation": {
+    "authors": "Koopman ADM, Rutters F, Rauh SP, et al.",
+    "title": "Incretin responses to oral glucose and mixed meal tests and changes in fasting glucose levels during 7 years of follow-up: The Hoorn Meal Study",
+    "journal": "PLoS ONE",
+    "year": 2018,
+    "doi": "10.1371/journal.pone.0191114",
+    "pmid": "29324870",
+    "pmcid": "PMC5764355"
+  },
+  "population": {
+    "n": 121,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 54.1,
+      "sd": 6.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.7,
+      "sd": 3.7,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "121 non-diabetic adults of the population-based Hoorn Meal Study (Table 1, n = 121; 50.4% female; Methods: enrolled at 40-65 years, so min and max are null). Five participants with T2DM at baseline were excluded, and 14 recruited T2DM patients were not in the analysed group; glucose tolerance was not screened as an entry criterion (intermediate hyperglycaemia is present in the cohort), so unselected. Age 54.1 +/- 6.6 y and BMI 26.7 +/- 3.7 kg/m2 are Table 1's values; the abstract gives age 61.0 +/- 6.7 y, which is not Table 1's baseline value (Table 1 is titled baseline; 54.1 + 7.0 years of follow-up is 61.1, so the abstract is probably the follow-up age, which the paper does not say), and Table 1 is used. The Results text gives different baseline means for 'the 121' (fasting glucose 5.5, 2 h glucose 5.2, BMI 26.9) than Table 1 (5.4, 5.0, 26.7); Table 1 is used. Antihypertensive (7%) and lipid-lowering (16%) medication were not excluded and have no model input."
+  },
+  "protocols": [
+    {
+      "name": "fasting",
+      "description": "Baseline fasting plasma glucose after an overnight fast (Methods: 'after an overnight fast'), a 30-min fasted run-in from 08:00 ending at the sample (clock hour, run-in length and the 10 h fast, which is not printed in hours, are assumed)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt",
+      "description": "75 g oral glucose load (Methods: '75g-OGTT') after an overnight fast (Methods: baseline OGTT and MMT 'after an overnight fast'); the 2 h sample at minute 120; 10 h fast and 08:00 start assumed",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "seated_rest",
+      "description": "Baseline seated blood pressure (Methods, Other measures: sitting pressure, average of two readings on the right arm); time of day, fed state and rest length are not printed, so no meal, norm_center start and a 30-min seated run-in ending at minute 30 are assumed",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "init": "norm_center",
+      "meals": [],
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_baseline",
+      "description": "Fasting plasma glucose at baseline, mean and SD, all 121 participants",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 121
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/l)' (footnote: values are mean +/- SD)",
+        "quote": "Fasting glucose (mmol/l) | 5.4 ± 0.4"
+      }
+    },
+    {
+      "id": "ogtt_glucose_2h",
+      "description": "Plasma glucose at 120 min of the 75 g OGTT at baseline, mean and SD, all 121 participants",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 5.0,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.3,
+        "n": 121
+      },
+      "location": {
+        "where": "Table 1, row '2h glucose OGTT (mmol/l)' (footnote: values are mean +/- SD)",
+        "quote": "2h glucose OGTT (mmol/l) | 5.0 ± 1.3"
+      }
+    },
+    {
+      "id": "sitting_sbp_baseline",
+      "description": "Seated systolic blood pressure at baseline, mean and SD, all 121 participants",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 134.7,
+      "unit": "mm/Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.8,
+        "n": 121
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure (mm/Hg)' (footnote: values are mean +/- SD)",
+        "quote": "Systolic blood pressure (mm/Hg) | 134.7 ± 15.8"
+      }
+    },
+    {
+      "id": "sitting_dbp_baseline",
+      "description": "Seated diastolic blood pressure at baseline, mean and SD, all 121 participants",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 76.8,
+      "unit": "mm/Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.3,
+        "n": 121
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure (mm/Hg)' (footnote: values are mean +/- SD)",
+        "quote": "Diastolic blood pressure (mm/Hg) | 76.8 ± 9.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "fasting GIP, 6.3 (6.3) pmol/l (Table 1); the bracket is not labelled SD or IQR for this row",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "total area under the curve (tAUC) and incremental area (iAUC) of GIP after the OGTT and after the MMT, 4 rows (Table 1), printed in mmol/l*min for a GIP concentration; brackets not labelled SD or IQR per row",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "tAUC and iAUC of GLP-1 after the OGTT and after the MMT, 4 rows (Table 1), printed in mmol/l*min for a GLP-1 concentration; brackets not labelled SD or IQR per row",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "fasting GLP-1, 11.0 (4.8) pmol/l (Table 1): a lone fasting level with no change from it printed",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "fasting insulin, 40.9 (30.4) pmol/l (Table 1); the bracket is not labelled SD or IQR for this row",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "fasting glucose at the 7-year follow-up, 5.83 +/- 0.7 mmol/l, and the mean change over 7.0 years, 0.43 +/- 0.5 mmol/l (Results; Abstract)",
+      "missing": {
+        "kind": "timescale",
+        "name": "years_of_follow_up"
+      }
+    },
+    {
+      "what": "baseline fasting glucose (6.0 vs 5.5 mmol/l) and 2 h glucose (6.6 vs 5.2 mmol/l) of the 82 who declined follow-up, printed without a spread (Results, first paragraph)",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "waist circumference, 93.1 +/- 11.2 cm (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    }
+  ]
+}
