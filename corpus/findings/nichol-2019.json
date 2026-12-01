@@ -526,10 +526,10 @@
       }
     },
     {
-      "what": "Oral glucose rate of appearance, peak and AUC 0-300 min, and the percent of the 75 g appearing over 300 min, water columns (Table 2); the series `oral_glucose_appearance` exists now, so this is enterable and waits for a reader",
+      "what": "Oral glucose rate of appearance, peak (umol/min) and AUC 0-300 min, and the percent of the 75 g appearing over 300 min (about 69.6 and 69.7%), water columns (Table 2): printed absolute (umol/min) and as a percent of the load, never per kg or mg/kg; the README allows grams only when the paper also prints mg/kg",
       "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
+        "kind": "input",
+        "name": "unit_per_body_mass"
       }
     },
     {
