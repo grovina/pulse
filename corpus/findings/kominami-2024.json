@@ -1,0 +1,179 @@
+{
+  "paper": "kominami-2024",
+  "citation": {
+    "authors": "Kominami K, Akino M",
+    "title": "Partial Pressure of End-Tidal Oxygen and Blood Lactate During Cardiopulmonary Exercise Testing in Healthy Older Participants and Patients at Risk of Cardiac Disease",
+    "journal": "Cardiology Research",
+    "year": 2024,
+    "doi": "10.14740/cr1597",
+    "pmid": "38464709",
+    "pmcid": "PMC10923256"
+  },
+  "population": {
+    "n": 22,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 69.6,
+      "sd": 6.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.2,
+      "sd": 2.1,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 24.5,
+      "sd": 4.2,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Group H of the paper: 22 healthy older adults aged 60 to 80 (Methods; 13 female, 9 male; Table 1), which the paper calls healthy; Table 1 prints no hypertension, dyslipidaemia or impaired glucose tolerance in them; 2 of 22 are obese (BMI over 25). Age is Table 1's 69.6 +/- 6.6 (the Results text gives 69.3 +/- 6.7 for the same group; Table 1 used). vo2max is the peak VO2/W of the symptom-limited maximal ramp, Table 2 row 'VO2/W, mL/kg/min', group H, Peak column (24.5 +/- 4.2 mL/kg/min; Methods: 'Symptomatic maximal exercise was performed using a ramp protocol'). The patient group P (n=11) is not entered."
+  },
+  "protocols": [
+    {
+      "name": "seated_rest",
+      "description": "Seated rest on the cycle ergometer, 2 min before the warm-up (Methods: 'After 2 min rest (sitting on the stationary bicycle)'). No food or fast is described, so the arm starts from typical values with no meal. The paper prints no window for HR and VO2 at rest; the last minute of the 2-min rest (minute 1 to 2) is read, as the paper's own rest PETO2 is the last half minute of it.",
+      "duration_min": 2,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "rest_hr_healthy",
+      "description": "Heart rate at seated rest, healthy older group H (last minute of the 2-min rest)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest"
+      ],
+      "window": {
+        "start_min": 1,
+        "end_min": 2
+      },
+      "value": 68.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.6,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 2, row 'HR, bpm', group H, Rest column",
+        "quote": "HR, bpm | H | 68.0 ± 10.6"
+      }
+    },
+    {
+      "id": "rest_vo2_healthy",
+      "description": "Oxygen uptake at seated rest, healthy older group H (last minute of the 2-min rest)",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest"
+      ],
+      "window": {
+        "start_min": 1,
+        "end_min": 2
+      },
+      "value": 235.0,
+      "unit": "mL/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 41.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 2, row 'VO2, mL/min', group H, Rest column",
+        "quote": "VO2, mL/min | H | 235 ± 41"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Blood lactate at rest, groups H and P (Table 2, Bla row, Rest column; 1.15 +/- 0.32 and 1.35 +/- 0.29 mmol/L): the fed state before the test is not described, so resting lactate cannot be written",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Blood lactate at VAT and at peak, groups H and P (Table 2, Bla row; 1.50 +/- 0.28, 5.29 +/- 1.72, 1.79 +/- 0.40, 5.91 +/- 2.48 mmol/L): sampled within an incremental ramp of 10 W/min to symptom-limited exhaustion; the VAT stage is a threshold of that ramp, not a steady stage",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_to_exhaustion_ramp"
+      }
+    },
+    {
+      "what": "Changes in blood lactate, rest to VAT, rest to peak and VAT to peak, groups H and P (Results, mean +/- SD with 95% CI): derived from the ramp and the resting lactate",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_to_exhaustion_ramp"
+      }
+    },
+    {
+      "what": "Heart rate, VO2, VO2/W and work rate (W) at VAT, RCP and peak, groups H and P (Table 2, HR, VO2, VO2/W and WR rows): the stages of an incremental ramp to exhaustion, each person's own",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_to_exhaustion_ramp"
+      }
+    },
+    {
+      "what": "Heart rate and VO2 during the 2-min warm-up at 10 W, groups H and P (Table 2, WU column): the paper prints no sampling minute or window for the WU column",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Respiratory exchange ratio at rest, groups H and P (Table 2, RER row, Rest column): the fed state is not described",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Respiratory exchange ratio at WU, VAT, RCP and peak, groups H and P (Table 2, RER row): the stages of the incremental ramp",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_to_exhaustion_ramp"
+      }
+    },
+    {
+      "what": "End-tidal O2 partial pressure (PETO2, mm Hg) and end-tidal O2 concentration (ETO2, %) at rest, WU, VAT, RCP and peak, groups H and P (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "end_tidal_gases"
+      }
+    },
+    {
+      "what": "Changes in PETO2 and ETO2 from rest to VAT, groups H and P (Results: dPETO2 and dETO2 as mean +/- SD with 95% CI; Table 2 derived): a difference of two markers the model does not carry",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "Pearson correlations (r, 95% CI, P) of dPETO2 and dETO2 with dBLa, all subjects and separately in groups H and P (Results; Figure 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_of_changes"
+      }
+    },
+    {
+      "what": "Every value of patient group P (n=11, on medication for cardiovascular disease or its risk factors, hypertension in all; Table 1 and Methods)",
+      "missing": {
+        "kind": "population",
+        "name": "cardiovascular_disease"
+      }
+    }
+  ]
+}
