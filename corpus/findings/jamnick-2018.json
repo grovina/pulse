@@ -1,0 +1,131 @@
+{
+  "paper": "jamnick-2018",
+  "citation": {
+    "authors": "Jamnick NA, Botella J, Pyne DB, Bishop DJ",
+    "title": "Manipulating graded exercise test variables affects the validity of the lactate threshold and V˙O2peak",
+    "journal": "PLoS ONE",
+    "year": 2018,
+    "doi": "10.1371/journal.pone.0199794",
+    "pmid": "30059543",
+    "pmcid": "PMC6066218"
+  },
+  "population": {
+    "n": 17,
+    "sex": "male",
+    "age_years": {
+      "mean": 36.2,
+      "sd": 7.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.1,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 62.1,
+      "sd": 5.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Seventeen trained male cyclists (Participants: 'Seventeen trained male cyclists (V˙O2max 62.1 ± 5.8 mL.kg-1.min-1, age 36.2 ± 7.4 years, body mass index (BMI): 24.1 ± 2.0 kg.m-2)'). Visit one included ACSM risk stratification (Methods), but the paper does not print its result or any exclusion for disease, smoking or medication, does not call the group healthy and ran no glucose test, so the status is 'unselected' (no screening result reported), not 'healthy'. VO2max is the group's highest measured VO2 during any GXT (Table 5, 'V˙O2max ... 62.1 ± 5.8', defined in its caption as the highest measured V˙O2 during any GXT). Age and BMI are mean and SD as printed; min and max are not given."
+  },
+  "protocols": [
+    {
+      "name": "mlss_bout",
+      "description": "Trained cyclists (n 17), no meal and no food stated: 24 h abstention from alcohol, caffeine and heavy exercise only, so the arm starts from typical values with no meal. Minutes 0 to 3: 3 min of baseline cycling at 20 W (Methods, 'Participants performed 3 min of baseline cycling at 20 W prior to each constant power bout'); the 5-min warm-up at self-selected power and 5-min passive rest before it are not entered (power not printed). Minutes 3 to 34: a 30-min constant-power bout at each person's MLSS (mean 264 +/- 39 W, Results), bout minute = arm minute - 3, so bout minutes 0 to 30 run to arm minute 34. Level: the measured VO2 at MLSS, 50.5 +/- 4.0 mL/kg/min, which the paper took as the average over the last two minutes of the 30-min bout (Methods) and prints for the group's MLSS bouts (Results, 'the V˙O2 at the MLSS was 81.4 ± 4.7% of V˙O2max (3892 ± 441 mL.min-1; 50.5 ± 4.0 mL.kg-1.min-1)'); level = (50.5 - 3.7) / 31.7 = 1.4763, above 1.0, so the model extrapolates there (stated per the guide). 20 W lead-in: 20 W / 186 = 0.1075. Venous (antecubital) blood lactate, YSI 2300, at bout minutes 10 and 30 (arm minutes 13 and 33). The paper prints no separate n for the MLSS VO2 or lactate; the 17 are the study's cyclists, each with an MLSS.",
+      "duration_min": 34,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 3,
+            "level": 0.1075
+          },
+          {
+            "from_min": 3,
+            "to_min": 34,
+            "level": 1.4763
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "mlss_bout_lactate_curve",
+      "description": "Venous blood lactate during the 30-min constant-power bout at each cyclist's MLSS, at bout minutes 10 and 30, mean and SD; n 17 as the study's trained cyclists (the paper prints no separate n for the lactate)",
+      "marker": "lactate",
+      "statistic": "curve",
+      "protocols": [
+        "mlss_bout"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 13,
+          "value": 2.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.8,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 33,
+          "value": 3.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.8,
+            "n": 17
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, MLSS paragraph (lactate at the 10th and 30th min of the MLSS bout; SD per Statistical analysis: 'Descriptive statistics are reported as the mean ± SD')",
+        "quote": "the blood lactate concentrations at the 10th and 30th min were 2.8 ± 0.8 and 3.3 ± 0.8 mmol.L-1, respectively"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "blood lactate at 3% above MLSS (272 ± 41 W), 10th and 30th min: 3.6 ± 0.8 and 5.0 ± 0.9 mmol/L (Results, MLSS paragraph): the paper does not say how many cyclists completed a bout at that power or print an n for it, so no uncertainty n can be written",
+      "missing": {
+        "kind": "source",
+        "name": "n_not_printed"
+      }
+    },
+    {
+      "what": "5-min warm-up at self-selected power before the 20 W baseline and the constant-power bout (Methods, Constant power exercise bouts): the warm-up power is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "power at the lactate thresholds (log-log LT, OBLA 2.0 to 4.0, baseline plus 0.5 to 1.5 mmol/L, Dmax, modified Dmax, RCP and RCPMLSS; Tables 1, 3 and 4): intensities at which lactate reaches a value, not lactate values at stated times",
+      "missing": {
+        "kind": "operator",
+        "name": "threshold_crossing"
+      }
+    },
+    {
+      "what": "V˙O2max and V˙O2peak from each graded exercise test and verification bout, stage lengths 1, 3, 4, 7 and 10 min (Tables 5 and 6): maximal tests",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_to_exhaustion_ramp"
+      }
+    }
+  ]
+}
