@@ -40,7 +40,8 @@
           "carbs_g": 89.0,
           "fat_g": 30.0,
           "protein_g": 24.4,
-          "food": "brown bread, margarine, cheese, jam, honey cake and semi-skimmed milk"
+          "food": "brown bread, margarine, cheese, jam, honey cake and semi-skimmed milk",
+          "form": "mixed"
         }
       ],
       "assumed": [
@@ -75,7 +76,8 @@
           "carbs_g": 71.0,
           "fat_g": 23.0,
           "protein_g": 19.4,
-          "food": "brown bread, margarine, cheese, jam, honey cake and semi-skimmed milk"
+          "food": "brown bread, margarine, cheese, jam, honey cake and semi-skimmed milk",
+          "form": "mixed"
         }
       ],
       "assumed": [
