@@ -1,0 +1,407 @@
+{
+  "paper": "kacerovsky-2011",
+  "citation": {
+    "authors": "Kacerovsky M, Jones J, et al.",
+    "title": "Postprandial and Fasting Hepatic Glucose Fluxes in Long-Standing Type 1 Diabetes",
+    "journal": "Diabetes",
+    "year": 2011,
+    "doi": "10.2337/db10-1001",
+    "pmid": "21562079",
+    "pmcid": "PMC3114392"
+  },
+  "population": {
+    "n": 8,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 31.0,
+      "sd": 11.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.0,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eight nondiabetic control subjects (CON; 4 women, 4 men), without family history of diabetes and screened by history, examination and laboratory tests (Methods, Volunteers); the paper calls them healthy (Fig. 4 'healthy CON'). Table 1 (SD with 95% CI): age 31 +/- 11 [21-40] y, BMI 24 +/- 4 [21-28] kg/m2. Min and max not printed (the bracketed values are 95% CIs). VO2max not printed."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "CON 'fasting' values (Table 1 'fasting blood parameters'; Results 'Fasting period'): one fasted sample, no meal, read as the mean over minutes 0-30 of a 31-minute fasted run-in. The paper prints no clock time and no fast length for these samples. Read as the admission morning before the 08:00 breakfast (catheters at ~07:00, Methods), after a 10 h overnight fast; both the clock and the 10 h are the guide's defaults for a morning fasting sample, not the paper's words.",
+      "duration_min": 31,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "day_postabsorptive",
+      "description": "CON study day, Methods 'Three standard mixed meals (60% carbohydrate, 20% protein, 20% fat)': breakfast 08:00 737 kcal solid, lunch 13:00 735 kcal solid, dinner 18:40 823 kcal liquid meal (Methods; Table 2 and Fig. 3 caption say 6:30 p.m. for the dinner; the Methods time is used). The 60/20/20 split is printed once for all three meals, the dinner included; grams are derived: kcal x fraction / 4 (carbohydrate, protein) and / 9 (fat): breakfast 737 x 0.6/4 = 110.55, 737 x 0.2/4 = 36.85, 737 x 0.2/9 = 16.38 g; lunch 735: 110.25 / 36.75 / 16.33 g; dinner 823: 123.45 / 41.15 / 18.29 g (carbohydrate / protein / fat). Postabsorptive window '6-12 h after dinner' (Results) = minutes 1000-1360 of the arm (dinner at minute 640 = 18:40; 640 + 360 = 1000, 640 + 720 = 1360). No food after dinner; no drink with energy is printed. The [6,6-2H2]glucose tracer (0.05 mg/kg/min from 22:30, Methods), the 2H2O drink and the 1 g paracetamol at 03:00 are measurement probes and are not entered as inputs. Sleep is not printed: the paper gives no bedtime or hours in bed, and its schedule (MRS sessions at 23:30, 02:00 and 05:30, paracetamol swallowed at 03:00, tracer samples at 00:30, 03:10 and 06:30) shows the night was interrupted; the guide's default 23:00-07:00 (minutes 900-1380) is entered and assumed. The fast before the 08:00 breakfast is not printed (10 h assumed).",
+      "duration_min": 1381,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 110.55,
+          "fat_g": 16.38,
+          "protein_g": 36.85,
+          "form": "solid"
+        },
+        {
+          "t_min": 300,
+          "carbs_g": 110.25,
+          "fat_g": 16.33,
+          "protein_g": 36.75,
+          "form": "solid"
+        },
+        {
+          "t_min": 640,
+          "carbs_g": 123.45,
+          "fat_g": 18.29,
+          "protein_g": 41.15,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 900,
+            "to_min": 1380,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "meals",
+        "prefast_hours",
+        "sleep_wake"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "egp_postabsorptive_6_12h",
+      "description": "Endogenous glucose production (EGP, tracer [6,6-2H2]glucose) in CON, mean over 6-12 h after dinner (tracer dilution; the paper notes it may include renal glucose release)",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day_postabsorptive"
+      ],
+      "window": {
+        "start_min": 1000,
+        "end_min": 1361
+      },
+      "value": 11.6,
+      "unit": "μmol/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, 'Postabsorptive period (6-12 h after dinner)', paragraph 3",
+        "quote": "13.2 ± 1.3 vs. 11.6 ± 2.0 μmol ⋅ kg−1 ⋅ min−1"
+      }
+    },
+    {
+      "id": "glucose_postabsorptive_6_12h",
+      "description": "Plasma glucose, CON, mean over 6-12 h after dinner",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day_postabsorptive"
+      ],
+      "window": {
+        "start_min": 1000,
+        "end_min": 1361
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, 'Postabsorptive period (6-12 h after dinner)', paragraph 1",
+        "quote": "CON 4.9 ± 0.3 mmol/L"
+      }
+    },
+    {
+      "id": "ffa_postabsorptive_6_12h",
+      "description": "Plasma free fatty acids, CON, mean over 6-12 h after dinner",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day_postabsorptive"
+      ],
+      "window": {
+        "start_min": 1000,
+        "end_min": 1361
+      },
+      "value": 399.0,
+      "unit": "μmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 198.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, 'Postabsorptive period (6-12 h after dinner)', paragraph 1",
+        "quote": "CON 399 ± 198 μmol/L"
+      }
+    },
+    {
+      "id": "cortisol_postprandial_0_6h",
+      "description": "Plasma cortisol, CON, mean over 0-6 h after dinner",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day_postabsorptive"
+      ],
+      "window": {
+        "start_min": 640,
+        "end_min": 1000
+      },
+      "value": 7.1,
+      "unit": "μg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.6,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, 'Postprandial period (0–6 h after dinner)', paragraph 1",
+        "quote": "CON 7.1 ± 3.6 μg/dL"
+      }
+    },
+    {
+      "id": "cortisol_postabsorptive_6_12h",
+      "description": "Plasma cortisol, CON, mean over 6-12 h after dinner",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day_postabsorptive"
+      ],
+      "window": {
+        "start_min": 1000,
+        "end_min": 1361
+      },
+      "value": 13.0,
+      "unit": "μg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.3,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, 'Postabsorptive period (6-12 h after dinner)', paragraph 1",
+        "quote": "CON 13.0 ± 5.3 μg/dL"
+      }
+    },
+    {
+      "id": "glucose_fasted",
+      "description": "Fasting plasma glucose, CON, morning baseline (time and fast length not printed; see the protocol)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, column CON",
+        "quote": "Glucose (mmol/L) | 5.0 ± 0.4 [4.7–5.4]"
+      }
+    },
+    {
+      "id": "glucagon_fasted",
+      "description": "Fasting plasma glucagon, CON, morning baseline (time and fast length not printed; see the protocol)",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 59.0,
+      "unit": "ng/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 19.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, 'Fasting period', paragraph 1",
+        "quote": "CON 59 ± 19 ng/L"
+      }
+    },
+    {
+      "id": "ffa_fasted",
+      "description": "Fasting plasma free fatty acids, CON, morning baseline (time and fast length not printed; see the protocol)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 354.0,
+      "unit": "μmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 145.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, 'Fasting period', paragraph 1",
+        "quote": "CON 354 ± 145 μmol/L"
+      }
+    },
+    {
+      "id": "cortisol_fasted",
+      "description": "Fasting plasma cortisol, CON, morning baseline (time and fast length not printed; see the protocol)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 9.4,
+      "unit": "μg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.6,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, 'Fasting period', paragraph 1",
+        "quote": "CON 9.4 ± 6.6 μg/dL"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "all values of the two type 1 diabetes groups (T1Dp, poor control; T1Di, improved control): Table 1, Results, Figs. 3-5",
+      "missing": {
+        "kind": "population",
+        "name": "type_1_diabetes"
+      }
+    },
+    {
+      "what": "glucose, FFA, insulin and glucagon time courses 18:30-05:30 in CON (Fig. 3A-D; figure only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "plasma insulin in CON: 10 +/- 4 pmol/L (6-12 h after dinner, Results 'Postabsorptive period') and 81 +/- 51 pmol/L ('Fasting period'); the paper prints pmol/L for both, but the two levels are eightfold apart in one healthy group and 10 pmol/L (1.7 uU/mL) is incompatible with the printed EGP; which one is wrong (or whether a unit slipped) cannot be told from the text, and Fig. 3C is a figure",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "gluconeogenic fraction of EGP in CON: the paper prints GNG only as a flux (7.6 +/- 2.3 umol/kg/min) and GLYnet as 35 +/- 9% of EGP (Results); GNG = EGP - GLYnet is its own definition (Methods), but the guide has no rule that derives gng_fraction as one minus a printed fraction",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "gluconeogenic flux in CON, 6-12 h after dinner (7.6 ± 2.3 μmol/kg/min; Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "gluconeogenic_flux"
+      }
+    },
+    {
+      "what": "net hepatic glycogenolysis (GLYnet, 13C MRS) in CON, 6-12 h after dinner (4.0 ± 1.5 μmol/kg/min; 35 ± 9% of EGP; Results and Fig. 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "net_glycogenolysis"
+      }
+    },
+    {
+      "what": "glycogen phosphorylase flux in CON, 6-12 h after dinner (4.9 ± 1.0 μmol/kg/min; Results and Fig. 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "glycogen_phosphorylase_flux"
+      }
+    },
+    {
+      "what": "glycogen cycling flux in CON, 6-12 h after dinner (1.0 ± 1.3 μmol/kg/min; Results and Fig. 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "glycogen_cycling"
+      }
+    },
+    {
+      "what": "net hepatic glycogen synthesis in CON during the absorptive period (3.3 ± 2.3 μmol/kg/min; Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "glycogen_synthesis_rate"
+      }
+    },
+    {
+      "what": "hepatic glycogen concentrations in CON before dinner and at +5, +7.5 and +12.5 h (Table 2; micromoles per litre of liver)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_liver_volume"
+      }
+    },
+    {
+      "what": "glucose AUC in CON, 0-6 h and 6-12 h after dinner (Results; sampling minutes and baseline not printed; the 6-12 h value does not match the printed mean glucose over 360 min, 4.9 mmol/L, about 1,760 mmol min/L)",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "percent fall in FFA from pre-dinner in CON (33 ± 16%, 0-6 h; Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "percent_change"
+      }
+    },
+    {
+      "what": "growth hormone in CON: fasting, 0-6 h and 6-12 h after dinner (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "growth_hormone"
+      }
+    },
+    {
+      "what": "hepatic lipid content by 1H MRS in CON (3.9 ± 2.4%; Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "intrahepatocellular_lipid"
+      }
+    }
+  ]
+}

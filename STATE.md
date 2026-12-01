@@ -16,12 +16,12 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 | Parameters | 37,296 at the default widths |
 | Published numbers | 46 in 10 tables, each learned from its published value |
 | Corrections | 3 |
-| Cohort specs | 1352 authored, 157 of them curves; 1440 training points and 357 held-out points |
+| Cohort specs | 1361 authored, 157 of them curves; 1449 training points and 357 held-out points |
 | Rules | 62 training, 0 held out |
 | Coupling priors | 32 |
-| Papers | 222, of which 36 are sealed |
+| Papers | 223, of which 36 are sealed |
 | Held-out items | 5 |
-| Corpus files | 169 papers as findings, 79 as refusals, 1 queued to be read |
+| Corpus files | 170 papers as findings, 79 as refusals, 0 queued to be read |
 | Queue | 23 (15 integrated, 7 blocked, 1 backlog, 0 ready) in the older Python queue |
 
 ## The model
