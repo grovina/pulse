@@ -1,0 +1,54 @@
+{
+  "paper": "abe-2015",
+  "citation": {
+    "authors": "Abe D, Yoshida T, Ueoka H, Sugiyama K, Fukuoka Y",
+    "title": "Relationship between perceived exertion and blood lactate concentrations during incremental running test in young females",
+    "journal": "BMC Sports Sci Med Rehabil",
+    "year": 2015,
+    "doi": "10.1186/2052-1847-7-5",
+    "pmid": "25973209",
+    "pmcid": "PMC4429818"
+  },
+  "reported": [
+    {
+      "what": "untrained group (n = 11) blood lactate at the individual lactate threshold (LT), mean +/- SD; the LT is a threshold of the incremental test, not a time",
+      "location": {
+        "where": "Table 3, row 'bLa (mM)', 'at LT' block, UT column",
+        "quote": "bLa (mM) | 1.7±0.6 | 1.4±0.4 | 1.5±0.3"
+      }
+    },
+    {
+      "what": "untrained group heart rate, VO2, %VO2max, RER, RPE and CR-10 at LT and at OBLA (4 mM), mean +/- SD (same test)",
+      "location": {
+        "where": "Table 3, rows 'HR (beats min-1)', 'VO 2 (ml kg-1 min-1)' and 'RER' under 'at LT' and 'at OBLA', UT column",
+        "quote": "HR (beats min-1) | 137±14.1 | 162±12.3** | 159±9.7**"
+      }
+    },
+    {
+      "what": "lactate at OBLA is the fixed 4 mM the paper defines, so the OBLA intensity is a threshold, not a measured value",
+      "location": {
+        "where": "Methods, Exercise protocols and measurements",
+        "quote": "defined as the exercise intensity corresponding to 4 mM bLa"
+      }
+    },
+    {
+      "what": "the test: treadmill speed raised by 20 m/min every 5 min until volitional exhaustion, from 80 or 180 m/min",
+      "location": {
+        "where": "Methods, Exercise protocols and measurements",
+        "quote": "The treadmill velocity was then increased by 20 m · min-1 every 5-min until volitional exhaustion."
+      }
+    },
+    {
+      "what": "untrained group size and VO2max, mean +/- SD (participants' table; not a marker)",
+      "location": {
+        "where": "Table 1, row 'UT'",
+        "quote": "UT | 11 | 23.3±2.9 | 158.0±3.4 | 51.1±5.2 | 35.2±2.3"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "exercise_to_exhaustion_ramp"
+  },
+  "detail": "Every exercise value the paper prints (lactate, heart rate, VO2, RER, RPE, CR-10) is read at an individual threshold (LT, or OBLA as a fixed 4 mM) during a stepwise treadmill ramp to volitional exhaustion, whose per-stage VO2 and heart rate are not printed, and the paper prints no resting, fasting or meal value, so no arm can be written without the ramp."
+}
