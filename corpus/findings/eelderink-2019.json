@@ -1,0 +1,459 @@
+{
+  "paper": "eelderink-2019",
+  "citation": {
+    "authors": "Eelderink C, et al.",
+    "title": "The effect of high compared with low dairy consumption on glucose metabolism, insulin sensitivity, and metabolic flexibility in overweight adults: a randomized crossover trial",
+    "journal": "The American Journal of Clinical Nutrition",
+    "year": 2019,
+    "doi": "10.1093/ajcn/nqz017",
+    "pmid": "30997492",
+    "pmcid": "PMC6537937"
+  },
+  "population": {
+    "n": 45,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 58.9,
+      "sd": 4.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.9,
+      "sd": 1.9,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Overweight men (20) and postmenopausal women (25), 45 to 65 y and BMI 25 to 30 at enrolment (Methods); Table 1 gives age 58.9 +/- 4.3 y and BMI 27.9 +/- 1.9 kg/m2 for the 45 analysed. Diabetes was screened out, but 22 of the 45 had impaired fasting glucose (Table 1, IFG n (%) 22 (48.9)), so the group is unselected, not healthy."
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasted",
+      "description": "Start of the first 6-week diet period (Table 1, 'at the start of the first dietary intervention period'), habitual diet (low-medium dairy consumers, Methods), one fasted-morning sample: no meal; the sample is read at minute 29-30 of a 30-minute fasted arm. The paper gives no clock time or fast for this visit: a fasted morning with 10 h since the last food and an 08:00 start are assumed; the paper states a fast only for the test days (from 20:00), not for the week-0 visit. The fasting state is supported by the paper computing HOMA-IR from fasting values, and Table 1's HOMA-IR 2.8 matches 5.6 x 11.1 / 22.5 = 2.8 from its glucose and insulin.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "lowdairy_fasting",
+      "description": "Low-dairy diet (LDD) for 6 weeks, test day at week 6 or 16 (Methods, Experimental design). The LDD's daily intake (Table 2: 226.3 g carbohydrate, 82.2 g fat, 78.8 g protein, 2151.7 kcal) is within about 5 g of the participants' own habitual diet at the start (Table 1: 221.1 g, 87.0 g, 81.7 g, 2162.7 kcal), so the test day is entered as an ordinary overnight-fasted 75 g OGTT (coordinator's decision); the high-dairy arm (protein 105.9 g/d, +27 g) is not entered. Fasting part of the test day, t = -90 to -15 min (arm minute 0 is t = -90). Clock arithmetic: arrival about 07:30 is t = -150 min (Methods), so t = 0 (OGTT) is about 10:00 and t = -90 is about 08:30; fasting from 20:00 (Methods), so the fast is 12.5 h at t = -90 and 14 h at t = 0. Plasma samples at t = -60, -30, -15 are arm minutes 30, 60, 75, so the fasting mean is the window 30-76; indirect calorimetry at t = -90 to -60 and -45 to -15 with the first and last 5 min dropped is t = -85 to -65 and -40 to -20, arm minutes 5-26 and 50-71, entered as the one window 5-71 (the 24-min gap is fasting too). Body composition was measured on the test-day morning.",
+      "duration_min": 76,
+      "start_hour": 8.5,
+      "meals": [],
+      "prefast_hours": 12.5,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "lowdairy_ogtt",
+      "description": "Low-dairy diet (LDD) for 6 weeks, test day at week 6 or 16 (Methods, Experimental design). The LDD's daily intake (Table 2: 226.3 g carbohydrate, 82.2 g fat, 78.8 g protein, 2151.7 kcal) is within about 5 g of the participants' own habitual diet at the start (Table 1: 221.1 g, 87.0 g, 81.7 g, 2162.7 kcal), so the test day is entered as an ordinary overnight-fasted 75 g OGTT (coordinator's decision); the high-dairy arm (protein 105.9 g/d, +27 g) is not entered. The 75 g dextrose OGTT in 300 mL water drunk within 5 min (Methods), t = 0 min, arm minute 0; samples every 15 min to 1.5 h, every 30 min to 3 h, then hourly to t = 480 (arm minutes 0-480, duration 481). Clock arithmetic: arrival about 07:30 is t = -150 min (Methods), so t = 0 (OGTT) is about 10:00 and t = -90 is about 08:30; fasting from 20:00 (Methods), so the fast is 12.5 h at t = -90 and 14 h at t = 0. Start at about 10:00 after 14 h fasting. The 13C label (0.1% [U-13C]-glucose) and the D-[6,6-2H2]-glucose infusion are tracer amounts and are not entered. Time to peak is on the paper's clock, t = 0 at the drink.",
+      "duration_min": 481,
+      "start_hour": 10.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "dextrose in 300 mL water"
+        }
+      ],
+      "prefast_hours": 14,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_glucose_mean",
+      "description": "Plasma glucose at the start of the first diet period, fasted morning, mean and SD over 45 people",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 5.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 45
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose, mmol/L' (baseline at the start of the first dietary intervention period)",
+        "quote": "Glucose, mmol/L | 5.6 ± 0.5"
+      }
+    },
+    {
+      "id": "baseline_insulin_mean",
+      "description": "Plasma insulin at the start of the first diet period, fasted morning, mean and SD over 45 people",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 11.1,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.2,
+        "n": 45
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin, mU/L' (baseline at the start of the first dietary intervention period)",
+        "quote": "Insulin, mU/L | 11.1 ± 4.2"
+      }
+    },
+    {
+      "id": "ld_fasting_glucose",
+      "description": "Plasma glucose, fasting mean of t = -60, -30, -15 after 6 weeks of the low-dairy diet; SD over people (Table 5 footnote: mean ± SD, n = 45)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lowdairy_fasting"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 76
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 45
+      },
+      "location": {
+        "where": "Table 5, block 'Glucose, mmol/L', row LDD, column 'Fasting values'",
+        "quote": "Glucose, mmol/L ; LDD | 5.5 ± 0.3 | 10.6 ± 1.6 | 61.0 ± 20.8"
+      }
+    },
+    {
+      "id": "ld_fasting_insulin",
+      "description": "Plasma insulin, fasting mean of t = -60, -30, -15 after 6 weeks of the low-dairy diet; SD, n = 45",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lowdairy_fasting"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 76
+      },
+      "value": 8.1,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.8,
+        "n": 45
+      },
+      "location": {
+        "where": "Table 5, block 'Insulin, µU/mL', row LDD, column 'Fasting values'",
+        "quote": "Insulin, µU/mL ; LDD | 8.1 ± 2.8 | 115.9 ± 55.9 | 69.4 ± 29.5"
+      }
+    },
+    {
+      "id": "ld_fasting_egp",
+      "description": "Endogenous glucose production (EGP, stable-isotope Steele equation, per kg body weight), fasting mean after the low-dairy diet; SD, n = 43 (Table 5 footnote: n = 43 for glucose kinetics). Marker hepatic_output, whose unit is mg/kg/min",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lowdairy_fasting"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 76
+      },
+      "value": 2.4,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 5, block 'EGP, mg · kg−1 · min−1', row LDD, column 'Fasting values'",
+        "quote": "EGP, mg · kg−1 · min−1 ; LDD | 2.4 ± 0.4 | 0.32 ± 0.3 | 119.3 ± 60.9"
+      }
+    },
+    {
+      "id": "ld_fasting_rq",
+      "description": "Respiratory quotient, fasting (average of two ventilated-hood measurements before the OGTT), after the low-dairy diet; SD, n = 45",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lowdairy_fasting"
+      ],
+      "window": {
+        "start_min": 5,
+        "end_min": 71
+      },
+      "value": 0.74,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.04,
+        "n": 45
+      },
+      "location": {
+        "where": "Table 5, block 'RQ', row LDD, column 'Fasting values'; Results, Metabolic flexibility",
+        "quote": "RQ ; LDD | 0.74 ± 0.04 | 0.87 ± 0.04 | 147.3 ± 46.5"
+      }
+    },
+    {
+      "id": "ld_fat_mass",
+      "description": "Fat mass by bioelectrical impedance (50 kHz, proprietary equations) on the test-day morning at the end of 6 weeks of the low-dairy diet; SD, n = 45",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lowdairy_fasting"
+      ],
+      "window": {
+        "start_min": 5,
+        "end_min": 71
+      },
+      "value": 28.4,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.7,
+        "n": 45
+      },
+      "location": {
+        "where": "Table 4, row 'Fat mass, kg', column Low-dairy diet",
+        "quote": "Fat mass, kg | 28.4 ± 5.7"
+      }
+    },
+    {
+      "id": "ld_ogtt_glucose_peak",
+      "description": "Peak plasma glucose after the 75 g OGTT (mean of each person's highest value), low-dairy diet; SD, n = 45",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "lowdairy_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 481
+      },
+      "value": 10.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.6,
+        "n": 45
+      },
+      "location": {
+        "where": "Table 5, block 'Glucose, mmol/L', row LDD, column 'Peak values'",
+        "quote": "Glucose, mmol/L ; LDD | 5.5 ± 0.3 | 10.6 ± 1.6 | 61.0 ± 20.8"
+      }
+    },
+    {
+      "id": "ld_ogtt_insulin_peak",
+      "description": "Peak plasma insulin after the 75 g OGTT, low-dairy diet; SD, n = 45",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "lowdairy_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 481
+      },
+      "value": 115.9,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 55.9,
+        "n": 45
+      },
+      "location": {
+        "where": "Table 5, block 'Insulin, µU/mL', row LDD, column 'Peak values'",
+        "quote": "Insulin, µU/mL ; LDD | 8.1 ± 2.8 | 115.9 ± 55.9 | 69.4 ± 29.5"
+      }
+    },
+    {
+      "id": "ld_ogtt_glucose_time_to_peak",
+      "description": "Time to the peak of plasma glucose after the OGTT, minutes from the drink, low-dairy diet; SD, n = 45",
+      "marker": "glucose",
+      "statistic": "time_to_peak",
+      "protocols": [
+        "lowdairy_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 481
+      },
+      "value": 61.0,
+      "unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 20.8,
+        "n": 45
+      },
+      "location": {
+        "where": "Table 5, block 'Glucose', row LDD, column 'Time to peak (min)'",
+        "quote": "Glucose, mmol/L ; LDD | 5.5 ± 0.3 | 10.6 ± 1.6 | 61.0 ± 20.8"
+      }
+    },
+    {
+      "id": "ld_ogtt_insulin_time_to_peak",
+      "description": "Time to the peak of plasma insulin after the OGTT, minutes from the drink, low-dairy diet; SD, n = 45",
+      "marker": "insulin",
+      "statistic": "time_to_peak",
+      "protocols": [
+        "lowdairy_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 481
+      },
+      "value": 69.4,
+      "unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 29.5,
+        "n": 45
+      },
+      "location": {
+        "where": "Table 5, block 'Insulin', row LDD, column 'Time to peak (min)'",
+        "quote": "Insulin, µU/mL ; LDD | 8.1 ± 2.8 | 115.9 ± 55.9 | 69.4 ± 29.5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "high-dairy diet test day (Table 5, HDD rows: glucose, insulin, EGP, RQ fasting and peak values, times to peak) and high-dairy fat mass (Table 4): 6 weeks of 105.9 g/d protein (+27 g/d, the intervention) is not the participants' habitual diet",
+      "missing": {
+        "kind": "input",
+        "name": "prior_day_condition"
+      }
+    },
+    {
+      "what": "iAUC 0-2 h, 0-4 h and 0-8 h of glucose, insulin, EGP, RQ and GCR after both diets (Table 5): the unit of the areas is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "EGP nadir (Table 5, 'Peak values' column for EGP, 0.32 +/- 0.3 on low-dairy) and its time to nadir",
+      "missing": {
+        "kind": "operator",
+        "name": "minimum_value"
+      }
+    },
+    {
+      "what": "RQ peak and time to peak (Table 5): the Results text takes the highest RQ between t = 60 and 240, the Methods says 'during/after the OGTT', and RQ was measured only in 30-40 min blocks",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "body weight, waist and hip circumference, lean mass after the two diets (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    },
+    {
+      "what": "total glucose appearance (RaT) fasting, peak, time to peak and iAUC after the two diets (Table 5, RaT rows, mg/kg/min)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_appearance"
+      }
+    },
+    {
+      "what": "oral glucose appearance (RaE) fasting, peak, time to peak and iAUC after the two diets (Table 5, RaE rows, mg/kg/min)",
+      "missing": {
+        "kind": "marker",
+        "name": "oral_glucose_appearance"
+      }
+    },
+    {
+      "what": "glucose clearance rate (GCR) after the two diets (Table 5, GCR rows, in mL/kg/min, not convertible to a glucose disposal unit)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_clearance_rate"
+      }
+    },
+    {
+      "what": "13CO2 in breath as % of the dose per hour after the two diets (Table 5, 13CO2 rows)",
+      "missing": {
+        "kind": "marker",
+        "name": "carbohydrate_oxidation_rate"
+      }
+    },
+    {
+      "what": "time courses of RQ, glucose, insulin, EGP, RaE, GCR and 13CO2 after the OGTT (Figures 2 to 5)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "HOMA-IR and HOMA-beta (Table 1; Results, Insulin sensitivity) and the Matsuda index (Results, Insulin sensitivity)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "HbA1c, % and mmol/mol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "total, LDL and HDL cholesterol, mmol/L (Table 1; Table 4 after the diets)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "triglycerides, median [IQR] (Table 1; Table 4 after the diets)",
+      "missing": {
+        "kind": "marker",
+        "name": "triacylglycerol"
+      }
+    },
+    {
+      "what": "high-sensitivity C-reactive protein, median [IQR] (Results, Inflammation and oxidative stress)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_reactive_protein"
+      }
+    },
+    {
+      "what": "glucose iAUC 0-4 h and GCR iAUC 0-4 h split by fasting glucose (NFG or IFG) and by HOMA-IR above or below 2.56 (Results, Subgroup analyses)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    }
+  ]
+}
