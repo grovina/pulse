@@ -40,7 +40,8 @@
           "fat_g": 0.42,
           "protein_g": 3.6,
           "protein_source": "plant",
-          "food": "Weet-Bix and glucose:fructose:sucrose sugars in water"
+          "food": "Weet-Bix and glucose:fructose:sucrose sugars in water",
+          "form": "mixed"
         }
       ],
       "prefast_hours": 10,
