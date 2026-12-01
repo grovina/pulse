@@ -1,0 +1,33 @@
+{
+  "paper": "wahl-2020",
+  "citation": {
+    "authors": "Wahl P, Manunzio C, Zwingmann L, van de Weyer S, Bloch W",
+    "title": "Reverse lactate threshold test accurately predicts maximal lactate steady state and 5 km performance in running",
+    "journal": "Biology of Sport",
+    "year": 2020,
+    "doi": "10.5114/biolsport.2021.99326",
+    "pmid": "34079174",
+    "pmcid": "PMC8139357"
+  },
+  "reported": [
+    {
+      "what": "blood lactate at the MLSS running speed (end of the 30-min constant-speed tests, study 1, n = 16 healthy sport students), mean ± SD; each bout is set by running speed on a 400 m track, and no oxygen uptake, %VO2max, METs or watts is printed for it",
+      "location": {
+        "where": "Table 1, column [La] @ MLSS",
+        "quote": "Mean ± SD | 4.3 ± 1.1"
+      }
+    },
+    {
+      "what": "blood lactate at the reverse lactate threshold and at the peak speed of the incremental part, mean ± SD (study 1, n = 16), on the same speed-only intensity scale",
+      "location": {
+        "where": "Table 1, columns [La] @ RLT and [La] @ v peak",
+        "quote": "Mean ± SD | 5.1 ± 1.5 | 6.0 ± 1.6"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "Every lactate value is measured during a running bout set only by speed (MLSS constant-speed tests and the incremental reverse-lactate test on a track); the paper prints no VO2, VO2max, METs or cycle watts for any bout, so no activity level can be given, and no resting or fasting lactate is printed, so no value can be written in an arm the model can run."
+}
