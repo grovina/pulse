@@ -222,10 +222,10 @@
       }
     },
     {
-      "what": "exogenous (oral) glucose appearing in the circulation over 6 h, 53 g for both drinks, in the 13C-tracer subset of 12 (Results, plasma glucose kinetics): no uncertainty printed, and the model has no oral glucose appearance marker",
+      "what": "exogenous (oral) glucose appearing in the circulation over 6 h, 53 g for both drinks, in the 13C-tracer subset of 12 (Results, plasma glucose kinetics): no uncertainty printed, so there is nothing to weigh it by (the series `oral_glucose_appearance` exists now; an area needs a stated spread)",
       "missing": {
-        "kind": "marker",
-        "name": "oral_glucose_appearance"
+        "kind": "source",
+        "name": "uncertainty_not_printed"
       }
     },
     {

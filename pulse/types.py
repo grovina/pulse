@@ -465,6 +465,9 @@ OBSERVABLES: tuple[ObservableDef, ...] = (
     # Share of the fat that left the stomach which is absorbed. 1 at the
     # resting bile content; Borgström's floor when a fistula drains it.
     ObservableDef("fat_absorption", "Fat absorption", "fraction", "metabolic"),
+    # Tracer RaO: the rate at which ingested glucose reaches the plasma (the gut's glucose
+    # appearance less the share the liver and muscle keep as glycogen on the way), per kg.
+    ObservableDef("oral_glucose_appearance", "Oral glucose appearance", "mg/kg/min", "metabolic"),
 )
 OBSERVABLE_IDS: tuple[str, ...] = tuple(o.id for o in OBSERVABLES)
 OBSERVABLE_DIM = len(OBSERVABLES)

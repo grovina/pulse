@@ -386,10 +386,10 @@
       }
     },
     {
-      "what": "oral glucose appearance (RaE) fasting, peak, time to peak and iAUC after the two diets (Table 5, RaE rows, mg/kg/min)",
+      "what": "oral glucose appearance (RaE) fasting, peak, time to peak and iAUC after the two diets (Table 5, RaE rows, mg/kg/min); the series `oral_glucose_appearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "oral_glucose_appearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

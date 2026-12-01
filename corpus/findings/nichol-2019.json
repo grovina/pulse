@@ -526,10 +526,10 @@
       }
     },
     {
-      "what": "Oral glucose rate of appearance, peak and AUC 0-300 min, and the percent of the 75 g appearing over 300 min, water columns (Table 2)",
+      "what": "Oral glucose rate of appearance, peak and AUC 0-300 min, and the percent of the 75 g appearing over 300 min, water columns (Table 2); the series `oral_glucose_appearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "oral_glucose_appearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

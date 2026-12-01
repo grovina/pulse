@@ -12,7 +12,7 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 |---|---|
 | Modules | 9 (metabolic 13 states, appetite 5, stress 5, cardiovascular 5, hepatobiliary 4, gastric 3, respiratory 2, circadian 2, thermoreg 1) |
 | States | 40 |
-| Observables | 10 |
+| Observables | 11 |
 | Parameters | 37,296 at the default widths |
 | Published numbers | 46 in 10 tables, each learned from its published value |
 | Corrections | 3 |
@@ -1048,13 +1048,23 @@ trained items in common):
   this against; a tracer topic was read for it (below).
 - The tracer papers settle the direction, not yet a target (their oral
   appearance prints no spread, so it is in `left_out` as
-  `oral_glucose_appearance`): on polidori-2013's meal the model absorbs 79
+  `uncertainty_not_printed`; the series itself now exists, below): on polidori-2013's meal the model absorbs 79
   g from the gut by 6 h, as the paper does, but only 45 g reaches plasma
   against the paper's about 79 g (whelehan-2024: 38 g against 53 g). At 1 h
   and 2 h the model has 46% and 41% of the paper's oral appearance. The
   loss is mostly the first-pass split (54-57% of what is absorbed reaches
   plasma), with gut absorption too slow in the first 2 h. A flat cut to the
   muscle share moves the drink, which fits today.
+- `oral_glucose_appearance` (2026-12-01), the eleventh observable: the tracer's oral
+  (exogenous) glucose appearance RaO in mg/kg/min, read from the gut's glucose channel through
+  the metabolic law's plasma share (`appearance_plasma`, the gut's rate less what liver and
+  muscle keep as glycogen) times `VG_DL_PER_KG`, so grams in plasma are its area times body
+  mass /1000. Plumbing only: no dynamics or trained number changed, no checkpoint needed.
+  A cumulative RaO (mg/kg by 2 h) is entered as `area_under_curve` of the rate. No corpus
+  finding uses it yet: polidori-2013's and whelehan-2024's oral appearance stay in `left_out`
+  (no spread printed), and eelderink-2019 (Table 5 RaE) and nichol-2019 (Table 2) are in
+  `left_out` as `not_yet_entered`, enterable now; so the late-meal miss above still has no
+  scored target. Total Ra stays out.
 - A split that separates meal from drink: scaling the muscle share by
   `1 - nut/(nut + c)`, with `nut` the absorbed protein plus fat in g/min,
   leaves the drink where it is. Frozen on iter 119 with the epinephrine gate

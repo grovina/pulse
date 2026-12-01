@@ -207,6 +207,7 @@ CONVERSIONS: dict[str, dict[str, tuple[float, float]]] = {
     # observables
     "glucose_infusion_rate": dict(_GLUCOSE_INFUSION),
     "glucose_disposal": dict(_GLUCOSE_INFUSION),
+    "oral_glucose_appearance": dict(_GLUCOSE_INFUSION),
     "urinary_glucose": {
         "mg/min": (1.0, 0.0), "mg/h": (1.0 / 60.0, 0.0), "g/h": (1000.0 / 60.0, 0.0),
         "g/day": (1000.0 / 1440.0, 0.0), "g/24h": (1000.0 / 1440.0, 0.0),
@@ -236,6 +237,7 @@ TIME_UNITS: dict[str, float] = {"min": 1.0, "h": 60.0, "s": 1.0 / 60.0}
 _OBSERVABLE_RANGE: dict[str, tuple[float, float]] = {
     "glucose_infusion_rate": (0.0, 20.0),
     "glucose_disposal": (0.0, 30.0),
+    "oral_glucose_appearance": (0.0, 20.0),
     "urinary_glucose": (0.0, 1000.0),
     "vo2": (50.0, 6000.0),
     "vco2": (50.0, 6000.0),

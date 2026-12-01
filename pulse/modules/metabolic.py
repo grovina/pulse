@@ -1427,6 +1427,7 @@ class MetabolicModule(MassActionModule):
                 # Whole-body rates are per kg, the unit the tracer literature reports;
                 # the urine is the mg a collection weighs, per minute.
                 "glucose_infusion_rate": infusion * VG_DL_PER_KG,
+                "oral_glucose_appearance": appearance_plasma * VG_DL_PER_KG,
                 "glucose_disposal": (uptake_ii + uptake_id + exercise_uptake) * VG_DL_PER_KG,
                 "gng_fraction": gng_released / (glycogenolysis_plasma + gng_released).clamp(min=1e-8),
                 "urinary_glucose": excretion_mg_per_min_t(g, d["rtg"], d["gfr"]),

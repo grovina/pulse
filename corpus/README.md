@@ -619,7 +619,7 @@ what the model and this format should learn next.
   gap are counted as two gaps. Names in use for `source`: `figure_only`,
   `unlabelled_uncertainty`, `uncertainty_not_printed`, `zero_uncertainty`,
   `unit_not_printed`, `unit_implausible`, `value_not_printed`,
-  `time_not_printed`, `input_not_printed` (a meal, a dose, an infusion or an
+  `time_not_printed`, `not_yet_entered` (the paper has it and the model has the series now; a reader has not entered it), `input_not_printed` (a meal, a dose, an infusion or an
   exercise intensity the paper does not give), `table_ambiguous`,
   `assay_not_comparable`.
 * Leave out of `left_out` what nobody would enter: numbers about markers far
@@ -833,6 +833,7 @@ Insulin uses 6.0 pmol/L per uU/mL (SI).
 | `gip` | GIP | pmol/L | 0 to 150 | pmol/l (x1), pg/ml (x0.200662), ng/l (x0.200662), ng/ml (x200.662), ug/l (x200.662), nmol/l (x1000) |
 | `glucose_infusion_rate` | Glucose infusion rate | mg/kg/min | 0 to 20 | mg/kg/min (x1), umol/kg/min (x0.18016), mmol/kg/min (x180.16) |
 | `glucose_disposal` | Glucose disposal | mg/kg/min | 0 to 30 | mg/kg/min (x1), umol/kg/min (x0.18016), mmol/kg/min (x180.16) |
+| `oral_glucose_appearance` | Oral glucose appearance | mg/kg/min | 0 to 20 | mg/kg/min (x1), umol/kg/min (x0.18016), mmol/kg/min (x180.16) |
 | `urinary_glucose` | Urinary glucose | mg/min | 0 to 1000 | mg/min (x1), mg/h (x0.0166667), g/h (x16.6667), g/day (x0.694444), g/24h (x0.694444), mmol/min (x180.16), mmol/day (x0.125111), mmol/24h (x0.125111) |
 | `vo2` | Oxygen uptake | mL/min | 50 to 6000 | ml/min (x1), l/min (x1000) |
 | `vco2` | Carbon dioxide output | mL/min | 50 to 6000 | ml/min (x1), l/min (x1000) |
@@ -1028,6 +1029,17 @@ used.
   (`end_min = start_min + 1`).
 * IV glucose in g/kg is a `glucose_bolus`; per minute is a `glucose_infusion`.
 * The clamp's glucose infusion rate is the marker `glucose_infusion_rate` (mg/kg/min).
+* A tracer study's **oral (exogenous, meal) glucose appearance**, RaO, is the series
+  `oral_glucose_appearance` (mg/kg/min): the rate at which glucose from the meal reaches the
+  plasma, after the share the liver and muscle keep as glycogen. Read only the paper's
+  oral/exogenous/meal Ra. **Total Ra** (RaT, which includes endogenous production) is not it:
+  leave it out (`marker`, `glucose_appearance`; total Ra is not a series the model has).
+  A rate at a time is a `mean_in_window` or `curve_point`. A **cumulative amount** is the
+  area of the rate: "RaO AUC 0-2 h, 723 mg/kg" is `area_under_curve` with `unit` `mg/kg/min`,
+  `time_unit` `min` (or `h` with the number in mg/kg/min x h) and `times` the minutes the
+  paper sampled, not a new series; the area of a rate in mg/kg/min over minutes is mg/kg.
+  Grams need the body mass of the group, so a total printed only as grams (or as a percent of
+  the load) is left out (`input`, `unit_per_body_mass`) unless the paper also prints mg/kg.
 * Fasting studies: set `prefast_hours`. A "morning after an overnight fast" is about 10.
   A sample after 72 hours without food is a short arm with `prefast_hours: 72`, not
   a three-day arm: the person is spun up through a normal fed day and then fasted

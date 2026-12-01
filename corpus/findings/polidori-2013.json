@@ -262,10 +262,10 @@
       }
     },
     {
-      "what": "Placebo oral glucose appearance (RaO): AUC RaO 0-1, 0-2 and 0-6 h as geometric means 381, 723 and 1,018 mg/kg (Abstract; no dispersion) and maximum RaO 9.38 mg/kg/min (Results, LS geometric mean, no dispersion); the model has no series for this flux",
+      "what": "Placebo oral glucose appearance (RaO): AUC RaO 0-1, 0-2 and 0-6 h as geometric means 381, 723 and 1,018 mg/kg (Abstract; no dispersion) and maximum RaO 9.38 mg/kg/min (Results, LS geometric mean, no dispersion); the series `oral_glucose_appearance` exists now, but a number with no dispersion cannot be weighed",
       "missing": {
-        "kind": "marker",
-        "name": "oral_glucose_appearance"
+        "kind": "source",
+        "name": "uncertainty_not_printed"
       }
     },
     {
