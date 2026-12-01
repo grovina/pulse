@@ -1,0 +1,40 @@
+{
+  "paper": "rodas-2020",
+  "citation": {
+    "authors": "Rodas L, Martinez S, Aguilo A, Tauler P",
+    "title": "Caffeine supplementation induces higher IL-6 and IL-10 plasma levels in response to a treadmill exercise test",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "year": 2020,
+    "doi": "10.1186/s12970-020-00375-4",
+    "pmid": "32907591",
+    "pmcid": "PMC7487741"
+  },
+  "reported": [
+    {
+      "what": "Placebo-arm heart rate during the 60 min treadmill run at 70% VO2max: average 159 +/- 15 and maximum 168 +/- 12 beats/min (SD, n=13; the paper's comparison with caffeine is not used)",
+      "location": {
+        "where": "Results, Characteristics of the main exercise trials",
+        "quote": "average HR (159 ± 15 vs. 163 ± 15 beats·min− 1, p = 0.678) and maximum HR (168 ± 12 vs. 174 ± 12 beats·min− 1, p = 0.198)"
+      }
+    },
+    {
+      "what": "Placebo-arm plasma adrenaline immediately after the 60 min run (pg/mL, mean +/- SD, n=13)",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "adrenaline levels in the supplemented participants after exercise (257.3 ± 53.2 vs. 134.0 ± 25.7 pg·mL− 1, p = 0.03)"
+      }
+    },
+    {
+      "what": "Resting heart rate of the participants, beats/min (mean +/- SD, n=13); the paper does not say when or in what posture it was taken",
+      "location": {
+        "where": "Table 1, General characteristics of participants",
+        "quote": "Resting heart rate (beats·min−1) | 57.0 ± 4.8"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The placebo is 200 mL of fruit juice given about 70 min before the run, with no carbohydrate grams, energy or composition printed (and no fed or fasted state), so the run's heart-rate and adrenaline values cannot be written as the paper ran them, as chang-2016 was refused."
+}
