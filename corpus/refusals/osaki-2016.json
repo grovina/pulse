@@ -1,0 +1,61 @@
+{
+  "paper": "osaki-2016",
+  "citation": {
+    "authors": "Osaki N, Suzukamo C, Onizawa K, Hase T, Shimotoyodome A",
+    "title": "Increased plasma levels of glucose-dependent insulinotropic polypeptide are associated with decreased postprandial energy expenditure after modern Japanese meals",
+    "journal": "European Journal of Nutrition",
+    "year": 2016,
+    "doi": "10.1007/s00394-016-1216-y",
+    "pmid": "27112963",
+    "pmcid": "PMC5486637"
+  },
+  "reported": [
+    {
+      "what": "total GIP iAUC 0-4 h after breakfast, mean (SD), n = 9, traditional and modern diets (the meal's own grams not printed)",
+      "location": {
+        "where": "Table 1, row 'Total GIP iAUC (after breakfast)', columns Traditional and Modern",
+        "quote": "Total GIP iAUC (after breakfast)(pg 4 h/mL) | 283.36 (122.33)"
+      }
+    },
+    {
+      "what": "total GIP iAUC 0-6 h after lunch, mean (SD), n = 9, both diets (experiment 1)",
+      "location": {
+        "where": "Table 1, row 'iAUC (after lunch)' under Total GIP",
+        "quote": "iAUC (after lunch)(pg 6 h/mL) | 890.93 (254.31)"
+      }
+    },
+    {
+      "what": "blood glucose iAUC 0-4 h after breakfast, mean (SD), n = 9, both diets",
+      "location": {
+        "where": "Table 1, row 'Glucose iAUC (after breakfast)'",
+        "quote": "Glucose iAUC (after breakfast)(mmol 4 h/L) | 3.90 (1.30)"
+      }
+    },
+    {
+      "what": "insulin iAUC 0-4 h after breakfast, mean (SD), n = 9, both diets",
+      "location": {
+        "where": "Table 1, row 'Insulin iAUC (after breakfast)'",
+        "quote": "Insulin iAUC (after breakfast)(μIU 4 h/mL) | 55.39 (39.09)"
+      }
+    },
+    {
+      "what": "resting energy expenditure iAUC 0-4 h after breakfast, mean (SD), n = 9, both diets (experiment 1)",
+      "location": {
+        "where": "Table 2, row 'After breakfast (0-4 h) (kJ)'",
+        "quote": "After breakfast (0–4 h) (kJ) | 574.6 (513.7) | 619.5 (454.7)"
+      }
+    },
+    {
+      "what": "total GIP iAUC after breakfast and after lunch in the two-meal experiment (experiment 2), mean (SD), n = 9, ng units",
+      "location": {
+        "where": "Table 3, rows 'iAUC (after breakfast)' and 'iAUC (after lunch)' under Total GIP",
+        "quote": "iAUC (after lunch)(ng 6 h/mL) | 0.91 (0.22) | 1.27 (0.37)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The test meals are printed only as shares of the day (20, 40 and 40 % of energy for three meals, or 31 and 69 % for two) and the day's grams of carbohydrate, fat and protein; no meal's own grams are printed, and they cannot be derived from the day's percentages by the guide's rules, so no meal arm and none of its iAUCs can be written, and the fasting values appear only in Figs 1 to 3."
+}
