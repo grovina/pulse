@@ -1,0 +1,61 @@
+{
+  "paper": "schierbauer-2023",
+  "citation": {
+    "authors": "Schierbauer J, et al.",
+    "title": "Relationship between Blood Volume, Blood Lactate Quantity, and Lactate Concentrations during Exercise",
+    "journal": "Metabolites",
+    "year": 2023,
+    "doi": "10.3390/metabo13050632",
+    "pmid": "37233674",
+    "pmcid": "PMC10224562"
+  },
+  "reported": [
+    {
+      "what": "blood lactate at 60% of maximal power (P60%), mean +/- SD, n = 26, healthy women (Table 2)",
+      "location": {
+        "where": "Table 2, row [La-]60% (mmol/L), column Mean +/- SD",
+        "quote": "[La−]60% (mmol·L−1) | 2.5 ± 0.9"
+      }
+    },
+    {
+      "what": "blood lactate at maximum exercise (end of the test), mean +/- SD, n = 26 (Table 2)",
+      "location": {
+        "where": "Table 2, row [La-]end (mmol/L), column Mean +/- SD",
+        "quote": "[La−]end (mmol·L−1) | 11.3 ± 2.2"
+      }
+    },
+    {
+      "what": "maximum blood lactate concentration, mean +/- SD, n = 26 (Table 2)",
+      "location": {
+        "where": "Table 2, row [La-]max (mmol/L), column Mean +/- SD",
+        "quote": "[La−]max (mmol·L−1) | 12.1 ± 2.4"
+      }
+    },
+    {
+      "what": "blood lactate quantity at P60% and at maximum exercise, mean +/- SD, n = 26 (Table 2)",
+      "location": {
+        "where": "Table 2, rows La-60% (mmol) and La-end (mmol), column Mean +/- SD",
+        "quote": "La−60% (mmol) | 11.4 ± 4.2 ; La−end (mmol) | 52 ± 12.2"
+      }
+    },
+    {
+      "what": "blood volume at rest before exercise, mean +/- SD, n = 26 (Table 2)",
+      "location": {
+        "where": "Table 2, row BVrest (mL), column Mean +/- SD",
+        "quote": "BVrest (mL) | 4889 ± 836"
+      }
+    },
+    {
+      "what": "haemoglobin concentration at rest, mean +/- SD, n = 26 (Table 2)",
+      "location": {
+        "where": "Table 2, row [Hb]rest (g/dL), column Mean +/- SD",
+        "quote": "[Hb]rest (g·dL−1) | 13.4 ± 0.75"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "exercise_to_exhaustion_ramp"
+  },
+  "detail": "The one bout the paper runs is an incremental ramp to each woman's exhaustion (3 min at 50 W, then +50 W every 3 min, Methods 2.4), and the lactate at 60% of her own maximal power falls in a different stage for each woman at a minute the paper does not print, so no single activity level and sampling minute can be written; the end and maximum values are at exhaustion, and the resting values are blood volume and haemoglobin, which the model has no marker for."
+}
