@@ -169,6 +169,18 @@
         "2026-12-01"
       ],
       "hits": 184
+    },
+    {
+      "name": "GIP after oral glucose and meals",
+      "status": "active",
+      "why": "On pulse's trained side GIP is among the worst-fit markers (median |z| 1.35 over 18 items from only 6 papers), and incretins are the lever on late meal insulin (STATE iter 125-127; the soma seam). Needs healthy adults given an oral glucose load or a meal of stated composition, with plasma total GIP (the intact form is left out by the corpus rules) and ideally insulin, glucose and GLP-1 printed in tables or text with labelled uncertainty and n at stated minutes, or as areas with their sampling times; not diabetes-only cohorts, drug arms without a separate placebo, figure-only curves or infusions.",
+      "query": "(\"glucose-dependent insulinotropic\"[Title] OR GIP[Title] OR incretin[Title] OR incretins[Title]) AND (meal[All Fields] OR \"oral glucose\"[All Fields] OR OGTT[All Fields] OR breakfast[All Fields]) AND healthy[All Fields] AND humans[All Fields] AND \"open access\"[filter]",
+      "screened": 526,
+      "queued": 7,
+      "batches": [
+        "2026-12-01"
+      ],
+      "hits": 526
     }
   ]
 }

@@ -1,0 +1,40 @@
+{
+ "paper": "mofidi-2012",
+ "citation": "Mofidi A, et al. The Acute Impact of Ingestion of Sourdough and Whole-Grain Breads on Blood Glucose, Insulin, and Incretins in Overweight and Obese Men. J Nutr Metab 2012.",
+ "doi": "10.1155/2012/184710",
+ "pmid": "22474577",
+ "pmcid": "PMC3317179",
+ "licence": "CC BY 3.0",
+ "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+ "protocol": "Overnight fast; five breads (white as reference) matched for 50 g available carbohydrate (part 1) or 107 g bread mass (part 2); samples 0, 15, 30, 45, 60, 90, 120, 150, 180 min",
+ "protocol_kinds": [
+  "other"
+ ],
+ "population": "n=12 (part 1) and n=11 (part 2) overweight or obese men at risk of glucose intolerance",
+ "population_class": "mixed",
+ "reports": [
+  {
+   "marker": "gip",
+   "where": "Tables 3 and 4 (iAUC 0-180 min)",
+   "form": "table"
+  },
+  {
+   "marker": "glucose",
+   "where": "Tables 3 and 4 (iAUC)",
+   "form": "table"
+  },
+  {
+   "marker": "insulin",
+   "where": "Tables 3 and 4 (iAUC)",
+   "form": "table"
+  },
+  {
+   "marker": "glp1",
+   "where": "Tables 3 and 4 (iAUC)",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sem",
+ "figure_only": false,
+ "note": "Four incretin-and-insulin areas for five breads of printed carbohydrate; white bread is a plain carbohydrate meal. Overweight men, areas only (no per-minute table); the glucose units look odd (mM/L.min), check."
+}

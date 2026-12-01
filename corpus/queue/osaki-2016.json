@@ -1,0 +1,35 @@
+{
+ "paper": "osaki-2016",
+ "citation": "Osaki N, et al. Increased plasma levels of glucose-dependent insulinotropic polypeptide are associated with decreased postprandial energy expenditure after a modern Japanese meal compared with a traditional one. Eur J Nutr 2016.",
+ "doi": "10.1007/s00394-016-1216-y",
+ "pmid": "27112963",
+ "pmcid": "PMC5486637",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "protocol": "Overnight fast (12 h); crossover of a traditional or a modern Japanese test diet of three meals (about 8.8 vs 9.2 MJ per day; carbohydrate/fat/protein 364/30/66 g vs 332/66/77 g; 20% breakfast, 40% lunch, 40% dinner); blood hourly over the day, areas over 0-4 h after breakfast and 4-10 h after lunch",
+ "protocol_kinds": [
+  "mixed meal"
+ ],
+ "population": "n=9 healthy Japanese men, no diabetes",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "gip",
+   "where": "Table 1 and Table 3 (iAUC after breakfast, lunch, both diets)",
+   "form": "table"
+  },
+  {
+   "marker": "glucose",
+   "where": "Table 1 (iAUC)",
+   "form": "table"
+  },
+  {
+   "marker": "insulin",
+   "where": "Table 1 (iAUC)",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Total GIP, healthy men, two meal kinds of printed composition; but GIP is given only as areas over 4-6 h windows, so a reader must pair them with the sampling minutes. Table 1 and Table 3 print different GIP units (pg vs ng); check."
+}
