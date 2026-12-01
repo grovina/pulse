@@ -1,0 +1,227 @@
+{
+  "paper": "bloomer-2010",
+  "citation": {
+    "authors": "Bloomer RJ, Canale RE, Shastri S, Suvarnapathki S",
+    "title": "Effect of oral intake of capsaicinoid beadlets on catecholamine secretion and blood markers of lipolysis in healthy adults: a randomized, placebo controlled, double-blind, cross-over study",
+    "journal": "Lipids in Health and Disease",
+    "year": 2010,
+    "doi": "10.1186/1476-511X-9-72",
+    "pmid": "20633266",
+    "pmcid": "PMC2912905"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Twenty young, exercise-trained adults described as healthy, 10 men and 10 women (Methods, Subjects: no smoker, no diagnosed cardiovascular or metabolic disease). Table 1 gives mean +/- SEM by sex only: men age 25.5 +/- 1.2 y, BMI 25.2 +/- 0.6 kg/m2; women age 23.9 +/- 1.3 y, BMI 21.7 +/- 1.1 kg/m2. No pooled age or BMI is printed for the 20, the group the findings are about, so both are null."
+  },
+  "protocols": [
+    {
+      "name": "placebo_fasted_rest",
+      "description": "Placebo arm (cellulose capsule, no energy). Subjects reported after a 12 h fast (Methods: 'in a 12 hour fasted state'; no food until testing ended; water ad libitum, not an input). Seated rest 30 min (arm minutes 0 to 29); Pre blood sample, HR and BP at minute 30; placebo capsule at minute 30; 2 h sample at minute 150 (2 h post intake). The arm ends at minute 150 (duration 151), before the 30-min treadmill bout that began after the 2 h sample; no activity is entered and no finding uses minutes after the bout. The 12 h fast is prefast_hours; start_hour 8.0 is assumed ('All testing was started by 0800 hours' gives a deadline, not the clock time of this arm). The standardised meal-replacement diet of the day before (about 2000 kcal men, 1250 kcal women, composition not printed) lies before the fast and is not entered.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_epinephrine_curve",
+      "description": "Plasma epinephrine on the placebo day at the two pre-exercise samples: Pre (after the 30 min seated rest) and 2 h after the placebo capsule",
+      "marker": "epinephrine",
+      "statistic": "curve",
+      "protocols": [
+        "placebo_fasted_rest"
+      ],
+      "unit": "pg/mL",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 37.65,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 27.16,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 36.54,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 21.31,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, Epinephrine (pg·mL -1) Placebo row, Pre and 2 hr (pre-ex) columns",
+        "quote": "Epinephrine (pg·mL-1) Placebo | 37.65 ± 27.16 | 36.54 ± 21.31"
+      }
+    },
+    {
+      "id": "placebo_ffa_curve",
+      "description": "Plasma free fatty acids on the placebo day at the two pre-exercise samples: Pre (after the 30 min seated rest) and 2 h after the placebo capsule",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "placebo_fasted_rest"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 0.25,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.1,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 0.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.18,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 4, Free fatty acid (mmol·L -1) Placebo row, Pre and 2 hr (pre-ex) columns",
+        "quote": "Free fatty acid (mmol·L-1) Placebo | 0.25 ± 0.10 | 0.30 ± 0.18"
+      }
+    },
+    {
+      "id": "placebo_pre_heart_rate",
+      "description": "Heart rate on the placebo day at the Pre sample, after the 30 min seated rest (the only heart-rate row whose posture the paper states)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted_rest"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 60,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, HR (bpm) Placebo row, Pre column; Methods: seated 30 min rest before the Pre measures",
+        "quote": "HR (bpm) Placebo | 60 ± 12"
+      }
+    },
+    {
+      "id": "placebo_pre_systolic_bp",
+      "description": "Systolic blood pressure on the placebo day at the Pre sample, after the 30 min seated rest",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted_rest"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 112,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, SBP (mmHg) Placebo row, Pre column; Methods: seated 30 min rest before the Pre measures",
+        "quote": "SBP (mmHg) Placebo | 112 ± 11"
+      }
+    },
+    {
+      "id": "placebo_pre_diastolic_bp",
+      "description": "Diastolic blood pressure on the placebo day at the Pre sample, after the 30 min seated rest",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted_rest"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 71,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, DBP (mmHg) Placebo row, Pre column; Methods: seated 30 min rest before the Pre measures",
+        "quote": "DBP (mmHg) Placebo | 71 ± 10"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "norepinephrine on the placebo arm at Pre, 2 h, 2.5 h and 4 h (Table 3, Norepinephrine (pg·mL -1) Placebo row)",
+      "missing": {
+        "kind": "marker",
+        "name": "norepinephrine"
+      }
+    },
+    {
+      "what": "glycerol on the placebo arm at Pre, 2 h, 2.5 h and 4 h (Table 4, Glycerol (μg·mL -1) Placebo row)",
+      "missing": {
+        "kind": "marker",
+        "name": "glycerol"
+      }
+    },
+    {
+      "what": "epinephrine at 2.5 h (1 min after the 30 min treadmill bout) and 4 h (90 min after) on the placebo arm (Table 3, Epinephrine (pg·mL -1) Placebo row); the bout is set by 65% of maximal heart rate reserve, with no VO2 and no VO2max printed, so the exercise level cannot be written",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "free fatty acids at 2.5 h and 4 h on the placebo arm (Table 4, Free fatty acid (mmol·L -1) Placebo row), after the same bout set by heart-rate reserve",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "heart rate, SBP and DBP at 2.5 h (1 min after), 3 h (30 min after) and 4 h (90 min after) the bout on the placebo arm (Table 2, placebo rows), set by heart-rate reserve with no VO2 printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "heart rate, SBP and DBP at 1 h and 2 h (pre-exercise, Table 2, placebo rows): the paper states the seated posture only for the rest before Pre, and the posture of these rest rows is not printed",
+      "missing": {
+        "kind": "input",
+        "name": "posture"
+      }
+    },
+    {
+      "what": "all values of the Capsimax (capsaicinoid supplement) arm in Tables 2, 3 and 4, and the Capsimax-minus-placebo percent-change comparisons (Table 5)",
+      "missing": {
+        "kind": "input",
+        "name": "drug"
+      }
+    }
+  ]
+}
