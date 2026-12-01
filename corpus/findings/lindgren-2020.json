@@ -42,19 +42,22 @@
           "t_min": 0,
           "carbs_g": 82.53,
           "fat_g": 10.48,
-          "protein_g": 24.89
+          "protein_g": 24.89,
+          "form": "mixed"
         },
         {
           "t_min": 300,
           "carbs_g": 56.05,
           "fat_g": 25.59,
-          "protein_g": 37.88
+          "protein_g": 37.88,
+          "form": "mixed"
         },
         {
           "t_min": 540,
           "carbs_g": 69.0,
           "fat_g": 26.83,
-          "protein_g": 43.12
+          "protein_g": 43.12,
+          "form": "mixed"
         }
       ]
     },
@@ -72,13 +75,15 @@
           "t_min": 0,
           "carbs_g": 82.53,
           "fat_g": 10.48,
-          "protein_g": 24.89
+          "protein_g": 24.89,
+          "form": "mixed"
         },
         {
           "t_min": 540,
           "carbs_g": 69.0,
           "fat_g": 26.83,
-          "protein_g": 43.12
+          "protein_g": 43.12,
+          "form": "mixed"
         }
       ]
     }
