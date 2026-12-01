@@ -1,0 +1,1228 @@
+{
+  "paper": "mofidi-2012",
+  "citation": {
+    "authors": "Mofidi A, Ferraro ZM, Stewart KA, Tulk HMF, Robinson LE, Duncan AM, Graham TE",
+    "title": "The Acute Impact of Ingestion of Sourdough and Whole-Grain Breads on Blood Glucose, Insulin, and Incretins in Overweight and Obese Men",
+    "journal": "Journal of Nutrition and Metabolism",
+    "year": 2012,
+    "doi": "10.1155/2012/184710",
+    "pmid": "22474577",
+    "pmcid": "PMC3317179"
+  },
+  "population": {
+    "n": 14,
+    "sex": "male",
+    "age_years": {
+      "mean": 54.9,
+      "sd": 6.93,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 29.1,
+      "sd": 3.81,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Fourteen overweight or obese men (BMI 25 to 35 kg/m2 at enrolment, Methods 2): 12 in part 1, 11 in part 2, 9 of them in both (Results 3.2.1). Age and BMI are part 1's, Results 3.1.1: 'age: 54.9 ± 2.0 y, BMI: 29.1 ± 1.1 kg/m2' (mean ± SEM; sd = SEM x sqrt(12), computed). Screened at a prestudy 2 h OGTT and excluded for fasting glucose above 6.1 mmol/L, 2 h glucose above 7.8 mmol/L or fasting insulin above 90 pmol/L (Methods 2), so 'healthy' is the screen. Methods 2 allowed antidepressants and antihypertensives; the paper does not say how many took them. Part 1 and part 2 share 9 men, and the sourdough bread (107.3 g, 50 g available CHO) was eaten in both parts, so those two arms are repeat measures of the same bread in overlapping groups."
+  },
+  "protocols": [
+    {
+      "name": "p1_11grain",
+      "description": "Part 1: 11-grain bread, 151.0 g (Table 1), 50 g available CHO, with 250 mL water, after a 12 h overnight fast (Methods 2.1); paper clock -15 min (start of eating, fasting sample) is arm minute 0, so arm minute = paper minute + 15; samples at arm minutes 0,15,30,45,60,75,105,135,165,195",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 3.1,
+          "protein_g": 16.9,
+          "fibre_g": 12.8,
+          "sugars_g": 5.1,
+          "form": "solid",
+          "food": "11-grain bread, 151.0 g"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "p1_sprouted",
+      "description": "Part 1: sprouted-grain bread, 157.2 g (Table 1), 50 g available CHO, with 250 mL water, after a 12 h overnight fast (Methods 2.1); paper clock -15 min (start of eating, fasting sample) is arm minute 0, so arm minute = paper minute + 15; samples at arm minutes 0,15,30,45,60,75,105,135,165,195",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 2.9,
+          "protein_g": 22.3,
+          "fibre_g": 12.1,
+          "sugars_g": 3.6,
+          "form": "solid",
+          "food": "sprouted-grain bread, 157.2 g"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "p1_sourdough",
+      "description": "Part 1: sourdough white bread, 107.3 g (Table 1), 50 g available CHO, with 250 mL water, after a 12 h overnight fast (Methods 2.1); paper clock -15 min (start of eating, fasting sample) is arm minute 0, so arm minute = paper minute + 15; samples at arm minutes 0,15,30,45,60,75,105,135,165,195",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 4.3,
+          "protein_g": 9.0,
+          "fibre_g": 5.2,
+          "sugars_g": 4.5,
+          "form": "solid",
+          "food": "sourdough bread, 107.3 g"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "p1_12grain",
+      "description": "Part 1: 12-grain bread, 122.2 g (Table 1), 50 g available CHO, with 250 mL water, after a 12 h overnight fast (Methods 2.1); paper clock -15 min (start of eating, fasting sample) is arm minute 0, so arm minute = paper minute + 15; samples at arm minutes 0,15,30,45,60,75,105,135,165,195",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 5.2,
+          "protein_g": 12.6,
+          "fibre_g": 11.0,
+          "sugars_g": 7.4,
+          "form": "solid",
+          "food": "12-grain bread, 122.2 g"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "p1_white",
+      "description": "Part 1: white bread, 110.3 g (Table 1), 50 g available CHO, with 250 mL water, after a 12 h overnight fast (Methods 2.1); paper clock -15 min (start of eating, fasting sample) is arm minute 0, so arm minute = paper minute + 15; samples at arm minutes 0,15,30,45,60,75,105,135,165,195",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 3.6,
+          "protein_g": 9.8,
+          "fibre_g": 4.9,
+          "sugars_g": 6.4,
+          "form": "solid",
+          "food": "white bread, 110.3 g"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "p2_11grain",
+      "description": "Part 2: 11-grain bread, 107.3 g portion (Table 2), 35.5 g available CHO, with 250 mL water, after a 12 h overnight fast (Methods 2.1); paper clock -15 min is arm minute 0, arm minute = paper minute + 15; samples at arm minutes 0,15,30,45,60,75,105,135,165,195. Part 2 subjects' age and BMI as overridden",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 35.5,
+          "fat_g": 2.2,
+          "protein_g": 12.0,
+          "fibre_g": 9.1,
+          "sugars_g": 4.3,
+          "form": "solid",
+          "food": "11-grain bread, 107.3 g"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 53.9,
+          "sd": 5.64,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.6,
+          "sd": 2.32,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "p2_sprouted",
+      "description": "Part 2: sprouted-grain bread, 107.3 g portion (Table 2), 34.0 g available CHO, with 250 mL water, after a 12 h overnight fast (Methods 2.1); paper clock -15 min is arm minute 0, arm minute = paper minute + 15; samples at arm minutes 0,15,30,45,60,75,105,135,165,195. Part 2 subjects' age and BMI as overridden",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 34.0,
+          "fat_g": 2.0,
+          "protein_g": 15.2,
+          "fibre_g": 8.2,
+          "sugars_g": 2.4,
+          "form": "solid",
+          "food": "sprouted-grain bread, 107.3 g"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 53.9,
+          "sd": 5.64,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.6,
+          "sd": 2.32,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "p2_sourdough",
+      "description": "Part 2: sourdough white bread, 107.3 g portion (Table 2), 50.0 g available CHO, with 250 mL water, after a 12 h overnight fast (Methods 2.1); paper clock -15 min is arm minute 0, arm minute = paper minute + 15; samples at arm minutes 0,15,30,45,60,75,105,135,165,195. Part 2 subjects' age and BMI as overridden",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 4.2,
+          "protein_g": 9.0,
+          "fibre_g": 5.2,
+          "sugars_g": 4.5,
+          "form": "solid",
+          "food": "sourdough bread, 107.3 g"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 53.9,
+          "sd": 5.64,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.6,
+          "sd": 2.32,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "p2_12grain",
+      "description": "Part 2: 12-grain bread, 107.3 g portion (Table 2), 43.8 g available CHO, with 250 mL water, after a 12 h overnight fast (Methods 2.1); paper clock -15 min is arm minute 0, arm minute = paper minute + 15; samples at arm minutes 0,15,30,45,60,75,105,135,165,195. Part 2 subjects' age and BMI as overridden",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 43.8,
+          "fat_g": 4.6,
+          "protein_g": 11.0,
+          "fibre_g": 9.6,
+          "sugars_g": 6.5,
+          "form": "solid",
+          "food": "12-grain bread, 107.3 g"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 53.9,
+          "sd": 5.64,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.6,
+          "sd": 2.32,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "p2_white",
+      "description": "Part 2: white bread, 107.3 g portion (Table 2), 48.6 g available CHO, with 250 mL water, after a 12 h overnight fast (Methods 2.1); paper clock -15 min is arm minute 0, arm minute = paper minute + 15; samples at arm minutes 0,15,30,45,60,75,105,135,165,195. Part 2 subjects' age and BMI as overridden",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 48.6,
+          "fat_g": 3.5,
+          "protein_g": 9.5,
+          "fibre_g": 4.8,
+          "sugars_g": 6.2,
+          "form": "solid",
+          "food": "white bread, 107.3 g"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 53.9,
+          "sd": 5.64,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.6,
+          "sd": 2.32,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_p1",
+      "description": "Fasting blood sample drawn at -15 min, just before the test bread, after an overnight 12 h fast (Methods: 'after an overnight (12 h) fast'); the paper gives no clock time or run-in, so a 30-minute fasted arm read at minutes 29-30 stands for it; part 1 group",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasted_p2",
+      "description": "Fasting blood sample drawn at -15 min, just before the test bread, after an overnight 12 h fast (Methods: 'after an overnight (12 h) fast'); the paper gives no clock time or run-in, so a 30-minute fasted arm read at minutes 29-30 stands for it; part 2 group",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 53.9,
+          "sd": 5.64,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.6,
+          "sd": 2.32,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "p1_insulin_iauc_11grain",
+      "description": "Part 1: incremental serum insulin (radioimmunoassay) area, 11-grain bread, mean and SEM; n 12. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 0.1 nmol/L, 20 uU/mL over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p1_11grain"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 31.6,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (nM/L ∗ 180 min)', column '11-grain'",
+        "quote": "Insulin (nM/L ∗ 180 min) | 31.6a ± 6"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p1_gip_iauc_11grain",
+      "description": "Part 1: incremental plasma TOTAL GIP (Human GIP (Total) ELISA, 100% cross-reactivity with intact GIP(1-42) and GIP(3-42); the paper states the form) area, 11-grain bread, mean and SEM; n 12. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 15 pmol/L over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "gip",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p1_11grain"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 3.2,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, row 'GIP (nM/L ∗ 180 min)', column '11-grain'",
+        "quote": "GIP (nM/L ∗ 180 min) | 3.2 ± 0.4"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p1_insulin_iauc_sprouted",
+      "description": "Part 1: incremental serum insulin (radioimmunoassay) area, sprouted-grain bread, mean and SEM; n 12. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 0.1 nmol/L, 20 uU/mL over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p1_sprouted"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 30.4,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (nM/L ∗ 180 min)', column 'Sprouted-grain'",
+        "quote": "Insulin (nM/L ∗ 180 min) | 30.4a ± 5"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p1_gip_iauc_sprouted",
+      "description": "Part 1: incremental plasma TOTAL GIP (Human GIP (Total) ELISA, 100% cross-reactivity with intact GIP(1-42) and GIP(3-42); the paper states the form) area, sprouted-grain bread, mean and SEM; n 12. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 15 pmol/L over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "gip",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p1_sprouted"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 3.7,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, row 'GIP (nM/L ∗ 180 min)', column 'Sprouted-grain'",
+        "quote": "GIP (nM/L ∗ 180 min) | 3.7 ± 0.3"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p1_insulin_iauc_sourdough",
+      "description": "Part 1: incremental serum insulin (radioimmunoassay) area, sourdough bread, mean and SEM; n 12. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 0.1 nmol/L, 20 uU/mL over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p1_sourdough"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 21.4,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.3,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (nM/L ∗ 180 min)', column 'Sourdough'",
+        "quote": "Insulin (nM/L ∗ 180 min) | 21.4b ± 3.3"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p1_gip_iauc_sourdough",
+      "description": "Part 1: incremental plasma TOTAL GIP (Human GIP (Total) ELISA, 100% cross-reactivity with intact GIP(1-42) and GIP(3-42); the paper states the form) area, sourdough bread, mean and SEM; n 12. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 15 pmol/L over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "gip",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p1_sourdough"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 3.6,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, row 'GIP (nM/L ∗ 180 min)', column 'Sourdough'",
+        "quote": "GIP (nM/L ∗ 180 min) | 3.6 ± 0.4"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p1_insulin_iauc_12grain",
+      "description": "Part 1: incremental serum insulin (radioimmunoassay) area, 12-grain bread, mean and SEM; n 12. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 0.1 nmol/L, 20 uU/mL over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p1_12grain"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 25.9,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.8,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (nM/L ∗ 180 min)', column '12-grain'",
+        "quote": "Insulin (nM/L ∗ 180 min) | 25.9ab ± 6.8"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p1_gip_iauc_12grain",
+      "description": "Part 1: incremental plasma TOTAL GIP (Human GIP (Total) ELISA, 100% cross-reactivity with intact GIP(1-42) and GIP(3-42); the paper states the form) area, 12-grain bread, mean and SEM; n 12. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 15 pmol/L over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "gip",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p1_12grain"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 3.6,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, row 'GIP (nM/L ∗ 180 min)', column '12-grain'",
+        "quote": "GIP (nM/L ∗ 180 min) | 3.6 ± 0.4"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p1_insulin_iauc_white",
+      "description": "Part 1: incremental serum insulin (radioimmunoassay) area, white bread, mean and SEM; n 12. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 0.1 nmol/L, 20 uU/mL over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p1_white"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 24.1,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.5,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (nM/L ∗ 180 min)', column 'White'",
+        "quote": "Insulin (nM/L ∗ 180 min) | 24.1b ± 4.5"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p1_gip_iauc_white",
+      "description": "Part 1: incremental plasma TOTAL GIP (Human GIP (Total) ELISA, 100% cross-reactivity with intact GIP(1-42) and GIP(3-42); the paper states the form) area, white bread, mean and SEM; n 12. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 15 pmol/L over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "gip",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p1_white"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 3.3,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, row 'GIP (nM/L ∗ 180 min)', column 'White'",
+        "quote": "GIP (nM/L ∗ 180 min) | 3.3 ± 0.2"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p2_insulin_iauc_11grain",
+      "description": "Part 2: incremental serum insulin (radioimmunoassay) area, 11-grain bread, mean and SEM; n 11. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 0.1 nmol/L, 20 uU/mL over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p2_11grain"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 16.2,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.1,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 4, row 'Insulin (nM/L ∗ 180 min)', column '11-grain'",
+        "quote": "Insulin (nM/L ∗ 180 min) | 16.2ac ± 2.1"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p2_gip_iauc_11grain",
+      "description": "Part 2: incremental plasma TOTAL GIP (Human GIP (Total) ELISA, 100% cross-reactivity with intact GIP(1-42) and GIP(3-42); the paper states the form) area, 11-grain bread, mean and SEM; n 11. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 15 pmol/L over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "gip",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p2_11grain"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 2.7,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 4, row 'GIP (nM/L ∗ 180 min)', column '11-grain'",
+        "quote": "GIP (nM/L ∗ 180 min) | 2.7a ± 0.3"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p2_insulin_iauc_sprouted",
+      "description": "Part 2: incremental serum insulin (radioimmunoassay) area, sprouted-grain bread, mean and SEM; n 11. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 0.1 nmol/L, 20 uU/mL over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p2_sprouted"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 12.7,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.9,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 4, row 'Insulin (nM/L ∗ 180 min)', column 'Sprouted-grain'",
+        "quote": "Insulin (nM/L ∗ 180 min) | 12.7ac ± 1.9"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p2_gip_iauc_sprouted",
+      "description": "Part 2: incremental plasma TOTAL GIP (Human GIP (Total) ELISA, 100% cross-reactivity with intact GIP(1-42) and GIP(3-42); the paper states the form) area, sprouted-grain bread, mean and SEM; n 11. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 15 pmol/L over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "gip",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p2_sprouted"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 3.1,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 4, row 'GIP (nM/L ∗ 180 min)', column 'Sprouted-grain'",
+        "quote": "GIP (nM/L ∗ 180 min) | 3.1ab ± 0.3"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p2_insulin_iauc_sourdough",
+      "description": "Part 2: incremental serum insulin (radioimmunoassay) area, sourdough bread, mean and SEM; n 11. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 0.1 nmol/L, 20 uU/mL over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p2_sourdough"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 21.5,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.7,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 4, row 'Insulin (nM/L ∗ 180 min)', column 'Sourdough'",
+        "quote": "Insulin (nM/L ∗ 180 min) | 21.5b ± 2.7"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p2_gip_iauc_sourdough",
+      "description": "Part 2: incremental plasma TOTAL GIP (Human GIP (Total) ELISA, 100% cross-reactivity with intact GIP(1-42) and GIP(3-42); the paper states the form) area, sourdough bread, mean and SEM; n 11. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 15 pmol/L over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "gip",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p2_sourdough"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 3.5,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 4, row 'GIP (nM/L ∗ 180 min)', column 'Sourdough'",
+        "quote": "GIP (nM/L ∗ 180 min) | 3.5bc ± 0.3"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p2_insulin_iauc_12grain",
+      "description": "Part 2: incremental serum insulin (radioimmunoassay) area, 12-grain bread, mean and SEM; n 11. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 0.1 nmol/L, 20 uU/mL over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p2_12grain"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 16.8,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.4,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 4, row 'Insulin (nM/L ∗ 180 min)', column '12-grain'",
+        "quote": "Insulin (nM/L ∗ 180 min) | 16.8a ± 2.4"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p2_gip_iauc_12grain",
+      "description": "Part 2: incremental plasma TOTAL GIP (Human GIP (Total) ELISA, 100% cross-reactivity with intact GIP(1-42) and GIP(3-42); the paper states the form) area, 12-grain bread, mean and SEM; n 11. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 15 pmol/L over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "gip",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p2_12grain"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 3.3,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 4, row 'GIP (nM/L ∗ 180 min)', column '12-grain'",
+        "quote": "GIP (nM/L ∗ 180 min) | 3.3ac ± 0.4"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p2_insulin_iauc_white",
+      "description": "Part 2: incremental serum insulin (radioimmunoassay) area, white bread, mean and SEM; n 11. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 0.1 nmol/L, 20 uU/mL over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p2_white"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 18.1,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.4,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 4, row 'Insulin (nM/L ∗ 180 min)', column 'White'",
+        "quote": "Insulin (nM/L ∗ 180 min) | 18.1bc ± 3.4"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p2_gip_iauc_white",
+      "description": "Part 2: incremental plasma TOTAL GIP (Human GIP (Total) ELISA, 100% cross-reactivity with intact GIP(1-42) and GIP(3-42); the paper states the form) area, white bread, mean and SEM; n 11. Trapezoid area over the paper's 0 to 180 min samples (arm minutes 15 to 195; Table title 'for 180 min'), baseline the fasting sample at -15 min (arm minute 0, taken as eating began); Methods: 'Time point -15 was used as the baseline, and values below the baseline were considered to be negative peaks' (net, below_baseline subtracted). The paper does not say whether the -15 to 0 interval is in the area; read from its stated 180 min span. Printed unit 'nM/L * 180 min' read literally as nmol/L x min (mean rise about 15 pmol/L over 195 min is physiologic); the same table's glucose row is not, and is left out",
+      "marker": "gip",
+      "statistic": "incremental_area",
+      "protocols": [
+        "p2_white"
+      ],
+      "times": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        105,
+        135,
+        165,
+        195
+      ],
+      "below_baseline": "subtracted",
+      "value": 4.0,
+      "unit": "nmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 4, row 'GIP (nM/L ∗ 180 min)', column 'White'",
+        "quote": "GIP (nM/L ∗ 180 min) | 4.0b ± 0.7"
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      }
+    },
+    {
+      "id": "p1_fasting_glucose",
+      "description": "Part 1 fasting glucose at -15 min (venous blood, heparin tube, YSI 2300 analyser; whole blood or plasma not stated), mean and SEM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_p1"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 4.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 12
+      },
+      "location": {
+        "where": "Results 3.1.1",
+        "quote": "Twelve subjects (age: 54.9 ± 2.0 y, BMI: 29.1 ± 1.1 kg/m2, fasting blood glucose: 4.5 ± 0.1 mmol/L, fasting serum insulin: 50.8 ± 4.8 pmol/L) completed part 1 of the study."
+      }
+    },
+    {
+      "id": "p1_fasting_insulin",
+      "description": "Part 1 fasting serum insulin at -15 min, mean and SEM",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_p1"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 50.8,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.8,
+        "n": 12
+      },
+      "location": {
+        "where": "Results 3.1.1",
+        "quote": "Twelve subjects (age: 54.9 ± 2.0 y, BMI: 29.1 ± 1.1 kg/m2, fasting blood glucose: 4.5 ± 0.1 mmol/L, fasting serum insulin: 50.8 ± 4.8 pmol/L) completed part 1 of the study."
+      }
+    },
+    {
+      "id": "p2_fasting_glucose",
+      "description": "Part 2 fasting glucose at -15 min (venous blood, heparin tube, YSI 2300 analyser; whole blood or plasma not stated), mean and SEM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_p2"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 4.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 11
+      },
+      "location": {
+        "where": "Results 3.2.1",
+        "quote": "Eleven subjects (age: 53.9 ± 1.7 y, BMI: 28.6 ± 0.7 kg/m2, fasting glucose: 4.6 ± 0.1 mmol/L, fasting insulin: 40.6 ± 5.7 pmol/L) completed part 2 of the study."
+      }
+    },
+    {
+      "id": "p2_fasting_insulin",
+      "description": "Part 2 fasting serum insulin at -15 min, mean and SEM",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_p2"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 40.6,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.7,
+        "n": 11
+      },
+      "location": {
+        "where": "Results 3.2.1",
+        "quote": "Eleven subjects (age: 53.9 ± 1.7 y, BMI: 28.6 ± 0.7 kg/m2, fasting glucose: 4.6 ± 0.1 mmol/L, fasting insulin: 40.6 ± 5.7 pmol/L) completed part 2 of the study."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "glucose incremental areas 0 to 180 min, Table 3 and Table 4 (printed 'mM/L·min', values 0.17 to 0.72); as a 195-min area that is a mean rise near 0.003 mmol/L, not a glucose response, so the unit is not one the numbers support; Table 3 12-grain SEM printed as ±11.0; the same row's unit in the insulin and GIP rows is kept because their magnitudes are physiologic as printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "GLP-1 incremental areas 0 to 180 min, Table 3 (nM/L ∗ 180 min) and Table 4 (pM/L ∗ 180 min): the row is footnoted as a geometric mean, which cannot be negative, yet -0.04 (Table 3 sourdough), -0.05 and -0.19 (Table 4) are printed; the unit differs between the tables; a GLP-1 area is ratio-only in the model",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "glucose, insulin, GIP and GLP-1 time courses at each sampling time, both parts (Figures 1 to 6): figures only, no per-minute values printed",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "insulin sensitivity index (Matsuda), parts 1 and 2 (Methods 2.3; Results 3.1.3 and 3.2.3): 'not significantly different among the breads (data not shown)'",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}
