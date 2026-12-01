@@ -1,0 +1,40 @@
+{
+  "paper": "nuuttila-2024",
+  "citation": {
+    "authors": "Nuuttila OP, et al.",
+    "title": "Durability in recreational runners: effects of 90-min low-intensity exercise on the running speed at the lactate threshold",
+    "journal": "European Journal of Applied Physiology",
+    "year": 2024,
+    "doi": "10.1007/s00421-024-05631-y",
+    "pmid": "39384626",
+    "pmcid": "PMC11889008"
+  },
+  "reported": [
+    {
+      "what": "the 90-min run (LIT90) at 90% of the first lactate threshold speed, 60.5 to 63.9% of vmax: its speed is printed, but its oxygen uptake only per distance (ml/kg/km), not per minute or as a % of VO2max",
+      "location": {
+        "where": "Results, 90-min low-intensity exercise, and Table 2 (speed and VO2 rows)",
+        "quote": "The LIT90 was run at a speed that was 90% of the individual’s LT1v in the incremental treadmill test."
+      }
+    },
+    {
+      "what": "the VO2 of the 90-min run, printed in ml/kg/km (economy per distance), not in mL/kg/min",
+      "location": {
+        "where": "Table 2, VO2 row",
+        "quote": "VO2 (ml/kg/km) | 216 ± 12 | 218 ± 20"
+      }
+    },
+    {
+      "what": "blood lactate at the end of the 90-min run (T6, 90 min), mean and SD by sex, and the heart rate and percentage-of-maximum rows of the same run",
+      "location": {
+        "where": "Table 2, blood lactate row (end of exercise, T6)",
+        "quote": "Blood lactate (mmol/l) | 1.17 ± 0.40 | 1.48 ± 0.41"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The run's intensity is printed as a speed relative to the threshold speed and its oxygen uptake only per distance, so the model's activity level for the bout (mL/kg/min) cannot be written from the paper without an arithmetic the guide does not list, and the 90-min values, which are all the paper's findings, depend on it."
+}
