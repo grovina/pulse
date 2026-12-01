@@ -181,6 +181,18 @@
         "2026-12-01"
       ],
       "hits": 526
+    },
+    {
+      "name": "tracer studies of meal glucose appearance and liver glucose output",
+      "status": "active",
+      "why": "The late-meal miss traces to meal carbohydrate reaching the blood too slowly (a tracer study measures about 30 g by 1 h and 56 g by 2 h; the model gives 15 and 27) and only a few tracer papers back that; hepatic glucose output is among the worst-fit markers on few papers (median |z| 1.05, 4 papers). Needs healthy adults given an oral glucose load or a mixed meal of stated composition with dual- or triple-tracer measurements (rate of appearance of ingested glucose, endogenous glucose production, disappearance, cumulative oral glucose appearance) printed in tables or text with labelled uncertainty and n at stated minutes or as areas over stated windows, plus glucose and insulin of the same arm; not diabetes-only cohorts, clamps without a meal, drug arms without a control, figure-only curves. The suggested query used All Fields and matched 2,731 papers, so the tracer and meal terms were restricted to Title/Abstract (59 hits).",
+      "query": "(\"rate of appearance\"[Title/Abstract] OR \"endogenous glucose production\"[Title/Abstract] OR \"triple tracer\"[Title/Abstract] OR \"dual tracer\"[Title/Abstract] OR \"dual-isotope\"[Title/Abstract] OR \"triple-tracer\"[Title/Abstract] OR \"dual-tracer\"[Title/Abstract]) AND (meal[Title/Abstract] OR \"oral glucose\"[Title/Abstract] OR OGTT[Title/Abstract] OR \"glucose ingestion\"[Title/Abstract]) AND healthy[All Fields] AND humans[All Fields] AND \"open access\"[filter]",
+      "screened": 59,
+      "queued": 2,
+      "batches": [
+        "2026-12-01"
+      ],
+      "hits": 59
     }
   ]
 }

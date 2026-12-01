@@ -1,0 +1,30 @@
+{
+ "paper": "eelderink-2019",
+ "citation": "Eelderink C, et al. The effect of high compared with low dairy consumption on glucose metabolism, insulin sensitivity, and metabolic flexibility in overweight adults: a randomized crossover trial. Am J Clin Nutr 2019.",
+ "doi": "10.1093/ajcn/nqz017",
+ "pmid": "30997492",
+ "pmcid": "PMC6537937",
+ "licence": "CC BY 4.0",
+ "licence_url": "http://creativecommons.org/licenses/by/4.0/",
+ "protocol": "Fasted; 75 g dextrose in 300 mL water with 0.1% [U-13C]-glucose, D-[6,6-2H2]-glucose infused for 10 h, then fasting to 480 min; after a 6-week low- or high-dairy diet; blood and breath samples over 8 h",
+ "protocol_kinds": [
+  "OGTT"
+ ],
+ "population": "n=45 (43 for kinetics) overweight men (20) and postmenopausal women (25), age 58.9 +/- 4.3 y, BMI 27.9 +/- 1.9, no diabetes",
+ "population_class": "mixed",
+ "reports": [
+  {
+   "marker": "glucose, insulin",
+   "where": "Table 5 (fasting, peak, time to peak, iAUC 0-2, 0-4, 0-8 h)",
+   "form": "table"
+  },
+  {
+   "marker": "total, oral and endogenous glucose Ra (RaT, RaE, EGP)",
+   "where": "Table 5 (fasting, peak or nadir, time, iAUC 0-2, 0-4, 0-8 h)",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Richest kinetics found: both diet arms report oral Ra and EGP to 8 h, but participants are overweight (BMI 25-30), so the load is on a not-lean group; Ra in mg/kg/min and iAUC units need care, and the HDD/LDD arms differ only by a 6-week diet."
+}
