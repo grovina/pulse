@@ -38,7 +38,8 @@
           "t_min": 0,
           "carbs_g": 42.2,
           "fat_g": 46.0,
-          "protein_g": 42.2
+          "protein_g": 42.2,
+          "form": "mixed"
         }
       ],
       "prefast_hours": 8,
