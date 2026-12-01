@@ -521,7 +521,7 @@
   ],
   "left_out": [
     {
-      "what": "Test-meal (TM) group after the meal: plasma glucose and IRI at 30, 60, 120 min and their AUCs (Table 2); the meal (CalorieMate, 400 kcal) is printed as carbohydrate 40.7 g and lipid 22.2 g with no protein figure (40.7 x 4 + 22.2 x 9 = 362.6 of the 400 kcal)",
+      "what": "Test-meal (TM) group after the meal: plasma glucose and IRI at 30, 60, 120 min (mean ± SD, n = 12) and their AUCs (Table 2). The numbers are printed, but the meal cannot be written: Table 2 gives carbohydrate 40.7 g, lipid 22.2 g (Discussion: 'the effect of 22 g of fat') and 400 kcal for a commercial energy-supplement food (CalorieMate), eaten with 500 ml of water within 10 minutes, and prints no protein figure or energy split; 40.7 x 4 + 22.2 x 9 = 362.6 of the 400 kcal, so 37.4 kcal is unaccounted for (protein, fibre or other), and the README's derivation rules do not allow filling protein from that remainder. No label or other text gives the meal's protein, so protein_g would be a guess",
       "missing": {
         "kind": "source",
         "name": "input_not_printed"
