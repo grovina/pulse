@@ -28,7 +28,9 @@
           "t_min": 510,
           "carbs_g": 75.0,
           "fat_g": 0.0,
-          "protein_g": 0.0
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose drink"
         }
       ],
       "prefast_hours": 3.0,
@@ -70,7 +72,9 @@
           "t_min": 510,
           "carbs_g": 75.0,
           "fat_g": 0.0,
-          "protein_g": 0.0
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose drink"
         }
       ],
       "prefast_hours": 3.0,
@@ -112,7 +116,9 @@
           "t_min": 510,
           "carbs_g": 75.0,
           "fat_g": 0.0,
-          "protein_g": 0.0
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose drink"
         }
       ],
       "prefast_hours": 3.0,
