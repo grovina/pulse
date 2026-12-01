@@ -1,0 +1,571 @@
+{
+  "paper": "nichol-2019",
+  "citation": {
+    "authors": "Nichol AD, Salame C, Rother KI, Pepino MY",
+    "title": "Effects of Sucralose Ingestion versus Sucralose Taste on Metabolic Responses to an Oral Glucose Tolerance Test in Participants with Normal Weight and Obesity: A Randomized Crossover Trial",
+    "journal": "Nutrients",
+    "year": 2019,
+    "doi": "10.3390/nu12010029",
+    "pmid": "31877631",
+    "pmcid": "PMC7019725"
+  },
+  "population": {
+    "n": 21,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "21 adults in two groups, 10 normal weight and 11 with obesity (Table 1; Results 3.1). Pooled age and BMI are not printed, so null here; each arm's own printed age and BMI are in its protocol override. Screening excluded fasting glucose >= 7 mmol/L, 2 h glucose >= 11.1 mmol/L and HOMA-IR2 > 3 (Methods 2.2). Prediabetes (IFG or IGT) is present in 3 normal-weight and 5 obese participants (Table 1), so the groups are not screened healthy: status unselected. Sucralose-free participants (non-regular users) only."
+  },
+  "protocols": [
+    {
+      "name": "water_normal",
+      "description": "Normal-weight group, water visit: 60 mL distilled water 10 min before a 75 g glucose drink (Methods 2.1: 'a drink containing 75 g glucose mixed with 1.5 g [U-13C6] glucose'; the paper calls the load 75 g throughout, Table 2 '(out of 75 g)'; whether the 1.5 g tracer is inside or on top of the 75 g is not said, a 2% difference, so 75 g is entered). Overnight fast 12 h (Methods 2.1). Tracer infusion from minute 0 to the drink at minute 210 (3.5 h, Methods 2.1). Arm minute = paper minute after the drink + 210. Samples at paper 0, 10 to 60 min every 10, then every 20 min to 300 min (Methods 2.1; arm 210 to 510). Minute 0 is the start of the infusion, which the paper does not time; clock 07:00 is taken from admission at about 07:00 (Methods 2.1). Population override from Table 1 (normal weight).",
+      "duration_min": 511,
+      "start_hour": 7.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 210,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose drink"
+        }
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 27.0,
+          "sd": 4.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.8,
+          "sd": 0.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      },
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "water_obese",
+      "description": "Obese group, water visit: same protocol as water_normal (60 mL water 10 min before a 75 g glucose drink; 12 h overnight fast; tracer from minute 0; drink at arm minute 210; samples to arm 510). Population override from Table 1 (obesity, BMI 37.7).",
+      "duration_min": 511,
+      "start_hour": 7.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 210,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose drink"
+        }
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 29.5,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 37.7,
+          "sd": 5.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      },
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "fasting_normal",
+      "description": "Normal-weight group, fasted morning before the visit, no meal: overnight fast 12 h (Methods 2.1); Table 1 fasting glucose has no printed sampling time, so a 30 min run-in precedes the reading (arm 0 to 30, mean over the window). The arm length 31 is a placement.",
+      "duration_min": 31,
+      "start_hour": 7.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 27.0,
+          "sd": 4.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.8,
+          "sd": 0.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_obese",
+      "description": "Obese group, fasted morning before the visit, no meal: as fasting_normal (overnight 12 h fast, 30 min run-in, reading over arm 0 to 30). Table 1 gives no sampling time.",
+      "duration_min": 31,
+      "start_hour": 7.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 29.5,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 37.7,
+          "sd": 5.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "water_normal_glucose_iauc",
+      "description": "Glucose incremental area over 0 to 300 min after the 75 g drink, water visit, normal weight (Table 2, iAUC row). Trapezoid over the 19 printed sampling times (paper 0 to 300 min after the drink, arm 210 to 510). Baseline is the 0 min sample, the first of the times; the text does not define the baseline in words (its sentence on baseline concentrations is incomplete), so the guide's default is used. Below-baseline handling is not stated: unstated. Printed in mmol/L x min (Table 2 heading, '300 min' the window).",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "water_normal"
+      ],
+      "times": [
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        290,
+        310,
+        330,
+        350,
+        370,
+        390,
+        410,
+        430,
+        450,
+        470,
+        490,
+        510
+      ],
+      "below_baseline": "unstated",
+      "value": 470.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 56.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, iAUC block, row 'Glucose (mmol/L)·300 min', column Normal Weight Water (n = 10)",
+        "quote": "Glucose (mmol/L)·300 min | 470 ± 56"
+      }
+    },
+    {
+      "id": "water_obese_glucose_iauc",
+      "description": "Glucose incremental area over 0 to 300 min after the 75 g drink, water visit, obesity (Table 2, iAUC row): as water_normal_glucose_iauc (19 sampling times, baseline the 0 min sample, below-baseline unstated).",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "water_obese"
+      ],
+      "times": [
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        290,
+        310,
+        330,
+        350,
+        370,
+        390,
+        410,
+        430,
+        450,
+        470,
+        490,
+        510
+      ],
+      "below_baseline": "unstated",
+      "value": 380.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 55.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, iAUC block, row 'Glucose (mmol/L)·300 min', column Obese Water (n = 11)",
+        "quote": "Glucose (mmol/L)·300 min | 380 ± 55"
+      }
+    },
+    {
+      "id": "fasting_normal_glucose_mean",
+      "description": "Fasting plasma glucose, normal-weight group, Table 1, as the mean over the 30 min run-in of a fasted arm (no printed sampling time; overnight 12 h fast stated).",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_normal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/L)', column Normal Weight (n = 10)",
+        "quote": "Fasting glucose (mmol/L) | 5.0 (0.3)"
+      }
+    },
+    {
+      "id": "fasting_obese_glucose_mean",
+      "description": "Fasting plasma glucose, obese group, Table 1, as the mean over the 30 min run-in of a fasted arm (as fasting_normal_glucose_mean).",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/L)', column Obese (n = 11)",
+        "quote": "Fasting glucose (mmol/L) | 5.1 (0.3)"
+      }
+    },
+    {
+      "id": "water_normal_insulin_iauc",
+      "description": "Insulin incremental area over 0 to 300 min after the 75 g drink, water visit, normal weight (Table 2, iAUC block). Header prints the unit as '(10^2 pmol/L)·300 min' (superscript 2 in the XML, lost in plain text), so the cell is in units of 100 pmol/L x min and entered multiplied out: 654 x 100 = 65400 pmol/L x min, SEM 131 x 100 = 13100. The multiplier reads one way only: the same table's incremental peak (683 pmol/L, a mean of per-person peaks) forces a per-person area of at least peak x 10 min, which the unmultiplied cell could not reach. Trapezoid over the 19 sampling times (paper 0 to 300 min after the drink, arm 210 to 510); baseline the 0 min sample (first of the times); the paper defines it only as 'The above baseline concentrations—incremental areas under the curve (iAUC)... were calculated using the trapezoidal method', so below-baseline handling is unstated.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "water_normal"
+      ],
+      "times": [
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        290,
+        310,
+        330,
+        350,
+        370,
+        390,
+        410,
+        430,
+        450,
+        470,
+        490,
+        510
+      ],
+      "below_baseline": "unstated",
+      "value": 65400.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 13100.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, iAUC block, row 'Insulin (10^2 pmol/L)·300 min', column Normal Weight Water (n = 10)",
+        "quote": "Insulin (102 pmol/L)·300 min * | 654 ± 131"
+      }
+    },
+    {
+      "id": "water_obese_insulin_iauc",
+      "description": "Insulin incremental area over 0 to 300 min after the 75 g drink, water visit, obesity (Table 2, iAUC block). Header prints the unit as '(10^2 pmol/L)·300 min' (superscript 2 in the XML, lost in plain text), so the cell is in units of 100 pmol/L x min and entered multiplied out: 1195 x 100 = 119500 pmol/L x min, SEM 177 x 100 = 17700. The multiplier reads one way only: the same table's incremental peak (1062 pmol/L, a mean of per-person peaks) forces a per-person area of at least peak x 10 min, which the unmultiplied cell could not reach. Trapezoid over the 19 sampling times (paper 0 to 300 min after the drink, arm 210 to 510); baseline the 0 min sample (first of the times); the paper defines it only as 'The above baseline concentrations—incremental areas under the curve (iAUC)... were calculated using the trapezoidal method', so below-baseline handling is unstated.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "water_obese"
+      ],
+      "times": [
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        290,
+        310,
+        330,
+        350,
+        370,
+        390,
+        410,
+        430,
+        450,
+        470,
+        490,
+        510
+      ],
+      "below_baseline": "unstated",
+      "value": 119500.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 17700.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, iAUC block, row 'Insulin (10^2 pmol/L)·300 min', column Obese Water (n = 11)",
+        "quote": "Insulin (102 pmol/L)·300 min * | 654 ± 131 | 607 ± 102 | 597 ± 106 | 1195 ± 177"
+      }
+    },
+    {
+      "id": "water_normal_gip_iauc",
+      "description": "Gip incremental area over 0 to 300 min after the 75 g drink, water visit, normal weight (Table 2, iAUC block). Header prints the unit as '(10^2 pmol/L)·300 min' (superscript 2 in the XML, lost in plain text), so the cell is in units of 100 pmol/L x min and entered multiplied out: 67 x 100 = 6700 pmol/L x min, SEM 11 x 100 = 1100. The multiplier reads one way only: the same table's incremental peak (49.5 pmol/L, a mean of per-person peaks) forces a per-person area of at least peak x 10 min, which the unmultiplied cell could not reach. Trapezoid over the 19 sampling times (paper 0 to 300 min after the drink, arm 210 to 510); baseline the 0 min sample (first of the times); the paper defines it only as 'The above baseline concentrations—incremental areas under the curve (iAUC)... were calculated using the trapezoidal method', so below-baseline handling is unstated.",
+      "marker": "gip",
+      "statistic": "incremental_area",
+      "protocols": [
+        "water_normal"
+      ],
+      "times": [
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        290,
+        310,
+        330,
+        350,
+        370,
+        390,
+        410,
+        430,
+        450,
+        470,
+        490,
+        510
+      ],
+      "below_baseline": "unstated",
+      "value": 6700.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1100.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, iAUC block, row 'GIP (10^2 pmol/L)·300 min', column Normal Weight Water (n = 10)",
+        "quote": "GIP (102 pmol/L)·300 min | 67 ± 11"
+      }
+    },
+    {
+      "id": "water_obese_gip_iauc",
+      "description": "Gip incremental area over 0 to 300 min after the 75 g drink, water visit, obesity (Table 2, iAUC block). Header prints the unit as '(10^2 pmol/L)·300 min' (superscript 2 in the XML, lost in plain text), so the cell is in units of 100 pmol/L x min and entered multiplied out: 79 x 100 = 7900 pmol/L x min, SEM 6 x 100 = 600. The multiplier reads one way only: the same table's incremental peak (61.9 pmol/L, a mean of per-person peaks) forces a per-person area of at least peak x 10 min, which the unmultiplied cell could not reach. Trapezoid over the 19 sampling times (paper 0 to 300 min after the drink, arm 210 to 510); baseline the 0 min sample (first of the times); the paper defines it only as 'The above baseline concentrations—incremental areas under the curve (iAUC)... were calculated using the trapezoidal method', so below-baseline handling is unstated.",
+      "marker": "gip",
+      "statistic": "incremental_area",
+      "protocols": [
+        "water_obese"
+      ],
+      "times": [
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        290,
+        310,
+        330,
+        350,
+        370,
+        390,
+        410,
+        430,
+        450,
+        470,
+        490,
+        510
+      ],
+      "below_baseline": "unstated",
+      "value": 7900.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 600.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, iAUC block, row 'GIP (10^2 pmol/L)·300 min', column Obese Water (n = 11)",
+        "quote": "GIP (102 pmol/L)·300 min | 67 ± 11 | 62 ± 10 | 64± 7 | 79 ± 6"
+      }
+    },
+    {
+      "id": "fasting_normal_insulin_mean",
+      "description": "Fasting plasma insulin, normal-weight group, Table 1, as the mean over the 30 min run-in of the fasted arm (no printed sampling time; overnight 12 h fast stated). The screen excluded only HOMA-IR2 > 3 (a diagnostic-style cap on significant insulin resistance, far above the group means 0.7 and 1.7), not a choice of low or high values, so the README's 'Screening at a diagnostic threshold does not count' applies.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_normal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 38.1,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.8,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (pmol/L)', column Normal Weight (n = 10)",
+        "quote": "Fasting insulin (pmol/L) | 38.1 (15.8)"
+      }
+    },
+    {
+      "id": "fasting_obese_insulin_mean",
+      "description": "Fasting plasma insulin, obese group, Table 1, as the mean over the 30 min run-in of the fasted arm (no printed sampling time; overnight 12 h fast stated). The screen excluded only HOMA-IR2 > 3 (a diagnostic-style cap on significant insulin resistance, far above the group means 0.7 and 1.7), not a choice of low or high values, so the README's 'Screening at a diagnostic threshold does not count' applies.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 87.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 35.6,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (pmol/L)', column Obese (n = 11)",
+        "quote": "Fasting insulin (pmol/L) | 38.1 (15.8) | 87.0 (35.6)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Incremental peak responses of glucose, insulin, C-peptide and GIP, water columns (Table 2, 'Incremental Peak Response'): a peak above fasting, not a peak of the curve",
+      "missing": {
+        "kind": "operator",
+        "name": "incremental_peak"
+      }
+    },
+    {
+      "what": "C-peptide iAUC 0-300 min and C-peptide incremental peak, water columns (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Total glucose rate of appearance (Ra), peak and AUC 0-300 min, water columns (Table 2; absolute umol/min, no per-kg form)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_appearance"
+      }
+    },
+    {
+      "what": "Oral glucose rate of appearance, peak and AUC 0-300 min, and the percent of the 75 g appearing over 300 min, water columns (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "oral_glucose_appearance"
+      }
+    },
+    {
+      "what": "Endogenous glucose production (hepatic output) time course, both groups (Figure 3, Figure A5 text): figure only, no printed numbers",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Insulin, C-peptide and GIP time courses, water arms (Figures 1, 2, A2, A3): figure only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "HOMA-IR2, both groups (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "All sucralose-ingested and sham-fed arms and their comparisons with water (Tables 2 and 3; Results 3.2 to 3.5; sucralose is the input)",
+      "missing": {
+        "kind": "input",
+        "name": "drug"
+      }
+    },
+    {
+      "what": "Plasma sucralose peak, time to peak and AUC after sucralose ingestion (Table 4)",
+      "missing": {
+        "kind": "input",
+        "name": "drug"
+      }
+    }
+  ]
+}
