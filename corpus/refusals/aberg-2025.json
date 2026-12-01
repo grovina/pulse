@@ -1,0 +1,61 @@
+{
+  "paper": "aberg-2025",
+  "citation": {
+    "authors": "Åberg S, Webb DL, Nordin E, Hellström PM, Landberg R",
+    "title": "Postprandial Effects of Four Test Meals Containing Wholegrain Rye or Refined Wheat Foods on Circulating Incretins, Ghrelin, Glucose, and Inflammatory Markers",
+    "journal": "The Journal of Nutrition",
+    "year": 2025,
+    "doi": "10.1016/j.tjnut.2024.10.046",
+    "pmid": "39515756",
+    "pmcid": "PMC11795698"
+  },
+  "reported": [
+    {
+      "what": "GIP total AUC over the whole day (0-755 min) by rye and wheat diet, estimated marginal mean +/- SEM, n = 20; the table gives no unit",
+      "location": {
+        "where": "Table 4, row Whole-day GIP (columns: rye, wheat, P)",
+        "quote": "Whole-day GIP | 20,915 ± 2698 | 26,205 ± 2438 | 0.17"
+      }
+    },
+    {
+      "what": "GIP total AUC for the breakfast, lunch, snack and dinner periods, same design; no unit",
+      "location": {
+        "where": "Table 4, row Lunch GIP",
+        "quote": "Lunch GIP | 5168 ± 800 | 7497 ± 723"
+      }
+    },
+    {
+      "what": "active GLP-1 total AUC over the whole day, estimated marginal mean +/- SEM, n = 20 (the Methods name it active GLP-1, a form the model does not carry)",
+      "location": {
+        "where": "Table 4, row Whole-day GLP-1",
+        "quote": "Whole-day GLP-1 | 6146 ± 1726 | 8181 ± 1273"
+      }
+    },
+    {
+      "what": "acyl-ghrelin total AUC over the breakfast period, estimated marginal mean +/- SEM, n = 20; no unit, and the model holds no absolute ghrelin level",
+      "location": {
+        "where": "Table 4, row Breakfast ghrelin",
+        "quote": "Breakfast ghrelin | 49,884 ± 2816 | 47,342 ± 2540"
+      }
+    },
+    {
+      "what": "glucose iAUC over the whole day from continuous glucose monitoring (interstitial fluid), estimated marginal mean +/- SEM, n = 21",
+      "location": {
+        "where": "Table 5, row Whole day",
+        "quote": "Whole day | 460 ± 58.4 | 657 ± 62.8"
+      }
+    },
+    {
+      "what": "systolic blood pressure at baseline, mean +/- SD, Rye n = 9 and Wheat n = 11; no posture and no rest period are printed for it",
+      "location": {
+        "where": "Table 3, row Systolic BP",
+        "quote": "Systolic BP | 132.8 ± 10.2 | 131.5 ± 12.6"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_not_printed"
+  },
+  "detail": "Table 4 gives the paper's primary gut-hormone result, the GIP total areas by meal and over the day, with no unit in the table, the text, the Methods or the captions, and the model will not supply one by convention, while the paper's 27 sampling times are described but not listed in full, so the areas could not be reproduced exactly even with a unit."
+}
