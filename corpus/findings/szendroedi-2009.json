@@ -1,0 +1,169 @@
+{
+  "paper": "szendroedi-2009",
+  "citation": {
+    "authors": "Szendroedi J, Anderwald C, Krssak M, Bayerle-Eder M, Esterbauer H, Pfeiler G, Brehm A, Nowotny P, Hofer A, Waldhäusl W, Roden M",
+    "title": "Effects of High-Dose Simvastatin Therapy on Glucose Metabolism and Ectopic Lipid Deposition in Nonobese Type 2 Diabetic Patients",
+    "journal": "Diabetes Care",
+    "year": 2009,
+    "doi": "10.2337/dc08-1123",
+    "pmid": "18957532",
+    "pmcid": "PMC2628681"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 55.0,
+      "sd": 7.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.4,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Ten healthy control subjects (5 women, 5 men), age- sex- and BMI-matched to the type 2 diabetic patients and examined at baseline only (Methods: 'Ten age-, sex-, and BMI-matched healthy volunteers (control subjects) were examined only at baseline'; Table 1, control column: age 55 +/- 7 years, BMI 27.4 +/- 4 kg/m2, mean +/- SD). The paper calls them healthy, so the status is healthy (README); no screening test is reported, and the mean BMI is overweight, not obese. The patients of the same study (type 2 diabetes) are not entered."
+  },
+  "protocols": [
+    {
+      "name": "fasted_control",
+      "description": "Control subjects after an overnight fast of at least 12 h (Methods: 'overnight fasting for at least 12 h'; prefast_hours 12 is the printed lower bound, taken as the value). No meal, drink or dose the model reads. At 07:00 the primed then continuous d-[6,6-2H2]glucose tracer infusion started (a measurement, not an input); the hyperinsulinemic clamp started at 09:00 and is not entered. Basal values are taken over the pre-clamp period 07:00 to 09:00, which is 120 min (09:00 minus 07:00, derived), so duration_min 120 is derived and window 0 to 120 covers it. The paper does not print the sampling minutes within that period.",
+      "duration_min": 120,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "egp_fasting_control",
+      "description": "Basal (fasting, pre-clamp) endogenous glucose production, control subjects, tracer-derived (Table 1, control column)",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 120
+      },
+      "value": 1.4,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, control subjects column, row 'Fasting EGP'; the same value is in Results, Baseline characteristics",
+        "quote": "Fasting EGP (mg · kg−1 · min−1) | 1.4 ± 0.4"
+      }
+    },
+    {
+      "id": "glucose_fasting_control",
+      "description": "Fasting plasma glucose, control subjects, before the clamp (Table 1, control column)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 120
+      },
+      "value": 4.9,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, control subjects column, row 'FPG'",
+        "quote": "FPG (mmol/l) | 4.9 ± 0.4"
+      }
+    },
+    {
+      "id": "ffa_fasting_control",
+      "description": "Fasting plasma free fatty acids, control subjects (Table 1, control column); the time of the sample is not printed, read in the same fasted period; the control SD (206) equals the placebo column's SD (618 +/- 206) in Table 1, as printed in the paper (copy error cannot be told from the paper alone)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 120
+      },
+      "value": 613.0,
+      "unit": "μmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 206.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, control subjects column, row 'FFAs'",
+        "quote": "FFAs (μmol/l) | 613 ± 206"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "fasting plasma insulin of the control subjects (Table 1 gives HOMA-IR and HOMA-B only; the insulin values in the text are clamp values and are not entered)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "fasting glucagon of the control subjects (measured per Methods, no basal value printed)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "triglycerides, controls 1.1 +/- 0.4 mmol/l (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "triacylglycerol"
+      }
+    },
+    {
+      "what": "total, LDL and HDL cholesterol, controls 5.6 +/- 0.9, 3.6 +/- 0.8 and 1.5 +/- 0.2 mmol/l (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "HbA1c, controls 5.6 +/- 0.2% (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "intramyocellular lipid, controls 1.5 +/- 0.9% (soleus) and 0.4 +/- 0.4% (tibialis anterior) (Results, paragraph 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "intramyocellular_lipid"
+      }
+    },
+    {
+      "what": "hepatocellular lipid, controls 4 +/- 4% (Results, paragraph 1; Figure 1B)",
+      "missing": {
+        "kind": "marker",
+        "name": "intrahepatocellular_lipid"
+      }
+    }
+  ]
+}
