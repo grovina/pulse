@@ -39,7 +39,9 @@
           "t_min": 0,
           "carbs_g": 92.22,
           "fat_g": 17.078,
-          "protein_g": 23.055
+          "protein_g": 23.055,
+          "form": "solid",
+          "food": "beef jerky, apple, crackers, cheese, almonds, peanut butter and jelly sandwiches"
         }
       ],
       "assumed": [
@@ -69,7 +71,9 @@
           "t_min": 0,
           "carbs_g": 92.22,
           "fat_g": 17.078,
-          "protein_g": 23.055
+          "protein_g": 23.055,
+          "form": "solid",
+          "food": "beef jerky, apple, crackers, cheese, almonds, peanut butter and jelly sandwiches"
         }
       ],
       "activity": {
