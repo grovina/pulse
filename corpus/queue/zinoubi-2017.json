@@ -1,0 +1,25 @@
+{
+ "paper": "zinoubi-2017",
+ "citation": "Zinoubi B, et al. Relationships between rating of perceived exertion, heart rate and blood lactate during continuous and alternated-intensity cycling exercises. Biol Sport 2017.",
+ "doi": "10.5114/biolsport.2018.70749",
+ "pmid": "30237659",
+ "pmcid": "PMC6135975",
+ "licence": "CC BY-NC-ND 3.0",
+ "licence_url": "https://creativecommons.org/licenses/by-nc-nd/3.0/",
+ "protocol": "Cycle ergometer at 160 W and 240 W, continuous (C) or alternated-intensity (S10, S20) protocols; HR, blood lactate and RPE at the 5th and 10th minute of each bout",
+ "protocol_kinds": [
+  "other"
+ ],
+ "population": "n=11 active men (age and body mass in the paper's Table 1)",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "lactate, HR",
+   "where": "Table 2 (160 W and 240 W, 5 and 10 min, three protocols)",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Lactate at two stated powers and two stated minutes in a table with SD, in non-athletes. Check that the continuous arm is steady; the alternated arms are intervals, and the table's lactate cells are run together in the XML."
+}

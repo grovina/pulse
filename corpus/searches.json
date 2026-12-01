@@ -157,6 +157,18 @@
         "2026-11-28"
       ],
       "hits": 336
+    },
+    {
+      "name": "blood lactate during exercise at a stated intensity",
+      "status": "active",
+      "why": "STATE's known-wrong item: exercise lactate runs low (trained signed z -1.3; yamaguchi-2020 1 to 5 mmol/L against 10 to 17 at high intensity; gahreman-2016 2 against 4 to 5); the learned lactate production head lacks evidence at stated intensities. Needs healthy adults on steady or stepped exercise at a stated intensity (% VO2max, watts with body mass, or measured VO2) with blood lactate (glucose, insulin, HR welcome) in tables or text with labelled uncertainty and n at stated minutes or stages; not all-out sprints or ramps only.",
+      "query": "lactate[Title] AND (exercise[Title] OR cycling[Title] OR running[Title] OR treadmill[Title] OR ergometer[Title]) AND healthy[All Fields] AND (intensity[All Fields] OR VO2max[All Fields] OR \"maximal oxygen uptake\"[All Fields]) AND \"open access\"[filter]",
+      "screened": 184,
+      "queued": 8,
+      "batches": [
+        "2026-12-01"
+      ],
+      "hits": 184
     }
   ]
 }

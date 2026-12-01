@@ -1,0 +1,25 @@
+{
+ "paper": "abe-2015",
+ "citation": "Abe D, et al. Relationship between perceived exertion and blood lactate concentrations during incremental running test in young females. BMC Sports Sci Med Rehabil 2015.",
+ "doi": "10.1186/2052-1847-7-5",
+ "pmid": "25973209",
+ "pmcid": "PMC4429818",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "protocol": "Incremental treadmill running test with blood lactate, VO2, HR, RPE; values tabulated at lactate threshold and at OBLA (4 mmol/L) in an untrained group (n=11), distance runners (n=15) and race walkers (n=6)",
+ "protocol_kinds": [
+  "other"
+ ],
+ "population": "young females, untrained group n=11 (age 23.3 y, VO2max 35.2 ml/kg/min); athlete groups printed separately",
+ "population_class": "mixed",
+ "reports": [
+  {
+   "marker": "lactate, VO2, %VO2max, HR",
+   "where": "Table 2 (at LT and OBLA, by group)",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "The untrained group gives lactate at a stated %VO2max (LT about 55% of VO2max, lactate 1.7 mmol/L), but this is a staged incremental test to exhaustion, so only threshold rows are tabulated; OBLA lactate is the fixed 4 mmol/L, not a measurement."
+}

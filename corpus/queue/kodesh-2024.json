@@ -1,0 +1,25 @@
+{
+ "paper": "kodesh-2024",
+ "citation": "Kodesh E, et al. Leukocytes and lactate responses to cycling and running at the same target heart rate. Eur J Sport Sci 2024.",
+ "doi": "10.1002/ejsc.12072",
+ "pmid": null,
+ "pmcid": "PMC11235833",
+ "licence": "CC BY-NC-ND 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "protocol": "Submaximal cycle ergometer and treadmill exercise at the same target HR (from HRmax and resting HR), lactate before and after; maximal tests on both modes",
+ "protocol_kinds": [
+  "other"
+ ],
+ "population": "n=13 healthy non-athlete men, age 23.2 +/- 3.5 y (competitive athletes excluded)",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "lactate (post minus pre) and physiological responses",
+   "where": "text, Results; table of responses at max and submax",
+   "form": "text"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Same-HR cycling vs running in untrained men: the lactate rise is in the text (4.4 +/- 1.7 vs 1.4 +/- 1.0 mmol/L), the absolute values may be only in a figure. No PMID found in the record; the duration of the submaximal bout must be read from the methods."
+}
