@@ -1,0 +1,30 @@
+{
+ "paper": "kacerovsky-2011",
+ "citation": "Kacerovsky M, Jones J, et al. Postprandial and fasting hepatic glucose fluxes in long-standing type 1 diabetes. Diabetes 2011.",
+ "doi": "10.2337/db10-1001",
+ "pmid": "21562079",
+ "pmcid": "PMC3114392",
+ "licence": "CC BY-NC-ND 3.0",
+ "licence_url": "https://creativecommons.org/licenses/by-nc-nd/3.0/",
+ "protocol": "Mixed meal (823 kcal) at 18:30, then overnight fast; fasting EGP ([6,6-2H2]glucose), gluconeogenesis by 2H2O/paracetamol, glycogenolysis by 13C MRS",
+ "protocol_kinds": [
+  "other"
+ ],
+ "population": "Healthy control group n=8 (4 F/4 M) beside two T1D groups",
+ "population_class": "mixed",
+ "reports": [
+  {
+   "marker": "glucose, FFA, cortisol, GH (CON)",
+   "where": "Table 1 and Results text",
+   "form": "table"
+  },
+  {
+   "marker": "EGP, gluconeogenic contribution (CON; fasting)",
+   "where": "Results text (GLYnet 35 +/- 9% of EGP in CON; GNG = EGP - GLYnet) and Fig. 3",
+   "form": "text"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Only 2H2O/13C paper in the hits with a healthy arm and fasting fluxes; read only the CON column. Fast is nocturnal after a 18:30 meal (about 12-14 h); EGP and GNG absolute values may be in figures or a supplement, so the reader should check what the text prints."
+}

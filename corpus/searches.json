@@ -205,6 +205,18 @@
         "2026-12-01"
       ],
       "hits": 46
+    },
+    {
+      "name": "gluconeogenesis and liver glucose output during fasting",
+      "status": "active",
+      "why": "On pulse's trained side the gluconeogenic fraction is the second-worst-fit marker on a single paper (gng_fraction median |z| 2.43, 3 items, 1 paper) and liver glucose output fits badly on 4 papers (hepatic_output 1.05). Needs healthy adults after an overnight or prolonged fast (12 to 72 h) with the fraction of glucose production from gluconeogenesis (2H2O or 13C NMR) and/or tracer endogenous glucose production, printed in tables or text with labelled SD/SEM and n at stated fast durations, plus glucose, insulin, glucagon, FFA, ketones of the same arm; not diabetes-only cohorts, clamps, drug arms without a control, figure-only values. The suggested query gave only 20 hits, so it was widened (glucose production, fasted, starvation, stable isotope, heavy water, control) to 67, which contain all 20. Most hits were rodent or dog work or print EGP only in figures; the fasting-fraction literature open on PMC is thin.",
+      "query": "(gluconeogenesis[Title/Abstract] OR \"endogenous glucose production\"[Title/Abstract] OR \"hepatic glucose production\"[Title/Abstract] OR \"glucose production\"[Title/Abstract]) AND (fasting[Title/Abstract] OR fasted[Title/Abstract] OR fast[Title/Abstract] OR overnight[Title/Abstract] OR starvation[Title/Abstract]) AND (deuterium[All Fields] OR \"2H2O\"[All Fields] OR tracer[All Fields] OR isotope[All Fields] OR \"stable isotope\"[All Fields] OR \"heavy water\"[All Fields]) AND (healthy[Title/Abstract] OR volunteers[Title/Abstract] OR control[Title/Abstract]) AND \"open access\"[filter]",
+      "screened": 67,
+      "queued": 2,
+      "batches": [
+        "2026-12-01"
+      ],
+      "hits": 67
     }
   ]
 }

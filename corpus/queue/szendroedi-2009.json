@@ -1,0 +1,25 @@
+{
+ "paper": "szendroedi-2009",
+ "citation": "Szendroedi J, Anderwald C, et al. Effects of high-dose simvastatin therapy on glucose metabolism and ectopic lipid deposition in nonobese type 2 diabetic patients. Diabetes Care 2009.",
+ "doi": "10.2337/dc08-1123",
+ "pmid": "18957532",
+ "pmcid": "PMC2628681",
+ "licence": "CC BY-NC-ND 3.0",
+ "licence_url": "https://creativecommons.org/licenses/by-nc-nd/3.0/",
+ "protocol": "Overnight fast, primed [6,6-2H2]glucose infusion for basal EGP, then euglycemic clamp (clamp not wanted)",
+ "protocol_kinds": [
+  "other"
+ ],
+ "population": "Healthy control group n=10 (5 F/5 M), BMI 27, age 55, beside T2D patients",
+ "population_class": "mixed",
+ "reports": [
+  {
+   "marker": "fasting EGP (mg/kg/min), FFA",
+   "where": "Table 1, control column",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Fasting EGP 1.4 +/- 0.4 mg/kg/min in controls is printed in Table 1; read only the control column and ignore drug arms and the clamp. Glucose and insulin of the controls should be in the same table."
+}
