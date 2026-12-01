@@ -1,0 +1,249 @@
+{
+  "paper": "mathiesen-2020",
+  "citation": {
+    "authors": "Mathiesen DS, Bagger JI, Hansen KB, Junker AE, Plamboeck A, Harring S, Idorn T, Hornum M, Holst JJ, Jonsson AE, Hansen T, Vilsbøll T, Lund A, Knop FK",
+    "title": "No detectable effect of a type 2 diabetes-associated TCF7L2 genotype on the incretin effect",
+    "journal": "Endocrine Connections",
+    "year": 2020,
+    "doi": "10.1530/EC-20-0471",
+    "pmid": "33252353",
+    "pmcid": "PMC7774769"
+  },
+  "population": {
+    "n": 38,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 51.1,
+      "sd": 15.41,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.5,
+      "sd": 4.93,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "CC homozygotes of the normal-glucose-tolerant group (Table 1, CC column, n = 38: 14 women and 24 men), of 61 NGT participants from 8 studies using OGTT and IIGI. NGT by an OGTT before inclusion, without family history of diabetes (Methods, Subjects), so healthy. Age and BMI are printed as mean +/- s.e.m. (Table 1); the sd is SEM x sqrt(38), computed by the reader (age 2.5 x 6.164 = 15.41; BMI 0.8 x 6.164 = 4.93). The enrolment age range 21 to 80 years is not an observed range, so min and max are null. The CT/TT carriers (n = 23) and the type 2 diabetes group are left out (see left_out)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Morning of the OGTT day after an overnight fast of 10 h including liquids, medications and tobacco (Methods, Study protocol: 'studied in the morning after an overnight fast (10 h)'); no food. The findings are the 0 min sample of the OGTT (Table 1, fasting values). The clock hour and the time between the fast's end and the sample are not printed: a 30-minute fasted arm read at minutes 29-30 stands for that sample; start_hour 8.0 is the assumed morning and duration_min 30 is the assumed run-in.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose, CC homozygotes, 0 min sample of the OGTT day (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 1, column CC (n = 38), row 'FPG (mmol/L)'; footnote 'Data are means ± s.e.m.'",
+        "quote": "FPG (mmol/L) | 5.3 ± 0.05"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting serum insulin, CC homozygotes, 0 min sample of the OGTT day (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 55.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.4,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 1, column CC (n = 38), row 'Fasting insulin (pmol/L)'; footnote 'Data are means ± s.e.m.'",
+        "quote": "Fasting insulin (pmol/L) | 55.0 ± 4.4"
+      }
+    },
+    {
+      "id": "fasting_glucagon",
+      "description": "Fasting plasma glucagon, CC homozygotes, 0 min sample of the OGTT day (Table 1); the paper does not name the glucagon assay (Methods: 'performed as previously described')",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 6.7,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 1, column CC (n = 38), row 'Fasting glucagon (pmol/L)'; footnote 'Data are means ± s.e.m.'",
+        "quote": "Fasting glucagon (pmol/L) | 6.7 ± 0.6"
+      }
+    },
+    {
+      "id": "fasting_gip",
+      "description": "Fasting total GIP (Methods: 'total GIP'), CC homozygotes, 0 min sample of the OGTT day (Table 1); the Methods name 'total GIP' and 'total GLP-1' assays",
+      "marker": "gip",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 11.3,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 1, column CC (n = 38), row 'Fasting GIP (pmol/L)'; footnote 'Data are means ± s.e.m.'",
+        "quote": "Fasting GIP (pmol/L) | 11.3 ± 0.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "fasting GLP-1, CC group (Table 1, 11.9 ± 1.0 pmol/L): a lone fasting level, no change from it printed",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "fasting C-peptide, CC group (Table 1, 635 ± 51 pmol/L)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "CT/TT group (n = 23): every value of Table 1 and Table 3, the normal-glucose-tolerant carriers split from the CC group by genotype",
+      "missing": {
+        "kind": "population",
+        "name": "genotype_group"
+      }
+    },
+    {
+      "what": "OGTT 2-h glucose and peak glucose, CC group (Table 1): 50 g or 75 g load per subject, dose per subject not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "IGI30, OGIS120 and disposition index, CC group (Table 1): derived from the OGTT",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "OGTT total and incremental AUC of glucose, CC group (Table 3): 50 g and 75 g loads pooled (21 and 17 subjects), dose per subject not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "OGTT total and incremental AUC of insulin, CC group (Table 3): same pooled 50/75 g loads",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "OGTT total and incremental AUC of glucagon, CC group (Table 3): same pooled 50/75 g loads",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "OGTT total and incremental AUC of GIP, CC group (Table 3): same pooled 50/75 g loads",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "OGTT total and incremental AUC of GLP-1, CC group (Table 3): an absolute area of a GLP-1 level, same pooled 50/75 g loads",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "OGTT total and incremental AUC of C-peptide, CC group (Table 3): same pooled 50/75 g loads",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "IIGI total and incremental AUC of glucose, insulin, C-peptide, glucagon, GLP-1 and GIP, CC group (Table 3): the isoglycaemic infusion rate per subject is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "incretin effect (%) for each marker, CC group (Table 3): a ratio of two areas",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "glucose, insulin, C-peptide, glucagon, GLP-1 and GIP time courses of the NGT group (Figure 1 only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "type 2 diabetes group, all values of Tables 2 and 4 and Figure 2 (not a healthy population)",
+      "missing": {
+        "kind": "population",
+        "name": "type_2_diabetes"
+      }
+    }
+  ]
+}
