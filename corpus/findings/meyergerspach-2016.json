@@ -29,7 +29,8 @@
           "t_min": 10,
           "carbs_g": 10.0,
           "fat_g": 0.0,
-          "protein_g": 0.0
+          "protein_g": 0.0,
+          "form": "liquid"
         }
       ],
       "population": {
@@ -64,7 +65,8 @@
           "t_min": 10,
           "carbs_g": 25.0,
           "fat_g": 0.0,
-          "protein_g": 0.0
+          "protein_g": 0.0,
+          "form": "liquid"
         }
       ],
       "population": {
@@ -99,7 +101,8 @@
           "t_min": 10,
           "carbs_g": 75.0,
           "fat_g": 0.0,
-          "protein_g": 0.0
+          "protein_g": 0.0,
+          "form": "liquid"
         }
       ],
       "population": {
@@ -134,7 +137,8 @@
           "t_min": 10,
           "carbs_g": 10.0,
           "fat_g": 0.0,
-          "protein_g": 0.0
+          "protein_g": 0.0,
+          "form": "liquid"
         }
       ],
       "population": {
@@ -169,7 +173,8 @@
           "t_min": 10,
           "carbs_g": 25.0,
           "fat_g": 0.0,
-          "protein_g": 0.0
+          "protein_g": 0.0,
+          "form": "liquid"
         }
       ],
       "population": {
@@ -204,7 +209,8 @@
           "t_min": 10,
           "carbs_g": 75.0,
           "fat_g": 0.0,
-          "protein_g": 0.0
+          "protein_g": 0.0,
+          "form": "liquid"
         }
       ],
       "population": {
