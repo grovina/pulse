@@ -739,6 +739,18 @@ losses, not the model, explain a good part of iter 128's "families worse".
   0.7 is 156/154/153 at VO2max 40/50/60, a fitness slope of -0.16 bpm per unit against -2.6 in the
   data: the saturating form lifts the level instead of expressing fitness. Fails the pre-stated bar.
   Behrendt's seated rest HR (84.2 +- 5.6, n 14; 370ed81) now gives its validation board a rest anchor.
+- Linear relative-effort term, frozen (2026-12-02, free; lab scratchpad `rellin/`, patch not merged).
+  `shift += hr_lin_gain * r`, r = act / ((VO2max-3.7)/31.7), iter 120 on main at 84e29ae, 64 draws,
+  seeds 0 and 1, gain grid 0 to 120 bpm per unit r, chosen on trained exercise. Centred (r minus the
+  median-capacity r at the same level, so median-fitness people are unchanged): gain 0 is best on
+  trained exercise (1.421/1.518), so it does not improve it; validation exercise 0.479/0.287 at gain 0
+  to 0.372/0.629 at 40 and 1.202/1.176 at 120; behrendt and ali improve, sugimoto and tsukamoto
+  worsen. Uncentred (also lifts the level): best at gain 40, trained exercise 1.252/1.310, validation
+  exercise 1.233/1.118; fails the held-out bar by +0.75/+0.83. Resting HR items and behrendt's seated
+  baseline unchanged at every gain; no other family moved. Slope at level 0.7: -0.011 bpm per
+  mL/kg/min of VO2max per unit gain, so the papers' -2.6 would need a gain near 250 (HR at VO2max 50
+  of 98 bpm): a linear capacity term cannot reach the papers' fitness slope without breaking the level.
+  The slope in the papers rests on 10 groups from 6 papers.
 
 
 How far to trust the scorer (2026-11-29, free, local, trained-side items only: the 1,364 training
