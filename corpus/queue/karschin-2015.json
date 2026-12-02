@@ -1,0 +1,41 @@
+{
+ "paper": "karschin-2015",
+ "citation": "Karschin J, et al. Endocrine determinants of changes in insulin sensitivity and insulin secretion during a weight cycle in healthy men. PLoS ONE 2015.",
+ "doi": "10.1371/journal.pone.0117865",
+ "pmid": "25723719",
+ "pmcid": "PMC4344201",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "protocol": "Controlled diet: 1 week overfeeding, 3 weeks caloric restriction, 2 weeks refeeding; fasting blood (>=10 h overnight) at baseline and end of each period; OGTT 75 g with samples at 0, 30, 90, 120 min at baseline, after restriction and after refeeding",
+ "protocol_kinds": [
+  "OGTT",
+  "other"
+ ],
+ "population": "n=32 healthy men, age 26+-4, BMI 24+-2, fat mass 13.8+-5.1 kg",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "leptin",
+   "where": "Table 3 (baseline, overfeeding, restriction, refeeding)",
+   "form": "table"
+  },
+  {
+   "marker": "insulin",
+   "where": "Table 2 (fasting, OGTT areas)",
+   "form": "table"
+  },
+  {
+   "marker": "glucose",
+   "where": "Table 2",
+   "form": "table"
+  },
+  {
+   "marker": "fat_mass",
+   "where": "Table 1",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Weeks, not hours: leptin falls with 3 weeks of restriction (about 4 kg lost) and recovers on refeeding, with fat mass per time point. Fasting values only; OGTT gives areas, so leptin is not timed within the test."
+}

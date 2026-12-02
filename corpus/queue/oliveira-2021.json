@@ -1,0 +1,40 @@
+{
+ "paper": "oliveira-2021",
+ "citation": "Oliveira CLP, et al. A high-protein total diet replacement alters the regulation of food intake and energy homeostasis in healthy, normal-weight adults. Eur J Nutr 2021.",
+ "doi": "10.1007/s00394-021-02747-1",
+ "pmid": "34928408",
+ "pmcid": "PMC9106637",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "protocol": "Inpatient crossover, two isocaloric diets (high-protein replacement 35/40/25% C/P/F vs control 54/15/30%); leptin sampled fasting 7:30 day 1, 2 h after lunch 14:30, fasting 8:00 day 2",
+ "protocol_kinds": [
+  "mixed meal"
+ ],
+ "population": "n=43 healthy normal-weight adults (19 women, 24 men), age 23-25, BMI about 22, fat mass 18.6 kg women, 12.7 kg men",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "leptin",
+   "where": "Table 4 (three times, both arms)",
+   "form": "table"
+  },
+  {
+   "marker": "ghrelin",
+   "where": "Table 4",
+   "form": "table"
+  },
+  {
+   "marker": "glp1",
+   "where": "Table 4",
+   "form": "table"
+  },
+  {
+   "marker": "fat_mass",
+   "where": "Table 2 baseline",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Overnight fast to fed to overnight fast on a control diet, with leptin in pg/mL (multiply by 0.001). Sexes are pooled in the table, so SDs are large; no glucose or insulin in this table."
+}

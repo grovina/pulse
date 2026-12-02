@@ -229,6 +229,18 @@
         "2026-12-02"
       ],
       "hits": 132
+    },
+    {
+      "name": "plasma leptin during fasting and refeeding",
+      "status": "active",
+      "why": "Leptin is pulse's worst-fit marker on the trained side (median |z| 5.0 over 13 items from 6 papers; STATE's 'Leptin falls with insulin' rests on deru-2023's 36 h fast and the pilis fasts). Needs healthy adults with plasma/serum leptin printed in tables or text, with labelled SD/SEM and n, at stated times in a fast of stated length (12 h to several days) or after refeeding with a meal of stated composition, ideally glucose, insulin, FFA and ketones of the same arm and the group's fat mass or BMI; not obese-only weight-loss trials over weeks, diabetes-only, drug arms without a control, figure-only values, medians only. The suggested query was used as given (142 hits, 11 already in the corpus). Most hits are cross-sectional or off-topic and the few fast/refeed studies print leptin only in figures or as a ratio, so three are queued, two of them over weeks or a month rather than hours (kassab-2004: Ramadan, leptin rising; karschin-2015: 3 weeks restriction then refeeding).",
+      "query": "leptin[Title/Abstract] AND (fasting[Title/Abstract] OR fast[Title/Abstract] OR refeeding[Title/Abstract] OR \"energy restriction\"[Title/Abstract]) AND healthy[Title/Abstract] AND humans[MeSH Terms] AND \"open access\"[filter]",
+      "screened": 142,
+      "queued": 3,
+      "batches": [
+        "2026-12-02"
+      ],
+      "hits": 142
     }
   ]
 }
