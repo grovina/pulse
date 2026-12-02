@@ -1,0 +1,192 @@
+{
+  "paper": "miura-2020",
+  "citation": {
+    "authors": "Miura K, Kashima H, Oue A, Kondo A, Watanabe S, Endo MY, Fukuba Y",
+    "title": "Effect of sinusoidal leg cycling exercise period on brachial artery blood flow dynamics in humans",
+    "journal": "Journal of Physiological Sciences",
+    "year": 2020,
+    "doi": "10.1186/s12576-020-00750-5",
+    "pmid": "32312251",
+    "pmcid": "PMC7170823"
+  },
+  "population": {
+    "n": 7,
+    "sex": "male",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 19.0,
+      "max": 24.0
+    },
+    "bmi": null,
+    "vo2max": {
+      "mean": 48.1,
+      "sd": 5.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Seven healthy young men, of nine recruited (two excluded because the Doppler probe could not locate the brachial artery; Methods, Subjects). Ages 19 to 24 years are printed for the nine ('Nine healthy young male subjects (19-24 years)'); heights 161 to 172 cm and body masses 53 to 60 kg are printed as ranges ('Their heights and weights ranged from ...', Subjects; the paper does not say whether for the nine or the seven), with no mean and no BMI printed, so bmi is null. Sedentary, no endurance training. The paper calls them healthy. VO2max as printed for 'the subjects' (nine or seven not stated) (Methods, Experimental protocol; ramp test at 20 W/min, peak VO2 over the last 30 s): 'peak VO2 and VT of the subjects were 48.1 +/- 5.8 mL/min per body weight ... as mean +/- SD', i.e. mL/kg/min as the paper writes it per body weight."
+  },
+  "protocols": [
+    {
+      "name": "rest_seated",
+      "description": "Seated rest on the ergometer saddle against a backrest, reclined about 10 degrees from upright ('partially recumbent'; the paper calls the exercise 'upright'), about 30 min before exercise ('rested on the ergometer saddle against a backrest for approximately 30 min prior to exercise'; the 30 is an approximate figure, so duration_min is assumed). The 4-min baseline ('Initial resting measurements were obtained during a 4-min period') is taken as minutes 26 to 30 of that rest, the last four minutes before exercise. Food before the visit is not stated, so the arm starts from typical values with no meal. Baseline of the 2-min session only: the same seven men repeated the rest in the 4-min and 6-min sessions (not entered, see left_out).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "rest_vo2_baseline",
+      "description": "Oxygen uptake at rest before exercise, seated on the ergometer, mean of the 4-min baseline, 2-min session",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_seated"
+      ],
+      "window": {
+        "start_min": 26,
+        "end_min": 30
+      },
+      "value": 223.0,
+      "unit": "mL/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 18.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, block 'VO2, mL/min' (and the other blocks as named), row '2-min' session, column 'Baseline', mean ± SD",
+        "quote": "2-min | 223 ± 18"
+      }
+    },
+    {
+      "id": "rest_vco2_baseline",
+      "description": "Carbon dioxide output at rest before exercise, seated, mean of the 4-min baseline, 2-min session",
+      "marker": "vco2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_seated"
+      ],
+      "window": {
+        "start_min": 26,
+        "end_min": 30
+      },
+      "value": 199.0,
+      "unit": "mL/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 30.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, block 'VCO2, mL/min', row '2-min' session, column 'Baseline', mean ± SD",
+        "quote": "2-min | 199 ± 30"
+      }
+    },
+    {
+      "id": "rest_hr_baseline",
+      "description": "Heart rate at rest before exercise, seated on the ergometer, mean of the 4-min baseline, 2-min session",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_seated"
+      ],
+      "window": {
+        "start_min": 26,
+        "end_min": 30
+      },
+      "value": 71.9,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.8,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, block 'HR, bpm', row '2-min' session, column 'Baseline', mean ± SD",
+        "quote": "2-min | 71.9 ± 9.8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "VO2 and VCO2 of the constant 30-min bout at the mean sinusoidal work rate, at 4-6 and 28-30 min, all three sessions (Table 1): the bout's level cannot be written. The work rate is not printed in watts anywhere (only the 20 W minimum and a peak 'corresponding to VT (approximately 60% of the subject's peak VO2)'; the constant bout is at the mean of the two, in watts not printed), and its measured VO2 is printed only in mL/min with no mean body mass (only a 53 to 60 kg range of individuals), so no mL/kg/min can be derived by the README's rules; the 4-6 min values are also not steady",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "heart rate of the constant 30-min bout at 4-6 and 28-30 min, all three sessions (Table 1): no bout intensity can be written (see the VO2 line above)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "VO2, VCO2 and HR in the middle and last 2 min of the sinusoidal work-rate exercise, all three periods (Table 1, footnote '*'): the work rate varies between 20 W and a peak, so it is not a steady bout",
+      "missing": {
+        "kind": "input",
+        "name": "intermittent_intensity"
+      }
+    },
+    {
+      "what": "minute ventilation VE at rest, in constant and sinusoidal exercise, all sessions (Table 1, block 'VE, L/min')",
+      "missing": {
+        "kind": "marker",
+        "name": "minute_ventilation"
+      }
+    },
+    {
+      "what": "brachial artery blood flow BF-BA, mL/min, at rest, in constant and sinusoidal exercise, all sessions (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "brachial_artery_blood_flow"
+      }
+    },
+    {
+      "what": "brachial artery diameter, cm, at rest and in exercise, all sessions (Table 1, block 'BA-diameter, cm')",
+      "missing": {
+        "kind": "marker",
+        "name": "brachial_artery_diameter"
+      }
+    },
+    {
+      "what": "forearm skin blood flow SBF, arbitrary units, at rest and in exercise, all sessions (Table 1, block 'SBF-forearm, a.u.')",
+      "missing": {
+        "kind": "marker",
+        "name": "skin_blood_flow"
+      }
+    },
+    {
+      "what": "forearm sweating rate SR, mg/min, at rest and in exercise, all sessions (Table 1, block 'SR-forearm, mg/min')",
+      "missing": {
+        "kind": "marker",
+        "name": "sweat_rate"
+      }
+    },
+    {
+      "what": "VO2, VCO2 and HR at rest in the 4-min and 6-min sessions (Table 1, rows '4-min' and '6-min', Baseline column): the same seven men as the 2-min session entered above, so entered once",
+      "missing": {
+        "kind": "source",
+        "name": "same_state_repeated_column"
+      }
+    },
+    {
+      "what": "ventilatory threshold VT, 58 +/- 2% of peak VO2 (Methods, Experimental protocol; V-slope and gas-exchange criteria): a threshold, not a stated time or value",
+      "missing": {
+        "kind": "operator",
+        "name": "threshold_crossing"
+      }
+    }
+  ]
+}
