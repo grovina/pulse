@@ -1,0 +1,399 @@
+{
+  "paper": "gagnon-2014",
+  "citation": {
+    "authors": "Gagnon DD, Gagnon SS, Rintamäki H, Törmäkangas T, Puukka K, Herzig KH, Kyröläinen H",
+    "title": "The effects of cold exposure on leukocytes, hormones and cytokines during acute exercise in humans",
+    "journal": "PLoS One",
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0110774",
+    "pmid": "25338085",
+    "pmcid": "PMC4206434"
+  },
+  "population": {
+    "n": 9,
+    "sex": "male",
+    "age_years": {
+      "mean": 24.0,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "vo2max": {
+      "mean": 52.9,
+      "sd": 5.2,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Nine moderately active, not cold-acclimatized young men (Methods, Participants: 'Nine moderately active and not cold acclimatized male participants'; the Abstract says 'Nine healthy young men'), screened with a PAR-Q and for cardiovascular and respiratory conditions, no prescribed medications. Age and peak VO2 are the Methods' 'Mean +/- SD characteristics ... age 24+/-2 yrs ... peak oxygen consumption 52.9+/-5.2 ml.kg-1.min-1' (familiarization trial). vo2max is that peak VO2, mL/kg/min as printed, the test for the group the findings use. BMI is not printed (height 181.4+/-10.2 cm and body mass 83.1+/-9.7 kg are, so BMI is left null)."
+  },
+  "protocols": [
+    {
+      "name": "low_nt",
+      "description": "Thermoneutral (NT) low-intensity walking: 15 min seated baseline after instrumentation (Methods: 'subjects sat for a 15 min baseline period in the same chamber'), instrumentation and baseline at 25 C, exercise in the 22 C chamber (the model has no ambient input; NT is the paper's thermoneutral control). Then 60 min of treadmill walking at 1% grade at 50% of peak VO2 (Methods: 'Exercise at 50% O2peak ... in a thermoneutral (22C, NT) condition'; speed adjusted to hold %O2peak constant). Activity level = (fraction x 52.9 - 3.7) / 31.7 (the corpus rule, VO2 = fraction x the group's printed peak VO2 52.9 mL/kg/min): 0.5 x 52.9 = 26.45 mL/kg/min, level 0.7177. Clock hour 8.0 assumed (arrival 0700 to 0800). The paper prints no food or fast before the visit (arrival 0700 to 0800 after 24 h without alcohol, caffeine, tobacco or vigorous exercise), so no meal is given and the arm starts from typical values (init norm_center); from this arm only heart rate is entered. ",
+      "duration_min": 76,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 15,
+            "to_min": 75,
+            "level": 0.7177
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ]
+    },
+    {
+      "name": "mod_nt",
+      "description": "Thermoneutral (NT) moderate-intensity running: 15 min seated baseline after instrumentation (Methods: 'subjects sat for a 15 min baseline period in the same chamber'), instrumentation and baseline at 25 C, exercise in the 22 C chamber (the model has no ambient input; NT is the paper's thermoneutral control). Then 60 min of treadmill running at 1% grade at 70% of peak VO2 (Methods: 'Exercise at 70% O2peak ... in a thermoneutral (22C, NT) condition'; speed adjusted to hold %O2peak constant). Activity level = (fraction x 52.9 - 3.7) / 31.7 (the corpus rule, VO2 = fraction x the group's printed peak VO2 52.9 mL/kg/min): 0.7 x 52.9 = 37.03 mL/kg/min, level 1.0514. Level above 1.0: the model is extrapolating here. Clock hour 8.0 assumed (arrival 0700 to 0800). The paper prints no food or fast before the visit (arrival 0700 to 0800 after 24 h without alcohol, caffeine, tobacco or vigorous exercise), so no meal is given and the arm starts from typical values (init norm_center); from this arm only heart rate is entered. ",
+      "duration_min": 76,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 15,
+            "to_min": 75,
+            "level": 1.0514
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "low_nt_hr_baseline",
+      "description": "Heart rate at baseline, LOW NT arm, seated: the paper's BL value, placed over the 15 min seated baseline (the paper does not say how BL was averaged or when it was read, so the whole seated run-in is used)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_nt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 67.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, HR row, BL, column LOW NT (caption: 'Mean +/- SD values')",
+        "quote": "HR (beats·min−1) | BL | 67±14 | 67±16 | 69±9 | 67±13 | 68±12 | 71±15"
+      }
+    },
+    {
+      "id": "low_nt_hr_exercise_end",
+      "description": "Heart rate at the end of 60 min of walking at 50% peak VO2, LOW NT arm: the paper's EEx value, the mean of the last 15 min of exercise (Statistical analysis: 'Heart rate, core and skin temperature at EEx were calculated from the average of the last 15 min of exercise'), arm minutes 60 to 75",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_nt"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 75
+      },
+      "value": 140.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, HR row, EEx, column LOW NT (caption: 'Mean +/- SD values')",
+        "quote": "EEx | 140±10* | 128±13* | 130±18* | 176±13B, * | 161±16* | 165±14*"
+      }
+    },
+    {
+      "id": "mod_nt_hr_baseline",
+      "description": "Heart rate at baseline, MOD NT arm, seated: the paper's BL value, placed over the 15 min seated baseline (same caveat as low_nt_hr_baseline: the paper does not say how BL was averaged)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mod_nt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 67.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, HR row, BL, column MOD NT (caption: 'Mean +/- SD values')",
+        "quote": "HR (beats·min−1) | BL | 67±14 | 67±16 | 69±9 | 67±13 | 68±12 | 71±15"
+      }
+    },
+    {
+      "id": "mod_nt_hr_exercise_end",
+      "description": "Heart rate at the end of 60 min of running at 70% peak VO2, MOD NT arm: the paper's EEx value, the mean of the last 15 min of exercise (Statistical analysis), arm minutes 60 to 75",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mod_nt"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 75
+      },
+      "value": 176.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, HR row, EEx, column MOD NT (caption: 'Mean +/- SD values')",
+        "quote": "EEx | 140±10* | 128±13* | 130±18* | 176±13B, * | 161±16* | 165±14*"
+      }
+    },
+    {
+      "id": "low_nt_tcore_baseline",
+      "description": "Core temperature at baseline, LOW NT arm, seated: rectal temperature ('Rectal temperature, representing core temperature (Tcore)', thermistor 10 cm beyond the anal sphincter), the paper's BL value, placed over the 15 min seated baseline (the paper does not say how BL was averaged)",
+      "marker": "temp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_nt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 36.9,
+      "unit": "°C",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Tcore row, BL, column LOW NT (caption: 'Mean +/- SD values')",
+        "quote": "Tcore(°C) | BL | 36.9±0.2 | 37.0±0.2 | 37.1±0.2 | 37.0±0.1 | 37.0±0.1 | 37.0±0.1"
+      }
+    },
+    {
+      "id": "low_nt_tcore_exercise_end",
+      "description": "Core temperature at the end of 60 min of walking at 50% peak VO2, LOW NT arm: rectal temperature ('Rectal temperature, representing core temperature (Tcore)'), the paper's EEx value, the mean of the last 15 min of exercise (Statistical analyses: 'Heart rate, core and skin temperature at EEx were calculated from the average of the last 15 min of exercise'), arm minutes 60 to 75",
+      "marker": "temp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_nt"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 75
+      },
+      "value": 37.8,
+      "unit": "°C",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Tcore row, EEx, column LOW NT (caption: 'Mean +/- SD values')",
+        "quote": "EEx | 37.8±0.2* | 37.8±0.4* | 37.5±0.6B,C, * | 38.8±0.2A,B, * | 38.4±0.2* | 38.4±0.3*"
+      }
+    },
+    {
+      "id": "mod_nt_tcore_baseline",
+      "description": "Core temperature at baseline, MOD NT arm, seated: rectal temperature ('Rectal temperature, representing core temperature (Tcore)', thermistor 10 cm beyond the anal sphincter), the paper's BL value, placed over the 15 min seated baseline (the paper does not say how BL was averaged)",
+      "marker": "temp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mod_nt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 37.0,
+      "unit": "°C",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.1,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Tcore row, BL, column MOD NT (caption: 'Mean +/- SD values')",
+        "quote": "Tcore(°C) | BL | 36.9±0.2 | 37.0±0.2 | 37.1±0.2 | 37.0±0.1 | 37.0±0.1 | 37.0±0.1"
+      }
+    },
+    {
+      "id": "mod_nt_tcore_exercise_end",
+      "description": "Core temperature at the end of 60 min of running at 70% peak VO2, MOD NT arm: rectal temperature ('Rectal temperature, representing core temperature (Tcore)'), the paper's EEx value, the mean of the last 15 min of exercise (Statistical analyses: 'Heart rate, core and skin temperature at EEx were calculated from the average of the last 15 min of exercise'), arm minutes 60 to 75",
+      "marker": "temp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mod_nt"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 75
+      },
+      "value": 38.8,
+      "unit": "°C",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Tcore row, EEx, column MOD NT (caption: 'Mean +/- SD values')",
+        "quote": "EEx | 37.8±0.2* | 37.8±0.4* | 37.5±0.6B,C, * | 38.8±0.2A,B, * | 38.4±0.2* | 38.4±0.3*"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Heart rate at BL and EEx in the COLD columns of LOW and MOD (Table 1): 0 C air, not a model input",
+      "missing": {
+        "kind": "input",
+        "name": "cold_exposure"
+      }
+    },
+    {
+      "what": "Heart rate at BL and EEx in the SHIV columns of LOW and MOD (Table 1): a pre-exercise shivering period at 15% of peak O2 in 0 C air (Methods)",
+      "missing": {
+        "kind": "input",
+        "name": "shivering"
+      }
+    },
+    {
+      "what": "Mean skin temperature (sk) at BL and EEx, all columns (Table 1): the model has no skin-temperature series",
+      "missing": {
+        "kind": "marker",
+        "name": "skin_temperature"
+      }
+    },
+    {
+      "what": "Serum cortisol and ACTH at BL and EEx, NT columns (Table 2): meal-sensitive hormones, and no food state printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Plasma epinephrine at BL and EEx, NT columns (Table 2: 0.05±0.02 and 0.08±0.06 ng/mL LOW NT; 0.04±0.01 and 0.11±0.05 MOD NT), unit ng/mL as printed (converts to 40-110 pg/mL, inside the marker's range, so not a misprint): a catecholamine whose resting level depends on the fed state, and the paper prints no food state for these visits, so the arm carries no meal (fed-state rule)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Plasma norepinephrine at BL and EEx, NT columns (Table 2), in ng/mL",
+      "missing": {
+        "kind": "marker",
+        "name": "norepinephrine"
+      }
+    },
+    {
+      "what": "Total and bioavailable testosterone at BL and EEx, NT columns (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "Sex hormone-binding globulin (SHBG) at BL and EEx, NT columns (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "shbg"
+      }
+    },
+    {
+      "what": "IGF-1 at BL and EEx, NT columns (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "igf1"
+      }
+    },
+    {
+      "what": "TSH at BL and EEx, NT columns (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "tsh"
+      }
+    },
+    {
+      "what": "Total T3 at BL and EEx, NT columns (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "t3"
+      }
+    },
+    {
+      "what": "Free T3 (pg/mL) at BL and EEx, NT columns (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "free_t3"
+      }
+    },
+    {
+      "what": "Free T4 (pmol/L) at BL and EEx, NT columns (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "free_t4"
+      }
+    },
+    {
+      "what": "Leukocyte count and subsets (lymphocytes, monocytes, granulocytes): figure only (Figure 1), not in a table",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "IL-1beta (Table 3) at BL and EEx, NT columns, in ng/mL",
+      "missing": {
+        "kind": "marker",
+        "name": "interleukin_1beta"
+      }
+    },
+    {
+      "what": "IL-6 (Table 3) at BL and EEx, NT columns, in ng/mL",
+      "missing": {
+        "kind": "marker",
+        "name": "interleukin_6"
+      }
+    },
+    {
+      "what": "IL-10 (Table 4) at BL and EEx, NT columns, in ng/mL",
+      "missing": {
+        "kind": "marker",
+        "name": "interleukin_10"
+      }
+    },
+    {
+      "what": "All other cytokines and growth factors (Tables 3 to 5: IL-2 to IL-17, IFN-gamma, IP-10, MCP-1, VEGF, PDGF, G-CSF and others) at BL and EEx, NT columns",
+      "missing": {
+        "kind": "marker",
+        "name": "cytokines"
+      }
+    }
+  ]
+}
