@@ -1,0 +1,315 @@
+{
+  "paper": "lassing-2020",
+  "citation": {
+    "authors": "Lässing J, Falz R, Pökel C, Fikenzer S, Laufs U, Schulze A, Hölldobler N, Rüdrich P, Busse M",
+    "title": "Effects of surgical face masks on cardiopulmonary parameters during steady state exercise",
+    "journal": "Scientific Reports",
+    "year": 2020,
+    "doi": "10.1038/s41598-020-78643-1",
+    "pmid": "33349641",
+    "pmcid": "PMC7752911"
+  },
+  "population": {
+    "n": 14,
+    "sex": "male",
+    "age_years": {
+      "mean": 25.7,
+      "sd": 3.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.7,
+      "sd": 2.6,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 44.79,
+      "sd": 9.12,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Fourteen healthy active men (Abstract; Methods, Ethical approval and study group: 'The study comprised 14 active and healthy men (age: 25.7 ± 3.5 years; ... weight: 83.6 ± 8.4 kg'); they trained at least 4 h per week, and exclusions were orthopedic, metabolic or cardiorespiratory disease. Thirteen completed the 30-min control test (Table 2 n = 13). BMI is printed as 'BMI, 24.7 2.6' with the ± sign lost in the full text; read as mean 24.7 and SD 2.6 because the number stands where the SD stands for age, height and weight in the same sentence, the Methods state 'All values are presented as means with standard deviation', and 24.7 matches the printed mean weight and height (83.6 / 1.838^2 = 24.8). The SD is read by position, not printed with its sign. No minimum or maximum printed. vo2max is the maximal test (DIET, an incremental test to exhaustion; Results: 'The maximum values of DIET are shown in Table 2'), Table 2 DIET column, quoted as 'VO2(ml min−1 kg−1) | 34.49 ± 5.79 | 33.05 ± 4.96 | 0.04* | 0.31 | 44.79 ± 9.12', so mean 44.79 and SD 9.12 mL/kg/min as printed."
+  },
+  "protocols": [
+    {
+      "name": "mlss_no_mask",
+      "description": "Constant-load cycling at the individual maximal lactate steady state, control trial without a mask (Co column). Minutes 0 to 4: 5 min of rest for the resting values; minutes 5 to 9: 5-min warm-up at 50% of the DIET maximal workload, 0.5 x 300.7 W = 150.35 W, level 150.35 / 186 = 0.8083; minutes 10 to 39: 30 min at the lactate-minimum workload, 202.7 W, level from the measured 30-min mean VO2 of the control trial, Table 2 Co, 34.49 mL/kg/min: (34.49 - 3.7) / 31.7 = 0.9713 (the watts route, 202.7 / 186 = 1.09, is not used because the bout's VO2 is measured). Semi-recumbent ergometer with the subject seated upright; the model has no posture input and the arm is a seated cycling bout. Heart rate by thoracic impedance cardiography; blood pressure by cuff and SO2 by fingertip oximeter every 5 min, averaged over the exercise period; VCO2 by the K4b2 spirometer. The Cosmed mask is worn in both trials; the surgical-mask trial is left out. Clock hour not printed: 8.0 assumed. Food before the visit not printed (only advice to eat carbohydrate in the previous 24 h), so the arm starts from typical values (norm_center) with no meal.",
+      "duration_min": 40,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 5,
+            "to_min": 10,
+            "level": 0.8083
+          },
+          {
+            "from_min": 10,
+            "to_min": 40,
+            "level": 0.9713
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "mlss_hr_mean",
+      "description": "Heart rate averaged over the 30-min constant-load test at MLSS without a mask",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mlss_no_mask"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 40
+      },
+      "value": 154.5,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.4,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column Co (30-min constant-load test without mask, n = 13)",
+        "quote": "HR (bpm) | 154.5 ± 11.4"
+      }
+    },
+    {
+      "id": "mlss_vco2_mean",
+      "description": "Carbon dioxide output averaged over the 30-min constant-load test at MLSS without a mask",
+      "marker": "vco2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mlss_no_mask"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 40
+      },
+      "value": 2685,
+      "unit": "mL/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 278,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column Co (30-min constant-load test without mask, n = 13)",
+        "quote": "V˙CO2 (ml min−1) | 2685 ± 278"
+      }
+    },
+    {
+      "id": "mlss_spo2_mean",
+      "description": "Oxygen saturation (fingertip pulse oximeter, Table 2 'SO2') averaged over the 30-min constant-load test without a mask",
+      "marker": "spo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mlss_no_mask"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 40
+      },
+      "value": 95.22,
+      "unit": "%",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.71,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column Co (30-min constant-load test without mask, n = 13)",
+        "quote": "SO2 (%) | 95.22 ± 0.71"
+      }
+    },
+    {
+      "id": "mlss_sbp_mean",
+      "description": "Systolic blood pressure averaged over the 30-min constant-load test without a mask (cuff readings every 5 min, averaged for the exercise period)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mlss_no_mask"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 40
+      },
+      "value": 172.3,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.8,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column Co (30-min constant-load test without mask, n = 13)",
+        "quote": "SBP (mmHg) | 172.3 ± 15.8"
+      }
+    },
+    {
+      "id": "mlss_dbp_mean",
+      "description": "Diastolic blood pressure averaged over the 30-min constant-load test without a mask (cuff readings every 5 min, averaged for the exercise period)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mlss_no_mask"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 40
+      },
+      "value": 74.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.4,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column Co (30-min constant-load test without mask, n = 13)",
+        "quote": "DBP (mmHg) | 74.6 ± 6.4"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "VO2 in mL/kg/min, 30-min mean of the control trial (Table 2, 'VO2(ml min−1 kg−1)' 34.49 ± 5.79); the model's vo2 is mL/min, the paper prints no absolute VO2 for the bout (body mass 83.6 kg is printed for all 14 men, not the 13 analysed, and an absolute VO2 from it or from VCO2/RER would be a computation of ours), and the same number is already the bout's intensity input",
+      "missing": {
+        "kind": "input",
+        "name": "vo2_in_ml_per_kg_per_min"
+      }
+    },
+    {
+      "what": "respiratory exchange ratio at MLSS, control (Table 2, RER 0.95 ± 0.05); the food before the visit is not printed, so RQ/RER cannot be given a meal state",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "resting lactate, control (Results, constant load tests: 0.92 ± 0.26 mmol/L); the food before the visit is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "lactate change from rest, 30-min mean minus rest (Table 2, LAC∆ 4.27 ± 1.46 mmol/L, control); only the difference is printed, not the exercise lactate level, and its rest term has no printed meal state",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "blood lactate time course during exercise (Figure 4C only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "rating of perceived exertion, control (Table 2, RPE 6.6 ± 1.1, 1-10)",
+      "missing": {
+        "kind": "marker",
+        "name": "rpe"
+      }
+    },
+    {
+      "what": "minute ventilation VE, control (Table 2: 82.42 ± 10.66 l/min) and its ratios VE/VO2 and VE/VCO2; resting VE in the Results",
+      "missing": {
+        "kind": "marker",
+        "name": "minute_ventilation"
+      }
+    },
+    {
+      "what": "tidal volume VT, control (Table 2: 2.49 ± 0.35 l)",
+      "missing": {
+        "kind": "marker",
+        "name": "tidal_volume"
+      }
+    },
+    {
+      "what": "inspiration time Ti, control (Table 2: 0.89 ± 0.14 s); resting Ti in the Results",
+      "missing": {
+        "kind": "marker",
+        "name": "inspiration_time"
+      }
+    },
+    {
+      "what": "expiration time Te, control (Table 2: 0.98 ± 0.21 s)",
+      "missing": {
+        "kind": "marker",
+        "name": "expiration_time"
+      }
+    },
+    {
+      "what": "alveolar ventilation VA, control (Table 2: 60.88 ± 7.48 l/min)",
+      "missing": {
+        "kind": "marker",
+        "name": "alveolar_ventilation"
+      }
+    },
+    {
+      "what": "breathing rate, control (Table 2, 'RR (bpm)' 34.03 ± 7.29; resting 19.44 ± 4.33 'bpm' in the Results): printed in bpm, which the rr marker does not list (breaths/min)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "stroke volume, control (Table 2: 168.4 ± 30.87 mL)",
+      "missing": {
+        "kind": "marker",
+        "name": "stroke_volume"
+      }
+    },
+    {
+      "what": "cardiac output, control (Table 2: 25.93 ± 4.04 l/min)",
+      "missing": {
+        "kind": "marker",
+        "name": "cardiac_output"
+      }
+    },
+    {
+      "what": "cardiac work, control (Table 2: 29,049 ± 6165 J)",
+      "missing": {
+        "kind": "marker",
+        "name": "cardiac_work"
+      }
+    },
+    {
+      "what": "arteriovenous oxygen difference, control (Table 2, avDO2 11.11 ± 1.84 %)",
+      "missing": {
+        "kind": "marker",
+        "name": "arteriovenous_oxygen_difference"
+      }
+    },
+    {
+      "what": "the DIET incremental test to exhaustion (Table 2, DIET column: HR 183.0 ± 11.4 bpm, VO2 44.79 ± 9.12 mL/kg/min, VE, Ti, RR, RER, SBP and Pmax 300.7 ± 40.5 W, lactate minimum 202.69 ± 25.95 W at 6.48 ± 1.35 mmol/L); only its VO2 enters as the population maximum",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_to_exhaustion_ramp"
+      }
+    },
+    {
+      "what": "the surgical mask trial (SM column of Table 2, the mask-versus-control differences, and the body plethysmography of Table 1 with airway resistance RAW)",
+      "missing": {
+        "kind": "input",
+        "name": "face_mask"
+      }
+    }
+  ]
+}
