@@ -35,6 +35,19 @@
   },
   "protocols": [
     {
+      "name": "nor_seated_baseline",
+      "description": "Seated baseline (BSL) of the sustained-normoxia (NOR) trial: Table 3 note, 'baseline (60 s) recorded immediately before exercise in a seated position on the cycle ergometer'; 'HR data were averaged over 60 s for BSL recording'. Entered as a short seated rest with no activity, no meal and no hypoxia; the warm-up and bout are the other protocol (nor_cycling_60pct), whose minute 0 is the start of the warm-up. The paper does not say whether the 60 s precedes the 5-min warm-up or follows it ('prior to (BSL)', 'recorded 1 min prior and during cycling'); 84.2 bpm and 96.6 % are resting values, so it is read as before the warm-up, with the bout arm's own minute 0 as its separate start. The paper states no length for the rest before the 60 s, so the arm length (10 min, minutes 0 to 9) is assumed, and the 60 s window is its last minute (minute 9), 'immediately before exercise'. Food: last meal at least 2 h before each visit (Methods, Participants), with no composition, so no meal is entered and the arm starts from typical values (init norm_center). Time of day only 'a similar time of the day' across trials, so start hour 10.0 is assumed, as in the bout arm.",
+      "duration_min": 10,
+      "start_hour": 10.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init",
+        "duration_min"
+      ]
+    },
+    {
       "name": "nor_cycling_60pct",
       "description": "Sustained-normoxia (NOR) trial only: 5-min warm-up at 40% VO2peak (minutes 0-5) and 40 min of cycling at 60% VO2peak, 80 rpm (minutes 5-45), then rest to 10 min after exercise (minute 55); duration 56 minutes (states 0 to 55). The paper says 'thereafter', so the bout is taken to follow the warm-up directly. Group VO2peak 51.4 mL/min/kg (Methods, participants). Bout: 0.60 x 51.4 = 30.84 mL/kg/min; level = (30.84 - 3.7)/31.7 = 0.856. Warm-up: 0.40 x 51.4 = 20.56 mL/kg/min; level = (20.56 - 3.7)/31.7 = 0.532. Last meal at least 2 h before each visit (no composition given; no drink during the bout stated), so no meal is entered and the arm is started from typical values. Time of day only 'a similar time of the day' across trials, so start hour assumed 10.0. Heart-rate period P4..P40 is the 4-min period of the bout that ends at that bout minute (Table 3: 'averaged over every 4-min period during exercise'), so P4 is bout minutes 0-4, i.e. arm minutes 5-9. Post 0 is taken as the first minute after the bout (minute 45) and Post 10 as minute 55.",
       "duration_min": 56,
@@ -63,6 +76,54 @@
     }
   ],
   "findings": [
+    {
+      "id": "hr_baseline_seated",
+      "description": "Heart rate, NOR condition, seated on the cycle ergometer, mean over the 60 s baseline recording immediately before exercise (BSL), entered as the last minute of a short seated rest. n 14: the ANOVA dfs of Table 3 imply 14 people for heart rate; paper states 15 enrolled",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nor_seated_baseline"
+      ],
+      "window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 84.2,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.6,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 3, Heart rate [bpm], row NOR, column BSL",
+        "quote": "NOR | 84.2 ± 5.6"
+      }
+    },
+    {
+      "id": "spo2_baseline_seated",
+      "description": "Peripheral oxygen saturation (fingertip pulse oximeter), NOR condition, seated on the cycle ergometer, prior to exercise (BSL), entered as the last minute of a short seated rest. n 14: the SpO2 ANOVA dfs of Table 3 (F20,260; F2,26) imply 14 people, as for heart rate",
+      "marker": "spo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nor_seated_baseline"
+      ],
+      "window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 96.6,
+      "unit": "%",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.9,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 3, SpO2 [%], row NOR, column BSL",
+        "quote": "NOR | 96.6 ± 0.9"
+      }
+    },
     {
       "id": "hr_p4",
       "description": "Heart rate, NOR condition, mean over the 4-min period ending at bout minute 4 (n 14: the ANOVA dfs of Table 3 imply 14 people for heart rate; paper states 15 enrolled)",
@@ -339,7 +400,7 @@
     },
     {
       "id": "spo2_curve",
-      "description": "Peripheral oxygen saturation (fingertip pulse oximeter), NOR condition, at 4, 8, ... 40 min of the 40-min bout (P4 to P40), i.e. arm minutes 9 to 45 (bout starts at minute 5); the seated BSL value (96.6 +/- 0.9) is not entered, as for heart rate. n 14: the SpO2 ANOVA dfs of Table 3 (F20,260; F2,26) imply 14 people, as for heart rate",
+      "description": "Peripheral oxygen saturation (fingertip pulse oximeter), NOR condition, at 4, 8, ... 40 min of the 40-min bout (P4 to P40), i.e. arm minutes 9 to 45 (bout starts at minute 5); the seated BSL value (96.6 +/- 0.9) is entered separately (spo2_baseline_seated). n 14: the SpO2 ANOVA dfs of Table 3 (F20,260; F2,26) imply 14 people, as for heart rate",
       "marker": "spo2",
       "statistic": "curve",
       "protocols": [
@@ -471,13 +532,6 @@
       "missing": {
         "kind": "operator",
         "name": "post_hoc_mean_difference"
-      }
-    },
-    {
-      "what": "Seated baseline heart rate and SpO2, NOR (Table 3, BSL, 60 s 'immediately before exercise'): sits at the arm start, and the paper states no run-in or whether it precedes the warm-up",
-      "missing": {
-        "kind": "source",
-        "name": "time_not_printed"
       }
     },
     {
