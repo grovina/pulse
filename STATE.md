@@ -677,6 +677,21 @@ losses, not the model, explain a good part of iter 128's "families worse".
   held-out exercise (VCO2 +0.19 to +0.21, glucose +0.11 to +0.25) gets worse while trained exercise
   improves (HR -0.06 to -0.37, RQ -0.19 to -0.24), so the steps fit the training exercise papers in
   a way the validation exercise papers reject; no recipe tried here is a reason to pay for a refit.
+- Why held-out exercise worsens (2026-12-02, free, iter 120 at 64 draws on seeds 0 and 1; lab
+  scratchpad `exhr/`, `rachk/`). Exercise HR on the 12 training papers sits low (median z -1.60
+  and -1.70, 44 items) and on the 3 validation papers high (+0.48 and +0.16, 17 items), so a step
+  that raises exercise HR helps one and hurts the other; the validation excess is mostly rest and
+  recovery HR (gahreman rest +2.4, hoshi rest +1.0), its bouts are near target (behrendt +0.19).
+  Nothing printed separates the low papers: level correlates loosely (Spearman -0.30, n 13 bouts),
+  age and sex not at all, vo2max is printed for only 7 groups, and iter 120 has no fitness input.
+  Re-checks of the worst bouts: yamaguchi-2020 (z -6.5) and gahreman-2016 had repeated sprints
+  entered as one level from a VO2 averaged over work and rest, now left out as
+  `intermittent_intensity` (41dddde, 0225e48); jansevanrensburg-2024 (60% of a 3-min peak, watts/186),
+  yu-2026 (a steady 30 min at 25 mL/kg/min with a 160 bpm mean) and broome-2022 (1-min intervals as
+  separate segments) are read right. Rescored after the fixes the split holds (training -1.59 and
+  -1.64, 45 items; validation +0.48 and +0.16, 11 items), so it is the model's exercise HR, not
+  the reading: low at moderate to high effort in most training papers, and held out on 3 to 4
+  papers whose family median moves with 11 items.
 
 
 How far to trust the scorer (2026-11-29, free, local, trained-side items only: the 1,364 training
