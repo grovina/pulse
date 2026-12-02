@@ -1,0 +1,332 @@
+{
+  "paper": "karschin-2015",
+  "citation": {
+    "authors": "Karschin J, Lagerpusch M, Enderle J, Eggeling B, Müller MJ, Bosy-Westphal A",
+    "title": "Endocrine Determinants of Changes in Insulin Sensitivity and Insulin Secretion during a Weight Cycle in Healthy Men",
+    "journal": "PLoS ONE",
+    "year": 2015,
+    "doi": "10.1371/journal.pone.0117865",
+    "pmid": "25723719",
+    "pmcid": "PMC4344201"
+  },
+  "population": {
+    "n": 32,
+    "sex": "male",
+    "age_years": {
+      "mean": 25.5,
+      "sd": 3.9,
+      "min": 20.0,
+      "max": 37.0
+    },
+    "bmi": {
+      "mean": 24.0,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Thirty-two healthy men called healthy by the paper (Abstract: 'healthy men (26 +/- 4 y, BMI 24 +/- 2 kg/m2)'); age mean and SD from Table 1 (25.5 +/- 3.9 y), BMI from the Abstract (SD given as printed; Table 1 prints no BMI). Age min 20 and max 37 are read as observed: Methods describe 'the final sample size for the analysis was 32 healthy men aged 20-37 years' and list no age criterion among the enrolment criteria. BMI min and max are not printed (only the seven overweight men, BMI 25.6 to 29.3, Results), so null. Screened by medical history, physical examination and ECG; no daily medication; no smoking, unstable weight, family history of type 2 diabetes or athletic training (Methods). The same group for every arm (the OGTT areas rest on 30 of the 32)."
+  },
+  "protocols": [
+    {
+      "name": "fasting_baseline",
+      "description": "Baseline (T0) fasting morning after an overnight fast of at least 10 h (Methods, Blood sampling). Entered as prefast_hours 10 (the paper gives only 'at least 10 h', a lower bound, so 10 is assumed as the guide's overnight value) with a 30 min fasted run-in from 08:00 (clock hour and run-in not printed), so the samples are read over minutes 0 to 29; no meal. Fat mass by QMR (Methods, Weight status) is on the same arm; its timing is not printed (Table 1, baseline column), so it is entered on this fasted morning as the guide allows.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ogtt_baseline",
+      "description": "Baseline 75 g OGTT (Methods, Oral glucose tolerance test: 'intake of 75 g glucose'; venous samples at 0, 30, 90 and 120 min) after the same overnight fast as fasting_baseline; the minute-0 sample is the fasting sample. The glucose load is a meal at minute 0: carbs_g 75 (glucose is available carbohydrate), fat and protein 0. Duration 121 so the 120 min sample lies inside the arm. Clock hour and fast length as in fasting_baseline (assumed). Incremental areas by the trapezoid rule over the samples (Methods: 'calculated as incremental AUC (iAUC) ... using the trapezoid rule').",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "leptin_fasting_baseline",
+      "description": "Fasting leptin at baseline (T0), mean over 32 men; the sample type and the tube are not stated, the assay is radioimmunoassay (Methods). Within the weight cycle's first point, before overfeeding.",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.07,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.96,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 3, row 'leptin (ng/ml)', column Baseline (T0); values are means +/- SD (table caption)",
+        "quote": "leptin (ng/ml) | 4.07 ±2.96"
+      }
+    },
+    {
+      "id": "glucose_fasting_baseline",
+      "description": "Fasting venous-blood glucose at baseline (T0), mean over 32 men, after the overnight fast (Table 2, fasting IS block); glucose oxidase method (BIOSEN C-Line, Methods), the sample matrix (plasma, whole blood) is not stated.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.27,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.26,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 2, row 'glucose (mmol/l)', column baseline (T0); values are means +/- SD (table caption)",
+        "quote": "glucose (mmol/l) | 32 | 4.27 ±0.26"
+      }
+    },
+    {
+      "id": "insulin_fasting_baseline",
+      "description": "Fasting serum insulin at baseline (T0), mean over 32 men, after the overnight fast (Table 2, fasting IS block; electrochemiluminescence assay, Methods)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.94,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.15,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 2, row 'insulin (mU/l)', column baseline (T0); values are means +/- SD (table caption)",
+        "quote": "insulin (mU/l) | 32 | 7.94 ±4.15"
+      }
+    },
+    {
+      "id": "fat_mass_fasting_baseline",
+      "description": "Fat mass by quantitative magnetic resonance at baseline (T0), mean over 32 men (Table 1, baseline column); when in the morning it was measured is not printed, so it is read on the fasted arm",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13.8,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.1,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, row 'FM (kg)', column Baseline (T0); values are means +/- SD (table footnote)",
+        "quote": "FM (kg) | 13.8 ±5.1"
+      }
+    },
+    {
+      "id": "insulin_iauc_ogtt_baseline",
+      "description": "Incremental area of serum insulin over the baseline OGTT, trapezoid over the samples at 0, 30, 90 and 120 min, from the fasting sample at 0 min (Table 2, OGTT-derived IS block). The printed 'per 2h' is read as the area over the 2 h in mU/l x h, not as a span-averaged value. Check from the paper's own numbers: Table 2 prints insulin-tAUC/glucose-tAUC = 9.43, a ratio that does not depend on the time unit; read as areas in x h, mean insulin over the 2 h is 7.94 + 104.2/2 = 60.0 mU/l and mean glucose 4.27 + 2.24/2 = 5.39 mmol/l, ratio 11.1 (close to 9.43, which is a mean of per-person ratios); read as 2 h means, they would be 112.1 mU/l and 6.51 mmol/l, ratio 17.2, nearly twice 9.43. The paper does not say whether areas below the fasting level were subtracted.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "times": [
+        0,
+        30,
+        90,
+        120
+      ],
+      "time_unit": "h",
+      "below_baseline": "unstated",
+      "value": 104.2,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 50.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 2, row 'insulin-iAUC (mU/l per 2h)', column baseline (T0), n = 30; values are means +/- SD (table caption)",
+        "quote": "insulin-iAUC (mU/l per 2h) | 30 | 104.2 ±50.0"
+      }
+    },
+    {
+      "id": "glucose_iauc_ogtt_baseline",
+      "description": "Incremental area of glucose over the baseline OGTT (glucose oxidase method, matrix not stated), trapezoid over the samples at 0, 30, 90 and 120 min, from the fasting sample at 0 min (Table 2, OGTT-derived IS block). 'per 2h' read as the area in mmol/l x h over the 2 h (see the insulin area for the arithmetic that supports this reading). The paper does not say whether areas below the fasting level were subtracted.",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "times": [
+        0,
+        30,
+        90,
+        120
+      ],
+      "time_unit": "h",
+      "below_baseline": "unstated",
+      "value": 2.24,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.72,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 2, row 'glucose-iAUC (mmol/l per 2h)', column baseline (T0), n = 30; values are means +/- SD (table caption)",
+        "quote": "glucose-iAUC (mmol/l per 2h) | 30 | 2.24 ±1.72"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "fasting leptin, glucose, insulin and fat mass at the end of overfeeding (T1), caloric restriction (T2) and refeeding (T3), Tables 2, 3 and 1; each follows 1, 3 or 2 weeks of a controlled diet whose grams are not printed",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "glucose and insulin incremental areas of the OGTT after caloric restriction (T2) and after refeeding (T3), Table 2; each test follows weeks of the controlled diet",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "changes from baseline over the weight cycle (Tables 1 to 3: delta CR, delta RF, weight and fat mass changes, leptin changes)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "adiponectin (ug/ml, Table 3) at baseline and at T1 to T3, fasting",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "free T3 (ng/l, Table 3) at baseline and at T1 to T3, fasting",
+      "missing": {
+        "kind": "marker",
+        "name": "free_t3"
+      }
+    },
+    {
+      "what": "free T4 (ng/l, Table 3) at baseline and at T1 to T3, fasting",
+      "missing": {
+        "kind": "marker",
+        "name": "free_t4"
+      }
+    },
+    {
+      "what": "TSH (mU/l, Table 3) at baseline and at T1 to T3, fasting",
+      "missing": {
+        "kind": "marker",
+        "name": "tsh"
+      }
+    },
+    {
+      "what": "ghrelin (pg/l, Table 3) fasting and its OGTT incremental area (pg/l per 2h): an absolute level from a radioimmunoassay with the form (active or total) not stated",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "24 h urinary epinephrine and norepinephrine excretion (IU, Table 3, catecholamines block); a urinary excretion, not the plasma level, and the unit IU is not in the marker table",
+      "missing": {
+        "kind": "marker",
+        "name": "urinary_catecholamines"
+      }
+    },
+    {
+      "what": "body weight (kg) and body fat (%) at baseline and at each period (Table 1); the model's fat mass is in kg and it has no body weight or body fat percentage series",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    },
+    {
+      "what": "HOMA-index, Matsuda-ISI, Stumvoll index and insulin-tAUC/glucose-tAUC at baseline and each period (Table 2), leptin/FM and leptin/adiponectin ratios (Table 3), and their Pearson correlations with the M-value (Table 2 footnote, r = -0.43 and 0.42)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "correlations of changes in insulin sensitivity and insulin secretion with changes in leptin, ghrelin, adiponectin and thyroid hormones over the weight cycle (Results, Associations; Discussion)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_of_changes"
+      }
+    },
+    {
+      "what": "M-value, whole-body glucose disposal in mg/kg/min by hyperinsulinaemic euglycaemic clamp, at baseline (Table 2, n = 31); the clamp's plasma insulin and glucose levels and its infusion rate are not printed (the paper refers to a previous method)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "M-value after refeeding (T3, Table 2); the same clamp and a timescale of weeks",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "dietary glycaemic load by period and diet group (Methods, Diet intervention: CR 62 and 154; RF 213 to 495); the diet's grams are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "physical activity level by period (Methods, Senswear monitor; baseline 1.43 +/- 0.17), a daily activity measure rather than an exercise bout",
+      "missing": {
+        "kind": "input",
+        "name": "free_living_activity"
+      }
+    }
+  ]
+}
