@@ -217,6 +217,18 @@
         "2026-12-01"
       ],
       "hits": 67
+    },
+    {
+      "name": "total GLP-1 after oral glucose and meals, with its fasting baseline",
+      "status": "active",
+      "why": "On pulse's trained side GLP-1 is the third-worst-fit marker on only 2 papers (median |z| 1.99, 9 items). The corpus rule takes GLP-1 only as a ratio to the same arm's baseline (assay level is not comparable across kits), so a paper must print total GLP-1 at baseline and at later minutes (or the baseline plus an incremental or relative measure) with labelled SD/SEM and n in the same arm. Needs healthy adults given an oral glucose load or a meal of stated composition, total (not active/intact) GLP-1 in tables or text, ideally glucose, insulin and GIP of the same arm; not diabetes-only, bariatric surgery, drug arms without a control, figure-only curves, active GLP-1 only. The suggested query was used as given (132 hits, 40 already in the corpus). Most open papers print GLP-1 only in figures, as AUC without a baseline, or as active GLP-1, so only three are queued and all print few time points.",
+      "query": "(\"glucagon-like peptide-1\"[Title/Abstract] OR \"GLP-1\"[Title/Abstract]) AND (meal[Title/Abstract] OR \"oral glucose\"[Title/Abstract] OR OGTT[Title/Abstract] OR breakfast[Title/Abstract]) AND healthy[Title/Abstract] AND humans[MeSH Terms] AND \"open access\"[filter] NOT (agonist[Title] OR semaglutide[Title] OR liraglutide[Title] OR exenatide[Title])",
+      "screened": 132,
+      "queued": 3,
+      "batches": [
+        "2026-12-02"
+      ],
+      "hits": 132
     }
   ]
 }

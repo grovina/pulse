@@ -1,0 +1,25 @@
+{
+ "paper": "jensen-2021",
+ "citation": "Jensen NW, et al. Associations between postprandial gut hormones and markers of bone remodeling. Nutrients 2021.",
+ "doi": "10.3390/nu13093197",
+ "pmid": "34579074",
+ "pmcid": "PMC8467604",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "protocol": "Fasted; standardized mixed meal (498 kcal) or granola bar (260 kcal) on two days, venous blood before and at 15, 30, 45, 60, 90, 120, 180, 240 min",
+ "protocol_kinds": [
+  "mixed meal"
+ ],
+ "population": "n=14 healthy individuals (PRESET trial)",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "glucose, insulin, total GLP-1, total GIP, total PYY",
+   "where": "Table 2 (fasting values and iAUC by meal)",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "range",
+ "figure_only": false,
+ "note": "Tabulated as medians with Q1-Q3 (not means), fasting plus iAUC to 240 min; iAUC units printed as ng/mL x min look inconsistent with pg/mL fasting values, so watch units. Total GLP-1 assay."
+}
