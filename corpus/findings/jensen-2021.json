@@ -1,0 +1,119 @@
+{
+  "paper": "jensen-2021",
+  "citation": {
+    "authors": "Jensen NW, et al.",
+    "title": "Associations between Postprandial Gut Hormones and Markers of Bone Remodeling",
+    "journal": "Nutrients",
+    "year": 2021,
+    "doi": "10.3390/nu13093197",
+    "pmid": "34579074",
+    "pmcid": "PMC8467604"
+  },
+  "population": {
+    "n": 14,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Fourteen healthy adults of the PRESET study (Methods 2.1), BMI 18.5 to <25 kg/m2 by inclusion, aged 30 to 70 by inclusion; 3 of 14 male. Table 1 prints age (median 53.8, Q1 45.8, Q3 64.5), BMI (median 23.1, Q1 21.8, Q3 23.9) and weight (median 63.9 kg) as medians with quartiles, so age and BMI are null. Diabetes was excluded (HbA1c above 39 mmol/mol excluded, Methods 2.1), so healthy."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Venous sample before the test meal on either study day, after an overnight fast (fasted from 8 pm the evening before, Methods 2.1); no food in the arm. The paper's visit clock is not printed.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "prefast_hours",
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose before the standardized mixed meal (the granola-bar day prints the same 5.2 (0.4) in its column)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose (mmol/L)', column 'Standardized Mixed Meal'; the footnote prints 'mean (SD, standard deviation)' for the non-median entries, and this is the only row printed in that form",
+        "quote": "Fasting glucose (mmol/L) | 5.2 (0.4)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "fasting insulin, both study days (Table 2, median (Q1; Q3))",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "fasting GLP-1 and its iAUC, both study days (Table 2, medians with Q1-Q3)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "fasting GIP and its iAUC, both study days (Table 2, medians with Q1-Q3; the GIP iAUC is printed in ng/mL x min)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "fasting PYY and its iAUC, both study days (Table 2, medians with Q1-Q3)",
+      "missing": {
+        "kind": "marker",
+        "name": "pyy"
+      }
+    },
+    {
+      "what": "fasting CTX and its iAUC, both study days (Table 2, medians with Q1-Q3)",
+      "missing": {
+        "kind": "marker",
+        "name": "ctx"
+      }
+    },
+    {
+      "what": "fasting P1NP and its iAUC, both study days (Table 2, medians with Q1-Q3)",
+      "missing": {
+        "kind": "marker",
+        "name": "p1np"
+      }
+    },
+    {
+      "what": "HbA1c of the participants (Table 1, median with Q1-Q3)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "postprandial mean (SD) curves of GLP-1, GIP, PYY, CTX and P1NP over 240 min after each meal (Figure 1A-E only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}
