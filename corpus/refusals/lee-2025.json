@@ -1,0 +1,54 @@
+{
+  "paper": "lee-2025",
+  "citation": {
+    "authors": "Lee Seung Hee, Seo Yongsuk, Lee Dae Taek",
+    "title": "Ventilatory Responses to Progressive Treadmill Speeds in Women: A Comparative Analysis of Nasal, Oral, and Oronasal Breathing Conditions",
+    "journal": "International Journal of Environmental Research and Public Health",
+    "year": 2025,
+    "doi": "10.3390/ijerph22050718",
+    "pmid": "40427834",
+    "pmcid": "PMC12111123"
+  },
+  "reported": [
+    {
+      "what": "heart rate (beats/min) by treadmill speed (5 to 11 km/h), mean and SD, n = 10, for each breathing condition; the oronasal column is the unrestricted condition",
+      "location": {
+        "where": "Table 2, row 'HR(beats/min)', speed 5 km/h; the same block gives 7, 9, 10 and 11 km/h",
+        "quote": "HR(beats/min) | 5 | 105.6 ± 18.5 | 104.4 ± 17.8 | 107.8 ± 10.8"
+      }
+    },
+    {
+      "what": "oxygen uptake (mL/kg/min) by treadmill speed, mean and SD, n = 10; the model's vo2 is mL/min and the paper prints no mL/min figure",
+      "location": {
+        "where": "Table 2, row 'VO2(mL/kg/min)', speed 5 km/h; the same block gives 7, 9, 10 and 11 km/h",
+        "quote": "VO2(mL/kg/min) | 5 | 17.6 ± 2.8 | 16.0 ± 1.7 | 17.6 ± 3.6"
+      }
+    },
+    {
+      "what": "respiratory frequency (breaths/min) by treadmill speed, mean and SD, n = 10, for each breathing condition",
+      "location": {
+        "where": "Table 3, row 'Rf(breaths/min)', speed 5 km/h; the same block gives 7, 9, 10 and 11 km/h",
+        "quote": "Rf(breaths/min) | 5 | 28.4 ± 5.7 | 27.1 ± 4.0 | 29.0 ± 5.6"
+      }
+    },
+    {
+      "what": "minute ventilation (L/min) by treadmill speed, mean and SD, n = 10",
+      "location": {
+        "where": "Table 3, row 'VE(L/min)', speed 5 km/h; the same block gives 7, 9, 10 and 11 km/h",
+        "quote": "VE(L/min) | 5 | 25.0 ± 2.2 | 23.2 ± 3.4 | 25.6 ± 5.4"
+      }
+    },
+    {
+      "what": "minute ventilation / carbon dioxide production (a ratio, no unit) by treadmill speed, mean and SD, n = 10",
+      "location": {
+        "where": "Table 2, row 'VE/VCO2', speed 5 km/h; the same block gives 7, 9, 10 and 11 km/h",
+        "quote": "VE/VCO2 | 5 | 31.1 ± 2.7 | 31.6 ± 1.8 | 30.4 ± 3.6"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "exercise_to_exhaustion_ramp"
+  },
+  "detail": "Every value is taken at a 2-min stage of a rising treadmill test (5, 7, 9, 10 and 11 km/h, stopped at 11 km/h by design rather than run to exhaustion), a graded incremental bout with stages of 2 min or less, which is not a steady-state value and is left out under the name used for graded and incremental tests; the paper also does not say which part of a stage the printed mean covers ('During the exercise, HR, VO2, ... were measured'), and prints no rest, fasting or steady-state value (the 5-min rest before the test gives no printed number and no posture, and the pre-visit diet is not printed)."
+}
