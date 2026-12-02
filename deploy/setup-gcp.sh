@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Provision (idempotently) the GCP service accounts + IAM that Pulse needs to
-# run on Cloud Run. Safe to re-run anytime — every step tolerates "already
+# Provision (idempotently) the GCP APIs, service accounts, and IAM that Pulse
+# needs: Cloud Batch Spot VMs for `trainer` runs and Cloud Run for the `engine`
+# inference service. Safe to re-run anytime — every step tolerates "already
 # exists" and IAM bindings are declarative.
 #
 # Identity model (all in ONE isolated project, so names are short — the project
 # already means "pulse"):
-#   pulse-dev@ — developer / CI identity. Builds + deploys, reads/writes GCS.
-#                This is what the gents box authenticates as. (A bare `dev`
-#                is < GCP's 6-char SA-id minimum, hence the qualifier; the
-#                runtimes below stay short.)
+#   pulse-dev@ — developer / CI identity. Builds + deploys, submits Batch jobs,
+#                reads/writes GCS. This is what the gents box authenticates as.
+#                (A bare `dev` is < GCP's 6-char SA-id minimum.)
 #   engine@    — runtime SA for the `engine` Cloud Run service (reads the model).
-#   trainer@   — runtime SA for the `trainer` Cloud Run job (writes artifacts).
+#   trainer@   — runtime SA for the `trainer` Cloud Batch Spot VM (writes artifacts).
 #
 # Must run as a human/owner account — NOT as pulse-dev@ (can't grant itself).
 #
@@ -30,7 +30,16 @@ case "$ACTIVE" in
 esac
 
 echo "Project=$PROJECT Region=$REGION Bucket=$BUCKET  (as $ACTIVE)"
-NUM="$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')"
+
+gcloud services enable \
+  batch.googleapis.com \
+  compute.googleapis.com \
+  run.googleapis.com \
+  cloudbuild.googleapis.com \
+  artifactregistry.googleapis.com \
+  storage.googleapis.com \
+  logging.googleapis.com \
+  --project "$PROJECT" --quiet
 
 dev="pulse-dev@${PROJECT}.iam.gserviceaccount.com"
 engine="engine@${PROJECT}.iam.gserviceaccount.com"
@@ -43,14 +52,16 @@ mk_sa() { # id, display
 }
 mk_sa pulse-dev "Pulse dev/CI"
 mk_sa engine    "Pulse engine (Cloud Run service runtime)"
-mk_sa trainer   "Pulse trainer (Cloud Run job runtime)"
+mk_sa trainer   "Pulse trainer (Cloud Batch Spot VM runtime)"
 
-# --- project-level roles for dev@ ------------------------------------------
+# --- project-level roles ---------------------------------------------------
 proj_bind() { # member, role
   gcloud projects add-iam-policy-binding "$PROJECT" \
     --member "$1" --role "$2" --condition=None --quiet >/dev/null
 }
 for role in \
+  roles/batch.jobsEditor \
+  roles/compute.viewer \
   roles/run.developer \
   roles/cloudbuild.builds.editor \
   roles/artifactregistry.writer \
@@ -60,7 +71,15 @@ for role in \
   proj_bind "serviceAccount:${dev}" "$role"
 done
 
-# dev@ deploys services that RUN AS the runtime SAs → needs actAs on them.
+# Cloud Batch VM runtime SA needs agentReporter, logging, and AR pull access.
+for role in \
+  roles/batch.agentReporter \
+  roles/logging.logWriter \
+  roles/artifactregistry.reader; do
+  proj_bind "serviceAccount:${trainer}" "$role"
+done
+
+# dev@ submits jobs / deploys services that RUN AS the runtime SAs → needs actAs.
 sa_user() { # actor, target_sa
   gcloud iam service-accounts add-iam-policy-binding "$2" --project "$PROJECT" \
     --member "serviceAccount:$1" --role roles/iam.serviceAccountUser --quiet >/dev/null

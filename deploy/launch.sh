@@ -1,37 +1,46 @@
 #!/usr/bin/env bash
-# Launch a trainer run with a hard ceiling on billed time.
+# Launch a Pulse trainer run on a Cloud Batch Spot VM with a hard ceiling on
+# billed time.
 #
-#   deploy/launch.sh --max-hours 4 [--dry-run] -- --gcs-bucket=... --gcs-object=... <train flags>
+#   deploy/launch.sh --max-hours 4 [--image-tag SHA] [--machine-type e2-standard-4] \
+#     [--on-demand] [--dry-run] -- --gcs-bucket=... --gcs-object=... <train flags>
 #
 # --max-hours H is required. It does two things:
-#   * train.py gets --deadline-hours=H: the whole job (training, then the final validation,
-#     board, checkpoint and uploads) is planned to end by H hours after process start, and
-#     training stops early enough to leave --final-reserve-min for those steps.
-#   * Cloud Run gets --task-timeout = H hours + MARGIN_S (10 min for startup and a slow
-#     upload), so the platform kills the task at the ceiling even if the code misbehaves.
-# Everything after `--` goes to the trainer as is (a --deadline-hours there is refused).
-# --dry-run prints the command and the cost bound and runs nothing.
+#   * train.py gets --deadline-hours=H: the whole job (training, then the final
+#     validation, board, checkpoint and uploads) is planned to end by H hours
+#     after process start, and training stops early enough to leave
+#     --final-reserve-min for those steps.
+#   * Cloud Batch gets maxRunDuration = H hours + MARGIN_S (10 min for VM boot,
+#     image pull, and upload), so the platform kills and deletes the VM at the
+#     ceiling even if the code misbehaves.
+# Everything after `--` goes to the trainer as is (a --deadline-hours there is
+# refused). --dry-run prints the command, Batch config, and cost bound and runs
+# nothing.
 #
-# Trainer-69h6t (2026-11-27) was launched with --deadline-hours=4 under a 26 h task
-# timeout and billed 4 h 12 min: the deadline covered training only, and the 34 min
-# board came after it. This script exists so the stated hours is the cap.
+# Spot VMs run the exact same trainer container image as before at ~10x lower
+# cost than Cloud Run Jobs (~$0.04/h for e2-standard-4 Spot in europe-west1 vs
+# $0.374/h on Cloud Run 4 vCPU / 16 GiB). maxRetryCount is 0 so a preemption
+# cannot silently double-bill; last_good.pt is uploaded every epoch to GCS and
+# can be resumed with --resume-from.
 #
-# Env: PROJECT (grovina-pulse), REGION (europe-west1), JOB (trainer),
-# TRAINER_CPU / TRAINER_MEMORY (read from the job when unset; set for offline use).
+# Env: PROJECT (grovina-pulse), REGION (europe-west1), REPO (pulse),
+# IMAGE_TAG (latest), MACHINE_TYPE (e2-standard-4), PROVISIONING_MODEL (SPOT),
+# BOOT_DISK_GB (30), TRAINER_CPU_MILLI, TRAINER_MEMORY_MIB, JOB_NAME.
 set -euo pipefail
 
 PROJECT="${PROJECT:-grovina-pulse}"
 REGION="${REGION:-europe-west1}"
-JOB="${JOB:-trainer}"
+REPO="${REPO:-pulse}"
+IMAGE_TAG="${IMAGE_TAG:-latest}"
+MACHINE_TYPE="${MACHINE_TYPE:-e2-standard-4}"
+PROVISIONING_MODEL="${PROVISIONING_MODEL:-SPOT}"
+BOOT_DISK_GB="${BOOT_DISK_GB:-30}"
 MARGIN_S=600
 
-# Cloud Run jobs, tier-1 region (europe-west1), 2026-11: $0.000018 per vCPU-second and
-# $0.000002 per GiB-second. Source: https://cloud.google.com/run/pricing
-# (Jobs bill the allocated resources for the whole task time.) Check it before trusting a quote.
-PRICE_VCPU_S="0.000018"
-PRICE_GIB_S="0.000002"
-
-usage() { echo "usage: $0 --max-hours H [--dry-run] -- <trainer args>" >&2; exit 2; }
+usage() {
+  echo "usage: $0 --max-hours H [--image-tag TAG] [--machine-type TYPE] [--on-demand] [--dry-run] -- <trainer args>" >&2
+  exit 2
+}
 
 MAX_HOURS=""
 DRY=0
@@ -39,6 +48,12 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --max-hours) MAX_HOURS="${2:-}"; shift 2 || usage ;;
     --max-hours=*) MAX_HOURS="${1#*=}"; shift ;;
+    --image-tag) IMAGE_TAG="${2:-}"; shift 2 || usage ;;
+    --image-tag=*) IMAGE_TAG="${1#*=}"; shift ;;
+    --machine-type) MACHINE_TYPE="${2:-}"; shift 2 || usage ;;
+    --machine-type=*) MACHINE_TYPE="${1#*=}"; shift ;;
+    --on-demand) PROVISIONING_MODEL="STANDARD"; shift ;;
+    --spot) PROVISIONING_MODEL="SPOT"; shift ;;
     --dry-run) DRY=1; shift ;;
     --) shift; break ;;
     *) echo "unknown option: $1 (trainer args go after --)" >&2; usage ;;
@@ -55,26 +70,101 @@ done
 
 TIMEOUT_S="$(awk "BEGIN{printf \"%d\", $MAX_HOURS*3600 + $MARGIN_S}")"
 
-if [ -z "${TRAINER_CPU:-}" ] || [ -z "${TRAINER_MEMORY:-}" ]; then
-  YAML="$(gcloud run jobs describe "$JOB" --project "$PROJECT" --region "$REGION" --format=yaml)"
-  TRAINER_CPU="$(printf '%s\n' "$YAML" | awk '/^ *cpu:/{gsub(/[\047"]/,"",$2); print $2; exit}')"
-  TRAINER_MEMORY="$(printf '%s\n' "$YAML" | awk '/^ *memory:/{gsub(/[\047"]/,"",$2); print $2; exit}')"
-fi
-MEM_GIB="${TRAINER_MEMORY%Gi}"
-COST="$(awk "BEGIN{printf \"%.2f\", $TIMEOUT_S * ($TRAINER_CPU*$PRICE_VCPU_S + $MEM_GIB*$PRICE_GIB_S)}")"
+# Default per-task computeResource and approximate europe-west1 hourly USD rates
+# (VM + 30 GB pd-balanced boot disk). Check https://cloud.google.com/compute/vm-instance-pricing
+# before treating the quote as exact.
+case "${MACHINE_TYPE}:${PROVISIONING_MODEL}" in
+  e2-standard-4:SPOT)     DEFAULT_CPU_MILLI=4000; DEFAULT_MEM_MIB=14336; RATE_HR="0.040" ;;
+  e2-standard-4:STANDARD) DEFAULT_CPU_MILLI=4000; DEFAULT_MEM_MIB=14336; RATE_HR="0.152" ;;
+  e2-standard-8:SPOT)     DEFAULT_CPU_MILLI=8000; DEFAULT_MEM_MIB=28672; RATE_HR="0.076" ;;
+  e2-standard-8:STANDARD) DEFAULT_CPU_MILLI=8000; DEFAULT_MEM_MIB=28672; RATE_HR="0.300" ;;
+  e2-highmem-4:SPOT)      DEFAULT_CPU_MILLI=4000; DEFAULT_MEM_MIB=28672; RATE_HR="0.056" ;;
+  e2-highmem-4:STANDARD)  DEFAULT_CPU_MILLI=4000; DEFAULT_MEM_MIB=28672; RATE_HR="0.204" ;;
+  n2-standard-4:SPOT)     DEFAULT_CPU_MILLI=4000; DEFAULT_MEM_MIB=14336; RATE_HR="0.054" ;;
+  n2-standard-4:STANDARD) DEFAULT_CPU_MILLI=4000; DEFAULT_MEM_MIB=14336; RATE_HR="0.218" ;;
+  c3-standard-4:SPOT)     DEFAULT_CPU_MILLI=4000; DEFAULT_MEM_MIB=14336; RATE_HR="0.062" ;;
+  c3-standard-4:STANDARD) DEFAULT_CPU_MILLI=4000; DEFAULT_MEM_MIB=14336; RATE_HR="0.236" ;;
+  *)
+    DEFAULT_CPU_MILLI=4000
+    DEFAULT_MEM_MIB=14336
+    RATE_HR="0.050"
+    ;;
+esac
+CPU_MILLI="${TRAINER_CPU_MILLI:-$DEFAULT_CPU_MILLI}"
+MEM_MIB="${TRAINER_MEMORY_MIB:-$DEFAULT_MEM_MIB}"
 
-# --args is comma-split by gcloud; the ^|^ prefix picks a delimiter that cannot occur in a flag.
-ARGS="^|^--deadline-hours=${MAX_HOURS}"
-for a in "$@"; do ARGS="${ARGS}|${a}"; done
+COST="$(awk "BEGIN{printf \"%.2f\", ($TIMEOUT_S / 3600.0) * $RATE_HR}")"
+IMAGE_URI="${REGION}-docker.pkg.dev/${PROJECT}/${REPO}/trainer:${IMAGE_TAG}"
+JOB_NAME="${JOB_NAME:-pulse-trainer-$(date -u +%Y%m%d-%H%M%S)}"
 
-CMD=(gcloud run jobs execute "$JOB" --project "$PROJECT" --region "$REGION" --async
-     "--task-timeout=${TIMEOUT_S}s" "--args=${ARGS}")
+CONFIG_JSON="$(python3 - "$IMAGE_URI" "$TIMEOUT_S" "$CPU_MILLI" "$MEM_MIB" "$MACHINE_TYPE" "$PROVISIONING_MODEL" "$BOOT_DISK_GB" "trainer@${PROJECT}.iam.gserviceaccount.com" "--deadline-hours=${MAX_HOURS}" "$@" <<'PY'
+import json, sys
+image_uri, timeout_s, cpu_milli, mem_mib, machine_type, prov, disk_gb, sa, *commands = sys.argv[1:]
+cfg = {
+    "taskGroups": [
+        {
+            "taskCount": 1,
+            "taskSpec": {
+                "runnables": [
+                    {
+                        "container": {
+                            "imageUri": image_uri,
+                            "commands": commands,
+                        }
+                    }
+                ],
+                "computeResource": {
+                    "cpuMilli": int(cpu_milli),
+                    "memoryMib": int(mem_mib),
+                },
+                "maxRunDuration": f"{timeout_s}s",
+                "maxRetryCount": 0,
+            },
+        }
+    ],
+    "allocationPolicy": {
+        "instances": [
+            {
+                "policy": {
+                    "machineType": machine_type,
+                    "provisioningModel": prov,
+                    "bootDisk": {
+                        "type": "pd-balanced",
+                        "sizeGb": int(disk_gb),
+                    },
+                }
+            }
+        ],
+        "serviceAccount": {
+            "email": sa,
+        },
+    },
+    "logsPolicy": {
+        "destination": "CLOUD_LOGGING",
+    },
+}
+print(json.dumps(cfg, indent=2))
+PY
+)"
 
-echo "ceiling: ${MAX_HOURS} h of training job + ${MARGIN_S}s margin = ${TIMEOUT_S}s task timeout"
-echo "size: ${TRAINER_CPU} vCPU, ${TRAINER_MEMORY}; max cost about \$${COST}" \
-     "(prices \$${PRICE_VCPU_S}/vCPU-s, \$${PRICE_GIB_S}/GiB-s)"
+echo "ceiling: ${MAX_HOURS} h of training job + ${MARGIN_S}s margin = ${TIMEOUT_S}s maxRunDuration"
+echo "vm: ${MACHINE_TYPE} (${PROVISIONING_MODEL}, ${BOOT_DISK_GB} GB pd-balanced); image: ${IMAGE_URI}"
+echo "max cost about \$${COST} (est. \$${RATE_HR}/h in ${REGION})"
+
 if [ "$DRY" = 1 ]; then
-  printf 'dry run: '; printf '%q ' "${CMD[@]}"; echo
+  echo "dry run: gcloud batch jobs submit ${JOB_NAME} --project ${PROJECT} --location ${REGION} --config -"
+  printf '%s\n' "$CONFIG_JSON"
   exit 0
 fi
-"${CMD[@]}"
+
+TMP_CFG="$(mktemp /tmp/pulse-batch-XXXXXX.json)"
+trap 'rm -f "$TMP_CFG"' EXIT
+printf '%s\n' "$CONFIG_JSON" > "$TMP_CFG"
+
+gcloud batch jobs submit "$JOB_NAME" \
+  --project "$PROJECT" \
+  --location "$REGION" \
+  --config "$TMP_CFG"
+
+echo "status: gcloud batch jobs describe ${JOB_NAME} --project ${PROJECT} --location ${REGION}"
+echo "logs:   gcloud logging read 'labels.job_uid=\"'\$(gcloud batch jobs describe ${JOB_NAME} --project ${PROJECT} --location ${REGION} --format='value(uid)')'\"' --project ${PROJECT} --order=asc --format='value(textPayload)'"

@@ -1,9 +1,9 @@
 # Pulse training runs
 
 `pulse.train` runs either **locally** (`uv run python -m pulse.train …`, fine
-for small CPU runs) or as the **`trainer` Cloud Run job** for long runs. Both
-use the same entry point and the same flags — the job is just the same image
-(`Dockerfile` `train` target) running in the cloud.
+for small CPU runs) or on a **Cloud Batch Spot VM** for long runs. Both
+use the same entry point and the same flags — the batch job runs the same image
+(`Dockerfile` `train` target) on an ephemeral Spot VM that self-deletes when done.
 
 ## Local
 
@@ -16,28 +16,31 @@ Pass `--gcs-bucket` + `--gcs-object` to upload the checkpoint and benchmark
 report to `gs://<bucket>/training/jobs/<id>/`; omit them to keep a run fully
 local.
 
-## Cloud Run job
+## Cloud Batch (Spot VM)
 
-1. **Deploy** (idempotent) — build the images and create/update the `trainer`
-   job: `bash deploy/deploy.sh`. Config via env (`PROJECT` / `REGION` /
-   `BUCKET`); see the script header. The job is 4 vCPU / 16 Gi / 72 h
-   (`TRAINER_CPU`, `TRAINER_MEMORY`, `TASK_TIMEOUT`). An epoch is as fast at
-   4 vCPU as at 8 and 1.7 times slower at 2, and a run peaks near 5.3 GB
-   (iter 116's recipe, 2026-11-11), so this is the smallest size at full
-   speed.
+1. **Build & push** — build the images and tag them with the short git SHA plus
+   `:latest`: `bash deploy/deploy.sh`. Config via env (`PROJECT` / `REGION` /
+   `BUCKET`); see the script header.
 2. **Run** — launch with `deploy/launch.sh`, which requires `--max-hours H` as the
-   ceiling on billed time (`--dry-run` prints the command and the cost bound):
+   ceiling on billed time (`--dry-run` prints the command, Batch config, and cost
+   bound):
    ```bash
    bash deploy/launch.sh --max-hours 4 -- \
      --spec=train/spec.json --gcs-bucket=<bucket> --gcs-object=training/jobs/<id>/model.pt
    ```
+   Defaults to an `e2-standard-4` Spot VM (4 vCPU / 16 GiB, ~$0.04/h in
+   `europe-west1`; override with `--machine-type` or `--on-demand`). An epoch is
+   as fast at 4 vCPU as at 8 and 1.7 times slower at 2, and a run peaks near
+   5.3 GB (iter 116's recipe, 2026-11-11).
    It passes `--deadline-hours=H` to the trainer (the whole job, final board and
    uploads included, ends by H hours after process start; training stops before
    every step that would eat the `--final-reserve-min` kept for them) and sets
-   the Cloud Run task timeout to H hours plus 10 minutes, so the platform kills
-   the task at the ceiling even if the code misbehaves.
-   Results land in `gs://<bucket>/training/jobs/<id>/`. List/inspect executions
-   with `gcloud run jobs executions list --job=trainer --region=europe-west1`;
+   Cloud Batch `maxRunDuration` to H hours plus 10 minutes, so the platform
+   kills and deletes the VM at the ceiling even if the code misbehaves.
+   `maxRetryCount` is 0 so a preemption never double-bills (`last_good.pt` is
+   uploaded every epoch and can be resumed via `--resume-from`).
+   Results land in `gs://<bucket>/training/jobs/<id>/`. Inspect runs with
+   `gcloud batch jobs list --project=grovina-pulse --location=europe-west1`;
    logs stream to Cloud Logging. After a run, compare against a prior job with
    `pulse.diagnostics compare` (download both jobs' artifacts from GCS first).
 

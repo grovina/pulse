@@ -1,6 +1,6 @@
 {
   "name": "pulse",
-  "summary": "Pulse — a differentiable model of human physiology, trained against the medical literature. Python + uv. `uv run python -m pulse.train` (train), `… -m pulse.benchmark` (eval), `uv run uvicorn pulse.server:app` (serve). State lives in GCS (bucket via --gcs-bucket / $PULSE_BUCKET); deploys to Cloud Run (service `engine`, job `trainer`) — see deploy/.",
+  "summary": "Pulse — a differentiable model of human physiology, trained against the medical literature. Python + uv. `uv run python -m pulse.train` (train), `… -m pulse.benchmark` (eval), `uv run uvicorn pulse.server:app` (serve). State lives in GCS (bucket via --gcs-bucket / $PULSE_BUCKET); training runs on Cloud Batch Spot VMs via `deploy/launch.sh` — see deploy/.",
 
   "_doc": "Repo-side requirements (versioned with the code, public). The host (gents fleet.json) decides what's actually granted: it mounts a GCP SA key and injects the project/config env. This file names needs generically — no host-specific IDs — so the repo stays runs-anywhere.",
 

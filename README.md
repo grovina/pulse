@@ -55,8 +55,8 @@ uv sync --no-default-groups --group gpu
   differentiable losses (`*_loss.py`), the trainer (`train.py`), `benchmark.py`, `verifier.py`, and
   a FastAPI `server.py`.
 - `scripts/` — standalone analysis + ingestion tools (run with `uv run`).
-- `deploy/` — Cloud Run deploy (`engine` service + `trainer` job): `setup-gcp.sh`,
-  `launch.sh` (starts a run under a required `--max-hours` ceiling),
+- `deploy/` — GCP deploy (`engine` Cloud Run service + `trainer` Cloud Batch Spot VM):
+  `setup-gcp.sh`, `launch.sh` (starts a Spot VM run under a required `--max-hours` ceiling),
   `cloudbuild.yaml`, `deploy.sh`. Hardware/cloud-agnostic, parameterized via env.
 - `docs/` — design and history (below).
 
