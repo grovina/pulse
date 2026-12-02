@@ -1,0 +1,251 @@
+{
+  "paper": "oliveira-2021",
+  "citation": {
+    "authors": "Oliveira CLP, et al.",
+    "title": "A high-protein total diet replacement alters the regulation of food intake and energy homeostasis in healthy, normal-weight adults",
+    "journal": "Eur J Nutr",
+    "year": 2021,
+    "doi": "10.1007/s00394-021-02747-1",
+    "pmid": "34928408",
+    "pmcid": "PMC9106637"
+  },
+  "population": {
+    "n": 43,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Forty-three healthy, normal-weight adults (19 females, 24 males) who completed an inpatient crossover of HP-TDR and CON diets (Methods, Study design and participants; Results, Participants). Enrolment criteria were age 18 to 35 and BMI 18.5 to 24.9 kg/m2, so age and BMI min and max are null. The pooled age and BMI are not printed (Table 2 gives them per sex: females 25 +/- 3 y, BMI 22.2 +/- 1.2; males 23 +/- 4 y, BMI 21.9 +/- 1.6). Diagnosed disease, smoking and medication excluded; no glucose test screened them, and the paper calls them healthy. Table 2 footnote and Results: 'Most of them (79%) were not taking any medication or nutritional supplement, 12% were taking multivitamin/mineral, 7% antidepressant (stable dose for previous 3 months), and 2% antihistamine'; the paper still calls the group healthy."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting morning of the first study day, serum leptin drawn at 07:30 (minute 30) after a 10 to 12 h overnight fast (Methods, Blood analyses); no meal in the arm. Arm starts 07:00; prefast_hours 11 is the midpoint of the printed 10 to 12 h, and 07:00 and 31 min are chosen to give a run-in before the draw.",
+      "duration_min": 31,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 11,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "baseline_female",
+      "description": "Baseline body composition (DXA) of the females (Table 2). The paper gives no clock time for the baseline visit, so a fasted morning is assumed: start 08:00, 10 h fast, sample at minute 30. Population is the females' own (Table 2).",
+      "duration_min": 31,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 25.0,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.2,
+          "sd": 1.2,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "baseline_male",
+      "description": "Baseline body composition (DXA) of the males (Table 2). The paper gives no clock time for the baseline visit, so a fasted morning is assumed: start 08:00, 10 h fast, sample at minute 30. Population is the males' own (Table 2).",
+      "duration_min": 31,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 23.0,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 21.9,
+          "sd": 1.6,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "leptin_fasting_day1_hp_tdr",
+      "description": "Serum leptin on the fasting morning of day 1, before the HP-TDR diet; mean and SD, sexes pooled (n = 43: 19 females, 24 males; Table 4 footnote c gives n = 43 for the day-1 to day-2 change, so both fasting samples exist for all 43). Both visits (HP-TDR and CON) start from the same 3-day eucaloric run-in (55% carbohydrate, 15% protein, 30% fat) and a 10 to 12 h overnight fast, after a washout of about 1 month (females) or 2 weeks (males); the CON column of Table 4 (9522 +/- 11,155) is the same people in the same state and is not entered beside it",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 8702,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9994,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 4, column 'HP-TDR Fasting Day 1', row 'Leptin (pg/mL)'; Table 4 footnote: data are mean +/- SD",
+        "quote": "Leptin (pg/mL) | 8702 ± 9994"
+      }
+    },
+    {
+      "id": "fat_mass_female",
+      "description": "Baseline fat mass (DXA) of the females, mean and SD (n = 19)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_female"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 18.6,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.3,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, column 'Females', row 'FM (kg)'; Table 2 footnote: data are mean +/- SD",
+        "quote": "FM (kg) | 18.6 ± 3.3"
+      }
+    },
+    {
+      "id": "fat_mass_male",
+      "description": "Baseline fat mass (DXA) of the males, mean and SD (n = 24)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_male"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 12.7,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.9,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, column 'Males', row 'FM (kg)'; Table 2 footnote: data are mean +/- SD",
+        "quote": "FM (kg) | 12.7 ± 4.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "active ghrelin at fasting day 1, postprandial and fasting day 2 in both diets (Table 4; Methods: 'ghrelin (active)'): the model's ghrelin is nominal and the assay is not comparable",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "GLP-1 at fasting day 1, postprandial and fasting day 2 in both diets (Table 4, pM; Methods: 'GLP-1 (active)'): an active form, not the total hormone",
+      "missing": {
+        "kind": "marker",
+        "name": "active_glp1"
+      }
+    },
+    {
+      "what": "PYY at fasting day 1, postprandial and fasting day 2 in both diets (Table 4, pg/mL)",
+      "missing": {
+        "kind": "marker",
+        "name": "pyy"
+      }
+    },
+    {
+      "what": "leptin on the fasting morning of day 1 before the CON diet, 9522 +/- 11,155 pg/mL (Table 4, column 'CON Fasting Day 1'): the same 43 people in the same state (same run-in diet, same 10 to 12 h fast) as the HP-TDR column entered, so it is not entered beside it",
+      "missing": {
+        "kind": "source",
+        "name": "same_state_repeated_column"
+      }
+    },
+    {
+      "what": "leptin at fasting day 2 (08:00 on day 2) in both diets (Table 4): the day-1 meals are printed only as daily totals (Table 1), not per meal or with their clock times",
+      "missing": {
+        "kind": "input",
+        "name": "prior_day_condition"
+      }
+    },
+    {
+      "what": "leptin 2 h after lunch (14:30) in both diets (Table 4): the day-1 meals are printed only as daily totals (Table 1), with no energy or grams per meal and no per-meal shares (Methods give meal times 9:00, 12:00, 15:00, 18:00, 21:00 only), and a 40-min treadmill walk at 10:20 comes before the draw with no intensity printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "leptin change from fasting day 1 to fasting day 2 by diet and sex, and the diet effects on postprandial leptin (Results, Appetite-related hormones): they need the day-2 and postprandial samples",
+      "missing": {
+        "kind": "input",
+        "name": "prior_day_condition"
+      }
+    },
+    {
+      "what": "sex differences in fasting day 1 leptin, GLP-1 and PYY, in both diets (Results, Appetite-related hormones): SEM over two groups of 19 and 24, which one n cannot carry",
+      "missing": {
+        "kind": "operator",
+        "name": "post_hoc_mean_difference"
+      }
+    },
+    {
+      "what": "lean soft tissue, bone mineral content and waist circumference by sex (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    },
+    {
+      "what": "24-h areas under the curve of hunger, satiety, fullness and prospective food consumption on the 100-mm VAS, and their diet-by-sex contrasts (Results, Figure 3 and text)",
+      "missing": {
+        "kind": "marker",
+        "name": "satiety_rating"
+      }
+    },
+    {
+      "what": "partial correlations of the 24-h appetite areas with energy expenditure, oxidation and balances, by diet (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "satiety_rating"
+      }
+    },
+    {
+      "what": "24-h energy expenditure, macronutrient oxidation and energy and macronutrient balances, by diet (Figure 2 only; the means are printed in the figure)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}
