@@ -1,0 +1,206 @@
+{
+  "paper": "kominami-2021",
+  "citation": {
+    "authors": "Kominami K, Nishijima H, Imahashi K, Katsuragawa T, Murakami M, Akino M",
+    "title": "Gas exchange threshold to guide exercise training intensity of older individuals during cardiac rehabilitation",
+    "journal": "Medicine (Baltimore)",
+    "year": 2021,
+    "doi": "10.1097/MD.0000000000027540",
+    "pmid": "34678888",
+    "pmcid": "PMC8542148"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 69.4,
+      "sd": 6.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.3,
+      "sd": 2.2,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 24.7,
+      "sd": 4.4,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "The healthy comparison group of the paper: 20 older adults (9 male, 11 female; Table 1 'Sex | M:9, F:11'), recruited 'matched for age' and called healthy by the paper ('Twenty healthy individuals matched for age ... were recruited for comparison'). Enrolment 60 to 80 years. Table 1 prints no hypertension, dyslipidemia or impaired glucose tolerance in them; 2 of 20 are obese (BMI over 25). Age 69.4 +/- 6.8 and BMI 22.3 +/- 2.2 are Table 1's SDs ('Data are presented as mean +/- S.D.', Statistical analysis); min and max not printed. vo2max is the peak VO2/weight of the symptom-limited maximal ramp on day 1, Table 2 'Peak [day 1] | VO2/weight | [ml·kg−1·min−1] | 24.7 ± 4.4' for the healthy group (Methods: 'symptomatic maximal exercise was performed using a ramp protocol of 10 W·min−1'). Obesity is Table 1 footnote 'BMI >25'. The same clinic's earlier cohort overlaps with kominami-2024's group H (22 healthy; its abstract prints the same 69.4 +/- 6.8 years and 9 males, and its Methods say its records were 'collected from participants in a previous study'); only measures that kominami-2024 does not enter are entered here. The patient group (n=10) is not entered."
+  },
+  "protocols": [
+    {
+      "name": "constant_load_at_get",
+      "description": "Seated cycling on a stationary bicycle, day 2, on the paper's own clock (minute 0 = start of the 2 min warm-up). Warm-up: 2 min at 10 W, level 10/186 = 0.0538. Ramp: 10 W/min from the warm-up's 10 W to the GET work rate, mean duration 3.2 +/- 1.1 min (10 + 10 x 3.2 = 42 W matches the printed GET work rate); entered as one-minute steps at each minute's mean power, minutes 2-3, 3-4, 4-5: 15, 25, 35 W = 0.0806, 0.1344, 0.1882. Constant load from minute 5 (the ramp ends at 5.2 min, rounded): the GET work rate 41.8 +/- 10.2 W (Table 3 'Work rate | 41.8 ± 10.2 | 41.1 ± 12.2'; the cells span the healthy and the patient columns, so 41.8 W is the healthy group's), level 41.8/186 = 0.2247 (the bout's VO2 is the finding, so it is not also the input). Total exercise is about 25 min from the start of the ramp, and Table 4's sample times are 10, 15, 20, 25 min minus 3.2, so the 'End of CL-Ex' sample is at 2 + 25 = 27 min of this arm; the load stays on through minute 28 (duration 28). No food, fast or meal is printed, so the arm starts from typical values with no meal. Healthy group only (Table 3).",
+      "duration_min": 28,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 2,
+            "level": 0.0538
+          },
+          {
+            "from_min": 2,
+            "to_min": 3,
+            "level": 0.0806
+          },
+          {
+            "from_min": 3,
+            "to_min": 4,
+            "level": 0.1344
+          },
+          {
+            "from_min": 4,
+            "to_min": 5,
+            "level": 0.1882
+          },
+          {
+            "from_min": 5,
+            "to_min": 28,
+            "level": 0.2247
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "duration_min",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "cl_vo2_end",
+      "description": "Oxygen uptake at the end of constant-load cycling at GET work rate, healthy older group, at the paper's 25-min sample of the day-2 exercise (minute 27 of the arm: 2 min warm-up + 25 min of ramp and constant load) (the paper's End of CL-Ex sample, 25-min data, at 21.8 +/- 1.1 min after CL start; VO2 reached steady state in its final 10 min)",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "constant_load_at_get"
+      ],
+      "window": {
+        "start_min": 27,
+        "end_min": 28
+      },
+      "value": 760.0,
+      "unit": "ml/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 144.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, healthy group, column 'End of CL-Ex', row 'VO2 (%increase)' (absolute, ml/min; the per-kg row is not a unit the model has)",
+        "quote": "VO2 (%increase) | [ml·min−1] | 678 ± 136 | 661 ± 117 | 760 ± 144"
+      }
+    },
+    {
+      "id": "cl_hr_end",
+      "description": "Heart rate at the end of constant-load cycling at GET work rate, healthy older group, at the paper's 25-min sample of the day-2 exercise (minute 27 of the arm: 2 min warm-up + 25 min of ramp and constant load) (the End of CL-Ex sample at 21.8 +/- 1.1 min; HR did not reach steady state, so this is the value at that time)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "constant_load_at_get"
+      ],
+      "window": {
+        "start_min": 27,
+        "end_min": 28
+      },
+      "value": 99.7,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.2,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, healthy group, column 'End of CL-Ex', row 'HR (%increase)'",
+        "quote": "HR (%increase) | [bpm] | 91.1 ± 12.6 | 87.0 ± 11.0 | 99.7 ± 14.2"
+      }
+    },
+    {
+      "id": "cl_lactate_end",
+      "description": "Arterialized blood lactate (finger prick, hand warmed in a water bath) at the end of constant-load cycling at GET work rate, healthy older group, at the paper's 25-min sample of the day-2 exercise (minute 27 of the arm: 2 min warm-up + 25 min of ramp and constant load) (the End of CL-Ex sample, 21.8 +/- 1.1 min)",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "constant_load_at_get"
+      ],
+      "window": {
+        "start_min": 27,
+        "end_min": 28
+      },
+      "value": 2.65,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.56,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, healthy group, column 'End of CL-Ex', row 'Lactate (%increase)'; Methods, Blood lactate (finger prick, hand warmed: arterialized capillary)",
+        "quote": "Lactate (%increase) | [mmol·L−1] | 1.51 ± 0.29 | 1.50 ± 0.37 | 2.65 ± 1.56"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Oxygen uptake, heart rate and blood lactate at the start of CL-Ex (Table 3, healthy 'Start of CL-Ex (GET)' column: 661 ± 117 ml/min, 87.0 ± 11.0 bpm, 1.50 ± 0.37 mmol/L), taken at the end of each person's own ramp to GET (3.2 ± 1.1 min), not at one minute for the group",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_to_exhaustion_ramp"
+      }
+    },
+    {
+      "what": "Oxygen uptake, heart rate, lactate and work rate at GET and at peak on the day-1 symptomatic ramp (Table 3 healthy 'GET' column: 678 ± 136 ml/min, 91.1 ± 12.6 bpm, 1.51 ± 0.29 mmol/L, 41.8 ± 10.2 W; Table 2 'Peak [day 1]': 1400 ± 316 ml/min, 143.6 ± 19.8 bpm, 5.55 ± 1.55 mmol/L); stages of an incremental ramp to symptom-limited exhaustion",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_to_exhaustion_ramp"
+      }
+    },
+    {
+      "what": "Rest on day 2 before the constant load (Table 2 healthy 'Rest', CL-Ex (Day 2) column: VO2 225 ± 35 ml/min, HR 67.3 ± 9.8 bpm, lactate 1.16 ± 0.26 mmol/L): the paper does not say whether the subjects sat or lay, and prints no food or fast, so the rest state cannot be written",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Respiratory exchange ratio during the constant load (Table 3 'RER' row, healthy group: 0.85 ± 0.05 at GET, 0.85 ± 0.06 at start of CL-Ex, 0.94 ± 0.05 at end of CL-Ex): the fed state is not described, so RQ/RER cannot be written",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Day-1 rest, GET and peak values of the healthy group (Table 2 'Inc-Ex (Day 1)' columns, Table 3 'GET' column): the same people as kominami-2024's group H (its abstract prints the same age 69.4 ± 6.8 years and 9 males; its records come 'from participants in a previous study'), whose rest HR and VO2 are entered in kominami-2024; each measure is entered in one paper only, and this paper enters only the day-2 constant-load sample",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    },
+    {
+      "what": "Every value of the patient group (n=10, hypertension in all, dyslipidemia, valve or coronary disease; Table 1 and Table 2 patient columns)",
+      "missing": {
+        "kind": "population",
+        "name": "cardiovascular_disease"
+      }
+    },
+    {
+      "what": "Time course of VO2, VO2/weight, HR, lactate and R during the constant load (Table 4, all n=30): pooled over the healthy and patient groups, so not a healthy group's values",
+      "missing": {
+        "kind": "population",
+        "name": "cardiovascular_disease"
+      }
+    }
+  ]
+}
