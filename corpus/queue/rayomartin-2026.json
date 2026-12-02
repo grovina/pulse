@@ -1,0 +1,30 @@
+{
+ "paper": "rayomartin-2026",
+ "citation": "Rayo Martin F, Gronwald T, Duking P, et al. Kinetics of submaximal DFA alpha1 prior and post maximal efforts in trained and highly trained male and female cyclists. Eur J Appl Physiol 2026.",
+ "doi": "10.1007/s00421-026-06267-w",
+ "pmid": "42390591",
+ "pmcid": "PMC13633992",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "protocol": "Cycle ergometer, 5 min at a constant 100 W (men) or 70 W (women) before a maximal incremental test (PRE1, unfatigued), with breath-by-breath VO2 and chest-strap HR; the POST and Block 2 bouts follow maximal efforts and should be left out",
+ "protocol_kinds": [
+  "exercise"
+ ],
+ "population": "n=47 cyclists (30 men, 17 women): highly trained n=25 (16 men, 9 women) and trained n=22 (14 men, 8 women); age 27 +/- 4 y, BMI 23.5 +/- 2.2; VO2max men 64.7 vs 50.3 and women 52.6 vs 39.6 mL/kg/min (highly trained vs trained), Table 1 gives age and BMI per group",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "HR (bpm) and VO2 (mL/kg/min) at PRE1, for all, by performance level and by sex",
+   "where": "Table 3 (PRE1 column)",
+   "form": "table"
+  },
+  {
+   "marker": "VO2max (mL/kg/min), age, height, mass, BMI by group and sex",
+   "where": "Table 1",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Two fitness levels at the same absolute watts in both sexes, all in tables: use only the PRE1 column. Women at 70 W show HR 113 (highly trained) vs 129 (trained), men 115 vs 115, so the fitness effect is mostly in women; the HR is the mean of the last minutes of a 5 min bout, not stated as a steady-state plateau."
+}

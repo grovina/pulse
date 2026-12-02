@@ -253,6 +253,18 @@
         "2026-12-02"
       ],
       "hits": 63
+    },
+    {
+      "name": "heart rate and oxygen uptake at the same exercise intensity in trained versus untrained healthy adults",
+      "status": "active",
+      "why": "Pulse's exercise heart-rate error depends on the person's fitness (at about 60% of peak effort HR runs 142 for VO2max 50 to 159 for VO2max 46 across papers; r -0.86 over 8 groups from only 6 papers), and capacity-based terms failed frozen tests for lack of fit-versus-unfit data at one effort level. Needs healthy adults, a fitter and a less fit group (or printed VO2max per subgroup) at the same stated watts, speed or %VO2max for a steady bout of at least 5 min, with HR means (SD or SEM), n, VO2max, age, sex and BMI; not patients, children, elderly-only, maximal or incremental tests only, intermittent or sprint bouts, figure-only values or medians only. The suggested query gave only 12 hits (none usable) so the query below was broadened (more fitness and steady-state synonyms, no 'healthy' term: 86 hits) and a second variant (fit/unfit pairs with HR or VO2, 14 hits, 12 new) was screened too. Almost every hit has one fitness group, is a supplement or altitude trial, or prints HR only for HRV; two are queued: rayomartin-2026 (trained vs highly trained cyclists at 100 W men and 70 W women, HR and VO2 in a table) and trounson-2017 (untrained vs trained at 100 W, with HR only as fitted baseline plus amplitude).",
+      "query": "(\"heart rate\"[Title/Abstract]) AND (trained[Title/Abstract] OR untrained[Title/Abstract] OR sedentary[Title/Abstract] OR athletes[Title/Abstract] OR \"aerobic fitness\"[Title/Abstract] OR \"fitness level\"[Title/Abstract] OR \"fitness levels\"[Title/Abstract]) AND (\"submaximal\"[Title/Abstract] OR \"steady state\"[Title/Abstract] OR \"steady-state\"[Title/Abstract] OR \"same absolute\"[Title/Abstract] OR \"constant load\"[Title/Abstract] OR \"constant-load\"[Title/Abstract] OR \"relative intensity\"[Title/Abstract] OR \"absolute workload\"[Title/Abstract] OR \"same workload\"[Title/Abstract]) AND humans[MeSH Terms] AND \"open access\"[filter]",
+      "screened": 98,
+      "queued": 2,
+      "batches": [
+        "2026-12-02"
+      ],
+      "hits": 98
     }
   ]
 }
