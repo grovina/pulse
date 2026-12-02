@@ -1,0 +1,129 @@
+{
+  "paper": "kassab-2004",
+  "citation": {
+    "authors": "Kassab S, et al.",
+    "title": "Interactions between leptin, neuropeptide-Y and insulin with chronic diurnal fasting during Ramadan",
+    "journal": "Annals of Saudi Medicine",
+    "year": 2004,
+    "doi": "10.5144/0256-4947.2004.345",
+    "pmid": "15573845",
+    "pmcid": "PMC6148150"
+  },
+  "population": {
+    "n": 46,
+    "sex": "female",
+    "age_years": {
+      "mean": 22.0,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.3,
+      "sd": 4.75,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "46 healthy female Gulf Arab volunteers (Methods: 'healthy female volunteers', citizens of GCC countries, mostly students of Arabian Gulf University), enrolled at 18-45 years (enrolment criterion, not the observed range). Abstract and Methods give age 22 +/- 2 years and BMI 25.3 +/- 0.7 kg/m2, and the paper says 'Data are expressed as mean +/- SEM'. BMI sd = SEM x sqrt(46) = 0.7 x 6.78 = 4.75, computed here. Age sd is left null on purpose: read as an SEM, 2 x 6.78 = 13.56 years, which no group with mean 22 and ages 18-45 can have (the largest possible SD is sqrt((22-18) x (45-22)) = 9.6), and mean +/- 2 sd would reach -5 years; so the printed '+/- 2' is not an SEM and the paper does not say what it is. Screened: fasting glucose > 6.3 mmol/L, blood pressure > 140/90 mmHg and smokers excluded (Methods), so healthy."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Day 1 of Ramadan, the 'Early' column of Table 1 (Abstract/Methods: baseline, day 1). The paper prints no clock time for the anthropometry (only the blood draw, 1:00-2:00 PM). Entered as the README says for a participant-table baseline of unstated time: a fasted morning, 08:00 start and 10 h since the last food, no meal, duration_min assumed. Fat mass does not move within the hour.",
+      "duration_min": 61,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fat_mass",
+      "description": "Body fat mass by bioelectrical impedance at baseline (Early, day 1 of Ramadan), mean and SEM over 46 women, on a fasted morning (see protocol). Table 1 is not internally consistent (weight 80.8 kg with BMI 25.3 implies a height of 1.79 m; fat 23.9 kg at 32.8 % implies 72.9 kg, not 80.8); which cell is wrong is not shown, and the fat mass cell itself is clean.",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 61
+      },
+      "value": 23.9,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.8,
+        "n": 46
+      },
+      "location": {
+        "where": "Table 1, row 'Fat (kg)', column Early",
+        "quote": "Fat (kg) | 23.9 ± 1.8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "leptin at the four times (Table 2, 'Leptin (μg/mL)': 10.57, 13.59, 14.83, 13.54 at Early, Mid, End, Post). Read as printed, 10.57 μg/mL is 10,570 ng/mL, 10,000-fold above the plausible range (1 to 50 ng/mL). The paper prints μg/L (= ng/mL) only for the Figure 1 axis (correlation plot, day 14) and for the assay sensitivity in Methods ('0.05 μg/L'), never for the Table 2 numbers, and no ng/mL value appears in the text; the table is not corrected here",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "glucose and insulin at the Early sample (Table 2, 'fasting venous samples at 1:00-2:00 PM', day 1): the subjects abstained from dawn and ate during the night, but the time and contents of the last meal and the clock time of dawn are not printed, so neither the length of the fast at the draw nor the fed state before it can be written",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "leptin, glucose and insulin at Mid (day 14), End (day 28) and Post (2 weeks after Ramadan) (Table 2), and fat mass at those times (Table 1): values after weeks of diurnal fasting, a timescale the model does not run",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_fasting"
+      }
+    },
+    {
+      "what": "neuropeptide Y at the four times (Table 2, pmol/L)",
+      "missing": {
+        "kind": "marker",
+        "name": "neuropeptide_y"
+      }
+    },
+    {
+      "what": "triglycerides at the four times (Table 2, mmol/L)",
+      "missing": {
+        "kind": "marker",
+        "name": "triacylglycerol"
+      }
+    },
+    {
+      "what": "cholesterol at the four times (Table 2, mmol/L)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "body weight, BMI, waist circumference, waist/hip ratio and body fat percentage at the four times (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    },
+    {
+      "what": "energy intake at the four times (Table 1, kcal/day, from the diet record; no grams printed)",
+      "missing": {
+        "kind": "marker",
+        "name": "energy_intake"
+      }
+    }
+  ]
+}
