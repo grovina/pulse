@@ -1,0 +1,25 @@
+{
+ "paper": "miura-2020",
+ "citation": "Miura K, et al. Effect of sinusoidal leg cycling exercise period on brachial artery blood flow dynamics in humans. J Physiol Sci 2020.",
+ "doi": "10.1186/s12576-020-00750-5",
+ "pmid": "32312251",
+ "pmcid": "PMC7170823",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "protocol": "Partially recumbent cycling, 30 min at the mean work rate of the sinusoidal protocol (between 20 W and a peak at the ventilatory threshold, about 60% of peak VO2), with 4-6 min and 28-30 min values, repeated in each of three sessions; ramp test of 20 W/min first",
+ "protocol_kinds": [
+  "exercise"
+ ],
+ "population": "n=7 healthy young men (19-24 y)",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "VO2 (mL/min), VCO2, VE, HR",
+   "where": "Table 1 (baseline, 4-6 min and 28-30 min of constant work rate, per session)",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Steady VO2 and HR early and late in a 30 min constant power, in a recumbent posture. The work rate in watts and the peak VO2 must be taken from the methods and Table 1; the sinusoidal columns are not wanted. Small n and one set of subjects reported thrice (sessions are about 930 mL/min each)."
+}

@@ -1,0 +1,30 @@
+{
+ "paper": "lassing-2020",
+ "citation": "Lassing J, et al. Effects of surgical face masks on cardiopulmonary parameters during steady state exercise. Sci Rep 2020.",
+ "doi": "10.1038/s41598-020-78643-1",
+ "pmid": "33349641",
+ "pmcid": "PMC7752911",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "protocol": "30 min constant-load cycling at the power of the lactate minimum (mean 202.7 W, 60% of the incremental test's maximal power 300.7 W), without a mask (control) and with a surgical mask, after a double incremental test; gas exchange, impedance cardiography, lactate",
+ "protocol_kinds": [
+  "exercise"
+ ],
+ "population": "n=14 healthy men recruited, 13 in the 30 min tables, age 25.7 +/- 3.5 y, weight 83.6 +/- 8.4 kg; maximal values of the incremental test printed",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "VO2 (mL/min/kg), VCO2, RER",
+   "where": "Table 2, control column (30 min mean) and DIET maximum",
+   "form": "table"
+  },
+  {
+   "marker": "heart rate, cardiac output, stroke volume, blood pressure, lactate",
+   "where": "Table 2",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Best fit to the ask: a printed constant power, 30 min, VO2 in mL/kg/min with HR and SD, the group's peak values beside it, a no-mask control. Use the Co column only; the mask arm is a device effect. Intensity is a power, with no VO2max printed ; the DIET column of Table 2 gives the incremental test's maximal VO2 and HR."
+}

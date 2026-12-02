@@ -241,6 +241,18 @@
         "2026-12-02"
       ],
       "hits": 142
+    },
+    {
+      "name": "oxygen uptake and heart rate at steady-state exercise intensities in healthy adults",
+      "status": "active",
+      "why": "VO2 is one of pulse's thinnest markers and exercise heart rate is where the model's held-out score splits. Needs healthy adults in steady-state bouts of stated duration and intensity (watts, speed or % of VO2max; not intermittent or sprint) with VO2 (mL/kg/min or L/min) and HR as printed means with labelled SD/SEM and n for the same bout, ideally with the group's VO2max or fitness, age and BMI; not patients, elite-only studies with figure-only values, medians only, or altitude/heat/drug arms without a control. The suggested query was used as given (63 hits, 4 already in the corpus). Most hits are incremental maximal tests, patient groups, intermittent training or print VO2/HR only in figures, so seven are queued; several are older adults or women, and two (miura-2020, gagnon-2014) need VO2 derived from a printed peak or watts.",
+      "query": "(\"oxygen uptake\"[Title/Abstract] OR VO2[Title/Abstract]) AND (\"heart rate\"[Title/Abstract]) AND (cycling[Title/Abstract] OR treadmill[Title/Abstract] OR \"steady state\"[Title/Abstract]) AND healthy[Title/Abstract] AND humans[MeSH Terms] AND \"open access\"[filter]",
+      "screened": 63,
+      "queued": 7,
+      "batches": [
+        "2026-12-02"
+      ],
+      "hits": 63
     }
   ]
 }
