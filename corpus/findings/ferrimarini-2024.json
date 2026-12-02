@@ -1,0 +1,254 @@
+{
+  "paper": "ferrimarini-2024",
+  "citation": {
+    "authors": "Ferri Marini C, et al.",
+    "title": "Are incremental exercise relationships between rating of perceived exertion and oxygen uptake or heart rate reserve valid during steady-state exercises?",
+    "journal": "PeerJ",
+    "year": 2024,
+    "doi": "10.7717/peerj.17158",
+    "pmid": "38711624",
+    "pmcid": "PMC11073009"
+  },
+  "population": {
+    "n": 8,
+    "sex": "male",
+    "age_years": {
+      "mean": 22.6,
+      "sd": 1.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.9,
+      "sd": 1.4,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 61.5,
+      "sd": 8.6,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eight healthy and physically active males (Methods, Participants: 'Eight healthy and physically active male participants between the ages 18 and 35 years (mean ± SD: age 22.6 ± 1.2 years; height 1.83 ± 0.08 m, body mass 73.5 ± 9.9 kg, body mass index 21.9 ± 1.4 kg/m2, body fat percentage 14.8 ± 4.0)'). VO2max 61.5 ± 8.6 mL/min/kg from the control graded treadmill test (Results: 'V̇O2max= 61.5 ± 8.6 mL⋅min−1⋅kg−1', SD as printed). The same eight men performed all four bouts, on separate days in random order."
+  },
+  "protocols": [
+    {
+      "name": "sse15_60hrr",
+      "description": "Treadmill running at 0% grade, speed set to hold heart rate at 60% of heart-rate reserve for 15 min of steady-state exercise (Methods, Steady-state exercise). The paper's 5-min warm-up at 40% VO2R and the ramp to the start speed (150 s) precede the bout; neither has a printed oxygen uptake, so they are not entered and minute 0 is taken as the start of the 15-min block. Level from the bout's measured steady-state VO2, 39.5 mL/kg/min (Table 2, V̇O2 row, '15 min, SSE at 60% of HRR'; the paper's steady-state value is the mean of the last 5 min of the trial, Methods, Data preparation): level = (39.5 - 3.7) / 31.7 = 1.1293, held over the whole block. Above 1.0 (VO2 above 35.4 mL/kg/min): the model is extrapolating. Fed state: the men were to 'fast at least 3 h before the test' (a lower bound, not a stated fast; the last meal's contents are not printed) and no food or liquid was taken during the tests (Methods), so by the fed-state rule no meal is entered and the arm starts from typical values (init norm_center, assumed). Clock hour not printed (sessions 'at the same time', Methods); 8.0 assumed. Duration 15 min is the paper's block; the sample is the mean of the last 5 min (minutes 10 to 14).",
+      "duration_min": 15,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 15,
+            "level": 1.1293
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ]
+    },
+    {
+      "name": "sse15_80hrr",
+      "description": "Treadmill running at 0% grade, speed set to hold heart rate at 80% of heart-rate reserve for 15 min of steady-state exercise (Methods, Steady-state exercise). The paper's 5-min warm-up at 40% VO2R and the ramp to the start speed (150 s) precede the bout; neither has a printed oxygen uptake, so they are not entered and minute 0 is taken as the start of the 15-min block. Level from the bout's measured steady-state VO2, 52.5 mL/kg/min (Table 2, V̇O2 row, '15 min, SSE at 80% of HRR'; the paper's steady-state value is the mean of the last 5 min of the trial, Methods, Data preparation): level = (52.5 - 3.7) / 31.7 = 1.5394, held over the whole block. Above 1.0 (VO2 above 35.4 mL/kg/min): the model is extrapolating. Fed state: the men were to 'fast at least 3 h before the test' (a lower bound, not a stated fast; the last meal's contents are not printed) and no food or liquid was taken during the tests (Methods), so by the fed-state rule no meal is entered and the arm starts from typical values (init norm_center, assumed). Clock hour not printed (sessions 'at the same time', Methods); 8.0 assumed. Duration 15 min is the paper's block; the sample is the mean of the last 5 min (minutes 10 to 14).",
+      "duration_min": 15,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 15,
+            "level": 1.5394
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ]
+    },
+    {
+      "name": "sse45_60hrr",
+      "description": "Treadmill running at 0% grade, speed set to hold heart rate at 60% of heart-rate reserve for 45 min of steady-state exercise (Methods, Steady-state exercise). The paper's 5-min warm-up at 40% VO2R and the ramp to the start speed (150 s) precede the bout; neither has a printed oxygen uptake, so they are not entered and minute 0 is taken as the start of the 45-min block. Level from the bout's measured steady-state VO2, 36.4 mL/kg/min (Table 2, V̇O2 row, '45 min, SSE at 60% of HRR'; the paper's steady-state value is the mean of the last 5 min of the trial, Methods, Data preparation): level = (36.4 - 3.7) / 31.7 = 1.0315, held over the whole block. Above 1.0 (VO2 above 35.4 mL/kg/min): the model is extrapolating. Fed state: the men were to 'fast at least 3 h before the test' (a lower bound, not a stated fast; the last meal's contents are not printed) and no food or liquid was taken during the tests (Methods), so by the fed-state rule no meal is entered and the arm starts from typical values (init norm_center, assumed). Clock hour not printed (sessions 'at the same time', Methods); 8.0 assumed. Duration 45 min is the paper's block; the sample is the mean of the last 5 min (minutes 40 to 44).",
+      "duration_min": 45,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 45,
+            "level": 1.0315
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ]
+    },
+    {
+      "name": "sse45_80hrr",
+      "description": "Treadmill running at 0% grade, speed set to hold heart rate at 80% of heart-rate reserve for 45 min of steady-state exercise (Methods, Steady-state exercise). The paper's 5-min warm-up at 40% VO2R and the ramp to the start speed (150 s) precede the bout; neither has a printed oxygen uptake, so they are not entered and minute 0 is taken as the start of the 45-min block. Level from the bout's measured steady-state VO2, 45.1 mL/kg/min (Table 2, V̇O2 row, '45 min, SSE at 80% of HRR'; the paper's steady-state value is the mean of the last 5 min of the trial, Methods, Data preparation): level = (45.1 - 3.7) / 31.7 = 1.3060, held over the whole block. Above 1.0 (VO2 above 35.4 mL/kg/min): the model is extrapolating. Fed state: the men were to 'fast at least 3 h before the test' (a lower bound, not a stated fast; the last meal's contents are not printed) and no food or liquid was taken during the tests (Methods), so by the fed-state rule no meal is entered and the arm starts from typical values (init norm_center, assumed). Clock hour not printed (sessions 'at the same time', Methods); 8.0 assumed. Duration 45 min is the paper's block; the sample is the mean of the last 5 min (minutes 40 to 44).",
+      "duration_min": 45,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 45,
+            "level": 1.306
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "hr_sse15_60hrr",
+      "description": "Heart rate in the last 5 min of the 15-min steady-state run at 60% of heart-rate reserve, mean and SD (Table 2); HR was the controlled target of the bout, held by belt speed",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sse15_60hrr"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 15
+      },
+      "value": 150.8,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.7,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, HR (bpm) row, column '15 min, SSE at 60% of HRR' (mean ± SD)",
+        "quote": "HR (bpm) | 150.8 ± 9.7"
+      }
+    },
+    {
+      "id": "hr_sse15_80hrr",
+      "description": "Heart rate in the last 5 min of the 15-min steady-state run at 80% of heart-rate reserve, mean and SD (Table 2); HR was the controlled target of the bout, held by belt speed",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sse15_80hrr"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 15
+      },
+      "value": 173.4,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.2,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, HR (bpm) row, column '15 min, SSE at 80% of HRR' (mean ± SD)",
+        "quote": "HR (bpm) | 173.4 ± 10.2"
+      }
+    },
+    {
+      "id": "hr_sse45_60hrr",
+      "description": "Heart rate in the last 5 min of the 45-min steady-state run at 60% of heart-rate reserve, mean and SD (Table 2); HR was the controlled target of the bout, held by belt speed",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sse45_60hrr"
+      ],
+      "window": {
+        "start_min": 40,
+        "end_min": 45
+      },
+      "value": 150.1,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.8,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, HR (bpm) row, column '45 min, SSE at 60% of HRR' (mean ± SD)",
+        "quote": "HR (bpm) | 150.1 ± 9.8"
+      }
+    },
+    {
+      "id": "hr_sse45_80hrr",
+      "description": "Heart rate in the last 5 min of the 45-min steady-state run at 80% of heart-rate reserve, mean and SD (Table 2); HR was the controlled target of the bout, held by belt speed",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sse45_80hrr"
+      ],
+      "window": {
+        "start_min": 40,
+        "end_min": 45
+      },
+      "value": 173.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.5,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, HR (bpm) row, column '45 min, SSE at 80% of HRR' (mean ± SD)",
+        "quote": "HR (bpm) | 173.0 ± 10.5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "VO2 of each bout in mL/kg/min (Table 2, V̇O2 row: 39.5 ± 6.3, 52.5 ± 5.5, 36.4 ± 6.6, 45.1 ± 4.5) and the %VO2R of each bout (Table 2, V̇O2Rpeak rows): the measured VO2 is the level each bout is given, so it is not also a finding, and mL/kg/min is not a unit of the vo2 marker (mL/min only)",
+      "missing": {
+        "kind": "input",
+        "name": "vo2_in_ml_per_kg_per_min"
+      }
+    },
+    {
+      "what": "pre-exercise heart rate 79.6 ± 10.5 bpm and VO2 4.6 ± 0.5 mL/min/kg (Results; Methods, Pre-exercise HR and V̇O2): taken standing for 20 min, so the posture is not a seated or supine rest",
+      "missing": {
+        "kind": "input",
+        "name": "posture"
+      }
+    },
+    {
+      "what": "rating of perceived exertion, 6-20 scale, during each bout (Table 2, RPESSE row: 10.6 ± 1.2, 13.5 ± 1.7, 12.3 ± 1.7, 14.8 ± 1.7), and the paper's RPE differences and counts (Tables 3 and 4), with the RPE predicted from the authors' individual regressions (Table 2, RPEV̇O2R and RPEHRR rows)",
+      "missing": {
+        "kind": "marker",
+        "name": "rpe"
+      }
+    },
+    {
+      "what": "peak heart rate and peak VO2 of each bout from the maximal test after it (Table 2, HRpeak and V̇O2peak rows) and the maximal HR 195.3 ± 11.3 bpm of the control test (Results): a graded test to exhaustion, which the model has no input for",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_to_exhaustion_ramp"
+      }
+    }
+  ]
+}
