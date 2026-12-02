@@ -709,6 +709,22 @@ losses, not the model, explain a good part of iter 128's "families worse".
   t+30 min, rest 69): level 0.3 126, 0.5 150, 0.7 157, 0.9 158, 1.2 160 (0 gain: 121, 139, 140, 139,
   139), still 70 bpm after the bout. A fit would need to move the validation papers' rest and recovery
   HR as well; the term alone only trades.
+- Trained heart-rate term, iter 129 (2026-12-02, trainer-hnqkb, 3 h 35 min, about $1.40 of a $1.56
+  ceiling, approved by Gabriel with a $0.10 image rebuild; `gs://grovina-pulse-data/training/jobs/
+  iter129-hr-act/`). Warm from iter 120, only `hr_act_gain_raw` and `hr_fit_gain` trained
+  (`--hr-act-gain --fitness-from-vo2max`, 6 epochs of 20 steps, lr 0.15 floor 0.05, fit gain x3,
+  keep-best at 16 people). The guard kept epoch 0 (validation median 0.751; later epochs 0.790 to
+  0.817); learned hr_act_gain +2.0 bpm, hr_fit_gain -2.4, every other parameter bit for bit iter 120.
+  Scored at 64 draws on seeds 0 and 1 against iter 120 on the same main (median |z|, seed 0 / seed
+  1): training exercise 1.421/1.518 to 1.399/1.442; validation exercise 0.479/0.287 to 0.642/0.538;
+  validation all 0.651/0.702 to 0.758/0.713; training all 0.597/0.612 unchanged; every other family,
+  trained and validation, and all 25 resting HR items unchanged (max |dz| 0). Pre-set bar: training
+  exercise better, validation exercise no worse than 0.02 on both seeds, no other family worse, rest
+  unchanged: fails on validation exercise (+0.164, +0.252); the ten behrendt-2024 bouts each rise
+  about 0.3 in z. Sealed 0.746/0.699 to 0.746/0.700 (report only). Not adopted. Even a small
+  intensity term trades low training papers for the held-out bouts; the fitness factor did not
+  separate them. Next, free: why the papers disagree at one effort level (sex, age, protocol, HR
+  measurement) before another run.
 
 
 How far to trust the scorer (2026-11-29, free, local, trained-side items only: the 1,364 training
