@@ -60,6 +60,7 @@ MEALS = [
 
 
 _AT_ZERO = ("cardiovascular.hr_fit_gain", "cardiovascular.hr_slow_gain", "cardiovascular.slow_tau_raw",
+            "cardiovascular.hr_act_gain_raw",
             # The incretin-at-glucose numbers (off by default) draw nothing either.
             "metabolic.incretin_glu_gain", "metabolic.log_incretin_glu_thr",
             "metabolic.log_incretin_glu_width")
@@ -495,8 +496,9 @@ def test_the_checkpoint_layout_is_untouched() -> None:
     # +1 for the `state_rev` buffer that marks a state saved after the meal split.
     # +3 parameters (and 3 keys) for the heart-rate fitness gain, slow gain and slow tau.
     # +3 for the incretin-at-glucose gain, threshold and width.
-    assert sum(p.numel() for p in model.parameters()) == 11088
-    assert len(model.state_dict()) == 262
+    # +1 for the opt-in heart-rate intensity gain.
+    assert sum(p.numel() for p in model.parameters()) == 11089
+    assert len(model.state_dict()) == 263
 
 
 def test_member_steps_hold_a_finished_member() -> None:

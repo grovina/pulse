@@ -432,7 +432,7 @@ class ModularPhysiologyNetwork(nn.Module):
         "metabolic.islet.log_ins_nut_w_f", "metabolic.islet.log_gn_nut_gain",
         "state_rev",
         "cardiovascular.hr_fit_gain", "cardiovascular.hr_slow_gain",
-        "cardiovascular.slow_tau_raw",
+        "cardiovascular.slow_tau_raw", "cardiovascular.hr_act_gain_raw",
         "metabolic.incretin_glu_gain", "metabolic.log_incretin_glu_thr",
         "metabolic.log_incretin_glu_width",
     })

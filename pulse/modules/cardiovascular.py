@@ -196,6 +196,12 @@ _APPEARANCE_COUPLING_IDX = MODULE_COUPLING_CHANNELS["cardiovascular"].index(
 )
 
 
+# Opt-in intensity term on the heart rate's settling point: bpm per unit of raw gain, and the
+# half-saturation activity of act/(act + K) (a bout at 0.5 is half the term's ceiling).
+_HR_ACT_UNIT = 10.0
+_HR_ACT_K = 0.5
+
+
 class CardiovascularModule(LearnedDynamicsModule):
     def __init__(self, embedding_dim: int, hidden_dim: int = 48):
         super().__init__(
@@ -215,6 +221,11 @@ class CardiovascularModule(LearnedDynamicsModule):
         self.hr_fit_gain = nn.Parameter(torch.zeros(()))
         self.hr_slow_gain = nn.Parameter(torch.zeros(()))
         self.slow_tau_raw = nn.Parameter(torch.tensor(_SLOW_LOG_TAU_INIT))
+        # Opt-in (``--hr-act-gain``; frozen at zero otherwise): what a bout adds to where the
+        # heart rate settles, ``hr_act_gain * act/(act + K)`` bpm, rising with intensity where the
+        # learned driver has saturated. Stored in units of _HR_ACT_UNIT bpm so a normal learning
+        # rate moves it; zero at init, so the module is the one a checkpoint without it was.
+        self.hr_act_gain_raw = nn.Parameter(torch.zeros(()))
         # Per-patient setpoint head: one shared hidden layer, four outputs read as
         #   [log HR offset, log HRV offset, log pulse-pressure offset, log DBP offset].
         # Final layer zero-init ⇒ every offset is 0 at cold start ⇒ resting HR 70,
@@ -278,6 +289,7 @@ class CardiovascularModule(LearnedDynamicsModule):
             "log_pp_sp": torch.log(pp_sp),
             "slow_tau": _SLOW_TAU_MIN + _SLOW_TAU_RANGE * torch.sigmoid(self.slow_tau_raw),
             "hr_fit_gain": self.hr_fit_gain, "hr_slow_gain": self.hr_slow_gain,
+            "hr_act_gain": _HR_ACT_UNIT * self.hr_act_gain_raw,
         }
 
     def drives(
@@ -316,6 +328,7 @@ class CardiovascularModule(LearnedDynamicsModule):
         shift = const["hr_slow_gain"] * slow
         if "fitness_z" in const:
             shift = shift - const["hr_fit_gain"] * const["fitness_z"] * act
+        shift = shift + const["hr_act_gain"] * act.clamp(min=0.0) / (act.clamp(min=0.0) + _HR_ACT_K)
         rate_hr = driver[..., _HR] - const["k_hr"] * ((hr - hr_sp) - shift) + drv["meal_hr"]
         rate_slow = (torch.relu(act - _SLOW_REST) - slow) / const["slow_tau"]
         rate_dbp = driver[..., _DBP] - const["k_dbp"] * (dbp - const["dbp_sp"])

@@ -665,6 +665,7 @@ def train(
     anchor_strength: float = 0.0,
     adam_eps: float = 1e-8,
     evidence_huber: float = 0.0,
+    hr_act_gain: bool = False,
 ):
     _set_runtime(seed, deterministic=deterministic, torch_threads=torch_threads)
     set_fitness_from_vo2max(fitness_from_vo2max)
@@ -864,6 +865,11 @@ def train(
 
     train_only_patterns = _parse_train_only(train_only)
     params = _freeze_all_but(model, train_only_patterns)
+    if not hr_act_gain:
+        # The intensity term on heart rate is opt-in: off, it stays at its value, bit for bit.
+        gain = model.cardiovascular.hr_act_gain_raw
+        gain.requires_grad_(False)
+        params = [p for p in params if p is not gain]
     lr_rules = _parse_train_only_lr(train_only_lr)
     if lr_rules and not train_only_patterns:
         raise ValueError("--train-only-lr needs --train-only")
@@ -1446,6 +1452,7 @@ def train(
         "anchor_strength": float(anchor_strength),
         "adam_eps": float(adam_eps),
         "evidence_huber": float(evidence_huber),
+        "hr_act_gain": bool(hr_act_gain),
         # None = every parameter trained; else the fnmatch patterns that chose the trained ones.
         "train_only": list(train_only_patterns) if train_only_patterns else None,
         "train_only_lr": train_only_lr or None,
@@ -2363,6 +2370,17 @@ def build_arg_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--hr-act-gain",
+        dest="hr_act_gain",
+        action="store_true",
+        help=(
+            "Train the heart rate's intensity term (cardiovascular.hr_act_gain_raw: bpm = 10 x raw, "
+            "added to the settling point as act/(act + 0.5)). Off by default: the term stays at "
+            "its checkpoint value (zero for every earlier one) and a run is bit for bit the one "
+            "before. Recorded in the checkpoint."
+        ),
+    )
+    parser.add_argument(
         "--solid-lag",
         dest="solid_lag",
         action="store_true",
@@ -2938,6 +2956,7 @@ def main():
         anchor_strength=args.anchor_strength,
         adam_eps=args.adam_eps,
         evidence_huber=args.evidence_huber,
+        hr_act_gain=args.hr_act_gain,
     )
 
     if exit_code != 0:

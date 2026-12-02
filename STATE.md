@@ -13,7 +13,7 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 | Modules | 9 (metabolic 13 states, appetite 5, stress 5, cardiovascular 5, hepatobiliary 4, gastric 3, respiratory 2, circadian 2, thermoreg 1) |
 | States | 40 |
 | Observables | 11 |
-| Parameters | 37,296 at the default widths |
+| Parameters | 37,297 at the default widths |
 | Published numbers | 46 in 10 tables, each learned from its published value |
 | Corrections | 3 |
 | Cohort specs | 1352 authored, 153 of them curves; 1422 training points and 357 held-out points |
@@ -692,6 +692,23 @@ losses, not the model, explain a good part of iter 128's "families worse".
   -1.64, 45 items; validation +0.48 and +0.16, 11 items), so it is the model's exercise HR, not
   the reading: low at moderate to high effort in most training papers, and held out on 3 to 4
   papers whose family median moves with 11 items.
+- Opt-in heart-rate intensity term (2026-12-02, free, frozen; lab scratchpad `hrg/`). Iter 120's bout
+  HR plateaus near 139 bpm for any level from 0.5 (the driver MLP saturates). `--hr-act-gain` trains
+  `cardiovascular.hr_act_gain_raw` (bpm = 10 x raw; zero in every checkpoint, frozen unless the flag
+  is given, recorded as `hr_act_gain`), adding `bpm * act/(act + 0.5)` to the HR settling point. Off,
+  scores are bit for bit unchanged (test). Frozen on iter 120, 64 draws, seeds 0 and 1, gain 0/5/10/
+  15/20/30 bpm (median |z|, seed 0 / seed 1): training exercise 1.439/1.606 to 1.421/1.579,
+  1.319/1.487, 1.293/1.387, 1.217/1.360, 1.183/1.259; training all 0.597/0.613 to 0.597/0.610 at 5,
+  10, 0.590/0.605 at 15, 0.592/0.604 at 20, 0.597/0.610 at 30; validation all 0.631/0.658 to
+  0.735/0.658, 0.749/0.700, 0.790/0.754, 0.805/0.764, 0.805/0.818; validation exercise 0.479/0.287 to
+  0.547/0.429, 0.803/0.629, 0.964/0.754, 1.045/0.985, 1.210/1.118. Non-exercise, non-clamp HR items
+  do not move at all; the only family worse than 0.02 is clamp (one HR item with a bout), +0.025 and
+  +0.011 at 30. Chosen on training exercise alone: 30 bpm (the grid's edge, still falling). It meets the
+  bar on training exercise, families and rest, and fails it on the held-out papers: validation all
+  +0.17 and +0.16, validation exercise x2.5 to x4, the split above again. Bout curve at 30 bpm (HR at
+  t+30 min, rest 69): level 0.3 126, 0.5 150, 0.7 157, 0.9 158, 1.2 160 (0 gain: 121, 139, 140, 139,
+  139), still 70 bpm after the bout. A fit would need to move the validation papers' rest and recovery
+  HR as well; the term alone only trades.
 
 
 How far to trust the scorer (2026-11-29, free, local, trained-side items only: the 1,364 training
