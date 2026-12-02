@@ -1,0 +1,33 @@
+{
+  "paper": "demanuele-2025",
+  "citation": {
+    "authors": "D'Emanuele S, Ghislieri M, Ghiotto L, Morra F, Budel L, Rudi D, Bettega S, Boccia G, Schena F, Tarperi C",
+    "title": "Muscle synergies and metabolic adaptations during perturbed walking in older adults",
+    "journal": "Scientific Reports",
+    "year": 2025,
+    "doi": "10.1038/s41598-025-07835-4",
+    "pmid": "40603515",
+    "pmcid": "PMC12223200"
+  },
+  "reported": [
+    {
+      "what": "oxygen uptake (ml/min) of the flat-condition walk at 3, 4 and 5 km/h, mean ± SD; 16 participants took part (the ANOVA degrees of freedom for VO2, (1, 14), imply 15 analysed; Table 1 prints no n); the minute or minutes of the 6-min trial it was averaged over are not printed",
+      "location": {
+        "where": "Table 1, 'VO2 [ml/min]' block, row FC",
+        "quote": "VO2 [ml/min] | FC | 749 ± 143 | 951 ± 185 | 1153 ± 216"
+      }
+    },
+    {
+      "what": "heart rate (bpm) of the same flat-condition walks, mean ± SD; 16 participants took part (ANOVA degrees of freedom for HR, (1, 14), imply 15 analysed; Table 1 prints no n); the minute or minutes are not printed",
+      "location": {
+        "where": "Table 1, 'HR [bpm]' block, row FC",
+        "quote": "HR [bpm] | FC | 86 ± 13 | 93 ± 13 | 101 ± 12"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "time_not_printed"
+  },
+  "detail": "Table 1 prints one VO2 and one HR per speed and condition for a 6-min walk (slope 1%, mean body weight 68 kg printed), and the Methods say only that EC was also taken 'halfway through each step' (EC3min and EC6min) and that steady state is 'typically achieved within the first three minutes', never over which minutes VO2 and HR were averaged, so the sampling minute and the walking intensity derived from VO2 (the README gives no speed-to-activity conversion; the level would have to come from the printed VO2 over 68 kg) have no printed window."
+}
