@@ -48,36 +48,16 @@
       ]
     },
     {
-      "name": "ise_placebo_untrained",
-      "description": "Placebo (cellulose capsules, 500 mg, no digestible carbohydrate; last capsule 90 min before exercise) session of the untrained men after an approximate 10-h overnight NPO, no food or drink entered. Minute 0 = start of supine rest (10 min rest then 30 min RQ measurement = 40 min of rest, 0-40). Warm-up 5 min at 30 W (40-45): level 30/186 = 0.161. Interval sprint exercise 20 min (45-65) = sixty 8-s sprints (65% of maximal power) each followed by 12 s easy pedalling (about 25%): the level is one constant for the whole bout, taken from the measured VO2 'Exercise' column of Table 3, untrained placebo 27.8 mL/kg/min: (27.8 - 3.7)/31.7 = 24.1/31.7 = 0.760. The paper does not say how the 'Exercise' VO2 was summarised over the intermittent bout (a mean over the 20 min is the natural reading), so 0.760 stands for the bout's average and the model is not told of the 8 s/12 s alternation. Cool-down 5 min at 30 W (65-70): 0.161. Post-exercise minutes of Table 3 (15, 30, 45, 60) are counted from the end of the 20-min exercise (minute 65): 80, 95, 110, 125; the paper does not say whether post-exercise time starts at the end of the exercise, of the cool-down (5 min later) or after the 10 min of rest for gas calibration that follows it, and the contiguity of rest, warm-up, exercise and cool-down is assumed. Lactate samples 'at 7 and 20 minutes during exercise' are entered at minutes 52 and 65 (45 + 7, 45 + 20: the state after that many minutes of exercise).",
-      "duration_min": 130,
+      "name": "rest_placebo_untrained",
+      "description": "Placebo (cellulose capsules, 500 mg, no digestible carbohydrate; last capsule 90 min before exercise) session of the untrained men after an approximate 10-h overnight NPO, no food or drink entered. Minute 0 = start of supine rest (10 min rest then 30 min RQ measurement = 40 min of rest, 0-40). The arm ends at minute 40, before the warm-up and the interval sprint exercise (sixty 8-s sprints at 65% of maximal power, each followed by 12 s easy pedalling), which the model cannot be told (see left_out, intermittent_intensity). No activity.",
+      "duration_min": 40,
       "start_hour": 8.0,
       "prefast_hours": 10,
       "meals": [],
-      "activity": {
-        "segments": [
-          {
-            "from_min": 40,
-            "to_min": 45,
-            "level": 0.161
-          },
-          {
-            "from_min": 45,
-            "to_min": 65,
-            "level": 0.76
-          },
-          {
-            "from_min": 65,
-            "to_min": 70,
-            "level": 0.161
-          }
-        ]
-      },
       "assumed": [
         "start_hour",
         "prefast_hours",
-        "duration_min",
-        "activity"
+        "duration_min"
       ]
     }
   ],
@@ -112,7 +92,7 @@
       "marker": "hr",
       "statistic": "mean_in_window",
       "protocols": [
-        "ise_placebo_untrained"
+        "rest_placebo_untrained"
       ],
       "window": {
         "start_min": 0,
@@ -129,119 +109,16 @@
         "where": "Table 3, Heart rate (bpm) Untrained, Placebo, Rest column",
         "quote": "Placebo | 60± 1# | 150± 4 | 79± 2 | 73± 2 | 70± 2 | 70± 2"
       }
-    },
-    {
-      "id": "exercise_hr_placebo_untrained",
-      "description": "Heart rate during the interval sprint exercise, placebo, untrained men (Table 3 'Exercise'); taken as the mean over the 20 min of exercise (45-65); the table does not say how HR was summarised over the bout (mean, end or peak)",
-      "marker": "hr",
-      "statistic": "mean_in_window",
-      "protocols": [
-        "ise_placebo_untrained"
-      ],
-      "window": {
-        "start_min": 45,
-        "end_min": 65
-      },
-      "value": 150.0,
-      "unit": "bpm",
-      "uncertainty": {
-        "kind": "sem",
-        "value": 4,
-        "n": 14
-      },
-      "location": {
-        "where": "Table 3, Heart rate (bpm) Untrained, Placebo, Exercise column",
-        "quote": "Placebo | 60± 1# | 150± 4 | 79± 2 | 73± 2 | 70± 2 | 70± 2"
-      }
-    },
-    {
-      "id": "post_hr_curve_placebo_untrained",
-      "description": "Heart rate 15, 30, 45 and 60 min after the exercise, placebo, untrained men (Table 3), at minutes 80, 95, 110, 125 of the arm; each a one-minute reading",
-      "marker": "hr",
-      "statistic": "curve",
-      "protocols": [
-        "ise_placebo_untrained"
-      ],
-      "unit": "bpm",
-      "points": [
-        {
-          "t_min": 80,
-          "value": 79.0,
-          "uncertainty": {
-            "kind": "sem",
-            "value": 2,
-            "n": 14
-          }
-        },
-        {
-          "t_min": 95,
-          "value": 73.0,
-          "uncertainty": {
-            "kind": "sem",
-            "value": 2,
-            "n": 14
-          }
-        },
-        {
-          "t_min": 110,
-          "value": 70.0,
-          "uncertainty": {
-            "kind": "sem",
-            "value": 2,
-            "n": 14
-          }
-        },
-        {
-          "t_min": 125,
-          "value": 70.0,
-          "uncertainty": {
-            "kind": "sem",
-            "value": 2,
-            "n": 14
-          }
-        }
-      ],
-      "location": {
-        "where": "Table 3, Heart rate (bpm) Untrained, Placebo, Post-exercise 15, 30, 45, 60 minutes",
-        "quote": "Placebo | 60± 1# | 150± 4 | 79± 2 | 73± 2 | 70± 2 | 70± 2"
-      }
-    },
-    {
-      "id": "exercise_lactate_curve_placebo_untrained",
-      "description": "Blood lactate at 7 and 20 min of the interval sprint exercise, placebo, untrained men (Table 2; Accutrend whole-blood monitor named for the rest sample, cannula blood), at minutes 52 and 65 of the arm (45 + 7 and 45 + 20)",
-      "marker": "lactate",
-      "statistic": "curve",
-      "protocols": [
-        "ise_placebo_untrained"
-      ],
-      "unit": "mmol/L",
-      "points": [
-        {
-          "t_min": 52,
-          "value": 4.1,
-          "uncertainty": {
-            "kind": "sem",
-            "value": 0.3,
-            "n": 14
-          }
-        },
-        {
-          "t_min": 65,
-          "value": 5.2,
-          "uncertainty": {
-            "kind": "sem",
-            "value": 0.5,
-            "n": 14
-          }
-        }
-      ],
-      "location": {
-        "where": "Table 2, rows 'Lactate (mmol/L) at 7 min' and 'at 20 min', Untrained Placebo column",
-        "quote": "Lactate (mmol/L) at 7 min | 3.7± 0.3 | 3.6± 0.3 | 4.1± 0.3# | 3.9± 0.3* ; Lactate (mmol/L) at 20 min | 3.9± 0.4 | 3.9± 0.3 | 5.2± 0.5# | 5.2± 0.4*"
-      }
     }
   ],
   "left_out": [
+    {
+      "what": "every value read during or after the interval sprint exercise of the untrained placebo session: heart rate during the exercise and 15, 30, 45 and 60 min after it (Table 3) and lactate at 7 and 20 min of exercise (Table 2). The bout is sixty 8-s sprints at 65% of maximal power (mean 173 W, 0.93 on the 186 W scale; Table 2) each followed by 12 s easy pedalling at about 25%; the VO2 of Table 3 (27.8 mL/kg/min) is averaged over sprints and recoveries, so one level (0.760) would run the model at a continuous moderate load the men never did, while the heart rate and lactate are read through the sprints",
+      "missing": {
+        "kind": "input",
+        "name": "intermittent_intensity"
+      }
+    },
     {
       "what": "all values of the 14 trained males (Tables 1-3): a group set apart by aerobic fitness (cyclists and triathletes with VO2max above 55 mL/kg/min, against untrained men), which the model cannot be told, so only the untrained reference group is entered",
       "missing": {
