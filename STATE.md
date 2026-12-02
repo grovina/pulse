@@ -725,6 +725,20 @@ losses, not the model, explain a good part of iter 128's "families worse".
   intensity term trades low training papers for the held-out bouts; the fitness factor did not
   separate them. Next, free: why the papers disagree at one effort level (sex, age, protocol, HR
   measurement) before another run.
+- Why the papers disagree at one effort level, and a relative-effort term (2026-12-02, free; lab
+  scratchpad `bh/` and `relint/`, patch `relint/relint.patch` not merged). Behrendt-2024's bouts are
+  not odd: at about 60% of peak effort on a bike, HR runs 142 (VO2max 50), 147 (behrendt, 51) and
+  153 to 159 (46); over 8 groups from 6 papers HR falls 2.6 bpm per mL/kg/min of VO2max (r -0.86;
+  fragile, and weaker with the papers off the board); age, sex and window explain almost nothing;
+  the level conversion is the same as five other papers'. Iter 120 gives 139 to 148 for every level
+  0.5 to 1.29, so the model saturates as well as the papers disagreeing. A term with effort relative
+  to the person's own capacity, `hr_rel_gain * r/(r+0.5)`, r = act / ((VO2max-3.7)/31.7), frozen on
+  iter 120 at 64 draws on seeds 0 and 1, gain grid 0 to 30 bpm, chosen on trained exercise (30,
+  the grid's edge): training exercise 1.421/1.518 to 1.106/1.183, validation exercise 0.479/0.287
+  to 1.210/1.050, no other family moved; behrendt bouts worse at every gain; predicted HR at level
+  0.7 is 156/154/153 at VO2max 40/50/60, a fitness slope of -0.16 bpm per unit against -2.6 in the
+  data: the saturating form lifts the level instead of expressing fitness. Fails the pre-stated bar.
+  Behrendt's seated rest HR (84.2 +- 5.6, n 14; 370ed81) now gives its validation board a rest anchor.
 
 
 How far to trust the scorer (2026-11-29, free, local, trained-side items only: the 1,364 training
