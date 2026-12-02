@@ -1,0 +1,54 @@
+{
+  "paper": "bannon-2024",
+  "citation": {
+    "authors": "Bannon C, Meek C, Reimann F, Gribble F, et al.",
+    "title": "Fasting and Post Prandial Pancreatic and Enteroendocrine Hormone Levels in Obese and Non-Obese Participants",
+    "journal": "Peptides",
+    "year": 2024,
+    "doi": "10.1016/j.peptides.2024.171186",
+    "pmid": "38490484",
+    "pmcid": "PMC7617300"
+  },
+  "reported": [
+    {
+      "what": "healthy-BMI group (n=15), fasting total GLP-1 by the MSD assay, median (IQR)",
+      "location": {
+        "where": "Table 2, healthy column",
+        "quote": "Fasting GLP-1 MSD (pg/ml) | 9.5 (5.8,13.1)"
+      }
+    },
+    {
+      "what": "healthy-BMI group, 30 min fold change of total GLP-1 by the MSD assay, median (IQR)",
+      "location": {
+        "where": "Table 2, healthy column",
+        "quote": "GLP-1 Fold Change MSD | 0.8 (0.41,1.4)"
+      }
+    },
+    {
+      "what": "healthy-BMI group, fasting GIP, median (IQR)",
+      "location": {
+        "where": "Table 2, healthy column",
+        "quote": "Fasting GIP (pg/ml) | 24.7 (19.8,28.8)"
+      }
+    },
+    {
+      "what": "healthy-BMI group, fasting insulin, median (IQR)",
+      "location": {
+        "where": "Table 2, healthy column",
+        "quote": "Fasting Insulin (pg/ml) | 37.0 (25.7,52.4)"
+      }
+    },
+    {
+      "what": "healthy-BMI group, fasting glucose, median (IQR)",
+      "location": {
+        "where": "Table 2, healthy column",
+        "quote": "Fasting Glucose (mmol/L) | 5.1 (4.9,5.4)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every value of the healthy-BMI group in Table 2 (fasting and 30 min levels of GLP-1, PYY, GIP, insulin, glucagon and glucose, the fold changes, and the age and BMI) is printed as a median with an interquartile range, and the paper prints no mean and no labelled SD or SEM for any group; the group statistics sit in a supplementary PDF that is not in the full text, so there is no value the statistics can carry."
+}
