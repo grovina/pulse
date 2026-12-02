@@ -1,0 +1,899 @@
+{
+  "paper": "rezaie-2023",
+  "citation": {
+    "authors": "Rezaie P, et al.",
+    "title": "Effects of Quinine on the Glycaemic Response to, and Gastric Emptying of, a Mixed-Nutrient Drink in Females and Males",
+    "journal": "Nutrients",
+    "year": 2023,
+    "doi": "10.3390/nu15163584",
+    "pmid": "37630774",
+    "pmcid": "PMC10459881"
+  },
+  "population": {
+    "n": 26,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "13 healthy premenopausal women (age 27 +/- 2.1 y, BMI 22.3 +/- 0.5 kg/m2) and 13 healthy men (age 26 +/- 2 y, BMI 22.7 +/- 0.5 kg/m2), Methods 2.1; screened for GI disease, BMI > 25, smoking, restrained eating. Methods 2.6: 'All data are reported as means ± SEM', so the arm SDs are SEM x sqrt(13): age 7.57 y and 7.21 y, BMI 1.80 kg/m2 in both sexes. Only the control (water) days of each sex are entered."
+  },
+  "protocols": [
+    {
+      "name": "control_female",
+      "description": "Healthy females, control day: 10 mL distilled water intraduodenally at t = -31 min (arm minute 0; water is nothing to the model), 350 mL mixed-nutrient drink (Resource plus; 500 kcal, 74 g carbohydrate, 18 g protein, 15 g fat) consumed at t = -1 min (arm minute 30), samples to t = 120 min (arm minute 151), Methods 2.4 and Table 2. Arm minute = paper t + 31. Fasting from 19:00 (Methods 2.4: fast from solids and liquids after 7 p.m.), baseline sample taken after arrival at 08:15 and catheter placement (within 53 +/- 6 min), so about 09:00 (assumed; the clock time is not printed). Tracer 100 mg sodium acetate-1-13C in the drink not entered. Population: female arm, age and BMI as printed (SEM x sqrt(13) = SD).",
+      "duration_min": 152,
+      "start_hour": 9.0,
+      "prefast_hours": 14.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 74.0,
+          "fat_g": 15.0,
+          "protein_g": 18.0,
+          "form": "liquid",
+          "food": "mixed-nutrient drink (Resource plus)"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 27.0,
+          "sd": 7.57,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.3,
+          "sd": 1.8,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "control_male",
+      "description": "Healthy males, control day: 10 mL distilled water intraduodenally at t = -31 min (arm minute 0; water is nothing to the model), 350 mL mixed-nutrient drink (Resource plus; 500 kcal, 74 g carbohydrate, 18 g protein, 15 g fat) consumed at t = -1 min (arm minute 30), samples to t = 120 min (arm minute 151), Methods 2.4 and Table 2. Arm minute = paper t + 31. Fasting from 19:00 (Methods 2.4: fast from solids and liquids after 7 p.m.), baseline sample taken after arrival at 08:15 and catheter placement (within 53 +/- 6 min), so about 09:00 (assumed; the clock time is not printed). Tracer 100 mg sodium acetate-1-13C in the drink not entered. Population: male arm, age and BMI as printed (SEM x sqrt(13) = SD).",
+      "duration_min": 152,
+      "start_hour": 9.0,
+      "prefast_hours": 14.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 74.0,
+          "fat_g": 15.0,
+          "protein_g": 18.0,
+          "form": "liquid",
+          "food": "mixed-nutrient drink (Resource plus)"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 26.0,
+          "sd": 7.21,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.7,
+          "sd": 1.8,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "auc_glucose_pre_f",
+      "description": "Plasma glucose pre-drink area (t = -31 to -1 min, quinine-free control), females, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_female"
+      ],
+      "times": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "value": 130.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Female Control', row 'AUC−31 to −1 min, mmol/L × min' under 'Plasma glucose' (footnote: means ± SEMs)",
+        "quote": "AUC−31 to −1 min, mmol/L × min | 130 ± 2"
+      }
+    },
+    {
+      "id": "auc_glucose_30_f",
+      "description": "Plasma glucose early post-drink area (t = -1 to 30 min), females, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_female"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61
+      ],
+      "value": 116.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Female Control', row 'AUC−1 to 30 min, mmol/L × min' under 'Plasma glucose' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 30 min, mmol/L × min | 116 ± 3"
+      }
+    },
+    {
+      "id": "auc_glucose_120_f",
+      "description": "Plasma glucose post-drink area (t = -1 to 120 min), females, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_female"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61,
+        76,
+        91,
+        121,
+        151
+      ],
+      "value": 636.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 17.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Female Control', row 'AUC−1 to 120 min, mmol/L × min' under 'Plasma glucose' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 120 min, mmol/L × min | 636 ± 17"
+      }
+    },
+    {
+      "id": "auc_insulin_pre_f",
+      "description": "Plasma insulin pre-drink area (t = -31 to -1 min, quinine-free control), females, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_female"
+      ],
+      "times": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "value": 127.0,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 32.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Female Control', row 'AUC−31 to −1 min, mU/L × min' under 'Plasma insulin' (footnote: means ± SEMs)",
+        "quote": "AUC−31 to −1 min, mU/L × min | 127 ± 32"
+      }
+    },
+    {
+      "id": "auc_insulin_30_f",
+      "description": "Plasma insulin early post-drink area (t = -1 to 30 min), females, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_female"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61
+      ],
+      "value": 1124.0,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 231.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Female Control', row 'AUC−1 to 30 min, mU/L × min' under 'Plasma insulin' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 30 min, mU/L × min | 1124 ± 231"
+      }
+    },
+    {
+      "id": "auc_insulin_120_f",
+      "description": "Plasma insulin post-drink area (t = -1 to 120 min), females, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_female"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61,
+        76,
+        91,
+        121,
+        151
+      ],
+      "value": 6182.0,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 606.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Female Control', row 'AUC−1 to 120 min, mU/L × min' under 'Plasma insulin' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 120 min, mU/L × min | 6182 ± 606"
+      }
+    },
+    {
+      "id": "auc_gip_pre_f",
+      "description": "Plasma GIP pre-drink area (t = -31 to -1 min, quinine-free control), females, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "gip",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_female"
+      ],
+      "times": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "value": 446.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 16.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Female Control', row 'AUC−31 to −1 min, pmol/L × min' under 'Plasma GIP' (footnote: means ± SEMs)",
+        "quote": "AUC−31 to −1 min, pmol/L × min | 446 ± 16"
+      }
+    },
+    {
+      "id": "auc_gip_30_f",
+      "description": "Plasma GIP early post-drink area (t = -1 to 30 min), females, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "gip",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_female"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61
+      ],
+      "value": 1428.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 101.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Female Control', row 'AUC−1 to 30 min, pmol/L × min' under 'Plasma GIP' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 30 min, pmol/L × min | 1428 ± 101"
+      }
+    },
+    {
+      "id": "auc_gip_120_f",
+      "description": "Plasma GIP post-drink area (t = -1 to 120 min), females, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "gip",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_female"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61,
+        76,
+        91,
+        121,
+        151
+      ],
+      "value": 7672.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 431.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Female Control', row 'AUC−1 to 120 min, pmol/L × min' under 'Plasma GIP' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 120 min, pmol/L × min | 7672 ± 431"
+      }
+    },
+    {
+      "id": "auc_cck_30_f",
+      "description": "Plasma CCK early post-drink area (t = -1 to 30 min), females, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "cck",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_female"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61
+      ],
+      "value": 97.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 29.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Female Control', row 'AUC−1 to 30 min, pmol/L × min' under 'Plasma CCK' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 30 min, pmol/L × min | 97 ± 29"
+      }
+    },
+    {
+      "id": "auc_cck_120_f",
+      "description": "Plasma CCK post-drink area (t = -1 to 120 min), females, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "cck",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_female"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61,
+        76,
+        91,
+        121,
+        151
+      ],
+      "value": 365.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 55.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Female Control', row 'AUC−1 to 120 min, pmol/L × min' under 'Plasma CCK' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 120 min, pmol/L × min | 365 ± 55"
+      }
+    },
+    {
+      "id": "auc_glucose_pre_m",
+      "description": "Plasma glucose pre-drink area (t = -31 to -1 min, quinine-free control), males, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_male"
+      ],
+      "times": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "value": 136.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Male Control', row 'AUC−31 to −1 min, mmol/L × min' under 'Plasma glucose' (footnote: means ± SEMs)",
+        "quote": "AUC−31 to −1 min, mmol/L × min | 136 ± 1"
+      }
+    },
+    {
+      "id": "auc_glucose_30_m",
+      "description": "Plasma glucose early post-drink area (t = -1 to 30 min), males, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_male"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61
+      ],
+      "value": 121.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Male Control', row 'AUC−1 to 30 min, mmol/L × min' under 'Plasma glucose' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 30 min, mmol/L × min | 121 ± 2"
+      }
+    },
+    {
+      "id": "auc_glucose_120_m",
+      "description": "Plasma glucose post-drink area (t = -1 to 120 min), males, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_male"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61,
+        76,
+        91,
+        121,
+        151
+      ],
+      "value": 650.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 16.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Male Control', row 'AUC−1 to 120 min, mmol/L × min' under 'Plasma glucose' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 120 min, mmol/L × min | 650 ± 16"
+      }
+    },
+    {
+      "id": "auc_insulin_pre_m",
+      "description": "Plasma insulin pre-drink area (t = -31 to -1 min, quinine-free control), males, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_male"
+      ],
+      "times": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "value": 98.0,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 21.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Male Control', row 'AUC−31 to −1 min, mU/L × min' under 'Plasma insulin' (footnote: means ± SEMs)",
+        "quote": "AUC−31 to −1 min, mU/L × min | 98 ± 21"
+      }
+    },
+    {
+      "id": "auc_insulin_30_m",
+      "description": "Plasma insulin early post-drink area (t = -1 to 30 min), males, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_male"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61
+      ],
+      "value": 999.0,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 158.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Male Control', row 'AUC−1 to 30 min, mU/L × min' under 'Plasma insulin' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 30 min, mU/L × min | 999 ± 158"
+      }
+    },
+    {
+      "id": "auc_insulin_120_m",
+      "description": "Plasma insulin post-drink area (t = -1 to 120 min), males, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_male"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61,
+        76,
+        91,
+        121,
+        151
+      ],
+      "value": 5946.0,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1502.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Male Control', row 'AUC−1 to 120 min, mU/L × min' under 'Plasma insulin' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 120 min, mU/L × min | 5946 ± 1502"
+      }
+    },
+    {
+      "id": "auc_gip_pre_m",
+      "description": "Plasma GIP pre-drink area (t = -31 to -1 min, quinine-free control), males, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "gip",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_male"
+      ],
+      "times": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "value": 439.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 16.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Male Control', row 'AUC−31 to −1 min, pmol/L × min' under 'Plasma GIP' (footnote: means ± SEMs)",
+        "quote": "AUC−31 to −1 min, pmol/L × min | 439 ± 16"
+      }
+    },
+    {
+      "id": "auc_gip_30_m",
+      "description": "Plasma GIP early post-drink area (t = -1 to 30 min), males, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "gip",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_male"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61
+      ],
+      "value": 1497.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 102.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Male Control', row 'AUC−1 to 30 min, pmol/L × min' under 'Plasma GIP' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 30 min, pmol/L × min | 1497 ± 102"
+      }
+    },
+    {
+      "id": "auc_gip_120_m",
+      "description": "Plasma GIP post-drink area (t = -1 to 120 min), males, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "gip",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_male"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61,
+        76,
+        91,
+        121,
+        151
+      ],
+      "value": 7343.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 434.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Male Control', row 'AUC−1 to 120 min, pmol/L × min' under 'Plasma GIP' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 120 min, pmol/L × min | 7343 ± 434"
+      }
+    },
+    {
+      "id": "auc_cck_30_m",
+      "description": "Plasma CCK early post-drink area (t = -1 to 30 min), males, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "cck",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_male"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61
+      ],
+      "value": 121.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 25.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Male Control', row 'AUC−1 to 30 min, pmol/L × min' under 'Plasma CCK' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 30 min, pmol/L × min | 121 ± 25"
+      }
+    },
+    {
+      "id": "auc_cck_120_m",
+      "description": "Plasma CCK post-drink area (t = -1 to 120 min), males, control day (total area, no baseline subtracted; trapezoid over the paper's samples)",
+      "marker": "cck",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_male"
+      ],
+      "times": [
+        30,
+        41,
+        51,
+        61,
+        76,
+        91,
+        121,
+        151
+      ],
+      "value": 423.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 87.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column 'Male Control', row 'AUC−1 to 120 min, pmol/L × min' under 'Plasma CCK' (footnote: means ± SEMs)",
+        "quote": "AUC−1 to 120 min, pmol/L × min | 423 ± 87"
+      }
+    },
+    {
+      "id": "glp1_ratio_30_f",
+      "description": "Plasma total GLP-1 (radioimmunoassay, minimum detectable 3 pmol/L; total GLP-1 per Methods 2.5.1), women, control day: time-weighted mean over t = -1 to 30 min (printed AUC 483 pmol/L x min / 31 min = 15.58 pmol/L) over the same arm's pre-drink fasted mean over t = -31 to -1 min (printed AUC 450 pmol/L x min / 30 min = 15.00 pmol/L). Ratio = 15.58 / 15.00 = 1.039. The two printed SEMs propagate as se = r x sqrt((53/483)^2 + (29/450)^2) = 0.132, taken as independent (a paired design would give a smaller one). Entered as a ratio to the arm's own baseline because GLP-1 assays differ several-fold between papers; n = 12 (Table 2 footnote). Windows: arm minute = t + 31, baseline 0 to 30 (samples at 0, 10, 20, 30), response window 30 to 61, drink at arm minute 30. Total areas, no baseline subtracted. The fasting level of Table 1 (13 +/- 1 pmol/L, a single sample at t = -31) is not used: it is a different quantity from this pre-drink mean.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "control_female"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 62
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 1.039,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.132,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, column 'Female Control', rows 'AUC−31 to −1 min' and 'AUC−1 to 30 min, pmol/L × min' under 'Plasma GLP-1' (footnote: means ± SEMs; n = 12 for GLP-1)",
+        "quote": "AUC−31 to −1 min, pmol/L × min | 450 ± 29 ; AUC−1 to 30 min, pmol/L × min | 483 ± 53"
+      }
+    },
+    {
+      "id": "glp1_ratio_120_f",
+      "description": "Plasma total GLP-1 (radioimmunoassay, minimum detectable 3 pmol/L; total GLP-1 per Methods 2.5.1), women, control day: time-weighted mean over t = -1 to 120 min (printed AUC 2684 pmol/L x min / 121 min = 22.18 pmol/L) over the same arm's pre-drink fasted mean over t = -31 to -1 min (printed AUC 450 pmol/L x min / 30 min = 15.00 pmol/L). Ratio = 22.18 / 15.00 = 1.479. The two printed SEMs propagate as se = r x sqrt((192/2684)^2 + (29/450)^2) = 0.142, taken as independent (a paired design would give a smaller one). Entered as a ratio to the arm's own baseline because GLP-1 assays differ several-fold between papers; n = 12 (Table 2 footnote). Windows: arm minute = t + 31, baseline 0 to 30 (samples at 0, 10, 20, 30), response window 30 to 151, drink at arm minute 30. Total areas, no baseline subtracted. The fasting level of Table 1 (13 +/- 1 pmol/L, a single sample at t = -31) is not used: it is a different quantity from this pre-drink mean.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "control_female"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 152
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 1.479,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.142,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, column 'Female Control', rows 'AUC−31 to −1 min' and 'AUC−1 to 120 min, pmol/L × min' under 'Plasma GLP-1' (footnote: means ± SEMs; n = 12 for GLP-1)",
+        "quote": "AUC−31 to −1 min, pmol/L × min | 450 ± 29 ; AUC−1 to 120 min, pmol/L × min | 2684 ± 192"
+      }
+    },
+    {
+      "id": "glp1_ratio_30_m",
+      "description": "Plasma total GLP-1 (radioimmunoassay, minimum detectable 3 pmol/L; total GLP-1 per Methods 2.5.1), men, control day: time-weighted mean over t = -1 to 30 min (printed AUC 611 pmol/L x min / 31 min = 19.71 pmol/L) over the same arm's pre-drink fasted mean over t = -31 to -1 min (printed AUC 514 pmol/L x min / 30 min = 17.13 pmol/L). Ratio = 19.71 / 17.13 = 1.15. The two printed SEMs propagate as se = r x sqrt((54/611)^2 + (30/514)^2) = 0.122, taken as independent (a paired design would give a smaller one). Entered as a ratio to the arm's own baseline because GLP-1 assays differ several-fold between papers; n = 12 (Table 2 footnote). Windows: arm minute = t + 31, baseline 0 to 30 (samples at 0, 10, 20, 30), response window 30 to 61, drink at arm minute 30. Total areas, no baseline subtracted. The fasting level of Table 1 (22 +/- 2 pmol/L, a single sample at t = -31) is not used: it is a different quantity from this pre-drink mean.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "control_male"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 62
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 1.15,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.122,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, column 'Male Control', rows 'AUC−31 to −1 min' and 'AUC−1 to 30 min, pmol/L × min' under 'Plasma GLP-1' (footnote: means ± SEMs; n = 12 for GLP-1)",
+        "quote": "AUC−31 to −1 min, pmol/L × min | 514 ± 30 ; AUC−1 to 30 min, pmol/L × min | 611 ± 54"
+      }
+    },
+    {
+      "id": "glp1_ratio_120_m",
+      "description": "Plasma total GLP-1 (radioimmunoassay, minimum detectable 3 pmol/L; total GLP-1 per Methods 2.5.1), men, control day: time-weighted mean over t = -1 to 120 min (printed AUC 2985 pmol/L x min / 121 min = 24.67 pmol/L) over the same arm's pre-drink fasted mean over t = -31 to -1 min (printed AUC 514 pmol/L x min / 30 min = 17.13 pmol/L). Ratio = 24.67 / 17.13 = 1.44. The two printed SEMs propagate as se = r x sqrt((196/2985)^2 + (30/514)^2) = 0.126, taken as independent (a paired design would give a smaller one). Entered as a ratio to the arm's own baseline because GLP-1 assays differ several-fold between papers; n = 12 (Table 2 footnote). Windows: arm minute = t + 31, baseline 0 to 30 (samples at 0, 10, 20, 30), response window 30 to 151, drink at arm minute 30. Total areas, no baseline subtracted. The fasting level of Table 1 (22 +/- 2 pmol/L, a single sample at t = -31) is not used: it is a different quantity from this pre-drink mean.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "control_male"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 152
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 1.44,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.126,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, column 'Male Control', rows 'AUC−31 to −1 min' and 'AUC−1 to 120 min, pmol/L × min' under 'Plasma GLP-1' (footnote: means ± SEMs; n = 12 for GLP-1)",
+        "quote": "AUC−31 to −1 min, pmol/L × min | 514 ± 30 ; AUC−1 to 120 min, pmol/L × min | 2985 ± 196"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "fasting (baseline, t = -31 min) plasma glucose, insulin, GIP and CCK, control arms (Table 1: single sample at the arm start, drawn after catheter placement at a clock time the paper does not print; no run-in with printed sample times precedes it)",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "plasma CCK AUC -31 to -1 min, control arms (Table 2): the gate found the model's prediction does not move with its parameters over a fasted pre-drink period",
+      "missing": {
+        "kind": "marker",
+        "name": "cck_fasted_response"
+      }
+    },
+    {
+      "what": "all QHCl-300 and QHCl-600 values, Tables 1-3 and Figures 2-5: intraduodenal quinine is a drug the model has no input for",
+      "missing": {
+        "kind": "input",
+        "name": "drug"
+      }
+    },
+    {
+      "what": "plasma C-peptide and C-peptide/glucose ratio, fasting (Table 1) and AUCs (Table 2), control arms",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "plasma GLP-1 fasting level, control arms (Table 1: 13 ± 1 pmol/L women, 22 ± 2 pmol/L men, n = 12): a lone level, assay dependent; the ratios of Table 2 areas are entered instead",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "gastric emptying by 13C-acetate breath test, AUC -1 to 30 and -1 to 120 min, control arms (Table 2, Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "gastric_emptying_breath_test"
+      }
+    },
+    {
+      "what": "early insulin secretory response, insulin sensitivity (1/fasting insulin) and oral disposition index, control arms (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "minute-by-minute plasma curves of glucose, C-peptide, insulin, GLP-1, GIP and CCK, control arms (Figure 2): figure only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "peak plasma glucose, time to peak and glucose at t = 30 min after the drink, control arms (Figure 3): figure only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}
