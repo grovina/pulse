@@ -1,0 +1,243 @@
+{
+  "paper": "vaniterson-2017",
+  "citation": {
+    "authors": "Van Iterson EH, Snyder EM, Johnson BD",
+    "title": "Alveolar air and oxidative metabolic demand during exercise in healthy adults: the role of single-nucleotide polymorphisms of the beta2AR gene",
+    "journal": "Physiological Reports",
+    "year": 2017,
+    "doi": "10.14814/phy2.13476",
+    "pmid": "29061864",
+    "pmcid": "PMC5661237"
+  },
+  "population": {
+    "n": 31,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 29.0,
+      "sd": 6.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.0,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "The Gly16Gly group of the codon-16 ADRB2 genotypes only (Table 1, column Gly16Gly, N = 31; Methods, Participants: 'We studied 16, 31, and 17 healthy adults who were homozygous for Arg (Arg16Arg), homozygous for Gly (Gly16Gly), or heterozygous for Arg and Gly (Arg16Gly), respectively'). The paper's reference genotype: the Introduction sets the Arg16Arg group against 'the homozygous glycine (Gly16Gly)' group, and it is the largest group. Healthy: 'no participant in this study was diagnosed with a cardiovascular, cardiopulmonary, or neuromuscular disease' (Methods, Participants, medical records); nonsmokers, not on prescribed medications. Sex: '% male 52' (Table 1), so mixed. Age '29 ± 6' and BMI '25 ± 4' (Table 1, Gly16Gly column; mean ± SD per Statistical analyses; the brackets are 95% CL, not a range, so min and max are null). No VO2max in mL/kg/min is printed (Table 1 gives V̇O2 in L/(min·m2) and as % predicted only), so vo2max is left out."
+  },
+  "protocols": [
+    {
+      "name": "submaximal_cycling_40_75",
+      "description": "Study visit 3, cycle ergometer, Gly16Gly group. Methods, Exercise testing: 'Following an initial rest period of 3 min, participants transitioned to exercise at 40% of peak workload for 9 consecutive min immediately transitioning thereafter to a workload equivalent of 75% of peak workload for 9 more min'; pedal cadence 60 to 65 rpm. Arm minutes 0 to 2: the 3 min rest (its posture is not printed, so no finding is taken from it). Minutes 3 to 11: the 40% block at the printed Gly16Gly 'Low, W' of 84 (Table 1, 'Submaximal exercise workload', '84 ± 28 (73, 94)'); level = 84 / 186 = 0.4516 (watts / 186, the cycle-ergometer scale). Minutes 12 to 20: the 75% block at the printed 'Moderate, W' of 169 ('169 ± 60 (145, 192)'); level = 169 / 186 = 0.9086. Duration 21 min (last minute 20). The printed low watts are 0.375 of the printed Gly16Gly peak mean of 224 W (Table 1), not 0.40; the printed watts are used. Food: 'Participants were studied in the postabsorptive state and absence of caffeine ingestion'; no hours and no meal are stated, so the fed state is unknown: norm_center start, no meal. Clock hour not printed: 8.0 assumed.",
+      "duration_min": 21,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 3,
+            "to_min": 12,
+            "level": 0.4516
+          },
+          {
+            "from_min": 12,
+            "to_min": 21,
+            "level": 0.9086
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "bout_40_breathing_frequency",
+      "description": "Breathing frequency at the 40% block, Gly16Gly group, mean and SD over the final 30 s of the 9-min block (Methods, Statistical analyses: steady-state values 'taken from the final 30 s of the low (40%) and moderate (75%) intensity exercise periods'), read as arm minutes 11 to 12 (the block is minutes 3 to 11). SD, n = 31.",
+      "marker": "rr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "submaximal_cycling_40_75"
+      ],
+      "window": {
+        "start_min": 11,
+        "end_min": 12
+      },
+      "value": 25,
+      "unit": "breaths/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 2, 'Low intensity exercise' block, row 'f B, breaths/min', column Gly16Gly",
+        "quote": "f B, breaths/min | 26 ± 6 (23, 29) | 26 ± 5 (23, 29) | 25 ± 5 (23, 27)"
+      }
+    },
+    {
+      "id": "bout_75_breathing_frequency",
+      "description": "Breathing frequency at the 75% block, Gly16Gly group, mean and SD over the final 30 s of the 9-min block (Methods, Statistical analyses: final 30 s of the moderate intensity period), read as arm minutes 20 to 21 (the block is minutes 12 to 20). SD, n = 31.",
+      "marker": "rr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "submaximal_cycling_40_75"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 21
+      },
+      "value": 37,
+      "unit": "breaths/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 2, 'Moderate intensity exercise' block, row 'f B, breaths/min', column Gly16Gly",
+        "quote": "f B, breaths/min | 40 ± 7 (36, 44) | 38 ± 6 (34, 41) | 37 ± 8 (34, 41)"
+      }
+    },
+    {
+      "id": "bout_40_energy_expenditure",
+      "description": "Energy expenditure at the 40% block, Gly16Gly group, mean and SD. Methods, Metabolic computations: EE is computed (Brouwer) from the steady-state V̇O2 and V̇CO2 of the final 30 s, so it is read as the same window, arm minutes 11 to 12. kcal/min as printed. SD, n = 31.",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "submaximal_cycling_40_75"
+      ],
+      "window": {
+        "start_min": 11,
+        "end_min": 12
+      },
+      "value": 6.4,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.6,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, 'Submaximal exercise workload and energy expended' block, row 'EE, kcal/min' (low), column Gly16Gly",
+        "quote": "EE, kcal/min | 5.7 ± 1.7 (4.9, 6.6) | 6.5 ± 1.4 (5.8, 7.2) | 6.4 ± 1.6 (5.8, 7.1)"
+      }
+    },
+    {
+      "id": "bout_75_energy_expenditure",
+      "description": "Energy expenditure at the 75% block, Gly16Gly group, mean and SD. Methods, Metabolic computations: EE from the steady-state V̇O2 and V̇CO2 of the final 30 s, so read as arm minutes 20 to 21. kcal/min as printed. The Gly16Gly cell carries Table 1 footnote a (P < 0.05, Arg16Arg versus Gly16Gly); that comparison is not entered. SD, n = 31.",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "submaximal_cycling_40_75"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 21
+      },
+      "value": 13.7,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.7,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, 'Submaximal exercise workload and energy expended' block, row 'EE, kcal/min' (moderate), column Gly16Gly",
+        "quote": "EE, kcal/min | 11.0 ± 3.5 (9.1, 12.8) | 13.0 ± 3.2 (11.3, 14.7) | 13.7 ± 4.7 (11.8, 15.5)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Arg16Arg (n = 16) and Arg16Gly (n = 17) groups: every value of Table 1 and Table 2 split by codon-16 genotype (their breathing frequency, EE and gas-exchange rows); the model is told only sex, age, BMI and VO2max of a group, so the genotypes cannot be three arms, and the paper prints no pooled column (Tables 1 and 2 have the three genotype columns only); the Gly16Gly group, the paper's comparator for Arg16Arg and the largest, is entered alone",
+      "missing": {
+        "kind": "population",
+        "name": "genotype_group"
+      }
+    },
+    {
+      "what": "Gly16Gly breathing frequency at rest, 14 ± 3 (13, 15) (Table 2, 'Rest' block): the paper gives no posture for the 3 min rest of visit 3 ('Following an initial rest period of 3 min'; the 'upright seated position' of the Methods is the spirometry, and 'upright cycle ergometry' is worded for the CPET of the other visits), and 'the 30 sec averaged periods ... at rest' do not say which 30 s of the 3 min they are, so no seated or supine rest arm and window can be written",
+      "missing": {
+        "kind": "input",
+        "name": "posture"
+      }
+    },
+    {
+      "what": "peak of the incremental CPET, all groups (Table 1, 'Peak exercise' block: f B, HR, V̇O2, V̇E, RER, RPE, workload): a maximal test",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_to_exhaustion_ramp"
+      }
+    },
+    {
+      "what": "Gly16Gly minute ventilation, V̇E, rest, 40% and 75% (Table 2: 10 ± 4, 37 ± 8, 87 ± 27 L/min)",
+      "missing": {
+        "kind": "marker",
+        "name": "minute_ventilation"
+      }
+    },
+    {
+      "what": "Gly16Gly tidal volume, V T, rest, 40% and 75% (Table 2: 0.72 ± 0.39, 1.60 ± 0.49, 2.38 ± 0.75 L)",
+      "missing": {
+        "kind": "marker",
+        "name": "tidal_volume"
+      }
+    },
+    {
+      "what": "Gly16Gly alveolar volume V A and V A/FVC, rest, 40% and 75% (Table 2: V A 0.42 ± 0.20, 1.28 ± 0.46, 1.93 ± 0.65 L; V A/FVC 8.4 ± 3.2, 25.3 ± 6.0, 38.0 ± 7.7 %)",
+      "missing": {
+        "kind": "marker",
+        "name": "alveolar_ventilation"
+      }
+    },
+    {
+      "what": "Gly16Gly alveolar and arterial gas tensions, PAO2, PaO2, PACO2, PaCO2 and PA-aO2, rest, 40% and 75% (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "arterial_blood_gases"
+      }
+    },
+    {
+      "what": "Gly16Gly arterial oxygen content CaO2, rest, 40% and 75% (Table 2: 19.4 ± 1.9, 20.2 ± 1.8, 20.7 ± 1.9 mL/dL)",
+      "missing": {
+        "kind": "marker",
+        "name": "arterial_oxygen_content"
+      }
+    },
+    {
+      "what": "Gly16Gly arterial oxygen saturation SaO2 at rest, 40% and 75% (Table 2: 98 ± 1, 97 ± 1, 97 ± 1 %): Hb oxygen saturation of the heparinized radial-artery samples (Methods), not a pulse-oximeter SpO2; the corpus puts SaO2 with the arterial gases (vinetti-2023)",
+      "missing": {
+        "kind": "marker",
+        "name": "arterial_blood_gases"
+      }
+    },
+    {
+      "what": "resting spirometry, Gly16Gly (Table 1: FVC 5.0 ± 1.1 L, FEV1 4.2 ± 0.9 L, MVV 166 ± 37 L/min, from visit 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "spirometry"
+      }
+    },
+    {
+      "what": "submaximal V̇O2 and V̇CO2 at 40% and 75%, the V̇A, V̇A/V̇E, V̇A/MVV, V D/V T and PA-aO2/V̇O2 series, and the economy EC and net economy ECNET (Figures 1 to 3, Results paragraphs on each; no numbers in the tables): figure only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "economy EC and net economy ECNET, derived from workload and V̇O2 (Methods, Metabolic computations; Figure 2C and 2D): a derived index",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    }
+  ]
+}
