@@ -265,6 +265,19 @@
         "2026-12-02"
       ],
       "hits": 98
+    },
+    {
+      "name": "heart rate at a stated minute or window in fitter vs less fit healthy adults at the same stated effort, with VO2max per group (wider second pass)",
+      "status": "active",
+      "why": "Second, wider pass at topic 22 (pulse's exercise heart-rate error depends on fitness, r -0.86 over 8 groups from 6 papers; capacity-based terms failed frozen tests for lack of fit-versus-unfit data at one effort level). Needs healthy adults, a fitter and a less fit group (trained vs untrained, athletes vs sedentary, young vs older active, or sex pairs with VO2max per group) at the same stated watts, speed or %VO2max, HR printed as a mean at a stated minute or window (last minute of a stage, steady state at minute N, average of minutes a-b), n and SD or SEM, each group's VO2max or an index with a conversion. Not patients, children, elderly-only, maximal or incremental only, intermittent or sprint, figure-only, medians only, supplement, altitude or heat arms. Fourteen query variants (counts in 'queries'); union 961 PMC hits, 96 already in the corpus or an earlier screen, 865 screened by title and abstract plus a full-text scan for fitness-group and HR-window wording, about 60 read in more detail. Nearly all have one fitness group, are max tests, supplement/hypoxia/heat trials, or patients or youth. Queued: sotiridis-2020 (10 more fit vs 10 less fit men, VO2peak 58 vs 42, 30 min at 40% of Wpeak, HR over the last 5 min, pre-training normoxic column only), disalvo-2026 (21 men vs 21 women, untrained, 40 and 80 W, last 30 s of 5-min stages), olsson-2024 (10 vs 10, 100 W, 1-min steady-state HR; weak sex-only contrast). Dropped after a full-text look: 6794243, 6342897, 11689121.",
+      "query": "(\"submaximal\"[Title/Abstract] AND \"heart rate\"[Title/Abstract] AND (\"trained\"[Title/Abstract] OR \"athletes\"[Title/Abstract]) AND (\"sedentary\"[Title/Abstract] OR \"untrained\"[Title/Abstract] OR \"controls\"[Title/Abstract])) AND humans[MeSH Terms] AND \"open access\"[filter]",
+      "queries": "Hits (all with humans and open access filters): q1 suggested query 2; q2 same absolute/relative/identical workload AND fitness 1; q3 submaximal exercise AND CRF/VO2max AND young/middle-aged AND healthy 0; q4 last minute/each stage/multistage AND VO2max AND trained/fit AND healthy 0; q5 absolute/same workload terms AND training/fitness 13; q6 sex/age AND submaximal/steady state AND VO2max AND ergometer AND healthy 6; q7 HR AND VO2max terms AND stage terms AND trained/fitness terms 86; q8 submaximal AND HR AND VO2 73; q9 HR AND trained/untrained AND VO2 AND ergometer 67; a same/absolute AND workload AND trained/sedentary 89; b HR AND VO2max AND trained/active AND steady state AND men/women 20; c last minute/final minute AND trained/untrained 11; d fit/unfit or trained/untrained pairs AND HR 19; e endurance-trained AND sedentary AND HR AND VO2 3; f full-text same absolute workload AND fit/unfit 77; g full-text last minute of each stage AND trained/untrained AND VO2max 127; h full-text endurance-trained AND untrained AND steady state AND minute phrases 48; i full-text trained AND untrained AND submaximal AND same workload 59; j less fit/more fit/high/low fitness AND HR 24; k fitness level/status AND HR AND submaximal AND VO2max 268; l men and women/sex AND submaximal AND HR AND VO2max AND last minute/steady state 177; m young AND older active AND same workload 71; n training pre/post AND same absolute workload AND untrained AND VO2max 116.",
+      "screened": 865,
+      "queued": 3,
+      "batches": [
+        "2026-12-03"
+      ],
+      "hits": 961
     }
   ]
 }
