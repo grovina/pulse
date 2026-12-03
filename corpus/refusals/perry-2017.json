@@ -1,0 +1,33 @@
+{
+  "paper": "perry-2017",
+  "citation": {
+    "authors": "Perry RJ, Peng L, Cline GW, Butrico GM, Wang Y, Zhang X-M, Rothman DL, Petersen KF, Shulman GI",
+    "title": "Non-invasive assessment of hepatic mitochondrial metabolism by positional isotopomer NMR tracer analysis (PINTA)",
+    "journal": "Nature Communications",
+    "year": 2017,
+    "doi": "10.1038/s41467-017-01143-w",
+    "pmid": "28986525",
+    "pmcid": "PMC5630596"
+  },
+  "reported": [
+    {
+      "what": "VPC/VEGP ratio in the three healthy men after a 12 h overnight fast, measured by PINTA on plasma during the [3-13C]lactate infusion (ratio, 0.50 with +/- 0.02; the sentence does not name the uncertainty, and the Fig. 3 legend's SEM is for the VPC/VCS figure)",
+      "location": {
+        "where": "Results, 'Plasma can be used for PINTA analysis', paragraph 1",
+        "quote": "The VPC/VEGP ratio was 0.50 ± 0.02"
+      }
+    },
+    {
+      "what": "VPC/VCS ratio in the same three men from the [3-13C]lactate and [1-13C]acetate infusions (a range, no uncertainty; VPC/VCS is not a series the model has)",
+      "location": {
+        "where": "Results, 'Plasma can be used for PINTA analysis', paragraph 1",
+        "quote": "with VPC/VCS ~ 1.5–1.9 using both methods"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "lactate_infusion"
+  },
+  "detail": "Both human values are steady-state tracer ratios measured during a [3-13C]lactate infusion (36.1 umol/kg/min, Methods 'Human studies') or an acetate infusion (13 umol/kg/min), a gluconeogenic substrate load the protocol cannot express (no lactate or substrate infusion input; 'lactate_infusion' is a new name), so they are not a value of the 12 h fasted state. The paper prints no human fasting glucose, insulin or endogenous glucose production in the text or in any table (Tables 1-5 are rat data or equations), and its rat studies are not the model's population. The README gives no rule turning a flux ratio VPC/VEGP into the marker gng_fraction, and the paper's own Methods call its PC flux a maximum estimate. The 0.50 +/- 0.02 sentence does not name its uncertainty; the Fig. 3 legend's SEM (n = 3) belongs to the VPC/VCS figure."
+}
