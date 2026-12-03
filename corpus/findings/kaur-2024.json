@@ -1,0 +1,180 @@
+{
+  "paper": "kaur-2024",
+  "citation": {
+    "authors": "Kaur J, Manokaran L, Thynne M, Subhan MMF",
+    "title": "The effect of breathing hypoxic gas (15% FIO2) on physiological and behavioral outcomes during simulated driving in healthy subjects",
+    "journal": "Physiological Reports",
+    "year": 2024,
+    "doi": "10.14814/phy2.15963",
+    "pmid": "38439737",
+    "pmcid": "PMC10912923"
+  },
+  "population": {
+    "n": 52,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.1,
+      "sd": 4.3,
+      "min": 18.0,
+      "max": 40.0
+    },
+    "bmi": {
+      "mean": 25.5,
+      "sd": 5.6,
+      "min": 18.7,
+      "max": 41.9
+    },
+    "status": "healthy",
+    "description": "Fifty-two healthy subjects (Participants: 'healthy subjects aged 18-70 years'; cardiorespiratory or chronic disease excluded by questionnaire); 24 female and 28 male (Results, paragraph 1). Age, BMI and their ranges from Table 1 (Mean (SD), Range, n = 52). The enrolment age range 18-70 is a criterion, so it is not used as min and max."
+  },
+  "protocols": [
+    {
+      "name": "lab_visit_baseline",
+      "description": "Vital signs taken at the start of the lab visit, before the driving session (Table 1; Methods, Experimental protocol: after the health questionnaire, height and weight, 'blood pressure, heart rate, and SpO2 measured (Welch Allyn Vital Signs Monitor)', then the electrodes and the driving). Time of day, food before the visit, and posture and rest before the measurement are not printed (the table labels only the heart rate row 'Resting'), so the arm starts from typical values (norm_center) with no meal, with no activity; it is a 16-min arm with the value at minutes 15 to 16 (arm length and clock hour assumed). The Table 1 median (IQR) column duplicates these rows and is not entered.",
+      "duration_min": 16,
+      "start_hour": 8.0,
+      "init": "norm_center",
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "init",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "rest_hr_table1",
+      "description": "Heart rate of the 52 healthy subjects at the lab visit before the driving session (Table 1 row 'Resting heart rate', Mean (SD) column; time and posture not stated)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lab_visit_baseline"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 16
+      },
+      "value": 77.9,
+      "unit": "beats min-1",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.2,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, 'Resting heart rate' row, Mean (SD) column",
+        "quote": "Resting heart rate (beats min−1) | 77.9 (11.2)"
+      }
+    },
+    {
+      "id": "rest_sbp_table1",
+      "description": "Systolic blood pressure of the 52 healthy subjects at the lab visit before the driving session (Table 1, Mean (SD) column; the row is not labelled resting; time and posture not stated)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lab_visit_baseline"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 16
+      },
+      "value": 121.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.2,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, 'SBP (mmHg)' row, Mean (SD) column",
+        "quote": "SBP (mmHg) | 121.9 (12.2)"
+      }
+    },
+    {
+      "id": "rest_dbp_table1",
+      "description": "Diastolic blood pressure of the 52 healthy subjects at the lab visit before the driving session (Table 1, Mean (SD) column; the row is not labelled resting; time and posture not stated)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lab_visit_baseline"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 16
+      },
+      "value": 73.8,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.6,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, 'DBP (mmHg)' row, Mean (SD) column",
+        "quote": "DBP (mmHg) | 73.8 (10.6)"
+      }
+    },
+    {
+      "id": "rest_spo2_table1",
+      "description": "Peripheral oxygen saturation of the 52 healthy subjects at the lab visit before the driving session (Table 1, Mean (SD) column; time and posture not stated)",
+      "marker": "spo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lab_visit_baseline"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 16
+      },
+      "value": 98.6,
+      "unit": "%",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.1,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, 'SpO2 (%)' row, Mean (SD) column",
+        "quote": "SpO2 (%) | 98.6 (1.1)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "breathing rate during the three 20-min seated driving sessions (Table 3: room air 19.5 (3.8), medical air 18.8 (3.5); Table 4 by order; Table 5 first 10 min of practice and room air): a mask arm, since 'The mask was worn by subjects throughout the three different gas interventions' (room air and medical air included, through a 40% Venturi gas mask), with chest plethysmograph and ECG leads on; the driving task's oxygen uptake is also not printed, so no activity level can be given",
+      "missing": {
+        "kind": "input",
+        "name": "face_mask"
+      }
+    },
+    {
+      "what": "heart rate and SpO2 (absolute and delta) during the driving sessions (Tables 3 to 5): same reason, masked sessions of a driving task with no printed intensity",
+      "missing": {
+        "kind": "input",
+        "name": "face_mask"
+      }
+    },
+    {
+      "what": "heart rate variability during the driving sessions (SDRR, SD1, SD2, LFnu, HFnu, LF/HF and normalised indices; Tables 3 to 5): same reason, masked sessions of a driving task with no printed intensity",
+      "missing": {
+        "kind": "input",
+        "name": "face_mask"
+      }
+    },
+    {
+      "what": "every value of the hypoxic gas arm (15% FIO2, 100% nitrogen through a Venturi mask; Methods, Simulated driving protocol; hypoxia column of Tables 3 and 4): the model has no hypoxia input",
+      "missing": {
+        "kind": "input",
+        "name": "hypoxia"
+      }
+    },
+    {
+      "what": "driving behaviour score (Table 2, Figure 2; 13 observer-scored positive or negative parameters) and its regression on breathing rate and other variables (Results, Regression analysis; Figure 3): a task-performance score the model has no marker for",
+      "missing": {
+        "kind": "marker",
+        "name": "cognitive_performance"
+      }
+    }
+  ]
+}
