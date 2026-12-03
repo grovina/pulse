@@ -1,0 +1,265 @@
+{
+  "paper": "cagigas-2025",
+  "citation": {
+    "authors": "Lastra Cagigas M, Santiappillai NT, Commissati S, et al.",
+    "title": "The metabolic transition between fasting and feeding alters aging-associated metabolites, lowers BCAAs, and stimulates FGF21 production in humans",
+    "journal": "Aging Cell",
+    "year": 2025,
+    "doi": "10.1111/acel.70270",
+    "pmid": "41117265",
+    "pmcid": "PMC12686557"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 52.2,
+      "sd": 11.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 28.8,
+      "sd": 6.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty volunteers at a medically supervised water-only fasting clinic (11 women, 9 men), mean age 52.2 +/- 11.8 y and BMI 28.8 +/- 6.4 kg/m2 as printed (Results; Table 1; BMI groups: 4 below 25, 10 at 25-30 or hyperglycaemic, 6 above 30). Not screened as healthy: Table 1 spans normoweight to obese volunteers and a group defined as overweight and/or hyperglycaemic (BMI 25-30 or glucose above 100 mg/dL); the exclusions (history of chronic disease, medication interfering with fasting) are in the Methods, and the medication list is not printed. Same 20 volunteers as commissati-2025 (Mol Metab), whose baseline glucose, BHB, SBP and DBP are entered there, not here; insulin and leptin are not entered there."
+  },
+  "protocols": [
+    {
+      "name": "baseline_overnight",
+      "description": "Baseline blood after an overnight fast (Methods, Blood Analyses: 'Venous blood samples were collected from all participants following an overnight fast'); the clock hour of the draw is not printed, so start 08:00 is assumed (a morning); the length of the overnight fast is not printed, so prefast_hours 10 is the overnight convention; no duration is printed, so a 30 min arm read at minutes 29-30. Default init. What the volunteers ate before the draw is not printed: the Methods say that 'in the 2 days preceding the fast' they ate only fresh raw fruit and steamed vegetables, but do not say whether the baseline draw came before or after those 2 days, so the arm gives no prior diet. Full cohort (n = 20).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "baseline_overnight_obese",
+      "description": "Baseline blood after an overnight fast (Methods, Blood Analyses: 'Venous blood samples were collected from all participants following an overnight fast'); the clock hour of the draw is not printed, so start 08:00 is assumed (a morning); the length of the overnight fast is not printed, so prefast_hours 10 is the overnight convention; no duration is printed, so a 30 min arm read at minutes 29-30. Default init. What the volunteers ate before the draw is not printed: the Methods say that 'in the 2 days preceding the fast' they ate only fresh raw fruit and steamed vegetables, but do not say whether the baseline draw came before or after those 2 days, so the arm gives no prior diet. The obese subgroup (BMI > 30 by the paper's definition; n = 6, 5 of them women): age 58.7 +/- 3.1 y and BMI 36.4 +/- 6.5 kg/m2 from Table 1, column Obesity.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 58.7,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 36.4,
+          "sd": 6.5,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_leptin",
+      "description": "Leptin at baseline after an overnight fast, full cohort, arithmetic mean (SD), n=20 (serum or plasma: the paper does not say which matrix its ELISA read; Table 1 prints ug/L, the Results text 52.72 ng/mL, the same unit)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_overnight"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 52.7,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 59.9,
+        "n": 20
+      },
+      "unusual_value_ok": "the paper prints leptin 52.7 (SD 59.9) ug/L as the cohort mean in Table 1 and 52.72 ng/mL in the Results text; above the marker's usual range because 6 of the 20 are obese (123.4 in Table 1) and the distribution is skewed (SD above the mean; 8 outlying points in Figure 2G); entered as the printed arithmetic mean",
+      "location": {
+        "where": "Table 1, row Leptin, columns Full cohort Mean and SD",
+        "quote": "Leptin (μg/L) | 52.7 | 59.9"
+      }
+    },
+    {
+      "id": "baseline_insulin",
+      "description": "Insulin at baseline after an overnight fast, full cohort, mean (SD), n=20 (serum or plasma not stated)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_overnight"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 7.6,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.5,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row Insulin, columns Full cohort Mean and SD",
+        "quote": "Insulin (μU/mL) | 7.6 | 6.5"
+      }
+    },
+    {
+      "id": "baseline_leptin_obese",
+      "description": "Leptin at baseline after an overnight fast, obese subgroup (BMI > 30), arithmetic mean (SD), n=6 (serum or plasma not stated)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_overnight_obese"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 123.4,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 65.2,
+        "n": 6
+      },
+      "unusual_value_ok": "the paper prints leptin 123.4 (SD 65.2) ug/L for the obese subgroup (n = 6, mean BMI 36.4, 5 women) in Table 1; above the marker's usual range and entered as printed",
+      "location": {
+        "where": "Table 1, row Leptin, columns Obesity Mean and SD",
+        "quote": "Leptin (μg/L) | 52.7 | 59.9 | 22.0 | 18.4 | 22.6 | 14.2 | 123.4 | 65.2"
+      }
+    },
+    {
+      "id": "baseline_insulin_obese",
+      "description": "Insulin at baseline after an overnight fast, obese subgroup (BMI > 30), mean (SD), n=6 (serum or plasma not stated)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_overnight_obese"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 14.7,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.5,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, row Insulin, columns Obesity Mean and SD",
+        "quote": "Insulin (μU/mL) | 7.6 | 6.5 | 5.4 | 2.3 | 4.26 | 2.39 | 14.7 | 7.5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "baseline glucose, full cohort 85.7 +/- 10.4 mg/dL (Table 1; Results): the same baseline sample of the same volunteers as commissati-2025 baseline_glucose, entered there; the obese subgroup's 91.2 +/- 8.0 mg/dL (n = 6, Table 1) is a subset of that sample and is not entered in either paper",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    },
+    {
+      "what": "baseline systolic and diastolic blood pressure, 123.9 +/- 10.2 and 72.1 +/- 8.7 mmHg (Table 1): the same numbers as commissati-2025 baseline_sbp and baseline_dbp, entered there",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    },
+    {
+      "what": "baseline beta-hydroxybutyrate 0.6 +/- 0.9 mmol/L (Results, paragraph 1): the same number as commissati-2025 baseline_bhb, entered there",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    },
+    {
+      "what": "baseline leptin and insulin of the overweight and/or hyperglycaemic group (n=10; BMI 25-30 or fasting glucose above 100 mg/dL, Table 1): chosen partly by fasting glucose, so sex, age and BMI do not describe it",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "baseline leptin 22.0 +/- 18.4 ug/L and insulin 5.4 +/- 2.3 uU/mL of the group the paper calls Healthy (n=4; BMI < 25 and glucose < 100 mg/dL; age 41.5 +/- 11.0 y, BMI 23.0 +/- 1.1; Table 1 columns Healthy Mean and SD): the paper's own healthy group, a possible own arm, not entered here",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "end-of-fast leptin 52.72 to 32.61 ng/mL (Results 2.2, adj p = 0.0833; the text prints neither an SD nor an n for them), with the end-of-fast glucose; each volunteer's end-of-fast sample comes after a different fast length (9.8 +/- 3.1 days) and, for the six who moved to juice or broth, from a sample drawn before the switch or at week 1",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "end-of-fast and end-of-refeeding insulin and leptin curves, with glucose (Figures 2F, 2G, 4A: three timepoints per person, no values printed)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "end-of-refeeding values of the same markers (Figures 2F, 2G, 4A; the text prints only FGF21): the refeeding diet (5.3 +/- 2.4 days in one place and 5.3 +/- 2.1 in another; juice on day 1, then whole plant foods without added sugar, oil or salt) has no grams or energy printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "free T3 at baseline 3.3 +/- 0.3 pg/mL (Table 1; Results 2.2: 3.292 to 2.051 pg/mL)",
+      "missing": {
+        "kind": "marker",
+        "name": "free_t3"
+      }
+    },
+    {
+      "what": "FGF21 at baseline 243.2 +/- 193.0 (Table 1; unit printed as mg/mL in the table and pg/mL in the text), and at the end of refeeding 1176 pg/mL (Results 2.4)",
+      "missing": {
+        "kind": "marker",
+        "name": "fgf21"
+      }
+    },
+    {
+      "what": "adiponectin at baseline 5643.4 +/- 3199.3 ng/mL (Table 1; obese subgroup 4475.7 +/- 2099.1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "triglycerides at baseline 102.8 +/- 46.2 mg/dL (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "triacylglycerol"
+      }
+    },
+    {
+      "what": "total, HDL and LDL cholesterol at baseline (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}
