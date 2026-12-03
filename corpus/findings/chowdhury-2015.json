@@ -1,0 +1,190 @@
+{
+  "paper": "chowdhury-2015",
+  "citation": {
+    "authors": "Chowdhury EA, Richardson JD, Tsintzas K, Thompson D, Betts JA",
+    "title": "Carbohydrate-rich breakfast attenuates glycaemic, insulinaemic and ghrelin response to ad libitum lunch relative to morning fasting in lean adults",
+    "journal": "British Journal of Nutrition",
+    "year": 2015,
+    "doi": "10.1017/S0007114515001506",
+    "pmid": "26004166",
+    "pmcid": "PMC4530602"
+  },
+  "population": {
+    "n": 35,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 36.0,
+      "sd": 11.0,
+      "min": 22.0,
+      "max": 56.0
+    },
+    "bmi": {
+      "mean": 22.7,
+      "sd": 2.5,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Thirty-five healthy, lean men (14) and women (21). Methods, Participants: 'thirty-five healthy, lean men (n 14) and women (n 21) aged 22-56 years who completed this part of the project'; the age range is the observed one, the mean and SD are Table 1 (age 36, SD 11 y; BMI 22.7, SD 2.5 kg/m2; body mass 67.9, SD 9.2 kg). BMI min and max are null: the BMI 18 to 25 eligibility is enrolment. Lean by DXA fat mass index (men 7.5 or less, women 11 or less kg/m2); the paper calls them healthy and free of metabolic disorders. Leptin was measured in 32 of the 35 (Figure 3 caption, n 32)."
+  },
+  "protocols": [
+    {
+      "name": "breakfast",
+      "description": "Breakfast trial (Methods, Breakfast). Breakfast eaten within 15 min from arm minute 0, one meal at t_min 0. Grams derived from the printed group energy and percentages (469 kcal, 70 % carbohydrate, 17 % fat, 13 % protein): carbohydrate 469 x 0.70 / 4 = 82.08 g, fat 469 x 0.17 / 9 = 8.86 g, protein 469 x 0.13 / 4 = 15.24 g (meals assumed). Food as printed: cornflakes with milk, toast with margarine, orange juice. Fed state: the fast is given only as bounds, so the values are assumed. 'Overnight fast of >= 10 h' is the state on arrival (08.00 +/- 1 h), before the resting metabolic rate, the cannula and the baseline sample; the paper then states 'in the breakfast trial, the overnight fasting duration was >= 11 h and in the morning fasting trial was >= 14.5 h' (Methods, Breakfast). The 14.5 h is the fasting trial's fast up to its lunch (about 11 h plus 3.5 h), not a longer start, so both arms start fasted at least 11 h; prefast_hours 11 takes the lower bound (assumed). start_hour 8.0 is assumed (arrival time). Timing: the breakfast is 'to be consumed within 15 min' and the fasting trial rests for a matched period; samples are counted after the breakfast period, so the leptin sample ('3 h post-breakfast') is at minute 15 + 180 = 195 (no minute printed) and the arm ends at 196, before the ad libitum lunch; duration_min is assumed.",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 82.08,
+          "fat_g": 8.86,
+          "protein_g": 15.24,
+          "fat_source": "margarine",
+          "food": "cornflakes with milk and sugar or jam, toast with margarine, orange juice"
+        }
+      ],
+      "prefast_hours": 11,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "fasting",
+      "description": "Morning fasting trial (Methods, Study design and Breakfast). A matched rest period from arm minute 0 with no food or drink until the lunch, so no meal. Fed state: the fast is given only as bounds, so the values are assumed. 'Overnight fast of >= 10 h' is the state on arrival (08.00 +/- 1 h), before the resting metabolic rate, the cannula and the baseline sample; the paper then states 'in the breakfast trial, the overnight fasting duration was >= 11 h and in the morning fasting trial was >= 14.5 h' (Methods, Breakfast). The 14.5 h is the fasting trial's fast up to its lunch (about 11 h plus 3.5 h), not a longer start, so both arms start fasted at least 11 h; prefast_hours 11 takes the lower bound (assumed). start_hour 8.0 is assumed (arrival time). Timing: the breakfast is 'to be consumed within 15 min' and the fasting trial rests for a matched period; samples are counted after the breakfast period, so the leptin sample ('3 h post-breakfast') is at minute 15 + 180 = 195 (no minute printed) and the arm ends at 196, before the ad libitum lunch; duration_min is assumed.",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 11,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "leptin_3h_breakfast",
+      "description": "Serum leptin 3 h post-breakfast (the sample taken where the ad libitum lunch was then given), breakfast trial, mean (SD); n 32 is the Figure 3 caption's n for leptin (the text gives no n)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "breakfast"
+      ],
+      "window": {
+        "start_min": 195,
+        "end_min": 196
+      },
+      "value": 7.86,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.28,
+        "n": 32
+      },
+      "location": {
+        "where": "Results, Leptin paragraph (text; the value is the 3 h post-breakfast point, the same arm's hourly curve is Figure 3(d))",
+        "quote": "breakfast trial, 7.86 (sd 7.28) ng/ml v. fasting trial, 6.79 (sd 6.63) ng/ml"
+      }
+    },
+    {
+      "id": "leptin_3h_fasting",
+      "description": "Serum leptin 3 h after the matched morning rest (no breakfast, the sample taken where the ad libitum lunch was then given), fasting trial, mean (SD); n 32 is the Figure 3 caption's n for leptin (the text gives no n)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 195,
+        "end_min": 196
+      },
+      "value": 6.79,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.63,
+        "n": 32
+      },
+      "location": {
+        "where": "Results, Leptin paragraph (text; the value is the 3 h point of the fasting trial, the same arm's hourly curve is Figure 3(d))",
+        "quote": "fasting trial, 6.79 (sd 6.63) ng/ml"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "serum leptin hourly in both trials and 3 h after lunch (Figure 3(d) only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "plasma glucose hourly in both trials (Figure 2(a) only; the text gives significance, not values)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "serum insulin hourly in both trials (Figure 2(b) only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "plasma NEFA hourly in both trials (Figure 2(c) only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "plasma acylated and total ghrelin hourly (Figure 3(a) only; absolute ghrelin is not entered in any case)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "plasma GLP-1 hourly (Figure 3(c) only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "plasma PYY hourly (Figure 3(b); the text gives significance only)",
+      "missing": {
+        "kind": "marker",
+        "name": "pyy"
+      }
+    },
+    {
+      "what": "plasma glucose 2 h after the ad libitum lunch, breakfast trial 5.99 (sd 0.75) v. fasting trial 6.49 (sd 1.02) (Results, Glucose; unit set in small capitals, 'mM'); needs a post-lunch arm (lunch of 776 and 929 kcal, 79/14/7 % of energy, 30-min lunch period, sample 1 to 3 h after completion of lunch) and no n is printed for the text values; not entered by the first reader",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "ad libitum lunch intake, 776 (sd 349) and 929 (sd 317) kcal (Results, Energy intake): after the leptin sample, and energy intake is not a marker the model has",
+      "missing": {
+        "kind": "marker",
+        "name": "energy_intake"
+      }
+    },
+    {
+      "what": "fat mass index by sex, female 6.7 (sd 2.0) and male 4.1 (sd 1.4) kg/m2 (Table 1): an index per height squared, not the fat mass in kg the model carries",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    }
+  ]
+}
