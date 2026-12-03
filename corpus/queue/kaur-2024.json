@@ -1,0 +1,25 @@
+{
+ "paper": "kaur-2024",
+ "citation": "Kaur J, Manokaran L, Thynne M, Subhan MMF. The effect of breathing hypoxic gas (15% FIO2) on physiological and behavioral outcomes during simulated driving in healthy subjects. Physiol Rep 2024;12(5):e15963.",
+ "doi": "10.14814/phy2.15963",
+ "pmid": "38439737",
+ "pmcid": "PMC10912923",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "protocol": "Seated simulated driving for 20 min with three randomised gases, room air (21% FIO2), medical air (21%) and hypoxic gas (15% FIO2), after a 10 min practice; breathing rate by chest plethysmograph",
+ "protocol_kinds": [
+  "other"
+ ],
+ "population": "n=52 healthy subjects, age 22.1 +/- 4.3 y, BMI 25.5 +/- 5.6 (Table 1)",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "breathing rate (breaths min-1): room air 19.5 (3.8), medical air 18.8 (3.5), hypoxia 18.6 (3.4)",
+   "where": "Table 3 (also Table 4 by order, Table 5 practice vs room air)",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Weak: a seated light task (driving simulator) rather than rest; the room air arm is the plain control and the hypoxic arm a mild FIO2 0.15 contrast with n=52. Printed 'Breathing rate (breaths min-1)'. Window is the 20 min session mean."
+}

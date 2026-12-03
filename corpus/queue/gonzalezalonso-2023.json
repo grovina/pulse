@@ -1,0 +1,25 @@
+{
+ "paper": "gonzalezalonso-2023",
+ "citation": "Gonzalez-Alonso J, Calbet JAL, Mora-Rodriguez R, Kippelen P. Pulmonary ventilation and gas exchange during prolonged exercise in humans: influence of dehydration, hyperthermia and sympathoadrenal activity. Exp Physiol 2023;108(2).",
+ "doi": "10.1113/EP090909",
+ "pmid": "36622358",
+ "pmcid": "PMC10103888",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "protocol": "Four retrospective studies in endurance-trained men: submaximal cycling in the heat (30 min intense bouts or up to 135 min; intensity as printed in the methods) with euhydrated control trials against dehydration, hyperthermia or adrenaline infusion; ventilation and breathing frequency measured over 5 min windows at 4, 40, 80 and 110 min (Table 3 gives 30 min bouts, Table 4 the adrenaline versus saline infusion)",
+ "protocol_kinds": [
+  "other"
+ ],
+ "population": "Male endurance-trained cyclists, n=7, 7, 8 and 7 in studies 1 to 4 (study 2 pooled with 15 more, n=22); age 25 to 27 y, VO2max 62 to 64 mL/kg/min (Table 1)",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "breathing frequency f b (breaths min-1) in the control (euhydrated, normothermic) and treatment arms of each study, e.g. 34 +/- 6 control in the 30 min intense bout",
+   "where": "Table 3, Table 4 and Fig 1 (curves)",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Control arms are plain euhydrated cycling in the heat with a fixed workload; f b printed as 'f b, breaths min-1', mean SD, n per study. The time course over 135 min is in Fig 1 only. Mixed windows (30 min bouts versus 5 min blocks): read from Tables 3 and 4 only. Elite men only."
+}

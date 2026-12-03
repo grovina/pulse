@@ -291,6 +291,19 @@
         "2026-12-03"
       ],
       "hits": 1726
+    },
+    {
+      "name": "respiratory rate (breaths per minute) at rest and at stated steady exercise intensities in healthy adults",
+      "status": "active",
+      "why": "Respiratory rate (rr) is one of pulse's thinnest markers (only 10 findings carry it; on iter 121 pre-exercise rr was predicted 25.7 against 17, STATE). Wanted: healthy adults with resting RR (seated or supine, stated window) and/or RR at a stated steady bout (watts or %VO2max, minute window), printed as means with labelled SD/SEM and n, in breaths per minute (breaths/min, breaths per minute, br/min, min-1; a printed 'bpm' for breathing was left out as unit_not_printed recently); sleep, post-meal, hypoxia or heat control arms fine if the control is a plain arm. Not patients, children, elderly-only, incremental or maximal-only, intermittent, figure-only, medians only, paced or loaded breathing unless a plain control arm is printed. Eight query variants (counts in 'queries'); union 1352 PMC hits, 64 already in the corpus or an earlier screen, 1288 screened (title and abstract with a full-text pass for RR terms and units in tables; about 90 abstracts and 25 table sets read). The gap is only partly closed: most hits are sensor-validation or breathing-training papers, and exercise papers often print breathing frequency only at maximal effort or in figures. Seven queued (rest plus 40/75% peak-W cycling, 50 and 100 W cycling, fixed walking levels, heat-cycling controls, spontaneous-breathing and room-air control arms, resting heat ladder); two respirator trials and a bpm-only sleep-restriction paper left out for licence and unit.",
+      "query": "(\"respiratory rate\"[Title/Abstract] OR \"breathing frequency\"[Title/Abstract] OR \"breathing rate\"[Title/Abstract] OR \"ventilatory frequency\"[Title/Abstract]) AND (exercise OR cycling OR treadmill OR rest) AND healthy AND humans[MeSH Terms] AND \"open access\"[filter]",
+      "queries": "Hits (all with humans[MeSH Terms] AND \"open access\"[filter]; RR = respiratory rate OR breathing frequency OR breathing rate OR ventilatory frequency in title/abstract): q1 RR AND (exercise OR cycling OR treadmill OR rest) AND healthy 778; q2 RR AND \"breaths per minute\" 685; q3 RR AND \"minute ventilation\"[tiab] AND healthy 72; q4 RR AND \"tidal volume\"[tiab] AND (exercise OR rest) AND healthy 92; q5 RR AND (\"ventilatory threshold\" OR \"steady state\" OR \"steady-state\") AND healthy 31; q6 (\"breaths/min\" OR \"breaths per minute\" OR \"breaths min-1\" OR \"br/min\") AND (cycling OR treadmill OR \"cycle ergometer\") AND (\"steady state\" OR \"steady-state\") AND (healthy OR volunteers) AND (\"respiratory rate\" OR \"breathing frequency\") 12; q7 RR AND (%VO2max OR VO2max OR VO2peak OR \"oxygen uptake\") AND (submaximal OR moderate) AND (healthy OR volunteers) 92; q8 RR AND (hypoxia OR heat OR sleep OR postprandial) AND (healthy OR volunteers) AND (control OR normoxia OR baseline) 629.",
+      "screened": 1288,
+      "queued": 7,
+      "batches": [
+        "2026-12-03"
+      ],
+      "hits": 1352
     }
   ]
 }

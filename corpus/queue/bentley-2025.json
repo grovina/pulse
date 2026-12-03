@@ -1,0 +1,30 @@
+{
+ "paper": "bentley-2025",
+ "citation": "Bentley RF, Bernal JB, Basile DC, Di Salvo AN, Schwartz JL. The effect of body position on cardiovascular, skeletal muscle and ventilatory responses to submaximal cycling. Exp Physiol 2025;110(3).",
+ "doi": "10.1113/EP092256",
+ "pmid": "39690888",
+ "pmcid": "PMC11868019",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "protocol": "Seated rest (2 min), then alternating 5 min bouts of cycling at 50 W and 100 W on an upright ergometer and a semi-upright (40 degree) ergometer; measures averaged over the final minute of each bout (30 s average)",
+ "protocol_kinds": [
+  "other"
+ ],
+ "population": "n=20 healthy adults (10 men, 10 women), age 22 +/- 3 y",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "breathing frequency fB (breaths/min) seated at rest, all/male/female: 16 +/- 4, 15 +/- 4, 16 +/- 5",
+   "where": "Table 2",
+   "form": "table"
+  },
+  {
+   "marker": "fB at 50 W and 100 W upright vs semi-upright (text gives sex-split means such as 13 +/- 4 vs 8 +/- 4 at 50 W; overall means may be in Fig only)",
+   "where": "Results, ventilatory responses",
+   "form": "text"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Rest is in a table with n and SD; the cycling values are only partly in the text (by sex), so check before reading. The upright arm is the plain control. RR printed as 'fB (breaths/min)'."
+}

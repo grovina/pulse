@@ -1,0 +1,25 @@
+{
+ "paper": "vaniterson-2017",
+ "citation": "Van Iterson EH, Snyder EM, Johnson BD. Alveolar air and oxidative metabolic demand during exercise in healthy adults: the role of single-nucleotide polymorphisms of the beta2AR gene. Physiol Rep 2017;5(20):e13476.",
+ "doi": "10.14814/phy2.13476",
+ "pmid": "29061864",
+ "pmcid": "PMC5661237",
+ "licence": "CC BY 4.0",
+ "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+ "protocol": "Seated rest, then 18 consecutive minutes of cycle ergometry at each of two blocked workloads, low (40% of CPET peak workload) and moderate (75%), plus the peak of a CPET; breathing frequency by metabolic cart (Table 1 gives peak and the low and moderate workloads in W; Table 2 gives rest, low and moderate)",
+ "protocol_kinds": [
+  "other"
+ ],
+ "population": "n=64 healthy adults (16 Arg16Arg, 17 Arg16Gly, 31 Gly16Gly of the beta2AR codon 16 SNP), about 50% male, age 28 to 29 y (Table 1)",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "breathing frequency at rest, low (40% peak W) and moderate (75% peak W) steady cycling, by genotype: 16/15/14, 26/26/25, 40/38/37 breaths/min (Table 2)",
+   "where": "Table 2 (rest, low, moderate rows labelled f B, breaths/min); Table 1 (peak)",
+   "form": "table"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Best of the batch: three steady cycling levels and rest with RR printed as mean SD with 95% limits in a table, n per genotype group (no pooled mean, so the reader pools or keeps groups). RR is printed as 'f B, breaths/min'. Check from the text which minutes of the 18 the values average and that workloads in W are in Table 1."
+}
