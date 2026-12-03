@@ -1,0 +1,495 @@
+{
+  "paper": "olsson-2024",
+  "citation": {
+    "authors": "Olsson KSE, Ceci R, Wahlgren L, Rosdahl H, Schantz P, Murias JM",
+    "title": "Perceived exertion can be lower when exercising in field versus indoors",
+    "journal": "PLOS One",
+    "year": 2024,
+    "doi": "10.1371/journal.pone.0300776",
+    "pmid": "38809815",
+    "pmcid": "PMC11135770"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Twenty habitual single-mode commuter cyclists, 10 men and 10 women (Participants; Table 1, mean +/- SD). Healthy by the paper's screening: a health declaration, with people with high blood pressure or on medication that could affect normal HR excluded. Age and BMI are printed per sex and given in each protocol; the pooled values are not printed."
+  },
+  "protocols": [
+    {
+      "name": "men_submax",
+      "description": "Habitual male commuter cyclists, n 10 (Table 1, mean +/- SD: age 43.6 +/- 4.1 y, BMI 24.7 +/- 3.0). Laboratory cycle ergometer, upright seated. Minutes 0 to 10: supine rest (last 5 min averaged as resting HR), no activity. Minutes 10 to 16, 16 to 22 and 24 to 30: work rates 100, 150 and 193 W (Table 4 means; the third, 193 W, is the group mean of 200 W or 175 W for a person whose HR after stage 2 exceeded 150 beats/min with RPE above 15). Stages are held until two consecutive steady-state minutes ('total work time approximately six minutes'), so per-person stage length and the gap after the rest are not printed: six-minute stages, no pause between stages 1 and 2, cycling starting when the rest ends, and the 1 min low resistance plus 1 min ramp between stages 2 and 3 entered as rest are all assumed. Level = watts / 186: 100/186 = 0.5376, 150/186 = 0.8065, 193/186 = 1.0376. The third level is above 1.0, so the model is extrapolating there. Measured VO2 (1.45, 2.09, 2.65 L/min, Table 4) is a finding here, so it does not also set the level (with the group's mean mass 85.0 kg it would give 0.42, 0.66, 0.87). Findings use the mean of the last two minutes of each stage (windows [14,16), [20,22), [28,30)); the clock minute of those two is assumed. Rest window [5,10) is the paper's last five of ten minutes. Fed state not stated (no food for 1 h, no large meal for 3 h, not a fast): norm_center with no meal. Start hour 8.0 assumed. Not entered: the maximal test and the field commutes.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 10,
+            "to_min": 16,
+            "level": 0.5376
+          },
+          {
+            "from_min": 16,
+            "to_min": 22,
+            "level": 0.8065
+          },
+          {
+            "from_min": 24,
+            "to_min": 30,
+            "level": 1.0376
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "duration_min",
+        "activity"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 43.6,
+          "sd": 4.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.7,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "women_submax",
+      "description": "Habitual female commuter cyclists, n 10 (Table 1, mean +/- SD: age 44.0 +/- 2.6 y, BMI 22.6 +/- 2.5). Laboratory cycle ergometer, upright seated. Minutes 0 to 10: supine rest (last 5 min averaged as resting HR), no activity. Minutes 10 to 16, 16 to 22 and 24 to 30: work rates 50, 100 and 140 W (Table 4 means; the third, 140 W, is the group mean of 150 W or 125 W for a person whose HR after stage 2 exceeded 150 beats/min with RPE above 15). Stages are held until two consecutive steady-state minutes ('total work time approximately six minutes'), so per-person stage length and the gap after the rest are not printed: six-minute stages, no pause between stages 1 and 2, cycling starting when the rest ends, and the 1 min low resistance plus 1 min ramp between stages 2 and 3 entered as rest are all assumed. Level = watts / 186: 50/186 = 0.2688, 100/186 = 0.5376, 140/186 = 0.7527.  Measured VO2 (0.81, 1.39, 1.91 L/min, Table 4) is a finding here, so it does not also set the level (with the group's mean mass 65.8 kg it would give 0.27, 0.55, 0.80). Findings use the mean of the last two minutes of each stage (windows [14,16), [20,22), [28,30)); the clock minute of those two is assumed. Rest window [5,10) is the paper's last five of ten minutes. Fed state not stated (no food for 1 h, no large meal for 3 h, not a fast): norm_center with no meal. Start hour 8.0 assumed. Not entered: the maximal test and the field commutes.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 10,
+            "to_min": 16,
+            "level": 0.2688
+          },
+          {
+            "from_min": 16,
+            "to_min": 22,
+            "level": 0.5376
+          },
+          {
+            "from_min": 24,
+            "to_min": 30,
+            "level": 0.7527
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "duration_min",
+        "activity"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 44.0,
+          "sd": 2.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.6,
+          "sd": 2.5,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "men_rest_hr",
+      "description": "Men: heart rate at supine rest, mean of the last five of ten minutes (resting HR, Table 1), n 10, SD",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_submax"
+      ],
+      "window": {
+        "start_min": 5,
+        "end_min": 10
+      },
+      "value": 58.3,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.2,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column 'HR rest beats min-1', row Males (n = 10); Methods 'Laboratory tests': last five minutes of ten supine",
+        "quote": "Males (n = 10) | 43.6 ± 4.1 | 1.85 ± 0.07 | 85.0 ± 12.7 | 24.7 ± 3.0 | 58.3 ± 9.2 | 366 ± 146 | 3532 ± 1742"
+      }
+    },
+    {
+      "id": "women_rest_hr",
+      "description": "Women: heart rate at supine rest, mean of the last five of ten minutes (resting HR, Table 1), n 10, SD",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_submax"
+      ],
+      "window": {
+        "start_min": 5,
+        "end_min": 10
+      },
+      "value": 59.6,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.6,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column 'HR rest beats min-1', row Females (n = 10); Methods 'Laboratory tests': last five minutes of ten supine",
+        "quote": "Females (n = 10) | 44.0 ± 2.6 | 1.70 ± 0.05 | 65.8 ± 7.7 | 22.6 ± 2.5 | 59.6 ± 5.6 | 370 ± 117 | 2320 ± 756"
+      }
+    },
+    {
+      "id": "men_100w_hr",
+      "description": "Men: heart rate at the 100 W stage, steady state (mean of the last two minutes of the stage, paper's two steady-state minutes averaged), n 10, SD",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_submax"
+      ],
+      "window": {
+        "start_min": 14,
+        "end_min": 16
+      },
+      "value": 98.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Males (n = 10) block, row 'Work rate 1' (100 W), column HR beats min-1; Methods 'Analytical approach': last two consecutive steady-state minutes averaged",
+        "quote": "Work rate 1 | 100 ± 0 | 10.3 ± 1.2 | 10.2 ± 1.0 | 98 ± 9 | 56.5 ± 3.4 | 34.5 ± 3.5 | 1.45 ± 0.15 | 36.7 ± 4.1"
+      }
+    },
+    {
+      "id": "men_100w_vo2",
+      "description": "Men: oxygen uptake at the 100 W stage, steady state (mean of the last two minutes of the stage), n 10, SD, L/min as printed",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_submax"
+      ],
+      "window": {
+        "start_min": 14,
+        "end_min": 16
+      },
+      "value": 1.45,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.15,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Males (n = 10) block, row 'Work rate 1' (100 W), column V-dot O2 L min-1; Methods 'Analytical approach': last two consecutive steady-state minutes averaged",
+        "quote": "Work rate 1 | 100 ± 0 | 10.3 ± 1.2 | 10.2 ± 1.0 | 98 ± 9 | 56.5 ± 3.4 | 34.5 ± 3.5 | 1.45 ± 0.15 | 36.7 ± 4.1"
+      }
+    },
+    {
+      "id": "men_150w_hr",
+      "description": "Men: heart rate at the 150 W stage, steady state (mean of the last two minutes of the stage, paper's two steady-state minutes averaged), n 10, SD",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_submax"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 22
+      },
+      "value": 118.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Males (n = 10) block, row 'Work rate 2' (150 W), column HR beats min-1; Methods 'Analytical approach': last two consecutive steady-state minutes averaged",
+        "quote": "Work rate 2 | 150 ± 0 | 12.7 ± 1.6 | 12.2 ± 1.5 | 118 ± 10 | 67.7 ± 3.2 | 51.4 ± 4.1 | 2.09 ± 0.15 | 52.9 ± 5.6"
+      }
+    },
+    {
+      "id": "men_150w_vo2",
+      "description": "Men: oxygen uptake at the 150 W stage, steady state (mean of the last two minutes of the stage), n 10, SD, L/min as printed",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_submax"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 22
+      },
+      "value": 2.09,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.15,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Males (n = 10) block, row 'Work rate 2' (150 W), column V-dot O2 L min-1; Methods 'Analytical approach': last two consecutive steady-state minutes averaged",
+        "quote": "Work rate 2 | 150 ± 0 | 12.7 ± 1.6 | 12.2 ± 1.5 | 118 ± 10 | 67.7 ± 3.2 | 51.4 ± 4.1 | 2.09 ± 0.15 | 52.9 ± 5.6"
+      }
+    },
+    {
+      "id": "men_193w_hr",
+      "description": "Men: heart rate at the 193 W stage, steady state (mean of the last two minutes of the stage, paper's two steady-state minutes averaged), n 10, SD",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_submax"
+      ],
+      "window": {
+        "start_min": 28,
+        "end_min": 30
+      },
+      "value": 137.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Males (n = 10) block, row 'Work rate 3' (193 W), column HR beats min-1; Methods 'Analytical approach': last two consecutive steady-state minutes averaged",
+        "quote": "Work rate 3 | 193 ± 12 | 14.2 ± 2.1 | 14.3 ± 1.8 | 137 ± 12 | 78.7 ± 4.0 | 68.0 ± 5.6 | 2.65 ± 0.22 | 67.0 ± 6.9"
+      }
+    },
+    {
+      "id": "men_193w_vo2",
+      "description": "Men: oxygen uptake at the 193 W stage, steady state (mean of the last two minutes of the stage), n 10, SD, L/min as printed",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_submax"
+      ],
+      "window": {
+        "start_min": 28,
+        "end_min": 30
+      },
+      "value": 2.65,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.22,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Males (n = 10) block, row 'Work rate 3' (193 W), column V-dot O2 L min-1; Methods 'Analytical approach': last two consecutive steady-state minutes averaged",
+        "quote": "Work rate 3 | 193 ± 12 | 14.2 ± 2.1 | 14.3 ± 1.8 | 137 ± 12 | 78.7 ± 4.0 | 68.0 ± 5.6 | 2.65 ± 0.22 | 67.0 ± 6.9"
+      }
+    },
+    {
+      "id": "women_50w_hr",
+      "description": "Women: heart rate at the 50 W stage, steady state (mean of the last two minutes of the stage, paper's two steady-state minutes averaged), n 10, SD",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_submax"
+      ],
+      "window": {
+        "start_min": 14,
+        "end_min": 16
+      },
+      "value": 97.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Females (n = 10) block, row 'Work rate 1' (50 W), column HR beats min-1; Methods 'Analytical approach': last two consecutive steady-state minutes averaged",
+        "quote": "Work rate 1 | 50 ± 0 | 8.9 ± 1.9 | 9.1 ± 1.7 | 97 ± 8 | 55.0 ± 3.0 | 31.7 ± 4.1 | 0.81 ± 0.09 | 31.1 ± 3.9"
+      }
+    },
+    {
+      "id": "women_50w_vo2",
+      "description": "Women: oxygen uptake at the 50 W stage, steady state (mean of the last two minutes of the stage), n 10, SD, L/min as printed",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_submax"
+      ],
+      "window": {
+        "start_min": 14,
+        "end_min": 16
+      },
+      "value": 0.81,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.09,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Females (n = 10) block, row 'Work rate 1' (50 W), column V-dot O2 L min-1; Methods 'Analytical approach': last two consecutive steady-state minutes averaged",
+        "quote": "Work rate 1 | 50 ± 0 | 8.9 ± 1.9 | 9.1 ± 1.7 | 97 ± 8 | 55.0 ± 3.0 | 31.7 ± 4.1 | 0.81 ± 0.09 | 31.1 ± 3.9"
+      }
+    },
+    {
+      "id": "women_100w_hr",
+      "description": "Women: heart rate at the 100 W stage, steady state (mean of the last two minutes of the stage, paper's two steady-state minutes averaged), n 10, SD",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_submax"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 22
+      },
+      "value": 121.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Females (n = 10) block, row 'Work rate 2' (100 W), column HR beats min-1; Methods 'Analytical approach': last two consecutive steady-state minutes averaged",
+        "quote": "Work rate 2 | 100 ± 0 | 12.6 ± 1.1 | 12.6 ± 1.5 | 121 ± 9 | 68.9 ± 4.3 | 52.9 ± 6.1 | 1.39 ± 0.12 | 53.3 ± 6.5"
+      }
+    },
+    {
+      "id": "women_100w_vo2",
+      "description": "Women: oxygen uptake at the 100 W stage, steady state (mean of the last two minutes of the stage), n 10, SD, L/min as printed",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_submax"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 22
+      },
+      "value": 1.39,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.12,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Females (n = 10) block, row 'Work rate 2' (100 W), column V-dot O2 L min-1; Methods 'Analytical approach': last two consecutive steady-state minutes averaged",
+        "quote": "Work rate 2 | 100 ± 0 | 12.6 ± 1.1 | 12.6 ± 1.5 | 121 ± 9 | 68.9 ± 4.3 | 52.9 ± 6.1 | 1.39 ± 0.12 | 53.3 ± 6.5"
+      }
+    },
+    {
+      "id": "women_140w_hr",
+      "description": "Women: heart rate at the 140 W stage, steady state (mean of the last two minutes of the stage, paper's two steady-state minutes averaged), n 10, SD",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_submax"
+      ],
+      "window": {
+        "start_min": 28,
+        "end_min": 30
+      },
+      "value": 145.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Females (n = 10) block, row 'Work rate 3' (140 W), column HR beats min-1; Methods 'Analytical approach': last two consecutive steady-state minutes averaged",
+        "quote": "Work rate 3 | 140 ± 13 | 14.6 ± 0.8 | 14.8 ± 1.5 | 145 ± 9 | 82.9 ± 4.3 | 73.9 ± 6.7 | 1.91 ± 0.16 | 73.2 ± 7.3"
+      }
+    },
+    {
+      "id": "women_140w_vo2",
+      "description": "Women: oxygen uptake at the 140 W stage, steady state (mean of the last two minutes of the stage), n 10, SD, L/min as printed",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_submax"
+      ],
+      "window": {
+        "start_min": 28,
+        "end_min": 30
+      },
+      "value": 1.91,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.16,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Females (n = 10) block, row 'Work rate 3' (140 W), column V-dot O2 L min-1; Methods 'Analytical approach': last two consecutive steady-state minutes averaged",
+        "quote": "Work rate 3 | 140 ± 13 | 14.6 ± 0.8 | 14.8 ± 1.5 | 145 ± 9 | 82.9 ± 4.3 | 73.9 ± 6.7 | 1.91 ± 0.16 | 73.2 ± 7.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "maximal cycle test after the submaximal stages (Table 4, Max rows): HR 174 +/- 7 beats/min and VO2 3.99 +/- 0.55 L/min in men; 175 +/- 10 beats/min and 2.63 +/- 0.32 L/min in women (Methods 'Laboratory tests': ramp to exhaustion at 80 rpm)",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_to_exhaustion_ramp"
+      }
+    },
+    {
+      "what": "VO2max of men and women in mL/kg/min for the population field: Table 4 prints the maxima in L/min only, and the guide allows no conversion by body mass (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "vo2_in_ml_per_kg_per_min"
+      }
+    },
+    {
+      "what": "rating of perceived exertion, breathing and legs, at each submaximal stage and at maximum, both sexes (Table 4; also the predicted-RPE comparisons of Tables 5, 8 and 9)",
+      "missing": {
+        "kind": "marker",
+        "name": "rpe"
+      }
+    },
+    {
+      "what": "%HRmax, %HRR and %VO2max at each submaximal stage (Table 4): ratios of the HR and VO2 entered above to the printed maxima and resting HR",
+      "missing": {
+        "kind": "source",
+        "name": "restates_entered_finding"
+      }
+    },
+    {
+      "what": "cycle commutes in the field, both sexes: duration, distance and speed (Table 6) and the whole-commute RPE, HR and VO2 (Table 7); the commutes are variable-intensity rides through traffic and stops, not a steady bout",
+      "missing": {
+        "kind": "input",
+        "name": "intermittent_intensity"
+      }
+    }
+  ]
+}
