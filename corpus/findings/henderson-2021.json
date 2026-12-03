@@ -1,0 +1,219 @@
+{
+  "paper": "henderson-2021",
+  "citation": {
+    "authors": "Henderson MET, Brayson D, Halsey LG",
+    "title": "The cardio‐respiratory effects of passive heating and the human thermoneutral zone",
+    "journal": "Physiological Reports",
+    "year": 2021,
+    "doi": "10.14814/phy2.14973",
+    "pmid": "34409765",
+    "pmcid": "PMC8374383"
+  },
+  "population": {
+    "n": 13,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 32.7,
+      "sd": 8.2,
+      "min": 23.0,
+      "max": 58.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Thirteen healthy volunteers, seven women (Methods: 'Thirteen healthy volunteers (seven female, mean age: 32.7 years ± 8.2 SD, range: 23–58 years; mean height: 171.5 cm ± 12.0 SD, 159–192 cm; mean body mass: 68.9 kg ± 13.8, SD 48.4–99 kg; mean body fat: 19.7% ± 7.6 SD, 11–42.7%)'), eligible if aged 18 to 60 (enrolment criterion, not the observed range), in good health on a health questionnaire, and not back from a hot country (30 C+) within 3 weeks. Age 32.7 years, SD 8.2, range 23 to 58 (Methods). No BMI printed (height 171.5 cm, SD 12.0; body mass 68.9 kg, SD 13.8). The Results paragraph on participants gives different characteristics (age 33.9 SD 8.2, range 28 to 41; mass 71.11 SD 17.7, range 48.4 to 87.2; height SD 14.0, range 164 to 192) that conflict with the Methods and with each other (an SD of 8.2 cannot sit in a range of 28 to 41); the Methods values, which are internally consistent, are used. Table 1 has n = 13 for every variable except metabolic rate (n = 7)."
+  },
+  "protocols": [
+    {
+      "name": "rest_28c_semi_supine",
+      "description": "Control rest at 28 C and 50% RH, the paper's baseline condition (Methods; Table 1 column 28C-50%RH); the 40 and 50 C arms are left out. The paper does not call 28 C thermoneutral in so many words; the Introduction gives 28 C as the lower critical temperature of the thermoneutral zone and cites 28 to 32 C as the zone, so the control is taken as thermoneutral, and the model has no ambient-temperature input. Participants rested 60 min semi-supine on a stretcher in an environment chamber, semi-nude (0.06 to 0.09 clo), water ad libitum, with a rectal thermistor and a BioHarness chest strap. They had refrained from eating for 6 h before arrival (not this condition) and 'a small snack (~70 kcal) was given at the beginning of each 1-hour condition'; its composition is not printed, so it is not entered as a meal. Each visit held three conditions in a row, so this arm may follow a hot condition of the same day, which the model cannot carry. The state is neither a clean fast nor a described meal: norm_center start, no meal (the values entered hardly depend on the snack). Clock hour not printed ('same time of day'): 8.0 assumed. Minute 0 is the start of the exposure; the arm runs to minute 61 so that the 'after 60 min' readings sit at minute 60.",
+      "duration_min": 61,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "rest_28c_breathing_rate_no_mask",
+      "description": "Breathing rate at 28 C rest without the respirometry mask (Table 1 'BRwm', footnote: 'breathing rate without respirometry mask'; Methods: 'an average taken from three 1-minute samples at 3, 4, and 5 min preceding mask wearing'), mean with SD, n = 13 ('N = 13 for all variables bar MR'; 'Data are presented as mean ± SD'). Breathing rate is derived from acceleration of the BioHarness chest strap on the upper torso ('breathing rates (again from the measures of acceleration; breaths.min−1)'), not from a respiratory belt or a flow meter. Window: the paper gives no minute numbers; the mask is taken to go on at the 60-min mark (Table 1 is 'after 60 min of resting'; the expired-air collection with the mask is at the 20, 40 and 60 min time points) and each 1-min sample to be the minute starting 5, 4 and 3 min before it, so minutes 55 to 58 (an inference; a different placement moves it by a few minutes of a flat rest). Semi-supine rest in the paper's words. The with-mask value BRm (17.69 ± 5.90) is a different row and is left out. Printed 'breaths.min−1', i.e. breaths per minute.",
+      "marker": "rr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_28c_semi_supine"
+      ],
+      "window": {
+        "start_min": 55,
+        "end_min": 58
+      },
+      "value": 14.96,
+      "unit": "breaths/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.31,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, column 28℃−50%RH, row 'BRwm, breaths.min−1' (N = 13); timing from Methods, Physiological measurements",
+        "quote": "BRwm, breaths.min−1 | 14.96 ± 4.31"
+      }
+    },
+    {
+      "id": "rest_28c_heart_rate",
+      "description": "Heart rate at 28 C, semi-supine rest, read at minute 60 (Table 1 'after 60 min'; Methods: blood pressure and heart rate 'recorded in triplicate after 20, 40, and 60 min with a digital sphygmomanometer ... and averaged for each time point'). Mean with SD, n = 13.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_28c_semi_supine"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 57.8,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.28,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, column 28℃−50%RH, row 'HR, bpm' (N = 13; caption 'taken after 60 min of resting'); timing from Methods, Physiological measurements",
+        "quote": "HR, bpm | 57.80 ± 9.28"
+      }
+    },
+    {
+      "id": "rest_28c_sbp",
+      "description": "Systolic blood pressure at 28 C, semi-supine rest, read at minute 60 (Table 1 'after 60 min'; Methods: blood pressure and heart rate 'recorded in triplicate after 20, 40, and 60 min with a digital sphygmomanometer ... and averaged for each time point'). Mean with SD, n = 13.",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_28c_semi_supine"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 110.19,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.51,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, column 28℃−50%RH, row 'SBP, mmHg' (N = 13; caption 'taken after 60 min of resting'); timing from Methods, Physiological measurements",
+        "quote": "SBP, mmHg | 110.19 ± 11.51"
+      }
+    },
+    {
+      "id": "rest_28c_dbp",
+      "description": "Diastolic blood pressure at 28 C, semi-supine rest, read at minute 60 (Table 1 'after 60 min'; Methods: blood pressure and heart rate 'recorded in triplicate after 20, 40, and 60 min with a digital sphygmomanometer ... and averaged for each time point'). Mean with SD, n = 13.",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_28c_semi_supine"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 62.56,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.78,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, column 28℃−50%RH, row 'DBP, mmHg' (N = 13; caption 'taken after 60 min of resting'); timing from Methods, Physiological measurements",
+        "quote": "DBP, mmHg | 62.56 ± 11.78"
+      }
+    },
+    {
+      "id": "rest_28c_core_temperature",
+      "description": "Rectal (core) temperature (Methods: rectal thermistor 'about 10 cm past the anal sphincter', Tc) at 28 C, semi-supine rest, read at minute 60 (Table 1 'after 60 min'; the paper does not say how the value was averaged). Mean with SD, n = 13. The model has no ambient input; the 28 C control is taken as thermoneutral (see the protocol).",
+      "marker": "temp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_28c_semi_supine"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 36.82,
+      "unit": "°C",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, column 28℃−50%RH, row 'Tc, ℃' (N = 13; caption 'taken after 60 min of resting'); timing from Methods, Physiological measurements",
+        "quote": "Tc, ℃ | 36.82 ± 0.20"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Breathing rate with the respirometry mask worn (BRm, 1.5 min at the 60-min mark, Table 1 row 'BRm'), in all five conditions including the 28 C control: the mask is part of the measurement, and a mask arm is left out",
+      "missing": {
+        "kind": "input",
+        "name": "face_mask"
+      }
+    },
+    {
+      "what": "Every value at 40 C and 50 C (25% and 50% RH) in Table 1 and Figures 3 to 7: breathing rate, heart rate, blood pressure, metabolic rate, core and skin temperature, sweat rate, minute ventilation and their changes from the 28 C control; the model has no ambient heat input",
+      "missing": {
+        "kind": "input",
+        "name": "heat_exposure"
+      }
+    },
+    {
+      "what": "Oxygen uptake as 'MR, L.min−1' (metabolic rate, proxy from Douglas-bag expired air; Table 1, 28 C control, n = 7): a 3-min collection 'at these time points' whose minutes relative to the 60-min mark and to the mask are not printed, and rate pressure product (HR x SBP, derived)",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Minute ventilation (V̇E, L/min) in the 28 C control after 60 min (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "minute_ventilation"
+      }
+    },
+    {
+      "what": "Skin temperature (mean-weighted Ts, C) in the 28 C control after 60 min (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "skin_temperature"
+      }
+    },
+    {
+      "what": "Sweat rate (g/h) in the 28 C control after 60 min (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "sweat_rate"
+      }
+    },
+    {
+      "what": "Movement levels (VMU) in the 28 C control after 60 min (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "movement_levels"
+      }
+    },
+    {
+      "what": "Heart rate and core temperature at 20 and 40 min of the 28 C control (Figure 5c, 5a, mean ± SD per time point): in figures only; blood pressure at 20 and 40 min is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}
