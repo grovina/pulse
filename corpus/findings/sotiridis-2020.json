@@ -1,0 +1,322 @@
+{
+  "paper": "sotiridis-2020",
+  "citation": {
+    "authors": "Sotiridis A, Debevec T, Ciuha U, McDonnell AC, Mlinar T, Royal JT, Mekjavic IB",
+    "title": "Aerobic but not thermoregulatory gains following a 10‐day moderate‐intensity training protocol are fitness level dependent: A cross‐adaptation perspective",
+    "journal": "Physiological Reports",
+    "year": 2020,
+    "doi": "10.14814/phy2.14355",
+    "pmid": "32061183",
+    "pmcid": "PMC7023889"
+  },
+  "population": {
+    "n": 20,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.5,
+      "sd": 2.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Twenty healthy young male volunteers (Methods, Participants: 'Twenty healthy young male volunteers (age = 23.5 [2.6] years)'); nonsmokers, medication free, no cardiorespiratory or haematological disease; enrolment 18 to 30 years (not the observed range). Two fitness groups of 10 by prescreening VO2peak (more fit above 55, less fit below 45 ml/kg/min), each its own arm with its own age and VO2max. No BMI printed (Table 1 gives mass and skinfold body fat only). Pooled age from the Methods text, the group ages from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "bout_more_fit",
+      "description": "More fit group (n = 10), pre-training normoxic test (NOR: room air, thermoneutral room), cycle ergometer, upright. Printed sequence: 2 min rest, 2 min warm-up at 90 W (minutes 2 to 3), then 30 min steady state at 40% of the normoxic Wpeak from the preliminary test (Table 1: 364 W; 0.4 x 364 = 145.6 W; level 145.6 / 186 = 0.7828; warm-up level 90 / 186 = 0.4839), minutes 4 to 33. The load is 40% of each person's own Wpeak, so the group mean load is 0.4 x the group mean Wpeak. Table 1 is not labelled as the preliminary test but differs from Table 2 pre-training NOR (359 W), so it is taken as the preliminary test (inference); Table 2 would give 143.6 W, level 0.772. Fed state of the test is not printed (a light breakfast is mentioned only before training sessions), so the arm starts from typical values with no meal. Clock hour not printed (training 09:00 to 12:00): 9.0 assumed. Arm VO2max: Table 2, pre-training NOR incremental test, 58.3 (6.3) mL/kg/min (age 23 (2) y from Table 1). The three pre-training trials (NOR, hypoxic, hot) ran on consecutive days in randomised, counterbalanced order, so this bout may follow a hypoxic or hot trial the day before; the model cannot carry that over. Hypoxic and hot trials are left out.",
+      "duration_min": 34,
+      "start_hour": 9.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 2,
+            "to_min": 4,
+            "level": 0.4839
+          },
+          {
+            "from_min": 4,
+            "to_min": 34,
+            "level": 0.7828
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.0,
+          "sd": 2.0,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 58.3,
+          "sd": 6.3,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "bout_less_fit",
+      "description": "Less fit group (n = 10), pre-training normoxic test (NOR: room air, thermoneutral room), cycle ergometer, upright. Printed sequence: 2 min rest, 2 min warm-up at 90 W (minutes 2 to 3), then 30 min steady state at 40% of the normoxic Wpeak from the preliminary test (Table 1: 309 W; 0.4 x 309 = 123.6 W; level 123.6 / 186 = 0.6645; warm-up level 90 / 186 = 0.4839), minutes 4 to 33. The load is 40% of each person's own Wpeak, so the group mean load is 0.4 x the group mean Wpeak. Table 1 is not labelled as the preliminary test but differs from Table 2 pre-training NOR (293 W), so it is taken as the preliminary test (inference); Table 2 would give 117.2 W, level 0.6301. Fed state of the test is not printed (a light breakfast is mentioned only before training sessions), so the arm starts from typical values with no meal. Clock hour not printed (training 09:00 to 12:00): 9.0 assumed. Arm VO2max: Table 2, pre-training NOR incremental test, 41.5 (6.0) mL/kg/min (age 25 (3) y from Table 1). The three pre-training trials (NOR, hypoxic, hot) ran on consecutive days in randomised, counterbalanced order, so this bout may follow a hypoxic or hot trial the day before; the model cannot carry that over. Hypoxic and hot trials are left out.",
+      "duration_min": 34,
+      "start_hour": 9.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 2,
+            "to_min": 4,
+            "level": 0.4839
+          },
+          {
+            "from_min": 4,
+            "to_min": 34,
+            "level": 0.6645
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 25.0,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 41.5,
+          "sd": 6.0,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "more_fit_hr_steady_state",
+      "description": "Heart rate, mean of the last 5 min of the 30 min steady state at 40% Wpeak (minutes 29 to 33 of the arm), more fit group, pre-training NOR",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "bout_more_fit"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 34
+      },
+      "value": 141.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, column 'Pretraining NOR', More Fit block, row 'HR (bpm)'; Methods: CO, HR and SV analysed for the last 5 min of the steady state",
+        "quote": "HR (bpm) | 141 (9)"
+      }
+    },
+    {
+      "id": "less_fit_hr_steady_state",
+      "description": "Heart rate, mean of the last 5 min of the 30 min steady state at 40% Wpeak (minutes 29 to 33 of the arm), less fit group, pre-training NOR",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "bout_less_fit"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 34
+      },
+      "value": 136.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, column 'Pretraining NOR', Less Fit block, row 'HR (bpm)'; Methods: CO, HR and SV analysed for the last 5 min of the steady state",
+        "quote": "HR (bpm) | 136 (10)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Table 3, hypoxic (HYP) pre-training columns of every row (4000 m simulated altitude, inspired PiO2 92 mmHg)",
+      "missing": {
+        "kind": "input",
+        "name": "hypoxia"
+      }
+    },
+    {
+      "what": "Table 3 and Table 4, hot (HE, 34 C) pre-training columns of every row",
+      "missing": {
+        "kind": "input",
+        "name": "heat_exposure"
+      }
+    },
+    {
+      "what": "Tables 2 to 5, post-training columns and the training change (Figures 1 and 2): 10 days of 60 min cycling at 50% Wpeak",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Table 2, pre-training NOR incremental test to exhaustion (100 W, +20 W/min): HRpeak 192 (6) and 189 (11), COmax, SVpeak, peak VE",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_to_exhaustion_ramp"
+      }
+    },
+    {
+      "what": "Table 2, pre-training NOR second ventilatory threshold (VO2, ml/kg/min: 46.5 (7.0) and 32.6 (4.8))",
+      "missing": {
+        "kind": "operator",
+        "name": "threshold_crossing"
+      }
+    },
+    {
+      "what": "Table 3, pre-training NOR VO2 (ml/min) during the 30 min steady state: the window is not printed (the last-5-min window is printed for HR, CO and SV only)",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Table 3, pre-training NOR respiratory quotient (RQ) during the steady state: fed state of the test is not printed (and the averaging window is not printed)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Table 3, pre-training NOR cardiac output (L/min), last 5 min of the steady state",
+      "missing": {
+        "kind": "marker",
+        "name": "cardiac_output"
+      }
+    },
+    {
+      "what": "Table 3, pre-training NOR stroke volume (ml), last 5 min of the steady state",
+      "missing": {
+        "kind": "marker",
+        "name": "stroke_volume"
+      }
+    },
+    {
+      "what": "Table 3, pre-training NOR minute ventilation VE (L/min) during the steady state",
+      "missing": {
+        "kind": "marker",
+        "name": "minute_ventilation"
+      }
+    },
+    {
+      "what": "Table 3, pre-training NOR gross mechanical efficiency (%) during the steady state",
+      "missing": {
+        "kind": "marker",
+        "name": "gross_efficiency"
+      }
+    },
+    {
+      "what": "Table 3, pre-training NOR RPE (Borg 6 to 20) at 5-min intervals of the steady state",
+      "missing": {
+        "kind": "marker",
+        "name": "rpe"
+      }
+    },
+    {
+      "what": "Table 3, pre-training NOR SpO2 (%), printed as median (range): a median with its range, not a mean and SD",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Table 4, pre-training NOR resting rectal temperature and its rise (dTre) from rest: the time of the rest value within the 2 min rest is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Table 4, pre-training NOR weighted mean skin temperature (Tsk, C) and forearm-fingertip temperature difference (dTf-f)",
+      "missing": {
+        "kind": "marker",
+        "name": "skin_temperature"
+      }
+    },
+    {
+      "what": "Table 4, pre-training NOR whole-body and peak sweat rates (L; g/m2/min)",
+      "missing": {
+        "kind": "marker",
+        "name": "sweat_rate"
+      }
+    },
+    {
+      "what": "Table 4, pre-training NOR metabolic heat production Hprod (W, W/kg, W/m2): estimated from VO2, RER and the mechanical work (Methods), a derived index",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "Table 4, pre-training NOR sweating gain (slope of the sweating response against Tre, fitted by the authors)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Table 4, pre-training NOR Tre threshold for sweating (breakpoint of a segmented regression fitted by the authors)",
+      "missing": {
+        "kind": "operator",
+        "name": "threshold_crossing"
+      }
+    },
+    {
+      "what": "Table 1, body fat (%, skinfolds) and body surface area of each group",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    },
+    {
+      "what": "Table 5, pre-training resting hemoglobin (g/L) of each group",
+      "missing": {
+        "kind": "marker",
+        "name": "hemoglobin"
+      }
+    },
+    {
+      "what": "Table 5, pre-training resting hematocrit (%) of each group",
+      "missing": {
+        "kind": "marker",
+        "name": "hematocrit"
+      }
+    },
+    {
+      "what": "Table 5, pre-training plasma erythropoietin (mIU/ml, median (range)) of each group",
+      "missing": {
+        "kind": "marker",
+        "name": "erythropoietin"
+      }
+    }
+  ]
+}
