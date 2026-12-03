@@ -1,0 +1,54 @@
+{
+  "paper": "rayomartin-2026",
+  "citation": {
+    "authors": "Rayo Martín F, Gronwald T, Düking P, et al.",
+    "title": "Kinetics of submaximal DFA α1 prior and post maximal efforts in trained and highly trained male and female cyclists",
+    "journal": "European Journal of Applied Physiology",
+    "year": 2026,
+    "doi": "10.1007/s00421-026-06267-w",
+    "pmid": "42390591",
+    "pmcid": "PMC13633992"
+  },
+  "reported": [
+    {
+      "what": "Heart rate at PRE1, the 5 min submaximal bout at a constant 100 W (men) or 70 W (women) before the first ramp, mean ± SD, all 47 participants (also by sex and performance level); the minutes it is averaged over are not printed",
+      "location": {
+        "where": "Table 3, row HR (bpm), PRE1 column",
+        "quote": "HR (bpm) | 47 | 117 ± 12"
+      }
+    },
+    {
+      "what": "Respiratory frequency (breaths/min) at PRE1, same bout, mean ± SD, all 47 participants; the averaging minutes are not printed",
+      "location": {
+        "where": "Table 3, row RF (breaths/min), PRE1 column",
+        "quote": "RF (breaths/min) | 47 | 22 ± 4"
+      }
+    },
+    {
+      "what": "Oxygen uptake (mL·kg⁻¹·min⁻¹) at PRE1, same bout, mean ± SD, all 47 participants; printed per kilogram only, so not an entry in mL/min",
+      "location": {
+        "where": "Table 3, row oxygen consumption (mL·kg⁻¹·min⁻¹), PRE1 column",
+        "quote": "21.90 ± 3.12"
+      }
+    },
+    {
+      "what": "DFA α1 at PRE1, mean ± SD, all 47 participants (the paper's primary outcome; the marker is not in the model)",
+      "location": {
+        "where": "Table 3, row DFAa1, PRE1 column",
+        "quote": "DFAa1 | 47 | 1.32 ± 0.19"
+      }
+    },
+    {
+      "what": "Rating of perceived exertion (6 to 20) at PRE1, mean ± SD, all 47 participants",
+      "location": {
+        "where": "Table 3, row RPE (6–20), PRE1 column",
+        "quote": "RPE (6–20) | 47 | 7 ± 1"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "time_not_printed"
+  },
+  "detail": "The PRE1 values of heart rate, respiratory frequency and oxygen uptake are group means (by fitness group and sex, with n) over a 5 min bout at a fixed workload (100 W men, 70 W women), but the paper prints no minutes for their averaging: Table 3 says only 'measured during submaximal cycling bouts', the Statistics section describes only the mixed model and its estimated marginal means, and the only printed window (minutes 4 to 5 of the 5 min bouts) belongs to the DFA α1 segment. The bout starts from rest with no steady state stated, so a whole-bout mean and a minute 4 to 5 mean would differ and no finding can be placed at a stated time. Were a window printed, oxygen uptake would still go to left_out as input / vo2_in_ml_per_kg_per_min (printed per kilogram only), DFA α1 as marker / hrv_nonlinear_measures, and RPE as marker / rpe; food is 'final meal at least 2 h before testing' with no contents (norm_center, no meal)."
+}
