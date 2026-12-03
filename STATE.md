@@ -751,6 +751,15 @@ losses, not the model, explain a good part of iter 128's "families worse".
   mL/kg/min of VO2max per unit gain, so the papers' -2.6 would need a gain near 250 (HR at VO2max 50
   of 98 bpm): a linear capacity term cannot reach the papers' fitness slope without breaking the level.
   The slope in the papers rests on 10 groups from 6 papers.
+- The fitness slope does not survive more papers (2026-12-03, free; lab scratchpad `bh2/`). The -2.6
+  bpm per mL/kg/min came from an equal-absolute-load band (8 groups, 6 papers, bootstrap by paper
+  -4.3 to -1.4; reproduced), not equal relative effort. On 27 groups from 13 trained- or
+  validation-side papers (sealed never touched): HR ~ level + VO2max -0.59 (bootstrap -1.75 to -0.04,
+  R2 0.66); HR ~ relative intensity + VO2max +1.00 (bootstrap +0.31 to +1.36, R2 0.80); with age in,
+  +0.66 (interval spans zero); long bouts only +0.07. Sotiridis-2020's pair (same relative effort,
+  fitter group 141 vs 136 bpm) moves the band slope from -2.63 to -0.78 and the regressions by
+  0.1 or less. No negative fitness slope is supported at equal relative effort, so the relative-
+  effort terms above were built on a slope the data do not hold.
 
 
 How far to trust the scorer (2026-11-29, free, local, trained-side items only: the 1,364 training
