@@ -304,6 +304,19 @@
         "2026-12-03"
       ],
       "hits": 1352
+    },
+    {
+      "name": "fraction of endogenous glucose production from gluconeogenesis (deuterated water or other tracer) at stated hours of fasting in healthy adults",
+      "status": "active",
+      "why": "Pulse's gng_fraction (gluconeogenic fraction of glucose production, 0 to 1; % accepted at x0.01) is one of its thinnest markers: one finding carries it (kacerovsky-2011, a type 1 diabetes paper's control arm), and it bears directly on how the liver changes over a 12 to 72 h fast. Wanted: healthy adults, gluconeogenesis as a percent or fraction of endogenous glucose production at a stated hour of fasting (12 to 90 h), printed as means with labelled SD/SEM and n in a table or text, ideally with glucose, insulin, EGP and glycogenolysis; also overnight baseline arms (2H2O, [2-13C]glycerol, [U-13C]propionate, acetaminophen glucuronide). Not patients, children, animals, figure-only values, medians only, drug or clamp arms. Ten query variants (counts in 'queries'); union 1762 PMC hits, 88 already in the corpus or an earlier screen, 1674 screened (abstract plus a full-text scan for gluconeogenesis, tracer and fasting terms, and a table and text check of about 30 papers). Nearly dry in open access: the hits are mostly mouse and cell work, reviews and patient studies; the 2H2O papers of healthy or mixed cohorts (jin-2015, westcott-2024, fu-2023, jin-2018) print fractional gluconeogenesis only in figures. One queued, and doubtful: perry-2017 (n=3 healthy at 12 h, pyruvate carboxylase flux over EGP, no glucose or insulin printed).",
+      "query": "(\"gluconeogenesis\"[Title/Abstract]) AND (fasting OR fast OR starvation) AND (deuterated water OR 2H2O OR \"heavy water\" OR tracer) AND healthy AND humans[MeSH Terms] AND \"open access\"[filter]",
+      "queries": "Hits (all with \"open access\"[filter]; G = \"gluconeogenesis\"[Title/Abstract]): q1 G AND (fasting OR fast OR starvation) AND (deuterated water OR 2H2O OR \"heavy water\" OR tracer) AND healthy AND humans[MeSH Terms] 70; q2 G AND \"endogenous glucose production\" AND healthy AND humans[MeSH] 70; q3 G AND glycogenolysis AND (fasting OR fast OR starvation) AND healthy AND humans[MeSH] 98; q4 G AND (\"prolonged fasting\" OR \"60 h\" OR \"48 h\" OR \"72 h\" OR \"36 h\") AND humans[MeSH] 317; q5 (\"hepatic glycogen\" OR \"liver glycogen\") AND (fasting OR fast) AND (gluconeogenesis OR \"glucose production\") AND healthy AND humans[MeSH] 1069; q6 G AND (glycerol OR propionate OR \"acetaminophen glucuronide\" OR paracetamol) AND (fasting OR fast OR postabsorptive) AND humans[MeSH] 283; q7 (G OR \"endogenous glucose production\"[tiab]) AND (\"time-restricted\" OR \"intermittent fasting\" OR \"alternate-day\" OR \"overnight fast\") AND humans[MeSH] 164; q8 G AND (fasting OR fast OR starvation OR postabsorptive) AND (healthy OR volunteers OR \"normal subjects\") AND humans[MeSH] 379; q9 (\"glucose production\" OR glycogenolysis OR \"glucose output\" in tiab) AND (deuterated water OR 2H2O OR heavy water OR [2-13C]glycerol OR acetaminophen glucuronide OR propionate) AND humans[MeSH] 62; q10 (\"hepatic glycogen\" OR \"liver glycogen\" in tiab) AND (fasting OR fast OR starvation) AND (healthy OR volunteers) AND humans[MeSH] 63.",
+      "screened": 1674,
+      "queued": 1,
+      "batches": [
+        "2026-12-03"
+      ],
+      "hits": 1762
     }
   ]
 }
