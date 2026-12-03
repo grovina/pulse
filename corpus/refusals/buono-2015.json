@@ -1,0 +1,33 @@
+{
+  "paper": "buono-2015",
+  "citation": {
+    "authors": "Buono MJ, Burnsed-Torres M, Hess B, Lopez K, Ortiz C, Girodo A, Lolli K, Bloom B",
+    "title": "Alterations in the Rate of Limb Movement Using a Lower Body Positive Pressure Treadmill Do Not Influence Respiratory Rate or Phase III Ventilation",
+    "journal": "Biomedical Research International",
+    "year": 2015,
+    "doi": "10.1155/2015/618291",
+    "pmid": "25654116",
+    "pmcid": "PMC4310256"
+  },
+  "reported": [
+    {
+      "what": "respiratory rate during steady walking at 3.0 mph, 5% incline, 100% body weight (VO2 1.23 L/min), mean ± SD, n = 10 (the plain-walk bout)",
+      "location": {
+        "where": "Table 1, respiratory rate (breaths/min) column, 100% row",
+        "quote": "100% | 1.23 ± 0.36 | 1.04 ± 0.27 | 118 ± 10 | 33.0 ± 8.4 | 26 ± 4"
+      }
+    },
+    {
+      "what": "respiratory rate during the four lighter-load bouts at 87, 75, 63 and 50% body weight (speeds 3.3 to 4.1 mph, VO2 1.19 to 1.23 L/min), mean ± SD, n = 10",
+      "location": {
+        "where": "Table 1, respiratory rate (breaths/min) column, 87% to 50% rows",
+        "quote": "50% | 4.1 ± 0.2 | 1.19 ± 0.33 | 1.05 ± 0.25 | 133 ± 6 | 33.1 ± 8.0 | 26 ± 5"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "time_not_printed"
+  },
+  "detail": "The 100% body weight bout (3.0 mph, 5% incline) is a plain walk whose breathing rate the model could take: Table 1 prints its measured VO2 (1.23 L/min) and the Subjects paragraph the group's mean body mass (67.3 kg, n = 10), so its activity input could be derived as the guide does for other L/min papers (1230 / 67.3 = 18.28 mL/kg/min, level (18.28 - 3.7) / 31.7 = 0.46), and a bout with no unloading needs no unloading input. What cannot be written is the window: each bout was 'between 5 and 8 min' long, and the value is 'the ventilatory and metabolic data collected for those two minutes' that were two consecutive VCO2 readings within 0.1 L/min, each person's own two minutes, with no minute number printed for them or for the bout's length, nor any rest before the first bout (the order of the five bouts was random). The respiratory rate is therefore a mean over a window that the paper never gives, and the bout's length is a range, so any window would be invented. The four lighter-load bouts (87 to 50% body weight) also need body-weight unloading on a positive-pressure treadmill, which the model has no input for. No rest values or other enterable numbers are printed: VO2, VCO2, VE and step frequency share the same unprinted window."
+}
