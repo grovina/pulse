@@ -1,0 +1,526 @@
+{
+  "paper": "disalvo-2026",
+  "citation": {
+    "authors": "Di Salvo AN, Osman S, Schwartz JL, Nikolovski N, Bentley RF",
+    "title": "The impact of biological sex and stroke volume constituents on heterogeneity in the Q˙–V˙O2 relationship and skeletal muscle saturation during cycling",
+    "journal": "Experimental Physiology",
+    "year": 2026,
+    "doi": "10.1113/EP093845",
+    "pmid": "42485661",
+    "pmcid": "PMC13394040"
+  },
+  "population": {
+    "n": 42,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 25.0,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.7,
+      "sd": 2.8,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 35.0,
+      "sd": 7.9,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Forty-two healthy, recreationally active adults (Methods, Participants: 'Forty-two healthy, recreationally active (<3 h/week structured exercise) males and females ... (25 ± 5 years, 50% female)'; self-reported as healthy with a PAR-Q+; enrolment: aged 18 to 35, BMI < 29.9 kg/m2, so min and max are left null). Age is that pooled 25 ± 5 years (text and abstract; the Methods print normally distributed data as mean ± SD, though Table 1 gives age as a median); Table 1 prints the age of the pooled group and of each sex only as a median (IQR), so the sex arms use the pooled mean. BMI and VO2peak are Table 1's pooled 23.7 ± 2.8 kg/m2 and 35.0 ± 7.9 mL/kg/min (Table 1, 'V˙O2 peak (mL/kg/min)': peak rate of VO2 in the incremental ramp to exhaustion, Methods: 'V˙O2 peak was quantified as the highest 30 s average V˙O2 achieved'). The two sexes are entered as their own arms, each with its own BMI and VO2peak (protocols male_cycling and female_cycling); this pooled population is the reference for the top level only."
+  },
+  "protocols": [
+    {
+      "name": "male_cycling",
+      "description": "Semi-upright cycling on a tilt-recline ergometer at a 40 degree incline with no tilt (Methods, Cycling exercise). The body position is the same at rest and through both stages (no posture change), so the arm is entered as seated cycling; the paper says this position gives a lower VO2 than upright cycling. Schedule: 5 min of semi-upright rest, minutes 0 to 5; 40 W, minutes 5 to 10; 80 W, minutes 10 to 15 (three 5-min stages; the 120 W stage is not analysed in the paper). Fed state: no food for 4 h before the visit, no last meal or contents, so the arm starts from typical values with no meal (norm_center) and only HR and VO2 are entered. Clock hour not printed: 8.0 assumed. Window: each stage value is the average of the last 30 s of the stage (Figure 1 legend); read at the whole minute containing those 30 s (minute 4 at rest, 9 at 40 W, 14 at 80 W), as hoshi-2022 does. Level = watts / 186: 40 W = 0.2151 and 80 W = 0.4301 (both below 1.0). The bout's own VO2 is a finding here, so it is not also the input (as kominami-2021); VO2 is printed in L/min only, and %VO2peak is that same VO2 over the peak. Rest is level 0. Body size is the male's own BMI (BMI 24.4 +/- 2.4 kg/m2, Table 1). n: the column header gives 21 per sex, but the footnote says HR n = 41 and VO2 n = 39 for the 42 people and not which sex lacks data, so the findings carry the smallest n each sex can have: 20 for HR and 18 for VO2.",
+      "duration_min": 15,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 5,
+            "to_min": 10,
+            "level": 0.2151
+          },
+          {
+            "from_min": 10,
+            "to_min": 15,
+            "level": 0.4301
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ],
+      "population": {
+        "sex": "male",
+        "bmi": {
+          "mean": 24.4,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 37.6,
+          "sd": 9.0,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "female_cycling",
+      "description": "Semi-upright cycling on a tilt-recline ergometer at a 40 degree incline with no tilt (Methods, Cycling exercise). The body position is the same at rest and through both stages (no posture change), so the arm is entered as seated cycling; the paper says this position gives a lower VO2 than upright cycling. Schedule: 5 min of semi-upright rest, minutes 0 to 5; 40 W, minutes 5 to 10; 80 W, minutes 10 to 15 (three 5-min stages; the 120 W stage is not analysed in the paper). Fed state: no food for 4 h before the visit, no last meal or contents, so the arm starts from typical values with no meal (norm_center) and only HR and VO2 are entered. Clock hour not printed: 8.0 assumed. Window: each stage value is the average of the last 30 s of the stage (Figure 1 legend); read at the whole minute containing those 30 s (minute 4 at rest, 9 at 40 W, 14 at 80 W), as hoshi-2022 does. Level = watts / 186: 40 W = 0.2151 and 80 W = 0.4301 (both below 1.0). The bout's own VO2 is a finding here, so it is not also the input (as kominami-2021); VO2 is printed in L/min only, and %VO2peak is that same VO2 over the peak. Rest is level 0. Body size is the female's own BMI (BMI 22.9 +/- 3.1 kg/m2, Table 1). n: the column header gives 21 per sex, but the footnote says HR n = 41 and VO2 n = 39 for the 42 people and not which sex lacks data, so the findings carry the smallest n each sex can have: 20 for HR and 18 for VO2.",
+      "duration_min": 15,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 5,
+            "to_min": 10,
+            "level": 0.2151
+          },
+          {
+            "from_min": 10,
+            "to_min": 15,
+            "level": 0.4301
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ],
+      "population": {
+        "sex": "female",
+        "bmi": {
+          "mean": 22.9,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 32.4,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "male_rest_hr",
+      "description": "HR at semi-upright rest, males (last 30 s of the stage, read as minute 4 of the arm)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_cycling"
+      ],
+      "window": {
+        "start_min": 4,
+        "end_min": 5
+      },
+      "value": 63.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'HR (bpm)', Male column, semi-upright rest (means ± SD per the table note; header n = 21, footnote HR n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "HR (bpm) | 63 ± 10"
+      }
+    },
+    {
+      "id": "male_40_hr",
+      "description": "HR at 40 W, males (last 30 s of the stage, read as minute 9 of the arm)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_cycling"
+      ],
+      "window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 92.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'HR (bpm)', Male column, 40 W (means ± SD per the table note; header n = 21, footnote HR n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "HR (bpm) | 92 ± 11"
+      }
+    },
+    {
+      "id": "male_80_hr",
+      "description": "HR at 80 W, males (last 30 s of the stage, read as minute 14 of the arm)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_cycling"
+      ],
+      "window": {
+        "start_min": 14,
+        "end_min": 15
+      },
+      "value": 113.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'HR (bpm)', Male column, 80 W (means ± SD per the table note; header n = 21, footnote HR n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "HR (bpm) | 113 ± 16"
+      }
+    },
+    {
+      "id": "male_rest_vo2",
+      "description": "VO2 at semi-upright rest, males (last 30 s of the stage, read as minute 4 of the arm)",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_cycling"
+      ],
+      "window": {
+        "start_min": 4,
+        "end_min": 5
+      },
+      "value": 0.32,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.09,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 3, row 'V˙O2 (L/min)', Male column, semi-upright rest (means ± SD per the table note; header n = 21, footnote V˙O2 n = 39 for the group, so n = 18 is the least per sex)",
+        "quote": "V˙O2 (L/min) | 0.32 ± 0.09"
+      }
+    },
+    {
+      "id": "male_40_vo2",
+      "description": "VO2 at 40 W, males (last 30 s of the stage, read as minute 9 of the arm)",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_cycling"
+      ],
+      "window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 0.94,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.16,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 3, row 'V˙O2 (L/min)', Male column, 40 W (means ± SD per the table note; header n = 21, footnote V˙O2 n = 39 for the group, so n = 18 is the least per sex)",
+        "quote": "V˙O2 (L/min) | 0.94 ± 0.16"
+      }
+    },
+    {
+      "id": "male_80_vo2",
+      "description": "VO2 at 80 W, males (last 30 s of the stage, read as minute 14 of the arm)",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_cycling"
+      ],
+      "window": {
+        "start_min": 14,
+        "end_min": 15
+      },
+      "value": 1.38,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.16,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 3, row 'V˙O2 (L/min)', Male column, 80 W (means ± SD per the table note; header n = 21, footnote V˙O2 n = 39 for the group, so n = 18 is the least per sex)",
+        "quote": "V˙O2 (L/min) | 1.38 ± 0.16"
+      }
+    },
+    {
+      "id": "female_rest_hr",
+      "description": "HR at semi-upright rest, females (last 30 s of the stage, read as minute 4 of the arm)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_cycling"
+      ],
+      "window": {
+        "start_min": 4,
+        "end_min": 5
+      },
+      "value": 73.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'HR (bpm)', Female column, semi-upright rest (means ± SD per the table note; header n = 21, footnote HR n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "HR (bpm) | 73 ± 10"
+      }
+    },
+    {
+      "id": "female_40_hr",
+      "description": "HR at 40 W, females (last 30 s of the stage, read as minute 9 of the arm)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_cycling"
+      ],
+      "window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 112.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'HR (bpm)', Female column, 40 W (means ± SD per the table note; header n = 21, footnote HR n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "HR (bpm) | 112 ± 13"
+      }
+    },
+    {
+      "id": "female_80_hr",
+      "description": "HR at 80 W, females (last 30 s of the stage, read as minute 14 of the arm)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_cycling"
+      ],
+      "window": {
+        "start_min": 14,
+        "end_min": 15
+      },
+      "value": 139.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'HR (bpm)', Female column, 80 W (means ± SD per the table note; header n = 21, footnote HR n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "HR (bpm) | 139 ± 15"
+      }
+    },
+    {
+      "id": "female_rest_vo2",
+      "description": "VO2 at semi-upright rest, females (last 30 s of the stage, read as minute 4 of the arm)",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_cycling"
+      ],
+      "window": {
+        "start_min": 4,
+        "end_min": 5
+      },
+      "value": 0.26,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.05,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 3, row 'V˙O2 (L/min)', Female column, semi-upright rest (means ± SD per the table note; header n = 21, footnote V˙O2 n = 39 for the group, so n = 18 is the least per sex)",
+        "quote": "V˙O2 (L/min) | 0.26 ± 0.05"
+      }
+    },
+    {
+      "id": "female_40_vo2",
+      "description": "VO2 at 40 W, females (last 30 s of the stage, read as minute 9 of the arm)",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_cycling"
+      ],
+      "window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 0.85,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.17,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 3, row 'V˙O2 (L/min)', Female column, 40 W (means ± SD per the table note; header n = 21, footnote V˙O2 n = 39 for the group, so n = 18 is the least per sex)",
+        "quote": "V˙O2 (L/min) | 0.85 ± 0.17"
+      }
+    },
+    {
+      "id": "female_80_vo2",
+      "description": "VO2 at 80 W, females (last 30 s of the stage, read as minute 14 of the arm)",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_cycling"
+      ],
+      "window": {
+        "start_min": 14,
+        "end_min": 15
+      },
+      "value": 1.29,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.16,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 3, row 'V˙O2 (L/min)', Female column, 80 W (means ± SD per the table note; header n = 21, footnote V˙O2 n = 39 for the group, so n = 18 is the least per sex)",
+        "quote": "V˙O2 (L/min) | 1.29 ± 0.16"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Pooled (both sexes, n = 42) values: the Group columns of Table 3 and Table A2 (HR, VO2, SV, Q, %VO2peak, SmO2, oxygen delivery), and the text's pooled SBP, MAP and total vascular conductance at rest, 40 W and 80 W; the sex arms carry the same people and are entered instead",
+      "missing": {
+        "kind": "operator",
+        "name": "pooled_over_arms"
+      }
+    },
+    {
+      "what": "Change from semi-upright rest in HR and VO2 by sex at 40 W and 80 W (Table 3, Delta block: ΔHR, ΔV˙O2) and relative intensity %V˙O2 peak by sex (Table 3): each is a difference or a ratio of values entered here (ΔV˙O2 is printed to one decimal only)",
+      "missing": {
+        "kind": "source",
+        "name": "restates_entered_finding"
+      }
+    },
+    {
+      "what": "Stroke volume at rest, 40 W and 80 W by sex (Table 3, SV row, mL) and indexed to body surface area (Table A2, SVi row)",
+      "missing": {
+        "kind": "marker",
+        "name": "stroke_volume"
+      }
+    },
+    {
+      "what": "Cardiac output at rest, 40 W and 80 W by sex (Table 3, Q row, L/min) and indexed (Table A2, Qi row)",
+      "missing": {
+        "kind": "marker",
+        "name": "cardiac_output"
+      }
+    },
+    {
+      "what": "Change in skeletal muscle oxygen saturation (vastus lateralis, NIRS) at 40 W and 80 W by sex (Table 3, ΔSmO2 row; medians with ranges)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_oxygenation"
+      }
+    },
+    {
+      "what": "Arterial-venous oxygen difference at rest, 40 W and 80 W by sex (Table 3, a-vO2 row, mL O2/L)",
+      "missing": {
+        "kind": "marker",
+        "name": "arteriovenous_oxygen_difference"
+      }
+    },
+    {
+      "what": "Convective oxygen delivery at rest, 40 W and 80 W by sex (Table 3, Oxygen delivery row, mL O2/min)",
+      "missing": {
+        "kind": "marker",
+        "name": "oxygen_delivery"
+      }
+    },
+    {
+      "what": "Oxygen cost (change in VO2 per watt) by sex at 40 W and 80 W (Table 3, O2 cost row)",
+      "missing": {
+        "kind": "marker",
+        "name": "oxygen_cost"
+      }
+    },
+    {
+      "what": "Left ventricular structure and function by sex at rest, 40 W and 80 W: end-diastolic and end-systolic volumes, global longitudinal strain, wall thicknesses and dimensions (Table A2; text; EDV and GLS by sex and stage)",
+      "missing": {
+        "kind": "marker",
+        "name": "left_ventricular_function"
+      }
+    },
+    {
+      "what": "Systolic blood pressure by sex at each stage: the text gives only the pooled values at rest, 40 W and 80 W and a sex contrast without stage (Results, Arterial blood pressure), so the per-sex stage values are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Haemoglobin concentration by sex (Table 1, Hemoglobin row, g/dL)",
+      "missing": {
+        "kind": "marker",
+        "name": "hemoglobin"
+      }
+    },
+    {
+      "what": "Arterial oxygen content by sex (Table 1, CaO2 row, mL O2/dL; n = 40)",
+      "missing": {
+        "kind": "marker",
+        "name": "arterial_oxygen_content"
+      }
+    },
+    {
+      "what": "Stroke volume, cardiac output, VO2, oxygen delivery, EDV and GLS interpolated to a heart rate of 120 bpm, by sex and pooled (Table A1; Methods, Interpolation of data to a fixed HR of 120 bpm)",
+      "missing": {
+        "kind": "operator",
+        "name": "value_at_fixed_heart_rate"
+      }
+    },
+    {
+      "what": "Slope of the cardiac output to VO2 relationship (ΔQ/ΔVO2 from 40 to 80 W), by sex and pooled, and its range (Results, Heterogeneity in the slope; Table 2 regressions use it as outcome)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Pearson correlations of the slope with CaO2, ΔSmO2 at 40 and 80 W, SV at 80 W, HR, estimated blood volume and VO2peak, pooled and by sex (Results, CaO2 and ΔSmO2 paragraphs; Q–VO2 and SV paragraphs): the partner is not a listed correlation partner",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_with_unlisted_partner"
+      }
+    },
+    {
+      "what": "Stepwise multivariable regressions predicting stroke volume and ΔSV at a fixed HR of 120 bpm (Table 2; Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "stepwise_regression"
+      }
+    }
+  ]
+}
