@@ -1,0 +1,40 @@
+{
+  "paper": "gonzalezalonso-2023",
+  "citation": {
+    "authors": "Gonzalez-Alonso J, Calbet JAL, Mora-Rodriguez R, Kippelen P",
+    "title": "Pulmonary ventilation and gas exchange during prolonged exercise in humans: Influence of dehydration, hyperthermia and sympathoadrenal activity",
+    "journal": "Experimental Physiology",
+    "year": 2023,
+    "doi": "10.1113/EP090909",
+    "pmid": "36622358",
+    "pmcid": "PMC10103888"
+  },
+  "reported": [
+    {
+      "what": "breathing frequency f b (breaths min-1), mean +/- SD, 30 min bouts at 20-28 min of exercise, in the euhydrated control and treatment arms of all four Table 3 columns: combined dehydration and hyperthermia (n = 22), isolated hyperthermia (n = 7), isolated dehydration (n = 8) and dehydration with blood volume restoration (n = 8)",
+      "location": {
+        "where": "Table 3, row 'f b, breaths min-1' (Methods: ventilation measured 20 to 28 min of each 30 min bout)",
+        "quote": "f b, breaths min-1 | 34 ± 6 | 38 ± 7 | 35 ± 6 | 38 ± 6 | 30 ± 4 | 32 ± 4 | 30 ± 5 | 33 ± 3"
+      }
+    },
+    {
+      "what": "breathing frequency f b in study 1 (dehydration and euhydration trials, n = 7) during the prolonged bout: a time course printed only as curves, no values in any table",
+      "location": {
+        "where": "Figure 1 (curves); the sampling minutes are in Methods, Experimental protocols, study 1",
+        "quote": "were measured over a 5 min period beginning at 5, 40, 80, 105 and 125−135 min of exercise"
+      }
+    },
+    {
+      "what": "oxygen uptake, L min-1, during the 120 min saline infusion trial of study 4 (n = 7), mean +/- SD at 10 to 30, 40 to 60, 85 to 90 and 120 min",
+      "location": {
+        "where": "Table 4, row 'V O2, L min-1', saline infusion",
+        "quote": "Saline infusion | 2.77 ± 0.17 | 2.91 ± 0.19 | 2.98 ± 0.24 | 3.02 ± 0.24"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "heat_exposure"
+  },
+  "detail": "Every measured exercise bout was in an ambient condition the model has no input for: studies 1, 2 and 4 in a 33 to 35.5 degrees C chamber, and both measured 30 min bouts of study 3 at 2 degrees C with windchill (skin temperature about 21 degrees C in Table 3); the 23 degrees C rests between bouts have no printed values. The paper prints no thermoneutral reference arm, no resting heart rate, breathing rate or oxygen uptake in any table or in the text (rest values are in Figures 1 and 4 only), and the only tabled rest values (Table 2, time 0: core temperature, adrenaline, noradrenaline, end-tidal gases) are not tied to a stated room temperature (a blood sample in an armchair in another room, cardiopulmonary rest in the 35 degrees C chamber) or to a stated meal ('plentiful breakfast' 1 to 4 h before), so none can be run as the paper ran it. The sports-drink grams are not printed."
+}
