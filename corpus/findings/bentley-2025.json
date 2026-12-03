@@ -1,0 +1,304 @@
+{
+  "paper": "bentley-2025",
+  "citation": {
+    "authors": "Bentley RF, Bernal JB, Basile DC, Di Salvo AN, Schwartz JL",
+    "title": "The effect of body position on cardiovascular, skeletal muscle and ventilatory responses to submaximal cycling",
+    "journal": "Experimental Physiology",
+    "year": 2025,
+    "doi": "10.1113/EP092256",
+    "pmid": "39690888",
+    "pmcid": "PMC11868019"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.0,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty healthy, recreationally active individuals, 50% female (Methods, Participants: 'Twenty healthy, recreationally active (<3 h/week of structured exercise) individuals participated in this study (22 +/- 3 years, 50% female)'); health confirmed by the PAR-Q+ questionnaire, with exclusion of cardiovascular disease and regular tobacco use. Age and BMI are Table 1, All column (age 22 +/- 3 y; BMI 25.0 +/- 4.0 kg/m2), SD as printed. No VO2max printed for the group, so no vo2max key. The findings are on the male and female arms (protocols seated_rest_male and seated_rest_female, 10 each), which override sex, age and BMI with their own Table 1 values."
+  },
+  "protocols": [
+    {
+      "name": "seated_rest_male",
+      "description": "Seated upright rest in a chair, 2 min, before the cycling bouts (Methods, Submaximal cycling exercise: 'Prior to exercise, 2 min of rest was completed in both a seated upright position in a chair and on the ergometer in the initial exercise position'); the values are Table 2, 'Seated baseline measures' (Methods, Data analysis: 'Absolute data are reported at rest in the seated resting baseline position'), so the arm is the chair rest, not the ergometer rest (Figure 1 gives only the legend, with no order of the two rests). Fed state: participants 'were asked to refrain from exercise for 24 h, caffeine and/or any energy-altering substances for 12 h, and food for 4 h prior to their laboratory visit'; that is a request, with no confirmed fast, last meal or contents, so the arm starts from typical values with no meal (norm_center) and only HR, breathing rate and VO2 are entered. Clock hour not stated: 8.0 assumed. Window: the paper says VO2 (and SV, CO, MAP, SmO2) at rest is a 30 s average within the final minute, so minute 1 of the 2 min arm; it states no window for breathing frequency (breath-by-breath, same gas-exchange system as VO2) or heart rate (ECG) at rest, and the same final minute is taken for them (inference). This arm is the 10 men (Table 2, Male column, n = 10; Table 1, Male column for age and BMI). The all-participants column (n = 20) is the same 20 people and is not entered (left_out, pooled_over_arms).",
+      "duration_min": 2,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 23.0,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.6,
+          "sd": 4.1,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "seated_rest_female",
+      "description": "Seated upright rest in a chair, 2 min, before the cycling bouts (Methods, Submaximal cycling exercise: 'Prior to exercise, 2 min of rest was completed in both a seated upright position in a chair and on the ergometer in the initial exercise position'); the values are Table 2, 'Seated baseline measures' (Methods, Data analysis: 'Absolute data are reported at rest in the seated resting baseline position'), so the arm is the chair rest, not the ergometer rest (Figure 1 gives only the legend, with no order of the two rests). Fed state: participants 'were asked to refrain from exercise for 24 h, caffeine and/or any energy-altering substances for 12 h, and food for 4 h prior to their laboratory visit'; that is a request, with no confirmed fast, last meal or contents, so the arm starts from typical values with no meal (norm_center) and only HR, breathing rate and VO2 are entered. Clock hour not stated: 8.0 assumed. Window: the paper says VO2 (and SV, CO, MAP, SmO2) at rest is a 30 s average within the final minute, so minute 1 of the 2 min arm; it states no window for breathing frequency (breath-by-breath, same gas-exchange system as VO2) or heart rate (ECG) at rest, and the same final minute is taken for them (inference). This arm is the 10 women (Table 2, Female column, n = 10; Table 1, Female column for age and BMI). The all-participants column (n = 20) is the same 20 people and is not entered (left_out, pooled_over_arms).",
+      "duration_min": 2,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 21.0,
+          "sd": 1.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.4,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "rest_rr_male",
+      "description": "Breathing frequency at seated rest, men, mean and SD, final minute of the 2 min chair rest (window inferred, not stated for breathing frequency)",
+      "marker": "rr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest_male"
+      ],
+      "window": {
+        "start_min": 1,
+        "end_min": 2
+      },
+      "value": 15,
+      "unit": "breaths/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row 'fB (breaths/min)', Male column (n = 10)",
+        "quote": "f B (breaths/min) | 15 ± 4"
+      }
+    },
+    {
+      "id": "rest_rr_female",
+      "description": "Breathing frequency at seated rest, women, mean and SD, final minute of the 2 min chair rest (window inferred, not stated for breathing frequency)",
+      "marker": "rr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest_female"
+      ],
+      "window": {
+        "start_min": 1,
+        "end_min": 2
+      },
+      "value": 16,
+      "unit": "breaths/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row 'fB (breaths/min)', Female column (n = 10)",
+        "quote": "f B (breaths/min) | 16 ± 5"
+      }
+    },
+    {
+      "id": "rest_hr_male",
+      "description": "Heart rate at seated rest, men, mean and SD (seated chair baseline; final minute of the 2 min rest, window inferred, not stated for heart rate)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest_male"
+      ],
+      "window": {
+        "start_min": 1,
+        "end_min": 2
+      },
+      "value": 81,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row 'HR (bpm)', Male column (n = 10)",
+        "quote": "HR (bpm) | 81 ± 13"
+      }
+    },
+    {
+      "id": "rest_hr_female",
+      "description": "Heart rate at seated rest, women, mean and SD (seated chair baseline; final minute of the 2 min rest, window inferred, not stated for heart rate)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest_female"
+      ],
+      "window": {
+        "start_min": 1,
+        "end_min": 2
+      },
+      "value": 76,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row 'HR (bpm)', Female column (n = 10)",
+        "quote": "HR (bpm) | 76 ± 15"
+      }
+    },
+    {
+      "id": "rest_vo2_male",
+      "description": "Oxygen uptake at seated rest, men, mean and SD, final minute of the 2 min rest",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest_male"
+      ],
+      "window": {
+        "start_min": 1,
+        "end_min": 2
+      },
+      "value": 0.3,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.08,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row 'V-dot O2 (L/min)', Male column (n = 10)",
+        "quote": "V˙O2 (L/min) | 0.30 ± 0.08"
+      }
+    },
+    {
+      "id": "rest_vo2_female",
+      "description": "Oxygen uptake at seated rest, women, mean and SD, final minute of the 2 min rest",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest_female"
+      ],
+      "window": {
+        "start_min": 1,
+        "end_min": 2
+      },
+      "value": 0.26,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.07,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row 'V-dot O2 (L/min)', Female column (n = 10)",
+        "quote": "V˙O2 (L/min) | 0.26 ± 0.07"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Seated baseline values of all 20 participants (Table 2, All column: breathing frequency 16 +/- 4 breaths/min, HR 78 +/- 14 bpm, VO2 0.28 +/- 0.08 L/min); the 10 men and 10 women are the same 20 people and are entered instead",
+      "missing": {
+        "kind": "operator",
+        "name": "pooled_over_arms"
+      }
+    },
+    {
+      "what": "Breathing frequency during 50 W and 100 W cycling, by sex (Results, Pulmonary gas exchange: 13 +/- 4 vs 8 +/- 4 and 20 +/- 6 vs 11 +/- 6 breaths/min): changes from the seated baseline (Methods: 'D from seated baseline is reported during exercise'), pooled over the upright and semi-upright ergometers (Discussion: breathing frequency 'unaffected by body position'), so not one body position",
+      "missing": {
+        "kind": "input",
+        "name": "posture"
+      }
+    },
+    {
+      "what": "Breathing frequency, V-dot O2, heart rate and tidal volume at 50 W and 100 W for each body position (Figures 2 to 4 only; the text gives marginal means over both intensities or over both positions, e.g. V-dot O2 1.154 +/- 0.165 vs 1.030 +/- 0.130 L/min)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Heart rate, cardiac output, stroke volume and MAP during cycling at 50 W and 100 W, per position (Results, Central haemodynamics: increases only, e.g. HR 40 +/- 12 vs 71 +/- 16 bpm; CO 8.9 +/- 3.3 vs 5.5 +/- 2.1 L/min); the per-cell values are in Figure 4",
+      "missing": {
+        "kind": "marker",
+        "name": "cardiac_output"
+      }
+    },
+    {
+      "what": "Stroke volume during cycling (Results: 14 +/- 20 vs 29 +/- 19 mL, increases; Figure 4c)",
+      "missing": {
+        "kind": "marker",
+        "name": "stroke_volume"
+      }
+    },
+    {
+      "what": "Mean arterial pressure at seated rest (Table 2, MAP (mmHg): 99 +/- 15 All, 104 +/- 15 Male, 95 +/- 14 Female) and during cycling (Results: 'data not shown' for the 50 and 100 W values)",
+      "missing": {
+        "kind": "marker",
+        "name": "mean_arterial_pressure"
+      }
+    },
+    {
+      "what": "Vastus lateralis muscle oxygen saturation (SmO2) at rest, during exercise and as changes by position and intensity (Results, Skeletal muscle saturation: -38 +/- 23 vs -21 +/- 18 %, Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_oxygenation"
+      }
+    },
+    {
+      "what": "Minute ventilation at seated rest (Table 2, V-dot E (L/min): 10 +/- 2 All, Male and Female) and during cycling (Results: 36 +/- 6 vs 21 +/- 4 L/min by intensity, pooled over positions)",
+      "missing": {
+        "kind": "marker",
+        "name": "minute_ventilation"
+      }
+    },
+    {
+      "what": "Tidal volume at seated rest (Table 2, V_T (L): 0.66 +/- 0.17 All, 0.69 +/- 0.14 Male, 0.64 +/- 0.20 Female) and during cycling (Results: 0.88 +/- 0.21 vs 0.58 +/- 0.17 L, by intensity)",
+      "missing": {
+        "kind": "marker",
+        "name": "tidal_volume"
+      }
+    },
+    {
+      "what": "Supine cycling at 50 and 100 W on the two ergometers (n = 4, 25% female, Results): only the between-ergometer difference is printed (0.010 +/- 0.004 and 0.069 +/- 0.004 L/min), not the supine values; the difference is an equipment check",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}
