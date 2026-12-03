@@ -1,0 +1,31 @@
+{
+ "paper": "chowdhury-2015",
+ "citation": "Chowdhury EA, Richardson JD, Tsintzas K, Thompson D, Betts JA. Carbohydrate-rich breakfast attenuates glycaemic, insulinaemic and ghrelin response to ad libitum lunch relative to morning fasting in lean adults. Br J Nutr 2015;114(1).",
+ "doi": "10.1017/S0007114515001506",
+ "pmid": "26004166",
+ "pmcid": "PMC4530602",
+ "licence": "CC BY 3.0",
+ "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+ "protocol": "Randomised crossover, two trials: breakfast (about 1963 kJ, 0.06 g carbohydrate per kcal of RMR) versus no breakfast (extended overnight fast), then an ad libitum pasta lunch 3 h later; hourly blood to 3 h after lunch (serum leptin and insulin, plasma glucose, ghrelin, PYY, GLP-1)",
+ "protocol_kinds": [
+  "mixed meal",
+  "other"
+ ],
+ "population": "n=35 lean healthy adults (14 men, 21 women), age 36 +/- 11 y, body mass 67.9 +/- 9.2 kg, BMI 22.7 +/- 2.5; Table 1; leptin measured in n=32",
+ "population_class": "healthy",
+ "reports": [
+  {
+   "marker": "serum leptin 3 h after the omitted breakfast, both trials (text: 7.86 SD 7.28 vs 6.79 SD 6.63 ng/mL)",
+   "where": "Results, leptin paragraph; Fig 3(d) for the hourly curve",
+   "form": "text"
+  },
+  {
+   "marker": "glucose and insulin hourly over the day in both trials",
+   "where": "Fig 2(a), 2(b); text gives only significance",
+   "form": "text"
+  }
+ ],
+ "uncertainty": "sd",
+ "figure_only": false,
+ "note": "Weak: the fast is only a few hours past an overnight fast (about 11 to 14 h at the 3 h point), and the one printed leptin pair is a single time point with the hourly series in a figure; glucose and insulin are figure-only. Worth reading only for a fed versus extended-fast leptin contrast in lean adults at the same clock hour; fat mass index by sex is in Table 1."
+}

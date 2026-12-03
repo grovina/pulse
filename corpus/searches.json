@@ -278,6 +278,19 @@
         "2026-12-03"
       ],
       "hits": 961
+    },
+    {
+      "name": "plasma leptin with glucose, insulin, FFA and ketones at stated hours of a prolonged or intermittent fast in healthy adults (wider second pass)",
+      "status": "active",
+      "why": "Leptin is pulse's worst-fit trained-side marker (median |z| about 5 on 13 items from 6 papers; STATE 'Leptin falls with insulin'), and topic 20 found no healthy-adult paper printing leptin at stated hours of a 12 h to multi-day fast. Wanted: healthy adults with a stated-length fast (16 to 72 h, water-only or very low energy), alternate-day or time-restricted eating with leptin at fasted and fed times of one day, days-long over- or underfeeding, or refeeding after a fast, with plasma or serum leptin as printed means, labelled SD/SEM, n and times, ideally the same arm's glucose, insulin, FFA, ketones, cortisol and the group's fat mass or BMI. Not weeks-long weight loss, patients, medians only, figure-only values, Ramadan or drug arms. Eleven query variants (counts in 'queries'); union 1726 PMC hits, 148 already in the corpus or an earlier screen, 1578 screened by title and abstract (590 mention leptin with a fasting, feeding or timing word; about 40 abstracts and 8 full texts read). The gap is still open: the fast studies print leptin in figures only (5399392: 36 h fast, leptin at 12 and 36 h in Fig 6; 11189399: 72 h fast, lean, figure; 11216992: 3 days at 50% energy, men with overweight, figure; 7551053: 7 days at +50% energy, only day 0 in a table). Two weak ones are queued: cagigas-2025 (about 10 d water-only fast in 20 mixed-BMI adults, same cohort as commissati-2025) and chowdhury-2015 (35 lean adults, breakfast versus extended morning fast, leptin 3 h in the text only).",
+      "query": "(leptin[Title/Abstract] AND (fasting[Title/Abstract] OR \"prolonged fasting\"[Title/Abstract] OR starvation[Title/Abstract] OR \"alternate day\"[Title/Abstract] OR \"time-restricted\"[Title/Abstract] OR refeeding[Title/Abstract] OR overfeeding[Title/Abstract])) AND humans[MeSH Terms] AND \"open access\"[filter]",
+      "queries": "Hits (humans[MeSH Terms] AND \"open access\"[filter] on all): q1 leptin[tiab] AND (fasting OR prolonged fasting OR starvation OR alternate day OR time-restricted OR refeeding OR overfeeding)[tiab] 588; q2 leptin[tiab] AND (\"24/36/48/72 h\" or \"hours\") AND (fasting OR fasted OR starvation OR fast) 1061 (the suggested full-text form leptin AND (\"36 h\" OR \"48 h\" OR \"72 h\" OR \"24 h\") gave 13763 hits, so leptin was restricted to title/abstract); q3 leptin[tiab] AND ketone AND fasting AND healthy 99 (unrestricted leptin: 1432); q4 leptin/adipokine[tiab] AND hormonal/endocrine/metabolic response AND fasting/fast/starvation 12; q5 leptin[tiab] AND alternate-day/intermittent fasting/time-restricted/meal timing/breakfast skipping AND healthy/volunteers/men/women 13; q6 leptin[tiab] AND over/underfeeding/energy deficit/restriction/balance AND days/short-term/acute AND healthy/volunteers/lean 15; q7 leptin[tiab] AND ketones/BHB/FFA/NEFA AND fasting/fasted/fast/overnight 34; q8 leptin[tiab] AND fasting/fasted/starvation AND cortisol/insulin/glucose AND healthy/volunteers/young/lean 143; q9 leptin[tiab] AND water-only/water fast/very low energy/total fasting/day fast/h fast phrases 33; q10 leptin[tiab] AND refeeding/refed/after a meal/postprandial/diurnal/circadian/24-h profile AND healthy/volunteers/men/women 53; q11 leptin[tiab] AND fasting/starvation AND hours/days-of-fasting/alternate-day/time-restricted/refeeding/overfeeding phrases 556.",
+      "screened": 1578,
+      "queued": 2,
+      "batches": [
+        "2026-12-03"
+      ],
+      "hits": 1726
     }
   ]
 }
