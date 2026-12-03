@@ -1,0 +1,47 @@
+{
+  "paper": "trounson-2017",
+  "citation": {
+    "authors": "Trounson KM, Roberts S, Balloch A, Warmington SA",
+    "title": "Light exercise heart rate on‐kinetics: a comparison of data fitted with sigmoidal and exponential functions and the impact of fitness and exercise intensity",
+    "journal": "Physiological Reports",
+    "year": 2017,
+    "doi": "10.14814/phy2.13312",
+    "pmid": "28637705",
+    "pmcid": "PMC5492202"
+  },
+  "reported": [
+    {
+      "what": "baseline HR of the fitted curves (SIG and EXP), mean +/- SD, for untrained (UTabs) and ET60 groups, and the SIG-EXP differences; a parameter of a curve fitted to the 5-min bout's beat-to-beat HR, not an HR mean at a stated minute",
+      "location": {
+        "where": "Results, Curve parameters, Baseline HR; Table 2, row 'Baseline HR (beats min-1)'",
+        "quote": "69 ± 14 beats·min−1 vs, 76 ± 16 beats·min−1 and 72 ± 11 beats·min−1 vs. 79 ± 9 beats·min−1"
+      }
+    },
+    {
+      "what": "HR amplitude of the fitted curves (SIG and EXP), mean +/- SD, for untrained and ET60 groups; the amplitude is the rise of the fitted curve above its baseline, not a measured HR",
+      "location": {
+        "where": "Results, Curve parameters, HR amplitude",
+        "quote": "44 ± 11 vs. 38 ± 13 beats·min−1 and 65 ± 11 vs. 59 ± 8 beats·min−1"
+      }
+    },
+    {
+      "what": "rate of heart rate increase (rHRI), mean +/- SD, by group and curve: the maximum of the first derivative of the fitted curve (equations 3 and 4)",
+      "location": {
+        "where": "Table 2, row 'rHRI (beats min-1 s-1)', SIG and EXP columns",
+        "quote": "UTabs 1.5 ± 1.2 | ETabs 2.5 ± 1.6 | ET45 2.1 ± 1.1 | ET60 1.5 ± 0.4"
+      }
+    },
+    {
+      "what": "standard error of the regression of each fitted curve (SIG 6.5 +/- 1.7 and EXP 6.1 +/- 1.6 beats/min for untrained), the goodness-of-fit statistic of the curves",
+      "location": {
+        "where": "Results, Goodness of fit, SER",
+        "quote": "SIG, 6.5 ± 1.7 beats·min−1; EXP, 6.1 ± 1.6 beats·min−1: P < 0.05"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "derived_index"
+  },
+  "detail": "Every heart-rate number the paper prints (baseline, amplitude, rHRI, SER, HR50, TD, tau) is a parameter of a sigmoidal or exponential curve fitted to the beat-to-beat HR of a 5-min cycling bout, or a statistic of that fit, and the paper prints no HR mean at any stated minute or window of the bout or of the 30-s seated rest before it (the fitted baseline is only constrained to lie within 1.96 SD of that rest's average, and differs between the two curve types), so the bouts could be written (100 W; 104 and 162 W for ET45 and ET60; VO2max in Table 1) but no measured value is left to enter against them."
+}
