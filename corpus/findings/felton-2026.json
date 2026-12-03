@@ -1,0 +1,287 @@
+{
+  "paper": "felton-2026",
+  "citation": {
+    "authors": "Felton M, Mohan V, Hundley VA",
+    "title": "Acute cardiovascular responses to slow and deep breathing in normotensive men and women",
+    "journal": "Experimental Physiology",
+    "year": 2026,
+    "doi": "10.1113/EP093086",
+    "pmid": "41955315",
+    "pmcid": "PMC13131084"
+  },
+  "population": {
+    "n": 11,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 41.3,
+      "sd": 12.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.4,
+      "sd": 4.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "11 analysed of 12 enrolled (6 men and 6 women enrolled; one excluded for not keeping to the breathing conditions, Results); non-smokers with no current diagnosis of cardiovascular or respiratory disease (Methods, Participants); normotensive in the title. Age 41.3 +/- 12.4 y and BMI 25.4 +/- 4.2 kg/m2 (Table 1, 'Value (n = 11)', SD: the paper states values are means +/- SD unless stated otherwise). Status unselected: the paper does not call the group healthy and reports no screening beyond self-reported absence of diagnosis. Sex mixed because the findings are pooled; the paper's sex split (Table A1, female n = 6, male n = 5) is not entered."
+  },
+  "protocols": [
+    {
+      "name": "seated_rest_then_spontaneous",
+      "description": "Seated upright at about 60 degrees throughout (Methods). Printed: 5 min seated rest at baseline, a 10 min period of normal non-paced breathing before each condition, and for spontaneous breathing (Sfr) 'the first 5 min segment was used, as participants were already in a steady state having rested prior to the condition for a minimum of 10 min while breathing normally'. Not printed: where Sfr fell in the order. The four conditions (three paced, one Sfr) were randomised per participant, so Sfr may have followed paced ones; the arm puts Sfr first, the earliest it can be: baseline minutes 0 to 5, normal breathing 5 to 15, Sfr window minutes 15 to 20, arm ends at 20 (duration_min assumed for that reason). No paced-breathing input exists. Two of the 11 had no Sfr data and their baseline values stand in for Sfr (Results), so the Sfr numbers mix 9 Sfr and 2 baseline windows; in the other 9 the paper found baseline and Sfr did not differ. Food: 'refrained from eating for 2 h', contents not printed, so no fast and no meal are assumed (init norm_center, no meal). Clock hour not printed (start_hour 8.0 assumed). Every arm, baseline included, was measured through an oronasal mask and pneumotachograph: it is the airflow measurement, not a condition, and no unmasked control is printed. No activity input (seated rest).",
+      "duration_min": 20,
+      "start_hour": 8.0,
+      "meals": [],
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "init"
+      ],
+      "init": "norm_center"
+    }
+  ],
+  "findings": [
+    {
+      "id": "rr_seated_baseline",
+      "description": "Breathing frequency seated at rest, the 5 min baseline before the protocol, mean of the 11 analysed participants, measured through the oronasal mask and pneumotachograph (no unmasked control printed)",
+      "marker": "rr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest_then_spontaneous"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 5
+      },
+      "value": 12.2,
+      "unit": "breaths/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.7,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Baseline f r (breaths min-1)', column Value (n = 11)",
+        "quote": "Baseline f r (breaths min−1) | 12.2 ± 2.7"
+      }
+    },
+    {
+      "id": "rr_seated_spontaneous",
+      "description": "Breathing frequency during spontaneous breathing (Sfr), seated, first 5 min of the condition (the Methods window for Sfr; its minute in the arm is assumed first, see the protocol), mean of the 11 analysed participants; for 2 of the 11 the Sfr values are their baseline measurements (Results, as printed); measured through the oronasal mask and pneumotachograph",
+      "marker": "rr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest_then_spontaneous"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 20
+      },
+      "value": 12.2,
+      "unit": "breaths/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.7,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, column Sf r, row 'f r (breaths min−1)'",
+        "quote": "f r (breaths min−1) | 12.2 ± 3.7"
+      }
+    },
+    {
+      "id": "hr_seated_spontaneous",
+      "description": "Heart rate during spontaneous breathing (Sfr), seated, first 5 min of the condition (the window the Methods give for Sfr), mean of the 11 analysed participants (its minute in the arm is assumed first, see the protocol; for 2 of the 11 the Sfr values are their baseline measurements, Results)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest_then_spontaneous"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 20
+      },
+      "value": 58.6,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.5,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, 'Heart rate and respiratory sinus arrhythmia' paragraph; Table B3, column Sf r",
+        "quote": "Sf r 58.6 ± 8.5"
+      }
+    },
+    {
+      "id": "sbp_seated_baseline",
+      "description": "Systolic blood pressure seated at rest, the 5 min baseline before the protocol, mean of the 11 analysed participants (Table 1 does not say how baseline pressure was taken; the only continuous BP method in Methods is the Finapres)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest_then_spontaneous"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 5
+      },
+      "value": 118.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.7,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Baseline SBP (mmHg)', column Value (n = 11)",
+        "quote": "Baseline SBP (mmHg) | 118.2 ± 9.7"
+      }
+    },
+    {
+      "id": "dbp_seated_baseline",
+      "description": "Diastolic blood pressure seated at rest, the 5 min baseline before the protocol, mean of the 11 analysed participants (Table 1 does not say how baseline pressure was taken; the only continuous BP method in Methods is the Finapres)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest_then_spontaneous"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 5
+      },
+      "value": 71.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.3,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Baseline DBP (mmHg)', column Value (n = 11)",
+        "quote": "Baseline DBP (mmHg) | 71.1 ± 9.3"
+      }
+    },
+    {
+      "id": "sbp_seated_spontaneous",
+      "description": "Systolic blood pressure during spontaneous breathing (Sfr), seated, first 5 min of the condition, mean of the 11 analysed participants (its minute in the arm is assumed first, see the protocol; for 2 of the 11 the Sfr values are their baseline measurements, Results)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest_then_spontaneous"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 20
+      },
+      "value": 120.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.8,
+        "n": 11
+      },
+      "location": {
+        "where": "Table B1, row 'SBP (mmHg)', column Sf r",
+        "quote": "SBP (mmHg) | 120.0 ± 12.8"
+      }
+    },
+    {
+      "id": "dbp_seated_spontaneous",
+      "description": "Diastolic blood pressure during spontaneous breathing (Sfr), seated, first 5 min of the condition, mean of the 11 analysed participants (its minute in the arm is assumed first, see the protocol; for 2 of the 11 the Sfr values are their baseline measurements, Results)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_rest_then_spontaneous"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 20
+      },
+      "value": 71.4,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.8,
+        "n": 11
+      },
+      "location": {
+        "where": "Table B1, row 'DBP (mmHg)', column Sf r",
+        "quote": "DBP (mmHg) | 71.4 ± 8.8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "respiratory rate, heart rate, systolic and diastolic pressure in the three slow and deep breathing conditions (RESPeRATE Rfr, dynamic RSA-driven Dfr, fixed 6 breaths/min 6Ffr; Table 2, Table 3, Table 4, Table B1): paced breathing at a set frequency is not an input the model has",
+      "missing": {
+        "kind": "input",
+        "name": "paced_breathing"
+      }
+    },
+    {
+      "what": "tidal volume, spontaneous breathing 0.6 +/- 0.2 L (Table 2, row 'V T (L)'; baseline 0.6 +/- 0.1 L, Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "tidal_volume"
+      }
+    },
+    {
+      "what": "end-tidal CO2 (%) in each condition (Table 2, row 'End-tidal CO2 (%)')",
+      "missing": {
+        "kind": "marker",
+        "name": "end_tidal_gases"
+      }
+    },
+    {
+      "what": "inspiration time as a fraction of total breath time, TI/TTOT, in each condition (Table 2, row 'T I/T TOT')",
+      "missing": {
+        "kind": "marker",
+        "name": "inspiration_time"
+      }
+    },
+    {
+      "what": "respiratory sinus arrhythmia (s) and heart-rate peak-valley amplitudes by breath phase (Table 4, Table A6); heart rate in inspiration and expiration and their difference (fc,i, fc,e, fc,Delta, Table B3)",
+      "missing": {
+        "kind": "marker",
+        "name": "respiratory_sinus_arrhythmia"
+      }
+    },
+    {
+      "what": "systolic and diastolic peak-valley amplitudes within inspiration and expiration, as mmHg and as % (Table 3, Table A4, Figure 5), and breath-phase-independent peak-valley amplitudes (Table 3); inspiration and expiration means of pressure and their difference (SBPi, SBPe, SBPDelta, DBPi, DBPe, DBPDelta, Table B1)",
+      "missing": {
+        "kind": "marker",
+        "name": "peak_valley_oscillation"
+      }
+    },
+    {
+      "what": "stroke volume, peak-valley and mean values by breath phase, spontaneous and conditions (Table 5, Table B4)",
+      "missing": {
+        "kind": "marker",
+        "name": "stroke_volume"
+      }
+    },
+    {
+      "what": "cardiac output, peak-valley and mean values by breath phase (Table 5, Table B4)",
+      "missing": {
+        "kind": "marker",
+        "name": "cardiac_output"
+      }
+    },
+    {
+      "what": "total peripheral resistance, peak-valley values by breath phase (Table 6, Table B5)",
+      "missing": {
+        "kind": "marker",
+        "name": "total_vascular_resistance"
+      }
+    },
+    {
+      "what": "pulse transit time, peak-valley values by breath phase (Table 6, Table B5)",
+      "missing": {
+        "kind": "marker",
+        "name": "pulse_transit_time"
+      }
+    }
+  ]
+}
