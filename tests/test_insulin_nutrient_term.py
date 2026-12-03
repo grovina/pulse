@@ -84,40 +84,5 @@ class TestTheTerm(unittest.TestCase):
             _run(_without_nutrient_term(_model()), ogtt)[:, [_INS, _GN]])
 
 
-class TestOldCheckpoints(unittest.TestCase):
-    def _old_state(self, m):
-        state = {k: v.clone() for k, v in m.state_dict().items()
-                 if k not in ModularPhysiologyNetwork.ADDED_STATE_KEYS}
-        state["metabolic.islet.log_amino_ins_gain"] = torch.tensor(0.05)
-        return state
-
-    def test_a_state_without_the_new_keys_and_with_the_retired_one_loads(self) -> None:
-        m = _model()
-        m2 = _model()
-        m2.load_model_state(self._old_state(m), strict=True)
-        defaults = initial_values(ISLET)
-        for name in ("ins_nut_gain", "ins_nut_w_p", "ins_nut_w_f", "gn_nut_gain"):
-            self.assertAlmostEqual(
-                float(getattr(m2.metabolic.islet, f"log_{name}").exp()), float(defaults[name]), places=4)
-        self.assertFalse(hasattr(m2.metabolic.islet, "log_amino_ins_gain"))
-
-    def test_other_missing_or_extra_keys_still_fail(self) -> None:
-        m = _model()
-        state = self._old_state(m)
-        state["not.a.parameter"] = torch.zeros(1)
-        with self.assertRaises(RuntimeError):
-            _model().load_model_state(state, strict=True)
-        state = self._old_state(m)
-        state.pop(next(k for k in state if k.startswith("metabolic.insulin_baseline_net")))
-        with self.assertRaises(RuntimeError):
-            _model().load_model_state(state, strict=True)
-
-    @unittest.skipUnless(_OLD_CHECKPOINT.exists(), "set PULSE_OLD_CHECKPOINT to an iter-118 checkpoint")
-    def test_the_iter118_checkpoint_loads(self) -> None:
-        from pulse.diagnostics.probe import load_model_from_checkpoint
-        model, _ = load_model_from_checkpoint(_OLD_CHECKPOINT)
-        self.assertAlmostEqual(float(model.metabolic.islet.log_ins_nut_gain.exp()), 4.0, places=4)
-
-
 if __name__ == "__main__":
     unittest.main()

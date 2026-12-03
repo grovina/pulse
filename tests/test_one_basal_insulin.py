@@ -91,23 +91,13 @@ class TestOneBasalInsulin(unittest.TestCase):
 
 
 class TestTheSetpointScaleIsNotCarriedByTheHead(unittest.TestCase):
-    """The scale (0.65 since iter 121, 0.8 before) is a constant in front of the head, not a
-    parameter. An older checkpoint, a warm start included, keeps its trained head untouched
-    (no load adjustment), so its setpoint moves by the ratio of the scales."""
+    """The scale (0.65) is a constant in front of the head, not a parameter."""
 
-    def test_a_warm_start_keeps_the_head_and_scales_the_setpoint(self) -> None:
-        from pulse.train import load_compatible_state_dict
+    def test_setpoint_scales_from_head_output(self) -> None:
         self.assertEqual(INSULIN_SETPOINT_SCALE, 0.65)
-        self.assertEqual(ModularPhysiologyNetwork.LOAD_ADJUSTMENTS.keys(),
-                         {"metabolic.islet.log_ins_nut_gain"})
-        src = _model()
-        with torch.no_grad():
-            src.metabolic.insulin_baseline_net[-1].bias.fill_(0.3)
-        state = {k: v.clone() for k, v in src.state_dict().items()}   # a state with state_rev 1
         m = _model()
-        load_compatible_state_dict(m, state)
-        torch.testing.assert_close(
-            m.metabolic.insulin_baseline_net[-1].bias, src.metabolic.insulin_baseline_net[-1].bias)
+        with torch.no_grad():
+            m.metabolic.insulin_baseline_net[-1].bias.fill_(0.3)
         emb = torch.randn(3, EMBEDDING_DIM)
         got = m.metabolic.insulin_setpoint_raw(m.embedding_projections["metabolic"](emb))
         want = 10.0 * INSULIN_SETPOINT_SCALE * torch.exp(0.9 * torch.tanh(

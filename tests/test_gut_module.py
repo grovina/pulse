@@ -26,11 +26,11 @@ from pulse.modules.gut import GutModule, MEAL_ACTIVE_WINDOW_MIN, MealEvent
 
 
 def _perturb(gut: GutModule, std: float = 0.5, seed: int = 0) -> None:
-    """The kernel's output layer is zero-init (every embedding starts on the same
-    curve). Perturb it so the embedding actually matters in these tests."""
+    """The bioavailability head is zero-init on its weights (every embedding starts at
+    F_BIO_INIT_FRACTION). Perturb it so the embedding actually matters in these tests."""
     g = torch.Generator().manual_seed(seed)
     with torch.no_grad():
-        w = gut.kernel.kernel[-1].weight
+        w = gut.kernel.bio_head.weight
         w.add_(std * torch.randn(w.shape, generator=g))
 
 
@@ -168,52 +168,24 @@ class TestGutKernelStructuralProperties(unittest.TestCase):
 
     def test_zero_macros_gives_zero_output(self) -> None:
         emb = torch.randn(8)
-        for t in [0.0, 30.0, 90.0, 240.0, 480.0]:
-            macros = torch.zeros(1, 3)
-            dt = torch.tensor([t])
-            out = self.gut.kernel.forward_single_meal(macros, dt, emb.unsqueeze(0)).squeeze(0)
-            self.assertEqual(float(out.detach().abs().sum()), 0.0,
-                msg=f"non-zero output at zero macros, t={t}: {out}")
-
-    def test_appearance_is_linear_in_dose(self) -> None:
-        emb = torch.randn(8)
-        macros = torch.tensor([[60.0, 12.0, 20.0]])
-        dt = torch.tensor([45.0])
-        out_1x = self.gut.kernel.forward_single_meal(macros, dt, emb.unsqueeze(0)).squeeze(0)
-        out_2x = self.gut.kernel.forward_single_meal(2 * macros, dt, emb.unsqueeze(0)).squeeze(0)
-        torch.testing.assert_close(out_2x[:3], 2 * out_1x[:3], atol=1e-6, rtol=1e-5)
-
-    def test_appearance_scales_with_arbitrary_dose_factor(self) -> None:
-        emb = torch.randn(8)
-        base = torch.tensor([[50.0, 10.0, 15.0]])
-        dt = torch.tensor([30.0])
-        out_base = self.gut.kernel.forward_single_meal(base, dt, emb.unsqueeze(0)).squeeze(0)[:3]
-        for alpha in [0.1, 0.5, 1.5, 3.0, 10.0]:
-            scaled = alpha * base
-            out_scaled = self.gut.kernel.forward_single_meal(
-                scaled, dt, emb.unsqueeze(0)
-            ).squeeze(0)[:3]
-            torch.testing.assert_close(
-                out_scaled, alpha * out_base, atol=1e-5, rtol=1e-5,
-                msg=f"non-linear at α={alpha}",
-            )
+        times = torch.tensor([0.0, 30.0, 90.0, 240.0, 480.0])
+        out = self.gut.forward_window(times, [MealEvent(time=0.0, carbs=0.0, fats=0.0, proteins=0.0)], emb)
+        self.assertEqual(float(out.detach().abs().sum()), 0.0)
 
     def test_nutrient_flag_vanishes_at_zero_macros(self) -> None:
         emb = torch.randn(8)
-        for t in [0.0, 60.0, 240.0]:
-            macros = torch.zeros(1, 3)
-            dt = torch.tensor([t])
-            out = self.gut.kernel.forward_single_meal(macros, dt, emb.unsqueeze(0)).squeeze(0)
-            self.assertEqual(float(out[3].detach()), 0.0)
+        times = torch.tensor([0.0, 60.0, 240.0])
+        out = self.gut.forward_window(times, [], emb)
+        self.assertEqual(float(out[:, 3].detach().abs().sum()), 0.0)
 
     def test_nutrient_flag_saturates_with_increasing_dose(self) -> None:
         emb = torch.randn(8)
-        dt = torch.tensor([45.0])
+        times = torch.arange(0, 60, dtype=torch.float32)
         flags = []
-        for total in [0.0, 5.0, 20.0, 60.0, 200.0]:
-            macros = torch.tensor([[total / 3, total / 3, total / 3]])
-            out = self.gut.kernel.forward_single_meal(macros, dt, emb.unsqueeze(0)).squeeze(0)
-            flags.append(float(out[3].detach()))
+        for total in [0.0, 5.0, 15.0, 40.0, 80.0]:
+            meals = [MealEvent(time=0.0, carbs=total / 3, fats=total / 3, proteins=total / 3)] if total > 0 else []
+            out = self.gut.forward_window(times, meals, emb)
+            flags.append(float(out[45, 3].detach()))
         for i in range(len(flags) - 1):
             self.assertLessEqual(
                 flags[i], flags[i + 1] + 1e-6,

@@ -201,13 +201,9 @@ class TestGradientFlow(unittest.TestCase):
             float(p.grad.abs().sum()) for p in model.metabolic.parameters()
             if p.grad is not None
         )
-        proj_grad = sum(
-            float(p.grad.abs().sum())
-            for p in model.embedding_projections["metabolic"].parameters()
-            if p.grad is not None
-        )
         self.assertGreater(met_grad, 0.0)
-        self.assertGreater(proj_grad, 0.0)
+        # Parameter-free _CodeMask owns no weights.
+        self.assertEqual(sum(p.numel() for p in model.embedding_projections["metabolic"].parameters()), 0)
 
         for name, sub in (
             ("gut", model.gut),

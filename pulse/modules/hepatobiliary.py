@@ -72,7 +72,7 @@ import math
 import torch
 import torch.nn as nn
 
-from .base import ConstantFluxHead, MassActionModule
+from .base import PhysiologyModule
 from ..gastric import EMPTY_KCAL_PER_MIN, simulate_meals
 from ..types import DUODENAL_DIM, MODULE_COUPLING_CHANNELS, MODULE_MARKER_INDICES, NORM_CENTER, NORM_SCALE
 
@@ -176,13 +176,8 @@ class DuodenalDeliveryKernel(nn.Module):
         return self.forward_window(times, meals, kcal_per_min).squeeze(0)
 
 
-class HepatobiliaryModule(MassActionModule):
-    """The enterohepatic loop. Every rate is structural.
-
-    The four heads carry no parameters. Resting CCK is the typical, gallbladder
-    ejection is ``k_eject``, and synthesis is the population constant. The
-    embedding does not move them: nothing drawn identifies a person's bile.
-    """
+class HepatobiliaryModule(PhysiologyModule):
+    """The enterohepatic loop. Every rate is structural."""
 
     identified_by = {
         "log_cck_fat_gain": (
@@ -196,24 +191,15 @@ class HepatobiliaryModule(MassActionModule):
     }
 
     def __init__(self, embedding_dim: int, hidden_dim: int = 32):
-        super().__init__(
-            n_species=4,
-            n_coupling=_N_COUPLING,
-            n_external=_N_EXTERNAL,
-            embedding_dim=embedding_dim,
-            hidden_dim=hidden_dim,
-            typicals=_TYPICALS,
-            norm_scales=_NORM_SCALES,
-            head_factories={
-                _CCK_IDX: lambda inp, hd: ConstantFluxHead(),
-                _GB_IDX: lambda inp, hd: ConstantFluxHead(),
-                _INT_IDX: lambda inp, hd: ConstantFluxHead(),
-                _BA_IDX: lambda inp, hd: ConstantFluxHead(),
-            },
-        )
+        super().__init__()
+        self.n_state = 4
+        self.n_species = 4
+        self.n_coupling = _N_COUPLING
+        self.embedding_dim = embedding_dim
+        self._register_species_scale(_TYPICALS, _NORM_SCALES)
         prod_scales = [c * t for c, t in zip(_CONS_SCALES, _TYPICALS)]
-        self.prod_scale.copy_(torch.tensor(prod_scales, dtype=torch.float32))
-        self.cons_scale.copy_(torch.tensor(_CONS_SCALES, dtype=torch.float32))
+        self.register_buffer("prod_scale", torch.tensor(prod_scales, dtype=torch.float32))
+        self.register_buffer("cons_scale", torch.tensor(_CONS_SCALES, dtype=torch.float32))
 
         # CCK secretion gains, per (g/min) of duodenal delivery. Structural rather than
         # buried in the head's MLP so meal→CCK amplitude stays reachable by gradient —
@@ -357,5 +343,4 @@ class HepatobiliaryModule(MassActionModule):
         ``step`` assembles the rates from the same terms, tests and probes read them."""
         c = self.constants(embedding)
         d = self.drives(external, coupling, time_features, c)
-        raw = self.head_outputs(state, coupling, external, embedding, time_features)
-        return {**c, **d, **self.state_fluxes(state, coupling, c, d, raw)}
+        return {**c, **d, **self.state_fluxes(state, coupling, c, d, {})}

@@ -13,9 +13,9 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 | Modules | 9 (metabolic 13 states, appetite 5, stress 5, cardiovascular 5, hepatobiliary 4, gastric 3, respiratory 2, circadian 2, thermoreg 1) |
 | States | 40 |
 | Observables | 11 |
-| Parameters | 37,297 at the default widths |
-| Published numbers | 46 in 10 tables, each learned from its published value |
-| Corrections | 3 |
+| Parameters | 903 at the default widths |
+| Published numbers | 50 in 11 tables, each learned from its published value |
+| Corrections | 2 |
 | Cohort specs | 1474 authored, 153 of them curves; 1518 training points and 383 held-out points |
 | Rules | 62 training, 0 held out |
 | Coupling priors | 32 |
@@ -28,8 +28,36 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 
 One network of nine modules over 40 states, stepped by explicit Euler at one
 minute for every state. A person is a 32-number embedding; the median person
-is the zero embedding. The checkpoints of iters 113–115 have 35,551
-parameters (`--hidden-dim=48`).
+is the zero embedding.
+
+**Mechanistic v2 (2026-12-03, clean break):** all nine legacy hidden-layer MLPs
+(`CardiovascularModule`, `ThermoregModule`, `RespiratoryModule`, `AppetiteModule`
+GLP-1, `MetabolicModule` insulin/lactate/hepatic_output/muscle_glycogen, and
+`GutModuleBase` 2-layer MLP plus 693 dead mixture logits), `_HeadBank`,
+`GastricModule.split_correction`, `embedding_projections` linear matrices
+(replaced by parameter-free `_CodeMask`), checkpoint migration shims, and
+off-by-default global switches (`FITNESS_FROM_VO2MAX`, `INCRETIN_AT_GLUCOSE`,
+`--hr-act-gain`) were deleted. The model now has **903 parameters** (down 41.3×
+from 37,297), **0 legacy MLPs**, **50 published numbers in 11 tables**, and **2**
+one-dimensional shape corrections (`hill_correction`, `uptake_correction`).
+
+Untrained Mechanistic v2 scored on the full literature board (2026-12-03,
+`n_draws=4`, `seed=0`, 502 s CPU):
+- **Sealed papers** (`n=371`, 37 papers): `median |z| = 0.97 [0.84, 1.14]`,
+  `51%` within 1σ, `80%` within 2σ (beating both untrained v1's `1.19` and
+  trained iter 114's `1.32` before a single gradient step).
+- **Held-out items** (`n=12`, 4 papers): `median |z| = 0.52 [0.00, 0.76]`,
+  `75%` within 1σ, `100%` within 2σ.
+- **Training corpus** (`n=1520`, 194 papers): `median |z| = 0.77 [0.68, 0.84]`,
+  `61%` within 1σ, `83%` within 2σ.
+
+Training defaults were updated for clean cold-start literature runs:
+`--evidence-batch-size=16`, `--evidence-paper-weighting=sqrt`,
+`--evidence-huber=3.0`, `--val-draws=16`, and `--teacher-tape-weight=0.0` in
+`train/spec.json` (iter 121). A 2-epoch local cold-start sanity check
+(`batch=8`, 4 steps/epoch, 2 draws/item) ran cleanly in ~100 s/epoch with zero
+clipped backwards and finite gradients. Old 37k-parameter checkpoints are
+retired; no cloud job has been launched yet on Mechanistic v2.
 
 `--meal-details` (off in the recipe; `pulse/modules/food.py`) adds a meal
 reader of 262 parameters. It reads a meal's fibre, sugars, fat by type,

@@ -150,7 +150,7 @@ class GutModule(nn.Module):
         with ``squeeze``.
         """
         B, T = int(embedding.shape[0]), int(grams.shape[1])
-        _, f_bio = self.kernel.mixture(embedding)                       # [B, 3] appearance units per gram
+        f_bio = self.kernel.f_bio(embedding)                            # [B, 3] appearance units per gram
         # Channel order is glucose, lipid, amino — carbohydrate, fat, protein.
         ordered = torch.stack([grams[..., 0], grams[..., 2], grams[..., 1]], dim=-1)
         appearance = ordered * f_bio.unsqueeze(1)

@@ -50,7 +50,7 @@ def test_fraction_zero_changes_nothing():
     assert train == list(ALL_COHORT_STATISTICS) and val == [] and rules == list(PHYSIOLOGY_RULES)
     args = build_arg_parser().parse_args([])
     assert args.val_fraction == 0.0 and args.val_every == 1
-    assert args.val_draws == 4 and args.val_seed == 0  # the guard as it was
+    assert args.val_draws == 16 and args.val_seed == 0
 
 
 def test_selection_keeps_the_best_scored_checkpoint():

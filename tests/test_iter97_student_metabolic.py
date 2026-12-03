@@ -195,9 +195,9 @@ class TestGlycogenGates(unittest.TestCase):
 
     def test_no_learned_catabolic_threshold_exists(self) -> None:
         m = _model(5)
-        for idx in (M._LIVER_GLYCOGEN_IDX, M._MUSCLE_GLYCOGEN_IDX):
-            names = [n for n, _ in m.metabolic.heads[idx].named_parameters()]
-            self.assertFalse(any("thresh" in n or "temp" in n for n in names), names)
+        self.assertFalse(hasattr(m.metabolic, "heads"))
+        names = [n for n, _ in m.metabolic.named_parameters()]
+        self.assertFalse(any("temp" in n for n in names), names)
 
     def test_resting_36h_fast_preserves_muscle_glycogen(self) -> None:
         """The reviewer's number: 400 -> 184 g at rest. Now unchanged by construction."""
@@ -341,19 +341,14 @@ class TestPerPatientGates(unittest.TestCase):
         self.assertAlmostEqual(float(below.grad), 0.0, places=5)
 
     def test_hepatic_heads_do_not_scale_the_carbon_budget(self) -> None:
-        """Liver storage is the direct-pathway fraction. The liver head has no
-        parameters, so it cannot move glycogenolysis, gluconeogenesis, or that
-        fraction. Hepatic cons still sets the readout lag."""
+        """Hepatic readout lag ``log_k_hep`` cannot move glycogenolysis, gluconeogenesis,
+        or ``f_liver``."""
         m = _model(9, perturb=1.0)
         args = self._reference_state(m, 95.0, lgly=60.0)
         met = m.metabolic
-        hepatic = met.heads[M._HEPATIC_IDX].network[-1]
-        self.assertEqual(sum(p.numel() for p in met.heads[M._LIVER_GLYCOGEN_IDX].parameters()), 0)
-        self.assertEqual(hepatic.out_features, 1)
-        self.assertEqual(met.heads[M._MUSCLE_GLYCOGEN_IDX].network[-1].out_features, 2)
         with torch.no_grad():
             before = met.fluxes(*args)
-            hepatic.weight.mul_(4)
+            met.log_k_hep.add_(1.5)
             lagged = met.fluxes(*args)
         torch.testing.assert_close(before["glycogenolysis_plasma"], lagged["glycogenolysis_plasma"])
         torch.testing.assert_close(before["gng_plasma"], lagged["gng_plasma"])
@@ -582,17 +577,14 @@ class TestMitochondrialRole(unittest.TestCase):
         state, coupling, external, emb, tf = _inputs(m)
         s1 = state.clone(); s1[:, M._MITO_IDX] += 1.5
         with torch.no_grad():
-            p0, c0 = met.species_fluxes(state, coupling, external, emb, tf)
-            p1, c1 = met.species_fluxes(s1, coupling, external, emb, tf)
+            r0 = met(state, coupling, external, emb, tf)
+            r1 = met(s1, coupling, external, emb, tf)
         for i in range(M._N_SPECIES):
-            if i == M._MITO_IDX:
+            if i in (M._MITO_IDX, M._LACTATE_IDX):
                 continue
-            torch.testing.assert_close(p0[:, i], p1[:, i], atol=0, rtol=0)
-            torch.testing.assert_close(c0[:, i], c1[:, i], atol=0, rtol=0)
-        with torch.no_grad():
-            f0 = met.fluxes(state, coupling, external, emb, tf)
-            f1 = met.fluxes(s1, coupling, external, emb, tf)
-        self.assertFalse(torch.equal(f0["mito_rate"], f1["mito_rate"]))
+            torch.testing.assert_close(r0[:, i], r1[:, i], atol=0, rtol=0)
+        self.assertFalse(torch.equal(r0[:, M._MITO_IDX], r1[:, M._MITO_IDX]))
+        self.assertFalse(torch.equal(r0[:, M._LACTATE_IDX], r1[:, M._LACTATE_IDX]))
 
     def test_activity_above_rest_raises_mito(self) -> None:
         """Mito is a slow training-stimulus species. A rest overnight does not
@@ -790,10 +782,10 @@ class TestKetogenesisAndHepaticOutput(unittest.TestCase):
 
 
 class TestNoDeadHeads(unittest.TestCase):
-    def test_structural_species_own_no_parameters(self) -> None:
+    def test_structural_species_own_no_legacy_mlp_heads(self) -> None:
         m = _model(16)
-        for idx in (M._GLUCOSE_IDX, M._INSULIN_ACTION_IDX, M._MITO_IDX, M._FAT_MASS_IDX, M._BHB_IDX, M._FFA_IDX, M._GLUCAGON_IDX, M._LIVER_GLYCOGEN_IDX):
-            self.assertEqual(sum(p.numel() for p in m.metabolic.heads[idx].parameters()), 0)
+        self.assertFalse(hasattr(m.metabolic, "heads"))
+        self.assertFalse(hasattr(m.metabolic, "network"))
 
     def test_every_metabolic_parameter_receives_gradient(self) -> None:
         m = _model(17, perturb=0.3)

@@ -234,7 +234,7 @@ class TestHpaCascadeStillTrains(unittest.TestCase):
         s0[MI["glucose"]] = 55.0
         n = 120
         traj = integrate(
-            m, s0, torch.zeros(EMBEDDING_DIM), n, start_time_minutes=360.0, meals=[],
+            m, s0, torch.full((EMBEDDING_DIM,), 0.1), n, start_time_minutes=360.0, meals=[],
             sleep_wake=torch.full((n,), 0.8), activity=torch.full((n,), 0.5))
         cols = [MI["cortisol"], MI["acth"], MI["crh"], MI["sns_tone"], MI["epinephrine"]]
         scale = torch.tensor(NORM_SCALE)[cols]

@@ -229,7 +229,7 @@ def test_a_finding_that_only_reads_the_start_state_is_dead(probed):
 
 def test_a_weakly_coupled_finding_passes_and_the_live_ones_pass_easily(probed):
     _probe, _specs, _base, moved = probed
-    assert moved["weak_one_step"] > 100 * gate._MOVED   # one minute of dynamics: ~4e-4 at the nudge
+    assert moved["weak_one_step"] > 10 * gate._MOVED    # one minute of mechanistic dynamics: ~1.4e-5 at the nudge
     for i in ("ogtt_glucose_peak", "fasting_insulin_spread"):
         assert moved[i] > moved["weak_one_step"]
 

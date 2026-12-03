@@ -26,6 +26,11 @@ from .gastric import EMPTY_KCAL_PER_MIN, delivered_kcal
 from .published import Published
 from .types import MG_DL_PER_G
 
+GLP1_B = 10.0
+K_GLP1 = 0.2
+GLP1_MEAL_GAIN = 0.7
+GLP1_DUO_GAIN = 0.15
+
 GIP_B = 10.0
 K_GIP = 0.2  # same clearance as GLP-1; both are gone in minutes
 K_INCRETIN = 10.0
@@ -104,6 +109,14 @@ GN_NUT_GAIN = 3.0 * 2.0 * PROTEIN_GN_GAIN
 # Setpoint of basal insulin as a share of the normative centre.
 INSULIN_SETPOINT_SCALE = 0.65
 
+GLP1_KINETICS: dict[str, Published] = {
+    "glp1_b": Published(GLP1_B, "Fasting plasma GLP-1 in healthy adults"),
+    "k_glp1": Published(K_GLP1, "Plasma GLP-1 clearance"),
+    "glp1_meal_gain": Published(
+        GLP1_MEAL_GAIN, "Postprandial GLP-1 rise on carbohydrate appearance"),
+    "glp1_duo_gain": Published(
+        GLP1_DUO_GAIN, "L-cell GLP-1 release from duodenal fat and protein"),
+}
 GIP_KINETICS: dict[str, Published] = {
     "gip_b": Published(GIP_B, "Fasting plasma GIP in healthy adults"),
     "k_gip": Published(K_GIP, "Plasma GIP decay after an intravenous bolus"),
@@ -182,34 +195,16 @@ def incretin_factor_t(
 
 # --- Incretin at ordinary glucose (soma's GLP-1 result; see ../soma/STATE.md) -----------
 # Soma's beta-cell secretes to GLP-1 at ordinary glucose, not only above the fasting
-# setpoint. This term is that: gain x gamma x (the incretin factor above the person's own
-# fasted factor) x a sigmoid of G x a stimulus floor. Off by default (the switch); with it
-# on the gain still starts at zero (``metabolic.incretin_glu_gain``), so nothing changes
-# until a run trains it.
-INCRETIN_AT_GLUCOSE = False
+# setpoint. With structural GLP-1 and GIP kinetics, fasted levels sit identically at
+# glp1_b / gip_b (zero fasting drift), so no deadband or global switch is needed.
+# The gain starts at zero and is kept non-negative.
 INC_GLU_THRESHOLD = 90.0      # mg/dL: where the sigmoid of G is one half (initial value)
 INC_GLU_WIDTH = 10.0          # mg/dL: its width (initial value)
-# Incretin-factor units kept out of the excess: the person's fasted level is read off their
-# GLP-1 head at rest, and GLP-1 drifts up over a long fast, so a margin (0.5 of a factor
-# that runs 1.4 to 4.6 on iter 120) keeps a fasted arm at a few percent of its insulin
-# with the gain at 1 and leaves a meal's excess standing.
-INC_GLU_DEADBAND = 0.5
 INC_GLU_STIM_FLOOR = 20.0     # mg/dL of stimulus the term stands for at full gate
-# Hours of day the person's fasted GLP-1 is averaged over (the head reads the clock).
-FASTED_HOURS = (2.0, 8.0, 14.0, 20.0)
-
-
-def set_incretin_at_glucose(on: bool) -> None:
-    """Set the module switch for this process. A run that trains the term turns it on, and
-    whatever loads that run's checkpoint sets it the same way."""
-    global INCRETIN_AT_GLUCOSE
-    INCRETIN_AT_GLUCOSE = bool(on)
 
 
 def hold_incretin_gain_nonneg(optimizer: torch.optim.Optimizer, gain: torch.nn.Parameter) -> None:
-    """After every step of ``optimizer``, clamp ``gain`` to at least 0 (``--incretin-gain-nonneg``).
-    A clamp, not a softplus: the gain starts at exactly 0 and a softplus of a raw number cannot sit
-    there with a gradient. A step that would go negative lands on 0 and the next one can leave."""
+    """After every step of ``optimizer``, clamp ``gain`` to at least 0."""
     def _clamp(*_args, **_kwargs) -> None:
         with torch.no_grad():
             gain.clamp_(min=0.0)
@@ -223,8 +218,20 @@ def incretin_at_glucose_t(
 ) -> torch.Tensor:
     """The dimensionless drive (a stimulus in mg/dL): zero when the incretin factor is at or
     below the person's fasted one, so a fasted person gets none of it."""
-    excess = torch.relu(incretin - fasted_incretin - INC_GLU_DEADBAND)
-    return gain * INC_GLU_STIM_FLOOR * excess * torch.sigmoid((glucose - threshold) / width)
+    excess = torch.relu(incretin - fasted_incretin)
+    return torch.relu(gain) * INC_GLU_STIM_FLOOR * excess * torch.sigmoid((glucose - threshold) / width)
+
+
+def glp1_rate_t(
+    glp1: torch.Tensor, ra_carb: torch.Tensor, duo_fat: torch.Tensor, duo_prot: torch.Tensor,
+    kinetics: Mapping[str, torch.Tensor],
+) -> torch.Tensor:
+    """Structural GLP-1 rate (pmol/L/min). Resting fixed point is identically ``glp1_b``."""
+    return (
+        -kinetics["k_glp1"] * (glp1 - kinetics["glp1_b"])
+        + kinetics["glp1_meal_gain"] * torch.clamp(ra_carb, min=0.0)
+        + kinetics["glp1_duo_gain"] * (torch.clamp(duo_fat, min=0.0) + torch.clamp(duo_prot, min=0.0))
+    )
 
 
 def gip_rate_t(

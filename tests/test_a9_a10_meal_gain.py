@@ -173,7 +173,7 @@ class TestColdStartIsPreserved(unittest.TestCase):
         being the kernel output layer's own 0.01-std weight noise."""
         m = _model(0)
         with torch.no_grad():
-            _, f_bio = m.gut.kernel.mixture(
+            f_bio = m.gut.kernel.f_bio(
                 m.embedding_projections["gut"](torch.zeros(EMBEDDING_DIM)))
         expected = GutModuleBase.F_BIO_INIT_FRACTION * MG_DL_PER_G
         self.assertAlmostEqual(expected, 6.178, places=3)

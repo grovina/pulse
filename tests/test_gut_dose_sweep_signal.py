@@ -193,13 +193,9 @@ class TestGradientFlow(unittest.TestCase):
             float(p.grad.abs().sum()) for p in model.gut.parameters()
             if p.grad is not None
         )
-        gut_proj_grad = sum(
-            float(p.grad.abs().sum())
-            for p in model.embedding_projections["gut"].parameters()
-            if p.grad is not None
-        )
         self.assertGreater(gut_kernel_grad, 0.0)
-        self.assertGreater(gut_proj_grad, 0.0)
+        # Parameter-free _CodeMask owns no weights.
+        self.assertEqual(sum(p.numel() for p in model.embedding_projections["gut"].parameters()), 0)
 
         # Modules that don't participate in gut.forward_window must have no
         # gradient at all from this loss.

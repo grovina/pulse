@@ -55,15 +55,15 @@ def test_patterns_parse_and_default_is_everything() -> None:
 
 def test_freeze_keeps_only_the_matches() -> None:
     m = _tiny()
-    got = _freeze_all_but(m, ("cardiovascular.hr_slow_gain", "cardiovascular.slow_tau_raw"))
+    got = _freeze_all_but(m, ("cardiovascular._hr_slow_raw", "cardiovascular.slow_tau_raw"))
     assert len(got) == 2
     on = {n for n, p in m.named_parameters() if p.requires_grad}
-    assert on == {"cardiovascular.hr_slow_gain", "cardiovascular.slow_tau_raw"}
+    assert on == {"cardiovascular._hr_slow_raw", "cardiovascular.slow_tau_raw"}
 
 
 def test_a_pattern_that_matches_nothing_fails_fast() -> None:
     with pytest.raises(ValueError, match="no_such"):
-        _freeze_all_but(_tiny(), ("cardiovascular.hr_slow_gain", "no_such.*"))
+        _freeze_all_but(_tiny(), ("cardiovascular._hr_slow_raw", "no_such.*"))
 
 
 def test_train_only_leaves_the_rest_bit_identical(tmp_path, warm) -> None:
@@ -87,7 +87,7 @@ def test_default_trains_everything(tmp_path, warm) -> None:
 
 def test_a_loss_with_no_grad_path_is_skipped_not_an_error(tmp_path, warm) -> None:
     before = torch.load(warm, map_location="cpu", weights_only=False)["model_state"]
-    ck = _run(tmp_path, "nograd.pt", warm, train_only="cardiovascular.hr_*")  # the tape never reaches them
+    ck = _run(tmp_path, "nograd.pt", warm, train_only="cardiovascular._hr_fit_raw")
     assert all(torch.equal(before[k], v) for k, v in ck["model_state"].items())
 
 

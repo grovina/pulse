@@ -29,7 +29,6 @@ from .types import (
     GUT_CHANNEL_INDEX, DUODENAL_CHANNEL_INDEX,
     NORM_CENTER, NORM_SCALE, OBSERVABLE_IDS,
 )
-from . import incretin
 from .gastric import (
     EMPTY_KCAL_PER_MIN, simulate, simulate_by_meal, simulate_meals, swallow_by_meal, swallow_from_meals,
     swallow_from_member_meals,
@@ -69,17 +68,6 @@ _MODULE_ORDER_INDEX: tuple[int, ...] = tuple(
     i for name in _MODULE_ORDER for i in MODULE_MARKER_INDICES[name])
 if sorted(_MODULE_ORDER_INDEX) != list(range(STATE_DIM)):
     raise RuntimeError("MODULE_MARKER_INDICES must partition the state vector")
-
-# The PROTOCOL vector a rollout knows in advance, per member and minute (the head
-# bank's exogenous first-layer input): [gut appearance (4) | duodenal delivery (3) |
-# sleep_wake | activity | time features (4)]. The SGLT2, glucose-infusion and glucose-clamp
-# inputs are not in this vector. They reach the metabolic law through the external dict,
-# and the heads do not read them.
-_Z_GUT = 0
-_Z_DUO = GUT_OUTPUT_DIM
-_Z_EXTERNAL = {"sleep_wake": _Z_DUO + DUODENAL_DIM, "activity": _Z_DUO + DUODENAL_DIM + 1}
-_Z_TIME = _Z_DUO + DUODENAL_DIM + 2
-_Z_DIM = _Z_TIME + TIME_FEATURES_DIM
 
 
 def _exp_step(x: torch.Tensor, rate: torch.Tensor, dt: float | torch.Tensor) -> torch.Tensor:
@@ -261,10 +249,22 @@ def euler_step(
     return new_state
 
 
+class _CodeMask(nn.Module):
+    """Parameter-free person-code view that masks out ``HR_FITNESS_COL`` (the last
+    coordinate), so only the heart-rate fitness gain reads VO2max."""
+
+    def __init__(self, code_dim: int) -> None:
+        super().__init__()
+        self.code_dim = code_dim
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        mask = torch.ones(x.shape[-1], dtype=x.dtype, device=x.device)
+        mask[self.code_dim - 1] = 0.0
+        return x * mask
+
+
 class _CodeLinear(nn.Linear):
-    """A linear layer on the person code that never sees its last coordinate (the heart-rate
-    fitness, ``HR_FITNESS_COL``). Same parameters and state-dict keys as ``nn.Linear``; the
-    column is multiplied by a zero inside ``forward``, every other value passes bit for bit."""
+    """A linear layer on the person code that masks out ``HR_FITNESS_COL``."""
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         mask = torch.ones(self.in_features, dtype=x.dtype, device=x.device)
@@ -296,38 +296,30 @@ class ModularPhysiologyNetwork(nn.Module):
         super().__init__()
         self.embedding_dim = embedding_dim
 
-        # Per-module embedding projections. iter 60 widened these alongside
-        # EMBEDDING_DIM 32->64 (the spec-R1 capacity pivot). appetite gets the
-        # largest relative bump (6->16): it owns glp1+ghrelin, the only two
-        # markers with mean_mape >1, which a 6-dim projection could not encode
-        # as independent patient-specific spike manifolds.
+        # Parameter-free masked views of the person code: each organ's own linear
+        # setpoint heads map directly from the masked person code with zero
+        # redundant projection matrices.
         self._emb_dims = {
-            "gut": 16,
-            "metabolic": 20,
-            "appetite": 16,
-            "stress": 12,
-            "cardiovascular": 16,
-            "thermoreg": 8,
-            "respiratory": 8,
+            name: embedding_dim
+            for name in ("gut", "metabolic", "appetite", "stress",
+                         "cardiovascular", "thermoreg", "respiratory")
         }
         self.embedding_projections = nn.ModuleDict({
-            name: _CodeLinear(embedding_dim, dim, embedding_dim)
-            for name, dim in self._emb_dims.items()
+            name: _CodeMask(embedding_dim)
+            for name in self._emb_dims
         })
 
         # Modules
-        self.gut = GutModule(self._emb_dims["gut"], gut_hidden)
-        self.metabolic = MetabolicModule(self._emb_dims["metabolic"], metabolic_hidden)
-        self.appetite = AppetiteModule(self._emb_dims["appetite"], appetite_hidden)
-        self.stress = StressModule(self._emb_dims["stress"], stress_hidden)
-        self.cardiovascular = CardiovascularModule(self._emb_dims["cardiovascular"], cardiovascular_hidden)
-        self.thermoreg = ThermoregModule(self._emb_dims["thermoreg"], thermoreg_hidden)
-        self.respiratory = RespiratoryModule(self._emb_dims["respiratory"], respiratory_hidden)
+        self.gut = GutModule(embedding_dim, gut_hidden)
+        self.metabolic = MetabolicModule(embedding_dim, metabolic_hidden)
+        self.appetite = AppetiteModule(embedding_dim, appetite_hidden)
+        self.stress = StressModule(embedding_dim, stress_hidden)
+        self.cardiovascular = CardiovascularModule(embedding_dim, cardiovascular_hidden)
+        self.thermoreg = ThermoregModule(embedding_dim, thermoreg_hidden)
+        self.respiratory = RespiratoryModule(embedding_dim, respiratory_hidden)
         self.hepatobiliary = HepatobiliaryModule(0, hepatobiliary_hidden)
         self.gastric = GastricModule(0)
         self.circadian = CircadianModule(0)
-        # Duodenal delivery is the same compartment as the stomach and the gut's
-        # appearance. It takes no embedding; the rate is the gastric module's.
         self.duodenal = DuodenalDeliveryKernel()
 
         self._modules_by_name = {
@@ -350,8 +342,6 @@ class ModularPhysiologyNetwork(nn.Module):
                     f"({n_expected}: {MODULE_COUPLING_CHANNELS[name]})"
                 )
 
-        # Every constructor argument, so a checkpoint can rebuild the exact layout
-        # without re-deriving module widths from `hidden_dim` (see `from_checkpoint`).
         self.constructor_kwargs = {
             "embedding_dim": int(embedding_dim),
             "metabolic_hidden": int(metabolic_hidden),
@@ -364,26 +354,16 @@ class ModularPhysiologyNetwork(nn.Module):
             "hepatobiliary_hidden": int(hepatobiliary_hidden),
         }
         if meal_details:
-            # Recorded only when on, so a checkpoint without it is the model of before.
             self.constructor_kwargs["meal_details"] = True
 
-        # Learned defaults for missing external inputs (iter 97; review item 1.7 and
-        # student-review item 13). Through iter 96 these were two GLOBAL scalars,
-        # `default_sleep_wake = 0.5` and `default_activity = 0.1` — the PRD and the
-        # docstring above promised a default "conditioned on embedding and time", and
-        # 0.1 is not rest: at the teacher's meaning it is +8.3 bpm of activity drive on
-        # every real-data night scored at that default. The default is now a small head
-        # on (embedding, time features) emitting
-        #     sleep_wake = σ(a),   activity = sleep_wake · σ(b)
-        # so a default that says "asleep" implies rest, and rest = 0 is representable
-        # (σ(b) → 0). Zero-init output weights; biases give sleep_wake 0.5 and an awake
-        # NEAT floor of 0.02 at cold start (so activity 0.01 — not 0.1).
+        # Linear default head for missing external inputs (sleep_wake, activity).
+        # Zero-init weights => sleep_wake = 0.5, awake NEAT activity = 0.02 at init.
         self.default_inputs_net = nn.Sequential(
-            _CodeLinear(embedding_dim + TIME_FEATURES_DIM, 16, embedding_dim), nn.Tanh(), nn.Linear(16, 2),
+            _CodeLinear(embedding_dim + TIME_FEATURES_DIM, 2, embedding_dim),
         )
         with torch.no_grad():
-            self.default_inputs_net[-1].weight.zero_()
-            self.default_inputs_net[-1].bias.copy_(
+            self.default_inputs_net[0].weight.zero_()
+            self.default_inputs_net[0].bias.copy_(
                 torch.tensor([0.0, math.log(0.02 / 0.98)]))
 
         # State indices per module
@@ -406,62 +386,16 @@ class ModularPhysiologyNetwork(nn.Module):
 
         self.register_buffer("norm_center", torch.tensor(NORM_CENTER, dtype=torch.float32))
         self.register_buffer("norm_scale", torch.tensor(NORM_SCALE, dtype=torch.float32))
-        # Rates are assembled by concatenating the modules' outputs in _MODULE_ORDER
-        # and gathering them back into marker order (not persisted: derived from types).
         inverse = [0] * STATE_DIM
         for pos, marker in enumerate(_MODULE_ORDER_INDEX):
             inverse[marker] = pos
         self.register_buffer(
             "_marker_from_module_order", torch.tensor(inverse, dtype=torch.long), persistent=False)
-        # Static index maps for planned rollouts, per (purpose, module, device).
         self._index_cache: dict[tuple[str, str, str], object] = {}
-
-        # What a meal is made of, read into its speed through the stomach and its
-        # absorbed share (``modules/food.py``). Off by default: then there is no reader,
-        # no parameter and no change. Built last, so switching it on leaves every other
-        # module's initial weights where the same seed puts them without it.
         self.meal_reader: Optional[MealReader] = MealReader() if meal_details else None
-        # Marks a state written after LOAD_ADJUSTMENTS' change (see below).
-        self.register_buffer("state_rev", torch.ones(()))
-
-    # Parameters added or retired since a checkpoint was written. A checkpoint
-    # without the first starts them at their published defaults; one carrying
-    # the second drops them. Any other missing or extra key is still an error.
-    ADDED_STATE_KEYS = frozenset({
-        "metabolic.islet.log_ins_nut_gain", "metabolic.islet.log_ins_nut_w_p",
-        "metabolic.islet.log_ins_nut_w_f", "metabolic.islet.log_gn_nut_gain",
-        "state_rev",
-        "cardiovascular.hr_fit_gain", "cardiovascular.hr_slow_gain",
-        "cardiovascular.slow_tau_raw", "cardiovascular.hr_act_gain_raw",
-        "metabolic.incretin_glu_gain", "metabolic.log_incretin_glu_thr",
-        "metabolic.log_incretin_glu_width",
-    })
-    RETIRED_STATE_KEYS = frozenset({"metabolic.islet.log_amino_ins_gain"})
-    # A checkpoint written before the meal-gated muscle share and the epinephrine
-    # gate on the insulin setpoint has no ``state_rev``. Loading it carries the
-    # trained values over by these additive log offsets (key present only), so the
-    # nutrient insulin gain stays where the new default is, twice the old one.
-    LOAD_ADJUSTMENTS = {"metabolic.islet.log_ins_nut_gain": math.log(2.0)}
-
-    @classmethod
-    def adjusted_state(cls, state: dict) -> dict:
-        """``state`` with ``LOAD_ADJUSTMENTS`` applied if it has no ``state_rev``.
-        Every load of an older checkpoint goes through this, warm starts too."""
-        state = cls._with_current_norm(state)
-        if "state_rev" in state:
-            return state
-        state = dict(state)
-        for k, delta in cls.LOAD_ADJUSTMENTS.items():
-            if k in state:
-                state[k] = state[k] + delta
-        return state
 
     @staticmethod
     def _with_current_norm(state: dict) -> dict:
-        """``state`` with ``norm_center`` and ``norm_scale`` as this tree's marker table has
-        them. They are constants of ``types.py`` kept as buffers, one entry per marker: a
-        checkpoint written before a marker was appended holds the shorter table, and the
-        markers it knew keep their places, so the current table replaces it."""
         out = state
         for key, table in (("norm_center", NORM_CENTER), ("norm_scale", NORM_SCALE)):
             old = state.get(key)
@@ -472,20 +406,8 @@ class ModularPhysiologyNetwork(nn.Module):
         return out
 
     def load_model_state(self, state: dict, strict: bool = True) -> None:
-        """``load_state_dict`` that is strict except for ``ADDED_STATE_KEYS`` and
-        ``RETIRED_STATE_KEYS``, and that applies ``LOAD_ADJUSTMENTS`` to a state
-        without ``state_rev``."""
-        state = self.adjusted_state(state)
-        if not strict:
-            self.load_state_dict(state, strict=False)
-            return
-        state = {k: v for k, v in state.items() if k not in self.RETIRED_STATE_KEYS}
-        result = self.load_state_dict(state, strict=False)
-        missing = [k for k in result.missing_keys if k not in self.ADDED_STATE_KEYS]
-        if missing or result.unexpected_keys:
-            raise RuntimeError(
-                f"Error(s) in loading state_dict: missing keys {missing}, "
-                f"unexpected keys {list(result.unexpected_keys)}")
+        state = self._with_current_norm(state)
+        self.load_state_dict(state, strict=strict)
 
     @classmethod
     def from_checkpoint(cls, checkpoint: dict, strict: bool = True) -> "ModularPhysiologyNetwork":
@@ -643,45 +565,22 @@ class ModularPhysiologyNetwork(nn.Module):
             self._index_cache[key] = cached
         return cached
 
-    def _head_input_layout(self, module: str, device: torch.device) -> "_HeadInputLayout":
-        key = ("heads", module, str(device))
-        cached = self._index_cache.get(key)
-        if cached is None:
-            cached = _HeadInputLayout(module, self._modules_by_name[module], device)
-            self._index_cache[key] = cached
-        return cached
-
     def body_quantities(self, embedding: torch.Tensor) -> dict[str, torch.Tensor]:
-        """What more than one organ reads, held once: basal insulin and body mass
-        decoded from the metabolic projection, and the metabolic module's numbers
-        that thermoreg also reads (fat absorption, the thermic fractions). Each is
-        ``[B]``.
-
-        ``embedding`` is the person code ``[B, E]``, not a module's private
-        projection. Appetite reads ``ib`` from here; it does not decode its own.
-        Body mass is the metabolic compartment's size. The gas ledger uses it
-        for the glucose volume and for CO₂, and publishes the ventilatory rise.
-        No other organ binds the kilograms.
-        """
+        """What more than one organ reads, held once."""
         if embedding.dim() != 2:
             raise ValueError(
                 f"body_quantities expects the person code [B, E], got {tuple(embedding.shape)}"
             )
         met = self.embedding_projections["metabolic"](embedding)
         batch = embedding.shape[0]
-        fasted: dict[str, torch.Tensor] = {}
-        if incretin.INCRETIN_AT_GLUCOSE:
-            # The person's own fasted GLP-1 and GIP, which the incretin-at-glucose term
-            # measures its excess against (``pulse.incretin``). Only read when it is on.
-            fasted["glp1_fasted"], fasted["gip_fasted"] = self.appetite.fasted_incretin_levels(
-                self.embedding_projections["appetite"](embedding))
+        glp1_fasted, gip_fasted = self.appetite.fasted_incretin_levels(
+            self.embedding_projections["appetite"](embedding))
         return {
-            **fasted,
+            "glp1_fasted": glp1_fasted,
+            "gip_fasted": gip_fasted,
             "ib": self.metabolic.insulin_setpoint_raw(met).clamp(min=1e-3),
             "body_mass_kg": self.metabolic.body_mass_kg(met),
             **{k: v.expand(batch) for k, v in self.metabolic.body_numbers().items()},
-            # The person's fitness coordinate, in SD (a VO2max of 38 is 0, 47 is +1:
-            # ``training.factors``). The heart-rate path reads it for its fitness gain.
             "fitness_z": embedding[:, self.embedding_dim - 1],
         }
 
@@ -903,9 +802,8 @@ class ModularPhysiologyNetwork(nn.Module):
                 drv = mod.drives(ext, coupling, time_feats, const)
                 if extra:
                     drv = {**drv, **extra}
-                raw = mod.head_outputs(own, coupling, ext, emb[name], time_feats)
                 decays.append(_as_rate_shape(
-                    mod.decay_rates(own, coupling, const, drv, raw), rate, name))
+                    mod.decay_rates(own, coupling, const, drv, {}), rate, name))
             else:
                 decays.append(None)
         rates = torch.cat(parts, dim=-1).index_select(-1, self._marker_from_module_order)
@@ -946,154 +844,11 @@ def _assemble_decay(
     return cat.index_select(-1, marker_order)
 
 
-class _HeadBank:
-    """Every MLP head of every module, evaluated as ONE three-layer network per step.
-
-    The model has eight small Linear-Tanh-Linear-Tanh-Linear heads (four metabolic, one
-    appetite, and one driver each for cardiovascular, thermoregulation and respiratory);
-    called one by one they cost ~70 matmuls and ~200 dispatches per simulated minute. Here their
-    weights are stacked once per rollout (from the CURRENT parameters, so edits and
-    optimizer steps between rollouts are always seen): the hidden layers become one
-    block-diagonal matmul, and the first layer is split by where each input column
-    comes from (``PhysiologyModule.head_input_sources``) —
-
-    * ODE markers (a module's own state and its marker couplings): ``norm_state @ W1``
-      per step;
-    * the protocol (gut / duodenal channels, sleep, activity, time): one matmul over
-      the whole ``[B, T]`` window up front;
-    * the embedding projection and the bias: once per member.
-
-    The blocks are built with differentiable slicing / scattering, so autograd carries
-    every step's gradient back to the original per-head parameters. The arithmetic
-    is the same as calling each head, summed in a different order (float rounding
-    only).
-    """
-
-    def __init__(
-        self,
-        model: "ModularPhysiologyNetwork",
-        emb: dict[str, torch.Tensor],
-        z: torch.Tensor,
-    ) -> None:
-        w1_state: list[torch.Tensor] = []
-        w1_exo: list[torch.Tensor] = []
-        first: list[torch.Tensor] = []
-        w2: list[torch.Tensor] = []
-        b2: list[torch.Tensor] = []
-        w3: list[torch.Tensor] = []
-        b3: list[torch.Tensor] = []
-        self.slots: dict[str, list[tuple[object, int]]] = {}
-        splits: list[int] = []
-        for name in _MODULE_ORDER:
-            mod = model._modules_by_name[name]
-            nets = mod.mlp_heads()
-            if not nets:
-                continue
-            layout = model._head_input_layout(name, z.device)
-            for key, net in nets.items():
-                l1, l2, l3 = _three_layers(name, key, net)
-                W1 = l1.weight
-                H = W1.shape[0]
-                w1_state.append(W1.new_zeros(STATE_DIM, H).index_add(
-                    0, layout.state_rows, W1.index_select(1, layout.state_cols).t()))
-                w1_exo.append(W1.new_zeros(_Z_DIM, H).index_add(
-                    0, layout.exo_rows, W1.index_select(1, layout.exo_cols).t()))
-                first.append(emb[name] @ W1.index_select(1, layout.emb_cols).t() + l1.bias)
-                w2.append(l2.weight.t())
-                b2.append(l2.bias)
-                w3.append(l3.weight.t())
-                b3.append(l3.bias)
-                self.slots.setdefault(name, []).append((key, len(splits)))
-                splits.append(l3.out_features)
-        self.splits = splits
-        self.w1_state = torch.cat(w1_state, dim=1)                     # [S, H]
-        exo = torch.matmul(z, torch.cat(w1_exo, dim=1))               # [B, T, H]
-        self.exo_steps = _per_step(exo + torch.cat(first, dim=-1).unsqueeze(1))
-        self.w2 = torch.block_diag(*w2)
-        self.b2 = torch.cat(b2)
-        self.w3 = torch.block_diag(*w3)
-        self.b3 = torch.cat(b3)
-
-    def __call__(self, norm_state: torch.Tensor, exo_t: torch.Tensor) -> list[torch.Tensor]:
-        h = torch.tanh(torch.addmm(exo_t, norm_state, self.w1_state))
-        h = torch.tanh(torch.addmm(self.b2, h, self.w2))
-        return list(torch.addmm(self.b3, h, self.w3).split(self.splits, dim=-1))
-
-
 def _per_step(x: torch.Tensor) -> tuple[torch.Tensor, ...]:
-    """``[B, T, ...]`` → T contiguous ``[B, ...]`` slices, made once per rollout.
-
-    Unbinding once matters for the backward: a per-step select of the window would
-    materialise a full-size zero gradient on every step (O(T²) memory traffic). The
-    time-major copy gives every slice the same canonical strides (``.contiguous()``
-    would keep a batch-1 window's stride on its size-1 dim), which compiled steps
-    guard on.
-    """
+    """``[B, T, ...]`` → T contiguous ``[B, ...]`` slices, made once per rollout."""
     if _COMPILED_STEP is not None and torch.is_grad_enabled() and not x.requires_grad:
-        # Compiled steps are specialised on which inputs carry gradient; making every
-        # protocol input carry it keeps that from multiplying the variants (a logged
-        # vs a defaulted sleep series, the teacher's absorption vs the student's).
         x = x.detach().requires_grad_(True)
     return x.transpose(0, 1).clone(memory_format=torch.contiguous_format).unbind(0)
-
-
-def _three_layers(name: str, key: object, net: nn.Module) -> tuple[nn.Linear, nn.Linear, nn.Linear]:
-    layers = list(net)
-    shape_ok = (
-        len(layers) == 5
-        and all(isinstance(layers[i], nn.Linear) for i in (0, 2, 4))
-        and all(isinstance(layers[i], nn.Tanh) for i in (1, 3))
-    )
-    if not shape_ok:
-        raise TypeError(
-            f"{name} head {key!r}: the fused integrator expects Linear-Tanh-Linear-Tanh-Linear, "
-            f"got {net}",
-        )
-    return layers[0], layers[2], layers[4]
-
-
-class _HeadInputLayout:
-    """Where each column of one module's head input comes from (see ``_HeadBank``)."""
-
-    def __init__(self, name: str, mod: nn.Module, device: torch.device) -> None:
-        state_rows: list[int] = []
-        state_cols: list[int] = []
-        exo_rows: list[int] = []
-        exo_cols: list[int] = []
-        emb_cols: list[int] = []
-        channels = MODULE_COUPLING_CHANNELS[name]
-        for col, (kind, j) in enumerate(mod.head_input_sources()):
-            if kind == "state":
-                state_rows.append(MODULE_MARKER_INDICES[name][j])
-                state_cols.append(col)
-            elif kind == "coupling":
-                ch = channels[j]
-                if ch in GUT_CHANNEL_INDEX:
-                    exo_rows.append(_Z_GUT + GUT_CHANNEL_INDEX[ch])
-                    exo_cols.append(col)
-                elif ch in DUODENAL_CHANNEL_INDEX:
-                    exo_rows.append(_Z_DUO + DUODENAL_CHANNEL_INDEX[ch])
-                    exo_cols.append(col)
-                else:
-                    state_rows.append(MARKER_INDEX[ch])
-                    state_cols.append(col)
-            elif kind == "external":
-                exo_rows.append(_Z_EXTERNAL[mod.external_inputs[j]])
-                exo_cols.append(col)
-            elif kind == "embedding":
-                emb_cols.append(col)
-            elif kind == "time":
-                exo_rows.append(_Z_TIME + j)
-                exo_cols.append(col)
-            else:
-                raise ValueError(f"{name}: unknown head input source {kind!r}")
-
-        def _t(xs: list[int]) -> torch.Tensor:
-            return torch.tensor(xs, dtype=torch.long, device=device)
-
-        self.state_rows, self.state_cols = _t(state_rows), _t(state_cols)
-        self.exo_rows, self.exo_cols = _t(exo_rows), _t(exo_cols)
-        self.emb_cols = _t(emb_cols)
 
 
 class _ModulePlan:
@@ -1110,14 +865,12 @@ class _ModulePlan:
         T: int,
         state_idx: torch.Tensor,
         coupling_idx: torch.Tensor,
-        head_slots: list[tuple[object, int]],
     ) -> None:
         self.name = name
         self.module = mod
         self.const = const
         self.state_idx = state_idx
         self.coupling_idx = coupling_idx
-        self.head_slots = head_slots
         self.reports_decay = _reports_decay(mod)
         self.fixed: dict[str, torch.Tensor] = {}
         self.per_step: dict[str, tuple[torch.Tensor, ...]] = {}
@@ -1129,15 +882,7 @@ class _ModulePlan:
 
 
 class _RolloutPlan:
-    """Everything a rollout knows before its first step, computed once.
-
-    ``rates(state, inputs(t))`` then does only the work that depends on the ODE
-    state: the head bank, each module's ``step`` and the coupling gathers. The pointwise
-    ``ModularPhysiologyNetwork.forward`` and this plan call the same module code
-    (``PhysiologyModule``), so they compute the same rates. ``rates_and_decay`` adds the
-    modules' decay rates (PLAN B2) from the same constants, drives and head outputs; with no
-    module reporting one the decay is ``None`` and a step is plain Euler.
-    """
+    """Everything a rollout knows before its first step, computed once."""
 
     def __init__(
         self,
@@ -1165,8 +910,6 @@ class _RolloutPlan:
         self.marker_order = model._marker_from_module_order
         self.observables = OBSERVABLE_IDS
 
-        # Absolute clock, per member: computed in float64 exactly like the historical
-        # per-step ``(start + step·dt) % 1440`` Python float, then cast.
         start = torch.as_tensor(start_time_minutes, dtype=torch.float64, device=device).reshape(-1, 1)
         clock = torch.arange(T, dtype=torch.float64, device=device) * float(dt)
         t_abs = torch.remainder(start + clock, 1440.0).to(torch.float32).expand(B, T)
@@ -1174,20 +917,15 @@ class _RolloutPlan:
         sw, act = model.resolve_external_inputs(embedding, time_feats, sleep_wake, activity)
 
         def exogenous(x: Optional[torch.Tensor]) -> torch.Tensor:
-            """A drug-like series over the window: missing (or NaN) is zero, not a default."""
             return sw.new_zeros(sw.shape) if x is None else torch.nan_to_num(x.expand(sw.shape), nan=0.0)
 
         emb = {name: proj(embedding) for name, proj in model.embedding_projections.items()}
         for name in _MODULE_ORDER:
             emb.setdefault(name, embedding.new_zeros(B, 0))
 
-        z = torch.cat([gut, duo, sw.unsqueeze(-1), act.unsqueeze(-1), time_feats], dim=-1)
-        self.bank = _HeadBank(model, emb, z)
         self.gut_steps = _per_step(gut)
         self.duo_steps = _per_step(duo)
 
-        # Drives see the protocol for the whole window at once, flattened to [B*T].
-        # Marker coupling channels are NaN there: a drive must not read the state.
         nan_state = torch.full((B, T, STATE_DIM), float("nan"), dtype=gut.dtype, device=device)
         protocol_coupling = torch.cat([nan_state, gut, duo], dim=-1)
         external = {
@@ -1221,14 +959,13 @@ class _RolloutPlan:
             )
             self.modules.append(_ModulePlan(
                 name, mod, mod.bind_body(mod.constants(emb[name]), body), drives, B, T,
-                state_idx, coupling_idx, self.bank.slots.get(name, []),
+                state_idx, coupling_idx,
             ))
 
     def inputs(self, t: int) -> tuple[torch.Tensor, ...]:
-        """Step ``t``'s protocol tensors, flat: head-bank first-layer offset, gut,
-        duodenal, then every module's per-step drives in plan order."""
+        """Step ``t``'s protocol tensors: gut, duodenal, then per-step drives."""
         return (
-            self.bank.exo_steps[t], self.gut_steps[t], self.duo_steps[t],
+            self.gut_steps[t], self.duo_steps[t],
             *(steps[t] for m in self.modules for steps in m.per_step.values()),
         )
 
@@ -1238,15 +975,12 @@ class _RolloutPlan:
     def rates_and_decay(
         self, state: torch.Tensor, step_inputs: tuple[torch.Tensor, ...],
     ) -> tuple[torch.Tensor, Optional[torch.Tensor]]:
-        """``(rates, decay)`` for ``euler_step``; ``decay`` is ``None`` if no module reports one."""
         rates, decay, _published = self._evaluate(state, step_inputs, with_decay=True, observe=False)
         return rates, decay
 
     def observed_step(
         self, state: torch.Tensor, step_inputs: tuple[torch.Tensor, ...], dt: float,
     ) -> tuple[torch.Tensor, torch.Tensor]:
-        """``(next state, observables[B, OBSERVABLE_DIM])`` — the observables are this
-        minute's, read from the same evaluation that produced the rates."""
         rates, decay, published = self._evaluate(state, step_inputs, with_decay=True, observe=True)
         obs = torch.stack([published[k].expand(state.shape[:-1]) for k in self.observables], dim=-1)
         return euler_step(state, rates, dt, decay), obs
@@ -1254,11 +988,10 @@ class _RolloutPlan:
     def _evaluate(
         self, state: torch.Tensor, step_inputs: tuple[torch.Tensor, ...], with_decay: bool, observe: bool,
     ) -> tuple[torch.Tensor, Optional[torch.Tensor], dict[str, torch.Tensor]]:
-        exo_t, gut_t, duo_t = step_inputs[:3]
-        drives_t = iter(step_inputs[3:])
+        gut_t, duo_t = step_inputs[:2]
+        drives_t = iter(step_inputs[2:])
         norm = (state - self.center) / self.scale
         xin = torch.cat([norm, gut_t, duo_t], dim=-1)
-        heads = self.bank(norm, exo_t)
         parts = []
         decays: list[Optional[torch.Tensor]] = []
         published: dict[str, torch.Tensor] = {}
@@ -1269,18 +1002,17 @@ class _RolloutPlan:
                 drv[k] = next(drives_t)
             own = norm.index_select(-1, m.state_idx)
             coupling = xin.index_select(-1, m.coupling_idx)
-            raw = {key: heads[i] for key, i in m.head_slots}
             extra = _ventilatory_drive(m.name, rr_rise)
             if extra:
                 drv.update(extra)
-            rate, pubs = m.module.step_published(own, coupling, m.const, drv, raw, observe)
+            rate, pubs = m.module.step_published(own, coupling, m.const, drv, {}, observe)
             if "rr_rise" in pubs:
                 rr_rise = pubs["rr_rise"]
             published.update(pubs)
             parts.append(rate)
             if with_decay and m.reports_decay:
                 decays.append(_as_rate_shape(
-                    m.module.decay_rates(own, coupling, m.const, drv, raw), rate, m.name))
+                    m.module.decay_rates(own, coupling, m.const, drv, {}), rate, m.name))
             else:
                 decays.append(None)
         rates = torch.cat(parts, dim=-1).index_select(-1, self.marker_order)

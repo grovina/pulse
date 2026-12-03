@@ -608,10 +608,11 @@ MODULE_COUPLING_CHANNELS: dict[str, tuple[str, ...]] = {
     "stress": ("glucose", "cortisol", "circ_phase_offset"),
     "cardiovascular": (
         "cortisol", "temp", "glucose", "insulin", "gut.glucose_appearance",
+        "sns_tone", "circ_phase_offset",
     ),
     "thermoreg": (
         "gut.glucose_appearance", "gut.lipid_appearance", "gut.amino_appearance", "cortisol",
-        "intestinal_bile",
+        "intestinal_bile", "sns_tone", "circ_phase_offset",
     ),
     # The breaths/min above RR₀ are the gas ledger's rise. The lung adds
     # that number; a meal channel here would be a second copy of it.
@@ -637,7 +638,9 @@ _COUPLING_SIGN: dict[tuple[str, str], int] = {
     ("temp", "cardiovascular"): +1,
     ("glucose", "cardiovascular"): +1,
     ("insulin", "cardiovascular"): +1,
+    ("sns_tone", "cardiovascular"): +1,
     ("cortisol", "thermoreg"): +1,
+    ("sns_tone", "thermoreg"): +1,
 }
 
 COUPLING_GRAPH = [

@@ -13,7 +13,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from pulse.knowledge.cohort_types import FACTORS, Population, factor_index
+from pulse.knowledge.cohort_types import FACTORS, HR_FITNESS_COL, Population, factor_index
 from pulse.training.embedding_sampler import (
     draw_people,
     select_supervised_embeddings,
@@ -28,7 +28,7 @@ class TestFactorDraws(unittest.TestCase):
         codes = draw_people(5, rng, "cpu")
         self.assertEqual(tuple(codes.shape), (5, EMBEDDING_DIM))
         self.assertFalse(codes.requires_grad)
-        self.assertTrue(torch.equal(codes[:, len(FACTORS):], torch.zeros(5, EMBEDDING_DIM - len(FACTORS))))
+        self.assertTrue(torch.equal(codes[:, HR_FITNESS_COL + 1:], torch.zeros(5, EMBEDDING_DIM - HR_FITNESS_COL - 1)))
 
     def test_the_same_seed_draws_the_same_people(self) -> None:
         a = draw_people(4, np.random.default_rng(3), "cpu")

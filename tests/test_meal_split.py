@@ -94,46 +94,9 @@ class TestEpinephrineGate(unittest.TestCase):
         torch.testing.assert_close(a[:, _INS], b[:, _INS], rtol=2e-3, atol=2e-3)
 
 
-class TestLoadAdjustment(unittest.TestCase):
-    def test_new_default_is_twice_the_old(self) -> None:
+class TestNutrientGainDefault(unittest.TestCase):
+    def test_default_is_published(self) -> None:
         self.assertAlmostEqual(float(initial_values(ISLET)["ins_nut_gain"]), 4.0, places=6)
-
-    def test_an_old_state_gets_the_gain_doubled_once(self) -> None:
-        src = _model()
-        state = {k: v.clone() for k, v in src.state_dict().items() if k != "state_rev"}
-        with torch.no_grad():
-            state["metabolic.islet.log_ins_nut_gain"] = torch.tensor(0.5)
-        m = _model()
-        m.load_model_state(state, strict=True)
-        self.assertAlmostEqual(float(m.metabolic.islet.log_ins_nut_gain), 0.5 + 0.6931472, places=5)
-
-    def test_a_new_state_is_taken_as_is(self) -> None:
-        src = _model()
-        with torch.no_grad():
-            src.metabolic.islet.log_ins_nut_gain.fill_(0.5)
-        m = _model()
-        m.load_model_state(src.state_dict(), strict=True)
-        self.assertAlmostEqual(float(m.metabolic.islet.log_ins_nut_gain), 0.5, places=6)
-
-    def test_a_state_without_the_key_takes_the_default(self) -> None:
-        src = _model()
-        state = {k: v.clone() for k, v in src.state_dict().items()
-                 if k not in ("state_rev", "metabolic.islet.log_ins_nut_gain")}
-        m = _model()
-        m.load_model_state(state, strict=True)
-        self.assertAlmostEqual(float(m.metabolic.islet.log_ins_nut_gain.exp()), 4.0, places=4)
-
-    def test_a_warm_start_gets_the_gain_doubled_too(self) -> None:
-        # --init-from loads through train.load_compatible_state_dict, not
-        # load_model_state; iter 120's first launch missed the doubling there.
-        from pulse.train import load_compatible_state_dict
-        src = _model()
-        state = {k: v.clone() for k, v in src.state_dict().items() if k != "state_rev"}
-        with torch.no_grad():
-            state["metabolic.islet.log_ins_nut_gain"] = torch.tensor(0.5)
-        m = _model()
-        load_compatible_state_dict(m, state)
-        self.assertAlmostEqual(float(m.metabolic.islet.log_ins_nut_gain), 0.5 + 0.6931472, places=5)
 
 
 if __name__ == "__main__":

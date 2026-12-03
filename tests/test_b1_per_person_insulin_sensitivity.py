@@ -696,16 +696,16 @@ class TestNothingIsStructurallyDead(unittest.TestCase):
         m.train()
         n = 90
         traj = integrate(
-            m, _CENTER.clone(), torch.zeros(EMBEDDING_DIM), n, start_time_minutes=8 * 60.0,
+            m, _CENTER.clone(), torch.full((EMBEDDING_DIM,), 0.1), n, start_time_minutes=8 * 60.0,
             meals=[MealEvent(time=5.0, carbs=75.0, fats=5.0, proteins=10.0)],
             sleep_wake=torch.ones(n), activity=torch.full((n,), 0.5))
         cols = [MI[k] for k in ("glucose", "insulin", "insulin_action", "liver_glycogen")]
         traj[:, cols].pow(2).sum().backward()
         names = ["log_act_ins_sens"] + [
-            f"{h}.{i}.{w}" for h in ("insulin_sens_net", "hepatic_ins_k_net",
-                                     "beta_cell_gain_net", "insulin_clearance_net",
-                                     "act_insulin_sens_net")
-            for i in ("0", "2") for w in ("weight", "bias")]
+            f"{h}.0.{w}" for h in ("insulin_sens_net", "hepatic_ins_k_net",
+                                   "beta_cell_gain_net", "insulin_clearance_net",
+                                   "act_insulin_sens_net")
+            for w in ("weight", "bias")]
         params = dict(m.metabolic.named_parameters())
         for name in names:
             self.assertIn(name, params)
@@ -715,29 +715,16 @@ class TestNothingIsStructurallyDead(unittest.TestCase):
             self.assertGreater(float(p.grad.abs().max()), 0.0, msg=name)
 
     def test_the_metabolic_parameter_count(self) -> None:
-        """Five zero-init heads (265 each at the default widths) plus the activity
-        sensitivity's population scalar. 21009 was the count after the
-        potentiator and the four priors. Epinephrine as a coupling input
-        widens the four learned heads' first layers by the hidden width
-        (+192). The three sleep-debt gains (hepatic retention, lipolysis and
-        peripheral disposal) are one learnable scalar each (+3), living with
-        their consumer rather than in the circadian module.
-        Sleep debt widens those same four first layers once more (+192).
-        Intestinal bile widens them once more (+192). The SGLT2 input
-        is not a head column.
-        The islet's nutrient-insulin drive adds four published gains
-        (ins_nut_gain, ins_nut_w_p, ins_nut_w_f, gn_nut_gain) and retires
-        amino_ins_gain: +3.
-        Only the module's own total is asserted."""
+        """Five single-layer per-person heads (33 params each) plus structural parameters."""
         m = ModularPhysiologyNetwork()
         heads = ("insulin_sens_net", "hepatic_ins_k_net", "beta_cell_gain_net",
                  "insulin_clearance_net", "act_insulin_sens_net")
         for name in heads:
             self.assertEqual(
-                sum(p.numel() for p in getattr(m.metabolic, name).parameters()), 265,
+                sum(p.numel() for p in getattr(m.metabolic, name).parameters()), 33,
                 msg=name)
         self.assertEqual(m.metabolic.log_act_ins_sens.numel(), 1)
-        self.assertEqual(sum(p.numel() for p in m.metabolic.parameters()), 22005)
+        self.assertEqual(sum(p.numel() for p in m.metabolic.parameters()), 391)
         self.assertFalse(hasattr(m.metabolic, "log_alpha_gn"))
 
 

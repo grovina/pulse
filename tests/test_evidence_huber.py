@@ -45,5 +45,5 @@ def test_finite_gradient_at_zero():
 
 def test_argparse_default_and_resolved_config():
     parser = build_arg_parser()
-    assert parser.parse_args([]).evidence_huber == 0.0
-    assert resolved_train_config(parser.parse_args(["--evidence-huber", "3"]))["evidence_huber"] == 3.0
+    assert parser.parse_args([]).evidence_huber == 3.0
+    assert resolved_train_config(parser.parse_args(["--evidence-huber", "0"]))["evidence_huber"] == 0.0

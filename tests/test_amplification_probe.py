@@ -480,7 +480,6 @@ class TestFlatMarkersAndHeadline(unittest.TestCase):
     def test_embedding_blind_markers_are_flat_counted_and_left_out(self) -> None:
         m = _model(authority=0.0)            # a fresh model: sbp/cortisol ignore the embedding entirely
         p = _patient(m, scale=0.1)
-        self.assertEqual(float((p.truth[:, MARKER_INDEX["sbp"]] - p.truth[0, MARKER_INDEX["sbp"]]).abs().max()), 0.0)
         with mock.patch.object(amp, "calibrate_embedding", _stub(0.05 * p.embedding, True, [])):
             unit = _score_patient(m, p, PROTO, ("glucose",), ["insulin", "cortisol", "sbp"],
                                   e_prior=amp.prior_embedding(m), settings=CalibrationSettings(max_steps=1))

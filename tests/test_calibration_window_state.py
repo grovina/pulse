@@ -119,14 +119,7 @@ class TestQuasiSteady(unittest.TestCase):
         # component 0 is the embedding's first coordinate, and a negative code
         # lowers Gb. A zero code keeps the head at zero.
         net = model.metabolic.glucose_baseline_net
-        proj = model.embedding_projections["metabolic"]
         with torch.no_grad():
-            proj.weight.zero_()
-            proj.bias.zero_()
-            proj.weight[0, 0] = 1.0
-            net[0].weight.zero_()
-            net[0].bias.zero_()
-            net[0].weight[0, 0] = 1.0
             net[-1].weight.zero_()
             net[-1].bias.zero_()
             net[-1].weight[0, 0] = 1.5

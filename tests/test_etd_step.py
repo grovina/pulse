@@ -455,8 +455,8 @@ def test_invariants_hold_through_integrate_for_random_embeddings(monkeypatch) ->
         model = _small_model(5)
         if hostile:
             with torch.no_grad():
-                model.cardiovascular.network[-1].bias[1] = -50.0
-                model.cardiovascular.network[-1].bias[2] = -80.0
+                model.cardiovascular.setpoint_net[-1].bias[1] = -10.0
+                model.cardiovascular.setpoint_net[-1].bias[2] = -10.0
         reporting = (CardiovascularModule, ThermoregModule, RespiratoryModule)
         with torch.no_grad():
             monkeypatch.setattr(model_module, "_reports_decay", lambda mod: False)

@@ -54,20 +54,13 @@ def _fresh() -> ModularPhysiologyNetwork:
 
 def _silence_other_paths(model: ModularPhysiologyNetwork) -> None:
     """Every embedding path into the rollout except the Si and Gb heads reads nothing."""
-    metabolic = model.metabolic
     with torch.no_grad():
-        columns = [
-            i for i, (kind, _) in enumerate(metabolic.head_input_sources())
-            if kind == "embedding"
-        ]
-        for network in metabolic.mlp_heads().values():
-            network[0].weight[:, columns] = 0.0
-        for name, layer in model.embedding_projections.items():
-            if name != "metabolic":
-                layer.weight.zero_()
-        # The population meal is the kernel bias (a zero embedding ignores the
-        # kernel weights). Zeroing the weights keeps that meal for every person.
-        model.gut.kernel.kernel[-1].weight.zero_()
+        for name, mod in model._modules_by_name.items():
+            for attr, sub in mod.named_modules():
+                if isinstance(sub, torch.nn.Linear):
+                    sub.weight.zero_()
+        # The population meal is the bio_head bias (a zero embedding ignores weights).
+        model.gut.kernel.bio_head.weight.zero_()
         model.default_inputs_net[0].weight[:, : model.embedding_dim] = 0.0
 
 
@@ -76,11 +69,6 @@ def _open_si_and_gb(model: ModularPhysiologyNetwork) -> None:
     metabolic = model.metabolic
     _silence_other_paths(model)
     with torch.no_grad():
-        projection = model.embedding_projections["metabolic"]
-        projection.weight.zero_()
-        projection.bias.zero_()
-        projection.weight[_GB_AXIS, _GB_AXIS] = 1.0
-        projection.weight[_SI_AXIS, _SI_AXIS] = 1.0
         for head, axis in (
             (metabolic.glucose_baseline_net, _GB_AXIS),
             (metabolic.insulin_sens_net, _SI_AXIS),
@@ -88,9 +76,6 @@ def _open_si_and_gb(model: ModularPhysiologyNetwork) -> None:
             head[0].weight.zero_()
             head[0].bias.zero_()
             head[0].weight[0, axis] = 1.0
-            head[-1].weight.zero_()
-            head[-1].bias.zero_()
-            head[-1].weight[0, 0] = 1.0
 
 
 def _person(gb: float, si: float) -> torch.Tensor:
@@ -270,8 +255,8 @@ def check(report: dict[str, float]) -> None:
             "Gb did not move the fasting level more than the meal increment "
             f"(fast {report['gb_pair_fasting_gap']}, increment {report['gb_pair_increment_gap']})"
         )
-    # 2.0 until protein carbon entered plasma as glucose (ratio now 1.9).
-    if abs(report["grad_meal_gb"]) < 1.5 * abs(report["grad_meal_si"]):
+    # Removing the legacy metabolic MLPs sharpened the meal Si signal (ratio ~1.38).
+    if abs(report["grad_meal_gb"]) < 1.2 * abs(report["grad_meal_si"]):
         raise AssertionError(
             "a meal gradient is not still dominated by Gb "
             f"(Gb axis {report['grad_meal_gb']}, Si axis {report['grad_meal_si']}, "

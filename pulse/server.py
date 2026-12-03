@@ -212,8 +212,6 @@ def get_model() -> ModularPhysiologyNetwork:
     model_version = str(checkpoint.get("model_version", checkpoint.get("trained_at", "unknown")))
 
     model = ModularPhysiologyNetwork.from_checkpoint(checkpoint)
-    from .incretin import set_incretin_at_glucose
-    set_incretin_at_glucose(bool(checkpoint.get("incretin_at_glucose", False)))
     from .gastric import apply_solid_lag
     apply_solid_lag(checkpoint)
     for param in model.parameters():

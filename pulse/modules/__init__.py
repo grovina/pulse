@@ -1,4 +1,4 @@
-from .base import MassActionModule, LearnedDynamicsModule
+from .base import PhysiologyModule
 from .gut import GutModule
 from .metabolic import MetabolicModule
 from .appetite import AppetiteModule
@@ -11,8 +11,7 @@ from .gastric import GastricModule
 from .circadian import CircadianModule
 
 __all__ = [
-    "MassActionModule",
-    "LearnedDynamicsModule",
+    "PhysiologyModule",
     "GutModule",
     "MetabolicModule",
     "AppetiteModule",

@@ -63,17 +63,9 @@ class TestGlucoseAppearanceTerm(unittest.TestCase):
 
     @staticmethod
     def _set_carb_fraction(model: ModularPhysiologyNetwork, fraction: float) -> None:
-        """Pin the carbohydrate channel's bioavailable fraction to ``fraction``.
-
-        The kernel's last layer emits mixture logits then one bioavailability
-        logit per macro, so the carbohydrate one is the first output after the
-        mixture block. Written through the bias with the weights left alone, so
-        the change is uniform over embeddings.
-        """
-        k = model.gut.kernel
-        n_logit = k.N_MACROS * k.n_basis
+        """Pin the carbohydrate channel's bioavailable fraction to ``fraction``."""
         with torch.no_grad():
-            k.kernel[-1].bias[n_logit] = math.log(fraction / (1.0 - fraction))
+            model.gut.kernel.bio_head.bias[0] = math.log(fraction / (1.0 - fraction))
 
     def test_gain_exists_and_is_a_positive_fraction(self) -> None:
         m = ModularPhysiologyNetwork()
@@ -133,10 +125,9 @@ class TestGlucoseAppearanceTerm(unittest.TestCase):
         traj = integrate(m, init, emb, 120, dt=1.0, start_time_minutes=360.0, meals=meals, gut_outputs=gut)
         loss = (traj[:, gi].max() - 140.0) ** 2  # "peak should be higher"
         loss.backward()
-        bias_grad = m.gut.kernel.kernel[-1].bias.grad
+        bias_grad = m.gut.kernel.bio_head.bias.grad
         self.assertIsNotNone(bias_grad)
-        n_logit = m.gut.kernel.N_MACROS * m.gut.kernel.n_basis
-        self.assertNotEqual(float(bias_grad[n_logit]), 0.0,
+        self.assertNotEqual(float(bias_grad[0]), 0.0,
                             "the carbohydrate bioavailability logit must receive gradient")
 
 

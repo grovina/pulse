@@ -255,16 +255,13 @@ import math
 import torch
 import torch.nn as nn
 
-from .base import (
-    ConstantFluxHead, MassActionModule, SpeciesHead,
-)
+from .base import PhysiologyModule
 from ..bile import ABSORPTION, fat_bile_factor_t
 from ..circadian import (
     HEPATIC_K, LIPOLYSIS_K, PERIPHERAL_K,
     lipolysis_scale_t, peripheral_factor_t, retain_basal_t,
 )
 from ..correction import Correction, apply_correction, corrected_mass_action
-from .. import incretin as _incretin_switch
 from ..incretin import (
     INSULIN_SETPOINT_SCALE, ISLET, glp1_glucagon_rate_t, glucagon_from_protein_t,
     nutrient_glucagon_rate_t, nutrient_insulin_rate_t,
@@ -723,88 +720,15 @@ def _hill_centred(
     return 2.0 / (1.0 + powered)
 
 
-class GlucoseStimulatedInsulinHead(nn.Module):
-    """Learned modulation of glucose-stimulated insulin release.
-
-    The rate is structural in ``MetabolicModule.fluxes``:
-
-        dI = −k_ins · (I − effective_Ib) + γ · mod · relu(G − Gb) · incretin
-
-    This head only emits ``mod`` (exp of an MLP, clamped). GSIR is identically 0
-    at G ≤ Gb, so fasting insulin cannot sit above Ib because a leaky sigmoid
-    or a learned basal said so. No gate temperature — the iter-76 collapse
-    mode does not exist here.
-    """
-
-    def __init__(self, input_dim: int, hidden_dim: int):
-        super().__init__()
-        self.network = nn.Sequential(
-            nn.Linear(input_dim, hidden_dim),
-            nn.Tanh(),
-            nn.Linear(hidden_dim, hidden_dim),
-            nn.Tanh(),
-            nn.Linear(hidden_dim, 1),
-        )
-
-    def forward(self, x: torch.Tensor, state_self: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        del state_self
-        return self.post(self.network(x))
-
-    def post(self, raw: torch.Tensor, stimulus=None) -> tuple[torch.Tensor, torch.Tensor]:
-        raw = raw.squeeze(-1)
-        mod = torch.exp(raw.clamp(-3.0, 4.0))
-        return mod, torch.ones_like(raw)
+_LAC_B_INIT = 1.0
+_K_LAC_INIT = 0.02
+_LAC_THRESH_MIN, _LAC_THRESH_RANGE, _LAC_THRESH_INIT = 0.10, 0.70, 0.45
+_LAC_ACT_GAIN_INIT = 0.7
+_K_HEP_INIT = 0.04
+_K_MUSCLE_BRK_INIT = 3.5
 
 
-class GlycogenFluxHead(nn.Module):
-    """Glycogen as a flux integrator: the head emits the two learned GAINS of
-
-        synthesis   = f_store · fill · remainder           muscle only; liver storage is the
-                                                            direct-pathway fraction in fluxes
-        breakdown   = structural                                 liver glycogenolysis
-                      activity-gated · cons                      muscle only
-
-    In the ``(prod, cons)`` protocol: ``prod`` is the STORE LOGIT (unbounded; the
-    module softmaxes it against the other pool and a zero plasma reference so the
-    fractions sum to one). ``cons`` scales muscle glycogenolysis. Liver
-    glycogenolysis does not read it.
-
-    Iter 97: the learned catabolic gate (``σ((s − c_thresh)/τ)``) is gone. It leaked
-    the way every learned threshold here has leaked — 40 % open at activity 0 for
-    muscle, 86 % ungated for liver — and the module now applies the gates
-    structurally (``relu(act − a_rest)`` / the basal-normalized insulin gate).
-    """
-
-    def __init__(self, input_dim: int, hidden_dim: int, *, init_store_logit: float, emit_breakdown: bool = True):
-        super().__init__()
-        self.emit_breakdown = emit_breakdown
-        self.network = nn.Sequential(
-            nn.Linear(input_dim, hidden_dim),
-            nn.Tanh(),
-            nn.Linear(hidden_dim, hidden_dim),
-            nn.Tanh(),
-            nn.Linear(hidden_dim, 2 if emit_breakdown else 1),
-        )
-        self.init_store_logit = float(init_store_logit)
-
-    def forward(self, x: torch.Tensor, state_self: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        return self.post(self.network(x))
-
-    def post(self, raw: torch.Tensor, stimulus=None) -> tuple[torch.Tensor, torch.Tensor]:
-        store_logit = raw[..., 0] + self.init_store_logit
-        if self.emit_breakdown:
-            break_mod = nn.functional.softplus(raw[..., 1])
-        else:
-            break_mod = torch.ones_like(store_logit)
-        return store_logit, break_mod
-
-
-def _without_mito(head_cls):
-    """Factory adapter: build ``head_cls`` on the input WITHOUT the mito column."""
-    return lambda inp, hd: head_cls(inp - 1, hd)
-
-
-class MetabolicModule(MassActionModule):
+class MetabolicModule(PhysiologyModule):
     observables = tuple(o.id for o in OBSERVABLES if o.module == "metabolic")
     identified_by = {
         "logit_f_gng": "Landau 1996 deuterated water: gluconeogenesis' share of fasting production",
@@ -818,53 +742,18 @@ class MetabolicModule(MassActionModule):
     }
 
     def __init__(self, embedding_dim: int, hidden_dim: int = 48):
-        super().__init__(
-            n_species=_N_SPECIES,
-            n_coupling=_N_COUPLING,
-            n_external=_N_EXTERNAL,
-            embedding_dim=embedding_dim,
-            hidden_dim=hidden_dim,
-            typicals=_TYPICALS,
-            norm_scales=_NORM_SCALES,
-            # insulin_action is signed remote insulin, not a concentration. A 0-floor
-            # here zeros the tracker whenever X < 0 and walks X to the catastrophe wall.
+        super().__init__()
+        self.n_state = _N_SPECIES
+        self.n_species = _N_SPECIES
+        self.n_coupling = _N_COUPLING
+        self.embedding_dim = embedding_dim
+        self.external_inputs = _PROTOCOL_INPUTS
+        self._register_species_scale(
+            _TYPICALS,
+            _NORM_SCALES,
             raw_floors=[0.0 if i != _INSULIN_ACTION_IDX else float("-inf")
                         for i in range(_N_SPECIES)],
-            # Iter 97: every head except mito's own reads the module input WITHOUT the
-            # mitochondrial_capacity column (3.11); glucose, FFA, BHB and insulin_action
-            # have fully structural rates and own no parameters.
-            head_factories={
-                _GLUCOSE_IDX: lambda inp, hd: ConstantFluxHead(),
-                _INSULIN_IDX: _without_mito(GlucoseStimulatedInsulinHead),
-                # Gated peak heads (iter 70/72: structurally load-bearing for the HPA
-                # coupling — reverting them broke ACTH 11x). Stimuli are handed in by the
-                # module as per-patient deviations; the idx here is the fallback.
-                _GLUCAGON_IDX: lambda inp, hd: ConstantFluxHead(),
-                _FFA_IDX: lambda inp, hd: ConstantFluxHead(),
-                _BHB_IDX: lambda inp, hd: ConstantFluxHead(),
-                _LACTATE_IDX: _without_mito(SpeciesHead),
-                # hepatic_output: cons is the readout's relaxation rate.
-                # There is no production output — it used to scale gluconeogenesis.
-                _HEPATIC_IDX: lambda inp, hd: SpeciesHead(inp - 1, hd, emit_prod=False),
-                # Liver storage is the direct-pathway fraction, not a logit.
-                _LIVER_GLYCOGEN_IDX: lambda inp, hd: ConstantFluxHead(),
-                _MUSCLE_GLYCOGEN_IDX: lambda inp, hd: GlycogenFluxHead(
-                    inp - 1, hd,
-                    init_store_logit=math.log(_MUSCLE_STORE_FRAC_INIT / _PLASMA_FRAC_INIT)),
-                _MITO_IDX: lambda inp, hd: ConstantFluxHead(),
-                _INSULIN_ACTION_IDX: lambda inp, hd: ConstantFluxHead(),
-                _FAT_MASS_IDX: lambda inp, hd: ConstantFluxHead(),
-                _POT_IDX: lambda inp, hd: ConstantFluxHead(),
-            },
         )
-        # The drug is stacked with the other protocol inputs so drives() can
-        # read it. The heads stay on activity and sleep: a learned weight on
-        # the dose would be a second drug effect, and the urinary law is the
-        # whole of this one.
-        self.external_inputs = _PROTOCOL_INPUTS
-        prod_scales = [c * t for c, t in zip(_CONS_SCALES, _TYPICALS)]
-        self.prod_scale.copy_(torch.tensor(prod_scales, dtype=torch.float32))
-        self.cons_scale.copy_(torch.tensor(_CONS_SCALES, dtype=torch.float32))
 
         # Population scalars of the glucose balance (see the module docstring).
         # The four that used to be pins are parameters at the prior mode.
@@ -879,31 +768,31 @@ class MetabolicModule(MassActionModule):
         self.log_k_ins = nn.Parameter(torch.tensor(_inverse_softplus(_K_INS_INIT)))
         self.log_gamma = nn.Parameter(torch.tensor(_inverse_softplus(_GAMMA_INIT)))
         self.log_si = nn.Parameter(torch.tensor(_logit((_SI_INIT - _SI_MIN) / _SI_RANGE)))
-        # B1: the teacher's `act_insulin_sens`, which the student had no counterpart for.
         self.log_act_ins_sens = nn.Parameter(torch.tensor(_inverse_softplus(_ACT_INS_SENS_INIT)))
         self.log_p2 = nn.Parameter(torch.tensor(_logit((_P2_INIT - _P2_MIN) / _P2_RANGE)))
         self.log_k_ex = nn.Parameter(torch.tensor(_logit((_KEX_INIT - _KEX_MIN) / _KEX_RANGE)))
-        # Ketogenesis: IC50 on absolute insulin (µU/mL) and keto_max. The
-        # glycogen-emptying gain is a constant; clearance is derived from these.
         self.log_keto_ins_supp = nn.Parameter(torch.tensor(_inverse_softplus(_KETO_INS_SUPP_INIT)))
         self.log_k_keto = nn.Parameter(torch.tensor(_inverse_softplus(_K_KETO_INIT)))
-        # Lipolysis: IC50 on absolute insulin (µU/mL). Clearance is _K_FFA.
-        # lip_max is derived so FFA_b is the fed fixed point.
         self.log_lip_ic50 = nn.Parameter(torch.tensor(_inverse_softplus(_LIP_IC50_INIT)))
-        # Glucagon: speed, glucose-stimulus gain, signed-insulin coefficient.
-        # Gnb is already the fed fixed point of the restoring term.
         self.log_k_gn = nn.Parameter(torch.tensor(_inverse_softplus(_K_GN_INIT)))
         self.log_gn_ins = nn.Parameter(torch.tensor(_inverse_softplus(_GN_INS_INIT)))
-        # Sleep-debt sensitivities (Donga 2010): how hepatic retention, lipolysis and
-        # insulin-dependent disposal respond per hour of debt. The debt STATE arrives by
-        # coupling from the circadian module; how strongly metabolism answers it is this
-        # module's own rate, learned in log space from the constant, with no prior.
         self.log_hepatic_k = nn.Parameter(torch.tensor(math.log(HEPATIC_K)))
         self.log_lipolysis_k = nn.Parameter(torch.tensor(math.log(LIPOLYSIS_K)))
         self.log_peripheral_k = nn.Parameter(torch.tensor(math.log(PERIPHERAL_K)))
-        # The hubs' measured numbers, each learned from its published value.
-        # Absorption and the thermic fractions are also read by thermoreg
-        # (`body_numbers`); this module is the one that holds them.
+
+        # Structural lactate, hepatic-output lag, and muscle-glycogen scalars
+        # (replace the four legacy metabolic MLPs).
+        self.log_lac_b = nn.Parameter(torch.tensor(math.log(_LAC_B_INIT)))
+        self.log_k_lac = nn.Parameter(torch.tensor(_inverse_softplus(_K_LAC_INIT)))
+        self.lac_thresh_raw = nn.Parameter(torch.tensor(
+            _logit((_LAC_THRESH_INIT - _LAC_THRESH_MIN) / _LAC_THRESH_RANGE)))
+        self.log_lac_act_gain = nn.Parameter(torch.tensor(_inverse_softplus(_LAC_ACT_GAIN_INIT)))
+        self.log_lac_glyco_gain = nn.Parameter(torch.tensor(_inverse_softplus(_LAC_GLYCO_GAIN)))
+        self.log_k_hep = nn.Parameter(torch.tensor(_inverse_softplus(_K_HEP_INIT)))
+        self.logit_muscle_store = nn.Parameter(torch.tensor(
+            math.log(_MUSCLE_STORE_FRAC_INIT / _PLASMA_FRAC_INIT)))
+        self.log_k_muscle_brk = nn.Parameter(torch.tensor(_inverse_softplus(_K_MUSCLE_BRK_INIT)))
+
         self.kidney = PublishedNumbers(KIDNEY)
         self.islet = PublishedNumbers(ISLET)
         self.epinephrine_action = PublishedNumbers(EPINEPHRINE_ACTION)
@@ -911,16 +800,12 @@ class MetabolicModule(MassActionModule):
         self.thermic = PublishedNumbers(THERMIC)
         self.absorption = PublishedNumbers(ABSORPTION)
 
-        # Per-patient setpoint heads. Final layers zero-init ⇒ Gb = 95 and Ib = 10 for
-        # every embedding at cold start; authority grows in training. A10 deleted the
-        # Ra head: meal amplitude is the gut kernel's bioavailable fraction times V_G.
-        _bh = max(8, hidden_dim // 4)
-
+        # Single linear per-person setpoint & sensitivity maps (zero-init => median person).
         def _zero_head() -> nn.Sequential:
-            net = nn.Sequential(nn.Linear(embedding_dim, _bh), nn.Tanh(), nn.Linear(_bh, 1))
+            net = nn.Sequential(nn.Linear(embedding_dim, 1))
             with torch.no_grad():
-                net[-1].weight.zero_()
-                net[-1].bias.zero_()
+                net[0].weight.zero_()
+                net[0].bias.zero_()
             return net
 
         self.glucose_baseline_net = _zero_head()   # Gb
@@ -928,22 +813,14 @@ class MetabolicModule(MassActionModule):
         self.body_mass_net = _zero_head()          # kg; 70 at zero embedding
         self.ffa_baseline_net = _zero_head()
         self.mito_setpoint_net = _zero_head()
-        # B1: the insulin-sensitivity family, each a log FACTOR on its population
-        # scalar (so a zero code is bit-identical to iter 109). `hepatic_ins_k_net`
-        # moves both hepatic gate IC50s together — one liver, one insulin
-        # sensitivity — and is separate from `insulin_sens_net`, which is muscle.
         self.insulin_sens_net = _zero_head()         # si, peripheral
         self.hepatic_ins_k_net = _zero_head()        # glyc_ins_K and gng_ins_K
         self.beta_cell_gain_net = _zero_head()       # γ
         self.insulin_clearance_net = _zero_head()    # k_ins
         self.act_insulin_sens_net = _zero_head()     # act_insulin_sens
-        # Shape, not a rate. Zero, so the Hill and the first-order uptake stay
-        # the published laws.
         self.hill_correction = Correction()
         self.uptake_correction = Correction()
-        # Secretion to the incretins at ordinary glucose (``pulse.incretin``), read only with
-        # ``--incretin-at-glucose``. The gain starts at zero, so switching it on changes
-        # nothing until it is trained; the threshold and width (mg/dL) are learned in log.
+        # Secretion to the incretins at ordinary glucose (native, non-negative gain).
         self.incretin_glu_gain = nn.Parameter(torch.zeros(()))
         self.log_incretin_glu_thr = nn.Parameter(torch.tensor(math.log(INC_GLU_THRESHOLD)))
         self.log_incretin_glu_width = nn.Parameter(torch.tensor(math.log(INC_GLU_WIDTH)))
@@ -1046,13 +923,6 @@ class MetabolicModule(MassActionModule):
     def k_ffa_value(self) -> torch.Tensor:
         return self.log_k_ffa.exp()
 
-    # ---- heads -----------------------------------------------------------------------
-
-    def head_state_columns(self) -> list[int]:
-        """Iter 97 (3.11): no head reads ``mitochondrial_capacity`` — it has one role,
-        the lactate clearance scale — so every head's input drops that column."""
-        return [i for i in range(_N_SPECIES) if i != _MITO_IDX]
-
     # ---- the rate, split by what it depends on (see base.PhysiologyModule) ------------
 
     def bind_body(self, const, body):
@@ -1111,29 +981,20 @@ class MetabolicModule(MassActionModule):
             "lip_max": ffa_b * k_ffa * (1.0 + ib / ic50_lip),
             "hep_epi": nn.functional.softplus(self._hep_epi_raw),
             "lip_epi": nn.functional.softplus(self._lip_epi_raw),
-            "lac_prod_scale": self.prod_scale[_LACTATE_IDX],
-            "lac_cons_scale": self.cons_scale[_LACTATE_IDX],
-            "hep_cons_scale": self.cons_scale[_HEPATIC_IDX],
+            "lac_b": self.log_lac_b.exp(),
+            "k_lac": nn.functional.softplus(self.log_k_lac),
+            "lac_thresh": _LAC_THRESH_MIN + _LAC_THRESH_RANGE * torch.sigmoid(self.lac_thresh_raw),
+            "lac_act_gain": nn.functional.softplus(self.log_lac_act_gain),
+            "lac_glyco_gain": nn.functional.softplus(self.log_lac_glyco_gain),
+            "k_hep": nn.functional.softplus(self.log_k_hep),
+            "muscle_store_logit": self.logit_muscle_store,
+            "k_muscle_brk": nn.functional.softplus(self.log_k_muscle_brk),
             **self.kidney(), **self.islet(), **self.epinephrine_action(),
             **self.gas(), **self.body_numbers(),
         }
         rest, span = frequency_span_t(mass_kg, consts)
         consts["rr_rest"], consts["rr_span"] = rest, span
         return consts
-
-    def head_input(
-        self, state, coupling, external, embedding, time_features,
-    ):
-        cols = [i for i, name in enumerate(self.external_inputs) if name not in _DRIVE_ONLY_INPUTS]
-        return super().head_input(
-            state, coupling, external[..., cols], embedding, time_features)
-
-    def head_input_sources(self):
-        hidden = {
-            ("external", i) for i, name in enumerate(self.external_inputs)
-            if name in _DRIVE_ONLY_INPUTS
-        }
-        return [source for source in super().head_input_sources() if source not in hidden]
 
     def drives(
         self,
@@ -1218,11 +1079,8 @@ class MetabolicModule(MassActionModule):
         k_ii = c["k_ii"]
         app_g = d["app_g"]
 
-        gsir_mod, _ = self.heads[_INSULIN_IDX].post(raw_heads[_INSULIN_IDX])
-        lac_prod, lac_cons = self.heads[_LACTATE_IDX].post(raw_heads[_LACTATE_IDX])
-        _, hep_cons = self.heads[_HEPATIC_IDX].post(raw_heads[_HEPATIC_IDX])
-        store_logit, muscle_break = self.heads[_MUSCLE_GLYCOGEN_IDX].post(
-            raw_heads[_MUSCLE_GLYCOGEN_IDX])
+        gsir_mod = torch.ones_like(g)
+        store_logit = c["muscle_store_logit"]
 
         insulin_dev = (ins - ib) / _INSULIN_NORM_SCALE
 
@@ -1265,7 +1123,7 @@ class MetabolicModule(MassActionModule):
         brk_liver = glycogenolysis_plasma / mg
 
         avail_m = mgly / (mgly + _MUSCLE_GLY_K)
-        brk_muscle = _MUSCLE_GLY_FLUX * muscle_break * d["act_above_rest"] * avail_m
+        brk_muscle = c["k_muscle_brk"] * d["act_above_rest"] * avail_m
 
         uptake_ii = corrected_mass_action(k_ii, g, gb, self.uptake_correction())
         x_eff = torch.maximum(c["si"] * xa, c["x_floor"])
@@ -1282,51 +1140,24 @@ class MetabolicModule(MassActionModule):
         g_above = relu(g - gb)
         pot_rate = -_K_POT * (pot - g_above)
         phase2_stim = (1.0 - _PHASE2_FRAC) * g_above + _PHASE2_FRAC * pot
-        ins_gsir = (c["gamma"] * gsir_mod * phase2_stim * incretin
-                    / (1.0 + c["ins_epi_gain"] * epi_drive))
-        ins_restoring = c["k_ins"] * (
-            effective_ib / (1.0 + c["ins_epi_gain"] * epi_drive) - ins)
+        alpha2 = 1.0 / (1.0 + c["ins_epi_gain"] * epi_drive)
+        ins_gsir = c["gamma"] * phase2_stim * incretin * alpha2
+        ins_restoring = c["k_ins"] * (effective_ib * alpha2 - ins)
         ins_clamp = insulin_clamp_infusion_t(
             d["insulin_clamp"], effective_ib, c["k_ins"], d["insulin_clamp_on"])
         ins_nutrient = nutrient_insulin_rate_t(d["amino_g"], d["lipid_g"], incretin, c)
         ins_rate = ins_restoring + ins_gsir + ins_nutrient + ins_clamp
-        if _incretin_switch.INCRETIN_AT_GLUCOSE:
-            if "glp1_fasted" not in c:
-                raise RuntimeError(
-                    "incretin-at-glucose is on but the person's fasted incretins were not bound "
-                    "(model.body_quantities)")
+        if "glp1_fasted" in c:
             fasted = incretin_factor_t(
                 relu(c["glp1_fasted"] - _GLP1_CENTER), relu(c["gip_fasted"] - _GIP_CENTER), c)
             drive = incretin_at_glucose_t(
                 incretin, fasted, g, self.incretin_glu_gain,
                 self.log_incretin_glu_thr.exp(), self.log_incretin_glu_width.exp())
-            ins_rate = ins_rate + (c["gamma"] * gsir_mod * drive
-                                   / (1.0 + c["ins_epi_gain"] * epi_drive))
-        # B1: remote insulin relaxes toward the ACTIVITY-SENSITISED insulin deviation,
-        # which is the teacher's `dX = −p2·X + p3·(I − Ib)` with `p3 = Si_eff·p2`
-        # exactly (divide both by Si: the student's `xa` is Si-free by construction).
-        # Putting the gain here and not on `uptake_id` is what makes the student's
-        # `insulin_action` column the same quantity the teacher writes on its tape
-        # (`X/(Si·10)`), and gives the sensitisation the teacher's τ = 1/p2 ramp
-        # instead of switching it on the minute a bout starts.
+            ins_rate = ins_rate + c["gamma"] * drive * alpha2
         xa_rate = c["p2"] * (insulin_dev * d["ins_sens_act_gain"] * periph - xa)
 
-        # A11: hepatic_output is RELEASE INTO PLASMA, so the gluconeogenic carbon
-        # routed into glycogen (`gng_divert`) is not part of it. The marker's own
-        # cohort spec (`knowledge/cohorts/glucose_handling.meal_hgo_suppression`)
-        # cites Rizza 1981 / Basu 2000, which measure tracer EGP — appearance in
-        # plasma — so a target that included the diverted share was scoring the
-        # student against a quantity the literature does not report. The teacher
-        # already does it this way (`full_body.glucose_fluxes`: `hep_target =
-        # glyco_t + gng_rel_t`); this closes the gap. At the fasted fixed point
-        # ins_drive = 0, so gng_divert = 0 and the basal readout is unchanged at
-        # the textbook 2.0 mg/kg/min. The postprandial one falls further, which is
-        # the direction the cohort's −1.0 ± 0.5 mg/kg/min wants: measured on a
-        # fresh model (75 g meal, 150-240 min window) the suppression goes from
-        # −0.65 to −1.22 mg/kg/min, i.e. from 0.7σ short of the target to 0.4σ
-        # past it, with the fasted arm at 1.95 in both.
         hep_target = (glycogenolysis_plasma + gng_released) * VG_DL_PER_KG
-        hep_rate = hep_cons * c["hep_cons_scale"] * (hep_target - hep)
+        hep_rate = c["k_hep"] * (hep_target - hep)
 
         glyco_depletion = relu(1.0 - lgly / (_KETO_GLYC_THRESH * _LIVER_GLY_CENTER))
         ketogenesis = (c["k_keto"] * ffa / (1.0 + ins / c["ic50_keto"])
@@ -1343,14 +1174,9 @@ class MetabolicModule(MassActionModule):
         lipolysis = (c["lip_max"] / (1.0 + ins / c["ic50_lip"])
                      * lipolysis_scale_t(ins, ib, c["ic50_lip"], debt, c["lipolysis_k"])
                      * (1.0 + c["lip_epi"] * epi_drive))
-        # Intestinal bile is an ODE marker, so the fraction is applied here and
-        # not in drives. At the resting content and above it is 1, and the
-        # unscaled ledger drives() just computed is the absorbed one.
         int_bile = (
             _INT_BILE_CENTER + _INT_BILE_SCALE * coupling[..., _INT_BILE_COUPLING_IDX]
         ).clamp(min=0.0)
-        # A fistula drains the intestine. The bile state is unchanged; the fat
-        # never meets it. 1 is fully drained.
         int_bile = int_bile * d["bile_open"]
         bile = fat_bile_factor_t(int_bile, c)
         amino_g = d["amino_g"]
@@ -1359,9 +1185,6 @@ class MetabolicModule(MassActionModule):
         kcal_in = d["kcal_carb_in"] + KCAL_FAT * absorbed_g + KCAL_PROT * amino_g
         kcal_out, vo2, vco2, rq = meal_gas_t(
             d["work_vo2"], d["work_vco2"], d["app_g"], absorbed_g, amino_g, c)
-        # Breaths/min above RR₀ from the CO₂ before the fuel shift (rest with no
-        # meal is exactly RR₀). Mass stays in this compartment: the lung adds the
-        # rise and does not see the kilograms.
         rr_rise = frequency_rise_t(vco2, c["rr_rest"], c["rr_span"], c)
         vco2 = vco2 + rq_fuel_shift_t(ins / ib) * vo2
         rq = vco2 / vo2
@@ -1369,9 +1192,11 @@ class MetabolicModule(MassActionModule):
         ffa_rate = lipolysis - c["k_ffa"] * ffa + ffa_from_lipid
 
         mito_rate = -_K_MITO * (mito - c["mito_sp"]) + d["mito_training"]
-        lactate_from_glyco = _LAC_GLYCO_GAIN * brk_muscle
-        lac_rate = (lac_prod * c["lac_prod_scale"]
-                    - lac_cons * c["lac_cons_scale"] * mito * lac
+        lac_supra = relu(d["act"] - c["lac_thresh"])
+        lactate_from_glyco = c["lac_glyco_gain"] * brk_muscle
+        lac_rate = (c["k_lac"] * c["lac_b"]
+                    - c["k_lac"] * mito * lac
+                    + c["lac_act_gain"] * lac_supra * lac_supra
                     + lactate_from_glyco)
         urinary = urinary_rate_t(g, c["mg_dl_per_g"], d["rtg"], d["gfr"])
         # Exogenous IV glucose: the open-loop rate plus the clamp's proportional
@@ -1480,5 +1305,4 @@ class MetabolicModule(MassActionModule):
         probes read them directly."""
         c = self.constants(embedding)
         d = self.drives(external, coupling, time_features, c)
-        raw = self.head_outputs(state, coupling, external, embedding, time_features)
-        return {**c, **d, **self.state_fluxes(state, coupling, c, d, raw)}
+        return {**c, **d, **self.state_fluxes(state, coupling, c, d, {})}

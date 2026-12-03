@@ -144,7 +144,7 @@ def test_the_trainer_takes_the_weighting_as_a_flag():
     from pulse.train import build_arg_parser
 
     parser = build_arg_parser()
-    assert parser.parse_args([]).evidence_paper_weighting == "item"
-    assert parser.parse_args(["--evidence-paper-weighting", "sqrt"]).evidence_paper_weighting == "sqrt"
+    assert parser.parse_args([]).evidence_paper_weighting == "sqrt"
+    assert parser.parse_args(["--evidence-paper-weighting", "item"]).evidence_paper_weighting == "item"
     with pytest.raises(SystemExit):
         parser.parse_args(["--evidence-paper-weighting", "nope"])

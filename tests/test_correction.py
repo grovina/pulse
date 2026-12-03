@@ -26,7 +26,6 @@ from pulse.modules.metabolic import (
 def _proportion(pool: torch.Tensor, rate: float) -> torch.Tensor:
     kcal_g = pool.new_tensor(KCAL_PER_G)
     kcal = (pool * kcal_g).sum(-1, keepdim=True)
-    # The load law written out: the rate grows as (held / 300) ** 0.33 above 300 kcal, to a cap.
     rate_now = rate * (kcal / 300.0).clamp(1.0, 10.0) ** 0.33
     frac = torch.where(kcal > 0, torch.minimum(kcal, rate_now) / kcal, torch.zeros_like(kcal))
     return pool * frac
@@ -59,11 +58,9 @@ def _metabolic_inputs(met: MetabolicModule, glucose: float, glucagon: float):
 class TestCorrection(unittest.TestCase):
     def test_zero_correction_is_the_uncorrected_law(self) -> None:
         mod = GastricModule(0)
-        self.assertTrue(torch.equal(mod.split_correction.term, torch.zeros(3)))
+        self.assertEqual(set(dict(mod.named_parameters())), {"log_empty_kcal"})
         pool = torch.tensor([[40.0, 15.0, 10.0], [0.2, 0.0, 20.0]])
         plain = outflow_grams(pool, EMPTY_KCAL_PER_MIN)
-        through = outflow_grams(pool, mod.empty_kcal(), mod.split_correction())
-        torch.testing.assert_close(through, plain)
         torch.testing.assert_close(plain, _proportion(pool, EMPTY_KCAL_PER_MIN))
         for row in pool:
             got = step_grams(float(row[0]), float(row[1]), float(row[2]), EMPTY_KCAL_PER_MIN)
@@ -91,36 +88,10 @@ class TestCorrection(unittest.TestCase):
     def test_a_nonzero_correction_changes_the_output_and_takes_gradient(self) -> None:
         mod = GastricModule(0)
         swallow = torch.tensor([30.0, 12.0, 10.0])
-        with torch.no_grad():
-            base = mod.step(
-                torch.zeros(3), torch.zeros(0), mod.constants(torch.zeros(1)), {"swallow": swallow}, {})
-            mod.split_correction.term.copy_(torch.tensor([0.6, -0.4, 0.2]))
-        # The split is a constant of the rollout: it is read when the constants are built.
         moved = mod.step(
             torch.zeros(3), torch.zeros(0), mod.constants(torch.zeros(1)), {"swallow": swallow}, {})
-        self.assertGreater(float((moved - base).abs().sum().detach()), 1e-3)
-        kcal_g = torch.tensor(KCAL_PER_G)
-        left = (swallow - moved).detach()
-        self.assertTrue(torch.all(left >= -1e-5))
-        self.assertTrue(torch.all(left <= swallow + 1e-4))
-        kcal_out = float((left * kcal_g).sum())
-        pool_kcal = float((swallow * kcal_g).sum())
-        rate = float(mod.empty_kcal().detach())
-        self.assertAlmostEqual(kcal_out, min(rate, pool_kcal), places=4)
         moved.sum().backward()
-        self.assertGreater(float(mod.split_correction.term.grad.abs().sum()), 0.0)
         self.assertGreater(float(mod.log_empty_kcal.grad.abs()), 0.0)
-
-        # A shift that would empty the small macro is given back to the others,
-        # so the calorie rate still leaves in full.
-        with torch.no_grad():
-            mod.zero_grad()
-            mod.split_correction.term.copy_(torch.tensor([8.0, 0.0, -8.0]))
-        tiny = torch.tensor([0.2, 0.0, 20.0])
-        grams = outflow_grams(tiny, 2.13, mod.split_correction()).detach()
-        self.assertAlmostEqual(float((grams * kcal_g).sum()), 2.13, places=4)
-        self.assertLess(float(grams[0]), 0.2 + 1e-4)
-        self.assertEqual(float(grams[1]), 0.0)
 
         met = MetabolicModule(8, hidden_dim=8)
         off = _metabolic_inputs(met, 180.0, 140.0)
@@ -140,26 +111,16 @@ class TestCorrection(unittest.TestCase):
         self.assertGreater(float(met.uptake_correction.term.grad.abs()), 0.0)
 
     def test_shrinkage_pulls_on_the_correction_only(self) -> None:
-        mod = GastricModule(0)
         met = MetabolicModule(8, hidden_dim=8)
-        self.assertEqual(float(shrinkage_of(mod).detach()), 0.0)
         self.assertEqual(float(shrinkage_of(met).detach()), 0.0)
         with torch.no_grad():
-            mod.split_correction.term.copy_(torch.tensor([0.2, -0.1, 0.0]))
-            mod.log_empty_kcal.add_(0.4)
             met.uptake_correction.term.fill_(0.3)
             met.log_k_ii.add_(0.5)
-        stomach = shrinkage_of(mod)
         uptake = shrinkage_of(met)
-        self.assertAlmostEqual(float(stomach.detach()), 0.2 ** 2 + 0.1 ** 2, places=6)
         self.assertAlmostEqual(float(uptake.detach()), 0.3 ** 2, places=6)
-        stomach.backward()
         uptake.backward()
-        self.assertIsNone(mod.log_empty_kcal.grad)
         self.assertIsNone(met.log_k_ii.grad)
-        self.assertGreater(float(mod.split_correction.term.grad.abs().sum()), 0.0)
         self.assertGreater(float(met.uptake_correction.term.grad.abs()), 0.0)
-        # Still zero, so the quadratic has nothing to pull.
         self.assertEqual(float(met.hill_correction.term.grad), 0.0)
 
     def test_the_teacher_path_does_not_grow_a_parameter(self) -> None:
@@ -168,19 +129,6 @@ class TestCorrection(unittest.TestCase):
         self.assertNotIn("correction", inspect.signature(teacher_hill).parameters)
         self.assertNotIn("correction", inspect.signature(glucose_fluxes).parameters)
         self.assertIsNone(inspect.signature(outflow_grams).parameters["correction"].default)
-
-        mod = GastricModule(0)
-        pool = torch.tensor([20.0, 10.0, 8.0])
-        teacher = outflow_grams(pool, EMPTY_KCAL_PER_MIN)
-        with torch.no_grad():
-            mod.split_correction.term.copy_(torch.tensor([1.2, -0.4, 0.3]))
-        torch.testing.assert_close(outflow_grams(pool, EMPTY_KCAL_PER_MIN), teacher)
-        student = outflow_grams(pool, mod.empty_kcal(), mod.split_correction())
-        self.assertGreater(float((student - teacher).abs().sum().detach()), 1e-3)
-        self.assertEqual(
-            set(dict(mod.named_parameters())),
-            {"log_empty_kcal", "split_correction.term"},
-        )
 
         met = MetabolicModule(4, hidden_dim=4)
         names = dict(met.named_parameters())
@@ -192,14 +140,8 @@ class TestCorrection(unittest.TestCase):
         mod = GastricModule(0)
         with torch.no_grad():
             mod.log_empty_kcal.add_(20.0)
-            mod.split_correction.term.fill_(12.0)
         self.assertGreater(float(mod.empty_kcal().detach()), 0.0)
         self.assertTrue(torch.isfinite(mod.empty_kcal().detach()))
-        pool = torch.tensor([5.0, 4.0, 3.0])
-        grams = outflow_grams(pool, mod.empty_kcal(), mod.split_correction())
-        self.assertTrue(torch.isfinite(grams).all())
-        self.assertTrue(torch.all(grams >= -1e-5))
-        self.assertTrue(torch.all(grams <= pool + 1e-4))
 
         x = torch.tensor([10.0, 70.0, 400.0])
         hill = _hill_centred(x, 70.0, 2.0, torch.tensor([6.0]))

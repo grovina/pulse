@@ -49,7 +49,7 @@ import math
 import torch
 import torch.nn as nn
 
-from .base import ConstantFluxHead, MassActionModule
+from .base import PhysiologyModule, hour_from_time_features
 from ..published import Published, PublishedNumbers
 from ..sympathoadrenal import ADRENAL, K_EPI, K_SNS, SNS_ACT, SNS_B
 from ..types import (
@@ -149,36 +149,16 @@ def _epi_target(sns: torch.Tensor, c: dict[str, torch.Tensor]) -> torch.Tensor:
     return torch.maximum(raw, c["epi_floor"])
 
 
-def _hour_from_time_features(time_features: torch.Tensor) -> torch.Tensor:
-    sin_t = time_features[..., 0]
-    cos_t = time_features[..., 1]
-    theta = torch.atan2(sin_t, cos_t)
-    return (theta / (2.0 * math.pi) * 24.0) % 24.0
-
-
-class StressModule(MassActionModule):
+class StressModule(PhysiologyModule):
     external_inputs = ("sleep_wake", "activity")
 
     def __init__(self, embedding_dim: int, hidden_dim: int = 32):
-        super().__init__(
-            n_species=5,
-            n_coupling=_N_COUPLING,
-            n_external=_N_EXTERNAL,
-            embedding_dim=embedding_dim,
-            hidden_dim=hidden_dim,
-            typicals=_TYPICALS,
-            norm_scales=_NORM_SCALES,
-            head_factories={
-                _CORTISOL_IDX: lambda inp, hd: ConstantFluxHead(),
-                _ACTH_IDX: lambda inp, hd: ConstantFluxHead(),
-                _CRH_IDX: lambda inp, hd: ConstantFluxHead(),
-                _SNS_IDX: lambda inp, hd: ConstantFluxHead(),
-                _EPI_IDX: lambda inp, hd: ConstantFluxHead(),
-            },
-        )
-        prod_scales = [c * t for c, t in zip(_CONS_SCALES, _TYPICALS)]
-        self.prod_scale.copy_(torch.tensor(prod_scales, dtype=torch.float32))
-        self.cons_scale.copy_(torch.tensor(_CONS_SCALES, dtype=torch.float32))
+        super().__init__()
+        self.n_state = 5
+        self.n_species = 5
+        self.n_coupling = _N_COUPLING
+        self.embedding_dim = embedding_dim
+        self._register_species_scale(_TYPICALS, _NORM_SCALES)
 
         self.log_k_crh = nn.Parameter(torch.tensor(math.log(_K_CRH)))
         self.log_k_acth = nn.Parameter(torch.tensor(math.log(_K_ACTH)))
@@ -188,13 +168,10 @@ class StressModule(MassActionModule):
         self._act_raw = nn.Parameter(torch.tensor(math.log(math.expm1(_ACT_GAIN))))
         self.adrenal = PublishedNumbers(ADRENAL)
         self.hpa_rhythm = PublishedNumbers(HPA_RHYTHM)
-        _bh = max(8, hidden_dim // 4)
-        self.cort_baseline_net = nn.Sequential(
-            nn.Linear(embedding_dim, _bh), nn.Tanh(), nn.Linear(_bh, 1),
-        )
+        self.cort_baseline_net = nn.Sequential(nn.Linear(embedding_dim, 1))
         with torch.no_grad():
-            self.cort_baseline_net[-1].weight.zero_()
-            self.cort_baseline_net[-1].bias.zero_()
+            self.cort_baseline_net[0].weight.zero_()
+            self.cort_baseline_net[0].bias.zero_()
 
     def cort_setpoint_raw(self, embedding: torch.Tensor) -> torch.Tensor:
         return _CORT_B * torch.exp(
@@ -233,7 +210,7 @@ class StressModule(MassActionModule):
         act = external[..., 1]
         sleep_depth = 1.0 - sw
         sleep_suppression = 1.0 - const["hpa_sleep_supp"] * sleep_depth
-        hour = _hour_from_time_features(time_features)
+        hour = hour_from_time_features(time_features)
         return {
             # Wall-clock drive. The step reads the phase state and recomputes
             # this on hour − offset; at offset 0 the two are the same function.

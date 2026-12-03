@@ -134,8 +134,8 @@ from .training.evidence_step import (
 )
 from .anchor import hold_anchor, snapshot_anchor
 from .gastric import set_solid_lag, solid_lag_record
-from .incretin import hold_incretin_gain_nonneg, set_incretin_at_glucose
-from .training.factors import reference_prior_stats, set_fitness_from_vo2max, teacher_tape_weight as tape_weight_at
+from .incretin import hold_incretin_gain_nonneg
+from .training.factors import reference_prior_stats, teacher_tape_weight as tape_weight_at
 from .training.population_prior_signal import PopulationPriorSignal, population_prior_nll
 from .training.safe_step import accumulate_grad
 from .training.trajectory_signal import (
@@ -614,8 +614,8 @@ def train(
     phase3_input_dropout: float | None = None,
     phase3_meal_dropout: float = 0.0,
     # A step samples this many evidence items. 0 samples none.
-    evidence_batch_size: int = 4,
-    evidence_paper_weighting: str = "item",
+    evidence_batch_size: int = 16,
+    evidence_paper_weighting: str = "sqrt",
     # Optimizer steps per epoch. 0 means one step per ``n_patients``.
     steps_per_epoch: int = 0,
     # Teacher-tape term at epoch 0. It decays to 0 on the last epoch.
@@ -651,25 +651,19 @@ def train(
     final_reserve_min: float = DEFAULT_FINAL_RESERVE_MIN,
     val_fraction: float = 0.0,
     val_every: int = 1,
-    val_draws: int = 4,
+    val_draws: int = 16,
     val_seed: int = 0,
     deterministic: bool = False,
     torch_threads: int = 1,
     compile_steps: bool = False,
-    fitness_from_vo2max: bool = False,
     train_only: str | None = None,
     train_only_lr: str | None = None,
-    incretin_at_glucose: bool = False,
-    incretin_gain_nonneg: bool = False,
     solid_lag: bool = False,
     anchor_strength: float = 0.0,
     adam_eps: float = 1e-8,
-    evidence_huber: float = 0.0,
-    hr_act_gain: bool = False,
+    evidence_huber: float = 3.0,
 ):
     _set_runtime(seed, deterministic=deterministic, torch_threads=torch_threads)
-    set_fitness_from_vo2max(fitness_from_vo2max)
-    set_incretin_at_glucose(incretin_at_glucose)
     if solid_lag and meal_details:
         raise ValueError(
             "--solid-lag and --meal-details both set the stomach's timing for a meal; the meal "
@@ -865,11 +859,6 @@ def train(
 
     train_only_patterns = _parse_train_only(train_only)
     params = _freeze_all_but(model, train_only_patterns)
-    if not hr_act_gain:
-        # The intensity term on heart rate is opt-in: off, it stays at its value, bit for bit.
-        gain = model.cardiovascular.hr_act_gain_raw
-        gain.requires_grad_(False)
-        params = [p for p in params if p is not gain]
     lr_rules = _parse_train_only_lr(train_only_lr)
     if lr_rules and not train_only_patterns:
         raise ValueError("--train-only-lr needs --train-only")
@@ -880,7 +869,7 @@ def train(
 
     scheduler_T = phase_boundary if phased else total_epochs
     optimizer = _make_adam(params, lr, lr_mults, adam_eps)
-    if incretin_gain_nonneg:
+    if model.metabolic.incretin_glu_gain.requires_grad:
         hold_incretin_gain_nonneg(optimizer, model.metabolic.incretin_glu_gain)
     if anchor_reference is not None:
         hold_anchor(optimizer, model, anchor_reference, anchor_strength)
@@ -909,7 +898,7 @@ def train(
             done = epoch_now
         cur_phase = phase
         optimizer = _make_adam(params, lr_now, lr_mults, adam_eps)
-        if incretin_gain_nonneg:
+        if model.metabolic.incretin_glu_gain.requires_grad:
             hold_incretin_gain_nonneg(optimizer, model.metabolic.incretin_glu_gain)
         if anchor_reference is not None:
             hold_anchor(optimizer, model, anchor_reference, anchor_strength)
@@ -1442,17 +1431,10 @@ def train(
         "validation": validation,
         "input_dropout": input_dropout,
         "train_config": dict(train_config) if train_config else None,
-        # Read back by every loader that builds people (probe.load_model_from_checkpoint).
-        "fitness_from_vo2max": bool(fitness_from_vo2max),
-        # Read back by every loader (it sets the incretin module's switch the same way).
-        "incretin_at_glucose": bool(incretin_at_glucose),
-        "incretin_gain_nonneg": bool(incretin_gain_nonneg),
-        # The solid-meal lag switch and its constants (``gastric.apply_solid_lag`` reads them back).
         **solid_lag_record(),
         "anchor_strength": float(anchor_strength),
         "adam_eps": float(adam_eps),
         "evidence_huber": float(evidence_huber),
-        "hr_act_gain": bool(hr_act_gain),
         # None = every parameter trained; else the fnmatch patterns that chose the trained ones.
         "train_only": list(train_only_patterns) if train_only_patterns else None,
         "train_only_lr": train_only_lr or None,
@@ -1601,8 +1583,8 @@ def load_compatible_state_dict(
     state column stays at its new init. Copying a slice of the old weight
     would be a different model that looks warm.
     """
-    if hasattr(module, "adjusted_state"):
-        state = module.adjusted_state(state)
+    if hasattr(module, "_with_current_norm"):
+        state = module._with_current_norm(state)
     current = module.state_dict()
     keep: dict[str, torch.Tensor] = {}
     mismatched: list[str] = []
@@ -2323,17 +2305,6 @@ def build_arg_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
-        "--fitness-from-vo2max",
-        dest="fitness_from_vo2max",
-        action="store_true",
-        help=(
-            "Set the fitness code of a cohort arm's people from the arm's printed group "
-            "VO2max ((VO2max - 38) / 9), so the heart-rate fitness gain can be learned. Off "
-            "by default: a run without it never sees a fitness code set from a paper. "
-            "Recorded in the checkpoint; the scoreboard and every checkpoint loader apply it."
-        ),
-    )
-    parser.add_argument(
         "--anchor-strength",
         dest="anchor_strength",
         type=float,
@@ -2349,11 +2320,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--evidence-huber",
         dest="evidence_huber",
         type=float,
-        default=0.0,
+        default=3.0,
         help=(
             "Bound on an evidence item's pull: 0.5 z^2 up to |z| = this, linear beyond (a Huber loss on "
-            "z), so the few items far from their target stop dominating the gradient. 0 is off (the "
-            "default, the plain Gaussian NLL). Rules are unchanged. Recorded in the checkpoint."
+            "z), so extreme outlier items do not dominate the gradient. Default 3.0; 0 disables."
         ),
     )
     parser.add_argument(
@@ -2362,22 +2332,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         type=float,
         default=1e-8,
         help=(
-            "Adam's denominator floor (default 1e-8, Adam's own). With the default every parameter "
-            "with a nonzero gradient moves about lr a step, however small the gradient: a fresh Adam "
-            "on a warm start is a sign step on all parameters. An eps near the typical per-parameter "
-            "gradient (0.01 to 0.1) makes a parameter move in proportion to its gradient where that is "
-            "smaller. Recorded in the checkpoint."
-        ),
-    )
-    parser.add_argument(
-        "--hr-act-gain",
-        dest="hr_act_gain",
-        action="store_true",
-        help=(
-            "Train the heart rate's intensity term (cardiovascular.hr_act_gain_raw: bpm = 10 x raw, "
-            "added to the settling point as act/(act + 0.5)). Off by default: the term stays at "
-            "its checkpoint value (zero for every earlier one) and a run is bit for bit the one "
-            "before. Recorded in the checkpoint."
+            "Adam's denominator floor (default 1e-8, Adam's own)."
         ),
     )
     parser.add_argument(
@@ -2387,32 +2342,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help=(
             "A meal whose recorded form is solid or mixed is held SOLID_LAG_MIN minutes in the "
             "stomach and then empties at a steady SOLID_RATE_FACTOR x the learned calorie rate "
-            "(pulse/gastric.py); liquid meals and meals with no stated form keep the shared law. "
-            "Off by default: a run without it is bit for bit the one before. Recorded in the "
-            "checkpoint with its constants; every loader applies it."
-        ),
-    )
-    parser.add_argument(
-        "--incretin-at-glucose",
-        dest="incretin_at_glucose",
-        action="store_true",
-        help=(
-            "Add the soma-shaped incretin term to insulin secretion: gain x gamma x (the incretin "
-            "factor above the person's own fasted factor) x a sigmoid of glucose (threshold and "
-            "width learned, 90 and 10 mg/dL at the start). The gain starts at 0, so switching it "
-            "on changes nothing until it is trained (--train-only 'metabolic.*incretin_glu_*'). "
-            "Off by default. Recorded in the checkpoint; every loader applies it."
-        ),
-    )
-    parser.add_argument(
-        "--incretin-gain-nonneg",
-        dest="incretin_gain_nonneg",
-        action="store_true",
-        help=(
-            "Clamp metabolic.incretin_glu_gain to at least 0 after every optimizer step, so the "
-            "soma-shaped term can only add insulin (iter 125's free gain went to -0.47). Needs the "
-            "gain trained (--train-only 'metabolic.*incretin_glu_*'); off by default. Recorded in "
-            "the checkpoint."
+            "(pulse/gastric.py); liquid meals and meals with no stated form keep the shared law."
         ),
     )
     parser.add_argument(
@@ -2617,14 +2547,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
              "(replaced by the population-typical meal): 'logged, quantity unknown'.",
     )
     parser.add_argument(
-        "--evidence-batch-size", type=int, default=4,
-        help="Evidence items sampled per step. Their Gaussian likelihoods are summed.",
+        "--evidence-batch-size", type=int, default=16,
+        help="Evidence items sampled per step. Their Huber-bounded likelihoods are summed.",
     )
     parser.add_argument(
-        "--evidence-paper-weighting", choices=PAPER_WEIGHTINGS, default="item",
-        help="How often a paper's items are drawn: item (each item equally, so a paper weighs "
-             "its item count), sqrt (a paper weighs the square root of its item count), or "
-             "paper (each paper equally).",
+        "--evidence-paper-weighting", choices=PAPER_WEIGHTINGS, default="sqrt",
+        help="How often a paper's items are drawn: item, sqrt (default), or paper.",
     )
     parser.add_argument(
         "--steps-per-epoch", type=int, default=0,
@@ -2756,10 +2684,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Epochs between validation scorings (the last epoch is always scored).",
     )
     parser.add_argument(
-        "--val-draws", type=int, default=4,
-        help="People sampled per study when the validation guard scores an epoch (default 4, "
-             "as before; the scorer's noise falls with it, see STATE.md). The same people are "
-             "drawn at every scoring, so epochs are compared on a pair.",
+        "--val-draws", type=int, default=16,
+        help="People sampled per study when the validation guard scores an epoch (default 16).",
     )
     parser.add_argument(
         "--val-seed", type=int, default=0,
@@ -2947,16 +2873,12 @@ def main():
         deterministic=args.deterministic,
         torch_threads=args.torch_threads,
         compile_steps=args.compile_steps,
-        fitness_from_vo2max=args.fitness_from_vo2max,
         train_only=args.train_only,
         train_only_lr=args.train_only_lr,
-        incretin_at_glucose=args.incretin_at_glucose,
-        incretin_gain_nonneg=args.incretin_gain_nonneg,
         solid_lag=args.solid_lag,
         anchor_strength=args.anchor_strength,
         adam_eps=args.adam_eps,
         evidence_huber=args.evidence_huber,
-        hr_act_gain=args.hr_act_gain,
     )
 
     if exit_code != 0:

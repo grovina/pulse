@@ -29,10 +29,9 @@ def _small_model(seed: int = 0, perturb: float = 1.0) -> ModularPhysiologyNetwor
     m = ModularPhysiologyNetwork(
         metabolic_hidden=16, appetite_hidden=16, stress_hidden=16, cardiovascular_hidden=16,
         thermoreg_hidden=16, respiratory_hidden=16, gut_hidden=16, hepatobiliary_hidden=16)
-    # Zero-init heads make every embedding identical; give them authority.
     with torch.no_grad():
-        for net in (m.cardiovascular.setpoint_net, m.cardiovascular.network):
-            net[-1].weight.add_(perturb * torch.randn_like(net[-1].weight))
+        m.cardiovascular.setpoint_net[-1].weight.add_(
+            perturb * torch.randn_like(m.cardiovascular.setpoint_net[-1].weight))
     m.eval()
     return m
 
@@ -76,14 +75,15 @@ class TestSetpointsAreOrdered(unittest.TestCase):
         torch.testing.assert_close(z, torch.zeros(4), atol=1e-6, rtol=0)
 
     def test_log_form_reduces_to_the_iter89_additive_form_near_the_setpoint(self) -> None:
-        """rate_hrv ≈ driver − k·(HRV − HRV_sp) to first order."""
+        """rate_hrv ≈ driver − k·(HRV − HRV_sp) to first order (awake, zero circadian offset)."""
         m = ModularPhysiologyNetwork(metabolic_hidden=16, cardiovascular_hidden=16)
         cvs = m.cardiovascular
         emb = torch.zeros(1, cvs.setpoint_net[0].in_features)
         state = torch.zeros(1, 5)
         state[0, 1] = 0.4 / 15.0   # HRV = 40.4 ms (setpoint 40)
+        ext = torch.tensor([[0.0, 1.0]])  # activity=0, sleep_wake=1 (awake)
         with torch.no_grad():
-            rate = cvs(state, torch.zeros(1, C._N_COUPLING), torch.zeros(1, 2), emb, torch.tensor([[0.0, 1.0, 0.0, 1.0]]))
+            rate = cvs(state, torch.zeros(1, C._N_COUPLING), ext, emb, torch.tensor([[0.0, 1.0, 0.0, 1.0]]))
             k = C._CVS_K_MIN + C._CVS_K_RANGE * torch.sigmoid(cvs.log_k)
         self.assertAlmostEqual(float(rate[0, 1]), float(-k[1] * 0.4), delta=0.01 * float(k[1] * 0.4))
 
@@ -107,15 +107,16 @@ class TestTrajectoriesStayOrderedAndPositive(unittest.TestCase):
             self.assertFalse(bool(torch.isnan(tr).any()))
 
     def test_hrv_survives_a_pathological_negative_driver(self) -> None:
-        """Force the HRV driver to −50 ms/min at typical (an off-manifold MLP output).
-        Additive Euler would cross zero on step 1; the multiplicative step cannot."""
-        m = _small_model(3, perturb=0.0)
-        with torch.no_grad():
-            m.cardiovascular.network[-1].bias[1] = -50.0
-            m.cardiovascular.network[-1].bias[2] = -80.0  # and pulse pressure
-        tr = self._rollout(m, torch.zeros(EMBEDDING_DIM), n=300)
-        self.assertTrue(bool((tr[:, _HRV] > 0).all()))
-        self.assertTrue(bool((tr[:, _SBP] > tr[:, _DBP]).all()))
+        """A strongly negative HRV / pulse-pressure rate that would cross zero in one
+        additive step stays strictly positive under the multiplicative Euler step."""
+        state = torch.tensor(NORM_CENTER).unsqueeze(0)
+        rates = torch.zeros_like(state)
+        rates[0, _HRV] = -50.0
+        rates[0, _SBP] = -80.0
+        # Additive Euler would immediately produce HRV = -10 and PP = -40 on step 1.
+        step1 = euler_step(state, rates, 1.0)
+        self.assertTrue(bool((step1[:, _HRV] > 0).all()))
+        self.assertTrue(bool((step1[:, _SBP] > step1[:, _DBP]).all()))
 
     def test_euler_step_is_first_order_consistent(self) -> None:
         """For small rates the multiplicative step equals the additive one."""
@@ -148,14 +149,19 @@ class TestMealAppearanceDrivesHeartRate(unittest.TestCase):
         torch.testing.assert_close(r1[0, 1:], r0[0, 1:], atol=1e-6, rtol=0)
 
     def test_zero_appearance_adds_nothing(self) -> None:
+        from pulse.modules.base import compute_time_features
         m = ModularPhysiologyNetwork(metabolic_hidden=16, cardiovascular_hidden=16)
         cvs = m.cardiovascular
         emb = torch.zeros(1, cvs.setpoint_net[0].in_features)
+        # Awake at 08:00 where cos(2π(hour - 14)/24) == 0, cortisol == 12, temp == 37.0, sns_tone == 0.2.
+        ext = torch.tensor([[0.0, 1.0]])
+        tf = compute_time_features(torch.tensor([8.0 * 60.0]))
+        c = torch.zeros(1, C._N_COUPLING)
+        c[0, C._SNS_COUPLING_IDX] = (0.2 - C._SNS_CENTER) / C._SNS_SCALE
+        c[0, C._CORT_COUPLING_IDX] = (12.0 - C._CORT_CENTER) / C._CORT_SCALE
+        c[0, C._TEMP_COUPLING_IDX] = (37.0 - C._TEMP_CENTER) / C._TEMP_SCALE
         with torch.no_grad():
-            r = cvs(
-                torch.zeros(1, 5), torch.zeros(1, C._N_COUPLING),
-                torch.zeros(1, 2), emb, torch.tensor([[0.0, 1.0, 0.0, 1.0]]),
-            )
+            r = cvs(torch.zeros(1, 5), c, ext, emb, tf)
         self.assertAlmostEqual(float(r[0, 0]), 0.0, places=5)
 
     def test_carb_meal_raises_hr_through_integrate_fat_meal_does_not(self) -> None:
