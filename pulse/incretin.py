@@ -219,7 +219,7 @@ def incretin_at_glucose_t(
     """The dimensionless drive (a stimulus in mg/dL): zero when the incretin factor is at or
     below the person's fasted one, so a fasted person gets none of it."""
     excess = torch.relu(incretin - fasted_incretin)
-    return torch.relu(gain) * INC_GLU_STIM_FLOOR * excess * torch.sigmoid((glucose - threshold) / width)
+    return gain * INC_GLU_STIM_FLOOR * excess * torch.sigmoid((glucose - threshold) / width)
 
 
 def glp1_rate_t(

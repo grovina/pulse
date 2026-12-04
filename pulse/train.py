@@ -581,6 +581,7 @@ def train(
     embedding_prior_weight: float = 0.0,
     embedding_prior_center_weight: float = DEFAULT_CENTER_WEIGHT,
     population_prior_weight: float = 1.0,
+    correction_shrinkage: float = _CORRECTION_SHRINKAGE,
     meal_response_sample_patients: int = 4,
     carb_mass_balance_weight: float = 0.0,
     carb_mass_balance_sample_patients: int = 2,
@@ -1050,7 +1051,7 @@ def train(
                 # each group before rolling the next. Summing a batch of day-long
                 # arms before backward is what hit the memory limit.
                 accumulate_grad(
-                    _CORRECTION_SHRINKAGE * shrinkage_of(model), ctx, signal="evidence",
+                    correction_shrinkage * shrinkage_of(model), ctx, signal="evidence",
                 )
                 evidence_on = w_cohort > 0.0 and bool(evidence_pool) and evidence_batch_size > 0
                 rules_on = w_rules > 0.0 and bool(rules_pool)
@@ -1379,6 +1380,7 @@ def train(
         "embedding_prior_weight": embedding_prior_weight,
         "embedding_prior_center_weight": embedding_prior_center_weight,
         "population_prior_weight": population_prior_weight,
+        "correction_shrinkage": correction_shrinkage,
         "carb_mass_balance_weight": carb_mass_balance_weight,
         "carb_mass_balance_sample_patients": carb_mass_balance_sample_patients,
         "cold_distill_weight": cold_distill_weight,
@@ -2147,6 +2149,16 @@ def build_arg_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--correction-shrinkage",
+        type=float,
+        default=_CORRECTION_SHRINKAGE,
+        help=(
+            "Pull of the two shape corrections (glucagon Hill order, uptake order) toward "
+            "the hand-chosen form, in loss units per step. It is a tie-break among shapes the "
+            "evidence allows, and a pull back to a hand-set value: 0 removes it."
+        ),
+    )
+    parser.add_argument(
         "--population-prior-weight",
         type=float,
         default=1.0,
@@ -2811,6 +2823,7 @@ def main():
         embedding_prior_weight=args.embedding_prior_weight,
         embedding_prior_center_weight=args.embedding_prior_center_weight,
         population_prior_weight=args.population_prior_weight,
+        correction_shrinkage=args.correction_shrinkage,
         meal_response_sample_patients=args.meal_response_sample_patients,
         carb_mass_balance_weight=args.carb_mass_balance_weight,
         carb_mass_balance_sample_patients=args.carb_mass_balance_sample_patients,

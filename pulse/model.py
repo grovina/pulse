@@ -17,6 +17,7 @@ the time of day (``default_external_inputs``); asleep implies rest (activity 0)
 by construction, and 0 means rest everywhere.
 """
 
+import warnings
 import math
 from typing import Optional
 
@@ -406,7 +407,20 @@ class ModularPhysiologyNetwork(nn.Module):
         return out
 
     def load_model_state(self, state: dict, strict: bool = True) -> None:
+        """Load ``state``. A key the checkpoint lacks (a parameter added after it was
+        trained) starts at its initial value, which is the value the code had before the
+        parameter existed, so an older checkpoint behaves exactly as it did. Shape
+        mismatches and keys this model does not have still raise under ``strict``."""
         state = self._with_current_norm(state)
+        own = self.state_dict()
+        absent = [k for k in own if k not in state]
+        if absent:
+            state = {**state, **{k: own[k].clone() for k in absent}}
+            warnings.warn(
+                f"checkpoint lacks {len(absent)} key(s); they start at their initial values: "
+                f"{absent[:6]}{' ...' if len(absent) > 6 else ''}",
+                stacklevel=2,
+            )
         self.load_state_dict(state, strict=strict)
 
     @classmethod
