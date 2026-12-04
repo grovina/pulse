@@ -238,7 +238,9 @@ def identifiability_report(
     """Gauss-Newton Fisher spectrum of the literature residuals."""
     model.to(device)
     init = initial_state if initial_state is not None else training_initial_states(model, device)
-    params = population_scalar_params(model)
+    # Only parameters training can move: a train-only run freezes the rest, and the
+    # Jacobian of a frozen tensor does not exist (autograd raises).
+    params = {k: v for k, v in population_scalar_params(model).items() if v.requires_grad}
     names = list(params)
     tensors = list(params.values())
     embedding = torch.zeros(1, EMBEDDING_DIM, device=device, requires_grad=True)

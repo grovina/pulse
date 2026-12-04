@@ -93,3 +93,16 @@ def test_render(model_and_report):
     assert "open directions" in text
     assert "person axis" in text
     assert "condition_number" in text
+
+
+def test_a_train_only_model_reports_only_its_trainable_parameters():
+    """The iter 122 run froze all but two tensors and crashed in its final board with
+    'One of the differentiated Tensors does not require grad'."""
+    model = ModularPhysiologyNetwork()
+    keep = {"metabolic.log_k_lac", "metabolic.log_lac_act_gain"}
+    for name, p in model.named_parameters():
+        p.requires_grad_(name in keep)
+    report = identifiability_report(
+        model, specs=ALL_COHORT_STATISTICS[:6], rules=PHYSIOLOGY_RULES[:2],
+    )
+    assert set(report["param_names"]) == keep
