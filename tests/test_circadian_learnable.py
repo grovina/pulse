@@ -118,8 +118,8 @@ class TestLearnableDebtGains(unittest.TestCase):
             p.numel() for mod in model.modules() if isinstance(mod, PublishedNumbers)
             for p in mod.parameters()
         )
-        # 50: 46 prior published numbers + 4 GLP-1 kinetics parameters in AppetiteModule.
-        self.assertEqual(published, 50)
+        # 107: 50 prior published numbers + 57 hand-set numbers made learnable (30 metabolic, 7 heart/stress/lungs/temperature, 20 appetite/stomach/bile).
+        self.assertEqual(published, 107)
         self.assertEqual(sum(p.numel() for p in model.parameters()), 853 + published)
 
     def test_gradient_reaches_every_gain_under_sleep_debt(self) -> None:

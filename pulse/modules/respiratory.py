@@ -12,6 +12,7 @@ import torch
 import torch.nn as nn
 
 from .base import PhysiologyModule, inv_sigmoid_band, inv_softplus
+from ..published import Published, PublishedNumbers
 from ..types import (
     MODULE_COUPLING_CHANNELS,
     MODULE_MARKER_INDICES,
@@ -38,6 +39,12 @@ _SLEEP_RR_DROP = 3.0
 _SPO2_EXERCISE_DIP = 1.5
 _SPO2_ACT_THRESH = 0.5
 
+RESPIRATORY_LAWS: dict[str, Published] = {
+    "spo2_dip_act": Published(
+        _SPO2_ACT_THRESH, "hand-set; identified by the activity level where SpO2 "
+        "starts to fall below its resting value"),
+}
+
 
 class RespiratoryModule(PhysiologyModule):
     external_inputs = ("activity", "sleep_wake")
@@ -63,6 +70,7 @@ class RespiratoryModule(PhysiologyModule):
         ))
         self._sleep_rr_raw = nn.Parameter(torch.tensor(inv_softplus(_SLEEP_RR_DROP)))
         self._spo2_dip_raw = nn.Parameter(torch.tensor(inv_softplus(_SPO2_EXERCISE_DIP)))
+        self.respiratory_laws = PublishedNumbers(RESPIRATORY_LAWS)
         self.register_buffer("rsp_center", torch.tensor(_RSP_CENTER, dtype=torch.float32))
         self.register_buffer("rsp_scale", torch.tensor(_RSP_SCALE, dtype=torch.float32))
 
@@ -84,6 +92,7 @@ class RespiratoryModule(PhysiologyModule):
             "setpoint": self.setpoints_raw(embedding),
             "sleep_rr_drop": sp(self._sleep_rr_raw),
             "spo2_dip": sp(self._spo2_dip_raw),
+            **self.respiratory_laws(),
         }
 
     def drives(
@@ -97,7 +106,7 @@ class RespiratoryModule(PhysiologyModule):
         sleep_depth = (1.0 - external[..., 1]).clamp(0.0, 1.0)
         return {
             "sleep_rr_shift": -const["sleep_rr_drop"] * sleep_depth,
-            "spo2_exercise": const["spo2_dip"] * torch.relu(act - _SPO2_ACT_THRESH),
+            "spo2_exercise": const["spo2_dip"] * torch.relu(act - const["spo2_dip_act"]),
         }
 
     def step(

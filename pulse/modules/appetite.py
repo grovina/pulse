@@ -18,7 +18,7 @@ import torch.nn as nn
 
 from .base import PhysiologyModule, hour_from_time_features, inv_sigmoid_band, inv_softplus
 from ..incretin import GIP_KINETICS, GLP1_KINETICS, gip_rate_t, glp1_rate_t
-from ..published import PublishedNumbers
+from ..published import Published, PublishedNumbers
 from ..types import (
     MARKER_INDEX,
     MODULE_COUPLING_CHANNELS,
@@ -56,24 +56,62 @@ _FAT_SCALE = float(NORM_SCALE[MARKER_INDEX["fat_mass"]])
 _PHASE_CENTER = float(NORM_CENTER[MARKER_INDEX["circ_phase_offset"]])
 _PHASE_SCALE = float(NORM_SCALE[MARKER_INDEX["circ_phase_offset"]])
 
-_K_MEAL_GHR = 0.9
-_GHR_INS_N = 1.0
 _GHR_SUPP_MAX = 0.60
-_GHR_ANTIC_AMP = 0.55
 _LEP_CIRC_AMP = 2.0
 _LEP_INS_GAIN_FED = 0.25
 _LEP_INS_GAIN_FAST = 0.8
-_LEP_FAT_GAIN = 1.0
-_K_INS_SLOW = 1.0 / 240.0
 _K_LEP = 0.025
 _K_GHR = 0.02
 
+# Hand-set numbers of the appetite laws, learned from these values. Each study names
+# the protocol that would identify the number; none is a published measurement.
+GHRELIN_LAW: dict[str, Published] = {
+    "k_meal_ghr": Published(
+        0.9, "hand-set in the appetite module: duodenal nutrient delivery (g/min) at half "
+             "the nutrient suppression of ghrelin; identified by the ghrelin fall after meals of known load"),
+    "ghr_ins_n": Published(
+        1.0, "hand-set in the appetite module: steepness of ghrelin's insulin term; identified "
+             "by ghrelin under a clamp or after a meal that raises insulin to different heights"),
+    "ghr_antic_amp": Published(
+        0.55, "hand-set in the appetite module: the entrained pre-meal rise of ghrelin production; "
+              "identified by ghrelin time courses across habitual meal hours"),
+}
+LEPTIN_LAW: dict[str, Published] = {
+    "lep_fat_gain": Published(
+        1.0, "hand-set in the appetite module: power of fat mass in the leptin level; "
+             "identified by leptin across fat mass"),
+    "k_ins_slow": Published(
+        1.0 / 240.0, "hand-set in the appetite module: rate (per min) of the 4 h lag of insulin "
+                     "that leptin follows; identified by the leptin time course after meals and fasting"),
+    "lep_peak_hour": Published(
+        2.0, "hand-set in the appetite module: clock hour of the leptin circadian peak; "
+             "identified by the 24 h leptin profile"),
+}
+MEAL_CLOCK: dict[str, Published] = {
+    "breakfast_h": Published(
+        9.0, "hand-set in the appetite module: habitual breakfast hour of the ghrelin anticipation; "
+             "identified by ghrelin time courses"),
+    "lunch_h": Published(
+        13.0, "hand-set in the appetite module: habitual lunch hour of the ghrelin anticipation; "
+              "identified by ghrelin time courses"),
+    "dinner_h": Published(
+        20.0, "hand-set in the appetite module: habitual dinner hour of the ghrelin anticipation; "
+              "identified by ghrelin time courses"),
+    "ramp_h": Published(
+        2.0, "hand-set in the appetite module: hours the ghrelin anticipation rises before a meal; "
+             "identified by ghrelin time courses"),
+    "decay_h": Published(
+        1.0, "hand-set in the appetite module: hours the ghrelin anticipation falls after the meal hour; "
+             "identified by ghrelin time courses"),
+}
 
-def _anticipation_drive(hour: torch.Tensor) -> torch.Tensor:
-    """Entrained pre-meal drive in ``[0, 1]`` at habitual 9 / 13 / 20 meal hours."""
+
+def _anticipation_drive(hour: torch.Tensor, clock: dict[str, torch.Tensor]) -> torch.Tensor:
+    """Entrained pre-meal drive in ``[0, 1]`` at the habitual meal hours (``MEAL_CLOCK``,
+    read from the module's constants)."""
     best = torch.zeros_like(hour)
-    ramp_h, decay_h = 2.0, 1.0
-    for hm in (9.0, 13.0, 20.0):
+    ramp_h, decay_h = clock["ramp_h"], clock["decay_h"]
+    for hm in (clock["breakfast_h"], clock["lunch_h"], clock["dinner_h"]):
         dt = (hour - hm + 12.0) % 24.0 - 12.0
         ramp = 0.5 * (1.0 - torch.cos(math.pi * (dt + ramp_h) / ramp_h))
         decay = 0.5 * (1.0 + torch.cos(math.pi * dt / decay_h))
@@ -98,6 +136,9 @@ class AppetiteModule(PhysiologyModule):
 
         self.glp1_kinetics = PublishedNumbers(GLP1_KINETICS)
         self.gip_kinetics = PublishedNumbers(GIP_KINETICS)
+        self.ghrelin_law = PublishedNumbers(GHRELIN_LAW)
+        self.leptin_law = PublishedNumbers(LEPTIN_LAW)
+        self.meal_clock = PublishedNumbers(MEAL_CLOCK)
 
         # Learnable ghrelin & leptin population rates/gains.
         self._k_ghr_raw = nn.Parameter(torch.tensor(inv_softplus(_K_GHR)))
@@ -118,6 +159,9 @@ class AppetiteModule(PhysiologyModule):
             "lep_ins_fast": sp(self._lep_ins_fast_raw),
             **self.glp1_kinetics(),
             **self.gip_kinetics(),
+            **self.ghrelin_law(),
+            **self.leptin_law(),
+            **self.meal_clock(),
         }
 
     def fasted_incretin_levels(self, embedding: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
@@ -146,7 +190,7 @@ class AppetiteModule(PhysiologyModule):
             coupling[..., _DUO_FAT] + coupling[..., _DUO_PROT] + coupling[..., _DUO_CARB]
         ).clamp(min=0.0)
         return {
-            "ra_norm": duo / (duo + _K_MEAL_GHR),
+            "ra_norm": duo / (duo + const["k_meal_ghr"]),
             "hour": hour_from_time_features(time_features),
         }
 
@@ -169,23 +213,23 @@ class AppetiteModule(PhysiologyModule):
         fat = (_FAT_CENTER + _FAT_SCALE * coupling[..., _FAT_MASS_COUPLING]).clamp(min=1.0)
         offset = _PHASE_CENTER + _PHASE_SCALE * coupling[..., _PHASE_COUPLING]
         hour = torch.remainder(drv["hour"] - offset, 24.0)
-        antic = _anticipation_drive(hour)
-        lep_circ = const["lep_circ_amp"] * torch.cos(2.0 * math.pi * (hour - 2.0) / 24.0)
+        antic = _anticipation_drive(hour, const)
+        lep_circ = const["lep_circ_amp"] * torch.cos(2.0 * math.pi * (hour - const["lep_peak_hour"]) / 24.0)
 
         # Ghrelin: duodenal nutrient ∪ signed insulin, plus anticipatory rise.
-        ins_ratio_n = (ins / ib) ** _GHR_INS_N
+        ins_ratio_n = (ins / ib) ** const["ghr_ins_n"]
         insulin_supp = (ins_ratio_n - 1.0) / (ins_ratio_n + 1.0)
         meal_supp = 1.0 - (1.0 - insulin_supp) * (1.0 - drv["ra_norm"])
         k_ghr = const["k_ghr"]
-        ghr_drive = _TYPICALS[_GHRELIN_IDX] * k_ghr * (1.0 + _GHR_ANTIC_AMP * antic)
+        ghr_drive = _TYPICALS[_GHRELIN_IDX] * k_ghr * (1.0 + const["ghr_antic_amp"] * antic)
         ghr_prod = ghr_drive * (1.0 - const["ghr_supp_max"] * meal_supp)
         d_ghr = ghr_prod - k_ghr * ghr
 
         # insulin_slow: 4 h lag of plasma insulin.
-        d_slow = -_K_INS_SLOW * (ins_slow - ins)
+        d_slow = -const["k_ins_slow"] * (ins_slow - ins)
 
         # Leptin: fat-set level x lagged-insulin factor, plus circadian.
-        lep_fat = _TYPICALS[_LEPTIN_IDX] * (fat / _FAT_CENTER) ** _LEP_FAT_GAIN
+        lep_fat = _TYPICALS[_LEPTIN_IDX] * (fat / _FAT_CENTER) ** const["lep_fat_gain"]
         r = ins_slow / ib - 1.0
         lep_ins = (1.0 + torch.where(r >= 0, const["lep_ins_fed"], const["lep_ins_fast"]) * r).clamp(min=0.05)
         lep_target = lep_fat * lep_ins + lep_circ

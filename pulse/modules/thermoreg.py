@@ -20,6 +20,7 @@ from .base import (
 )
 from ..bile import ABSORPTION, fat_bile_factor_t
 from ..expenditure import THERMIC, dit_kcal_t
+from ..published import Published, PublishedNumbers
 from ..sympathoadrenal import SNS_ACT, SNS_B
 from ..types import MARKER_INDEX, MG_DL_PER_G, MODULE_COUPLING_CHANNELS, NORM_CENTER, NORM_SCALE
 
@@ -51,6 +52,13 @@ _SLEEP_TEMP_DROP = 0.12
 _TEMP_EXERCISE_GAIN = 0.8
 _TEMP_DIT_GAIN = 0.017
 _CORT_TEMP = 0.002
+_TEMP_ACROPHASE_H = 16.0
+
+THERMOREG_LAWS: dict[str, Published] = {
+    "temp_acrophase_h": Published(
+        _TEMP_ACROPHASE_H, "hand-set (the module's docstring says the peak is 16:00); "
+        "identified by the hour of the core temperature's daily maximum"),
+}
 _LIPID_UNITS_PER_G = 3.0
 _METABOLIC_NUMBERS = (*ABSORPTION, *THERMIC)
 
@@ -78,6 +86,7 @@ class ThermoregModule(PhysiologyModule):
         self._ex_gain_raw = nn.Parameter(torch.tensor(inv_softplus(_TEMP_EXERCISE_GAIN)))
         self._dit_gain_raw = nn.Parameter(torch.tensor(inv_softplus(_TEMP_DIT_GAIN)))
         self._cort_temp_raw = nn.Parameter(torch.tensor(inv_softplus(_CORT_TEMP)))
+        self.thermoreg_laws = PublishedNumbers(THERMOREG_LAWS)
 
     def constants(self, embedding: torch.Tensor) -> dict[str, torch.Tensor]:
         sp = nn.functional.softplus
@@ -89,6 +98,7 @@ class ThermoregModule(PhysiologyModule):
             "ex_gain": sp(self._ex_gain_raw),
             "dit_gain": sp(self._dit_gain_raw),
             "cort_temp": sp(self._cort_temp_raw),
+            **self.thermoreg_laws(),
         }
 
     def bind_body(self, const, body):
@@ -140,7 +150,7 @@ class ThermoregModule(PhysiologyModule):
         offset = _PHASE_CENTER + _PHASE_SCALE * coupling[..., _PHASE_COUPLING_IDX:_PHASE_COUPLING_IDX + 1]
         hour = torch.remainder(drv["hour"] - offset, 24.0)
 
-        circ_temp = const["circ_amp"] * torch.cos(2.0 * math.pi * (hour - 16.0) / 24.0)
+        circ_temp = const["circ_amp"] * torch.cos(2.0 * math.pi * (hour - const["temp_acrophase_h"]) / 24.0)
         sleep_temp = -const["sleep_drop"] * drv["sleep_depth"]
         ex_temp = const["ex_gain"] * sns_ex
         cort_temp = const["cort_temp"] * cort_dev

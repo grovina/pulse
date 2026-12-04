@@ -246,13 +246,28 @@ class TestHpaCascadeStillTrains(unittest.TestCase):
         names = dict(m.stress.named_parameters())
         for name in self._CASCADE:
             self.assertIn(name, names)
+        # The epinephrine floor binds only in deep sleep with no activity; this rollout
+        # is awake and active, so its own test below reaches it.
         dead = [
             n for n, p in names.items()
-            if p.grad is None
-            or not bool(torch.isfinite(p.grad).all())
-            or float(p.grad.abs().max()) == 0.0
+            if not n.startswith("stress_floors.") and (
+                p.grad is None
+                or not bool(torch.isfinite(p.grad).all())
+                or float(p.grad.abs().max()) == 0.0)
         ]
         self.assertEqual(dead, [], "stress parameters no rollout can move")
+
+    def test_the_epinephrine_floor_receives_gradient_from_a_night_asleep(self) -> None:
+        m = _model(perturb=0.3)
+        m.zero_grad()
+        n = 120
+        traj = integrate(
+            m, torch.tensor(NORM_CENTER).clone(), torch.full((EMBEDDING_DIM,), 0.1), n,
+            start_time_minutes=0.0, meals=[],
+            sleep_wake=torch.zeros(n), activity=torch.zeros(n))
+        traj[..., MI["epinephrine"]].sum().backward()
+        grad = m.stress.stress_floors.logit_epi_floor_frac.grad
+        self.assertTrue(grad is not None and bool(torch.isfinite(grad)) and float(grad.abs()) > 0.0)
 
     def test_one_optimizer_step_moves_every_cascade_parameter(self) -> None:
         m = _model(perturb=0.3)

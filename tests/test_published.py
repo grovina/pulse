@@ -89,7 +89,8 @@ class TestTheModel(unittest.TestCase):
         thermo = self.model.thermoreg
         with self.assertRaises(RuntimeError):
             thermo.bind_body(thermo.constants(torch.zeros(1, thermo.embedding_dim)), None)
-        self.assertFalse(any(isinstance(c, PublishedNumbers) for c in thermo.children()))
+        held = {k for c in thermo.children() if isinstance(c, PublishedNumbers) for k in c()}
+        self.assertFalse(held & set(met.body_numbers()), "thermoreg holds a copy of a metabolic number")
 
     def test_a_rollout_moves_the_numbers_and_the_two_integrators_agree(self) -> None:
         """Planned and pointwise read the same body numbers, and a loss on the

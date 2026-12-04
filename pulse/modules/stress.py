@@ -112,6 +112,17 @@ HPA_RHYTHM: dict[str, Published] = {
     "cort_per_acth": Published(_CORT_PER_ACTH, "Plasma cortisol against ACTH at steady state"),
 }
 
+_EPI_FLOOR_FRAC = 0.5
+
+# Lowest level epinephrine reaches, as a share of its resting level. Hand-set, learned from the
+# value it was set at. (The CRH target's floor of 20 pg/mL stays a constant: the circadian
+# target's minimum is 40, so the floor never binds and no rollout could move a parameter there.)
+STRESS_FLOORS: dict[str, Published] = {
+    "epi_floor_frac": Published(
+        _EPI_FLOOR_FRAC, "hand-set; identified by plasma epinephrine asleep as a share of "
+        "its resting level", fraction=True),
+}
+
 
 def _open_loop(
     hour: torch.Tensor, sleep_suppression: torch.Tensor, c: dict[str, torch.Tensor],
@@ -168,6 +179,7 @@ class StressModule(PhysiologyModule):
         self._act_raw = nn.Parameter(torch.tensor(math.log(math.expm1(_ACT_GAIN))))
         self.adrenal = PublishedNumbers(ADRENAL)
         self.hpa_rhythm = PublishedNumbers(HPA_RHYTHM)
+        self.stress_floors = PublishedNumbers(STRESS_FLOORS)
         self.cort_baseline_net = nn.Sequential(nn.Linear(embedding_dim, 1))
         with torch.no_grad():
             self.cort_baseline_net[0].weight.zero_()
@@ -188,13 +200,14 @@ class StressModule(PhysiologyModule):
             "act_gain": nn.functional.softplus(self._act_raw),
             **self.adrenal(),
             **self.hpa_rhythm(),
+            **self.stress_floors(),
         }
         # The asymmetric HPA drive's rise length and the end of its decline.
         rise = torch.remainder(consts["hpa_peak_h"] - consts["hpa_rise_start_h"], 24.0)
         e_end = torch.exp(-(24.0 - rise) / consts["hpa_fall_tau_h"])
         consts["hpa_rise_len_h"], consts["hpa_fall_end"] = rise, e_end
         consts["hpa_fall_span"] = 1.0 - e_end
-        consts["epi_floor"] = 0.5 * consts["epi_b"]
+        consts["epi_floor"] = consts["epi_floor_frac"] * consts["epi_b"]
         return consts
 
     def drives(

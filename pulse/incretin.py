@@ -51,7 +51,10 @@ VOLLMER_RATIO_SE = 0.17
 # One compartment empties at 2.13 kcal/min (faster while it holds more than
 # 300 kcal, ``gastric.load_factor``), mixed in the proportion swallowed. The
 # breakfast is still emptying at 240 min, so the ratio is of what has left by
-# then, not of the plate.
+# then, not of the plate. Everything derived from it here (``GIP_FAT_WEIGHT``,
+# ``GIP_GAIN``) is only the starting value of a learned number (``GIP_KINETICS``) and
+# is computed from the load law's constants, so it does not follow the student's
+# learned load law (``gastric.LOAD``).
 _DELIVERED = delivered_kcal(_MEAL_KCAL, int(_WINDOW_MIN)) / _MEAL_KCAL
 # Its mean rate over that window, which is what its incretin excess is set at.
 _BREAKFAST_KCAL_PER_MIN = _DELIVERED * _MEAL_KCAL / _WINDOW_MIN

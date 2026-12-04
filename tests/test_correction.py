@@ -58,7 +58,8 @@ def _metabolic_inputs(met: MetabolicModule, glucose: float, glucagon: float):
 class TestCorrection(unittest.TestCase):
     def test_zero_correction_is_the_uncorrected_law(self) -> None:
         mod = GastricModule(0)
-        self.assertEqual(set(dict(mod.named_parameters())), {"log_empty_kcal"})
+        self.assertEqual(set(dict(mod.named_parameters())), {
+            "log_empty_kcal", "load.log_load_ref_kcal", "load.log_load_exponent", "load.log_load_cap"})
         pool = torch.tensor([[40.0, 15.0, 10.0], [0.2, 0.0, 20.0]])
         plain = outflow_grams(pool, EMPTY_KCAL_PER_MIN)
         torch.testing.assert_close(plain, _proportion(pool, EMPTY_KCAL_PER_MIN))

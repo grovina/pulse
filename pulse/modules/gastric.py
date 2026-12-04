@@ -6,7 +6,8 @@ import torch
 import torch.nn as nn
 
 from .base import PhysiologyModule, inv_softplus
-from ..gastric import EMPTY_KCAL_PER_MIN, KCAL_PER_G, leaving_grams
+from ..gastric import EMPTY_KCAL_PER_MIN, KCAL_PER_G, LOAD, leaving_grams
+from ..published import PublishedNumbers
 from ..types import MARKER_INDEX, MODULE_MARKER_IDS, NORM_CENTER, NORM_SCALE
 
 _ORDER = ("gastric_carb", "gastric_protein", "gastric_fat")
@@ -31,15 +32,26 @@ class GastricModule(PhysiologyModule):
         super().__init__()
         self.embedding_dim = embedding_dim
         self.log_empty_kcal = nn.Parameter(torch.tensor(inv_softplus(EMPTY_KCAL_PER_MIN)))
+        self.load = PublishedNumbers(LOAD)
         self.register_buffer("_center", _CENTER.clone())
         self.register_buffer("_scale", _SCALE.clone())
 
+    def load_law(self) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """The learned ``(reference, exponent, cap)`` of the load-dependent emptying."""
+        load = self.load()
+        return load["load_ref_kcal"], load["load_exponent"], load["load_cap"]
+
     def empty_kcal(self) -> torch.Tensor:
-        return nn.functional.softplus(self.log_empty_kcal)
+        """The calorie rate, carrying the learned load law (``pulse.gastric.load_law_of``)
+        so every stomach stepped with this rate empties by the same law."""
+        rate = nn.functional.softplus(self.log_empty_kcal)
+        rate.load_law = self.load_law()
+        return rate
 
     def constants(self, embedding: torch.Tensor) -> dict[str, torch.Tensor]:
         return {
             "empty_kcal": self.empty_kcal(),
+            **self.load(),
             "kcal_per_g": self._center.new_tensor(KCAL_PER_G),
         }
 
@@ -63,5 +75,6 @@ class GastricModule(PhysiologyModule):
         grams = (self._center + self._scale * state).clamp(min=0.0)
         swallow = drv["swallow"]
         filled = grams + swallow
-        left = leaving_grams(filled, const["kcal_per_g"], const["empty_kcal"], None)
+        law = (const["load_ref_kcal"], const["load_exponent"], const["load_cap"])
+        left = leaving_grams(filled, const["kcal_per_g"], const["empty_kcal"], None, law)
         return swallow - left

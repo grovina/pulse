@@ -3,6 +3,7 @@ and the load-time adjustment that keeps iter-119's nutrient gain meaningful."""
 
 from __future__ import annotations
 
+import math
 import unittest
 
 import torch
@@ -18,12 +19,15 @@ _INS = MARKER_INDEX["insulin"]
 _GLU = MARKER_INDEX["glucose"]
 
 
-def _model() -> ModularPhysiologyNetwork:
+def _model(meal_gate_nut: float | None = None) -> ModularPhysiologyNetwork:
     torch.manual_seed(0)
     m = ModularPhysiologyNetwork(
         metabolic_hidden=16, appetite_hidden=8, stress_hidden=8,
         cardiovascular_hidden=8, thermoreg_hidden=8, respiratory_hidden=8,
         gut_hidden=8, hepatobiliary_hidden=8)
+    if meal_gate_nut is not None:
+        with torch.no_grad():
+            m.metabolic.glycogen_routing.log_meal_gate_nut.fill_(math.log(meal_gate_nut))
     m.eval()
     return m
 
@@ -36,29 +40,17 @@ def _run(m, meals, n=180):
             sleep_wake=torch.ones(n), activity=torch.zeros(n))
 
 
-def _ungated(monkeypatch_value):
-    class _Ctx:
-        def __enter__(self):
-            self.old = M._MEAL_GATE_NUT
-            M._MEAL_GATE_NUT = monkeypatch_value
-        def __exit__(self, *a):
-            M._MEAL_GATE_NUT = self.old
-    return _Ctx()
-
-
 class TestMealGate(unittest.TestCase):
     def test_a_drink_is_unchanged(self) -> None:
         drink = [MealEvent(time=0.0, carbs=75.0, fats=0.0, proteins=0.0)]
         gated = _run(_model(), drink)
-        with _ungated(1e12):  # nut/(nut+c) -> 0: the old split
-            old = _run(_model(), drink)
+        old = _run(_model(meal_gate_nut=1e12), drink)  # nut/(nut+c) -> 0: the old split
         torch.testing.assert_close(gated, old)
 
     def test_a_mixed_meal_sends_less_to_muscle(self) -> None:
         meal = [MealEvent(time=0.0, carbs=75.0, fats=30.0, proteins=30.0)]
         gated = _run(_model(), meal)
-        with _ungated(1e12):
-            old = _run(_model(), meal)
+        old = _run(_model(meal_gate_nut=1e12), meal)
         # less glucose is stored, so more reaches plasma
         self.assertGreater(float(gated[:, _GLU].max()), float(old[:, _GLU].max()))
 

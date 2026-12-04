@@ -74,6 +74,7 @@ import torch.nn as nn
 
 from .base import PhysiologyModule
 from ..gastric import EMPTY_KCAL_PER_MIN, simulate_meals
+from ..published import Published, PublishedNumbers
 from ..types import DUODENAL_DIM, MODULE_COUPLING_CHANNELS, MODULE_MARKER_INDICES, NORM_CENTER, NORM_SCALE
 
 # Species order matches MODULE_MARKER_INDICES["hepatobiliary"]:
@@ -96,29 +97,50 @@ _PROT_DUO_IDX = 1
 _N_EXTERNAL = 2
 
 # --- structural constants, all mirroring the teacher's calibrated values -----------
-# Gallbladder capacity as a multiple of typical. The store fills between meals — this
-# is why the FIRST meal of the day gives the largest bile-acid excursion.
-_GB_CAPACITY_FRAC = 1.5
 # Bounded learned rates. Bands are wide enough to contain the teacher's value with
 # margin; they exist because these are physical rate constants with known units, not
 # to force any particular behaviour.
 _K_EJECT_MIN, _K_EJECT_RANGE, _K_EJECT_INIT = 0.005, 0.075, 0.030   # /min, teacher 0.030
 _K_ILEAL_MIN, _K_ILEAL_RANGE, _K_ILEAL_INIT = 0.004, 0.036, 0.013   # /min, teacher 0.013
-# Half-maximal CCK excess (pmol/L above basal) for gallbladder contraction.
-_K_CCK_GB = 2.5          # teacher K_cck_gb
-_F_ILEAL = 0.95          # ileal reabsorption efficiency; the 5% remainder is faecal loss
 # Hepatic de-novo synthesis scale (mmol/min per unit of the head's learned gain). At the
 # init gain (softplus(0) ≈ 0.69) this is 0.7e-3 mmol/min, which at typical intestinal
 # content (1 mmol, k_ileal 0.013) replaces the faecal loss (0.05·0.013·1 = 0.65e-3), so
 # the loop is stationary at typical from the start.
 _SYNTH_SCALE = 1.0e-3
 _K_BASAL_MIN, _K_BASAL_RANGE, _K_BASAL_INIT = 0.0004, 0.008, 0.0026
-_K_MMC_FED = 0.05
-_HEP_EXTRACTION = 0.90
-_CANALICULAR_OFFSET = 0.15
 # µmol/L per mmol/min of unextracted portal return. Teacher derives this so BA_b
 # is the mass-action fixed point; 145.7 is that derived default.
 _BA_SPILL_GAIN_INIT = 145.7
+
+# Hand-set numbers of the enterohepatic loop, learned from these values. Each study names
+# the protocol that would identify the number; none is a published measurement.
+BILE_LOOP: dict[str, Published] = {
+    "k_cck_gb": Published(
+        2.5, "hand-set in the hepatobiliary module (the teacher's K_cck_gb): CCK excess "
+             "(pmol/L above basal) at half-maximal gallbladder contraction; identified by "
+             "gallbladder emptying against plasma CCK"),
+    "f_ileal": Published(
+        0.95, "hand-set in the hepatobiliary module: share of the bile acid taken up in the "
+              "ileum that returns to the portal vein, the rest is faecal loss; identified by "
+              "faecal bile acid loss",
+        fraction=True),
+    "hep_extraction": Published(
+        0.90, "hand-set in the hepatobiliary module: first-pass hepatic extraction of portal "
+              "bile acid at a healthy canalicular rate; identified by serum bile acids after a meal",
+        fraction=True),
+    "canalicular_offset": Published(
+        0.15, "hand-set in the hepatobiliary module: canalicular rate at half the healthy "
+              "extraction; identified by serum bile acids across impaired canalicular export"),
+    "k_mmc_fed": Published(
+        0.05, "hand-set in the hepatobiliary module: duodenal delivery (g/min) at half the "
+              "fed gate that stops basal gallbladder emptying; identified by gallbladder "
+              "volume across fasting and feeding"),
+    "gb_capacity_frac": Published(
+        1.5, "hand-set in the hepatobiliary module: gallbladder bile capacity as a multiple of "
+             "the typical content, so the store fills between meals and the first meal of the "
+             "day gives the largest bile acid excursion; identified by gallbladder filling "
+             "between meals"),
+}
 
 
 def _logit(p: float) -> float:
@@ -216,6 +238,7 @@ class HepatobiliaryModule(PhysiologyModule):
         self.log_k_canalicular = nn.Parameter(torch.tensor(0.0))  # exp(0) = 1, healthy
         self.log_k_gb_basal = nn.Parameter(
             torch.tensor(_logit((_K_BASAL_INIT - _K_BASAL_MIN) / _K_BASAL_RANGE)))
+        self.loop = PublishedNumbers(BILE_LOOP)
 
     def cck_setpoint_raw(self, embedding: torch.Tensor) -> torch.Tensor:
         """One value for every person: a head here has nothing that could identify it
@@ -226,9 +249,12 @@ class HepatobiliaryModule(PhysiologyModule):
 
     def constants(self, embedding: torch.Tensor) -> dict[str, torch.Tensor]:
         k_can = torch.exp(self.log_k_canalicular)
-        extraction = (_HEP_EXTRACTION * (k_can / (k_can + _CANALICULAR_OFFSET))
-                      / (1.0 / (1.0 + _CANALICULAR_OFFSET)))
+        loop = self.loop()
+        offset = loop["canalicular_offset"]
+        extraction = (loop["hep_extraction"] * (k_can / (k_can + offset))
+                      / (1.0 / (1.0 + offset)))
         return {
+            **loop,
             "cck_b": self.cck_setpoint_raw(embedding),
             "cck_fat_gain": torch.exp(self.log_cck_fat_gain),
             "cck_prot_gain": torch.exp(self.log_cck_prot_gain),
@@ -254,7 +280,7 @@ class HepatobiliaryModule(PhysiologyModule):
         fat_duo = coupling[..., _FAT_DUO_IDX]
         prot_duo = coupling[..., _PROT_DUO_IDX]
         duo_total = fat_duo + prot_duo
-        fed_gate = duo_total / (duo_total + _K_MMC_FED)
+        fed_gate = duo_total / (duo_total + const["k_mmc_fed"])
         return {
             "cck_secretion": const["cck_fat_gain"] * fat_duo + const["cck_prot_gain"] * prot_duo,
             "gb_basal_empty": const["k_basal"] * (1.0 - fed_gate),
@@ -280,14 +306,14 @@ class HepatobiliaryModule(PhysiologyModule):
         cck_clearance = c["cck_cons_scale"] * cck_raw
 
         cck_excess = relu(cck_raw - c["cck_b"])
-        contraction = cck_excess / (cck_excess + _K_CCK_GB)
+        contraction = cck_excess / (cck_excess + c["k_cck_gb"])
         gb_empty = (
             c["k_eject"] * contraction * gb_raw
             + d["gb_basal_empty"] * gb_raw
         )
 
         ileal_uptake = c["k_ileal"] * int_raw
-        portal_return = _F_ILEAL * ileal_uptake
+        portal_return = c["f_ileal"] * ileal_uptake
         fecal_loss = ileal_uptake - portal_return
 
         extraction = c["extraction"]
@@ -300,7 +326,7 @@ class HepatobiliaryModule(PhysiologyModule):
         ba_spill = spill_gain * spillover
         synthesis = _SYNTH_SCALE
         export = extracted + serum_return + synthesis
-        capacity = _GB_CAPACITY_FRAC * _TYPICALS[_GB_IDX]
+        capacity = c["gb_capacity_frac"] * _TYPICALS[_GB_IDX]
         headroom = relu(1.0 - gb_raw / capacity)
         to_gallbladder = export * headroom * (1.0 - contraction)
         to_intestine = export - to_gallbladder

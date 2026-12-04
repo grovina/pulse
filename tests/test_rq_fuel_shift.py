@@ -2,15 +2,18 @@
 12 h fasted level (the old constant 0.807 stood for that)."""
 import torch
 
-from pulse.modules.metabolic import _RQ_INS_FASTED, rq_fuel_shift_t
+from pulse.modules.metabolic import RQ_SHIFT, rq_fuel_shift_t
+from pulse.published import initial_values
+
+_C = initial_values(RQ_SHIFT)
 
 
 def _s(x):
-    return float(rq_fuel_shift_t(torch.tensor(x)))
+    return float(rq_fuel_shift_t(torch.tensor(x), _C))
 
 
 def test_zero_at_the_fasted_insulin():
-    assert abs(_s(_RQ_INS_FASTED)) < 1e-9
+    assert abs(_s(float(_C["rq_ins_fasted"]))) < 1e-9
 
 
 def test_a_72_h_fast_takes_rq_to_about_0_74():

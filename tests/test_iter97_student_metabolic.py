@@ -804,6 +804,10 @@ class TestNoDeadHeads(unittest.TestCase):
         # path at basal, fat absorption with bile present. Open every one.
         state = state.clone()
         state[::2, M._GLUCOSE_IDX] = (250.0 - 95.0) / 30.0
+        # The RQ shift's cap binds only at insulin above about nine times its basal
+        # (a clamp), and the floor on insulin action only below basal insulin.
+        state[::4, M._INSULIN_IDX] = 20.0
+        state[1::2, M._INSULIN_ACTION_IDX] = -1.0
         external = external.clone()
         external[:, M._PROTOCOL_INPUTS.index("sglt2")] = 0.5
         coupling[:, M._GLP1_COUPLING_IDX] = 1.0

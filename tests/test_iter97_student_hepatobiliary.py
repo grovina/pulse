@@ -62,7 +62,7 @@ class TestLoopConservation(unittest.TestCase):
 
     def test_intestinal_bile_owns_no_parameters(self) -> None:
         m = _model(2)
-        self.assertEqual(sum(p.numel() for p in m.hepatobiliary.parameters()), 8)
+        self.assertEqual(sum(p.numel() for p in m.hepatobiliary.parameters()), 8 + 6)  # 6 BILE_LOOP numbers
         self.assertEqual(m.hepatobiliary.embedding_dim, 0)
 
     def test_lowering_canalicular_export_raises_serum_spillover(self) -> None:

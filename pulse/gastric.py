@@ -20,6 +20,7 @@ import math
 import torch
 
 from .correction import correction_weights
+from .published import Published
 
 EMPTY_KCAL_PER_MIN = 2.13
 KCAL_PER_G = (4.0, 4.0, 9.0)  # carbohydrate, protein, fat
@@ -32,6 +33,34 @@ FLAG_GATE_SCALE_G = 10.0
 LOAD_REF_KCAL = 300.0
 LOAD_EXPONENT = 0.33
 LOAD_CAP = 10.0
+
+# The student learns the three numbers from these values (``GastricModule.load``); the
+# teacher keeps the scalars above. No study prints them: the reference is Brener's drink,
+# the exponent and cap are hand-set to the faster emptying of larger loads.
+LOAD: dict[str, Published] = {
+    "load_ref_kcal": Published(
+        LOAD_REF_KCAL, "hand-set in the gastric law (Brener 1983's 75 g glucose drink): the "
+                       "stomach load (kcal) below which the calorie rate is the published 2.13; "
+                       "identified by gastric emptying after loads above and below 300 kcal"),
+    "load_exponent": Published(
+        LOAD_EXPONENT, "hand-set in the gastric law: how much faster a load above the reference "
+                       "empties, rate times (load / reference) to this power; identified by "
+                       "emptying of loads from 300 to 3000 kcal"),
+    "load_cap": Published(
+        LOAD_CAP, "hand-set in the gastric law: the load, as a multiple of the reference, "
+                  "beyond which the emptying rate stops rising; identified by emptying of "
+                  "very large loads"),
+}
+
+# What the student's rate tensor carries so every stomach that is given the rate also
+# has the law that goes with it: ``(reference, exponent, cap)`` tensors, or absent for the
+# constants above. Read it with ``load_law_of``; the teacher never sets it.
+LoadLaw = tuple[torch.Tensor, torch.Tensor, torch.Tensor]
+
+
+def load_law_of(rate) -> LoadLaw | None:
+    """The learned load law attached to a calorie-rate tensor, or ``None`` (the constants)."""
+    return getattr(rate, "load_law", None)
 
 
 # Solid-meal lag (``--solid-lag``, off by default; ``set_solid_lag``). A meal whose recorded
@@ -75,9 +104,13 @@ def is_solid_meal(meal) -> bool:
     return details is not None and details.form in SOLID_FORMS
 
 
-def load_factor(held_kcal: torch.Tensor) -> torch.Tensor:
-    """Multiplier on the calorie rate for a stomach holding ``held_kcal``."""
-    return (held_kcal / LOAD_REF_KCAL).clamp(min=1.0, max=LOAD_CAP) ** LOAD_EXPONENT
+def load_factor(held_kcal: torch.Tensor, law: LoadLaw | None = None) -> torch.Tensor:
+    """Multiplier on the calorie rate for a stomach holding ``held_kcal``. ``law`` is the
+    student's learned ``(reference, exponent, cap)``; ``None`` is the constants."""
+    if law is None:
+        return (held_kcal / LOAD_REF_KCAL).clamp(min=1.0, max=LOAD_CAP) ** LOAD_EXPONENT
+    ref, exponent, cap = law
+    return torch.minimum((held_kcal / ref).clamp(min=1.0), cap) ** exponent
 
 
 def load_factor_scalar(held_kcal: float) -> float:
@@ -134,18 +167,21 @@ def outflow_grams(
     rate = torch.as_tensor(kcal_per_min, dtype=pool.dtype, device=pool.device)
     weight = None if correction is None else correction_weights(
         correction, n=pool.shape[-1], like=pool)
-    return leaving_grams(pool, kcal_g, rate, weight)
+    return leaving_grams(pool, kcal_g, rate, weight, load_law_of(kcal_per_min))
 
 
 def leaving_grams(
     pool: torch.Tensor, kcal_g: torch.Tensor, rate: torch.Tensor, weight: torch.Tensor | None,
+    law: LoadLaw | None = None,
 ) -> torch.Tensor:
     """``outflow_grams`` with its tensors given: kcal per gram, the calorie rate and the
     weights (``correction_weights``, or ``None`` for the calorie proportion). A step that
-    runs every minute builds them once."""
+    runs every minute builds them once. ``law`` is the learned load law; without it the
+    one attached to ``rate`` is used, and without that the constants."""
     available = (pool * kcal_g).clamp(min=0)
     kcal = available.sum(-1)
-    budget = torch.minimum(rate.expand_as(kcal) * load_factor(kcal), kcal)
+    law = load_law_of(rate) if law is None else law
+    budget = torch.minimum(rate.expand_as(kcal) * load_factor(kcal, law), kcal)
     return _allocate_kcal(available, budget, weight) / kcal_g
 
 
@@ -167,12 +203,13 @@ def simulate(
     pool = swallow.new_zeros(swallow.shape[0], 3)
     kcal_g = pool.new_tensor(KCAL_PER_G)
     rate = torch.as_tensor(kcal_per_min, dtype=pool.dtype, device=pool.device)
+    law = load_law_of(kcal_per_min)
     outs = []
     filled = []
     for t in range(steps):
         pool = pool + swallow[:, t]
         filled.append(pool)
-        left = leaving_grams(pool, kcal_g, rate, None)
+        left = leaving_grams(pool, kcal_g, rate, None, law)
         outs.append(left)
         pool = pool - left
     out = torch.stack(outs, dim=1)
@@ -250,6 +287,7 @@ def simulate_by_meal(
     pool = swallow.new_zeros(m, k, 3)
     kcal_g = pool.new_tensor(KCAL_PER_G)
     rate = torch.as_tensor(kcal_per_min, dtype=pool.dtype, device=pool.device)
+    law = load_law_of(kcal_per_min)
     outs = []
     filled = []
     for t in range(steps):
@@ -257,7 +295,7 @@ def simulate_by_meal(
         filled.append(pool.sum(dim=1))
         held = pool.clamp(min=0)
         total = (held * kcal_g).sum(dim=(1, 2))
-        per_kcal = torch.where(total > 0, rate * load_factor(total) / total.clamp(min=1e-12), 0.0)
+        per_kcal = torch.where(total > 0, rate * load_factor(total, law) / total.clamp(min=1e-12), 0.0)
         left = held * (speed * per_kcal[:, None, None]).clamp(max=1.0)
         outs.append(left)
         pool = pool - left

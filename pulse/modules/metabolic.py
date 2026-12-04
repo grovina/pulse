@@ -251,6 +251,7 @@ below basal disinhibits the alpha cell even when glucose is back at Gb.
 """
 
 import math
+from typing import Mapping
 
 import torch
 import torch.nn as nn
@@ -267,7 +268,7 @@ from ..incretin import (
     nutrient_glucagon_rate_t, nutrient_insulin_rate_t,
     INC_GLU_THRESHOLD, INC_GLU_WIDTH, incretin_at_glucose_t, incretin_factor_t,
 )
-from ..published import PublishedNumbers
+from ..published import Published, PublishedNumbers
 from ..sympathoadrenal import (
     EPINEPHRINE_ACTION, EXERCISE_UPTAKE_K, HEP_EPI_GAIN, LIP_EPI_GAIN,
 )
@@ -471,6 +472,7 @@ _GNG_SHARE_CAP = 0.85
 
 def basal_hepatic_split(
     egp_b: torch.Tensor, f_gng: torch.Tensor | float = _F_GNG,
+    gng_share_cap: torch.Tensor | float = _GNG_SHARE_CAP,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Basal ``(glycogenolysis, gluconeogenesis)`` in mg/dL/min.
 
@@ -478,11 +480,13 @@ def basal_hepatic_split(
     ``_K_II * 95`` (2 mg/kg/min). Gluconeogenesis takes ``f_gng`` of that
     typical output plus whatever this person's EGP has above it; glycogenolysis
     is the remainder and absorbs the deficit. The cap keeps glycogenolysis at
-    least 15% of EGP. At the median person both fluxes are half of EGP.
+    least 15% of EGP (``gng_share_cap`` is that 85%, a learned number of the
+    student; the default is its initial value). At the median person both fluxes
+    are half of EGP.
     """
     typical = torch.as_tensor(_K_II * 95.0, dtype=egp_b.dtype, device=egp_b.device)
     gng = f_gng * typical + torch.relu(egp_b - typical)
-    gng = torch.minimum(gng, _GNG_SHARE_CAP * egp_b)
+    gng = torch.minimum(gng, gng_share_cap * egp_b)
     return egp_b - gng, gng
 # Structural gate constants (teacher iter 97). K's are learnable (softplus, init here);
 # the Hill exponents are shapes and stay fixed.
@@ -609,14 +613,16 @@ _RQ_INS_HIGH = 0.014
 _RQ_SHIFT_MAX = 0.12
 
 
-def rq_fuel_shift_t(ins_over_ib: torch.Tensor) -> torch.Tensor:
+def rq_fuel_shift_t(ins_over_ib: torch.Tensor, c: Mapping[str, torch.Tensor]) -> torch.Tensor:
     """Respiratory quotient shift from the fuel mix, zero at the 12 h fasted insulin.
 
     Insulin below that burns more fat (0.74 at 72 h: Bak 2018, Gillberg 2019); high
-    insulin burns glucose (0.87 to 0.89 at the end of a clamp: Hoeg 2011).
+    insulin burns glucose (0.87 to 0.89 at the end of a clamp: Hoeg 2011). The four
+    numbers are ``RQ_SHIFT``'s, read from ``c``; the piecewise form is fixed.
     """
-    x = ins_over_ib - _RQ_INS_FASTED
-    return torch.where(x < 0, _RQ_INS_LOW * x, (_RQ_INS_HIGH * x).clamp(max=_RQ_SHIFT_MAX))
+    x = ins_over_ib - c["rq_ins_fasted"]
+    return torch.where(
+        x < 0, c["rq_slope_low"] * x, torch.minimum(c["rq_slope_high"] * x, c["rq_shift_max"]))
 _BHB_CENTER = NORM_CENTER[MARKER_INDEX["bhb"]]  # teacher BHB_b / typical
 
 # --- lipolysis -----------------------------------------------------------------
@@ -727,6 +733,166 @@ _LAC_ACT_GAIN_INIT = 0.7
 _K_HEP_INIT = 0.04
 _K_MUSCLE_BRK_INIT = 3.5
 
+# --- hand-set numbers of the metabolic laws, learned from today's values ----------------
+# PLAN section 2: each is a population parameter that starts at the value it was set to
+# and has nothing pulling it back. ``study`` says where the value came from and which
+# measurement would move it. The plain module constants above keep the initial values.
+KETOGENESIS: dict[str, Published] = {
+    "keto_glyc_thresh": Published(
+        _KETO_GLYC_THRESH,
+        "hand-set (teacher keto_glyc_thresh), lowered from 1.0 because a 10 to 12 h fast reads "
+        "0.05 to 0.30 mM BHB (dai-2024, dai-2022, bak-2018, rossmeislova-2024); identified by "
+        "BHB on 24 to 72 h fasts", fraction=True),
+    "keto_glyc_gain": Published(
+        _KETO_GLYC_GAIN,
+        "hand-set (teacher keto_glyc_gain): the rise of ketogenesis as the liver empties; "
+        "identified by BHB on 24 to 72 h fasts"),
+}
+RQ_SHIFT: dict[str, Published] = {
+    "rq_ins_fasted": Published(
+        _RQ_INS_FASTED,
+        "hand-set (commit 2e5ee62): insulin over Ib at which the fuel mix is the 12 h fasted one; "
+        "identified by RQ across a fast and a clamp"),
+    "rq_slope_low": Published(
+        _RQ_INS_LOW,
+        "hand-set (commit 2e5ee62): RQ 0.74 at 72 h (Bak 2018, Gillberg 2019); identified by "
+        "RQ on 24 to 72 h fasts"),
+    "rq_slope_high": Published(
+        _RQ_INS_HIGH,
+        "hand-set (commit 2e5ee62): RQ 0.87 to 0.89 at the end of a clamp (Hoeg 2011); "
+        "identified by RQ under a hyperinsulinaemic clamp"),
+    "rq_shift_max": Published(
+        _RQ_SHIFT_MAX,
+        "hand-set (commit 2e5ee62): ceiling of the glucose-burning RQ shift; identified by RQ "
+        "under a hyperinsulinaemic clamp"),
+}
+GLUCAGON_DRIVE: dict[str, Published] = {
+    "alpha_gn": Published(
+        _ALPHA_GN,
+        "hand-set (teacher alpha_gn); a free copy once walked 3.5 to 0.31; identified by "
+        "glucagon after insulin-induced or fasting hypoglycaemia"),
+}
+AMINO_CARBON: dict[str, Published] = {
+    "aa_glucose_frac": Published(
+        _AA_GLUCOSE_FRAC,
+        "hand-set below the 57 % ceiling of Jungas, Halperin, Brosnan 1992; glucose stays flat "
+        "over 4 to 5 h after protein alone (Nuttall 1984, Westphal 1990, Oberoi 2022); "
+        "identified by glucose after a protein-only meal", fraction=True),
+}
+GLYCOGEN_ROUTING: dict[str, Published] = {
+    "liver_direct_frac": Published(
+        _LIVER_DIRECT_FRAC,
+        "hand-set (teacher glyc_syn_frac_L); Taylor 1996: 19 % of a meal in liver glycogen by "
+        "5 h; identified by liver glycogen after a mixed meal", fraction=True),
+    "liver_direct_early": Published(
+        0.5,
+        "hand-set literal: the share of the direct liver pathway open as absorption starts, "
+        "before insulin has risen; identified by liver glycogen after a meal", fraction=True),
+    "gng_divert_exp": Published(
+        _GNG_DIVERT_EXP,
+        "hand-set (teacher gng_divert_exp): the share of gluconeogenesis routed to glycogen "
+        "goes as insulin drive to this power; identified by liver glycogen across fed and "
+        "fasted states", fraction=True),
+    "id_store_frac": Published(
+        _ID_STORE_FRAC,
+        "hand-set: the share of insulin-dependent uptake stored as muscle glycogen; identified "
+        "by muscle glycogen under a clamp", fraction=True),
+    "meal_gate_nut": Published(
+        _MEAL_GATE_NUT,
+        "hand-set: absorbed protein plus fat (g/min) at which a meal halves the muscle share "
+        "of its glucose; identified by glucose after a mixed meal against a plain drink"),
+}
+GLYCOGEN_STORE: dict[str, Published] = {
+    "gly_capacity_frac": Published(
+        _GLY_CAPACITY_FRAC,
+        "hand-set from the 20 to 40 % supercompensation of Bergstrom & Hultman 1966; identified "
+        "by glycogen after carbohydrate loading"),
+    "gly_fill_width_frac": Published(
+        _GLY_FILL_WIDTH_FRAC,
+        "hand-set: the width over which synthesis closes as a store nears capacity, as a "
+        "share of the typical pool; identified by glycogen after carbohydrate loading"),
+    "muscle_gly_k": Published(
+        _MUSCLE_GLY_K,
+        "hand-set (teacher glyc_K_M, g): the pool at which muscle breakdown is half available; "
+        "identified by muscle glycogen over a long exercise bout"),
+}
+INSULIN_ACTION: dict[str, Published] = {
+    "ins_dep_basal_frac": Published(
+        _INS_DEP_BASAL_FRAC,
+        "hand-set (teacher 0.05; Landau 1996): the withdrawable share of obligatory uptake at "
+        "sub-basal insulin; identified by glucose across a long fast", fraction=True),
+}
+FASTING_INSULIN: dict[str, Published] = {
+    "fast_ins_exp": Published(
+        _FAST_INS_EXP,
+        "hand-set (teacher fast_ins_exp; Polonsky 1988): how steeply the insulin setpoint "
+        "falls with glucose; identified by insulin on 24 to 72 h fasts"),
+    "fast_ins_floor": Published(
+        _FAST_INS_FLOOR,
+        "hand-set (teacher fast_ins_floor; Polonsky 1988): the share of Ib that insulin keeps "
+        "at low glucose; identified by insulin on 24 to 72 h fasts", fraction=True),
+}
+POTENTIATOR: dict[str, Published] = {
+    "k_pot": Published(
+        _K_POT,
+        "hand-set (teacher PatientParams.k_pot, per minute): the potentiation of insulin "
+        "secretion by glucose; identified by the second phase of insulin in a hyperglycaemic "
+        "clamp"),
+    "phase2_frac": Published(
+        _PHASE2_FRAC,
+        "hand-set (teacher ins_phase2_frac): the potentiated share of the stimulus; identified "
+        "by the second phase of insulin in a hyperglycaemic clamp", fraction=True),
+}
+GNG: dict[str, Published] = {
+    "gng_cort_amp": Published(
+        _GNG_CORT_AMP,
+        "hand-set (teacher iter 97): the change of gluconeogenesis per e-fold of cortisol; "
+        "identified by glucose output under cortisol infusion", fraction=True),
+    "gng_ffa_exp": Published(
+        _GNG_FFA_EXP,
+        "hand-set (teacher iter 97): the substrate push of FFA on gluconeogenesis; identified "
+        "by glucose output with FFA clamped"),
+    "hep_autoreg_m": Published(
+        _HEP_AUTOREG_M,
+        "hand-set (teacher iter 97): the suppression of hepatic output by glucose above Gb; "
+        "identified by glucose output in a hyperglycaemic clamp"),
+    "gng_share_cap": Published(
+        _GNG_SHARE_CAP,
+        "hand-set (teacher _F_GNG_MAX): the ceiling of gluconeogenesis in basal output, "
+        "so glycogenolysis keeps 15 %; identified by the glucose output split on long fasts",
+        fraction=True),
+}
+LIPID_APPEARANCE: dict[str, Published] = {
+    "lipid_to_ffa": Published(
+        _FFA_FROM_LIPID,
+        "hand-set (teacher dFFA += 0.01 * Ra_fat): FFA appearance per unit of absorbed lipid; "
+        "identified by FFA after a fat meal"),
+}
+MITOCHONDRIA: dict[str, Published] = {
+    "k_mito": Published(
+        _K_MITO,
+        "hand-set: a 14 day time constant for mitochondrial capacity to return to its setpoint; "
+        "identified by lactate clearance across training and detraining"),
+    "mito_train_gain": Published(
+        _MITO_TRAIN_GAIN,
+        "hand-set: capacity gained per minute per unit of activity above the training "
+        "threshold; identified by lactate clearance across training"),
+    "mito_train_threshold": Published(
+        0.2,
+        "hand-set literal: the activity above which training adds capacity; identified by "
+        "lactate clearance across training"),
+}
+INSULIN_SETPOINT: dict[str, Published] = {
+    "insulin_setpoint_scale": Published(
+        INSULIN_SETPOINT_SCALE,
+        "hand-set (pulse.incretin.INSULIN_SETPOINT_SCALE): basal insulin as a share of the "
+        "normative centre; identified by fasting insulin"),
+}
+_LAW_TABLES = (
+    "ketogenesis", "rq_shift", "glucagon_drive", "amino_carbon", "glycogen_routing",
+    "glycogen_store", "insulin_action", "fasting_insulin", "potentiator", "gng",
+    "lipid_appearance", "mitochondria", "setpoint",
+)
 
 class MetabolicModule(PhysiologyModule):
     observables = tuple(o.id for o in OBSERVABLES if o.module == "metabolic")
@@ -799,6 +965,19 @@ class MetabolicModule(PhysiologyModule):
         self.gas = PublishedNumbers(GAS)
         self.thermic = PublishedNumbers(THERMIC)
         self.absorption = PublishedNumbers(ABSORPTION)
+        self.ketogenesis = PublishedNumbers(KETOGENESIS)
+        self.rq_shift = PublishedNumbers(RQ_SHIFT)
+        self.glucagon_drive = PublishedNumbers(GLUCAGON_DRIVE)
+        self.amino_carbon = PublishedNumbers(AMINO_CARBON)
+        self.glycogen_routing = PublishedNumbers(GLYCOGEN_ROUTING)
+        self.glycogen_store = PublishedNumbers(GLYCOGEN_STORE)
+        self.insulin_action = PublishedNumbers(INSULIN_ACTION)
+        self.fasting_insulin = PublishedNumbers(FASTING_INSULIN)
+        self.potentiator = PublishedNumbers(POTENTIATOR)
+        self.gng = PublishedNumbers(GNG)
+        self.lipid_appearance = PublishedNumbers(LIPID_APPEARANCE)
+        self.mitochondria = PublishedNumbers(MITOCHONDRIA)
+        self.setpoint = PublishedNumbers(INSULIN_SETPOINT)
 
         # Single linear per-person setpoint & sensitivity maps (zero-init => median person).
         def _zero_head() -> nn.Sequential:
@@ -849,7 +1028,7 @@ class MetabolicModule(PhysiologyModule):
         return (self.glucose_setpoint_raw(embedding) - _GLUCOSE_CENTER) / _GLUCOSE_NORM_SCALE
 
     def insulin_setpoint_raw(self, embedding: torch.Tensor) -> torch.Tensor:
-        return INSULIN_SETPOINT_SCALE * _INSULIN_CENTER * torch.exp(
+        return self.setpoint()["insulin_setpoint_scale"] * _INSULIN_CENTER * torch.exp(
             _IB_LOG_MAX * torch.tanh(self.insulin_baseline_net(embedding).squeeze(-1)))
 
     def body_mass_kg(self, embedding: torch.Tensor) -> torch.Tensor:
@@ -910,6 +1089,13 @@ class MetabolicModule(PhysiologyModule):
                 * self._person_factor(self.act_insulin_sens_net, _ACT_INS_SENS_LOG_MAX, embedding)),
         }
 
+    def law_numbers(self) -> dict[str, torch.Tensor]:
+        """The learned numbers of this module's own laws, by name."""
+        out: dict[str, torch.Tensor] = {}
+        for table in _LAW_TABLES:
+            out.update(getattr(self, table)())
+        return out
+
     def body_numbers(self) -> dict[str, torch.Tensor]:
         """The numbers of this module's laws that another organ also reads."""
         return {**self.absorption(), **self.thermic()}
@@ -944,7 +1130,8 @@ class MetabolicModule(PhysiologyModule):
         k_ii = self.k_ii()
         egp_b = k_ii * gb
         f_gng = self.f_gng_value()
-        glyco_b, gng_b = basal_hepatic_split(egp_b, f_gng)
+        numbers = self.law_numbers()
+        glyco_b, gng_b = basal_hepatic_split(egp_b, f_gng, numbers["gng_share_cap"])
         ic50_keto = nn.functional.softplus(self.log_keto_ins_supp)
         k_keto = nn.functional.softplus(self.log_k_keto)
         k_ffa = self.k_ffa_value()
@@ -956,7 +1143,7 @@ class MetabolicModule(PhysiologyModule):
             "hepatic_k": self.log_hepatic_k.exp(),
             "peripheral_k": self.log_peripheral_k.exp(),
             "lipolysis_k": self.log_lipolysis_k.exp(),
-            "x_floor": -_INS_DEP_BASAL_FRAC * k_ii,
+            "x_floor": -numbers["ins_dep_basal_frac"] * k_ii,
             "glyc_gate_basal": _ins_gate_basal(ib, pp["glyc_ins_k"], _GLYC_INS_N),
             "gng_gate_basal": _ins_gate_basal(ib, pp["gng_ins_k"], _GNG_INS_N),
             "ffa_b": ffa_b, "gn_b": gn_b, "mito_sp": mito_sp,
@@ -975,7 +1162,6 @@ class MetabolicModule(PhysiologyModule):
             "ic50_keto": ic50_keto, "k_keto": k_keto,
             "k_bhb": (k_keto * ffa_b / (1.0 + ib / ic50_keto)) / _BHB_CENTER,
             "k_gn": nn.functional.softplus(self.log_k_gn),
-            "alpha_gn": self.log_k_gn.new_tensor(_ALPHA_GN),
             "gn_ins": nn.functional.softplus(self.log_gn_ins),
             "k_ffa": k_ffa, "ic50_lip": ic50_lip,
             "lip_max": ffa_b * k_ffa * (1.0 + ib / ic50_lip),
@@ -990,7 +1176,7 @@ class MetabolicModule(PhysiologyModule):
             "muscle_store_logit": self.logit_muscle_store,
             "k_muscle_brk": nn.functional.softplus(self.log_k_muscle_brk),
             **self.kidney(), **self.islet(), **self.epinephrine_action(),
-            **self.gas(), **self.body_numbers(),
+            **self.gas(), **self.body_numbers(), **numbers,
         }
         rest, span = frequency_span_t(mass_kg, consts)
         consts["rr_rest"], consts["rr_span"] = rest, span
@@ -1051,7 +1237,7 @@ class MetabolicModule(PhysiologyModule):
             "work_vco2": work_vco2,
             "glucagon_from_protein": glucagon_from_protein_t(
                 coupling[..., _DUO_PROT_COUPLING_IDX], const),
-            "mito_training": _MITO_TRAIN_GAIN * relu(act - 0.2),
+            "mito_training": const["mito_train_gain"] * relu(act - const["mito_train_threshold"]),
         }
 
     def state_fluxes(
@@ -1085,16 +1271,19 @@ class MetabolicModule(PhysiologyModule):
         insulin_dev = (ins - ib) / _INSULIN_NORM_SCALE
 
         fill_l = torch.sigmoid(
-            (_GLY_CAPACITY_FRAC * _LIVER_GLY_CENTER - lgly) / (_GLY_FILL_WIDTH_FRAC * _LIVER_GLY_CENTER))
+            (c["gly_capacity_frac"] * _LIVER_GLY_CENTER - lgly)
+            / (c["gly_fill_width_frac"] * _LIVER_GLY_CENTER))
         fill_m = torch.sigmoid(
-            (_GLY_CAPACITY_FRAC * _MUSCLE_GLY_CENTER - mgly) / (_GLY_FILL_WIDTH_FRAC * _MUSCLE_GLY_CENTER))
+            (c["gly_capacity_frac"] * _MUSCLE_GLY_CENTER - mgly)
+            / (c["gly_fill_width_frac"] * _MUSCLE_GLY_CENTER))
         ins_excess = relu(ins - ib)
         ins_drive = ins_excess / (ins_excess + c["ib_pos"])
-        f_liver = _LIVER_DIRECT_FRAC * (0.5 + 0.5 * ins_drive) * fill_l
+        f_liver = (c["liver_direct_frac"] * (c["liver_direct_early"]
+                   + (1.0 - c["liver_direct_early"]) * ins_drive) * fill_l)
         muscle_share = torch.sigmoid(store_logit) * fill_m
         f_muscle = muscle_share * (1.0 - f_liver)
         nut = d["amino_g"] + d["lipid_g"]
-        f_muscle = f_muscle * (1.0 - nut / (nut + _MEAL_GATE_NUT))
+        f_muscle = f_muscle * (1.0 - nut / (nut + c["meal_gate_nut"]))
         f_plasma = 1.0 - f_liver - f_muscle
         syn_liver = f_liver * app_g
         syn_muscle_oral = f_muscle * app_g
@@ -1108,9 +1297,9 @@ class MetabolicModule(PhysiologyModule):
         g_ins_gng = retain_basal_t(
             _ins_gate(ins, c["gng_gate_basal"], c["gng_k"], _GNG_INS_N), debt, hepatic_k)
         g_gn = _hill_centred(gn, c["gn_b"], _HGO_GN_N, self.hill_correction())
-        g_cort = 1.0 + _GNG_CORT_AMP * torch.tanh(torch.log(cort / _CORT_CENTER))
-        g_ffa = (ffa.clamp(min=1e-3) / c["ffa_b"]) ** _GNG_FFA_EXP
-        g_g = (gb / torch.maximum(g, gb)) ** _HEP_AUTOREG_M
+        g_cort = 1.0 + c["gng_cort_amp"] * torch.tanh(torch.log(cort / _CORT_CENTER))
+        g_ffa = (ffa.clamp(min=1e-3) / c["ffa_b"]) ** c["gng_ffa_exp"]
+        g_g = (gb / torch.maximum(g, gb)) ** c["hep_autoreg_m"]
         glycogenolysis_plasma = (c["glyco_b"] * (lgly / _LIVER_GLY_CENTER)
                                  * g_ins_glyco * g_gn * g_g)
         epi = (_EPI_CENTER + _EPI_SCALE * coupling[..., _EPI_COUPLING_IDX]).clamp(min=1.0)
@@ -1118,28 +1307,29 @@ class MetabolicModule(PhysiologyModule):
         glycogenolysis_plasma = glycogenolysis_plasma * (1.0 + c["hep_epi"] * epi_drive)
         gng_plasma = c["gng_b"] * g_cort * torch.sqrt(g_gn) * g_ffa * g_ins_gng * g_g
         gng_divert = gng_plasma * ins_drive / (
-            ins_drive + _GNG_DIVERT_EPS).pow(1.0 - _GNG_DIVERT_EXP)
+            ins_drive + _GNG_DIVERT_EPS).pow(1.0 - c["gng_divert_exp"])
         gng_released = gng_plasma - gng_divert
         brk_liver = glycogenolysis_plasma / mg
 
-        avail_m = mgly / (mgly + _MUSCLE_GLY_K)
+        avail_m = mgly / (mgly + c["muscle_gly_k"])
         brk_muscle = c["k_muscle_brk"] * d["act_above_rest"] * avail_m
 
         uptake_ii = corrected_mass_action(k_ii, g, gb, self.uptake_correction())
         x_eff = torch.maximum(c["si"] * xa, c["x_floor"])
         uptake_id = x_eff * g
         exercise_uptake = d["exercise_gain"] * relu(g)
-        syn_muscle_id = _ID_STORE_FRAC * relu(uptake_id) / mg * fill_m
+        syn_muscle_id = c["id_store_frac"] * relu(uptake_id) / mg * fill_m
         syn_muscle = syn_muscle_oral + syn_muscle_id
 
         glp1_excess = relu(glp1 - _GLP1_CENTER)
         gip_excess = relu(gip - _GIP_CENTER)
         incretin = incretin_factor_t(glp1_excess, gip_excess, c)
         glucose_ratio = torch.minimum(g / c["gb_pos"], torch.ones_like(g))
-        effective_ib = ib * torch.clamp(glucose_ratio ** _FAST_INS_EXP, min=_FAST_INS_FLOOR)
+        effective_ib = ib * torch.maximum(
+            glucose_ratio ** c["fast_ins_exp"], c["fast_ins_floor"].expand_as(glucose_ratio))
         g_above = relu(g - gb)
-        pot_rate = -_K_POT * (pot - g_above)
-        phase2_stim = (1.0 - _PHASE2_FRAC) * g_above + _PHASE2_FRAC * pot
+        pot_rate = -c["k_pot"] * (pot - g_above)
+        phase2_stim = (1.0 - c["phase2_frac"]) * g_above + c["phase2_frac"] * pot
         alpha2 = 1.0 / (1.0 + c["ins_epi_gain"] * epi_drive)
         ins_gsir = c["gamma"] * phase2_stim * incretin * alpha2
         ins_restoring = c["k_ins"] * (effective_ib * alpha2 - ins)
@@ -1159,9 +1349,9 @@ class MetabolicModule(PhysiologyModule):
         hep_target = (glycogenolysis_plasma + gng_released) * VG_DL_PER_KG
         hep_rate = c["k_hep"] * (hep_target - hep)
 
-        glyco_depletion = relu(1.0 - lgly / (_KETO_GLYC_THRESH * _LIVER_GLY_CENTER))
+        glyco_depletion = relu(1.0 - lgly / (c["keto_glyc_thresh"] * _LIVER_GLY_CENTER))
         ketogenesis = (c["k_keto"] * ffa / (1.0 + ins / c["ic50_keto"])
-                       * (1.0 + _KETO_GLYC_GAIN * glyco_depletion))
+                       * (1.0 + c["keto_glyc_gain"] * glyco_depletion))
         bhb_rate = ketogenesis - c["k_bhb"] * bhb
 
         glucagon_stim = c["alpha_gn"] * relu(gb - g) / c["gb_pos"]
@@ -1181,17 +1371,17 @@ class MetabolicModule(PhysiologyModule):
         bile = fat_bile_factor_t(int_bile, c)
         amino_g = d["amino_g"]
         absorbed_g = d["lipid_g"] * bile
-        ffa_from_lipid = _FFA_FROM_LIPID * absorbed_g * _LIPID_UNITS_PER_G
+        ffa_from_lipid = c["lipid_to_ffa"] * absorbed_g * _LIPID_UNITS_PER_G
         kcal_in = d["kcal_carb_in"] + KCAL_FAT * absorbed_g + KCAL_PROT * amino_g
         kcal_out, vo2, vco2, rq = meal_gas_t(
             d["work_vo2"], d["work_vco2"], d["app_g"], absorbed_g, amino_g, c)
         rr_rise = frequency_rise_t(vco2, c["rr_rest"], c["rr_span"], c)
-        vco2 = vco2 + rq_fuel_shift_t(ins / ib) * vo2
+        vco2 = vco2 + rq_fuel_shift_t(ins / ib, c) * vo2
         rq = vco2 / vo2
         kcal_out = (WEIR_VO2 * vo2 + WEIR_VCO2 * vco2) / 1000.0
         ffa_rate = lipolysis - c["k_ffa"] * ffa + ffa_from_lipid
 
-        mito_rate = -_K_MITO * (mito - c["mito_sp"]) + d["mito_training"]
+        mito_rate = -c["k_mito"] * (mito - c["mito_sp"]) + d["mito_training"]
         lac_supra = relu(d["act"] - c["lac_thresh"])
         lactate_from_glyco = c["lac_glyco_gain"] * brk_muscle
         lac_rate = (c["k_lac"] * c["lac_b"]
@@ -1202,7 +1392,7 @@ class MetabolicModule(PhysiologyModule):
         # Exogenous IV glucose: the open-loop rate plus the clamp's proportional
         # infusion, both straight into plasma in mg/dL/min of this patient's space.
         infusion = d["glucose_infusion"] + clamp_infusion_t(g, d["glucose_clamp"], d["glucose_clamp_on"])
-        aa_glucose = _AA_GLUCOSE_FRAC * d["amino_g"] * mg
+        aa_glucose = c["aa_glucose_frac"] * d["amino_g"] * mg
         glucose_rate = (appearance_plasma + glycogenolysis_plasma + gng_released + aa_glucose
                         - uptake_ii - uptake_id - exercise_uptake - urinary + infusion)
         liver_rate = syn_liver + gng_divert / mg - brk_liver

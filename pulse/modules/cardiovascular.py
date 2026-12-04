@@ -27,6 +27,7 @@ from .base import (
     inv_sigmoid_band,
     inv_softplus,
 )
+from ..published import Published, PublishedNumbers
 from ..sympathoadrenal import SNS_ACT, SNS_B
 from ..types import (
     MARKER_INDEX,
@@ -102,6 +103,25 @@ _SLEEP_BP_FRAC = 0.12
 _CORT_BP = 0.021
 _ACT_PP_GAIN = 10.0   # act_sbp_gain (8.0) - act_dbp_gain (-2.0)
 _ACT_DBP_GAIN = -2.0
+_HR_ACROPHASE_H = 14.0
+_HRV_HR_FLOOR = 40.0
+
+# Hand-set numbers of the heart-rate laws, learned from the values they were set at.
+# Each was chosen by hand when the law was written; none cites a study.
+HEART_RATE_LAWS: dict[str, Published] = {
+    "slow_rest_act": Published(
+        _SLOW_REST, "hand-set with the slow post-exercise heart-rate state (Nov 2026), no study; "
+        "identified by the heart rate an hour after light activity against after rest"),
+    "meal_hr_half_sat": Published(
+        _K_RA_NORM, "hand-set (re-fitted to the teacher's mass-conserving kernel in iter 97, "
+        "no study); identified by heart rate after meals of different size"),
+    "hr_acrophase_h": Published(
+        _HR_ACROPHASE_H, "hand-set, no study; identified by the hour of the heart rate's daily peak "
+        "across 24 h of ambulatory recording"),
+    "hrv_hr_floor": Published(
+        _HRV_HR_FLOOR, "hand-set, no study; identified by HRV against heart rate in athletes "
+        "with a resting rate below 50"),
+}
 
 
 class CardiovascularModule(PhysiologyModule):
@@ -144,6 +164,7 @@ class CardiovascularModule(PhysiologyModule):
         self._cort_bp_raw = nn.Parameter(torch.tensor(inv_softplus(_CORT_BP)))
         self._act_pp_raw = nn.Parameter(torch.tensor(inv_softplus(_ACT_PP_GAIN)))
         self.act_dbp_gain = nn.Parameter(torch.tensor(_ACT_DBP_GAIN, dtype=torch.float32))
+        self.heart_rate_laws = PublishedNumbers(HEART_RATE_LAWS)
 
         self.register_buffer("cvs_norm_center", torch.tensor(_CVS_NORM_CENTER, dtype=torch.float32))
         self.register_buffer("cvs_norm_scale", torch.tensor(_CVS_NORM_SCALE, dtype=torch.float32))
@@ -195,6 +216,7 @@ class CardiovascularModule(PhysiologyModule):
             "cort_bp": sp_fn(self._cort_bp_raw),
             "act_pp_gain": sp_fn(self._act_pp_raw),
             "act_dbp_gain": self.act_dbp_gain,
+            **self.heart_rate_laws(),
         }
 
     def drives(
@@ -210,7 +232,7 @@ class CardiovascularModule(PhysiologyModule):
         return {
             "activity": act,
             "sleep_depth": sleep_depth,
-            "meal_hr": const["meal_hr_gain"] * ra / (ra + _K_RA_NORM),
+            "meal_hr": const["meal_hr_gain"] * ra / (ra + const["meal_hr_half_sat"]),
             "hour": hour_from_time_features(time_features),
         }
 
@@ -241,7 +263,7 @@ class CardiovascularModule(PhysiologyModule):
 
         # Heart rate: circadian + sleep dip + slow cardiac drift + fitness modulation
         # + non-saturating sympathetic/activity drive + cortisol + temperature + meal.
-        circ_hr = const["hr_circ_amp"] * torch.cos(2.0 * math.pi * (hour - 14.0) / 24.0)
+        circ_hr = const["hr_circ_amp"] * torch.cos(2.0 * math.pi * (hour - const["hr_acrophase_h"]) / 24.0)
         sleep_hr = -const["sleep_hr_frac"] * hr_sp * sleep_depth
         shift = circ_hr + sleep_hr + const["hr_slow_gain"] * slow
         if "fitness_z" in const:
@@ -256,11 +278,11 @@ class CardiovascularModule(PhysiologyModule):
         )
 
         # Slow post-exercise cardiac drift state.
-        rate_slow = (torch.relu(act - _SLOW_REST) - slow) / const["slow_tau"]
+        rate_slow = (torch.relu(act - const["slow_rest_act"]) - slow) / const["slow_tau"]
 
         # HRV: log-space relaxation inversely coupled to HR and lifted in sleep.
         hrv_sleep_mult = 1.0 + (const["sleep_hrv_gain"] - 1.0) * sleep_depth
-        hrv_target = const["hrv_sp"] * hr_sp / hr.clamp(min=40.0) * hrv_sleep_mult
+        hrv_target = const["hrv_sp"] * hr_sp / hr.clamp(min=const["hrv_hr_floor"]) * hrv_sleep_mult
         dlog_hrv = (
             -const["cort_hrv"] * cort_dev / _HRV_CENTER
             - const["k_hrv"] * (torch.log(hrv.clamp(min=_LOG_EPS)) - torch.log(hrv_target.clamp(min=_LOG_EPS)))

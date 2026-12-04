@@ -13,8 +13,8 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 | Modules | 9 (metabolic 13 states, appetite 5, stress 5, cardiovascular 5, hepatobiliary 4, gastric 3, respiratory 2, circadian 2, thermoreg 1) |
 | States | 40 |
 | Observables | 11 |
-| Parameters | 903 at the default widths |
-| Published numbers | 50 in 11 tables, each learned from its published value |
+| Parameters | 960 at the default widths |
+| Published numbers | 107 in 33 tables, each learned from its published value |
 | Corrections | 2 |
 | Cohort specs | 1473 authored, 152 of them curves; 1516 training points and 383 held-out points |
 | Rules | 62 training, 0 held out |
