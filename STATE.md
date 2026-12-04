@@ -57,7 +57,18 @@ Training defaults were updated for clean cold-start literature runs:
 `train/spec.json` (iter 121). A 2-epoch local cold-start sanity check
 (`batch=8`, 4 steps/epoch, 2 draws/item) ran cleanly in ~100 s/epoch with zero
 clipped backwards and finite gradients. Old 37k-parameter checkpoints are
-retired; no cloud job has been launched yet on Mechanistic v2.
+retired.
+
+Iter 121 (cold start, Spot, 2026-12-03) stopped itself at its deadline after epoch 10, keeping epoch 5 as
+`model.pt` (validation `1.0307`); the task timeout then ended the job during the final board. Rescored
+frozen at 64 draws on 2 seeds, untrained v2 to iter 121: sealed median `|z|` `0.93` to `0.83`/`0.84`
+(paper-level bootstrap `-0.25` to `+0.04`: 14 of 41 papers better, 11 worse), training items `0.79` to
+`0.72`, exercise lactate `4.12` to `4.05`. Its lactate parameters barely moved (`k_lac` `0.0200` to
+`0.0209`, a 50 min clearance time constant): the gradient reaches them (the 24 exercise-lactate items put
+`-127.6` on `log_k_lac`) but they meet a lactate item about every 2.5 steps and Adam moves a scalar about
+one lr (`0.002`) a step. **Iter 122** (`train/spec.json`) trains only `metabolic.log_k_lac` and
+`metabolic.log_lac_act_gain` from the iter 121 model, `log_k_lac` at 15 times the step size, everything else
+frozen bit for bit, up to 8 h on Spot (at most `$0.33`); no value is set by hand.
 
 `--meal-details` (off in the recipe; `pulse/modules/food.py`) adds a meal
 reader of 262 parameters. It reads a meal's fibre, sugars, fat by type,
