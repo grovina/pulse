@@ -39,6 +39,7 @@ __all__ = [
     "apply_seal",
     "paper_is_sealed",
     "paper_is_validation",
+    "paper_validation_fold",
     "VALIDATION_SALT",
 ]
 
@@ -179,6 +180,22 @@ def paper_is_validation(paper: str, fraction: float) -> bool:
         return False
     digest = hashlib.sha256((VALIDATION_SALT + paper).encode("utf-8")).digest()
     return int.from_bytes(digest[:8], "big") / float(1 << 64) < fraction
+
+
+def paper_validation_fold(paper: str, folds: int) -> int | None:
+    """The cross-validation fold (0 to ``folds`` - 1) ``paper`` falls in, or None for a sealed paper.
+
+    The same slug always gives the same fold (the draw is the validation hash, so a fold is a
+    fixed slice of the trained papers); the folds partition the trained papers.
+    """
+    if not _SLUG.fullmatch(paper):
+        raise ValueError(f"a paper is a lowercase slug like 'schulla-2003', got {paper!r}")
+    if folds < 2:
+        raise ValueError(f"folds must be at least 2, got {folds}")
+    if paper_is_sealed(paper):
+        return None
+    digest = hashlib.sha256((VALIDATION_SALT + paper).encode("utf-8")).digest()
+    return int(int.from_bytes(digest[:8], "big") / float(1 << 64) * folds)
 
 
 _Item = TypeVar("_Item")

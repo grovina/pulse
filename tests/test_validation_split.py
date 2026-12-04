@@ -107,3 +107,30 @@ def test_train_keeps_the_best_epoch_as_model_and_the_last_as_model_last(tmp_path
     assert best["validation"]["best_epoch"] == 0 and best["validation"]["kept"] == "best"
     assert [c["median_abs_z"] for c in best["validation"]["curve"]] == [0.5, 0.9]
     assert any(not torch.equal(best["model_state"][k], last["model_state"][k]) for k in best["model_state"])
+
+
+def test_folds_partition_the_trained_papers_and_never_hold_out_a_sealed_one():
+    from pulse.knowledge.sealing import paper_validation_fold
+
+    papers = sorted({s.paper for s in ALL_COHORT_STATISTICS})
+    trained = [p for p in papers if not paper_is_sealed(p)]
+    assert all(paper_validation_fold(p, 3) is None for p in papers if paper_is_sealed(p))
+    held = []
+    for k in range(3):
+        train, val, rules = split_validation(ALL_COHORT_STATISTICS, PHYSIOLOGY_RULES, 0.0, k, 3)
+        val_papers = {s.paper for s in val}
+        assert val_papers and not val_papers & {s.paper for s in train}
+        assert not any(paper_is_sealed(p) for p in val_papers)
+        assert not any(r.paper in val_papers for r in rules)
+        held.append(val_papers)
+    assert set().union(*held) == set(trained)
+    assert sum(len(h) for h in held) == len(trained)
+
+
+def test_a_fold_needs_its_folds():
+    import pytest
+
+    with pytest.raises(ValueError):
+        split_validation(ALL_COHORT_STATISTICS, PHYSIOLOGY_RULES, 0.0, 1, None)
+    with pytest.raises(ValueError):
+        split_validation(ALL_COHORT_STATISTICS, PHYSIOLOGY_RULES, 0.0, 3, 3)

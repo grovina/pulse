@@ -144,7 +144,7 @@ from .training.trajectory_signal import (
     normalize_contribution_weights,
     parse_band_per_marker,
 )
-from .knowledge.sealing import paper_is_validation
+from .knowledge.sealing import paper_is_validation, paper_validation_fold
 from .scoreboard import (
     attach_individual_skill, render as render_scoreboard, score_cohorts, scoreboard,
     scoreboard_object, scoreboard_path,
@@ -439,17 +439,26 @@ def _freeze_all_but(model: nn.Module, patterns: tuple[str, ...]) -> list[nn.Para
     return [p for _, p in chosen]
 
 
-def split_validation(specs, rules, fraction: float):
+def split_validation(specs, rules, fraction: float, fold: int | None = None, folds: int | None = None):
     """(training specs, validation specs, training rules). The validation papers are
     drawn from the papers that train (``sealing.paper_is_validation``); their cohort
-    items are scored, never stepped on, and their rules are not drawn either."""
-    if fraction <= 0.0:
+    items are scored, never stepped on, and their rules are not drawn either.
+
+    With ``fold`` and ``folds`` the validation papers are instead the trained papers in
+    fold ``fold`` of ``folds`` (``sealing.paper_validation_fold``): k-fold cross-validation
+    by paper, whose folds together cover every trained paper once."""
+    if fold is not None:
+        if folds is None or not 0 <= fold < folds:
+            raise ValueError(f"fold {fold} needs folds > fold >= 0, got folds={folds}")
+        held = lambda paper: paper_validation_fold(paper, folds) == fold  # noqa: E731
+    elif fraction <= 0.0:
         return list(specs), [], list(rules)
-    val = [s for s in specs if paper_is_validation(s.paper, fraction)]
+    else:
+        held = lambda paper: paper_is_validation(paper, fraction)  # noqa: E731
     return (
-        [s for s in specs if not paper_is_validation(s.paper, fraction)],
-        val,
-        [r for r in rules if not paper_is_validation(r.paper, fraction)],
+        [s for s in specs if not held(s.paper)],
+        [s for s in specs if held(s.paper)],
+        [r for r in rules if not held(r.paper)],
     )
 
 
@@ -651,6 +660,8 @@ def train(
     deadline_hours: float = 0.0,
     final_reserve_min: float = DEFAULT_FINAL_RESERVE_MIN,
     val_fraction: float = 0.0,
+    val_fold: int | None = None,
+    val_folds: int | None = None,
     val_every: int = 1,
     val_draws: int = 16,
     val_seed: int = 0,
@@ -953,11 +964,11 @@ def train(
         _arm_phase(start_epoch, announce=start_epoch > 0)
     aux_steps_by_signal: dict[str, int] = {}
     evidence_pool, val_specs, rules_pool = split_validation(
-        ALL_COHORT_STATISTICS, PHYSIOLOGY_RULES, val_fraction,
+        ALL_COHORT_STATISTICS, PHYSIOLOGY_RULES, val_fraction, val_fold, val_folds,
     )
     keeper = BestOnValidation() if val_specs else None
     last_scored = -1
-    if val_fraction > 0.0:
+    if val_fraction > 0.0 or val_fold is not None:
         val_papers = sorted({s.paper for s in val_specs})
         print(
             f"[VAL] {len(val_papers)} validation papers ({len(val_specs)} items) held out of "
@@ -2692,6 +2703,15 @@ def build_arg_parser() -> argparse.ArgumentParser:
              "saved as model_last.pt). 0 keeps the last epoch, as before.",
     )
     parser.add_argument(
+        "--val-fold", type=int, default=None,
+        help="k-fold cross-validation by paper: hold out the trained papers in this fold "
+             "(0 to --val-folds - 1) instead of a --val-fraction share. Needs --val-folds.",
+    )
+    parser.add_argument(
+        "--val-folds", type=int, default=None,
+        help="How many folds the trained papers are split into by --val-fold.",
+    )
+    parser.add_argument(
         "--val-every", type=int, default=1,
         help="Epochs between validation scorings (the last epoch is always scored).",
     )
@@ -2880,6 +2900,8 @@ def main():
         deadline_hours=args.deadline_hours,
         final_reserve_min=args.final_reserve_min,
         val_fraction=args.val_fraction,
+        val_fold=args.val_fold,
+        val_folds=args.val_folds,
         val_every=args.val_every,
         val_draws=args.val_draws,
         val_seed=args.val_seed,
