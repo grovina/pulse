@@ -365,40 +365,6 @@
       }
     },
     {
-      "id": "lactate_curve",
-      "description": "Capillary earlobe blood lactate, NOR condition, immediately after (Post 0, taken as minute 45, the first minute after the 40-min bout) and 10 min after exercise (Post 10, minute 55); the resting BSL value is not entered",
-      "marker": "lactate",
-      "statistic": "curve",
-      "protocols": [
-        "nor_cycling_60pct"
-      ],
-      "unit": "mmol/l",
-      "points": [
-        {
-          "t_min": 45,
-          "value": 0.74,
-          "uncertainty": {
-            "kind": "sd",
-            "value": 0.37,
-            "n": 15
-          }
-        },
-        {
-          "t_min": 55,
-          "value": 0.43,
-          "uncertainty": {
-            "kind": "sd",
-            "value": 0.21,
-            "n": 15
-          }
-        }
-      ],
-      "location": {
-        "where": "Table 4, row NOR, columns Post 0, Post 10",
-        "quote": "NOR | 0.40 ± 0.25 | 0.74 ± 0.37 | 0.43 ± 0.21"
-      }
-    },
-    {
       "id": "spo2_curve",
       "description": "Peripheral oxygen saturation (fingertip pulse oximeter), NOR condition, at 4, 8, ... 40 min of the 40-min bout (P4 to P40), i.e. arm minutes 9 to 45 (bout starts at minute 5); the seated BSL value (96.6 +/- 0.9) is entered separately (spo2_baseline_seated). n 14: the SpO2 ANOVA dfs of Table 3 (F20,260; F2,26) imply 14 people, as for heart rate",
       "marker": "spo2",
@@ -539,6 +505,13 @@
       "missing": {
         "kind": "source",
         "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "blood lactate immediately after and 10 min after the 40-min bout at 60% VO2peak (Table 4: NOR 0.40 +/- 0.25 at baseline, 0.74 +/- 0.37 post 0, 0.43 +/- 0.21 post 10, as printed in mmol/l; IHHT and IHT baselines 0.38 and 0.40 too). The resting level is below any usual capillary lactate and 40 min at 60% VO2peak does not leave blood lactate at 0.74; the samples were diluted 1:100 in a hemolysate system (10 ul in 1,000 ul) and the printed scale may not be the blood concentration. The values are not corrected.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
       }
     }
   ]

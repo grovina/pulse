@@ -16,7 +16,7 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 | Parameters | 903 at the default widths |
 | Published numbers | 50 in 11 tables, each learned from its published value |
 | Corrections | 2 |
-| Cohort specs | 1474 authored, 153 of them curves; 1518 training points and 383 held-out points |
+| Cohort specs | 1473 authored, 152 of them curves; 1516 training points and 383 held-out points |
 | Rules | 62 training, 0 held out |
 | Coupling priors | 32 |
 | Papers | 243, of which 37 are sealed |
