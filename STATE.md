@@ -1271,14 +1271,11 @@ Not rescored, from the board of 2026-10-29:
   the gate; it takes 6 CPU-seconds on a ten-finding file. The file states
   what the paper printed, in the paper's unit, with the kind of its
   uncertainty and its n; the loader derives the sigma.
-- Papers are found by a standing search list, `corpus/searches.json`: one
-  PubMed Central open-access query per topic, worked in batches until its
-  hits are all screened. All twenty topics are worked or being read (insulin after a meal;
-  meals equal in grams, different in kind; the oral glucose tolerance test;
-  fasting; intravenous glucose and clamps; a bout of exercise; sleep loss
-  and timing; heart and circulation; stress and cortisol; glucose fluxes
-  traced with isotopes; breathing rate at rest and in exercise; insulin and glucose 3-5 h after a mixed meal; insulin, glucagon and glucose after protein or amino acids alone; blood lactate during exercise at a stated intensity; GIP after oral glucose and meals; tracer studies of meal glucose appearance and liver glucose output; plasma epinephrine during exercise, fasting and meals; gluconeogenesis and liver glucose output during fasting; total GLP-1 after oral glucose and meals; plasma leptin during fasting and refeeding), and all
-  5,839 hits found so far are screened. Screening runs on Haiku.
+- Study-type search queries and live PMC OA / PubMed universe counts live in
+  `corpus/universe.json`, and paper-level pipeline state (discovered through
+  admitted) lives in `corpus/ledger.jsonl` (replacing the older ad-hoc
+  `corpus/searches.json`). Prior to the ledger cutover, 26 standing search
+  topics screened 11,405 PMC OA hits (242 queued).
 - A paper is read by one agent and checked against the paper, number by
   number, by a second that sees only the file and the paper. Only then is it
   committed. First readers run on Haiku since 2026-11-16: re-reading three

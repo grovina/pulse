@@ -778,12 +778,18 @@ def _strings(node):
 
 def test_no_paper_full_text_is_committed():
     """A file holds numbers and the sentence or table row each came from, never a paper's
-    text: no file but JSON and the guide, and no string longer than a paragraph."""
+    text: no file but JSON, JSONL and the guide, and no string longer than a paragraph."""
     for path in (ROOT / "corpus").rglob("*"):
-        assert path.is_dir() or path.suffix in {".json", ".md", ""} or path.name == ".gitkeep", path
+        assert path.is_dir() or path.suffix in {".json", ".jsonl", ".md", ""} or path.name == ".gitkeep", path
         if path.suffix == ".json":
             longest = max(map(len, _strings(json.loads(path.read_text(encoding="utf-8")))), default=0)
             assert longest < 1_500, (path, longest)
+        elif path.suffix == ".jsonl":
+            for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if not line.strip():
+                    continue
+                longest = max(map(len, _strings(json.loads(line))), default=0)
+                assert longest < 1_500, (path, lineno, longest)
 
 def test_a_files_peak_time_is_sharp_enough_to_find_the_peak():
     """A file's ``time_to_peak`` gets a beta sized to its marker, so a curve that peaks at
