@@ -370,13 +370,30 @@ errors together. Do not add keys; do not state `sigma`, `n_arm`, `weight`,
   a group classed as normal glucose tolerance by an oral glucose test is
   screened. To the model it means insulin sensitivity and beta-cell function on
   the good side of the median, so do not give it to a group the paper only
-  calls "without diabetes". Diabetes, hypertension, pregnancy, an illness, a drug the model has no
-  input for: the model has no way to say it. That is a refusal (kind `population`),
-  not a finding with the wrong status. Obesity is not a condition here; it is a
+  calls "without diabetes". Diabetes, hypertension, pregnancy, an illness, a birth weight, a
+  genotype, a drug the model has no input for: **name the trait**, never refuse the paper for
+  it and never give the group the wrong status (see `traits` below). Obesity is not a
+  condition here; it is a
   `bmi` range with `unselected`, also where the paper calls the group healthy
   (`healthy` would tell the model that the group's insulin sensitivity is better
   than the median whatever its BMI), unless its glucose tolerance was screened
   by a test.
+* `traits` (optional) names what is true of these people beyond sex, age, BMI and fitness. There is
+  no standard person: a paper's group is entered as the group it is. Each trait is
+  `{"name": "birth_weight_class", "what": "born under 1500 g", "location": {"where": "Methods,
+  Participants", "quote": "born with very low birth weight (<1500 g)"}}`: `name` is lowercase
+  with underscores (**reuse a name in use**; `python -m pulse.admit --traits` lists them), `what`
+  is the value as the paper prints it, `location` is checked like any quote. A trait never
+  changes `status` (a group with a trait is `unselected` unless the paper screened it as healthy).
+  `traits: []` or no `traits` is "no trait to name". A person model that does not read a trait yet
+  files the finding at weight 0 and keeps it out of the board score, so enter it exactly as
+  you would a finding the model could use: nothing is lost, and it switches on, with no
+  re-reading, the day the model reads that trait. Name a trait when it is a property of
+  the people (a condition, a genotype, a birth weight, a medication taken as usual). Do not
+  name as a trait a group chosen by the measurement the finding is about (below), or the
+  same people as another paper.
+* A protocol's `population` can carry its own `traits` for one arm (`type_2_diabetes` for the
+  patients, `[]` for the controls); an arm that gives none has the population's.
 * A protocol can override `sex`, `age_years`, `bmi`, `vo2max` or `status` for one arm, when
   the paper compares groups (lean against obese, young against old). `age_years`,
   `bmi` and `vo2max` are written as at the top level, with that group's printed numbers
@@ -929,7 +946,7 @@ change, and it is counted by kind.
 |---|---|---|
 | `marker` | something measured that the model has no series for. If the name is already a marker or observable, the file is refused. | `adiponectin`, `free_testosterone` |
 | `input` | something done to the subjects that the protocol cannot express, or a unit that cannot be converted | `hypoxia`, `metformin`, `growth_hormone_infusion`, `cck_in_pg_per_ml` |
-| `population` | subjects the model cannot represent | `type_2_diabetes`, `pregnancy`, `children` |
+| `population` | people who cannot be entered even with a trait named: a group chosen by the measurement itself, or the same people as another paper | `group_split_by_measurement`, `shares_people_with_sealed_paper` |
 | `timescale` | a duration or resolution the model does not simulate | `weeks_of_training`, `sub_minute_pulsatility` |
 | `operator` | a kind of number the statistics do not cover | `median_with_iqr`, `slope`, `threshold_crossing` |
 | `source` | not a gap in the model: the paper does not give what is needed | `figure_only`, `unlabelled_uncertainty`, `input_not_printed` |
