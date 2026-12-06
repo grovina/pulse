@@ -109,6 +109,8 @@ class Admission:
     items: int = 0
     # (protocol, keys) for each protocol with values the paper does not state
     assumed: tuple[tuple[str, tuple[str, ...]], ...] = ()
+    # traits of the group that the person model does not read yet: the finding is admitted at weight 0
+    pending_traits: tuple[str, ...] = ()
 
     @property
     def ok(self) -> bool:
@@ -586,6 +588,7 @@ def _quotes_check(parsed, paper_file: Path) -> Check:
         return Check("quotes", False, (f"cannot read the paper: {err}",))
     if isinstance(parsed, Finding):
         quotes = [(item.id, item.location.quote) for item in parsed.items]
+        quotes += [(f"trait {t.name}", t.location.quote) for t in parsed.traits]
     else:
         quotes = [(r.what[:60], r.location.quote) for r in parsed.reported]
     verdicts = check_quotes(quotes, paper)
@@ -646,13 +649,13 @@ def admit(
     if filing or not people.ok or not all(c.ok for c in base_checks):
         return Admission(
             kind, paper, (*base_checks, filing_check, people, *_skip(("runs", "gradient", "conflicts"))),
-            sealed, note, len(parsed.items), assumed,
+            sealed, note, len(parsed.items), assumed, parsed.pending_traits,
         )
     runs, gradient = _on_one_thread(_run_checks, parsed, device, fed_day_minutes)
     conflicts = _conflict_check(parsed)
     return Admission(
         kind, paper, (*base_checks, filing_check, people, runs, gradient, conflicts), sealed, note,
-        len(parsed.items), assumed,
+        len(parsed.items), assumed, parsed.pending_traits,
     )
 
 
@@ -668,6 +671,11 @@ def format_admission(result: Admission) -> str:
     if result.assumed:
         lines.append("assumed by the reader, not stated by the paper:")
         lines.extend(f"  {name}: {', '.join(keys)}" for name, keys in result.assumed)
+    if result.pending_traits:
+        lines.append(
+            f"waits on trait {', '.join(result.pending_traits)}: the person model does not read it yet, "
+            f"so the items on those arms are filed at weight 0 and out of the board score"
+        )
     if result.sealed is not None:
         lines.append(f"sealed: {'yes' if result.sealed else 'no'} ({result.sealed_note})")
     lines.append("admitted" if result.ok else "not admitted")
@@ -686,6 +694,24 @@ def format_refusals(root: Path) -> str:
         if kind in counts:
             lines.append(f"  {kind}: {sum(counts[kind].values())}")
             lines.extend(f"    {n:3d}  {name}" for name, n in counts[kind].items())
+    return "\n".join(lines)
+
+
+def format_traits(root: Path) -> str:
+    """The traits the person model does not read yet, and how many findings wait on each."""
+    from .knowledge.corpus import count_pending_traits, load_corpus
+    from .knowledge.traits import READ_TRAITS
+
+    corpus = load_corpus(root)
+    counts = count_pending_traits(corpus)
+    named = sorted({t.name for f in corpus.findings for t in f.traits})
+    lines = [f"traits the person model reads: {', '.join(sorted(READ_TRAITS)) or 'none yet'}",
+             f"traits named in findings: {', '.join(named) or 'none'}"]
+    if counts:
+        lines.append("waiting on a trait (papers, items held at weight 0):")
+        lines.extend(f"  {c['papers']:3d} {c['items']:3d}  {name}" for name, c in counts.items())
+    else:
+        lines.append("no finding waits on a trait")
     return "\n".join(lines)
 
 
@@ -717,6 +743,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--refusals", action="store_true", help="count the refusal pile by kind and name")
     parser.add_argument("--missing", action="store_true",
                         help="count refusals and what finding files left out, by the missing piece")
+    parser.add_argument("--traits", action="store_true",
+                        help="count the findings that wait on a trait the person model does not read yet")
     parser.add_argument("--piles", action="store_true", help="count the papers in queue, findings and refusals")
     args = parser.parse_args(argv)
     if args.piles:
@@ -729,6 +757,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.missing:
         print(format_missing(corpus_root()))
+        return 0
+    if args.traits:
+        print(format_traits(corpus_root()))
         return 0
     if args.path is None:
         parser.error("a file is required")

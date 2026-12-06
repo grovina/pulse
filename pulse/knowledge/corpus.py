@@ -88,6 +88,8 @@ __all__ = [
     "count_refusals",
     "load_corpus",
     "load_file_specs",
+    "count_pending_traits",
+    "Trait",
     "count_piles",
     "parse_finding",
     "parse_queue_item",
@@ -290,6 +292,20 @@ class FindingItem:
     spec: CohortStatisticSpec
     location: Location
     acknowledged_conflicts: tuple[str, ...] = ()
+    protocols: tuple[str, ...] = ()  # the protocol arms this item reads
+
+
+@dataclass(frozen=True)
+class Trait:
+    """A trait of a group that the paper names and the person model may not read yet.
+
+    ``name`` is a snake_case label (``birth_weight_class``), ``what`` the printed value
+    (``born under 1500 g``), ``location`` where the paper says so. Never changes ``status``.
+    """
+
+    name: str
+    what: str
+    location: Location
 
 
 @dataclass(frozen=True)
@@ -312,10 +328,33 @@ class Finding:
     # protocol name -> the keys whose values the reader assumed (the paper does not state them)
     assumed: dict[str, tuple[str, ...]] = field(default_factory=dict)
     left_out: tuple[LeftOut, ...] = ()
+    # the traits the population block names, and protocol name -> the traits of that arm
+    # (an arm's own ``population.traits`` replaces the population's)
+    population_traits: tuple[Trait, ...] = ()
+    arm_traits: dict[str, tuple[Trait, ...]] = field(default_factory=dict)
 
     @property
     def specs(self) -> list[CohortStatisticSpec]:
         return [item.spec for item in self.items]
+
+    @property
+    def traits(self) -> tuple[Trait, ...]:
+        """Every trait the file names, once per (name, quote)."""
+        seen: dict[tuple[str, str], Trait] = {}
+        for t in (*self.population_traits, *(t for ts in self.arm_traits.values() for t in ts)):
+            seen.setdefault((t.name, t.location.quote), t)
+        return tuple(seen.values())
+
+    def pending_traits_of(self, item: "FindingItem") -> tuple[str, ...]:
+        """The unread traits on the arms this item compares; empty means it trains."""
+        from .traits import is_pending
+
+        names = {t.name for p in item.protocols for t in self.arm_traits.get(p, ()) if is_pending(t.name)}
+        return tuple(sorted(names))
+
+    @property
+    def pending_traits(self) -> tuple[str, ...]:
+        return tuple(sorted({n for item in self.items for n in self.pending_traits_of(item)}))
 
 
 @dataclass(frozen=True)
@@ -381,6 +420,9 @@ class Corpus:
     refusals: tuple[Refusal, ...] = ()
     specs: tuple[CohortStatisticSpec, ...] = field(default=())
     queue: tuple[QueueItem, ...] = ()
+    # items of findings whose group carries a trait the person model does not read yet:
+    # admitted and filed, but neither trained on nor scored (``pulse.knowledge.traits``)
+    pending_specs: tuple[CohortStatisticSpec, ...] = field(default=())
 
     @property
     def counts(self) -> dict[str, int]:
@@ -420,7 +462,7 @@ def _citation(r: _Reader, data: Any, paper: str) -> Citation | None:
     return Citation(authors, title, journal, year, ids["doi"], ids["pmid"], ids["pmcid"])
 
 
-def _location(r: _Reader, data: Any, where: str) -> Location | None:
+def _location(r: _Reader, data: Any, where: str, *, needs_number: bool = True) -> Location | None:
     d = r.obj(data, f"{where} location", {"where", "quote"}, check="place")
     if d is None:
         return None
@@ -429,7 +471,7 @@ def _location(r: _Reader, data: Any, where: str) -> Location | None:
     if place is not None and len(place) < 3:
         r.add("place", f"{where} location where {place!r} does not name a table, figure or section")
         place = None
-    if quote is not None and not re.search(r"\d", quote):
+    if needs_number and quote is not None and not re.search(r"\d", quote):
         r.add("place", f"{where} location quote {quote!r} contains no number: quote the reported text")
         quote = None
     if place is None or quote is None:
@@ -460,6 +502,38 @@ class _Who:
     bmi: tuple[float, float] | None
     healthy: bool
     vo2max: tuple[float, float] | None = None
+    traits: tuple[Trait, ...] = ()
+
+
+_TRAIT_NAME = re.compile(r"[a-z][a-z0-9_]*")
+
+
+def _traits(r: _Reader, raw: Any, where: str, check: str) -> tuple[Trait, ...] | None:
+    """A ``traits`` list: ``[{name, what, location}]``. ``[]`` is a stated "no trait"."""
+    if not isinstance(raw, list):
+        r.add(check, f"{where} traits is not a list (write [] for none)")
+        return None
+    out: list[Trait] = []
+    for i, item in enumerate(raw):
+        w = f"{where} trait {i + 1}"
+        d = r.obj(item, w, {"name", "what", "location"}, check=check)
+        if d is None:
+            continue
+        name = r.string(d, "name", w, check)
+        what = r.string(d, "what", w, check)
+        # a trait is a property of the people, often a word ("type 2 diabetes"), so its quote needs no number
+        loc = _location(r, d.get("location"), w, needs_number=False) if "location" in d else None
+        if "location" not in d:
+            r.add(check, f"{w} needs a location (where the paper says it, with the quote)")
+        if name is not None and not _TRAIT_NAME.fullmatch(name):
+            r.add(check, f"{w} name {name!r} is not lowercase letters, digits and underscores")
+            name = None
+        if name and what and loc is not None:
+            if any(t.name == name for t in out):
+                r.add(check, f"{w} name {name} is used twice")
+            else:
+                out.append(Trait(name, what, loc))
+    return tuple(out)
 
 
 def _summary(r: _Reader, data: Any, where: str) -> _Summary | None:
@@ -482,11 +556,12 @@ def _summary(r: _Reader, data: Any, where: str) -> _Summary | None:
 def _population(r: _Reader, data: Any) -> _Who | None:
     d = r.obj(
         data, "population", {"n", "sex", "age_years", "bmi", "status", "description"},
-        {"vo2max"}, check="parse",
+        {"vo2max", "traits"}, check="parse",
     )
     if d is None:
         return None
     n = r.integer(d, "n", "population", minimum=1)
+    traits = _traits(r, d["traits"], "population", "parse") if "traits" in d else ()
     sex = r.choice(d, "sex", "population", ("female", "male", "mixed"))
     status = r.choice(d, "status", "population", ("healthy", "unselected"))
     r.string(d, "description", "population")
@@ -496,13 +571,13 @@ def _population(r: _Reader, data: Any) -> _Who | None:
     if vo2 is not None and vo2.mean is not None and not 10.0 <= vo2.mean <= 90.0:
         r.add("parse", f"population vo2max mean {vo2.mean:g} is not mL/kg/min (10 to 90)")
     if (None in (n, sex, status) or age is None and "age_years" in d or bmi is None and "bmi" in d
-            or vo2 is None and "vo2max" in d):
+            or vo2 is None and "vo2max" in d or traits is None):
         return None
     assert n is not None
     return _Who(
         n, None if sex == "mixed" else sex,
         age.span() if age else None, bmi.span() if bmi else None, status == "healthy",
-        vo2.span() if vo2 else None,
+        vo2.span() if vo2 else None, traits,
     )
 
 
@@ -684,7 +759,7 @@ def _assumed(r: _Reader, d: dict, where: str) -> tuple[str, ...] | None:
 
 def _protocol(
     r: _Reader, data: Any, index: int, who: _Who,
-) -> tuple[str, CohortArmSpec, InitMode, tuple[str, ...]] | None:
+) -> tuple[str, CohortArmSpec, InitMode, tuple[str, ...], tuple[Trait, ...]] | None:
     where = f"protocol {index + 1}"
     optional = set(_SERIES_INPUTS) | {"glucose_bolus", "population", "prefast_hours", "init"}
     d = r.obj(
@@ -766,7 +841,7 @@ def _protocol(
     if "population" in d:
         pd = r.obj(
             d["population"], f"{where} population", set(),
-            {"sex", "age_years", "bmi", "status", "vo2max"}, check="protocol",
+            {"sex", "age_years", "bmi", "status", "vo2max", "traits"}, check="protocol",
         )
         override = {}
         if pd is not None:
@@ -794,6 +869,10 @@ def _protocol(
                 s = r.choice(pd, "status", f"{where} population", ("healthy", "unselected"), "protocol")
                 if s:
                     override["healthy"] = s == "healthy"
+            if "traits" in pd:
+                got = _traits(r, pd["traits"], f"{where} population", "protocol")
+                if got is not None:
+                    override["traits"] = got
 
     if name is None or duration is None or start is None or prefast is None or assumed is None:
         return None
@@ -807,7 +886,8 @@ def _protocol(
         bile_fistula=series.get("bile_fistula"), prefast_hours=prefast,
         population=_arm_population(who, override), meal_details=meal_details,
     )
-    return name, arm, init, assumed
+    arm_traits = override.get("traits", who.traits) if override else who.traits
+    return name, arm, init, assumed, arm_traits
 
 
 # --------------------------------------------------------------------------------
@@ -1331,7 +1411,7 @@ def _finding_item(
     except ValueError as err:
         r.add("parse", str(err))
         return None, used
-    return FindingItem(fid, spec, location, acknowledged), used
+    return FindingItem(fid, spec, location, acknowledged, tuple(sorted(used))), used
 
 
 # A peak time is a softmax-weighted mean of the window's minutes
@@ -1408,6 +1488,7 @@ def parse_finding(data: Any, *, path: Path | None = None) -> Finding:
     protocols: dict[str, CohortArmSpec] = {}
     inits: dict[str, InitMode] = {}
     assumed: dict[str, tuple[str, ...]] = {}
+    arm_traits: dict[str, tuple[Trait, ...]] = {}
     raw_protocols = d.get("protocols")
     if "protocols" in d and (not isinstance(raw_protocols, list) or not raw_protocols):
         r.add("protocol", "protocols is not a non-empty list")
@@ -1418,11 +1499,13 @@ def parse_finding(data: Any, *, path: Path | None = None) -> Finding:
             got = _protocol(r, p, i, stand_in)
             if got is None:
                 continue
-            nm, arm, init, unstated = got
+            nm, arm, init, unstated, traits = got
             if nm in protocols:
                 r.add("protocol", f"protocol {nm} is declared twice")
             else:
                 protocols[nm], inits[nm], assumed[nm] = arm, init, unstated
+                if traits:
+                    arm_traits[nm] = traits
 
     items: list[FindingItem] = []
     used: set[str] = set()
@@ -1446,7 +1529,7 @@ def parse_finding(data: Any, *, path: Path | None = None) -> Finding:
     if r.problems:
         raise CorpusError(r.problems, paper)
     assert citation is not None and who is not None
-    return Finding(paper, citation, who.n, protocols, tuple(items), path, assumed, left_out)
+    return Finding(paper, citation, who.n, protocols, tuple(items), path, assumed, left_out, who.traits, arm_traits)
 
 
 def parse_refusal(data: Any, *, path: Path | None = None) -> Refusal:
@@ -1632,8 +1715,9 @@ def load_corpus(root: Path | None = None) -> Corpus:
     problems.extend(_cross_problems(findings, refusals, queue))
     if problems:
         raise CorpusError(problems)
-    specs = tuple(s for f in findings for s in f.specs)
-    return Corpus(tuple(findings), tuple(refusals), specs, tuple(queue))
+    specs = tuple(i.spec for f in findings for i in f.items if not f.pending_traits_of(i))
+    pending = tuple(i.spec for f in findings for i in f.items if f.pending_traits_of(i))
+    return Corpus(tuple(findings), tuple(refusals), specs, tuple(queue), pending)
 
 
 def count_piles(root: Path | None = None) -> dict[str, int]:
@@ -1670,7 +1754,11 @@ def _cross_problems(
 
 
 def load_file_specs(root: Path | None = None) -> list[CohortStatisticSpec]:
-    """The unsealed specs of every finding file: what ``cohort_statistics`` joins."""
+    """The specs of every finding file that the person model can use: what ``cohort_statistics`` joins.
+
+    Items whose arms carry a trait the model does not read yet (``knowledge/traits.py``) are left out;
+    they are in ``load_corpus().pending_specs``. The seal is applied later, by the join.
+    """
     return list(load_corpus(root).specs)
 
 
@@ -1695,6 +1783,20 @@ def count_missing(corpus: "Corpus") -> dict[str, dict[str, tuple[int, int]]]:
         if rows:
             out[kind] = dict(sorted(rows.items(), key=lambda kv: (-sum(kv[1]), kv[0])))
     return out
+
+
+def count_pending_traits(corpus: "Corpus") -> dict[str, dict[str, int]]:
+    """``{trait: {"papers": n, "items": m}}`` for traits the person model does not read yet:
+    the findings that wait on each, and how many of their items are held back."""
+    papers: dict[str, set[str]] = {}
+    items: Counter[str] = Counter()
+    for f in corpus.findings:
+        for item in f.items:
+            for name in f.pending_traits_of(item):
+                papers.setdefault(name, set()).add(f.paper)
+                items[name] += 1
+    return {n: {"papers": len(papers[n]), "items": items[n]}
+            for n in sorted(papers, key=lambda k: (-len(papers[k]), k))}
 
 
 def count_refusals(refusals: list[Refusal] | tuple[Refusal, ...]) -> dict[str, dict[str, int]]:
