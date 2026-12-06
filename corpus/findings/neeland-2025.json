@@ -1,0 +1,338 @@
+{
+  "paper": "neeland-2025",
+  "citation": {
+    "authors": "Neeland IJ, de Gregório LH, Zagury R et al.",
+    "title": "A Randomized, Placebo-Controlled, Single-Center, Crossover Study to Evaluate the Effects of Pre-Meal Whey Protein Microgel on Post-Prandial Glucometabolic and Amino Acid Response in People with Type 2 Diabetes and Overweight or Obesity",
+    "journal": "Metabolites",
+    "year": 2025,
+    "doi": "10.3390/metabo15010061",
+    "pmid": "39852403",
+    "pmcid": "PMC11767963"
+  },
+  "population": {
+    "n": 26,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 62.0,
+      "sd": 8.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 29.2,
+      "sd": 4.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "26 adults with type 2 diabetes (14 females) and overweight or obesity, either on no glucose-lowering drugs or on stable metformin (19 of 26 took metformin, Table 1; metformin use is not entered as a trait). Age and BMI are mean ± SD from Table 1. Crossover design, so the same people are in both arms.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "adults with T2D, untreated or on stable metformin monotherapy",
+        "location": {
+          "where": "Methods 2.1",
+          "quote": "with T2D that presently were not taking any medications for glycemic management, or were on stable metformin monotherapy 1–3 g/day"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "placebo_lunch",
+      "description": "Overnight fast, standardized breakfast at minute 0 (27 g cereal + 250 mL 2% milk: carbs 20.0+13.0 = 33.0 g, fat 0.8+5.1 = 5.9 g, protein 2.2+8.5 = 10.7 g). Water-only placebo at minute 240 (four hours after breakfast), then a pizza lunch at minute 255 (68.8 g carbohydrate of which 14 g sugars, 24.2 g fat of which 12.6 g saturated, 29.0 g protein). Observed for 240 min after the pizza.",
+      "duration_min": 496,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 33.0,
+          "fat_g": 5.9,
+          "protein_g": 10.7,
+          "form": "mixed",
+          "food": "cereal with 2% milk"
+        },
+        {
+          "t_min": 255,
+          "carbs_g": 68.8,
+          "fat_g": 24.2,
+          "protein_g": 29.0,
+          "sugars_g": 14.0,
+          "fat_g_by_type": {
+            "saturated": 12.6
+          },
+          "form": "solid",
+          "food": "250 g BBQ meatlovers pizza"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "wpm_lunch",
+      "description": "Same day as placebo_lunch, but with 10 g whey protein microgel (40 kcal) in 125 mL water at minute 240, 15 min before the pizza. The drink is entered as 10 g protein, 0 g carbohydrate and 0 g fat.",
+      "duration_min": 496,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 33.0,
+          "fat_g": 5.9,
+          "protein_g": 10.7,
+          "form": "mixed",
+          "food": "cereal with 2% milk"
+        },
+        {
+          "t_min": 240,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 10.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein microgel drink"
+        },
+        {
+          "t_min": 255,
+          "carbs_g": 68.8,
+          "fat_g": 24.2,
+          "protein_g": 29.0,
+          "sugars_g": 14.0,
+          "fat_g_by_type": {
+            "saturated": 12.6
+          },
+          "form": "solid",
+          "food": "250 g BBQ meatlovers pizza"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted_morning",
+      "description": "Fasting plasma glucose from the participants' baseline table, taken as a short fasted morning arm.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose of the 26 participants (baseline table)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 139.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 42.9,
+        "n": 26
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose (mg/dL)'",
+        "quote": "Fasting plasma glucose (mg/dL) 3 | 139.9 (42.9)"
+      }
+    },
+    {
+      "id": "glucose_cmax_placebo",
+      "description": "Maximum plasma glucose (Cmax) after the pizza with the placebo pre-meal drink; mean with 95% CI. Window is the 240 min after the pizza.",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "placebo_lunch"
+      ],
+      "window": {
+        "start_min": 255,
+        "end_min": 496
+      },
+      "value": 225.38,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 202.8,
+        "high": 247.97,
+        "level": 95,
+        "n": 26
+      },
+      "location": {
+        "where": "Results 3.2",
+        "quote": "placebo: 225.38 [202.80, 247.97] mg/dL"
+      }
+    },
+    {
+      "id": "glucose_cmax_wpm",
+      "description": "Maximum plasma glucose (Cmax) after the pizza with the 10 g whey protein microgel pre-meal drink; mean with 95% CI.",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "wpm_lunch"
+      ],
+      "window": {
+        "start_min": 255,
+        "end_min": 496
+      },
+      "value": 215.85,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 193.26,
+        "high": 238.43,
+        "level": 95,
+        "n": 26
+      },
+      "location": {
+        "where": "Results 3.2",
+        "quote": "Cmax WPM: 215.85 [193.26, 238.43] mg/dL"
+      }
+    },
+    {
+      "id": "glucose_cmax_wpm_minus_placebo",
+      "description": "Difference in glucose Cmax, WPM minus placebo (mixed-model estimate, 95% CI)",
+      "marker": "glucose",
+      "statistic": "delta_peaks",
+      "protocols": [
+        "placebo_lunch",
+        "wpm_lunch"
+      ],
+      "window": {
+        "start_min": 255,
+        "end_min": 496
+      },
+      "value": -9.54,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "ci",
+        "low": -28.2,
+        "high": 9.12,
+        "level": 95,
+        "n": 26
+      },
+      "location": {
+        "where": "Results 3.2",
+        "quote": "ΔCmax WPM vs. placebo: −9.54 [−28.20, 9.12]"
+      }
+    },
+    {
+      "id": "glucose_tmax_placebo",
+      "description": "Time to maximum glucose with placebo, mean with 95% CI. The paper's time zero is assumed to be the first post-meal sample (the pizza at arm minute 255), so 59.4 min is arm minute 314.4.",
+      "marker": "glucose",
+      "statistic": "time_to_peak",
+      "protocols": [
+        "placebo_lunch"
+      ],
+      "window": {
+        "start_min": 255,
+        "end_min": 496
+      },
+      "value": 314.4,
+      "unit": "min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 295.9,
+        "high": 332.9,
+        "level": 95,
+        "n": 26
+      },
+      "location": {
+        "where": "Results 3.2",
+        "quote": "(59.4 [40.9, 77.9])"
+      }
+    },
+    {
+      "id": "glucose_tmax_wpm",
+      "description": "Time to maximum glucose with WPM, mean with 95% CI. The paper's time zero is assumed to be the pizza (arm minute 255), so 104.4 min is arm minute 359.4.",
+      "marker": "glucose",
+      "statistic": "time_to_peak",
+      "protocols": [
+        "wpm_lunch"
+      ],
+      "window": {
+        "start_min": 255,
+        "end_min": 496
+      },
+      "value": 359.4,
+      "unit": "min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 340.9,
+        "high": 377.9,
+        "level": 95,
+        "n": 26
+      },
+      "location": {
+        "where": "Results 3.2",
+        "quote": "WPM (104.4 [85.9, 122.9] min)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose, insulin, glucagon and GLP-1 iAUC (and the percent changes) are printed only as WPM-minus-placebo differences with 95% CI (Results 3.2 and 3.3). No arm's own iAUC is printed.",
+      "missing": {
+        "kind": "operator",
+        "name": "difference_of_incremental_areas"
+      }
+    },
+    {
+      "what": "Glucose, insulin, GLP-1 and BCAA trajectories (Figures 1 to 4) are in figures only. Error bars are SE, but no values are tabulated.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "GLP-1 Cmax per arm (WPM 12.0, placebo 9.2 pmol/L), an absolute level whose assay is not stated. Total GLP-1 is not entered as an absolute level; no baseline is printed to form a ratio.",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Plasma branched-chain and other amino acids (leucine, isoleucine, valine iAUC, Tmax, Cmax; Results 3.4)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "Gastric emptying by acetaminophen appearance (tAUC, Cmax; Results 3.5, Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "acetaminophen_concentration"
+      }
+    },
+    {
+      "what": "PYY, CCK, GIP, ghrelin and triglyceride responses (Results 3.3, Supplementary Figure S5). Between-group differences only, and ghrelin is a nominal level.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Glucagon iAUC differences and Cmax/Tmax (Results 3.2). The glucagon Cmax/Tmax values are printed only as differences.",
+      "missing": {
+        "kind": "operator",
+        "name": "difference_of_incremental_areas"
+      }
+    }
+  ]
+}

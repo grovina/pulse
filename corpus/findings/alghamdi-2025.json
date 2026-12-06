@@ -1,0 +1,329 @@
+{
+  "paper": "alghamdi-2025",
+  "citation": {
+    "authors": "Alghamdi NA, Dorling JL, Alreshidi A et al.",
+    "title": "Effects of exercise conducted prior to phenylketonuria-type meal on appetite, satiety hormones and energy expenditure: a randomised cross-over trial",
+    "journal": "European Journal of Clinical Nutrition",
+    "year": 2025,
+    "doi": "10.1038/s41430-025-01629-7",
+    "pmid": "40410377",
+    "pmcid": "PMC12678187"
+  },
+  "population": {
+    "n": 16,
+    "sex": "male",
+    "age_years": {
+      "mean": 26.5,
+      "sd": 4.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.7,
+      "sd": 3.2,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 42.0,
+      "sd": 7.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Sixteen healthy non-obese men (enrolment: age 22-35 y, BMI 19-29). Results: 'age: 26.5 ± 4.8 years, BMI: 23.7 ± 3.2 kg/m2 and V̇O2 max: 42.0 ± 7.8 ml/kg/min'. VO2max was predicted from a submaximal treadmill test by extrapolating HR against VO2 to age-predicted maximum HR. Indirect calorimetry was available in only 12 of the 16 participants, so the energy expenditure and RER findings use n = 12.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "control_rest_then_meal",
+      "description": "Overnight fast, 60 min of rest (min 0-60), then 1 h later (min 120) a PKU-type meal eaten within 20 min: 103 g CHO, 15 g fat, 20 g protein (Table 1). Observed to min 300.",
+      "duration_min": 300,
+      "start_hour": 8.5,
+      "meals": [
+        {
+          "t_min": 120,
+          "carbs_g": 103.0,
+          "fat_g": 15.0,
+          "protein_g": 20.0,
+          "form": "mixed",
+          "food": "PKU special low-protein foods, protein substitute, fruit"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "exercise_then_meal",
+      "description": "Same as control, but with treadmill exercise at 60% VO2max for 60 min (min 0-60) before the meal at min 120. Activity level = (0.60 x 42.0 - 3.7)/31.7 = (25.2 - 3.7)/31.7 = 0.678, using the group mean VO2max of 42.0 ml/kg/min printed in Results.",
+      "duration_min": 300,
+      "start_hour": 8.5,
+      "meals": [
+        {
+          "t_min": 120,
+          "carbs_g": 103.0,
+          "fat_g": 15.0,
+          "protein_g": 20.0,
+          "form": "mixed",
+          "food": "PKU special low-protein foods, protein substitute, fruit"
+        }
+      ],
+      "prefast_hours": 10,
+      "activity": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 0.678
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_ee_pre",
+      "description": "Time-averaged energy expenditure 0-120 min, control (rest); n = 12",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_rest_then_meal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 120
+      },
+      "value": 1.19,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, Energy expenditure 0-120 min, Control column",
+        "quote": "0–120 min | 1.19 | ±0.08 | 4.66 | ±0.24"
+      }
+    },
+    {
+      "id": "exercise_ee_pre",
+      "description": "Time-averaged energy expenditure 0-120 min, exercise trial (includes the 1 h bout); n = 12",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "exercise_then_meal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 120
+      },
+      "value": 4.66,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.24,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, Energy expenditure 0-120 min, Exercise column",
+        "quote": "0–120 min | 1.19 | ±0.08 | 4.66 | ±0.24"
+      }
+    },
+    {
+      "id": "control_ee_post",
+      "description": "Time-averaged energy expenditure 120-300 min after the meal, control; n = 12",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_rest_then_meal"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 300
+      },
+      "value": 1.39,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.06,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, Energy expenditure 120-300 min, Control column",
+        "quote": "120–300 min | 1.39 | ±0.06 | 1.42 | ±0.05"
+      }
+    },
+    {
+      "id": "exercise_ee_post",
+      "description": "Time-averaged energy expenditure 120-300 min after the meal, exercise trial; n = 12",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "exercise_then_meal"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 300
+      },
+      "value": 1.42,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, Energy expenditure 120-300 min, Exercise column",
+        "quote": "120–300 min | 1.39 | ±0.06 | 1.42 | ±0.05"
+      }
+    },
+    {
+      "id": "control_rer_pre",
+      "description": "Time-averaged respiratory exchange ratio 0-120 min, control; n = 12",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_rest_then_meal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 120
+      },
+      "value": 0.82,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, RER 0-120 min, Control column",
+        "quote": "0–120 min | 0.82 | ±0.01 | 0.84 | ±0.01"
+      }
+    },
+    {
+      "id": "exercise_rer_pre",
+      "description": "Time-averaged respiratory exchange ratio 0-120 min, exercise trial; n = 12",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "exercise_then_meal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 120
+      },
+      "value": 0.84,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, RER 0-120 min, Exercise column",
+        "quote": "0–120 min | 0.82 | ±0.01 | 0.84 | ±0.01"
+      }
+    },
+    {
+      "id": "control_rer_post",
+      "description": "Time-averaged respiratory exchange ratio 120-300 min after the meal, control; n = 12",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_rest_then_meal"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 300
+      },
+      "value": 0.83,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, RER 120-300 min, Control column",
+        "quote": "120–300 min | 0.83 | ±0.01 | 0.79 | ±0.01"
+      }
+    },
+    {
+      "id": "exercise_rer_post",
+      "description": "Time-averaged respiratory exchange ratio 120-300 min after the meal, exercise trial; n = 12",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "exercise_then_meal"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 300
+      },
+      "value": 0.79,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, RER 120-300 min, Exercise column",
+        "quote": "120–300 min | 0.83 | ±0.01 | 0.79 | ±0.01"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma total GLP-1 time-averaged levels, pre- and post-meal, both trials (Table 2, Fig. 1B)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Plasma PYY (total) time-averaged levels and curves (Table 2, Fig. 1A)",
+      "missing": {
+        "kind": "marker",
+        "name": "pyy"
+      }
+    },
+    {
+      "what": "Plasma GDF-15 levels and curves (Table 2, Fig. 1C)",
+      "missing": {
+        "kind": "marker",
+        "name": "gdf15"
+      }
+    },
+    {
+      "what": "Composite appetite score and VAS components (Table 2, Fig. 1D, Supplementary Fig. 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "Fat oxidation and carbohydrate oxidation rates, g/min (Table 2, Fig. 2A-B)",
+      "missing": {
+        "kind": "marker",
+        "name": "substrate_oxidation"
+      }
+    },
+    {
+      "what": "Time-resolved curves for energy expenditure and RER every 30 min (Fig. 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

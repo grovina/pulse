@@ -1,0 +1,235 @@
+{
+  "paper": "moffa-2024",
+  "citation": {
+    "authors": "Moffa S, Sorice GP, Di Giuseppe G et al.",
+    "title": "A single bout of physical exercise improves 1-hour post-load plasma glucose in healthy young adults",
+    "journal": "Journal of Endocrinological Investigation",
+    "year": 2024,
+    "doi": "10.1007/s40618-024-02438-8",
+    "pmid": "39347907",
+    "pmcid": "PMC11785650"
+  },
+  "population": {
+    "n": 32,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 35.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.9,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "14 women and 18 men, healthy, sedentary or mildly active, no medications, no diabetes. Enrolment was ages 20-35 and BMI 18-28; Table 1 prints age 35 ± 3 and BMI 22.9 ± 2, which are used here. Paired design: each person had a baseline OGTT after at least 4 days of physical inactivity, then a second OGTT the morning after a single exercise bout."
+  },
+  "protocols": [
+    {
+      "name": "baseline_ogtt",
+      "description": "Baseline 75 g OGTT at 08:00 after a 12 h overnight fast, after at least 4 days without exercise. Samples at 0, 30, 60, 90 and 120 min after the load. A 30 min fasted run-in is added so that the fasting level can be read as a window mean. The load is at t=30.",
+      "duration_min": 151,
+      "start_hour": 7.5,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Fasting plasma glucose before the baseline OGTT (Table 1, baseline column), read over the fasted run-in",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 82.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, row FPG, column Baseline",
+        "quote": "FPG (mg/dl) | 82.8 ± 6"
+      }
+    },
+    {
+      "id": "baseline_glucose_1h",
+      "description": "Plasma glucose 60 min after the 75 g load at baseline",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "value": 122.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 34.0,
+        "n": 32
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "one hour glucose levels following OGTT before 122.8 ± 34 mg/dl"
+      }
+    },
+    {
+      "id": "baseline_glucose_2h",
+      "description": "Plasma glucose 120 min after the load at baseline (2 h-PPG)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 87.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 19.0,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, row 2 h-PPG, column Baseline",
+        "quote": "2 h-PPG (mg/dl) | 87.4 ± 19"
+      }
+    },
+    {
+      "id": "baseline_glucose_auc",
+      "description": "Total trapezoidal glucose AUC over the OGTT samples at 0, 30, 60, 90 and 120 min after the load, at baseline. The paper says AUC was computed by the trapezoidal method and says nothing of a baseline, so it is read as the total area.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 13258.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2582.0,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, row AUC glucose, column Baseline",
+        "quote": "AUC glucose (mg/dl x min) | 13,258 ± 2582"
+      }
+    },
+    {
+      "id": "baseline_insulin_1h",
+      "description": "Plasma insulin 60 min after the load at baseline",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "value": 57.4,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 37.0,
+        "n": 32
+      },
+      "location": {
+        "where": "Results, paragraph 4",
+        "quote": "Before 57.4 ± 37 µUI/ml"
+      }
+    },
+    {
+      "id": "baseline_insulin_auc",
+      "description": "Total trapezoidal insulin AUC over the OGTT samples at 0, 30, 60, 90 and 120 min after the load, at baseline. Read as the total area.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 5047.0,
+      "unit": "uIU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2739.0,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, row AUC insulin, column Baseline",
+        "quote": "AUC insulin (µIU/ml x min) | 5047 ± 2739"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "OGTT 24 h after a single 30 min jog (about 60-65% VO2max, 6.9 METs): glucose, insulin, AUCs and 1 h values (Table 1, Results). The prior-day diet is given only as 50/25/25% of energy with no kcal, and the clock time of the bout is not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Glucose and insulin curves at 0, 30, 60, 90 and 120 min, baseline and after exercise (Figure 1, means ± SE)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Matsuda, OGIS, QUICKI, HOMA-IR and HOMA-B indices before and after exercise (Results, Figs 2-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_indices"
+      }
+    },
+    {
+      "what": "Lipids, liver enzymes, creatinine, HbA1c, vitamin D and TSH (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "clinical_chemistry_panel"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "paper": "clarke-2025",
+  "citation": {
+    "authors": "Clarke L, Russell SL, Spellanzon B et al.",
+    "title": "Ketone ester ingestion increases exogenous carbohydrate storage and lowers glycemia during post-exercise recovery: a randomised crossover trial",
+    "journal": "European Journal of Nutrition",
+    "year": 2025,
+    "doi": "10.1007/s00394-025-03784-w",
+    "pmid": "40794305",
+    "pmcid": "PMC12343750"
+  },
+  "reported": [
+    {
+      "what": "Ketone monoester ingested during 4 h post-exercise recovery raised blood beta-hydroxybutyrate to about 4 mmol/L and lowered blood glucose by more than 1 mmol/L, compared with an olive-oil placebo (curves in Fig. 1A-B, read as means with 95% CI)",
+      "location": {
+        "where": "Results, paragraph on Fig. 1",
+        "quote": "blood β-hydroxybutyrate concentrations remained below the limit of detection during PLACEBO, but rose to ~ 4 mmol L−1 during KETONE"
+      }
+    },
+    {
+      "what": "Ingested sucrose retention (total sucrose minus 13C-derived exogenous oxidation) was higher with ketone ester than with placebo",
+      "location": {
+        "where": "Abstract",
+        "quote": "retention of ingested sucrose (from 206 ± 26 g with PLACEBO to 220 ± 26 g with KETONE, p = 0.001)"
+      }
+    },
+    {
+      "what": "Time to exhaustion in the second run, placebo against ketone ester",
+      "location": {
+        "where": "Abstract",
+        "quote": "There was no evidence for differences in time-to-exhaustion during the second run (PLACEBO:54 ± 33 min, KETONE:52 ± 28 min; p = 0.87)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "ketone_monoester_ingestion"
+  },
+  "detail": "The paper's main contrast needs a ketone monoester input, which the protocol cannot express. The placebo arm cannot be written on its own because the olive-oil fat grams are not printed (the paper only says the placebo was isoenergetic with the ketone ester). The paper's other outcomes (13C sucrose retention, time to exhaustion, urine urea) are not model markers."
+}

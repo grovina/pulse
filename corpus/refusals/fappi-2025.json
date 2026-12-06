@@ -1,0 +1,33 @@
+{
+  "paper": "fappi-2025",
+  "citation": {
+    "authors": "Fappi A, Patterson BW, Burks KH et al.",
+    "title": "Effect of complete, lifelong ANGPTL3 deficiency on triglyceride-rich lipoprotein kinetics",
+    "journal": "Cell Reports Medicine",
+    "year": 2025,
+    "doi": "10.1016/j.xcrm.2025.102152",
+    "pmid": "40446802",
+    "pmcid": "PMC12208341"
+  },
+  "reported": [
+    {
+      "what": "Chylomicron-TG and TRL-TG concentrations, fractional catabolic rates, mean residence times and secretion rates during the mixed-meal test (Figure 3, Table S2)",
+      "location": {
+        "where": "Results, Chylomicron and TRL-TG turnover rates",
+        "quote": "The average chylomicron-TG mean residence time in the circulation was about 45 min in the control group and less than 15 min in the ANGPTL3−/− group"
+      }
+    },
+    {
+      "what": "TRL apoB-48 and apoB-100 concentrations and turnover (Figure 3, Table S2)",
+      "location": {
+        "where": "Results, TRL apoB turnover rates",
+        "quote": "The absolute TRL apoB-100, but not the apoB-48, secretion rate was lower (∼50%) in the ANGPTL3−/− group compared with the control group"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "trl_triglyceride"
+  },
+  "detail": "The paper's main quantitative results are chylomicron and TRL triglyceride and apoB concentrations and kinetics, which the model has no series for, and its glucose, insulin and clamp numbers are only in supplementary tables and figures."
+}

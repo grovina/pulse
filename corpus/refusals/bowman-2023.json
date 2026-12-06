@@ -1,0 +1,33 @@
+{
+  "paper": "bowman-2023",
+  "citation": {
+    "authors": "Bowman P, Patel KA, McDonald TJ et al.",
+    "title": "Incretin hormone responses to carbohydrate and protein/fat are preserved in adults with sulfonylurea-treated KCNJ11 neonatal diabetes",
+    "journal": "Journal of Diabetes Investigation",
+    "year": 2023,
+    "doi": "10.1111/jdi.14071",
+    "pmid": "37602910",
+    "pmcid": "PMC10688132"
+  },
+  "reported": [
+    {
+      "what": "GIP iAUC 0-240 min after protein/fat and carbohydrate meals, KCNJ11-PNDM cases vs controls (n = 5 each), as median (range)",
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "iAUC0–240 min for GIP after protein/fat 2,319 [−947 to 3,713] vs 2,841 [1,568–5,895] pmol × min/L, P = 0.42 and after carbohydrate 4,013 [1,369–7,064] vs 3,787 [1,784–7,712] pmol × min/L, P = 1.00"
+      }
+    },
+    {
+      "what": "GLP-1 iAUC 0-240 min after protein/fat and carbohydrate meals, cases vs controls, and cases without food, as median (range)",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "iAUC0–240 min for GLP‐1 after protein/fat 1,313 [822–1,965] vs 1,061 (505–2,822) pmol × min/L, P = 1.00 and after carbohydrate 783 [−63 to 1,378] vs 131 [113–585] pmol × min/L, P = 0.69"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every number is a median with a range from five people per group, a statistic the model cannot score. Figures 1 and 2 plot individual points with medians and no mean or SD, and the total-hormone values are only in the unavailable Table S2."
+}

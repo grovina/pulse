@@ -1,0 +1,328 @@
+{
+  "paper": "pofi-2025",
+  "citation": {
+    "authors": "Pofi R, Othonos N, Marjot T et al.",
+    "title": "Dose-dependent and tissue-specific adverse effects of exogenous glucocorticoids: insights for optimizing clinical practice",
+    "journal": "Journal of Endocrinological Investigation",
+    "year": 2025,
+    "doi": "10.1007/s40618-025-02637-x",
+    "pmid": "40622517",
+    "pmcid": "PMC12398475"
+  },
+  "population": {
+    "n": 30,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Thirty healthy male volunteers aged 18-65 y, BMI 20-35 kg/m2, from three trials (FIND-IT n=5, PUSH-UP n=10, TICSI n=15). Age is given only as median [IQR], so it is not entered. Findings use the pre-treatment baseline characteristics (Table 1). Each arm carries its own BMI. Only the pre-treatment baseline rows of Table 1 were entered. Fasting glucose was drawn at 08:00 after a fast from 24:00 h, so prefast_hours is 8. Duration is assumed.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasted_findit",
+      "description": "Pre-prednisolone fasting visit, FIND-IT group (later given 10 mg prednisolone): 08:00 sample after an overnight fast from 24:00 h",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 27.8,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "baseline_fasted_pushup",
+      "description": "Pre-prednisolone fasting visit, PUSH-UP group (later given 15 mg prednisolone): 08:00 sample after an overnight fast from 24:00 h",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 25.6,
+          "sd": 2.0,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "baseline_fasted_ticsi",
+      "description": "Pre-prednisolone fasting visit, TICSI group (later given 20 mg prednisolone): 08:00 sample after an overnight fast from 24:00 h",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 24.9,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "findit_baseline_fasting_glucose",
+      "description": "Baseline fasting glucose, FIND-IT group, before prednisolone",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_findit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column FIND-IT (n = 5)",
+        "quote": "Fasting glucose, mmol/L | 4.7 ± 0.6 | 4.5 ± 0.4 | 4.8 ± 0.5"
+      }
+    },
+    {
+      "id": "pushup_baseline_fasting_glucose",
+      "description": "Baseline fasting glucose, PUSH-UP group, before prednisolone",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_pushup"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column PUSH-UP (n = 10)",
+        "quote": "Fasting glucose, mmol/L | 4.7 ± 0.6 | 4.5 ± 0.4 | 4.8 ± 0.5"
+      }
+    },
+    {
+      "id": "ticsi_baseline_fasting_glucose",
+      "description": "Baseline fasting glucose, TICSI group, before prednisolone",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_ticsi"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column TICSI (n = 15)",
+        "quote": "Fasting glucose, mmol/L | 4.7 ± 0.6 | 4.5 ± 0.4 | 4.8 ± 0.5"
+      }
+    },
+    {
+      "id": "findit_baseline_sbp",
+      "description": "Baseline systolic blood pressure, FIND-IT group, before prednisolone; the table does not say when it was measured, so it is entered on the fasted morning",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_findit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 138,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 1, row 'SBP', column FIND-IT (n = 5)",
+        "quote": "SBP, mm Hg | 138 ± 3* | 129 ± 16 | 128 ± 9"
+      }
+    },
+    {
+      "id": "pushup_baseline_sbp",
+      "description": "Baseline systolic blood pressure, PUSH-UP group, before prednisolone; the table does not say when it was measured, so it is entered on the fasted morning",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_pushup"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 129,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'SBP', column PUSH-UP (n = 10)",
+        "quote": "SBP, mm Hg | 138 ± 3* | 129 ± 16 | 128 ± 9"
+      }
+    },
+    {
+      "id": "ticsi_baseline_sbp",
+      "description": "Baseline systolic blood pressure, TICSI group, before prednisolone; the table does not say when it was measured, so it is entered on the fasted morning",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_ticsi"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 128,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'SBP', column TICSI (n = 15)",
+        "quote": "SBP, mm Hg | 138 ± 3* | 129 ± 16 | 128 ± 9"
+      }
+    },
+    {
+      "id": "findit_baseline_dbp",
+      "description": "Baseline diastolic blood pressure, FIND-IT group, before prednisolone; the table does not say when it was measured, so it is entered on the fasted morning",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_findit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 88,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 1, row 'DBP', column FIND-IT (n = 5)",
+        "quote": "DBP, mm Hg | 88 ± 6 | 80 ± 8 | 79 ± 7"
+      }
+    },
+    {
+      "id": "pushup_baseline_dbp",
+      "description": "Baseline diastolic blood pressure, PUSH-UP group, before prednisolone; the table does not say when it was measured, so it is entered on the fasted morning",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_pushup"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 80,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'DBP', column PUSH-UP (n = 10)",
+        "quote": "DBP, mm Hg | 88 ± 6 | 80 ± 8 | 79 ± 7"
+      }
+    },
+    {
+      "id": "ticsi_baseline_dbp",
+      "description": "Baseline diastolic blood pressure, TICSI group, before prednisolone; the table does not say when it was measured, so it is entered on the fasted morning",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_ticsi"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 79,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'DBP', column TICSI (n = 15)",
+        "quote": "DBP, mm Hg | 88 ± 6 | 80 ± 8 | 79 ± 7"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "One week of daily oral prednisolone (10, 15, 20 mg): changes in M/I, glucose disposal, EGP, beta-hydroxybutyrate, NEFA, glycerol and osteocalcin (Table 2, Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "prednisolone_treatment"
+      }
+    },
+    {
+      "what": "Low-dose two-step hyperinsulinaemic-euglycaemic clamp phase (20 mU/m2/min insulin) outcomes. The clamp plasma insulin level is not printed, and baseline and post values are shown only as violin plots (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting insulin, row 'Fasting Insulin, mmol/L' (Table 1), and the change in fasting insulin (Results). The printed mmol/L unit is implausible for fasting insulin of 3-4",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Treatment effects on fasting glucose, insulin and HOMA-IR after prednisolone (Figure 1 and Results)",
+      "missing": {
+        "kind": "input",
+        "name": "prednisolone_treatment"
+      }
+    }
+  ]
+}

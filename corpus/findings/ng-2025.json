@@ -1,0 +1,216 @@
+{
+  "paper": "ng-2025",
+  "citation": {
+    "authors": "Ng ASC, Tai ES, Chee MWL",
+    "title": "Effects of night-to-night variations in objectively measured sleep on blood glucose in healthy university students",
+    "journal": "Sleep",
+    "year": 2025,
+    "doi": "10.1093/sleep/zsae224",
+    "pmid": "39325824",
+    "pmcid": "PMC11807882"
+  },
+  "population": {
+    "n": 119,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.54,
+      "sd": 1.74,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "119 NUS university students (55 male) from two studies, with BMI of 25 or below and no diabetes. Age is the pooled mean ± SD from Methods. BMI is not given for the pooled group, so each arm carries its own study's BMI.",
+    "traits": [
+      {
+        "name": "ancestry_east_asian",
+        "what": "East Asian (Singapore) healthy college students",
+        "location": {
+          "where": "Conclusion",
+          "quote": "in East Asian, healthy college students"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning_study1",
+      "description": "Fasting venous blood sample after an overnight fast at the baseline laboratory visit (study 1 participants, n=72)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 22.16,
+          "sd": 1.74,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 20.94,
+          "sd": 2.35,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_morning_study2",
+      "description": "Fasting venous blood sample after an overnight fast (study 2 participants, n=47 in Table 1; OGTT participants fasted at least 8 h)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.12,
+          "sd": 1.59,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 21.35,
+          "sd": 2.19,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "study1_fasting_glucose_venous",
+      "description": "Fasting venous blood glucose, study 1 participants (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_study1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.64,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.34,
+        "n": 72
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/L)' under venous blood, Study 1 column",
+        "quote": "Fasting glucose (mmol/L) | 4.64 (0.34) | 4.49 (0.41)"
+      }
+    },
+    {
+      "id": "study2_fasting_glucose_venous",
+      "description": "Fasting venous blood glucose, study 2 participants (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_study2"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.49,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.41,
+        "n": 47
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/L)' under venous blood, Study 2 column",
+        "quote": "Fasting glucose (mmol/L) | 4.64 (0.34) | 4.49 (0.41)"
+      }
+    },
+    {
+      "id": "study2_fasting_insulin",
+      "description": "Fasting insulin, study 2 participants (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_study2"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.55,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.41,
+        "n": 47
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (mU/L)', Study 2 column",
+        "quote": "Fasting insulin (mU/L) | — | 5.55 (2.41)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "2-h postprandial glucose and insulin in Table 1; the OGTT dose and sampling are not stated for the Study 1 values, and it is not stated which visit the Study 2 values come from",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "OGTT glucose and insulin curves, baseline versus sleep-restricted night (Figure 3C-D); no values or error bars are printed in text or tables",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "OGTT after one night of time-in-bed reduced by 1-2 h, glucose and insulin AUC, HOMA-IR and Matsuda index (Results); only F and p values are printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "CGM-derived glucose means and SDs over 24 h, night and day (Table 1); a sensor reads interstitial fluid",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Multilevel regression coefficients linking sleep duration, timing and efficiency to glucose (Tables 2 and 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Standardized Ensure Plus breakfast postprandial iAUC0-3h from CGM (study 2); the macronutrient content is not printed and no iAUC value is given",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Sleep measures from the Oura Ring: bedtime, total sleep time, efficiency, sleep onset latency and wake after sleep onset (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "sleep_architecture_metrics"
+      }
+    }
+  ]
+}

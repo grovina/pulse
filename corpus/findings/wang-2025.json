@@ -1,0 +1,372 @@
+{
+  "paper": "wang-2025",
+  "citation": {
+    "authors": "Wang S, Tsay R, Zhang D et al.",
+    "title": "Macronutrient Utilization After Short-term Fasting in Older and Younger Men and Women, a Pilot Study",
+    "journal": "Research Square",
+    "year": 2025,
+    "doi": "10.21203/rs.3.rs-5938311/v1",
+    "pmid": "40034440",
+    "pmcid": "PMC11875327"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Ten older (60-81 y) and ten younger (18-28 y) healthy volunteers, 5 men and 5 women per age group, BMI below 30; each had both a 12 h and a 36 h fast. Only the younger arms are entered; their age and BMI are given per arm (Table 1)."
+  },
+  "protocols": [
+    {
+      "name": "ym_fast12",
+      "description": "Younger men after a 12 h fast; indirect calorimetry at rest (Figure 1)",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 24.5,
+          "sd": 5.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.8,
+          "sd": 2.6,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "ym_fast36",
+      "description": "Younger men after a 36 h fast; indirect calorimetry at rest (Figure 1)",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 36,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 24.5,
+          "sd": 5.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.8,
+          "sd": 2.6,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "yw_fast12",
+      "description": "Younger women after a 12 h fast; indirect calorimetry at rest (Figure 1)",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 22.6,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.4,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "yw_fast36",
+      "description": "Younger women after a 36 h fast; indirect calorimetry at rest (Figure 1)",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 36,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 22.6,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.4,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ym_fast12_rer",
+      "description": "RER of younger men after a 12 h fast, read from the Figure 1A bar (about 0.79); the SD is a generous estimate from the plot",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ym_fast12"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 0.79,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.02,
+        "n": 5
+      },
+      "location": {
+        "where": "Figure 1A, YM 12H bar (read from the plot); the legend says bars are means and SD",
+        "quote": "Figure 1 (A,B)shows bar graphs of means, standard deviations (SD), and individual participant values for RER and REE in the four groups after a 12 hour and after a 36 hour fast"
+      }
+    },
+    {
+      "id": "ym_fast36_rer",
+      "description": "RER of younger men after a 36 h fast, read from the Figure 1A bar (about 0.75); the SD is a generous estimate from the plot",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ym_fast36"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 0.75,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.02,
+        "n": 5
+      },
+      "location": {
+        "where": "Figure 1A, YM 36H bar (read from the plot)",
+        "quote": "Figure 1 (A,B)shows bar graphs of means, standard deviations (SD), and individual participant values for RER and REE in the four groups after a 12 hour and after a 36 hour fast"
+      }
+    },
+    {
+      "id": "yw_fast12_rer",
+      "description": "RER of younger women after a 12 h fast, read from the Figure 1A bar (about 0.82); the SD is a generous estimate from the plot",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "yw_fast12"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 0.82,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.03,
+        "n": 5
+      },
+      "location": {
+        "where": "Figure 1A, YW 12H bar (read from the plot)",
+        "quote": "Figure 1 (A,B)shows bar graphs of means, standard deviations (SD), and individual participant values for RER and REE in the four groups after a 12 hour and after a 36 hour fast"
+      }
+    },
+    {
+      "id": "yw_fast36_rer",
+      "description": "RER of younger women after a 36 h fast, read from the Figure 1A bar (about 0.77); the SD is a generous estimate from the plot",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "yw_fast36"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 0.77,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.02,
+        "n": 5
+      },
+      "location": {
+        "where": "Figure 1A, YW 36H bar (read from the plot)",
+        "quote": "Figure 1 (A,B)shows bar graphs of means, standard deviations (SD), and individual participant values for RER and REE in the four groups after a 12 hour and after a 36 hour fast"
+      }
+    },
+    {
+      "id": "ym_fast12_ree",
+      "description": "Resting energy expenditure of younger men after a 12 h fast, read from the Figure 1B bar (about 1780 kcal/24h); the SD is a generous estimate from the plot",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ym_fast12"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 1780.0,
+      "unit": "kcal/24h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 250.0,
+        "n": 5
+      },
+      "location": {
+        "where": "Figure 1B, YM 12H bar (read from the plot)",
+        "quote": "Figure 1 (A,B)shows bar graphs of means, standard deviations (SD), and individual participant values for RER and REE in the four groups after a 12 hour and after a 36 hour fast"
+      }
+    },
+    {
+      "id": "ym_fast36_ree",
+      "description": "Resting energy expenditure of younger men after a 36 h fast, read from the Figure 1B bar (about 1950 kcal/24h); the SD is a generous estimate from the plot",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ym_fast36"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 1950.0,
+      "unit": "kcal/24h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 220.0,
+        "n": 5
+      },
+      "location": {
+        "where": "Figure 1B, YM 36H bar (read from the plot)",
+        "quote": "Figure 1 (A,B)shows bar graphs of means, standard deviations (SD), and individual participant values for RER and REE in the four groups after a 12 hour and after a 36 hour fast"
+      }
+    },
+    {
+      "id": "yw_fast12_ree",
+      "description": "Resting energy expenditure of younger women after a 12 h fast, read from the Figure 1B bar (about 1330 kcal/24h); the SD is a generous estimate from the plot",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "yw_fast12"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 1330.0,
+      "unit": "kcal/24h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 160.0,
+        "n": 5
+      },
+      "location": {
+        "where": "Figure 1B, YW 12H bar (read from the plot)",
+        "quote": "Figure 1 (A,B)shows bar graphs of means, standard deviations (SD), and individual participant values for RER and REE in the four groups after a 12 hour and after a 36 hour fast"
+      }
+    },
+    {
+      "id": "yw_fast36_ree",
+      "description": "Resting energy expenditure of younger women after a 36 h fast, read from the Figure 1B bar (about 1380 kcal/24h); the SD is a generous estimate from the plot",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "yw_fast36"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 1380.0,
+      "unit": "kcal/24h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 100.0,
+        "n": 5
+      },
+      "location": {
+        "where": "Figure 1B, YW 36H bar (read from the plot)",
+        "quote": "Figure 1 (A,B)shows bar graphs of means, standard deviations (SD), and individual participant values for RER and REE in the four groups after a 12 hour and after a 36 hour fast"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "RER and REE of the older men and older women after 12 h and 36 h fasts (Figure 1); readable from the plot but not entered",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "glucose, fatty acid, KIC and urea rates of appearance (tracer-derived), Figure 2; glucose Ra is total Ra",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_appearance"
+      }
+    },
+    {
+      "what": "fatty acid Ra, KIC Ra, urea Ra, leucine oxidation and urea excretion (Figures 2-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "substrate_rate_of_appearance"
+      }
+    },
+    {
+      "what": "percent of REE from carbohydrate, fat and protein oxidation (Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "substrate_oxidation_fraction"
+      }
+    },
+    {
+      "what": "Table 1 body composition (weight, % fat, lean mass, BMI, creatinine excretion); % fat is not fat mass in kg and the other items have no series",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition_percent_fat"
+      }
+    },
+    {
+      "what": "plasma glucose and leucine levels after 12 h and 36 h fasts (Supplementary Table S1), not in the paper text",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

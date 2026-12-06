@@ -1,0 +1,149 @@
+{
+  "paper": "li-2025",
+  "citation": {
+    "authors": "Li Z, Liu M, Tao Y et al.",
+    "title": "Pharmacokinetics, Pharmacodynamics, and Bioequivalence of Test Insulin Glargine Versus Reference Preparation (Lantus®) in Healthy Male Volunteers—By Euglycemic Clamp Technique",
+    "journal": "Pharmaceutics",
+    "year": 2025,
+    "doi": "10.3390/pharmaceutics17040418",
+    "pmid": "40284414",
+    "pmcid": "PMC12030383"
+  },
+  "population": {
+    "n": 39,
+    "sex": "male",
+    "age_years": {
+      "mean": 27.6,
+      "sd": 5.21,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.12,
+      "sd": 1.21,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "traits": [
+      {
+        "name": "ancestry_chinese",
+        "what": "healthy Chinese male subjects",
+        "location": {
+          "where": "Abstract",
+          "quote": "two insulin glargine preparations in healthy Chinese male subjects"
+        }
+      }
+    ],
+    "description": "39 healthy Chinese male volunteers (enrolment 18-45 years, BMI 19.0-24.0 kg/m2, normal glucose tolerance) in a four-period crossover study. Age and BMI are the Total column of Table 1 (mean ±SD)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_predose",
+      "description": "Morning after an overnight fast on the clamp day, before the subcutaneous injection. Pre-dose blood glucose is the mean of samples at 30, 20 and 10 min before injection. The arm ends before the injection, so no insulin input is needed.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "predose_glucose_test_first_dose",
+      "description": "Mean pre-dose blood glucose (average of the -30, -20 and -10 min samples) before the first administration of the test preparation (T1; period 1 or 2 depending on sequence)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_predose"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.31,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.34,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 2, row 'Mean pre-dose BG', column T1 (n = 38)",
+        "quote": "Mean pre-dose BG/mmol·L−1 | 5.31 (0.34) | 5.32 (0.33) | 5.29 (0.34) | 5.36 (0.30)"
+      }
+    },
+    {
+      "id": "predose_glucose_reference_first_dose",
+      "description": "Mean pre-dose blood glucose (average of the -30, -20 and -10 min samples) before the first administration of the reference preparation (R1; period 1 or 2 depending on sequence)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_predose"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.29,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.34,
+        "n": 39
+      },
+      "location": {
+        "where": "Table 2, row 'Mean pre-dose BG', column R1 (n = 39)",
+        "quote": "Mean pre-dose BG/mmol·L−1 | 5.31 (0.34) | 5.32 (0.33) | 5.29 (0.34) | 5.36 (0.30)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Subcutaneous insulin glargine 0.4 IU/kg (test and reference) during a 24 h euglycemic clamp: GIR, GIRmax, AUC_GIR (Table 3, Table 4, Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "subcutaneous_insulin_glargine"
+      }
+    },
+    {
+      "what": "Post-dose clamp blood glucose and CVBG at target (Table 2), a clamp under subcutaneous glargine",
+      "missing": {
+        "kind": "input",
+        "name": "subcutaneous_insulin_glargine"
+      }
+    },
+    {
+      "what": "Plasma insulin glargine plus metabolites M1/M2 concentrations, Cmax, AUC, tmax and t1/2 (Table 3, Table 4, Figure 3)",
+      "missing": {
+        "kind": "input",
+        "name": "subcutaneous_insulin_glargine"
+      }
+    },
+    {
+      "what": "Serum C-peptide reduction profile (Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "GIR mean curves (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Geometric-mean PK/PD parameters, intra-subject variability and 90% CIs of geometric mean ratios (Tables 3-4)",
+      "missing": {
+        "kind": "input",
+        "name": "subcutaneous_insulin_glargine"
+      }
+    }
+  ]
+}

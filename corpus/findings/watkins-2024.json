@@ -1,0 +1,182 @@
+{
+  "paper": "watkins-2024",
+  "citation": {
+    "authors": "Watkins JD, Smith HA, Hengist A et al.",
+    "title": "Effects of physical form of β-lactoglobulin and calcium ingestion on GLP-1 secretion, gastric emptying and energy intake in humans: a randomised crossover trial",
+    "journal": "The British Journal of Nutrition",
+    "year": 2024,
+    "doi": "10.1017/s0007114524000321",
+    "pmid": "38287700",
+    "pmcid": "PMC11063665"
+  },
+  "population": {
+    "n": 15,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 24.0,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.7,
+      "sd": 1.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Fifteen metabolically healthy adults (9 men, 6 women), no history of metabolic or gastrointestinal disease, BMI 18.5-25.0 enrolment range; age and BMI are mean ± SD from Table 1 (total column). Randomised double-blind crossover of four drinks."
+  },
+  "protocols": [
+    {
+      "name": "native_blg_drink",
+      "description": "Morning after a 10-14 h overnight fast, 30 g native beta-lactoglobulin (whey-derived) in 500 ml water, no minerals (NATIVE); Table 2: carbohydrate <0.1 g, fat <0.1 g entered as 0; drunk within about 5 min, observed 120 min",
+      "duration_min": 121,
+      "start_hour": 9.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 30.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "native beta-lactoglobulin drink"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "native_insulin_curve_fig3a",
+      "description": "Plasma insulin after the NATIVE 30 g beta-lactoglobulin drink (open circles, Fig 3a), read off the plot; the four arms overlap closely so the NATIVE series was identified from the legend and read with generous uncertainty. Error bars are 95% CI, widths read approximately.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "native_blg_drink"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 27.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 20.0,
+            "high": 34.0,
+            "level": 95,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 82.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 55.0,
+            "high": 110.0,
+            "level": 95,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 147.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 95.0,
+            "high": 200.0,
+            "level": 95,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 112.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 70.0,
+            "high": 155.0,
+            "level": 95,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 55.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 35.0,
+            "high": 75.0,
+            "level": 95,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 33.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 25.0,
+            "high": 43.0,
+            "level": 95,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3a (read from the plot), NATIVE series",
+        "quote": "Data are means ± 95 % CI. n 15."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "GLP-1 total iAUC per arm (abstract: 1882 v. 1550 and 1669 v. 1844 pmol/L x 120 min) and Fig 2a-b curves; GLP-1 must be entered as ratio to baseline and no baseline is printed",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "AGGREG, NATIVE + MINERALS and AGGREG + MINERALS arms: insulin curves in Fig 3a overlap and cannot be separated reliably, and the Ca-rich milk mineral supplement is not an input",
+      "missing": {
+        "kind": "input",
+        "name": "calcium_mineral_supplement"
+      }
+    },
+    {
+      "what": "gastric emptying half-life (83 v. 71 min etc., abstract; Fig 4a) from 13C-acetate/octanoate breath tests",
+      "missing": {
+        "kind": "marker",
+        "name": "gastric_emptying_half_life"
+      }
+    },
+    {
+      "what": "ad libitum lunch energy intake and composite appetite VAS (Fig 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "energy_intake"
+      }
+    },
+    {
+      "what": "plasma PYY total, GLP-1 7-36 active, DPP4 and total amino acids (Figs 2c-f, 3c-f)",
+      "missing": {
+        "kind": "marker",
+        "name": "pyy"
+      }
+    },
+    {
+      "what": "gastric pH in subgroup of 3 (Fig 4b)",
+      "missing": {
+        "kind": "marker",
+        "name": "gastric_ph"
+      }
+    }
+  ]
+}

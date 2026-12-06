@@ -1,0 +1,724 @@
+{
+  "paper": "clauss-2025",
+  "citation": {
+    "authors": "Clauss M, Puissant C, Bastani NE et al.",
+    "title": "Effect of high intakes of protein-only and carbohydrate-only on plasma metabolites and hormones, in addition to nitrogen excretion",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2025,
+    "doi": "10.3389/fendo.2025.1618142",
+    "pmid": "40862106",
+    "pmcid": "PMC12375484"
+  },
+  "population": {
+    "n": 14,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.6,
+      "sd": 3.37,
+      "min": 20.0,
+      "max": 32.0
+    },
+    "bmi": {
+      "mean": 24.0,
+      "sd": 3.37,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 50.6,
+      "sd": 10.85,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "traits": [],
+    "description": "Fourteen young healthy, moderate-to-well-trained participants (6 women, 8 men), screened with a health questionnaire; crossover design. Age, BMI and VO2max are mean ± SEM from Table 1 (n=14 column); SD computed as SEM x sqrt(14). Age min/max from Methods, Participants: 'age range 20 to 32 years'. VO2max is from the cycle-ergometer maximal test (Table 1: 'VO2max (mL·kg-1·min-1) | 50.6 ± 2.9'). Mean bodyweight 75.2 kg."
+  },
+  "protocols": [
+    {
+      "name": "cho_drink",
+      "description": "Morning after overnight fast, 20% (w/w) carbohydrate-only drink at t=0: 0.6 g/kg glucose + 0.6 g/kg maltodextrin = 1.2 g/kg x mean bodyweight 75.2 kg (Table 1) = 90.2 g carbohydrate; no food for 4 h. Observed 240 min.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 90.24,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "glucose and maltodextrin drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "pro_drink",
+      "description": "Morning after overnight fast, 20% (w/w) whey protein isolate drink at t=0: 1.2 g/kg protein x mean bodyweight 75.2 kg (Table 1) = 90.2 g protein (trace carbohydrate/fat from the powder ignored); no food for 4 h. Observed 240 min.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 90.24,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein isolate drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "cho_glucose_curve",
+      "description": "Plasma glucose after the carbohydrate-only drink, read from the plot (Figure 2A) with generous uncertainty; mean ± SEM, n=14",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "cho_drink"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 6.15,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 4.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 4.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 3.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 3.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A (read from the plot); sampling times from Methods, Blood analyses",
+        "quote": "Blood samples were collected prior to consumption of the drink and then at 15, 30, 60, 90, 120, and 240 minutes following ingestion."
+      }
+    },
+    {
+      "id": "pro_glucose_curve",
+      "description": "Plasma glucose after the whey-protein-only drink, read from the plot (Figure 2A) with generous uncertainty; mean ± SEM, n=14",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "pro_drink"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 4.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 4.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 3.45,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 3.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 3.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 4.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A (read from the plot); sampling times from Methods, Blood analyses",
+        "quote": "Blood samples were collected prior to consumption of the drink and then at 15, 30, 60, 90, 120, and 240 minutes following ingestion."
+      }
+    },
+    {
+      "id": "cho_insulin_curve",
+      "description": "Plasma insulin after the carbohydrate-only drink, read from the plot (Figure 2B) with generous uncertainty; mean ± SEM, n=14",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "cho_drink"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 48.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 310.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 50.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 420.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 70.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 295.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 45.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 212.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 30.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 155.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 28.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 35.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.0,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2B (read from the plot); sampling times from Methods, Blood analyses",
+        "quote": "Blood samples were collected prior to consumption of the drink and then at 15, 30, 60, 90, 120, and 240 minutes following ingestion."
+      }
+    },
+    {
+      "id": "pro_insulin_curve",
+      "description": "Plasma insulin after the whey-protein-only drink, read from the plot (Figure 2B) with generous uncertainty; mean ± SEM, n=14",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "pro_drink"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 48.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 228.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 50.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 240.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 50.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 183.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 30.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 172.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 30.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 168.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 25.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 42.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.0,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2B (read from the plot); sampling times from Methods, Blood analyses",
+        "quote": "Blood samples were collected prior to consumption of the drink and then at 15, 30, 60, 90, 120, and 240 minutes following ingestion."
+      }
+    },
+    {
+      "id": "cho_glucagon_curve",
+      "description": "Plasma glucagon after the carbohydrate-only drink, read from the plot (Figure 2C) with generous uncertainty; mean ± SEM, n=14",
+      "marker": "glucagon",
+      "statistic": "curve",
+      "protocols": [
+        "cho_drink"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 6.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.2,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 3.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.8,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 3.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.3,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 1.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 2.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.6,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 4.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.2,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2C (read from the plot); sampling times from Methods, Blood analyses",
+        "quote": "Blood samples were collected prior to consumption of the drink and then at 15, 30, 60, 90, 120, and 240 minutes following ingestion."
+      }
+    },
+    {
+      "id": "pro_glucagon_curve",
+      "description": "Plasma glucagon after the whey-protein-only drink, read from the plot (Figure 2C) with generous uncertainty; mean ± SEM, n=14",
+      "marker": "glucagon",
+      "statistic": "curve",
+      "protocols": [
+        "pro_drink"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 6.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.2,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 18.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.5,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 23.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.5,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 31.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 32.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 11.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.0,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2C (read from the plot); sampling times from Methods, Blood analyses",
+        "quote": "Blood samples were collected prior to consumption of the drink and then at 15, 30, 60, 90, 120, and 240 minutes following ingestion."
+      }
+    },
+    {
+      "id": "cho_gip_curve",
+      "description": "Plasma total GIP (Mercodia Total GIP ELISA) after the carbohydrate-only drink, read from the plot (Figure 2E) with generous uncertainty; mean ± SEM, n=14",
+      "marker": "gip",
+      "statistic": "curve",
+      "protocols": [
+        "cho_drink"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.8,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 26.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.3,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 25.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 27.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.5,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 22.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.5,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 7.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2E (read from the plot); sampling times from Methods, Blood analyses",
+        "quote": "Blood samples were collected prior to consumption of the drink and then at 15, 30, 60, 90, 120, and 240 minutes following ingestion."
+      }
+    },
+    {
+      "id": "pro_gip_curve",
+      "description": "Plasma total GIP (Mercodia Total GIP ELISA) after the whey-protein-only drink, read from the plot (Figure 2E) with generous uncertainty; mean ± SEM, n=14",
+      "marker": "gip",
+      "statistic": "curve",
+      "protocols": [
+        "pro_drink"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.8,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 11.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.3,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 13.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 12.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.3,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 13.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 6.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.5,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2E (read from the plot); sampling times from Methods, Blood analyses",
+        "quote": "Blood samples were collected prior to consumption of the drink and then at 15, 30, 60, 90, 120, and 240 minutes following ingestion."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "plasma total GLP-1 curves, PRO and CHO (Figure 2D); entered only as ratio to own baseline, which would need a read baseline per arm",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "plasma free fatty acids and lactate curves (Figure 2F, 2G)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "plasma amino acid concentrations (Figures 3 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "urinary nitrogen excretion, nitrogen balance and percentage of ingested nitrogen excreted (Results; Figures 5-7)",
+      "missing": {
+        "kind": "marker",
+        "name": "urinary_nitrogen"
+      }
+    },
+    {
+      "what": "glucose AUC 0-2 h in arbitrary units (CHO 575 ± 32, PRO 461 ± 16)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "glucose and insulin at 480 min (Figure 2A, 2B) and glucagon 90 min, after the standardized lunch at 240 min",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

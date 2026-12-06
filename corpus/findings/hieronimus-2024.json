@@ -1,0 +1,380 @@
+{
+  "paper": "hieronimus-2024",
+  "citation": {
+    "authors": "Hieronimus B, Medici V, Lee V et al.",
+    "title": "Effects of Consuming Beverages Sweetened with Fructose, Glucose, High-Fructose Corn Syrup, Sucrose, or Aspartame on OGTT-Derived Indices of Insulin Sensitivity in Young Adults",
+    "journal": "Nutrients",
+    "year": 2024,
+    "doi": "10.3390/nu16010151",
+    "pmid": "38201980",
+    "pmcid": "PMC10780640"
+  },
+  "population": {
+    "n": 131,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.0,
+      "sd": 6.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.3,
+      "sd": 3.5,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Young adults aged 18-40 y with BMI 18-35 kg/m2, excluded for fasting glucose >= 6.0 mmol/L and other disease; no OGTT screening. 131 analysed in 5 parallel groups (28/24/28/28/23). Age and BMI are the pooled approximations given in the Discussion ('age 26 ± 6 years and BMI 25.3 ± 3.5'); Table 1 gives per-group values."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_week0",
+      "description": "Baseline (Week 0, Study Day 4) 75 g glucose OGTT at 08:00 after the standardized low-sugar inpatient diet; samples 0, 30, 60, 90, 120, 180 min",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "week0_glucose_auc_hfcs",
+      "description": "Baseline OGTT 3 h glucose AUC (trapezoid over the six samples, total area, mmol/L x h), group later assigned HFCS-SB; mean ± SEM",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_week0"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 21.1,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 2, OGTT Glucose AUC, Week 0, column 25% HFCS",
+        "quote": "Week 0 | 21.1 ± 0.7 | 20.6 ± 0.7 | 20.1 ± 0.6 | 20.6 ± 0.5 | 20.9 ± 0.7"
+      }
+    },
+    {
+      "id": "week0_glucose_auc_sucrose",
+      "description": "Baseline OGTT 3 h glucose AUC (mmol/L x h), group later assigned sucrose-SB; mean ± SEM",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_week0"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 20.6,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, OGTT Glucose AUC, Week 0, column 25% Sucrose",
+        "quote": "Week 0 | 21.1 ± 0.7 | 20.6 ± 0.7 | 20.1 ± 0.6 | 20.6 ± 0.5 | 20.9 ± 0.7"
+      }
+    },
+    {
+      "id": "week0_glucose_auc_fructose",
+      "description": "Baseline OGTT 3 h glucose AUC (mmol/L x h), group later assigned fructose-SB; mean ± SEM",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_week0"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 20.1,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 2, OGTT Glucose AUC, Week 0, column 25% Fructose",
+        "quote": "Week 0 | 21.1 ± 0.7 | 20.6 ± 0.7 | 20.1 ± 0.6 | 20.6 ± 0.5 | 20.9 ± 0.7"
+      }
+    },
+    {
+      "id": "week0_glucose_auc_glucose",
+      "description": "Baseline OGTT 3 h glucose AUC (mmol/L x h), group later assigned glucose-SB; mean ± SEM",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_week0"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 20.6,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 2, OGTT Glucose AUC, Week 0, column 25% Glucose",
+        "quote": "Week 0 | 21.1 ± 0.7 | 20.6 ± 0.7 | 20.1 ± 0.6 | 20.6 ± 0.5 | 20.9 ± 0.7"
+      }
+    },
+    {
+      "id": "week0_glucose_auc_aspartame",
+      "description": "Baseline OGTT 3 h glucose AUC (mmol/L x h), group later assigned aspartame-SB; mean ± SEM",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_week0"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 20.9,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, OGTT Glucose AUC, Week 0, column Aspartame",
+        "quote": "Week 0 | 21.1 ± 0.7 | 20.6 ± 0.7 | 20.1 ± 0.6 | 20.6 ± 0.5 | 20.9 ± 0.7"
+      }
+    },
+    {
+      "id": "week0_insulin_auc_hfcs",
+      "description": "Baseline OGTT 3 h insulin AUC (pmol/L x h), group later assigned HFCS-SB; mean ± SEM",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_week0"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 1335.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 106.0,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 2, OGTT Insulin AUC, Week 0, column 25% HFCS",
+        "quote": "Week 0 | 1335 ± 106 | 1394 ± 212 | 1821 ± 370 | 1476 ± 154 | 1392 ± 184"
+      }
+    },
+    {
+      "id": "week0_insulin_auc_sucrose",
+      "description": "Baseline OGTT 3 h insulin AUC (pmol/L x h), group later assigned sucrose-SB; mean ± SEM",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_week0"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 1394.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 212.0,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, OGTT Insulin AUC, Week 0, column 25% Sucrose",
+        "quote": "Week 0 | 1335 ± 106 | 1394 ± 212 | 1821 ± 370 | 1476 ± 154 | 1392 ± 184"
+      }
+    },
+    {
+      "id": "week0_insulin_auc_fructose",
+      "description": "Baseline OGTT 3 h insulin AUC (pmol/L x h), group later assigned fructose-SB; mean ± SEM",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_week0"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 1821.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 370.0,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 2, OGTT Insulin AUC, Week 0, column 25% Fructose",
+        "quote": "Week 0 | 1335 ± 106 | 1394 ± 212 | 1821 ± 370 | 1476 ± 154 | 1392 ± 184"
+      }
+    },
+    {
+      "id": "week0_insulin_auc_glucose",
+      "description": "Baseline OGTT 3 h insulin AUC (pmol/L x h), group later assigned glucose-SB; mean ± SEM",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_week0"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 1476.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 154.0,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 2, OGTT Insulin AUC, Week 0, column 25% Glucose",
+        "quote": "Week 0 | 1335 ± 106 | 1394 ± 212 | 1821 ± 370 | 1476 ± 154 | 1392 ± 184"
+      }
+    },
+    {
+      "id": "week0_insulin_auc_aspartame",
+      "description": "Baseline OGTT 3 h insulin AUC (pmol/L x h), group later assigned aspartame-SB; mean ± SEM",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_week0"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 1392.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 184.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, OGTT Insulin AUC, Week 0, column Aspartame",
+        "quote": "Week 0 | 1335 ± 106 | 1394 ± 212 | 1821 ± 370 | 1476 ± 154 | 1392 ± 184"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Week 2 OGTT outcomes after 2 weeks of fructose-, glucose-, HFCS-, sucrose- or aspartame-sweetened beverages at 25% of energy requirement (Table 2, Figures 2-5)",
+      "missing": {
+        "kind": "input",
+        "name": "sugar_sweetened_beverage_intervention"
+      }
+    },
+    {
+      "what": "Glucose and insulin OGTT curves at baseline and Week 2 for each group (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting glucose, fasting insulin and HOMA-IR at baseline (Table 2); a minute-0 value alone cannot be differentiated",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Surrogate Hepatic IRI, Matsuda ISI, Predicted M ISI, Stumvoll ISI (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "ogtt_derived_insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Fructose and glucose percent-of-variation contributions (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "variance_explained"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "paper": "walther-2024",
+  "citation": {
+    "authors": "Walther LM, Gideon A, Sauter C et al.",
+    "title": "Peripheral Blood Leukocyte Subpopulation Changes in Reaction to an Acute Psychosocial Stressor as Compared to an Active Placebo-Stressor in Healthy Young Males: Mediating Effects of Major Stress-Reactive Endocrine Parameters",
+    "journal": "Cells",
+    "year": 2024,
+    "doi": "10.3390/cells13231941",
+    "pmid": "39682690",
+    "pmcid": "PMC11639779"
+  },
+  "reported": [
+    {
+      "what": "Plasma epinephrine, norepinephrine, ACTH, salivary cortisol, renin and aldosterone changes from baseline to +1 min and from +1 to +10 min after the TSST versus the placebo-TSST. These depend on a psychosocial stress task the protocol cannot express.",
+      "location": {
+        "where": "Table 2, row 'Plasma epinephrine (pg/mL)', TSST (n = 33), baseline to +1 min",
+        "quote": "Plasma epinephrine (pg/mL) | TSST (n = 33) | 56.35 ± 9.53 (0.90–283.70)"
+      }
+    },
+    {
+      "what": "Leukocyte subpopulation counts (total leukocytes, monocytes, lymphocytes, granulocytes) before and after the TSST and placebo-TSST. Hemoconcentration-corrected counts are plotted in Figures 1-6 and uncorrected counts in Figures A1-A6. No stress input and no leukocyte marker exist.",
+      "location": {
+        "where": "Results 3.2.1, reactivity of leukocyte subpopulation counts",
+        "quote": "total leukocytes: F(3.28, 203.29) = 10.83, p < 0.001"
+      }
+    },
+    {
+      "what": "Baseline levels before the stress tasks, drawn about 80 min after a standardized meal. The meal's carbohydrate, fat and protein grams are not printed (Fresubin and crispbread), so the fed state cannot be written as a protocol.",
+      "location": {
+        "where": "Table 1, row 'Plasma epinephrine (pg/mL)'",
+        "quote": "Plasma epinephrine (pg/mL) | 22.30 ± 2.49, n = 33 (8.00–67.00)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_test"
+  },
+  "detail": "The paper's intervention is the Trier Social Stress Test, which the protocol inputs cannot express. Its baseline samples follow a meal whose macronutrients are not printed, and its main outcome (leukocyte counts) is a marker the model does not carry."
+}

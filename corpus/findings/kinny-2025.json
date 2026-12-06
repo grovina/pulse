@@ -1,0 +1,122 @@
+{
+  "paper": "kinny-2025",
+  "citation": {
+    "authors": "Kinny F, Läer S, Obarcanin E",
+    "title": "Continuous Glucose Monitoring under standardised conditions regarding diet, exercise and stress in Healthy Young People (CGM-HYPE study): An exploratory clinical trial",
+    "journal": "PLOS Digital Health",
+    "year": 2025,
+    "doi": "10.1371/journal.pdig.0001087",
+    "pmid": "41237124",
+    "pmcid": "PMC12617953"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 29.0,
+      "sd": 3.77,
+      "min": 23.0,
+      "max": 38.0
+    },
+    "bmi": {
+      "mean": 22.1,
+      "sd": 2.62,
+      "min": 18.47,
+      "max": 27.77
+    },
+    "status": "healthy",
+    "description": "Ten healthy young adults (4 men, 6 women) screened by fasting glucose below 100 mg/dL and a 2h-OGTT glucose below 140 mg/dL. Age and BMI are the overall mean ± SD and range from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting capillary blood glucose measured with a ContourNext glucometer at recruitment, after a fast. The paper gives no clock time or fast length.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_blood_glucose",
+      "description": "Fasting blood glucose of the ten included participants at recruitment screening (glucometer). Inclusion required a value below 100 mg/dL.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 92.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.92,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'FBG', column Overall (n = 10)",
+        "quote": "FBG, mg/dL (mean ± SD) | 92.8 ± 3.92 | 91.5 ± 4.72 | 93.67 ± 2.98"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All CGM (FreeStyle Libre 3) glucose metrics (baseline, cmax, tmax, GRTB, excursion, AUC0-4h) for each challenge, plus 24 h, day and night means (Table 2, Figs 2, 4, 5). The sensor reads interstitial glucose.",
+      "missing": {
+        "kind": "marker",
+        "name": "interstitial_glucose_cgm"
+      }
+    },
+    {
+      "what": "Glucose after the standardised breakfasts, lunches and pizza. The meal composition is in S1 Table and is not in the text.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "2h-OGTT glucose in Table 1. The glucose dose is not stated.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Aerobic bodyweight training and anaerobic aerial-bike exercise. No oxygen uptake or watts is printed: the bike load is each person's own maximum, found by a ramp.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Trier Social Stress Test and control session: glucose response (Table 2, Figs 4 and 5)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress_test"
+      }
+    },
+    {
+      "what": "Salivary cortisol and subjective stress VAS before and after TSST (Fig 3, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    },
+    {
+      "what": "CGM questionnaires and WHO-5 well-being (Fig 6, S1-S3 Figs)",
+      "missing": {
+        "kind": "marker",
+        "name": "questionnaire_scores"
+      }
+    }
+  ]
+}

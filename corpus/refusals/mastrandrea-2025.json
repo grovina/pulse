@@ -1,0 +1,33 @@
+{
+  "paper": "mastrandrea-2025",
+  "citation": {
+    "authors": "Mastrandrea CJ, Hajj-Boutros G, Sonjak V et al.",
+    "title": "Exercise attenuates bed rest-induced increases in insulin resistance while α-klotho increases in 55 to 65 year-old women and men",
+    "journal": "Scientific Reports",
+    "year": 2025,
+    "doi": "10.1038/s41598-025-12770-5",
+    "pmid": "40707556",
+    "pmcid": "PMC12290009"
+  },
+  "reported": [
+    {
+      "what": "Glucose AUC, insulin AUC, HOMA-IR, QUICKI, ISI(0,120), Matsuda index and BIGTT-AIR at HDT-2, HDT 9 and HDT 13 in control and exercise groups, all as median (25th–75th percentile)",
+      "location": {
+        "where": "Table 1, row 'Glucose AUC', CONT (columns HDT-2, HDT 9, HDT 13)",
+        "quote": "CONT | 213 (193–318) | 419 (313–549) | 560 (308–721)"
+      }
+    },
+    {
+      "what": "Intact FGF-23, soluble α-klotho, osteocalcin, IGF-1, 25-hydroxyvitamin D and phosphate across bed rest, all as medians with IQR (the model has no FGF-23, klotho or osteocalcin series either)",
+      "location": {
+        "where": "Table 1, row 'Soluble α-klotho, pg/ml', CONT (columns HDT-2, HDT 9, HDT 15)",
+        "quote": "CONT | 614 (502–866) | 726 (582–948) (A ††) | 756 (722–1078) (A †††)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "The OGTT-derived indices and biomarkers are reported only as medians with interquartile ranges, which the statistics cannot hold. No fasting glucose or insulin, and no glucose or insulin curve with SD or SEM, is printed in the text or tables."
+}

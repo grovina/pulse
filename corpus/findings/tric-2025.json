@@ -1,0 +1,107 @@
+{
+  "paper": "tric-2025",
+  "citation": {
+    "authors": "Tricò D, Rebelos E, Astiarraga B et al.",
+    "title": "Effects of Hypertriglyceridemia With or Without NEFA Elevation on β-cell Function and Insulin Clearance and Sensitivity",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2025,
+    "doi": "10.1210/clinem/dgae276",
+    "pmid": "38635405",
+    "pmcid": "PMC11918624"
+  },
+  "population": {
+    "n": 22,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 30.5,
+      "sd": 8.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.2,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty-two metabolically healthy young adults (5 women, 17 men) with normal glucose tolerance, normal plasma lipids and blood pressure, and BMI up to 28 kg/m2, who were pooled from two crossover trials. Age and BMI are mean (SD) from Table 1, all participants."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting plasma glucose after a 12-hour overnight fast, before the saline or lipid infusion visits (Table 1 participant characteristics)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_all",
+      "description": "Fasting plasma glucose of all 22 participants (Table 1), drawn after an overnight fast",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose', column All participants (n = 22)",
+        "quote": "Fasting plasma glucose, mmol/L | 5.0 (0.4) | 4.9 (0.5) | 5.1 (0.3) | .143"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Intralipid and Intralipid plus heparin infusions (hypertriglyceridemia with or without NEFA elevation) and their effects on glucose, insulin, ISR and clearance",
+      "missing": {
+        "kind": "input",
+        "name": "intralipid_heparin_infusion"
+      }
+    },
+    {
+      "what": "Glucose, insulin and insulin secretion rate time courses during the 75 g OGTT under saline (Figure 3, mean ± SEM, error bars read only from the plot)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Insulin secretion rate, insulin clearance, β-cell glucose sensitivity, rate sensitivity and potentiation (Table 1 medians with IQR)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Plasma triglycerides and NEFAs during the infusions (Figure 2 and Results text, median with IQR)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "2-hour and mean plasma glucose in Table 1 (the paper does not say whether they come from the saline OGTT or a screening test)",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    }
+  ]
+}

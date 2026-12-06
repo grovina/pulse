@@ -1,0 +1,437 @@
+{
+  "paper": "juel-2025",
+  "citation": {
+    "authors": "Juel CTB, Lund AB, Hædersdal S et al.",
+    "title": "Using glucagon receptor antagonism to evaluate the physiological effects of extrapancreatic glucagon in totally pancreatectomised individuals: a randomised controlled trial",
+    "journal": "Diabetologia",
+    "year": 2025,
+    "doi": "10.1007/s00125-025-06534-z",
+    "pmid": "40968190",
+    "pmcid": "PMC12594659"
+  },
+  "population": {
+    "n": 9,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 65.9,
+      "sd": 2.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.9,
+      "sd": 0.9,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Nine matched healthy control participants (6 men, 3 women from Table 2) with normal fasting plasma glucose and HbA1c 31-44 mmol/mol; age and BMI are mean (SD) from Results, Study participants. The totally pancreatectomised arm (n=9, 7 men and 2 women) is given as a protocol override."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_control_placebo",
+      "description": "Healthy controls on the placebo day: 10 h overnight fast, then 75 g OGTT (71.5 g glucose plus 3.5 g 13C6 glucose tracer, counted as 75 g carbohydrate) with paracetamol; samples from -30 to 180 min. The arm starts 30 min before the load.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ogtt_px_placebo",
+      "description": "Totally pancreatectomised participants on the placebo day: 10 h overnight fast, long-acting insulin taken the evening before and no further insulin until the end of the day, then 75 g OGTT (71.5 g glucose plus 3.5 g 13C6 glucose tracer); samples from -30 to 180 min. The arm starts 30 min before the load.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 61.3,
+          "sd": 3.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.6,
+          "sd": 1.6,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "total_pancreatectomy",
+            "what": "totally pancreatectomised, insulin-treated, HbA1c 68 mmol/mol",
+            "location": {
+              "where": "Results, Study participants",
+              "quote": "All participants in the pancreatectomy group had undergone a total pancreatectomy, duodenectomy and splenectomy"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_placebo_fasting_glucose",
+      "description": "Baseline plasma glucose of healthy controls on the placebo day (Table 3 'Baseline'). The paper does not say which sample it is, so it is entered as the fasted run-in before the load.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control_placebo"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, Glucose Baseline, control participants, placebo column",
+        "quote": "Baseline (mmol/l) | 11.3 (0.9) | 12.5 (0.8) | 0.266 | 4.7 (0.1) | 5.2 (0.1) | 0.001"
+      }
+    },
+    {
+      "id": "control_placebo_glucose_cmax",
+      "description": "Peak plasma glucose (Cmax) during the 3 h OGTT in healthy controls on the placebo day",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "ogtt_control_placebo"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 211
+      },
+      "value": 10.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, Glucose Cmax, control participants, placebo column",
+        "quote": "Cmax (mmol/l) | 25.4 (1.0) | 26.5 (0.9) | 0.383 | 12.6 (0.7) | 10.3 (0.5) | 0.013"
+      }
+    },
+    {
+      "id": "px_placebo_fasting_glucose",
+      "description": "Baseline plasma glucose of totally pancreatectomised participants on the placebo day (Table 3 'Baseline'). The paper does not say which sample it is, so it is entered as the fasted run-in.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_px_placebo"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.8,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, Glucose Baseline, pancreatectomised participants, placebo column",
+        "quote": "Baseline (mmol/l) | 11.3 (0.9) | 12.5 (0.8) | 0.266 | 4.7 (0.1) | 5.2 (0.1) | 0.001"
+      }
+    },
+    {
+      "id": "px_placebo_glucose_cmax",
+      "description": "Peak plasma glucose (Cmax) during the 3 h OGTT in totally pancreatectomised participants on the placebo day",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "ogtt_px_placebo"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 211
+      },
+      "value": 26.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, Glucose Cmax, pancreatectomised participants, placebo column",
+        "quote": "Cmax (mmol/l) | 25.4 (1.0) | 26.5 (0.9) | 0.383 | 12.6 (0.7) | 10.3 (0.5) | 0.013"
+      },
+      "unusual_value_ok": "insulin-deficient totally pancreatectomised participants with insulin withheld; 26.5 mmol/L is as printed"
+    },
+    {
+      "id": "control_placebo_gip_baseline",
+      "description": "Baseline GIP of healthy controls on the placebo day (Table 3), entered as the fasted run-in. The paper does not say whether the assay reads total or intact GIP.",
+      "marker": "gip",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control_placebo"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 10.6,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.4,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, GIP Baseline, control participants, placebo column",
+        "quote": "Baseline (pmol/l) | 18.2 (1.8) | 17.2 (1.5) | 0.610 | 12.7 (1.3) | 10.6 (1.4) | 0.303"
+      }
+    },
+    {
+      "id": "control_placebo_gip_cmax",
+      "description": "Peak GIP (Cmax) during the OGTT in healthy controls on the placebo day; assay form (total or intact) not stated.",
+      "marker": "gip",
+      "statistic": "peak_value",
+      "protocols": [
+        "ogtt_control_placebo"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 211
+      },
+      "value": 60.3,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.1,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, GIP Cmax, control participants, placebo column",
+        "quote": "Cmax (pmol/l) | 103 (10) | 96.2 (11) | 0.415 | 78.0 (8.4) | 60.3 (6.1) | 0.006"
+      }
+    },
+    {
+      "id": "px_placebo_gip_baseline",
+      "description": "Baseline GIP of totally pancreatectomised participants on the placebo day (Table 3), entered as the fasted run-in; assay form not stated.",
+      "marker": "gip",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_px_placebo"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 17.2,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.5,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, GIP Baseline, pancreatectomised participants, placebo column",
+        "quote": "Baseline (pmol/l) | 18.2 (1.8) | 17.2 (1.5) | 0.610 | 12.7 (1.3) | 10.6 (1.4) | 0.303"
+      }
+    },
+    {
+      "id": "px_placebo_gip_cmax",
+      "description": "Peak GIP (Cmax) during the OGTT in totally pancreatectomised participants on the placebo day; assay form not stated.",
+      "marker": "gip",
+      "statistic": "peak_value",
+      "protocols": [
+        "ogtt_px_placebo"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 211
+      },
+      "value": 96.2,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 11.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, GIP Cmax, pancreatectomised participants, placebo column",
+        "quote": "Cmax (pmol/l) | 103 (10) | 96.2 (11) | 0.415 | 78.0 (8.4) | 60.3 (6.1) | 0.006"
+      }
+    },
+    {
+      "id": "control_placebo_glucagon_baseline",
+      "description": "Baseline plasma glucagon of healthy controls on the placebo day (sandwich ELISA, sequential protocol), entered as the fasted run-in.",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control_placebo"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.9,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, Glucagon Baseline, control participants, placebo column",
+        "quote": "Baseline (pmol/l) | 0.8 (0.0) | 0.8 (0.0) | 0.256 | 7.4 (3.1) | 1.9 (0.4) | 0.079"
+      }
+    },
+    {
+      "id": "control_placebo_glucagon_cmax",
+      "description": "Peak plasma glucagon (Cmax) during the OGTT in healthy controls on the placebo day",
+      "marker": "glucagon",
+      "statistic": "peak_value",
+      "protocols": [
+        "ogtt_control_placebo"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 211
+      },
+      "value": 2.7,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, Glucagon Cmax, control participants, placebo column",
+        "quote": "Cmax (pmol/l) | 0.9 (0.1) | 1.4 (0.3) | 0.082 | 10.6 (4.2) | 2.7 (0.6) | 0.072"
+      }
+    },
+    {
+      "id": "px_placebo_glucagon_cmax",
+      "description": "Peak plasma glucagon (Cmax) during the OGTT in totally pancreatectomised participants on the placebo day",
+      "marker": "glucagon",
+      "statistic": "peak_value",
+      "protocols": [
+        "ogtt_px_placebo"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 211
+      },
+      "value": 1.4,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, Glucagon Cmax, pancreatectomised participants, placebo column",
+        "quote": "Cmax (pmol/l) | 0.9 (0.1) | 1.4 (0.3) | 0.082 | 10.6 (4.2) | 2.7 (0.6) | 0.072"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "LY2409021 (glucagon receptor antagonist, 300 mg) day versus placebo: glucose, hormones, lipids and amino acids in both groups (Table 3, Figures 1-6)",
+      "missing": {
+        "kind": "input",
+        "name": "glucagon_receptor_antagonist"
+      }
+    },
+    {
+      "what": "AUC and bsAUC of glucose, C-peptide, glucagon, GLP-1, GIP and paracetamol (Table 3): the sampling minutes are not printed (only 'regular intervals')",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "C-peptide baseline and Cmax (Table 3); the model has no C-peptide series",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Paracetamol Cmax (Table 3); the model has no paracetamol series",
+      "missing": {
+        "kind": "marker",
+        "name": "paracetamol"
+      }
+    },
+    {
+      "what": "Glucagon baseline of pancreatectomised participants, 0.8 (0.0) in both conditions (Table 3): the printed uncertainty is zero",
+      "missing": {
+        "kind": "source",
+        "name": "zero_uncertainty"
+      }
+    },
+    {
+      "what": "GLP-1 baseline and Cmax (Table 3): absolute levels depend on the assay, and the ratio to baseline is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Glucose Ra, Rd, endogenous glucose production, oral glucose Ra, and glycerol kinetics (Figures 2 and 4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Glucose, C-peptide and glucagon curves on placebo (Figures 1 and 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting NEFA (printed in pmol/L, an implausible unit) and glycerol (Results text, Figure 4)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Total amino acids and lipid profile (Figure 5, ESM Fig. 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    }
+  ]
+}
