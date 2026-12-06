@@ -1,6 +1,6 @@
 {
   "project": "pulse",
-  "updated_at": "2026-12-05T10:02:31Z",
+  "updated_at": "2026-12-06T08:10:32Z",
   "overall": {
     "legacy_screened": 11405,
     "queries": {
@@ -8,9 +8,9 @@
       "pubmed_all": "(\"mixed meal\"[tiab] OR \"postprandial\"[tiab] OR \"oral glucose tolerance\"[tiab] OR \"OGTT\"[tiab] OR \"acute exercise\"[tiab] OR \"submaximal exercise\"[tiab] OR \"cycling\"[tiab] OR \"treadmill\"[tiab] OR \"prolonged fasting\"[tiab] OR \"starvation\"[tiab] OR \"intermittent fasting\"[tiab] OR \"euglycemic clamp\"[tiab] OR \"IVGTT\"[tiab] OR \"endogenous glucose production\"[tiab] OR \"gluconeogenesis\"[tiab] OR \"sleep restriction\"[tiab] OR \"sleep deprivation\"[tiab] OR \"respiratory rate\"[tiab] OR \"heart rate variability\"[tiab]) AND (\"glucose\"[tiab] OR \"insulin\"[tiab] OR \"lactate\"[tiab] OR \"cortisol\"[tiab] OR \"VO2\"[tiab] OR \"heart rate\"[tiab] OR \"blood pressure\"[tiab] OR \"GLP-1\"[tiab] OR \"GIP\"[tiab]) AND \"humans\"[MeSH Terms]"
     },
     "counts": {
-      "pmc_oa": 15861,
+      "pmc_oa": 15871,
       "pubmed_all": 89828,
-      "updated_at": "2026-12-05T10:01:11Z"
+      "updated_at": "2026-12-06T08:10:32Z"
     }
   },
   "study_types": [
@@ -24,9 +24,9 @@
         "pubmed_all": "(\"mixed meal\"[tiab] OR \"postprandial\"[tiab] OR \"meal tolerance\"[tiab] OR \"breakfast\"[tiab]) AND (\"glucose\"[tiab] OR \"insulin\"[tiab]) AND \"humans\"[MeSH Terms]"
       },
       "counts": {
-        "pmc_oa": 3316,
+        "pmc_oa": 3318,
         "pubmed_all": 17772,
-        "updated_at": "2026-12-05T10:01:11Z"
+        "updated_at": "2026-12-06T08:10:32Z"
       }
     },
     {
@@ -41,7 +41,7 @@
       "counts": {
         "pmc_oa": 2248,
         "pubmed_all": 13023,
-        "updated_at": "2026-12-05T10:01:11Z"
+        "updated_at": "2026-12-06T08:10:32Z"
       }
     },
     {
@@ -56,7 +56,7 @@
       "counts": {
         "pmc_oa": 535,
         "pubmed_all": 2817,
-        "updated_at": "2026-12-05T10:02:31Z"
+        "updated_at": "2026-12-06T08:10:32Z"
       }
     },
     {
@@ -69,9 +69,9 @@
         "pubmed_all": "(\"cycling\"[tiab] OR \"treadmill\"[tiab] OR \"ergometer\"[tiab] OR \"acute exercise\"[tiab] OR \"submaximal exercise\"[tiab]) AND (\"lactate\"[tiab] OR \"VO2\"[tiab] OR \"oxygen uptake\"[tiab] OR \"heart rate\"[tiab] OR \"glucose\"[tiab]) AND \"humans\"[MeSH Terms]"
       },
       "counts": {
-        "pmc_oa": 3080,
+        "pmc_oa": 3084,
         "pubmed_all": 22312,
-        "updated_at": "2026-12-05T10:01:11Z"
+        "updated_at": "2026-12-06T08:10:32Z"
       }
     },
     {
@@ -84,9 +84,9 @@
         "pubmed_all": "(\"fasting\"[tiab] OR \"starvation\"[tiab] OR \"time-restricted\"[tiab] OR \"refeeding\"[tiab]) AND (\"glucose\"[tiab] OR \"insulin\"[tiab] OR \"ketone\"[tiab] OR \"leptin\"[tiab] OR \"free fatty acid\"[tiab]) AND (\"24 h\"[tiab] OR \"36 h\"[tiab] OR \"48 h\"[tiab] OR \"72 h\"[tiab] OR \"prolonged\"[tiab] OR \"overnight\"[tiab] OR \"intermittent\"[tiab]) AND \"humans\"[MeSH Terms]"
       },
       "counts": {
-        "pmc_oa": 1146,
+        "pmc_oa": 1148,
         "pubmed_all": 5737,
-        "updated_at": "2026-12-05T10:02:31Z"
+        "updated_at": "2026-12-06T08:10:32Z"
       }
     },
     {
@@ -101,7 +101,7 @@
       "counts": {
         "pmc_oa": 734,
         "pubmed_all": 5708,
-        "updated_at": "2026-12-05T10:01:11Z"
+        "updated_at": "2026-12-06T08:10:32Z"
       }
     },
     {
@@ -116,7 +116,7 @@
       "counts": {
         "pmc_oa": 341,
         "pubmed_all": 6565,
-        "updated_at": "2026-12-05T10:02:31Z"
+        "updated_at": "2026-12-06T08:10:32Z"
       }
     },
     {
@@ -129,9 +129,9 @@
         "pubmed_all": "(\"GIP\"[tiab] OR \"GLP-1\"[tiab] OR \"glucagon-like peptide-1\"[tiab] OR \"incretin\"[tiab]) AND (\"meal\"[tiab] OR \"oral glucose\"[tiab] OR \"OGTT\"[tiab] OR \"postprandial\"[tiab]) AND \"humans\"[MeSH Terms]"
       },
       "counts": {
-        "pmc_oa": 700,
+        "pmc_oa": 701,
         "pubmed_all": 3923,
-        "updated_at": "2026-12-05T10:01:11Z"
+        "updated_at": "2026-12-06T08:10:32Z"
       }
     },
     {
@@ -146,7 +146,7 @@
       "counts": {
         "pmc_oa": 519,
         "pubmed_all": 2975,
-        "updated_at": "2026-12-05T10:01:11Z"
+        "updated_at": "2026-12-06T08:10:32Z"
       }
     },
     {
@@ -159,9 +159,9 @@
         "pubmed_all": "(\"respiratory rate\"[tiab] OR \"breathing frequency\"[tiab] OR \"blood pressure\"[tiab] OR \"heart rate variability\"[tiab]) AND (\"postprandial\"[tiab] OR \"head-up tilt\"[tiab] OR \"orthostatic\"[tiab] OR \"exercise\"[tiab] OR \"resting\"[tiab]) AND \"healthy\"[tiab] AND \"humans\"[MeSH Terms]"
       },
       "counts": {
-        "pmc_oa": 1748,
+        "pmc_oa": 1751,
         "pubmed_all": 7839,
-        "updated_at": "2026-12-05T10:01:11Z"
+        "updated_at": "2026-12-06T08:10:32Z"
       }
     }
   ]
