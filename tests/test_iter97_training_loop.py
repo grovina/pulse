@@ -248,10 +248,15 @@ def test_arm_rollout_drops_series_under_input_dropout(monkeypatch) -> None:
 
 # --- 1.5: the recipe is the configuration -----------------------------------------------
 
+# The v2 recipe (iters 121 and 122, the specs that trained). Mechanistic v2 (fd745de) replaced the iter 97
+# recipe's --huber-delta and --input-dropout pins with --evidence-huber and trained on the parser's defaults
+# for those two, so they are checked below as defaults instead of as pins.
 _LOAD_BEARING = {
-    "--coupling-prior-weight=0.03", "--input-dropout=0.3", "--huber-delta=1.0",
+    "--coupling-prior-weight=0.03", "--evidence-huber=3.0",
     "--carb-mass-balance-sample-patients=2", "--grad-clip=10.0", "--seed=42",
 }
+# Defaults the trained recipe relies on without pinning them: a change here changes the recipe.
+_RELIED_ON_DEFAULTS = {"input_dropout": 0.3, "huber_delta": 1.0}
 
 
 def test_spec_pins_every_load_bearing_flag_and_parses_without_divergence() -> None:
@@ -263,17 +268,19 @@ def test_spec_pins_every_load_bearing_flag_and_parses_without_divergence() -> No
     spec_only = parser.parse_args(spec_args + ["--spec", spec_path])
     same = parser.parse_args(spec_args + ["--spec", spec_path, "--gcs-bucket", "b", "--gcs-object", "o"])
     assert spec_config_divergence(spec_only, same) == []
+    for name, value in _RELIED_ON_DEFAULTS.items():
+        assert parser.get_default(name) == value, f"--{name.replace('_', '-')} default is not {value}: the recipe relies on it"
     forked = parser.parse_args(spec_args + ["--spec", spec_path, "--lr", "0.1"])
     div = spec_config_divergence(spec_only, forked)
     assert [d[0] for d in div] == ["lr"]
     cfg = resolved_train_config(spec_only)
     assert "gcs_bucket" not in cfg and cfg["grad_clip"] == 10.0 and cfg["seed"] == 42
     json.dumps(cfg, default=str)  # must be recordable in the checkpoint
-    # The iter-97 recipe's own numbers (review 4.1 / 4.9 / 4.12).
-    assert spec_only.teacher_tape_weight == 1.0 and spec_only.evidence_batch_size == 4
-    assert spec_only.phase2_lr_floor >= 1e-3
+    # The v2 recipe's own numbers (iters 121 and 122): no teacher tape, evidence batches of 16 and one
+    # literature phase. (The iter 97 recipe had the tape at 1.0, batches of 4 and a phase 3.)
+    assert spec_only.teacher_tape_weight == 0.0 and spec_only.evidence_batch_size == 16
     assert not any("aux-every" in a or "aux-cadence" in a for a in spec_args)
-    assert spec_only.phase3_epochs > 0 and spec_only.phase3_input_dropout > 0.3
+    assert spec_only.phase2_epochs == 0 and spec_only.phase3_epochs == 0
     assert spec_only.physiology_rules_weight > 0.0
     # Teacher roles the evidence step does not run stay at the unset default.
     assert spec_only.cold_distill_weight == 0.0
@@ -282,7 +289,8 @@ def test_spec_pins_every_load_bearing_flag_and_parses_without_divergence() -> No
     assert spec_only.insulin_sweep_weight == 0.0
     assert spec_only.meal_response_weight == 0.0
     assert spec_only.embedding_prior_weight == 0.0
-    assert spec_only.perturb_protocols and spec_only.trajectory_band_per_marker
+    # v2 trains with no protocol perturbation and no per-marker trajectory band (the iter 97 recipe had both)
+    assert not spec_only.perturb_protocols and not spec_only.trajectory_band_per_marker
     assert not any(
         any(s in a for s in ("landmark", "fasting-stability", "default-baseline", "postprandial-recovery"))
         for a in spec_args
