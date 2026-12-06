@@ -1,0 +1,261 @@
+{
+  "paper": "numao-2024",
+  "citation": {
+    "authors": "Numao S, Uchida R, Kurosaki T et al.",
+    "title": "Carbohydrate ingestion does not suppress increases in fatty acid-binding protein 4 concentrations post-acute aerobic exercise in healthy men: a randomized crossover study",
+    "journal": "BMC Sports Science, Medicine and Rehabilitation",
+    "year": 2024,
+    "doi": "10.1186/s13102-024-00852-2",
+    "pmid": "38438929",
+    "pmcid": "PMC10913278"
+  },
+  "population": {
+    "n": 13,
+    "sex": "male",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 21.0,
+      "max": 28.0
+    },
+    "bmi": {
+      "mean": 23.3,
+      "sd": 1.6,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 38.1,
+      "sd": 2.4,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Thirteen young healthy men with no exercise habits, no metabolic disease and no medication (Table 1, Results 'Participants characteristics'). Age is given as median 22.2 (range 21-28), so only the range is entered. VO2peak 38.1 ± 2.4 ml/kg/min from the incremental cycle test (Table 1). Body weight 66.7 ± 5.1 kg."
+  },
+  "protocols": [
+    {
+      "name": "ce_trial",
+      "description": "Carbohydrate-ingestion exercise trial. Minute 0 is the start of ingestion after the fasting sample. Maltodextrin jelly 0.8 g/kg at minute 0 (0.8 x 66.7 kg = 53.4 g), then 30 min supine rest. 40 min cycling at 40% VO2peak from minute 30 to 70, with 0.4 g/kg at minute 30 and 0.4 g/kg at minute 50 (0.4 x 66.7 kg = 26.7 g each). Activity level = (VO2 - 3.7)/31.7, with VO2 = 1050 mL/min / 66.7 kg = 15.7 mL/kg/min during exercise, giving 0.380.",
+      "duration_min": 71,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 53.36,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "food": "maltodextrin jelly"
+        },
+        {
+          "t_min": 30,
+          "carbs_g": 26.68,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "food": "maltodextrin jelly"
+        },
+        {
+          "t_min": 50,
+          "carbs_g": 26.68,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "food": "maltodextrin jelly"
+        }
+      ],
+      "prefast_hours": 12,
+      "activity": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 70,
+            "level": 0.38
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals",
+        "activity"
+      ]
+    },
+    {
+      "name": "fe_trial",
+      "description": "Fasted exercise trial. Same as the carbohydrate trial but fasted throughout. 40 min cycling at 40% VO2peak from minute 30 to 70. Activity level = (VO2 - 3.7)/31.7, with VO2 = 1039 mL/min / 66.7 kg = 15.6 mL/kg/min, giving 0.375.",
+      "duration_min": 71,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "activity": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 70,
+            "level": 0.375
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ce_exercise_ee",
+      "description": "Mean energy expenditure over the 40-min exercise, carbohydrate-ingestion trial",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ce_trial"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 70
+      },
+      "value": 5.32,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.46,
+        "n": 13
+      },
+      "location": {
+        "where": "Results, Exercise intensity and substrate oxidation",
+        "quote": "EE during exercise did not differ between the CE and FE trials (CE 5.32 ± 0.46 kcal/min, FE 5.21 ± 0.46 kcal/min"
+      }
+    },
+    {
+      "id": "fe_exercise_ee",
+      "description": "Mean energy expenditure over the 40-min exercise, fasted trial",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fe_trial"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 70
+      },
+      "value": 5.21,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.46,
+        "n": 13
+      },
+      "location": {
+        "where": "Results, Exercise intensity and substrate oxidation",
+        "quote": "EE during exercise did not differ between the CE and FE trials (CE 5.32 ± 0.46 kcal/min, FE 5.21 ± 0.46 kcal/min"
+      }
+    },
+    {
+      "id": "ce_exercise_rer",
+      "description": "Mean RER over the 40-min exercise, carbohydrate-ingestion trial",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ce_trial"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 70
+      },
+      "value": 0.9,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.05,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, row 'RER' CE, column 'Mean ± SD (40-min exercise)'",
+        "quote": "RER | CE | 0.90 ± 0.05"
+      }
+    },
+    {
+      "id": "fe_exercise_rer",
+      "description": "Mean RER over the 40-min exercise, fasted trial",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fe_trial"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 70
+      },
+      "value": 0.87,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.05,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, row 'RER' FE, column 'Mean ± SD (40-min exercise)'",
+        "quote": "RER | FE | 0.87 ± 0.05"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "adrenaline and noradrenaline time courses (Figure 3A, B)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "glycerol time course (Figure 3C)",
+      "missing": {
+        "kind": "marker",
+        "name": "glycerol"
+      }
+    },
+    {
+      "what": "FFA time course (Figure 3D)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "insulin and glucose time courses (Figure 4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "FABP4 concentrations and percent increases after exercise (Figure 5, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "fabp4"
+      }
+    },
+    {
+      "what": "carbohydrate and fat oxidation rates (g/min) during exercise (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "substrate_oxidation_rate"
+      }
+    },
+    {
+      "what": "correlations of changes in glycerol and FFA with changes in FABP4 (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_of_changes"
+      }
+    },
+    {
+      "what": "VO2 and %VO2peak during exercise (Table 2), which are the exercise input itself",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "paper": "leija-2024",
+  "citation": {
+    "authors": "Leija RG, Curl CC, Arevalo JA et al.",
+    "title": "Enteric and systemic postprandial lactate shuttle phases and dietary carbohydrate carbon flow in humans",
+    "journal": "Nature Metabolism",
+    "year": 2024,
+    "doi": "10.1038/s42255-024-00993-1",
+    "pmid": "38388706",
+    "pmcid": "PMC11052717"
+  },
+  "reported": [
+    {
+      "what": "Time courses of plasma insulin, glucagon, blood glucose and lactate (mean ± SD) after a 75 g OGTT in 15 healthy adults. The values are plotted in Fig. 1 only, not printed in the text or a table.",
+      "location": {
+        "where": "Methods, OGTT (sampling times of the Fig. 1 series)",
+        "quote": "arterialized blood and expired air were taken for determinations of isotopic enrichments (IEs) and glucoregulatory hormones at 5, 15, 30, 60, 90 and 120 min after the OGTT."
+      }
+    },
+    {
+      "what": "Glucose and lactate rate of appearance (tracer-derived) over the OGTT. These are plotted in Fig. 2 only. Total glucose Ra and lactate Ra are not series the model has.",
+      "location": {
+        "where": "Results, paragraph 5",
+        "quote": "Arterial glucose rate of appearance (Ra) was significantly higher than baseline from 15 min to 120 min post-glucose challenge (Fig. 2a; P < 0.05)."
+      }
+    },
+    {
+      "what": "The percentage of lactate disposal via oxidation rose after the glucose load. This is a lactate-oxidation fraction, which the model has no series for.",
+      "location": {
+        "where": "Results, paragraph 6",
+        "quote": "The percentage of lactate disposal via oxidation increased significantly from pre-OGTT (46 ± 8%) to post-glucose challenge (57 ± 8%, P < 0.05)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "figure_only"
+  },
+  "detail": "The only numbers for the model's markers (glucose, insulin, glucagon, lactate) are plotted in Fig. 1 and are not printed in the text or a table, so no quote can carry them. The text-printed numbers concern lactate oxidation fraction and lactate or glucose Ra, which the model has no series for."
+}

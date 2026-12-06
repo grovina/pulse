@@ -1,0 +1,364 @@
+{
+  "paper": "pappa-2024",
+  "citation": {
+    "authors": "Pappa E, Busygina K, Harada S et al.",
+    "title": "Association of GLP-1 secretion with parameters of glycemic control in women after gestational diabetes mellitus",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2024,
+    "doi": "10.1136/bmjdrc-2023-003706",
+    "pmid": "38199777",
+    "pmcid": "PMC10806896"
+  },
+  "population": {
+    "n": 196,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "196 premenopausal women 3-16 months after a singleton or twin pregnancy: 129 post-GDM (34% with disturbed glucose tolerance at baseline) and 67 controls after a normoglycemic pregnancy (94% NGT). No screening for health was reported, so status is unselected. Age is given per arm (Table 1, mean±SD). BMI is a median with IQR (post-GDM 23.6 (21.4-27.8), controls 22.1 (20.8-25.2)), so it is null."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_postgdm",
+      "description": "75 g OGTT after a 12 h overnight fast, post-GDM women (n=129); samples 0, 30, 60, 90, 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 35.5,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "ogtt_control",
+      "description": "75 g OGTT after a 12 h overnight fast, control women after a normoglycemic pregnancy (n=67); samples 0, 30, 60, 90, 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 35.4,
+          "sd": 4.2,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "postgdm_glucose_curve",
+      "description": "Plasma glucose during the OGTT, post-GDM women, mean±SEM. Values read off Figure 1A by eye; SEMs are estimated from the bars with allowance for reading error.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_postgdm"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 92.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 129
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 157.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 129
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 150.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 129
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 128.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 129
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 117.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 129
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A (read from the plot)",
+        "quote": "Time course of glucose, insulin, and GLP-1 during 75 g OGTT in post-GDM (n=129) versus non-GDM (n=67) at baseline visit."
+      }
+    },
+    {
+      "id": "control_glucose_curve",
+      "description": "Plasma glucose during the OGTT, control women, mean±SEM. Values read off Figure 1A by eye; SEMs are estimated from the bars with allowance for reading error.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 88.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 67
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 135.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 67
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 119.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 67
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 101.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 67
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 94.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 67
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A (read from the plot)",
+        "quote": "Time course of glucose, insulin, and GLP-1 during 75 g OGTT in post-GDM (n=129) versus non-GDM (n=67) at baseline visit."
+      }
+    },
+    {
+      "id": "postgdm_insulin_curve",
+      "description": "Serum insulin during the OGTT, post-GDM women, mean±SEM. Values read off Figure 1B by eye; SEMs are estimated from the bars with allowance for reading error.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_postgdm"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 8.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.0,
+            "n": 129
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 63.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 129
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 77.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 129
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 67.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 129
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 65.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 129
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B (read from the plot)",
+        "quote": "Time course of glucose, insulin, and GLP-1 during 75 g OGTT in post-GDM (n=129) versus non-GDM (n=67) at baseline visit."
+      }
+    },
+    {
+      "id": "control_insulin_curve",
+      "description": "Serum insulin during the OGTT, control women, mean±SEM. Values read off Figure 1B by eye; SEMs are estimated from the bars with allowance for reading error.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 6.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.0,
+            "n": 67
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 51.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 67
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 54.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 67
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 40.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 67
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 34.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 67
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B (read from the plot)",
+        "quote": "Time course of glucose, insulin, and GLP-1 during 75 g OGTT in post-GDM (n=129) versus non-GDM (n=67) at baseline visit."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Total GLP-1 time course and GLP-1 AUC (Figure 1C, 1D): absolute levels and areas that depend on the assay",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "GLP-1 at 120 min as median (IQR) in post-GDM and controls (Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Glucose AUC 0-120 min printed with an unlabelled ± value (Results)",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "AUC GLP-1/PG and GLP-1/insulin ratios (Figures 1E-F, 2) and the odds ratios from logistic regression (Tables 2, 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "glp1_to_glucose_ratio"
+      }
+    },
+    {
+      "what": "Incidence of abnormal glucose metabolism at 5-year follow-up, 19.0% (11 of 58)",
+      "missing": {
+        "kind": "operator",
+        "name": "incidence_proportion"
+      }
+    },
+    {
+      "what": "Strata by overweight/obesity (Figure 2): ratios only, in figures",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

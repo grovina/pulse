@@ -1,0 +1,232 @@
+{
+  "paper": "beitelshees-2024",
+  "citation": {
+    "authors": "Beitelshees AL, Streeten EA, Shahidzadeh Yazdi Z et al.",
+    "title": "Acute pharmacodynamic responses to sitagliptin: Drug-induced increase in early insulin secretion in oral glucose tolerance test",
+    "journal": "Clinical and Translational Science",
+    "year": 2024,
+    "doi": "10.1111/cts.13809",
+    "pmid": "38700326",
+    "pmcid": "PMC11067710"
+  },
+  "population": {
+    "n": 47,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "47 healthy Old Order Amish volunteers (27 males, 20 females) with complete OGTT data. Eligibility was age 18 or older and BMI 18 to 40 kg/m2, with no history of diabetes and HbA1c below 6.5%. Age and BMI are in Table S1, which is not in the packet, so they are left null. Only the control (no-drug) OGTT is entered."
+  },
+  "protocols": [
+    {
+      "name": "control_ogtt_male",
+      "description": "Control 75 g OGTT after a 10-12 h fast in males; samples at 0, 30, 60, 90, 120, 150 and 180 min",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "male"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "control_ogtt_female",
+      "description": "Control 75 g OGTT after a 10-12 h fast in females; samples at 0, 30, 60, 90, 120, 150 and 180 min",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "female"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_glucose_auc_male",
+      "description": "Trapezoidal total AUC of glucose over 0-180 min of the control OGTT, males (mg h/dL)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_ogtt_male"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "value": 399.0,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 12.0,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, row Glucose / Control, column AUC Males (n=27)",
+        "quote": "Glucose | Control | 399 ± 12 | 446 ± 16 | 0.02"
+      }
+    },
+    {
+      "id": "control_glucose_auc_female",
+      "description": "Trapezoidal total AUC of glucose over 0-180 min of the control OGTT, females (mg h/dL)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_ogtt_female"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "value": 446.0,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 16.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row Glucose / Control, column AUC Females (n=20)",
+        "quote": "Glucose | Control | 399 ± 12 | 446 ± 16 | 0.02"
+      }
+    },
+    {
+      "id": "control_insulin_auc_male",
+      "description": "Trapezoidal total AUC of insulin over 0-180 min of the control OGTT, males (uU h/mL)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_ogtt_male"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "value": 88.0,
+      "unit": "uU/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.0,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, row Insulin / Control, column AUC Males (n=27)",
+        "quote": "Insulin | Control | 88 ± 8 | 111 ± 9 | 0.06"
+      }
+    },
+    {
+      "id": "control_insulin_auc_female",
+      "description": "Trapezoidal total AUC of insulin over 0-180 min of the control OGTT, females (uU h/mL)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_ogtt_female"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "value": 111.0,
+      "unit": "uU/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 9.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row Insulin / Control, column AUC Females (n=20)",
+        "quote": "Insulin | Control | 88 ± 8 | 111 ± 9 | 0.06"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "the sitagliptin (100 mg, 2 h before the OGTT) arm: AUCs, T30:T60 ratios, glucose and insulin time courses (Table 1, Figures 1-3)",
+      "missing": {
+        "kind": "input",
+        "name": "sitagliptin"
+      }
+    },
+    {
+      "what": "intact GLP-1 AUC and levels (Figure 4a, d), a different assay form from total GLP-1",
+      "missing": {
+        "kind": "marker",
+        "name": "active_glp1"
+      }
+    },
+    {
+      "what": "total GIP time course and AUC (Figure 4b, e)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "placebo-arm glucagon at 0 min and T30/T0 and T60/T0 ratios, printed in the Results text and Figure 4c, f; the n of the glucagon assays is not stated",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "control T30:T60 ratios for glucose and insulin, a mean of per-person ratios, not a covered statistic (Figure 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "ratio_of_timepoints"
+      }
+    },
+    {
+      "what": "correlations between T30:T60 ratios and the GLP-1 or exenatide responses (Figures 2c, 5, 6)",
+      "missing": {
+        "kind": "input",
+        "name": "sitagliptin"
+      }
+    }
+  ]
+}

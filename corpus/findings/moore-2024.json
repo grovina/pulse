@@ -1,0 +1,183 @@
+{
+  "paper": "moore-2024",
+  "citation": {
+    "authors": "Moore JM, Salmons H, Vinoskey C, et al.",
+    "title": "One minute of stair climbing and descending reduces postprandial insulin and glucose with 3-min improving insulin resistance following a mixed meal in young adults: A Randomized Controlled Crossover Trial",
+    "journal": "Journal of Exercise Science and Fitness",
+    "year": 2024,
+    "doi": "10.1016/j.jesf.2024.03.004",
+    "pmid": "38572086",
+    "pmcid": "PMC10987319"
+  },
+  "population": {
+    "n": 31,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 23.7,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.8,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "31 apparently healthy young adults (39% male), low cardiovascular risk by PAR-Q/ACSM screening; no glucose tolerance test reported, so status is unselected (Table 1, mean (SD))."
+  },
+  "protocols": [
+    {
+      "name": "seated_mixed_meal",
+      "description": "Seated control visit: fasting baseline venous sample, then the 650 kcal mixed meal (53% carbohydrate, 33% fat, 14% protein) eaten within 15 min, then a sample 30 min after finishing, with no stair climbing. The baseline is modelled as a 30-min fasted run-in. Grams are derived from the printed energy and percentages: carbohydrate 650 x 0.53 / 4 = 86.1 g, fat 650 x 0.33 / 9 = 23.8 g, protein 650 x 0.14 / 4 = 22.8 g. The meal (cereal, milk, whole-wheat bread, jam, peanut butter, banana) is entered as a bolus at minute 30 and the 30-min sample is placed at minute 75, allowing the 15-min eating time. Meal timing in the arm is an approximation.",
+      "duration_min": 76,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 86.1,
+          "fat_g": 23.8,
+          "protein_g": 22.8,
+          "food": "cereal, milk, bread, jam, peanut butter, banana"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting blood glucose, all participants (baseline run-in before the meal)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_mixed_meal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.0,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting blood glucose (mg/dL)', column All",
+        "quote": "Fasting blood glucose (mg/dL) | 91 (11)"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting insulin, all participants (baseline run-in before the meal)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_mixed_meal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 14.0,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (uU/mL)', column All",
+        "quote": "Fasting insulin (uU/mL) | 14 (8)"
+      }
+    },
+    {
+      "id": "control_glucose_change_30min",
+      "description": "Seated control: change in glucose from baseline to 30 min after the mixed meal. Mean and SD read off Figure 1 (mean about +5 mg/dL, SD about 31 mg/dL; reading error about 1-2 mg/dL).",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "seated_mixed_meal"
+      ],
+      "window": {
+        "start_min": 75,
+        "end_min": 76
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 31.0,
+        "n": 31
+      },
+      "location": {
+        "where": "Figure 1, Control column (read from plot)",
+        "quote": "Change in glucose from 0 to 30 min. Each point on the graph is data from a single participant. Bars indicate mean and standard deviation."
+      }
+    },
+    {
+      "id": "control_insulin_change_30min",
+      "description": "Seated control: change in insulin from baseline to 30 min after the mixed meal. Mean and SD read off Figure 2 (mean about +6.3 uU/mL, SD about 3.5 uU/mL; reading error about 0.2).",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "seated_mixed_meal"
+      ],
+      "window": {
+        "start_min": 75,
+        "end_min": 76
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.3,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.5,
+        "n": 31
+      },
+      "location": {
+        "where": "Figure 2, Control column (read from plot)",
+        "quote": "Change in insulin from 0 to 30 minutes. Each point on the graph is data from a single participant. Bars indicate mean and standard deviation."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Stair climbing/descending bouts of 1, 3 and 10 min after the mixed meal (90-110 steps/min, Borg very light to light); no VO2 or watts printed, so no activity level can be given; all between-arm differences in glucose, insulin and ISI (Results)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Per-arm 30-min change in glucose and insulin means and SDs for the 1, 3 and 10 min SCD arms (Figures 1 and 2 only; they also depend on the SCD input)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Matsuda insulin sensitivity index, control 8.76 and changes by arm (Results, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "matsuda_isi"
+      }
+    }
+  ]
+}

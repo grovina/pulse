@@ -1,0 +1,186 @@
+{
+  "paper": "warner-2023",
+  "citation": {
+    "authors": "Warner SO, Dai Y, Sheanon N et al.",
+    "title": "Short-term fasting lowers glucagon levels under euglycemic and hypoglycemic conditions in healthy humans",
+    "journal": "JCI Insight",
+    "year": 2023,
+    "doi": "10.1172/jci.insight.169789",
+    "pmid": "37166980",
+    "pmcid": "PMC10371233"
+  },
+  "population": {
+    "n": 12,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 27.0,
+      "sd": 6.93,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.8,
+      "sd": 2.42,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twelve healthy participants (8 F/4 M), fasting glucose below 110 mg/dL at screening, non-smokers, no medication affecting glucose metabolism, aged 21 to 40 and BMI below 28 by enrolment criteria. Age 27 +/- 2 years and BMI 22.8 +/- 0.7 kg/m2 are printed as mean +/- SE, and I computed the SDs as SE x sqrt(12)."
+  },
+  "protocols": [
+    {
+      "name": "prebreakfast_fasted",
+      "description": "Baseline blood sample before breakfast (FAST visit) at the start of the 0730 breakfast period, after an evening meal at the CRC and an overnight fast (water only) until about 0630. The fast length is taken as about 14 h (about 1730 to 0730 the next morning) and is assumed.",
+      "duration_min": 30,
+      "start_hour": 7.5,
+      "meals": [],
+      "prefast_hours": 14,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "prebreakfast_glucagon_fast",
+      "description": "Prebreakfast plasma glucagon, FAST visit (before any fasted-versus-fed difference arises)",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "prebreakfast_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 101.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Prebreakfast period",
+        "quote": "Prebreakfast levels of glucagon (101 ± 7 and 105 ± 5 pg/mL in FAST and FED, respectively)"
+      }
+    },
+    {
+      "id": "prebreakfast_epinephrine_fast",
+      "description": "Prebreakfast plasma epinephrine, FAST visit",
+      "marker": "epinephrine",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "prebreakfast_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 36.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Prebreakfast period",
+        "quote": "epinephrine (36 ± 7 and 26 ± 3 pg/mL, respectively)"
+      }
+    },
+    {
+      "id": "prebreakfast_cortisol_fast",
+      "description": "Prebreakfast plasma cortisol, FAST visit",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "prebreakfast_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 33.0,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Prebreakfast period",
+        "quote": "cortisol (33 ± 3 and 31 ± 4 μg/dL, respectively)"
+      }
+    },
+    {
+      "id": "prebreakfast_nefa_fast",
+      "description": "Prebreakfast plasma non-esterified fatty acids, FAST visit",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "prebreakfast_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 150.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 41.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Prebreakfast period",
+        "quote": "nonesterified fatty acids (NEFAs) (150 ± 41 and 158 ± 44 μmol/L)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "FED breakfast and lunch (761 and 769 kcal, 60/20/20 % of energy: derivable grams) followed by the hyperinsulinemic-hypoglycemic clamp at plasma insulin about 250 (120 mU/m2/min, n=9) or about 100 uU/mL (60 mU/m2/min, n=3) and glucose near 55 mg/dL: the plasma levels are printed, so the arm is expressible and was not entered by this reader (Methods, Breakfast and lunch periods; Hypoglycemic experimental period)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Peak glucagon (Figure 2B), glucagon curve (Figure 2A), EGP, glucose Rd, exogenous glucose infusion rate and insulin/NEFA/glucose curves (Figures 1A-F) during the clamp; values are in plots only, readable approximately",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Plasma glucose, insulin and liver glycogen over the breakfast and lunch periods (Table 1), amino acids and urea (Table 2), catecholamine, cortisol and GH responses to hypoglycemia (Table 3); table contents are not in the supplied text",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Prebreakfast norepinephrine and growth hormone (Results, Prebreakfast period)",
+      "missing": {
+        "kind": "marker",
+        "name": "norepinephrine"
+      }
+    },
+    {
+      "what": "Correlation of peak glucagon with average EGP in the final hour of hypoglycemia (r = 0.54, Results, Hypoglycemic experimental period); peak is not a window mean",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_of_peak"
+      }
+    },
+    {
+      "what": "Liver glycogen by 13C MRS (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "liver_glycogen_mrs"
+      }
+    }
+  ]
+}

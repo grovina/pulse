@@ -1,0 +1,131 @@
+{
+  "paper": "cook-2024",
+  "citation": {
+    "authors": "Cook JR, Bedeir N, Sone ZD et al.",
+    "title": "Single Dose of Phosphatidylinositol 3-Kinase Inhibitor Alpelisib Induces Insulin Resistance in Healthy Adults: A Randomized Feasibility Study",
+    "journal": "Diabetes",
+    "year": 2024,
+    "doi": "10.2337/db24-0402",
+    "pmid": "39264822",
+    "pmcid": "PMC11579404"
+  },
+  "population": {
+    "n": 6,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.0,
+      "sd": 6.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.8,
+      "sd": 0.7,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "The six placebo-arm participants (4 male, 2 female; Table 1). Healthy adults aged 18-65 with BMI 18.0-26.9, healthy by history, examination, ECG and blood tests, with fasting glucose <100 mg/dL and HbA1c <5.7%. The placebo arm only is entered; the alpelisib arm (n=5) is left out."
+  },
+  "protocols": [
+    {
+      "name": "placebo_fasted_morning",
+      "description": "Fasting sample at 09:00 after placebo capsule at 23:00 the night before. The previous day's diet was BOOST Plus only, at 08:00, 13:00 and 18:00, so the fast before 09:00 is 15 h (18:00 to 09:00). Short run-in window for the single fasting sample.",
+      "duration_min": 30,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 15,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_fasting_glucose",
+      "description": "Fasting plasma glucose, placebo arm, 09:00 after overnight fast",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.0,
+        "n": 6
+      },
+      "location": {
+        "where": "Results, Fasting Metabolic Markers",
+        "quote": "plasma glucose 84 ± 5 mg/dL after placebo vs. 93 ± 11 mg/dL after alpelisib"
+      }
+    },
+    {
+      "id": "placebo_fasting_insulin",
+      "description": "Fasting serum insulin, placebo arm, 09:00 after overnight fast",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.0,
+        "n": 6
+      },
+      "location": {
+        "where": "Results, Fasting Metabolic Markers",
+        "quote": "serum insulin levels were significantly higher with alpelisib than with placebo (23 ± 12 vs. 5 ± 3 μU/mL, respectively"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "the whole alpelisib arm (300 mg single dose at 23:00): fasting and OGTT glucose, insulin, C-peptide, HOMA-IR, Matsuda index (Results, Figures 2 and 3)",
+      "missing": {
+        "kind": "input",
+        "name": "alpelisib_pi3k_inhibitor"
+      }
+    },
+    {
+      "what": "C-peptide fasting and OGTT values, both arms (Results, Fig. 2C, Fig. 3E-F)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "placebo 75 g OGTT incremental insulin AUC, printed 7 ± 2 mU/mL × min in Results but 5 ± 2 in the abstract; unit mU/mL is not in the accepted list",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "OGTT glucose AUC printed as 7 ± 2 g/dL × min for placebo (Results, OGTT)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "OGTT glucose, insulin and C-peptide time courses at 0-180 min (Figure 3A, C, E)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

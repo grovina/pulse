@@ -1,0 +1,385 @@
+{
+  "paper": "rogers-2024",
+  "citation": {
+    "authors": "Rogers LM, Belfield AE, Korzepa M et al.",
+    "title": "Postprandial plasma aminoacidemia and indices of appetite regulation following pea-rice blend, pea isolate and whey protein ingestion in healthy young adults",
+    "journal": "The British Journal of Nutrition",
+    "year": 2024,
+    "doi": "10.1017/s0007114524001958",
+    "pmid": "39387207",
+    "pmcid": "PMC11557286"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.8,
+      "sd": 2.5,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Four male and six female healthy young adults (Table 1, mean ± sd, n 10); enrolment criteria were age 18 to 40 years and BMI 18.5 to 29.9. Mean body mass 68.0 kg."
+  },
+  "protocols": [
+    {
+      "name": "whey_drink",
+      "description": "0.3 g/kg whey protein concentrate in 400 ml water after an overnight fast of 11 h 42 min. 0.3 x 68.0 kg = 20.4 g protein, from 24.9 g of supplement material. Carbohydrate 4.00 g/100 g x 24.9 g = 1.0 g and fat 7.50 g/100 g x 24.9 g = 1.87 g (Table 2). Samples to 240 min.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 1.0,
+          "fat_g": 1.87,
+          "protein_g": 20.4,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein concentrate drink"
+        }
+      ],
+      "prefast_hours": 11.7,
+      "assumed": [
+        "start_hour",
+        "meals"
+      ]
+    },
+    {
+      "name": "pea_drink",
+      "description": "0.3 g/kg pea protein isolate in 400 ml water after an overnight fast of 11 h 42 min. 20.4 g protein from 25.5 g of supplement material. Carbohydrate 0.70 g/100 g x 25.5 g = 0.18 g, fat 6.60 g/100 g x 25.5 g = 1.68 g, fibre 3.20 g/100 g x 25.5 g = 0.82 g (Table 2).",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.18,
+          "fat_g": 1.68,
+          "protein_g": 20.4,
+          "fibre_g": 0.82,
+          "protein_source": "plant",
+          "form": "liquid",
+          "food": "pea protein isolate drink"
+        }
+      ],
+      "prefast_hours": 11.7,
+      "assumed": [
+        "start_hour",
+        "meals"
+      ]
+    },
+    {
+      "name": "blend_drink",
+      "description": "0.3 g/kg pea-rice protein blend in 400 ml water after an overnight fast of 11 h 42 min. 20.4 g protein from 25.7 g of supplement material. Carbohydrate 1.40 g/100 g x 25.7 g = 0.36 g, fat 7.10 g/100 g x 25.7 g = 1.82 g, fibre 1.20 g/100 g x 25.7 g = 0.31 g (Table 2).",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.36,
+          "fat_g": 1.82,
+          "protein_g": 20.4,
+          "fibre_g": 0.31,
+          "protein_source": "plant",
+          "form": "liquid",
+          "food": "pea-rice protein blend drink"
+        }
+      ],
+      "prefast_hours": 11.7,
+      "assumed": [
+        "start_hour",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "whey_insulin_curve",
+      "description": "Plasma insulin after whey protein, read off Figure 4b (mean with 95% CI error bars, approximate readings)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "whey_drink"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 23.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 16.0,
+            "high": 31.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 131.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 105.0,
+            "high": 158.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 63.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 45.0,
+            "high": 86.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 31.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 20.0,
+            "high": 44.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 21.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 16.0,
+            "high": 26.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 16.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 12.0,
+            "high": 20.0,
+            "level": 95,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4b, WHEY (read from plot)",
+        "quote": "Postprandial plasma glucose (a) and insulin (b) concentrations following ingestion of a pea-rice protein blend (BLEND), pea protein (PEA) and whey protein (WHEY) in healthy young adults. n 10. Data presented as mean ± 95 % confidence intervals."
+      }
+    },
+    {
+      "id": "pea_insulin_curve",
+      "description": "Plasma insulin after pea protein, read off Figure 4b (mean with 95% CI error bars, approximate readings)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "pea_drink"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 25.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 17.0,
+            "high": 32.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 108.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 62.0,
+            "high": 150.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 65.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 50.0,
+            "high": 86.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 35.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 25.0,
+            "high": 45.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 26.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 19.0,
+            "high": 33.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 18.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 13.0,
+            "high": 23.0,
+            "level": 95,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4b, PEA (read from plot)",
+        "quote": "Postprandial plasma glucose (a) and insulin (b) concentrations following ingestion of a pea-rice protein blend (BLEND), pea protein (PEA) and whey protein (WHEY) in healthy young adults. n 10. Data presented as mean ± 95 % confidence intervals."
+      }
+    },
+    {
+      "id": "blend_insulin_curve",
+      "description": "Plasma insulin after pea-rice blend, read off Figure 4b (mean with 95% CI error bars, approximate readings)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "blend_drink"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 22.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 15.0,
+            "high": 29.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 115.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 95.0,
+            "high": 140.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 57.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 44.0,
+            "high": 72.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 27.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 20.0,
+            "high": 35.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 21.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 16.0,
+            "high": 26.0,
+            "level": 95,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 16.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 12.0,
+            "high": 20.0,
+            "level": 95,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4b, BLEND (read from plot)",
+        "quote": "Postprandial plasma glucose (a) and insulin (b) concentrations following ingestion of a pea-rice protein blend (BLEND), pea protein (PEA) and whey protein (WHEY) in healthy young adults. n 10. Data presented as mean ± 95 % confidence intervals."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "plasma total, essential, non-essential amino acids, leucine, methionine and lysine: time courses, peaks and iAUC (Figures 2 and 3, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "plasma glucose curves (Figure 4a, no numbers in text)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "total ghrelin levels (Figure 5c)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "total GLP-1 and PYY curves (Figure 5a, b)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "appetite composite score and ad libitum energy intake (Figure 5d, e; text gives only P values)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

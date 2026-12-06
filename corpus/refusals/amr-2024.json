@@ -1,0 +1,33 @@
+{
+  "paper": "amr-2024",
+  "citation": {
+    "authors": "Amr AM, Anderson GH, Vien S et al.",
+    "title": "Potatoes Compared with Rice in Meals with either Animal or Plant Protein Reduce Postprandial Glycemia and Increase Satiety in Healthy Adults: A Randomized Crossover Study",
+    "journal": "The Journal of Nutrition",
+    "year": 2024,
+    "doi": "10.1016/j.tjnut.2024.08.017",
+    "pmid": "39182847",
+    "pmcid": "PMC11522892"
+  },
+  "reported": [
+    {
+      "what": "Mean blood glucose over 30-120 min after ad libitum meals of baked French fries, instant mashed potatoes or rice, pooled over the animal and plant protein arms. The grams of carbohydrate, fat and protein eaten in each arm are not printed.",
+      "location": {
+        "where": "Results, BG; Table 8, row 'Blood glucose means 30–120 min (mmol/L)'",
+        "quote": "Post-treatment BG was higher after meals with BFF (7.19 ± 0.15 mmol/L) compared with meals with IMP (6.76 ± 0.15 mmol/L) (P < 0.0001) and rice (6.92 ± 0.15 mmol/L)"
+      }
+    },
+    {
+      "what": "Plasma insulin means and changes after the same meals, in a subset of 12 people, pooled over protein source",
+      "location": {
+        "where": "Results, Plasma insulin; Table 9, row 'Plasma insulin means 30–120 min'",
+        "quote": "Postmeal plasma insulin was the highest after meals with BFF (82.16 ± 8.58 μIU/mL) and IMP (77.75 ± 8.60 μIU/mL) compared with meals with rice (56.44 ± 8.59 μIU/mL)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The carbohydrate side was eaten ad libitum, so each arm's meal grams are not printed. The paper gives intake only in kcal, and its glucose and insulin values are pooled across the beef and vegetable-ball arms, which differ in protein and carbohydrate. Writing the meal would need derivations beyond the allowed arithmetic and assumptions about the pooled protein source."
+}

@@ -1,0 +1,33 @@
+{
+  "paper": "ekberg-2024",
+  "citation": {
+    "authors": "Ekberg NR, Catrina SB, Spégel P",
+    "title": "A protein-rich meal provides beneficial glycemic and hormonal responses as compared to meals enriched in carbohydrate, fat or fiber, in individuals with or without type-2 diabetes",
+    "journal": "Frontiers in Nutrition",
+    "year": 2024,
+    "doi": "10.3389/fnut.2024.1395745",
+    "pmid": "39027659",
+    "pmcid": "PMC11257041"
+  },
+  "reported": [
+    {
+      "what": "Fasting plasma glucose in non-diabetic subjects, 5.00 ± 0.39 mM. The baseline samples (-30 and -5 min) were drawn about 4 h after a self-chosen, unrecorded breakfast, so they are not a defined fasted state. The paper gives the breakfast only as a range of about 420–220 kcal with percentages of energy.",
+      "location": {
+        "where": "Results, Postprandial glucose, paragraph 1",
+        "quote": "ND individuals (5.00 ± 0.39 mM)"
+      }
+    },
+    {
+      "what": "The four 600 kcal test meals (Table 2) have energy percentages that sum to more than 100% (for example carbohydrate 52, protein 30.4 and fat 28.6 E% in the high-carbohydrate meal). Protein and fat grams therefore cannot be derived reliably. The glucose, insulin and glucagon time courses, the iAUCs and the incremental peaks appear only in figures or as p-values, with no numeric means printed.",
+      "location": {
+        "where": "Table 2 and Results",
+        "quote": "Protein (E%) | 30.4 | 36.7 | 26.9 | 58.1"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The meal protein and fat grams cannot be derived because the printed energy percentages are inconsistent. The pre-meal state follows an unrecorded self-chosen breakfast, so no defined fasted baseline exists. The postprandial values are only in figures or p-values. The T2D group also cannot be entered as healthy."
+}

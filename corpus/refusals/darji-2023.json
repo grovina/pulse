@@ -1,0 +1,39 @@
+{
+  "paper": "darji-2023",
+  "citation": {
+    "authors": "Darji M, Pannain S, Sam S et al.",
+    "title": "THU611 Circadian Misalignment Of Melatonin Secretion In Adrenal Insufficiency (AI)",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2023,
+    "doi": "10.1210/jendso/bvad114.141",
+    "pmcid": "PMC10555021"
+  },
+  "reported": [
+    {
+      "what": "Plasma cortisol was sampled over 24 h every 30-60 minutes; the cortisol profile amplitude was wider in adrenal insufficiency patients than in matched controls, with a higher morning peak and a lower, extended nocturnal nadir. No values are printed.",
+      "location": {
+        "where": "Abstract, Methods",
+        "quote": "Plasma cortisol, melatonin, and leptin were measured over a 24-h period every 30-60 minutes"
+      }
+    },
+    {
+      "what": "24-h melatonin profile: a daytime melatonin peak in 9 of 15 AI patients, and a nocturnal rise advanced by 1-2 hours. No melatonin concentrations or timings with uncertainty are printed.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "A daytime phase of elevated melatonin levels, culminating prior to lights off while the patients were awake, was detected in 9 of the 15 AI patients."
+      }
+    },
+    {
+      "what": "24-h leptin profile described as similar in the two groups. No values are printed.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "The 24-h leptin profile was similar in the two groups."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The record is an abstract that describes the cortisol, melatonin and leptin profiles qualitatively and prints no marker values with uncertainty. The patient group has adrenal insufficiency on glucocorticoid replacement, and the model has no series for melatonin."
+}

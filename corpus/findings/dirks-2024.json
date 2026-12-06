@@ -1,0 +1,194 @@
+{
+  "paper": "dirks-2024",
+  "citation": {
+    "authors": "Dirks ML, Jameson TSO, Andrews RC, et al.",
+    "title": "The impact of forearm immobilization and acipimox administration on muscle amino acid metabolism and insulin sensitivity in healthy, young volunteers",
+    "journal": "American Journal of Physiology - Endocrinology and Metabolism",
+    "year": 2024,
+    "doi": "10.1152/ajpendo.00345.2023",
+    "pmid": "38231001",
+    "pmcid": "PMC11193527"
+  },
+  "population": {
+    "n": 18,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 21.5,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.25,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eighteen healthy young men and women (9 PLA, 9 ACI; 9 males, 9 females), screened medically; BMI 18.5-30 and age 18-40 were enrolment criteria. Table 1 gives age 23 ± 2 (PLA) and 20 ± 1 (ACI) years, and BMI 23.9 ± 0.7 and 22.6 ± 0.9 kg/m2 (means ± SE). The top-level means are the plain average of the two groups, and I computed them. SDs are not entered. The findings used are the pre-immobilization fasting values, taken before any treatment."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting sample on the baseline (pre-immobilization) test day. Fast from 22:00; arrival 08:00 and tracer infusion started at t = -150 min, so the fasting samples at t = -30 to 0 min fall about 10:00-10:30, roughly 12 h after the last meal. The clock hour and fast length are therefore my derivation.",
+      "duration_min": 30,
+      "start_hour": 10.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "pre_fasting_insulin_pla",
+      "description": "Fasting serum insulin on the pre-immobilization day, placebo-assigned group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.8,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Whole Body Insulin Sensitivity",
+        "quote": "values being 11.0 ± 0.8 and 9.4 ± 1.0 mU·L−1 in PLA and 10.6 ± 1.0 and 11.0 ± 1.2 mU·L−1 in ACI on the pre- and postimmobilization test days"
+      }
+    },
+    {
+      "id": "pre_fasting_insulin_aci",
+      "description": "Fasting serum insulin on the pre-immobilization day, acipimox-assigned group (before any treatment)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 10.6,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Whole Body Insulin Sensitivity",
+        "quote": "values being 11.0 ± 0.8 and 9.4 ± 1.0 mU·L−1 in PLA and 10.6 ± 1.0 and 11.0 ± 1.2 mU·L−1 in ACI on the pre- and postimmobilization test days"
+      }
+    },
+    {
+      "id": "pre_fasting_nefa_pla",
+      "description": "Fasting arterialized serum NEFA on the pre-immobilization day, placebo-assigned group (n = 8 per Figure 1 caption and panel G)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.56,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.06,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Nonesterified Fatty Acids",
+        "quote": "(from 0.56 ± 0.06 to 0.58 ± 0.07 mmol·L−1; P = 0.591)"
+      }
+    },
+    {
+      "id": "pre_fasting_nefa_aci",
+      "description": "Fasting arterialized serum NEFA on the pre-immobilization day, acipimox-assigned group (before any treatment)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.63,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Nonesterified Fatty Acids",
+        "quote": "(from 0.63 ± 0.08 to 1.28 ± 0.12 mmol·L−1; P < 0.05)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "pre-immobilization fasting whole blood glucose (YSI analyser) in both groups, 4.51 and 4.42 mmol/L (Results, Whole Body Insulin Sensitivity); whole blood is not the plasma glucose the model carries, and it conflicts with an admitted plasma value",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "post-immobilization fasting glucose, insulin and NEFA (forearm cast plus acipimox or placebo for 2 days)",
+      "missing": {
+        "kind": "input",
+        "name": "limb_immobilization"
+      }
+    },
+    {
+      "what": "acipimox 250 mg four times daily and its rebound effect on NEFA",
+      "missing": {
+        "kind": "input",
+        "name": "acipimox"
+      }
+    },
+    {
+      "what": "hyperinsulinemic-hyperaminoacidemic-euglycemic clamp with Primene amino acid co-infusion: insulin 160 and 145 mU/L, NEFA suppression, amino acid levels (Results; Figures 1, 2, 4)",
+      "missing": {
+        "kind": "input",
+        "name": "amino_acid_infusion"
+      }
+    },
+    {
+      "what": "forearm glucose uptake, forearm NEFA balance, brachial artery blood flow (Figures 1 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "forearm_glucose_uptake"
+      }
+    },
+    {
+      "what": "plasma leucine and phenylalanine concentrations, forearm net balance, Rd, Ra, leucine oxidation (Figures 4 and 5, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acid_kinetics"
+      }
+    },
+    {
+      "what": "glucose disposal rate in the final 30 min of the clamp (Figure 2B)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

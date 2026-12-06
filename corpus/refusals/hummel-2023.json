@@ -1,0 +1,33 @@
+{
+  "paper": "hummel-2023",
+  "citation": {
+    "authors": "Hummel J, Benkendorff C, Fritsche L, et al.",
+    "title": "Brain insulin action on peripheral insulin sensitivity in women depends on menstrual cycle phase",
+    "journal": "Nature Metabolism",
+    "year": 2023,
+    "doi": "10.1038/s42255-023-00869-w",
+    "pmid": "37735274",
+    "pmcid": "PMC10513929"
+  },
+  "reported": [
+    {
+      "what": "Glucose infusion rate during hyperinsulinemic-euglycemic clamps after intranasal insulin (160 U) versus placebo spray plus i.v. insulin bolus, in the follicular and luteal phases. Only time x spray interaction statistics are printed, and the curves are in Figure 2 alone.",
+      "location": {
+        "where": "Methods, Hyperinsulinemic-euglycemic clamp",
+        "quote": "On one day, participants received 160 U of human insulin (eight puffs in each nostril over 4 min; insulin Actrapid, Novo Nordisk), and vehicle was administered as placebo on the other day."
+      }
+    },
+    {
+      "what": "Hypothalamic cerebral blood flow change 30 min after nasal insulin, in the follicular and luteal phases (fMRI study, N = 15). The values are shown only in Figure 3b.",
+      "location": {
+        "where": "Results, Functional magnetic resonance imaging study",
+        "quote": "Insulin administration significantly decreased hypothalamic CBF only in the follicular phase from before administration to 30 min after nasal spray application (t14 = −2.57, P = 0.02)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "intranasal_insulin"
+  },
+  "detail": "The paper's central manipulation is a nasal insulin spray acting on the brain, which the protocol inputs cannot express. The glucose infusion rate effects are also given only as figure curves and mixed-model statistics, and hypothalamic blood flow is not a model marker."
+}

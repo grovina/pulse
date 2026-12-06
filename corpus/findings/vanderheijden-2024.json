@@ -1,0 +1,306 @@
+{
+  "paper": "vanderheijden-2024",
+  "citation": {
+    "authors": "van der Heijden I, West S, Monteyne AJ, et al.",
+    "title": "Ingestion of a variety of non-animal-derived dietary protein sources results in diverse postprandial plasma amino acid responses which differ between young and older adults",
+    "journal": "The British Journal of Nutrition",
+    "year": 2024,
+    "doi": "10.1017/s0007114524000163",
+    "pmid": "38220222",
+    "pmcid": "PMC11043913"
+  },
+  "population": {
+    "n": 22,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "12 healthy young (6 m/6 f) and 10 healthy older (5 m/5 f) adults, deemed healthy by medical questionnaire and blood pressure (older also by fasting blood). Group-specific age and BMI are given in the protocol overrides: young age 22 +/- 1 and BMI 22.1 +/- 0.7, older age 69 +/- 2 and BMI 24.1 +/- 0.7 (means +/- SEM; SDs computed by me as SEM x sqrt(n)). Beverage entered at t=20 min after the 20-min arterialisation rest; start hour 8.0 follows the stated 08.00 arrival; prefast_hours=12 is a lower bound (> 12 h) and so is listed as assumed."
+  },
+  "protocols": [
+    {
+      "name": "milk_young",
+      "description": "Young adults: 575 ml beverage with 30 g milk protein (Table 3: 47.8 g carbohydrate, 16.1 g fat) drunk at t=20 min after a 20 min arterialisation rest, then 5 h of sampling; serum insulin peak over the postprandial samples",
+      "duration_min": 321,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 20,
+          "carbs_g": 47.8,
+          "fat_g": 16.1,
+          "protein_g": 30.0,
+          "protein_source": "dairy",
+          "form": "liquid",
+          "food": "milk powder in skimmed milk"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 22.0,
+          "sd": 3.46,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.1,
+          "sd": 2.42,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "chlorella_young",
+      "description": "Young adults: 575 ml beverage with 30 g chlorella protein (Table 3: 8.1 g carbohydrate, 3.5 g fat, 3.9 g fibre) drunk at t=20 min, then 5 h of sampling",
+      "duration_min": 321,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 20,
+          "carbs_g": 8.1,
+          "fat_g": 3.5,
+          "protein_g": 30.0,
+          "fibre_g": 3.9,
+          "protein_source": "other",
+          "form": "liquid",
+          "food": "chlorella powder in water"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 22.0,
+          "sd": 3.46,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.1,
+          "sd": 2.42,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "milk_older",
+      "description": "Older adults: 575 ml beverage with 30 g milk protein (Table 3: 47.8 g carbohydrate, 16.1 g fat) drunk at t=20 min, then 5 h of sampling",
+      "duration_min": 321,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 20,
+          "carbs_g": 47.8,
+          "fat_g": 16.1,
+          "protein_g": 30.0,
+          "protein_source": "dairy",
+          "form": "liquid",
+          "food": "milk powder in skimmed milk"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 69.0,
+          "sd": 6.32,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.1,
+          "sd": 2.21,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "chlorella_older",
+      "description": "Older adults: 575 ml beverage with 30 g chlorella protein (Table 3: 8.1 g carbohydrate, 3.5 g fat, 3.9 g fibre) drunk at t=20 min, then 5 h of sampling",
+      "duration_min": 321,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 20,
+          "carbs_g": 8.1,
+          "fat_g": 3.5,
+          "protein_g": 30.0,
+          "fibre_g": 3.9,
+          "protein_source": "other",
+          "form": "liquid",
+          "food": "chlorella powder in water"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 69.0,
+          "sd": 6.32,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.1,
+          "sd": 2.21,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "insulin_cmax_milk_young",
+      "description": "Peak serum insulin after 30 g milk protein beverage, young adults (mean of individual peaks, mean +/- SEM)",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "milk_young"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 321
+      },
+      "value": 53.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Blood glucose and serum insulin concentrations, paragraph 2",
+        "quote": "young (MILK, 53 ± 5; CHLO, 31 ± 4 mU·l−1)"
+      }
+    },
+    {
+      "id": "insulin_cmax_chlorella_young",
+      "description": "Peak serum insulin after 30 g chlorella protein beverage, young adults (mean +/- SEM)",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "chlorella_young"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 321
+      },
+      "value": 31.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Blood glucose and serum insulin concentrations, paragraph 2",
+        "quote": "young (MILK, 53 ± 5; CHLO, 31 ± 4 mU·l−1)"
+      }
+    },
+    {
+      "id": "insulin_cmax_milk_older",
+      "description": "Peak serum insulin after 30 g milk protein beverage, older adults (mean +/- SEM)",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "milk_older"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 321
+      },
+      "value": 72.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Blood glucose and serum insulin concentrations, paragraph 2",
+        "quote": "older participants (MILK, 72 ± 10; CHLO, 35 ± 4 mU·l−1)"
+      }
+    },
+    {
+      "id": "insulin_cmax_chlorella_older",
+      "description": "Peak serum insulin after 30 g chlorella protein beverage, older adults (mean +/- SEM)",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "chlorella_older"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 321
+      },
+      "value": 35.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Blood glucose and serum insulin concentrations, paragraph 2",
+        "quote": "older participants (MILK, 72 ± 10; CHLO, 35 ± 4 mU·l−1)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "plasma total, essential amino acid and leucine concentrations, Cmax, Tmax and iAUC for all six proteins (Results, Figs 2, 4, 5, Supplementary Tables)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "serum insulin curves and iAUC for all six protein sources and both age groups (Fig. 6)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "insulin Cmax for mycoprotein, pea, lupin and spirulina arms (only milk and chlorella printed in the text)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "blood glucose responses (Cmax, iAUC, curves) per protein source (Supplementary Fig. 2, Supplementary Tables)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "mycoprotein, pea, lupin and spirulina beverages (Table 3) differ in fibre, source and matrix; not entered as arms because no insulin number is printed in the text",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "appetite visual analogue scale and palatability scores (Supplementary Tables 6 and 7)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    }
+  ]
+}

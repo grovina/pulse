@@ -1,0 +1,308 @@
+{
+  "paper": "pedersen-2024",
+  "citation": {
+    "authors": "Pedersen MGB, Rittig N, Bangshaab M et al.",
+    "title": "Effects of exogenous lactate on lipid, protein, and glucose metabolism—a randomized crossover trial in healthy males",
+    "journal": "American Journal of Physiology - Endocrinology and Metabolism",
+    "year": 2024,
+    "doi": "10.1152/ajpendo.00301.2023",
+    "pmid": "38324259",
+    "pmcid": "PMC11193511"
+  },
+  "population": {
+    "n": 8,
+    "sex": "male",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 23.0,
+      "max": 29.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 20.6,
+      "max": 26.7
+    },
+    "status": "healthy",
+    "description": "Eight healthy lean white men (Table 1: age median 26, range 23-29 yr; BMI median 23.0, range 20.6-26.7 kg/m2; weight median 79 kg). Screened by blood tests including HbA1c and C-peptide. Only the sodium-matched NaCl control (CTR) day is entered; the sodium-lactate day is left out."
+  },
+  "protocols": [
+    {
+      "name": "ctr_postabsorptive_then_clamp",
+      "description": "CTR day: 10 h overnight fast, 180 min postabsorptive period (0-180 min) with sodium-matched NaCl infusion (treated as inert), then a 180 min hyperinsulinemic-euglycemic clamp (180-360 min). Clamp inputs are the CTR plasma levels measured at the end of the clamp (Table 2): insulin 174 pmol/L, glucose 4.9 mmol/L. Tracer infusions are not modelled.",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 180,
+            "to_min": 361,
+            "level": 174.0
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 180,
+            "to_min": 361,
+            "level": 4.9
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ctr_pa_glucose",
+      "description": "Plasma glucose at end of postabsorptive period (180 min), CTR day",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ctr_postabsorptive_then_clamp"
+      ],
+      "window": {
+        "start_min": 179,
+        "end_min": 180
+      },
+      "value": 4.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row Glucose, Postabsorptive, CTR column",
+        "quote": "Glucose | mmol/L | Postabsorptive | 4.7 ± 0.3"
+      }
+    },
+    {
+      "id": "ctr_pa_insulin",
+      "description": "Plasma insulin at end of postabsorptive period (180 min), CTR day",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ctr_postabsorptive_then_clamp"
+      ],
+      "window": {
+        "start_min": 179,
+        "end_min": 180
+      },
+      "value": 14.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row Insulin, Postabsorptive, CTR column",
+        "quote": "Insulin | pmol/L | Postabsorptive | 14 ± 6"
+      }
+    },
+    {
+      "id": "ctr_pa_glucagon",
+      "description": "Plasma glucagon at end of postabsorptive period (180 min), CTR day",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ctr_postabsorptive_then_clamp"
+      ],
+      "window": {
+        "start_min": 179,
+        "end_min": 180
+      },
+      "value": 6.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row Glucagon, Postabsorptive, CTR column",
+        "quote": "Glucagon | pmol/L | Postabsorptive | 6 ± 2"
+      }
+    },
+    {
+      "id": "ctr_pa_ffa",
+      "description": "Plasma free fatty acids at end of postabsorptive period (180 min), CTR day",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ctr_postabsorptive_then_clamp"
+      ],
+      "window": {
+        "start_min": 179,
+        "end_min": 180
+      },
+      "value": 0.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.1,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row Free fatty acids, Postabsorptive, CTR column",
+        "quote": "Free fatty acids | mmol/L | Postabsorptive | 0.3 ± 0.1"
+      }
+    },
+    {
+      "id": "ctr_pa_cortisol",
+      "description": "Plasma cortisol at end of postabsorptive period (180 min), CTR day",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ctr_postabsorptive_then_clamp"
+      ],
+      "window": {
+        "start_min": 179,
+        "end_min": 180
+      },
+      "value": 98.0,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 29.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row Cortisol, Postabsorptive, CTR column",
+        "quote": "Cortisol | ng/mL | Postabsorptive | 98 ± 29"
+      }
+    },
+    {
+      "id": "ctr_pa_lactate",
+      "description": "Arterialized plasma L-lactate at end of postabsorptive period (180 min), CTR day",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ctr_postabsorptive_then_clamp"
+      ],
+      "window": {
+        "start_min": 179,
+        "end_min": 180
+      },
+      "value": 0.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row l-Lactate, Postabsorptive, CTR column",
+        "quote": "l-Lactate | mmol/L | Postabsorptive | 0.6 ± 0.3"
+      }
+    },
+    {
+      "id": "ctr_hec_glucagon",
+      "description": "Plasma glucagon at end of the clamp (360 min), CTR day",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ctr_postabsorptive_then_clamp"
+      ],
+      "window": {
+        "start_min": 359,
+        "end_min": 360
+      },
+      "value": 3.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row Glucagon, HEC, CTR column",
+        "quote": "HEC | 3 ± 1 | 3 ± 1"
+      }
+    },
+    {
+      "id": "ctr_hec_ffa",
+      "description": "Plasma free fatty acids at end of the clamp (360 min), CTR day",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ctr_postabsorptive_then_clamp"
+      ],
+      "window": {
+        "start_min": 359,
+        "end_min": 360
+      },
+      "value": 0.02,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.02,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row Free fatty acids, HEC, CTR column",
+        "quote": "HEC | 0.02 ± 0.02 | 0.04 ± 0.05"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "sodium-lactate infusion arm (50 then 25 µmol/kg/min) and every LAC-vs-CTR contrast (Tables 2, 3; Results)",
+      "missing": {
+        "kind": "input",
+        "name": "lactate_infusion"
+      }
+    },
+    {
+      "what": "palmitate flux (lipolysis) in both arms, postabsorptive and clamp (Figure 3, text)",
+      "missing": {
+        "kind": "marker",
+        "name": "palmitate_flux"
+      }
+    },
+    {
+      "what": "whole-body and forearm phenylalanine flux, protein synthesis, hydroxylation, net balance, urea flux (Figures 5 and 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "phenylalanine_kinetics"
+      }
+    },
+    {
+      "what": "endogenous glucose production, Rdglu, delta Rdglu, M value (Figure 4, figure only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "CTR resting energy expenditure, RER and substrate oxidation (Table 3): calorimetry timing differs between the methods (60 and 240 min) and the table footnote (180 and 360 min), and the HEC REE is misprinted '19,87'",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "CTR plasma lactate during the clamp (Table 2, Fig. 2): the table prints an end-of-clamp value but the text gives a clamp mean",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "C-peptide, urine urea and nitrogen, forearm blood flow, HCO3- and pH (Tables 2 and 3, Fig. 7)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    }
+  ]
+}

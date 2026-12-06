@@ -1,0 +1,108 @@
+{
+  "paper": "paulussen-2024",
+  "citation": {
+    "authors": "Paulussen KJ, Askow AT, Deutz MT et al.",
+    "title": "Acute Microbial Protease Supplementation Increases Net Postprandial Plasma Amino Acid Concentrations After Pea Protein Ingestion in Healthy Adults: A Randomized, Double-Blind, Placebo-Controlled Trial",
+    "journal": "The Journal of Nutrition",
+    "year": 2024,
+    "doi": "10.1016/j.tjnut.2024.03.009",
+    "pmid": "38467279",
+    "pmcid": "PMC11130700"
+  },
+  "population": {
+    "n": 24,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 27.0,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.8,
+      "sd": 1.9,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty-four recreationally active healthy adults (12 female, 12 male), deemed healthy by a medical screening questionnaire; crossover design. Age and BMI are mean ± SD from Table 3 (total column)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting plasma glucose after an overnight fast, before the pea protein ingestion at the morning treatment visit (arrival 06:00-08:00)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose of all 24 participants (Table 3, total column), drawn after an overnight fast",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.52,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting glucose', column Total (n = 24)",
+        "quote": "Fasting glucose (mmol⋅L-1) | 4.96 ± 0.52 | 4.84 ± 0.51 | 4.90 ± 0.52"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "co-ingested microbial protease mixture (P3) versus placebo: glucose, insulin and amino acid differences between conditions (Results)",
+      "missing": {
+        "kind": "input",
+        "name": "microbial_protease_supplement"
+      }
+    },
+    {
+      "what": "plasma total, essential and branched-chain amino acids and leucine, curves, Cmax/Tmax and iAUC (Figures 4-5, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "glucose and insulin time courses after pea protein, per condition (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "appetite VAS (hunger, fullness, desire to eat) and GI symptoms (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "in vitro INFOGEST digestion amino acid release (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "in_vitro_digesta_amino_acids"
+      }
+    }
+  ]
+}

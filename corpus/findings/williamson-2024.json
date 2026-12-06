@@ -1,0 +1,366 @@
+{
+  "paper": "williamson-2024",
+  "citation": {
+    "authors": "Williamson E, Monteyne AJ, Van der Heijden I, et al.",
+    "title": "Ingestion of 'whole cell' or 'split cell' Chlorella sp., Arthrospira sp., and milk protein show divergent postprandial plasma amino acid responses with similar postprandial blood glucose control in humans",
+    "journal": "Frontiers in Nutrition",
+    "year": 2024,
+    "doi": "10.3389/fnut.2024.1487778",
+    "pmid": "39610880",
+    "pmcid": "PMC11602285"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 21.3,
+      "sd": 2.85,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.5,
+      "sd": 3.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Ten young healthy participants (7 men, 3 women) screened by medical questionnaire; BMI 18.5-30 enrolment criterion. Table 1 age 21.3 ± 0.9 and BMI 24.5 ± 1.2 are mean ± SEM; SDs (SEM x sqrt(10)) computed by me."
+  },
+  "protocols": [
+    {
+      "name": "milk_drink",
+      "description": "Postabsorptive run-in (30 min) then milk-protein drink: 20 g protein, 75 g carbohydrate, 10.1 g fat (Table 2), consumed within 5 min",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 10.1,
+          "protein_g": 20.0,
+          "fibre_g": 0.0,
+          "protein_source": "dairy",
+          "form": "liquid",
+          "food": "milk protein drink with maltodextrin"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "spirulina_drink",
+      "description": "Postabsorptive run-in (30 min) then spirulina drink: 20 g protein, 75 g carbohydrate, 0.8 g fat, 2.9 g fibre (Table 2)",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.8,
+          "protein_g": 20.0,
+          "fibre_g": 2.9,
+          "protein_source": "other",
+          "form": "liquid",
+          "food": "spirulina drink with maltodextrin"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "wcc_drink",
+      "description": "Postabsorptive run-in (30 min) then whole cell chlorella drink: 20 g protein, 75 g carbohydrate, 2.6 g fat, 5.8 g fibre (Table 2)",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 2.6,
+          "protein_g": 20.0,
+          "fibre_g": 5.8,
+          "protein_source": "other",
+          "form": "liquid",
+          "food": "whole cell chlorella drink with maltodextrin"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "scc_drink",
+      "description": "Postabsorptive run-in (30 min) then split cell chlorella drink: 20 g protein, 75 g carbohydrate, 2.1 g fat, 4.5 g fibre (Table 2)",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 2.1,
+          "protein_g": 20.0,
+          "fibre_g": 4.5,
+          "protein_source": "other",
+          "form": "liquid",
+          "food": "split cell chlorella drink with maltodextrin"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "insulin_postabs_mlk",
+      "description": "Postabsorptive serum insulin before the milk drink",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "milk_drink"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Blood glucose and serum insulin concentrations",
+        "quote": "MLK, 11 ± 2; SPR, 14 ± 2; WCC, 14 ± 3; SCC, 15 ± 2 mU·L−1"
+      }
+    },
+    {
+      "id": "insulin_postabs_spr",
+      "description": "Postabsorptive serum insulin before the spirulina drink",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "spirulina_drink"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 14.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Blood glucose and serum insulin concentrations",
+        "quote": "MLK, 11 ± 2; SPR, 14 ± 2; WCC, 14 ± 3; SCC, 15 ± 2 mU·L−1"
+      }
+    },
+    {
+      "id": "insulin_postabs_wcc",
+      "description": "Postabsorptive serum insulin before the whole cell chlorella drink",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wcc_drink"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 14.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Blood glucose and serum insulin concentrations",
+        "quote": "MLK, 11 ± 2; SPR, 14 ± 2; WCC, 14 ± 3; SCC, 15 ± 2 mU·L−1"
+      }
+    },
+    {
+      "id": "insulin_postabs_scc",
+      "description": "Postabsorptive serum insulin before the split cell chlorella drink",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "scc_drink"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 15.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Blood glucose and serum insulin concentrations",
+        "quote": "MLK, 11 ± 2; SPR, 14 ± 2; WCC, 14 ± 3; SCC, 15 ± 2 mU·L−1"
+      }
+    },
+    {
+      "id": "ee_postabs_mlk",
+      "description": "Postabsorptive resting energy expenditure before the milk drink (Figure 4 states n = 9)",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "milk_drink"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 61.0,
+      "unit": "kcal/h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Whole body energy expenditure",
+        "quote": "MLK, 61 ± 5 [1,475 ± 113]; SPR 66 ± 3 [1,585 ± 74]; WCC, 67 ± 3 [1,609 ± 77]; SCC, 66 ± 5 [1,588 ± 110] kcal· h−1"
+      }
+    },
+    {
+      "id": "ee_postabs_spr",
+      "description": "Postabsorptive resting energy expenditure before the spirulina drink (Figure 4 states n = 9)",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "spirulina_drink"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 66.0,
+      "unit": "kcal/h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Whole body energy expenditure",
+        "quote": "MLK, 61 ± 5 [1,475 ± 113]; SPR 66 ± 3 [1,585 ± 74]; WCC, 67 ± 3 [1,609 ± 77]; SCC, 66 ± 5 [1,588 ± 110] kcal· h−1"
+      }
+    },
+    {
+      "id": "ee_postabs_wcc",
+      "description": "Postabsorptive resting energy expenditure before the whole cell chlorella drink (Figure 4 states n = 9)",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wcc_drink"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 67.0,
+      "unit": "kcal/h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Whole body energy expenditure",
+        "quote": "MLK, 61 ± 5 [1,475 ± 113]; SPR 66 ± 3 [1,585 ± 74]; WCC, 67 ± 3 [1,609 ± 77]; SCC, 66 ± 5 [1,588 ± 110] kcal· h−1"
+      }
+    },
+    {
+      "id": "ee_postabs_scc",
+      "description": "Postabsorptive resting energy expenditure before the split cell chlorella drink (Figure 4 states n = 9)",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "scc_drink"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 66.0,
+      "unit": "kcal/h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Whole body energy expenditure",
+        "quote": "MLK, 61 ± 5 [1,475 ± 113]; SPR 66 ± 3 [1,585 ± 74]; WCC, 67 ± 3 [1,609 ± 77]; SCC, 66 ± 5 [1,588 ± 110] kcal· h−1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "plasma total, essential and non-essential amino acid concentrations and iAUCs (Figure 2, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "serum uric acid concentrations over 5 h (Figure 6, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "uric_acid"
+      }
+    },
+    {
+      "what": "postprandial blood glucose and insulin time courses and iAUCs (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "postprandial energy expenditure time course (Figure 4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "postabsorptive blood glucose (Figure 3A)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "appetite and palatability VAS scores (Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    }
+  ]
+}
