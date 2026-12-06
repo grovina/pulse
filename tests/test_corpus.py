@@ -607,7 +607,8 @@ def test_file_papers_are_added_after_the_python_registry_and_change_none_of_it()
     python = registry._PYTHON_AUTHORED
     assert registry._AUTHORED[: len(python)] == python
     added = registry._AUTHORED[len(python):]
-    file_papers = {f.paper for f in load_corpus(ROOT / "corpus").findings}
+    # findings that wait on an unread trait (pulse.knowledge.traits) are filed but not in the registry
+    file_papers = {s.paper for s in load_corpus(ROOT / "corpus").specs}
     assert {s.paper for s in added} == file_papers
     assert file_papers.isdisjoint(s.paper for s in python)
 

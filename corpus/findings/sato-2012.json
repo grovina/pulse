@@ -1,0 +1,308 @@
+{
+  "paper": "sato-2012",
+  "citation": {
+    "authors": "Sato R, Watanabe H, Shirai K et al.",
+    "title": "A cross-sectional study of glucose regulation in young adults with very low birth weight: impact of male gender on hyperglycaemia",
+    "journal": "BMJ Open",
+    "year": 2012,
+    "doi": "10.1136/bmjopen-2011-000327",
+    "pmid": "22307095",
+    "pmcid": "PMC3274711"
+  },
+  "population": {
+    "n": 111,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 24.8,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 20.9,
+      "sd": 3.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "111 Japanese young adults (42 men, 69 women) born with very low birth weight (<1500 g) between 1980 and 1990. They were not screened for glucose tolerance. 21 of them (19%) had hyperglycaemia by the paper's definition. Age and BMI are the pooled Table 1 mean (SD). There was no control group.",
+    "traits": [
+      {
+        "name": "birth_weight_class",
+        "what": "very low birth weight, born under 1500 g",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "VLBW infants were defined according to WHO criteria: babies whose birth weight was <1500 g."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_men",
+      "description": "75 g OGTT after a 10 h overnight fast in the men; samples at 0, 30, 60, 90, 120 and 180 min",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "male"
+      }
+    },
+    {
+      "name": "ogtt_women",
+      "description": "75 g OGTT after a 10 h overnight fast in the women; samples at 0, 30, 60, 90, 120 and 180 min",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "female"
+      }
+    },
+    {
+      "name": "fasted_morning",
+      "description": "Resting blood pressure at study assessment, entered on a fasted morning; the paper does not state when it was measured",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "glucose_auc_men",
+      "description": "Total trapezoidal glucose area under the curve over the OGTT samples at 0, 30, 60, 90, 120 and 180 min, men. The paper gives the mean with a 95% CI. The log transformation was used for the regression only, so this is read as an arithmetic mean.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 18.8,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 17.9,
+        "high": 19.7,
+        "level": 95,
+        "n": 42
+      },
+      "location": {
+        "where": "Table 3, row 'GlucoseAUC (mmol/l × h)', column Men (n=42)",
+        "quote": "GlucoseAUC (mmol/l × h) | 18.8 (17.9 to 19.7)"
+      }
+    },
+    {
+      "id": "glucose_auc_women",
+      "description": "Total trapezoidal glucose area under the curve over the OGTT samples at 0, 30, 60, 90, 120 and 180 min, women. The paper gives the mean with a 95% CI. The log transformation was used for the regression only, so this is read as an arithmetic mean.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 18.2,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 17.3,
+        "high": 19.0,
+        "level": 95,
+        "n": 69
+      },
+      "location": {
+        "where": "Table 3, row 'GlucoseAUC (mmol/l × h)', column Women (n=69)",
+        "quote": "GlucoseAUC (mmol/l × h) | 18.8 (17.9 to 19.7) | 18.2 (17.3 to 19.0)"
+      }
+    },
+    {
+      "id": "insulin_auc_men",
+      "description": "Total trapezoidal insulin area under the curve over the OGTT samples at 0, 30, 60, 90, 120 and 180 min, men. The paper gives the mean with a 95% CI.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 135.3,
+      "unit": "uU/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 98.7,
+        "high": 171.9,
+        "level": 95,
+        "n": 42
+      },
+      "location": {
+        "where": "Table 3, row 'InsulinAUC (μU/ml × h)', column Men (n=42)",
+        "quote": "InsulinAUC (μU/ml × h) | 135.3 (98.7 to 171.9)"
+      }
+    },
+    {
+      "id": "insulin_auc_women",
+      "description": "Total trapezoidal insulin area under the curve over the OGTT samples at 0, 30, 60, 90, 120 and 180 min, women. The paper gives the mean with a 95% CI.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 145.1,
+      "unit": "uU/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 121.7,
+        "high": 168.6,
+        "level": 95,
+        "n": 69
+      },
+      "location": {
+        "where": "Table 3, row 'InsulinAUC (μU/ml × h)', column Women (n=69)",
+        "quote": "InsulinAUC (μU/ml × h) | 135.3 (98.7 to 171.9) | 145.1 (121.7 to 168.6)"
+      }
+    },
+    {
+      "id": "sbp_total",
+      "description": "Resting systolic blood pressure at study assessment, all 111 participants pooled (mean (SD))",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 118.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16.0,
+        "n": 111
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic', column Total (n=111)",
+        "quote": "Systolic | 118 (16)"
+      }
+    },
+    {
+      "id": "dbp_total",
+      "description": "Resting diastolic blood pressure at study assessment, all 111 participants pooled (mean (SD))",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 70.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.0,
+        "n": 111
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic', column Total (n=111)",
+        "quote": "Diastolic | 70 (11)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "glucose and insulin at each OGTT time by sex (Figure 2, boxplots of median and quartiles)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "insulinogenic index, HOMA-beta and HOMA-IR by sex (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_secretion_indices"
+      }
+    },
+    {
+      "what": "HbA1c by sex (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "hyperglycaemia categories, reactive hypoglycaemia counts and the logistic and linear regression odds ratios (Tables 2 and 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "odds_ratio"
+      }
+    },
+    {
+      "what": "SGA against AGA subgroup characteristics, including blood pressure by subgroup (Table 1)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_birth_size"
+      }
+    }
+  ]
+}

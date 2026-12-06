@@ -15,7 +15,17 @@
     "age_years": null,
     "bmi": null,
     "status": "unselected",
-    "description": "196 premenopausal women 3-16 months after a singleton or twin pregnancy: 129 post-GDM (34% with disturbed glucose tolerance at baseline) and 67 controls after a normoglycemic pregnancy (94% NGT). No screening for health was reported, so status is unselected. Age is given per arm (Table 1, mean±SD). BMI is a median with IQR (post-GDM 23.6 (21.4-27.8), controls 22.1 (20.8-25.2)), so it is null."
+    "description": "196 premenopausal women 3-16 months after a singleton or twin pregnancy: 129 post-GDM (34% with disturbed glucose tolerance at baseline) and 67 controls after a normoglycemic pregnancy (94% NGT). No screening for health was reported, so status is unselected. Age is given per arm (Table 1, mean±SD). BMI is a median with IQR (post-GDM 23.6 (21.4-27.8), controls 22.1 (20.8-25.2)), so it is null.",
+    "traits": [
+      {
+        "name": "postpartum",
+        "what": "3 to 16 months after a singleton or twin pregnancy with live birth(s)",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "Eligible women were premenopausal and within 3 to 16 months after a singleton or twin pregnancy with live birth(s)."
+        }
+      }
+    ]
   },
   "protocols": [
     {
@@ -41,7 +51,25 @@
           "sd": 4.0,
           "min": null,
           "max": null
-        }
+        },
+        "traits": [
+          {
+            "name": "postpartum",
+            "what": "3 to 16 months after a singleton or twin pregnancy with live birth(s)",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Eligible women were premenopausal and within 3 to 16 months after a singleton or twin pregnancy with live birth(s)."
+            }
+          },
+          {
+            "name": "gestational_diabetes_history",
+            "what": "women with a history of gestational diabetes mellitus (post-GDM)",
+            "location": {
+              "where": "Introduction",
+              "quote": "Women with a history of gestational diabetes mellitus (GDM) are at high risk of developing type 2 diabetes"
+            }
+          }
+        ]
       }
     },
     {
@@ -67,7 +95,17 @@
           "sd": 4.2,
           "min": null,
           "max": null
-        }
+        },
+        "traits": [
+          {
+            "name": "postpartum",
+            "what": "3 to 16 months after a singleton or twin pregnancy with live birth(s)",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Eligible women were premenopausal and within 3 to 16 months after a singleton or twin pregnancy with live birth(s)."
+            }
+          }
+        ]
       }
     }
   ],
