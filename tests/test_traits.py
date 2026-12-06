@@ -128,3 +128,44 @@ def test_the_traits_report_lists_what_waits(tmp_path):
     data["population"]["traits"] = [VLBW]
     out = format_traits(_corpus_with(tmp_path, data))
     assert "none yet" in out and "birth_weight_class" in out
+
+
+# --- ancestry: recorded, trains as-is -----------------------------------------------------
+
+AMISH = {"name": "old_order_amish", "what": "Old Order Amish volunteers",
+         "location": {"where": "Methods", "quote": "Old Order Amish volunteers"}}
+
+
+def test_a_recorded_trait_never_holds_an_item(tmp_path):
+    from pulse.knowledge.traits import is_pending, is_recorded
+
+    assert is_recorded("old_order_amish") and not is_pending("old_order_amish")
+    assert is_recorded("ancestry_japanese_national_cohort") and not is_pending("ancestry_japanese_national_cohort")
+    assert is_pending("type_2_diabetes") and not is_recorded("type_2_diabetes")
+    data = _data()
+    data["population"]["traits"] = [AMISH]
+    f = parse_finding(data)
+    assert [t.name for t in f.traits] == ["old_order_amish"] and f.pending_traits == ()
+    corpus = load_corpus(_corpus_with(tmp_path, data))
+    assert len(corpus.specs) == len(load_corpus(FIXTURES).specs) and corpus.pending_specs == ()
+
+
+def test_a_waiting_trait_next_to_a_recorded_one_still_waits(tmp_path):
+    data = _data()
+    data["population"]["traits"] = [AMISH, T2D]
+    f = parse_finding(data)
+    assert f.pending_traits == ("type_2_diabetes",)
+    corpus = load_corpus(_corpus_with(tmp_path, data))
+    assert corpus.specs == () and corpus.pending_specs
+
+
+def test_the_traits_report_separates_recorded_from_waiting(tmp_path):
+    from pulse.admit import format_traits
+
+    data = _data()
+    data["protocols"][1]["population"] = {"traits": [T2D]}
+    data["population"]["traits"] = [AMISH]
+    out = format_traits(_corpus_with(tmp_path, data))
+    recorded_part, waiting_part = out.split("waiting on a trait")
+    assert "old_order_amish" in recorded_part and "recorded and training as-is" in recorded_part
+    assert "type_2_diabetes" in waiting_part and "old_order_amish" not in waiting_part.split("\n", 1)[1]

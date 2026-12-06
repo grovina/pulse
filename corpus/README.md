@@ -392,8 +392,18 @@ errors together. Do not add keys; do not state `sigma`, `n_arm`, `weight`,
   the people (a condition, a genotype, a birth weight, a medication taken as usual). Do not
   name as a trait a group chosen by the measurement the finding is about (below), or the
   same people as another paper.
+* **Ancestry is a trait too, and it trains.** When the paper states who the people are by descent or
+  community (an Old Order Amish cohort, a named national cohort, an ethnic group the paper reports),
+  name it: `{"name": "old_order_amish", "what": "Old Order Amish volunteers", "location": {...}}`. These traits
+  are recorded on the finding and the finding trains as it would without them: they never hold an item
+  at weight 0. The names in use are listed by `python -m pulse.admit --traits` (**reuse one**); for a
+  new group write `ancestry_<group>` in lowercase with underscores (`ancestry_japanese_national_cohort`), which
+  is recorded the same way. **Take it from the paper's own words about its participants, never from the country the
+  authors work in or the journal.** A trait the paper states about condition rather than descent
+  (diabetes, a birth weight) is not an ancestry: it waits, as above.
 * A protocol's `population` can carry its own `traits` for one arm (`type_2_diabetes` for the
-  patients, `[]` for the controls); an arm that gives none has the population's.
+  patients, `[]` for the controls); an arm that gives none has the population's. An arm's list **replaces**
+  the population's, so repeat an ancestry that holds for the arm.
 * A protocol can override `sex`, `age_years`, `bmi`, `vo2max` or `status` for one arm, when
   the paper compares groups (lean against obese, young against old). `age_years`,
   `bmi` and `vo2max` are written as at the top level, with that group's printed numbers

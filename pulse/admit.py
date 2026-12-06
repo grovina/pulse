@@ -699,14 +699,20 @@ def format_refusals(root: Path) -> str:
 
 def format_traits(root: Path) -> str:
     """The traits the person model does not read yet, and how many findings wait on each."""
-    from .knowledge.corpus import count_pending_traits, load_corpus
-    from .knowledge.traits import READ_TRAITS
+    from .knowledge.corpus import count_pending_traits, count_recorded_traits, load_corpus
+    from .knowledge.traits import READ_TRAITS, RECORDED_PREFIXES, RECORDED_TRAITS
 
     corpus = load_corpus(root)
     counts = count_pending_traits(corpus)
+    recorded = count_recorded_traits(corpus)
     named = sorted({t.name for f in corpus.findings for t in f.traits})
     lines = [f"traits the person model reads: {', '.join(sorted(READ_TRAITS)) or 'none yet'}",
+             f"traits recorded, training as-is: {', '.join(sorted(RECORDED_TRAITS))} "
+             f"(and any {' / '.join(p + '<group>' for p in RECORDED_PREFIXES)})",
              f"traits named in findings: {', '.join(named) or 'none'}"]
+    if recorded:
+        lines.append("recorded and training as-is (papers, items):")
+        lines.extend(f"  {c['papers']:3d} {c['items']:3d}  {name}" for name, c in recorded.items())
     if counts:
         lines.append("waiting on a trait (papers, items held at weight 0):")
         lines.extend(f"  {c['papers']:3d} {c['items']:3d}  {name}" for name, c in counts.items())

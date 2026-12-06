@@ -15,7 +15,17 @@
     "age_years": null,
     "bmi": null,
     "status": "healthy",
-    "description": "47 healthy Old Order Amish volunteers (27 males, 20 females) with complete OGTT data. Eligibility was age 18 or older and BMI 18 to 40 kg/m2, with no history of diabetes and HbA1c below 6.5%. Age and BMI are in Table S1, which is not in the packet, so they are left null. Only the control (no-drug) OGTT is entered."
+    "description": "47 healthy Old Order Amish volunteers (27 males, 20 females) with complete OGTT data. Eligibility was age 18 or older and BMI 18 to 40 kg/m2, with no history of diabetes and HbA1c below 6.5%. Age and BMI are in Table S1, which is not in the packet, so they are left null. Only the control (no-drug) OGTT is entered.",
+    "traits": [
+      {
+        "name": "old_order_amish",
+        "what": "Old Order Amish (Lancaster County, PA): participants of Amish descent",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "individuals were required to be of Amish descent, at least 18 years old, and have BMI between 18 and 40 kg/m2."
+        }
+      }
+    ]
   },
   "protocols": [
     {
@@ -33,7 +43,17 @@
       ],
       "prefast_hours": 10,
       "population": {
-        "sex": "male"
+        "sex": "male",
+        "traits": [
+          {
+            "name": "old_order_amish",
+            "what": "Old Order Amish (Lancaster County, PA): participants of Amish descent",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "individuals were required to be of Amish descent, at least 18 years old, and have BMI between 18 and 40 kg/m2."
+            }
+          }
+        ]
       },
       "assumed": [
         "start_hour",
@@ -55,7 +75,17 @@
       ],
       "prefast_hours": 10,
       "population": {
-        "sex": "female"
+        "sex": "female",
+        "traits": [
+          {
+            "name": "old_order_amish",
+            "what": "Old Order Amish (Lancaster County, PA): participants of Amish descent",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "individuals were required to be of Amish descent, at least 18 years old, and have BMI between 18 and 40 kg/m2."
+            }
+          }
+        ]
       },
       "assumed": [
         "start_hour",

@@ -12,7 +12,19 @@ from __future__ import annotations
 
 READ_TRAITS: frozenset[str] = frozenset()
 
+# Traits that are recorded but train as-is: they say who the people are (an ancestry, a community)
+# without changing what the model should predict for them today, so they never hold an item.
+# A name in neither list waits, as above. An ancestry named `ancestry_<group>` is recorded without
+# an entry here; `old_order_amish` is the first name in use (reuse names before making one).
+RECORDED_TRAITS: frozenset[str] = frozenset({"old_order_amish"})
+RECORDED_PREFIXES: tuple[str, ...] = ("ancestry_",)
+
+
+def is_recorded(trait_name: str) -> bool:
+    """True for a trait that is kept on the finding and trains as-is."""
+    return trait_name in RECORDED_TRAITS or trait_name.startswith(RECORDED_PREFIXES)
+
 
 def is_pending(trait_name: str) -> bool:
-    """True while the person model cannot read this trait."""
-    return trait_name not in READ_TRAITS
+    """True while the person model cannot read this trait and it is not merely recorded."""
+    return trait_name not in READ_TRAITS and not is_recorded(trait_name)

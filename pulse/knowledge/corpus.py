@@ -89,6 +89,7 @@ __all__ = [
     "load_corpus",
     "load_file_specs",
     "count_pending_traits",
+    "count_recorded_traits",
     "Trait",
     "count_piles",
     "parse_finding",
@@ -1793,6 +1794,25 @@ def count_pending_traits(corpus: "Corpus") -> dict[str, dict[str, int]]:
     for f in corpus.findings:
         for item in f.items:
             for name in f.pending_traits_of(item):
+                papers.setdefault(name, set()).add(f.paper)
+                items[name] += 1
+    return {n: {"papers": len(papers[n]), "items": items[n]}
+            for n in sorted(papers, key=lambda k: (-len(papers[k]), k))}
+
+
+def count_recorded_traits(corpus: "Corpus") -> dict[str, dict[str, int]]:
+    """``{trait: {"papers": n, "items": m}}`` for traits that are recorded and train as-is
+    (``pulse.knowledge.traits.is_recorded``): what the findings say about who the people are."""
+    from .traits import is_recorded
+
+    papers: dict[str, set[str]] = {}
+    items: Counter[str] = Counter()
+    for f in corpus.findings:
+        for item in f.items:
+            names = {t.name for p in item.protocols for t in f.arm_traits.get(p, ()) if is_recorded(t.name)}
+            if f.pending_traits_of(item):  # an item that waits on another trait is not training
+                continue
+            for name in names:
                 papers.setdefault(name, set()).add(f.paper)
                 items[name] += 1
     return {n: {"papers": len(papers[n]), "items": items[n]}
