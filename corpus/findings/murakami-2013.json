@@ -1,0 +1,211 @@
+{
+  "paper": "murakami-2013",
+  "citation": {
+    "authors": "Murakami M, Une N, Nishizawa M et al.",
+    "title": "Incretin secretion stimulated by ursodeoxycholic acid in healthy subjects",
+    "journal": "SpringerPlus",
+    "year": 2013,
+    "doi": "10.1186/2193-1801-2-20",
+    "pmid": "23450079",
+    "pmcid": "PMC3579475"
+  },
+  "population": {
+    "n": 7,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 33.4,
+      "sd": 7.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 20.4,
+      "sd": 2.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Seven non-diabetic, non-obese Japanese subjects (4 men, 3 women) who were normal on a periodical health examination; no glucose tolerance test was reported, so status is unselected. Age and BMI are mean ± SD from Results."
+  },
+  "protocols": [
+    {
+      "name": "meal_without_udca",
+      "description": "Japan Diabetes Society test meal JANEF E460F18 (460 kcal: carbohydrate 56.5 g, protein 18 g, fat 18 g) eaten within 15 min after an overnight fast, without UDCA (control visit); samples at 0, 30, 60, 90, 120 and 180 min. The meal is entered at minute 0.",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 56.5,
+          "fat_g": 18.0,
+          "protein_g": 18.0,
+          "food": "JANEF E460F18 test meal"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_glucose_30min",
+      "description": "Plasma glucose at 30 min after the test meal, without UDCA (control visit)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "meal_without_udca"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 135.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, paragraph 2 (Figure 1A)",
+        "quote": "without UDCA, 135 ± 6 mg/dl"
+      }
+    },
+    {
+      "id": "control_glucose_auc_0_60",
+      "description": "Plasma glucose area under the curve 0-60 min (trapezoid on samples at 0, 30, 60 min; total area, no baseline subtracted), without UDCA",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "meal_without_udca"
+      ],
+      "times": [
+        0,
+        30,
+        60
+      ],
+      "value": 7191.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 250.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, paragraph 2 (Figure 2A)",
+        "quote": "without UDCA, 7191 ± 250 mg·min/dl"
+      }
+    },
+    {
+      "id": "control_glucose_auc_0_180",
+      "description": "Plasma glucose area under the curve 0-180 min (trapezoid on samples at 0, 30, 60, 90, 120, 180 min; total area), without UDCA",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "meal_without_udca"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 19074.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 273.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, paragraph 2 (Figure 2A)",
+        "quote": "without UDCA, 19,074 ± 273 mg·min/dl"
+      }
+    },
+    {
+      "id": "control_insulin_auc_0_60",
+      "description": "Serum immunoreactive insulin area under the curve 0-60 min (trapezoid on samples at 0, 30, 60 min; total area), without UDCA",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "meal_without_udca"
+      ],
+      "times": [
+        0,
+        30,
+        60
+      ],
+      "value": 1551.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 418.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, paragraph 2 (Figure 2B)",
+        "quote": "without UDCA, 1551 ± 418 μU·min/ml"
+      }
+    },
+    {
+      "id": "control_insulin_auc_0_180",
+      "description": "Serum immunoreactive insulin area under the curve 0-180 min (trapezoid on samples at 0, 30, 60, 90, 120, 180 min; total area), without UDCA",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "meal_without_udca"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 3117.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 912.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, paragraph 2 (Figure 2B)",
+        "quote": "without UDCA, 3117 ± 912 μU·min/ml"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Meal with ursodeoxycholic acid 200 mg: glucose, insulin and GLP-1 curves, AUCs and the with-versus-without differences (Figures 1-2, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "ursodeoxycholic_acid"
+      }
+    },
+    {
+      "what": "Plasma active GLP-1 curve and AUCs without UDCA (Figures 1C, 2C). Active GLP-1 is a different measurement from the model's total GLP-1, and the printed AUC unit is mmol·min/l.",
+      "missing": {
+        "kind": "marker",
+        "name": "active_glp1"
+      }
+    },
+    {
+      "what": "Glucose, insulin and active GLP-1 time courses at each sampling time (Figure 1), plotted only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

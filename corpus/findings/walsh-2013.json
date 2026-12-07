@@ -1,0 +1,163 @@
+{
+  "paper": "walsh-2013",
+  "citation": {
+    "authors": "Walsh CO, Ebbeling CB, Swain JF et al.",
+    "title": "Effects of Diet Composition on Postprandial Energy Availability during Weight Loss Maintenance",
+    "journal": "PLoS ONE",
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0058172",
+    "pmid": "23483989",
+    "pmcid": "PMC3590159"
+  },
+  "population": {
+    "n": 8,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 30.8,
+      "sd": 6.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 33.4,
+      "sd": 4.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Eight overweight/obese young adults (4 men, 4 women), aged 18-40 with BMI >=27 at enrolment, without diabetes. Age and BMI are the pre-weight-loss baseline values (mean ± SD) from Table 3. The postprandial tests were done after 10-15% weight loss (post-weight-loss BMI 29.4 ± 4.0)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Pre-weight-loss baseline measurements (Table 3) entered as a short fasted morning arm. The paper does not say when the baseline values were drawn.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Fasting blood glucose at pre-weight-loss baseline, mean ± SD of 8 participants",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.6,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting blood glucose (mg/dL)', Mean ± SD column",
+        "quote": "Fasting blood glucose (mg/dL) | 91.2±10.6"
+      }
+    },
+    {
+      "id": "baseline_sbp",
+      "description": "Systolic blood pressure at pre-weight-loss baseline, mean ± SD",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 115.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.2,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row 'Blood pressure (mmHg)', Systolic",
+        "quote": "Blood pressure (mmHg) | Systolic | 115±14.2"
+      }
+    },
+    {
+      "id": "baseline_dbp",
+      "description": "Diastolic blood pressure at pre-weight-loss baseline, mean ± SD",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 70.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.3,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row 'Blood pressure (mmHg)', Diastolic",
+        "quote": "Diastolic | 70±7.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Postprandial glucose, FFA, BHB, insulin and glucagon curves after LF, LGI and VLC test meals (Figure 2); error bars are model-fitted SEMs and the values are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Postprandial metabolic rate (kcal/day) curves by diet (Figure 1B)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Composite energy availability (EA) of glucose, FFA and BHB, including late-period means of 4.03, 4.52 and 4.65 kcal/L (Results, Figure 1A)",
+      "missing": {
+        "kind": "marker",
+        "name": "energy_availability"
+      }
+    },
+    {
+      "what": "Respiratory quotient ranges after each test meal (Results), printed as ranges of the group-mean curve",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Cortisol, epinephrine and hunger VAS time courses (Figure 2); only p values are printed in the text",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Test meal arms (LF, LGI and VLC breakfasts of 25% of daily energy needs, about 500 kcal) after 4 weeks of weight-loss maintenance: the absolute meal grams are not printed, and the diets differ in other respects",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    }
+  ]
+}

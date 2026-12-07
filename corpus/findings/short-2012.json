@@ -1,0 +1,317 @@
+{
+  "paper": "short-2012",
+  "citation": {
+    "authors": "Short KR, Pratt LV, Teague AM",
+    "title": "The Acute and Residual Effect of a Single Exercise Session on Meal Glucose Tolerance in Sedentary Young Adults",
+    "journal": "Journal of Nutrition and Metabolism",
+    "year": 2012,
+    "doi": "10.1155/2012/278678",
+    "pmid": "22666560",
+    "pmcid": "PMC3362122"
+  },
+  "population": {
+    "n": 11,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.8,
+      "sd": 0.9,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 26.4,
+      "sd": 5.9,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Study 2: 11 untrained, apparently healthy young adults (7 women, 4 men; Table 1 footnote lists 7 females and 5 males, but the text and figure captions say 11). Age, BMI and peak VO2 are mean ± SD from Table 1 (Study 2 column); peak VO2 is from the bicycle test to volitional exhaustion. Medical history and exam found no metabolic syndrome, hypertension or hyperlipidemia."
+  },
+  "protocols": [
+    {
+      "name": "no_ex_meal",
+      "description": "No Ex trial: no vigorous exercise for at least 3 days, 10 h overnight fast, liquid mixed meal at minute 0 (2803 kJ, 45/40/15% of energy from carbohydrate/fat/protein). Grams derived: 2803 kJ / 4.184 = 670 kcal; carbohydrate 670 x 0.45 / 4 = 75.4 g; fat 670 x 0.40 / 9 = 29.8 g; protein 670 x 0.15 / 4 = 25.1 g.",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.4,
+          "fat_g": 29.8,
+          "protein_g": 25.1,
+          "form": "liquid",
+          "food": "chocolate shake from milk powder, milk cream and chocolate syrup"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "no_ex_glucose_curve",
+      "description": "Plasma glucose after the mixed meal, No Ex trial, read from the plot (mean ± SEM, n=11). Values read off the figure, with approximate error bars.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "no_ex_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.82,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.13,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 10,
+          "value": 5.07,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.18,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 20,
+          "value": 5.65,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 6.13,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.33,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 40,
+          "value": 5.57,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 5.41,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.45,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 4.89,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.37,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 4.87,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.28,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 4.72,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.64,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.13,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2a (No Ex, open circles), read from the plot",
+        "quote": "Values shown as mean ± SEM for 11 people."
+      }
+    },
+    {
+      "id": "no_ex_insulin_curve",
+      "description": "Serum insulin after the mixed meal, No Ex trial, read from the plot (mean ± SEM, n=11). Values read off the figure, with approximate error bars.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "no_ex_meal"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 40.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 10,
+          "value": 108.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 25.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 20,
+          "value": 268.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 40.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 390.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 70.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 40,
+          "value": 375.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 50.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 320.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 40.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 232.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 35.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 192.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 40.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 145.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 30.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 90.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 12.0,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2b (No Ex, open circles), read from the plot",
+        "quote": "Values shown as mean ± SEM for 11 people."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Same Day Ex and Prior Day Ex arms (glucose, insulin, C-peptide, NEFA curves and AUCs, Figures 2-3): exercise at 75% HRpeak with no printed VO2 or work rate for the bouts",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "C-peptide time course (Figure 2c) and AUC",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Nonesterified fatty acid curves in the No Ex trial (Figure 2d)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Matsuda ISI values and IVGTT SI, test-retest reliability of Study 1 (CVs, correlations)",
+      "missing": {
+        "kind": "marker",
+        "name": "matsuda_isi"
+      }
+    },
+    {
+      "what": "Study 1 two meal tests and IVGTT: curves only in text as AUC correlations, no values printed",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Resting energy expenditure and carbohydrate oxidation (baseline 4.20 kJ/min, post-meal percentages; Figure 4); baseline-only value would fail the minute-0 check",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

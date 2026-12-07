@@ -1,0 +1,40 @@
+{
+  "paper": "deru-2026",
+  "citation": {
+    "authors": "Deru LS, Bailey BW, Hales KE et al.",
+    "title": "Understanding the Metabolic and Endocrine Effects of Macronutrient Boluses in the Context of a Low-Carbohydrate Diet: A Randomized Crossover Study",
+    "journal": "Nutrients",
+    "year": 2026,
+    "doi": "10.3390/nu18162669",
+    "pmid": "42654249",
+    "pmcid": "PMC13516027"
+  },
+  "reported": [
+    {
+      "what": "Plasma glucagon, insulin, C-peptide, amylin, GIP, GLP-1, ghrelin, PYY and other hormones at 0, 30, 60, 90 and 120 min after 300 kcal dextrose, whey or olive oil drinks (n = 24 crossover). The table footnote labels the bracketed values 'Mean (SD)'. They are nearly constant (about 21.3 to 21.8 pg/mL for glucagon at levels from 52 to 316 pg/mL), which an SD would not be. The Methods say the data were described with standard deviations, but the same hormones are analysed by mixed models. The figure error bars for glucagon (Figure 3) have the same size as the bracketed values, and the figure captions label them 'Mean ± Standard Error'. The paper never settles whether the brackets are SD or SE, so no hormone series is entered.",
+      "location": {
+        "where": "Table 2, row Glucagon, condition CHO; footnote says 'Mean (SD)'",
+        "quote": "Glucagon | CHO | 88.8 (21.5) | 65.9 (21.8) a | 54.6 (21.5) a | 51.9 (21.5) a | 80.1 (21.5) a"
+      }
+    },
+    {
+      "what": "The figure captions label the plotted spread of the same hormone curves as standard error, which conflicts with the Table 2 footnote 'Mean (SD)'. In Figure 3 the bars on the glucagon points are about ±21 pg/mL, matching the Table 2 brackets.",
+      "location": {
+        "where": "Figure 3 caption (Figures 4 to 9 carry the same wording)",
+        "quote": "Figure 3 Concentrations of glucagon over time. * CHO significantly different than PRO (p < 0.05). † PRO significantly different than FAT (p < 0.05). Mean ± Standard Error."
+      }
+    },
+    {
+      "what": "Glucose was measured only by interstitial Freestyle Libre 2 CGM in 16 of 24 participants (Figure 2, figure-only). It is not plasma glucose, and no plasma glucose value is printed.",
+      "location": {
+        "where": "Methods 2.2.3 and Results, CGM outcomes",
+        "quote": "Of the 24 participants who completed the study, 16 had viable data from the continuous glucose monitors."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "Table 2's footnote says SD and the figure captions say standard error for the same near-constant bracket values, so the paper does not settle the uncertainty kind and none is guessed; the only glucose data are interstitial CGM, so nothing else can be entered."
+}

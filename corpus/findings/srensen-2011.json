@@ -1,0 +1,553 @@
+{
+  "paper": "srensen-2011",
+  "citation": {
+    "authors": "Sørensen LP, Søndergaard E, Nellemann B et al.",
+    "title": "Increased VLDL-Triglyceride Secretion Precedes Impaired Control of Endogenous Glucose Production in Obese, Normoglycemic Men",
+    "journal": "Diabetes",
+    "year": 2011,
+    "doi": "10.2337/db11-0040",
+    "pmid": "21810597",
+    "pmcid": "PMC3161323"
+  },
+  "population": {
+    "n": 24,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "12 obese (waist-to-hip ratio >0.9, BMI >30 kg/m2) and 12 lean (BMI 20-25 kg/m2) age-matched nonsmoking men in good health, taking no medications, with normal fasting plasma glucose by protocol. Age is given as median (range), so it is entered only as the observed range per arm. BMI is mean ± SD per arm (Table 1). Obese men are 'unselected' because their glucose tolerance was not tested; lean men are entered as healthy ('in good health', normal fasting glucose)."
+  },
+  "protocols": [
+    {
+      "name": "clamp_obese",
+      "description": "Obese men: postabsorptive basal period (steady state 120-150 min), then hyperinsulinemic-euglycemic clamp from t=150 (insulin 0.5 mU/kg FFM/min), glucose clamped at ~5 mmol/L; clamp steady state 390-420 min. Insulin plateau entered as the measured clamp serum insulin of 196 pmol/L (paper prints the unit as 'mmol/L', an evident slip; Fig. 2A axis is pmol/L).",
+      "duration_min": 421,
+      "start_hour": 7.5,
+      "meals": [],
+      "prefast_hours": 10,
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 150,
+            "to_min": 421,
+            "level": 5.0
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 150,
+            "to_min": 421,
+            "level": 196.0
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "population": {
+        "age_years": {
+          "mean": null,
+          "sd": null,
+          "min": 22.0,
+          "max": 49.0
+        },
+        "bmi": {
+          "mean": 32.0,
+          "sd": 1.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      },
+      "assumed": [
+        "prefast_hours",
+        "insulin_clamp"
+      ]
+    },
+    {
+      "name": "clamp_lean",
+      "description": "Lean men: the same basal period then hyperinsulinemic-euglycemic clamp from t=150, glucose ~5 mmol/L. Insulin plateau entered as the measured clamp serum insulin of 156 pmol/L (paper prints the unit as 'mmol/L', an evident slip).",
+      "duration_min": 421,
+      "start_hour": 7.5,
+      "meals": [],
+      "prefast_hours": 10,
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 150,
+            "to_min": 421,
+            "level": 5.0
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 150,
+            "to_min": 421,
+            "level": 156.0
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "population": {
+        "age_years": {
+          "mean": null,
+          "sd": null,
+          "min": 22.0,
+          "max": 44.0
+        },
+        "bmi": {
+          "mean": 22.6,
+          "sd": 1.7,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      },
+      "assumed": [
+        "prefast_hours",
+        "insulin_clamp"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "obese_glucose_basal",
+      "description": "Basal plasma glucose, obese men, mean of steady-state period 120-150 min",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_obese"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 150
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Insulin, glucose, and FFAs",
+        "quote": "no significant differences in glucose (5.1 ± 0.2 vs. 5.0 ± 0.3 mmol/L; P = 0.063)"
+      }
+    },
+    {
+      "id": "lean_glucose_basal",
+      "description": "Basal plasma glucose, lean men, mean of steady-state period 120-150 min",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_lean"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 150
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Insulin, glucose, and FFAs",
+        "quote": "no significant differences in glucose (5.1 ± 0.2 vs. 5.0 ± 0.3 mmol/L; P = 0.063)"
+      }
+    },
+    {
+      "id": "obese_insulin_basal",
+      "description": "Basal serum insulin, obese men, steady-state period 120-150 min",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_obese"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 150
+      },
+      "value": 46.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 17.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Insulin, glucose, and FFAs",
+        "quote": "Basal concentrations of insulin were increased in obese compared with lean men (46 ± 17 vs. 22 ± 8 pmol/L; P < 0.001)"
+      }
+    },
+    {
+      "id": "lean_insulin_basal",
+      "description": "Basal serum insulin, lean men, steady-state period 120-150 min",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_lean"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 150
+      },
+      "value": 22.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Insulin, glucose, and FFAs",
+        "quote": "Basal concentrations of insulin were increased in obese compared with lean men (46 ± 17 vs. 22 ± 8 pmol/L; P < 0.001)"
+      }
+    },
+    {
+      "id": "obese_ffa_basal",
+      "description": "Basal serum FFA, obese men, steady-state period 120-150 min",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_obese"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 150
+      },
+      "value": 0.49,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.16,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Insulin, glucose, and FFAs",
+        "quote": "FFA concentrations (0.49 ± 0.16 vs. 0.51 ± 0.10 mmol/L; P = 0.402)"
+      }
+    },
+    {
+      "id": "lean_ffa_basal",
+      "description": "Basal serum FFA, lean men, steady-state period 120-150 min",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_lean"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 150
+      },
+      "value": 0.51,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.1,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Insulin, glucose, and FFAs",
+        "quote": "FFA concentrations (0.49 ± 0.16 vs. 0.51 ± 0.10 mmol/L; P = 0.402)"
+      }
+    },
+    {
+      "id": "obese_ffa_clamp",
+      "description": "Serum FFA during hyperinsulinemic clamp steady state (390-420 min), obese men",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_obese"
+      ],
+      "window": {
+        "start_min": 390,
+        "end_min": 421
+      },
+      "value": 0.11,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.04,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Insulin, glucose, and FFAs",
+        "quote": "greater FFA concentrations (0.11 ± 0.04 vs. 0.04 ± 0.02 mmol/L; P < 0.001)"
+      }
+    },
+    {
+      "id": "lean_ffa_clamp",
+      "description": "Serum FFA during hyperinsulinemic clamp steady state (390-420 min), lean men",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_lean"
+      ],
+      "window": {
+        "start_min": 390,
+        "end_min": 421
+      },
+      "value": 0.04,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.02,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Insulin, glucose, and FFAs",
+        "quote": "greater FFA concentrations (0.11 ± 0.04 vs. 0.04 ± 0.02 mmol/L; P < 0.001)"
+      }
+    },
+    {
+      "id": "obese_rq_basal",
+      "description": "Respiratory quotient by indirect calorimetry, basal period, obese men (calorimetry in the same intervals as the steady-state periods)",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_obese"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 150
+      },
+      "value": 0.81,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.03,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Respiratory quotient', obese men Basal",
+        "quote": "Respiratory quotient | 0.81 ± 0.03 | 0.86 ± 0.04 | <0.001 | 0.83 ± 0.04 | 0.92 ± 0.04 | <0.001"
+      }
+    },
+    {
+      "id": "obese_rq_clamp",
+      "description": "Respiratory quotient during clamp steady state, obese men",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_obese"
+      ],
+      "window": {
+        "start_min": 390,
+        "end_min": 421
+      },
+      "value": 0.86,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.04,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Respiratory quotient', obese men Clamp",
+        "quote": "Respiratory quotient | 0.81 ± 0.03 | 0.86 ± 0.04 | <0.001 | 0.83 ± 0.04 | 0.92 ± 0.04 | <0.001"
+      }
+    },
+    {
+      "id": "lean_rq_basal",
+      "description": "Respiratory quotient, basal period, lean men",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_lean"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 150
+      },
+      "value": 0.83,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.04,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Respiratory quotient', lean men Basal",
+        "quote": "Respiratory quotient | 0.81 ± 0.03 | 0.86 ± 0.04 | <0.001 | 0.83 ± 0.04 | 0.92 ± 0.04 | <0.001"
+      }
+    },
+    {
+      "id": "lean_rq_clamp",
+      "description": "Respiratory quotient during clamp steady state, lean men",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_lean"
+      ],
+      "window": {
+        "start_min": 390,
+        "end_min": 421
+      },
+      "value": 0.92,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.04,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Respiratory quotient', lean men Clamp",
+        "quote": "Respiratory quotient | 0.81 ± 0.03 | 0.86 ± 0.04 | <0.001 | 0.83 ± 0.04 | 0.92 ± 0.04 | <0.001"
+      }
+    },
+    {
+      "id": "obese_ee_basal",
+      "description": "Energy expenditure by indirect calorimetry, basal period, obese men",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_obese"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 150
+      },
+      "value": 2112.0,
+      "unit": "kcal/day",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 182.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Energy expenditure (kcal/day)', obese men Basal",
+        "quote": "Energy expenditure (kcal/day) | 2,112 ± 182 | 2,074 ± 150 | 0.196 | 1,790 ± 215 | 1,849 ± 209 | 0.003"
+      }
+    },
+    {
+      "id": "obese_ee_clamp",
+      "description": "Energy expenditure during clamp steady state, obese men",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_obese"
+      ],
+      "window": {
+        "start_min": 390,
+        "end_min": 421
+      },
+      "value": 2074.0,
+      "unit": "kcal/day",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 150.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Energy expenditure (kcal/day)', obese men Clamp",
+        "quote": "Energy expenditure (kcal/day) | 2,112 ± 182 | 2,074 ± 150 | 0.196 | 1,790 ± 215 | 1,849 ± 209 | 0.003"
+      }
+    },
+    {
+      "id": "lean_ee_basal",
+      "description": "Energy expenditure, basal period, lean men",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_lean"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 150
+      },
+      "value": 1790.0,
+      "unit": "kcal/day",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 215.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Energy expenditure (kcal/day)', lean men Basal",
+        "quote": "Energy expenditure (kcal/day) | 2,112 ± 182 | 2,074 ± 150 | 0.196 | 1,790 ± 215 | 1,849 ± 209 | 0.003"
+      }
+    },
+    {
+      "id": "lean_ee_clamp",
+      "description": "Energy expenditure during clamp steady state, lean men",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_lean"
+      ],
+      "window": {
+        "start_min": 390,
+        "end_min": 421
+      },
+      "value": 1849.0,
+      "unit": "kcal/day",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 209.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Energy expenditure (kcal/day)', lean men Clamp",
+        "quote": "Energy expenditure (kcal/day) | 2,112 ± 182 | 2,074 ± 150 | 0.196 | 1,790 ± 215 | 1,849 ± 209 | 0.003"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "VLDL-triglyceride secretion and clearance rates, VLDL-TG concentrations, VLDL-apoB and VLDL-TG/apoB ratio, basal and clamp (Results, Fig. 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "vldl_triglyceride_kinetics"
+      }
+    },
+    {
+      "what": "Endogenous glucose production, basal and clamp, printed as median (range) (Results, Glucose kinetics; Fig. 4A-B)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Clamp M value / glucose infusion rate (4.6 vs 9.9) and glucose Rd, printed per kg fat-free mass (Results; Fig. 4C-F)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Glucose oxidation, nonoxidative glucose disposal and lipid oxidation rates per kg FFM (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Insulin and glucose during the clamp are protocol inputs (clamp insulin printed with unit 'mmol/L', an evident slip), so they are not entered as findings",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Body composition, lipid profile and apoB concentrations (Table 1, Results); these are subject characteristics or markers the model does not carry",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_lipoproteins"
+      }
+    },
+    {
+      "what": "Time courses of insulin, glucose, FFA (Fig. 2) and GIR (Fig. 4C) across the study",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

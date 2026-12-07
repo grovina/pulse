@@ -1,0 +1,431 @@
+{
+  "paper": "bae-2011",
+  "citation": {
+    "authors": "Bae YJ, Bak YK, Kim B et al.",
+    "title": "Coconut-derived D-xylose affects postprandial glucose and insulin responses in healthy individuals",
+    "journal": "Nutrition Research and Practice",
+    "year": 2011,
+    "doi": "10.4162/nrp.2011.5.6.533",
+    "pmid": "22259678",
+    "pmcid": "PMC3259296"
+  },
+  "population": {
+    "n": 49,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 35.4,
+      "sd": 6.4,
+      "min": 25.0,
+      "max": 49.0
+    },
+    "bmi": {
+      "mean": 23.8,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Study 1: 49 Korean adults (25 men, 24 women) recruited by university website advertisement; criteria were fasting serum glucose < 7 mmol/L, no disease, no medication. Some had impaired fasting glucose (8.2%) or dyslipidemia, so they are entered as unselected. Age and BMI are mean ± SD (age range 25-49). Study 2 (n = 50) is entered as an arm override."
+  },
+  "protocols": [
+    {
+      "name": "study1_sucrose_control",
+      "description": "Study 1 control: 50 g sucrose in 130 mL water (no xylose) after an overnight fast, samples 0-120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "sugars_g": 50.0,
+          "form": "liquid",
+          "food": "sucrose solution"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "study2_control_meal",
+      "description": "Study 2 control meal: 60 g muffin plus 200 mL sucrose solution, 64.5 g carbohydrate (sucrose 50 g), 4.5 g fat, 10 g protein, eaten over 10 min after an overnight fast",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 64.5,
+          "fat_g": 4.5,
+          "protein_g": 10.0,
+          "sugars_g": 50.0,
+          "form": "mixed",
+          "food": "muffin and sucrose solution"
+        }
+      ],
+      "prefast_hours": 10,
+      "population": {
+        "age_years": {
+          "mean": 33.7,
+          "sd": 6.0,
+          "min": 25.0,
+          "max": 49.0
+        },
+        "bmi": {
+          "mean": 23.9,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "study1_control_glucose_curve",
+      "description": "Serum glucose after 50 g sucrose without xylose (study 1 control). Read from the plot at 0-120 min, mean ± SD (error bars) with generous uncertainty.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "study1_sucrose_control"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.5,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 6.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.9,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 7.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.0,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 7.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.2,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.5,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 5.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.0,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 4.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.8,
+            "n": 49
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1 (read from the plot, control curve; error bars are SD per Methods)",
+        "quote": "Mean serum glucose responses after ingestion of 50 g sucrose with 5 g (low) xylose, 7.5 g xylose (high), or the control (sucrose)."
+      }
+    },
+    {
+      "id": "study1_control_insulin_curve",
+      "description": "Serum insulin after 50 g sucrose without xylose (study 1 control). Read from the plot at 0-120 min, mean ± SD (error bars) with generous uncertainty.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "study1_sucrose_control"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 40.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 25.0,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 175.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 100.0,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 250.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 145.0,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 230.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 140.0,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 190.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 170.0,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 130.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 90.0,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 55.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 40.0,
+            "n": 49
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2 (read from the plot, control curve; error bars are SD per Methods)",
+        "quote": "Mean serum insulin responses after ingestion of 50 g sucrose with 5 g (low) xylose, 7.5 g xylose (high), or the control (sucrose)."
+      }
+    },
+    {
+      "id": "study2_control_glucose_curve",
+      "description": "Serum glucose after the control muffin plus sucrose meal (study 2). Read from Figure 3 (control meal curve), mean ± SD (error bars) with generous uncertainty.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "study2_control_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.4,
+            "n": 50
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 6.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.85,
+            "n": 50
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 7.55,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.95,
+            "n": 50
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 6.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.2,
+            "n": 50
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 6.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.4,
+            "n": 50
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 5.45,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.9,
+            "n": 50
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.9,
+            "n": 50
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3 (read from the plot, control meal curve; error bars are SD per Methods); Results, Study 2",
+        "quote": "The concentrations of serum glucose at 15 min (P < 0.0001) and 30 min (P < 0.0001) after intake of the test meal were significantly lower than those after intake of the control meal."
+      }
+    },
+    {
+      "id": "study2_control_insulin_curve",
+      "description": "Serum insulin after the control muffin plus sucrose meal (study 2). Read from Figure 4 (control meal curve), mean ± SD (error bars) with generous uncertainty.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "study2_control_meal"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 40.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 25.0,
+            "n": 50
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 265.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 175.0,
+            "n": 50
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 325.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 210.0,
+            "n": 50
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 310.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 210.0,
+            "n": 50
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 265.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 160.0,
+            "n": 50
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 205.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 150.0,
+            "n": 50
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 130.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 130.0,
+            "n": 50
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4 (read from the plot, control meal curve; error bars are SD per Methods); Results, Study 2",
+        "quote": "Additionally, the concentrations of insulin at 15 min (P < 0.0001) and 30 min (P = 0.0136) after intake of the test meal were significantly lower than those after intake of the control meal."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "D-xylose (5 g and 7.5 g) arms in study 1 and the 5 g xylose test meal in study 2: glucose and insulin curves and all differences versus control (Figures 1-4, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "d_xylose_sucrase_inhibitor"
+      }
+    },
+    {
+      "what": "Incremental AUCg and AUCi for 0-15 to 0-120 min, by arm, in Tables 2-5 (values are not in the text provided)",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Baseline HbA1c, total, LDL and HDL cholesterol and triglycerides (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

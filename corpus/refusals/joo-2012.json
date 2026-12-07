@@ -1,0 +1,33 @@
+{
+  "paper": "joo-2012",
+  "citation": {
+    "authors": "Joo EY, Yoon CW, Koo DL et al.",
+    "title": "Adverse Effects of 24 Hours of Sleep Deprivation on Cognition and Stress Hormones",
+    "journal": "Journal of Clinical Neurology (Seoul, Korea)",
+    "year": 2012,
+    "doi": "10.3988/jcn.2012.8.2.146",
+    "pmid": "22787499",
+    "pmcid": "PMC3391620"
+  },
+  "reported": [
+    {
+      "what": "Serum cortisol, epinephrine and norepinephrine before and after 24 h of sleep deprivation (n=6), significantly higher after SD. Fig. 1 is a bar chart of group means with no error bars, so no spread can be read. The Table 1 mean±SD body is empty in the supplied paper text, so its values cannot be quoted.",
+      "location": {
+        "where": "Fig. 1 caption",
+        "quote": "Comparison of serum concentrations of stress hormones before and after 24 h of SD."
+      }
+    },
+    {
+      "what": "Blood pressure and pulse rate unchanged after 24 h of SD; glucose, ESR and CRP also reported as unchanged. No values or uncertainty are given in the text.",
+      "location": {
+        "where": "Results, Subjective fatigue and alertness",
+        "quote": "Mean blood pressure (systolic/diastolic) and pulse rate did not differ between before and after 24 h of SD."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The paper prints no numeric values with a spread in the text. The Table 1 mean±SD cells are missing from the supplied text, and the Fig. 1 and Fig. 2 bars have no error bars, so no finding can be written with an honest uncertainty."
+}

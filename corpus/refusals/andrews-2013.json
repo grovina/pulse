@@ -1,0 +1,33 @@
+{
+  "paper": "andrews-2013",
+  "citation": {
+    "authors": "Andrews J, Pruessner JC",
+    "title": "The Combined Propranolol/TSST Paradigm – A New Method for Psychoneuroendocrinology",
+    "journal": "PLoS ONE",
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0057567",
+    "pmid": "23451243",
+    "pmcid": "PMC3579809"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol, heart rate, blood pressure and salivary alpha-amylase over the Trier Social Stress Test in the placebo and propranolol (80 mg, 60 min before) groups. All values are plotted only in figures and the error bars are not labelled as SD or SEM. The main result is the stress-induced response, which needs a psychosocial stressor input.",
+      "location": {
+        "where": "General Procedure",
+        "quote": "Participants were then exposed to the TSST [3], rested for an additional 100 minutes, and were then debriefed about the nature of the study."
+      }
+    },
+    {
+      "what": "Propranolol versus placebo: significantly higher cortisol at samples 5 and 6 in the propranolol group (Figure 2, read only from the plot).",
+      "location": {
+        "where": "Results, Effects of the Experimental Conditions on Salivary Cortisol",
+        "quote": "This analysis revealed significantly higher cortisol levels at samples 5 and 6 (post-TSST) in the PROP group compared to the PLC group, both p<.05."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "Both arms are exposed to the TSST, a psychosocial stressor the protocol cannot express, and the propranolol arm adds a beta-blocker input the model lacks. All the physiological numbers are figure-only with unlabelled error bars, and the cortisol is salivary, so even the placebo pre-stress baseline cannot be entered."
+}

@@ -1,0 +1,209 @@
+{
+  "paper": "camastra-2013",
+  "citation": {
+    "authors": "Camastra S, Muscelli E, Gastaldelli A et al.",
+    "title": "Long-Term Effects of Bariatric Surgery on Meal Disposal and β-Cell Function in Diabetic and Nondiabetic Patients",
+    "journal": "Diabetes",
+    "year": 2013,
+    "doi": "10.2337/db13-0321",
+    "pmid": "23835342",
+    "pmcid": "PMC3806605"
+  },
+  "population": {
+    "n": 21,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Patients restudied 1 year after laparoscopic RYGB: 10 with type 2 diabetes before surgery and 11 nondiabetic obese. Both groups were off antidiabetic drugs at follow-up. Sex split, age and BMI for the restudied groups are not given in the text provided (Table 1 content was not available), so they are left null.",
+    "traits": [
+      {
+        "name": "roux_en_y_gastric_bypass",
+        "what": "laparoscopic Roux-en-Y gastric bypass, studied 1 year after surgery",
+        "location": {
+          "where": "Research Design and Methods, Subjects",
+          "quote": "These 27 subjects all underwent laparoscopic RYGB; 10 T2D and 11 ND patients were restudied 1 year after surgery."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "nd_postsurgery_mtt",
+      "description": "Mixed meal test 1 year after RYGB in nondiabetic obese patients: 75 g glucose in 150 mL water, 40 g parmesan and one 50-g egg (509 kcal; 16% protein, 28% fat, 56% carbohydrate). Fat and protein grams derived from kcal x fraction: fat 509x0.28/9 = 15.8 g, protein 509x0.16/4 = 20.4 g. Carbohydrate is the printed 75 g glucose drink. Admitted 08:00 after a 12-h fast; tracer infusion started at -120 min, so the meal is taken at about 10:00 and fasting before the meal is about 14 h (12 h + 2 h).",
+      "duration_min": 121,
+      "start_hour": 10.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 15.8,
+          "protein_g": 20.4,
+          "form": "mixed",
+          "food": "75 g glucose drink, parmesan cheese and egg"
+        }
+      ],
+      "prefast_hours": 14,
+      "assumed": [
+        "start_hour",
+        "meals",
+        "prefast_hours"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "roux_en_y_gastric_bypass",
+            "what": "laparoscopic Roux-en-Y gastric bypass, studied 1 year after surgery",
+            "location": {
+              "where": "Research Design and Methods, Subjects",
+              "quote": "These 27 subjects all underwent laparoscopic RYGB; 10 T2D and 11 ND patients were restudied 1 year after surgery."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "t2d_postsurgery_mtt",
+      "description": "Mixed meal test 1 year after RYGB in patients who had type 2 diabetes before surgery: 75 g glucose in 150 mL water, 40 g parmesan and one 50-g egg (509 kcal; 16% protein, 28% fat, 56% carbohydrate). Fat 509x0.28/9 = 15.8 g and protein 509x0.16/4 = 20.4 g derived from the printed percentages. Admitted 08:00 after a 12-h fast; tracer infusion started 180 min before the meal in T2D, so the meal is assumed to be at about 11:00 and fasting before the meal is about 15 h (12 h + 3 h).",
+      "duration_min": 121,
+      "start_hour": 11.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 15.8,
+          "protein_g": 20.4,
+          "form": "mixed",
+          "food": "75 g glucose drink, parmesan cheese and egg"
+        }
+      ],
+      "prefast_hours": 15,
+      "assumed": [
+        "start_hour",
+        "meals",
+        "prefast_hours"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "obese patients with type 2 diabetes before surgery, in remission or improved 1 year after RYGB and off drugs",
+            "location": {
+              "where": "Research Design and Methods, Subjects",
+              "quote": "We studied 12 morbidly obese patients with T2D"
+            }
+          },
+          {
+            "name": "roux_en_y_gastric_bypass",
+            "what": "laparoscopic Roux-en-Y gastric bypass, studied 1 year after surgery",
+            "location": {
+              "where": "Research Design and Methods, Subjects",
+              "quote": "These 27 subjects all underwent laparoscopic RYGB; 10 T2D and 11 ND patients were restudied 1 year after surgery."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "nd_postsurgery_glucose_2h",
+      "description": "Plasma glucose 2 h after the mixed meal, nondiabetic patients 1 year after RYGB (mean ± SEM, n = 11)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nd_postsurgery_mtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 4.23,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.31,
+        "n": 11
+      },
+      "location": {
+        "where": "Discussion, paragraph 2",
+        "quote": "2-h glucose concentrations were significantly higher (5.93 ± 0.53 vs. 4.23 ± 0.31 mmol/L, P = 0.02)"
+      }
+    },
+    {
+      "id": "t2d_postsurgery_glucose_2h",
+      "description": "Plasma glucose 2 h after the mixed meal, patients with prior T2D 1 year after RYGB (mean ± SEM, n = 10)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_postsurgery_mtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 5.93,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.53,
+        "n": 10
+      },
+      "location": {
+        "where": "Discussion, paragraph 2",
+        "quote": "2-h glucose concentrations were significantly higher (5.93 ± 0.53 vs. 4.23 ± 0.31 mmol/L, P = 0.02)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Table 1 and Table 2 (anthropometrics, fasting and mean glucose, insulin, C-peptide, ISR, beta-cell glucose sensitivity, AUCs, insulin sensitivity, glucagon, GLP-1, GIP): table contents were not present in the provided text",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Glucose and insulin time courses before and after RYGB, in ND and T2D groups (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Glucagon, GLP-1 and GIP responses before and after surgery (Figure 6)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Endogenous glucose production and oral glucose appearance AUCs, given as median (IQR); EGP total Ra is not a model series",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Presurgery arms and lean and obese control groups (baseline MTT, Figure 1): the means in the text carry no SEM",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Total oral glucose appearance over 5 h (51, 52, 50 and 62 g), printed without an uncertainty and in grams only",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Postsurgery arms need a RYGB input (accelerated gastric emptying and dumping physiology); the model cannot be told about the anatomy",
+      "missing": {
+        "kind": "input",
+        "name": "roux_en_y_gastric_bypass"
+      }
+    }
+  ]
+}

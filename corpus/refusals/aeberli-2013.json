@@ -1,0 +1,47 @@
+{
+  "paper": "aeberli-2013",
+  "citation": {
+    "authors": "Aeberli I, Hochuli M, Gerber PA et al.",
+    "title": "Moderate Amounts of Fructose Consumption Impair Insulin Sensitivity in Healthy Young Men",
+    "journal": "Diabetes Care",
+    "year": 2013,
+    "doi": "10.2337/dc12-0540",
+    "pmid": "22933433",
+    "pmcid": "PMC3526231"
+  },
+  "reported": [
+    {
+      "what": "Percent hepatic suppression of glucose production during a low-dose euglycemic-hyperinsulinemic clamp, after 3 weeks of 80 g/day fructose (HF) versus 80 g/day glucose (HG)",
+      "location": {
+        "where": "Abstract",
+        "quote": "Hepatic suppression of glucose production during the clamp was significantly lower after HF (59.4 ± 11.0%) than HG (70.3 ± 10.5%, P < 0.05)"
+      }
+    },
+    {
+      "what": "Leptin after the four 3-week sugar-drink interventions, printed as geometric mean ± SD of non-normal data. This is not a CI or an SD of the logs.",
+      "location": {
+        "where": "Results, paragraph 4",
+        "quote": "Compared with HG (2.02 ± 2.28 ng/mL) leptin concentrations were significantly lower after MF (1.26 ± 1.22, P = 0.012) and HF (1.37 ± 2.54 , P = 0.012)"
+      }
+    },
+    {
+      "what": "Fasting lipids (LDL and total cholesterol), glucose, insulin, C-peptide and free fatty acids, and clamp kinetics, after each 3-week intervention. The cell values are in Tables 1 and 2, which are not in the supplied text.",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "Compared with the HG intervention, LDL cholesterol and total cholesterol were significantly higher after the MF, HF, and HS interventions (P < 0.05)."
+      }
+    },
+    {
+      "what": "Clamp insulin is given only as an infusion rate, not as a measured plasma level.",
+      "location": {
+        "where": "Research Design and Methods, Protocol",
+        "quote": "Insulin was infused continuously (bolus of 60 mU/m2/min for 3 min, followed by continuous rate of 15 mU/m2/min)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "timescale",
+    "name": "weeks_of_dietary_intervention"
+  },
+  "detail": "Every result is measured after 3 weeks of daily sweetened-beverage intake, and the model cannot carry a multi-week dietary pre-treatment into a clamp day. The clamp insulin is given only as an infusion rate, and percent hepatic suppression is not a model series. The table values are also missing from the supplied text, so no arm can be entered."
+}

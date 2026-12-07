@@ -1,0 +1,299 @@
+{
+  "paper": "milman-2012",
+  "citation": {
+    "authors": "Milman S, Leu J, Shamoon H et al.",
+    "title": "Opioid Receptor Blockade Prevents Exercise-Associated Autonomic Failure in Humans",
+    "journal": "Diabetes",
+    "year": 2012,
+    "doi": "10.2337/db11-1622",
+    "pmid": "22522612",
+    "pmcid": "PMC3357274"
+  },
+  "population": {
+    "n": 8,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 28.0,
+      "sd": 5.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.2,
+      "sd": 5.7,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 37.0,
+      "sd": 4.2,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eight healthy volunteers (5 men, 3 women), HbA1c 5.4 +/- 0.5%, no history of hypoglycemia, no exercise for 2 weeks before the study; crossover with three sets of studies. Age and BMI are printed as mean +/- value (taken as SD). VO2max from the incremental cycle test, Methods: 'Vo2 max averaged 37 ± 4.2 mL/kg/min'. Only the control arm (day 2 after rest + naloxone on day 1) is entered."
+  },
+  "protocols": [
+    {
+      "name": "day2_hypoglycemic_clamp_control",
+      "description": "Day 2 stepped hyperinsulinemic hypoglycemic clamp in the control studies (rest with naloxone on day 1), preceded by a 30 min fasted run-in. Insulin clamp started at paper t=0 (arm minute 30) at the plasma insulin printed for the control clamps (367.4 pmol/L). Glucose held at 5.0 mmol/L from paper t=10 to 50 (arm 40-80), then 4.4 (arm 80-130), 3.9 (130-180) and 3.3 mmol/L (180-230), the paper's 50 min steps of 10 mg/dL. Arm minute = paper minute + 30; the arm ends at 231.",
+      "duration_min": 231,
+      "start_hour": 9.5,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "unit": "pmol/L",
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 231,
+            "level": 367.4
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 40,
+            "to_min": 80,
+            "level": 5.0
+          },
+          {
+            "from_min": 80,
+            "to_min": 130,
+            "level": 4.4
+          },
+          {
+            "from_min": 130,
+            "to_min": 180,
+            "level": 3.9
+          },
+          {
+            "from_min": 180,
+            "to_min": 231,
+            "level": 3.3
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_baseline_egp",
+      "description": "Baseline endogenous glucose production before insulin on day 2, control studies (the third of three printed values: N-, N+, control)",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_hypoglycemic_clamp_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.1,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Day 2, paragraph 6",
+        "quote": "Mean baseline EGP was similar in all studies (2.2 ± 0.2, 2.1 ± 0.2, and 2.1 ± 0.2 mg/kg/min, in the N−, N+, and control studies, respectively"
+      }
+    },
+    {
+      "id": "control_baseline_insulin",
+      "description": "Baseline plasma insulin on day 2, control studies (third printed value)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_hypoglycemic_clamp_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 47.9,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.5,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Day 2, paragraph 3",
+        "quote": "averaging (in pmol/L) 42.4 ± 4.2 in the N−, 57.64 ± 3.5 in the N+, and 47.9 ± 3.5 in the control studies"
+      }
+    },
+    {
+      "id": "control_gir_first_three_steps",
+      "description": "Average glucose infusion rate during the 5.0, 4.4 and 3.9 mmol/L steps, control studies (paper t=10 to 150)",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_hypoglycemic_clamp_control"
+      ],
+      "window": {
+        "start_min": 40,
+        "end_min": 180
+      },
+      "value": 1.9,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Day 2, paragraph 2",
+        "quote": "comparable in the N− (2.1 ± 0.2), N+ (2.1 ± 0.2), and control (1.9 ± 0.1) studies"
+      }
+    },
+    {
+      "id": "control_gir_3p3_step",
+      "description": "Mean glucose infusion rate during the 3.3 mmol/L step, control studies",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_hypoglycemic_clamp_control"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 230
+      },
+      "value": 0.3,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Day 2, paragraph 2",
+        "quote": "was 1.0 ± 0.1 in the N−, 0.5 ± 0.1 in N+, and 0.3 ± 0.1 in control studies"
+      }
+    },
+    {
+      "id": "control_epi_3p3_step",
+      "description": "Plasma epinephrine during the 3.3 mmol/L step, control studies",
+      "marker": "epinephrine",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_hypoglycemic_clamp_control"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 230
+      },
+      "value": 4192.5,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 502.2,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Day 2, paragraph 4",
+        "quote": "N− studies (2,538.4 ± 256.6) compared with the N+ (3,832.2 ± 480.4) and control studies (4,192.5 ± 502.2"
+      }
+    },
+    {
+      "id": "control_epi_5p0_4p4_steps",
+      "description": "Plasma epinephrine during the 5.0 and 4.4 mmol/L steps (pooled), control studies",
+      "marker": "epinephrine",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_hypoglycemic_clamp_control"
+      ],
+      "window": {
+        "start_min": 40,
+        "end_min": 130
+      },
+      "value": 284.4,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 46.4,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Day 2, paragraph 4",
+        "quote": "(306.3 ± 60.6, 365.2 ± 46.4, and 284.4 ± 46.4 pmol/L in the N−, N+, and control studies, respectively"
+      }
+    },
+    {
+      "id": "control_egp_3p3_step",
+      "description": "Endogenous glucose production averaged over the final 30 min of the 60 mg/dL (3.3 mmol/L) step, control studies; read from the bar chart (bar about 1.8, error bar top about 1.97), uncertainty generous",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_hypoglycemic_clamp_control"
+      ],
+      "window": {
+        "start_min": 200,
+        "end_min": 230
+      },
+      "value": 1.8,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.17,
+        "n": 8
+      },
+      "location": {
+        "where": "Figure 4 (control bar at the 60 mg/dl step), read from the plot",
+        "quote": "EGP on day 2 averaged for the final 30 min of each glucose step in the N−, N+, and control studies."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Day-1 exercise (90 min at 60% VO2max, twice) with naloxone (N+) or saline (N-) and the resulting day-2 differences in epinephrine, norepinephrine, EGP and glucose infusion (Results, Figs 1, 3, 4)",
+      "missing": {
+        "kind": "input",
+        "name": "naloxone_infusion"
+      }
+    },
+    {
+      "what": "Day-1 naloxone infusion in the entered control arm, and the two-day structure (day-1 antecedent condition then overnight then day 2)",
+      "missing": {
+        "kind": "timescale",
+        "name": "multi_day_antecedent_protocol"
+      }
+    },
+    {
+      "what": "Plasma norepinephrine during the 3.3 mmol/L step and across steps (Results, Fig 3B)",
+      "missing": {
+        "kind": "marker",
+        "name": "norepinephrine"
+      }
+    },
+    {
+      "what": "Serum beta-endorphin on day 1 and C-peptide on day 2",
+      "missing": {
+        "kind": "marker",
+        "name": "beta_endorphin"
+      }
+    },
+    {
+      "what": "Percent EGP suppression and recovery (about 65% suppression; 53%, 92%, 85% recovery at 3.3 mmol/L)",
+      "missing": {
+        "kind": "operator",
+        "name": "percent_recovery_of_egp"
+      }
+    },
+    {
+      "what": "Glucagon and cortisol curves on day 2 (Fig 3C, 3D)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

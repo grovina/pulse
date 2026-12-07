@@ -1,0 +1,229 @@
+{
+  "paper": "pacini-2012",
+  "citation": {
+    "authors": "Pacini G, Tura A, Winhofer Y et al.",
+    "title": "Incretin Effect in Women with Former Gestational Diabetes within a Short Period after Delivery",
+    "journal": "International Journal of Endocrinology",
+    "year": 2012,
+    "doi": "10.1155/2012/247392",
+    "pmid": "22577378",
+    "pmcid": "PMC3345226"
+  },
+  "population": {
+    "n": 139,
+    "sex": "female",
+    "age_years": {
+      "mean": 33.5,
+      "sd": 5.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.3,
+      "sd": 5.1,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "104 women with former gestational diabetes (fGDM) studied within 6 months after delivery, plus 35 healthy controls after normal pregnancy (CNT). Top-level age and BMI are the fGDM values from Table 1 (mean ± SE 33.5 ± 0.5 y; 27.3 ± 0.5 kg/m2). I computed the SDs as SE x sqrt(104). The fGDM group includes 6 women with type 2 diabetes. Each arm carries its own group values.",
+    "traits": [
+      {
+        "name": "gestational_diabetes_history",
+        "what": "women with former gestational diabetes studied within 6 months after delivery",
+        "location": {
+          "where": "Materials and Methods, first paragraph",
+          "quote": "A total of 104 fGDM were studied within 6 months after delivery"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_fgdm",
+      "description": "Fasting sample before the OGTT/IVGTT in women with former gestational diabetes (Table 1 fGDM column); short fasted arm",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 33.5,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.3,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "fasted_cnt",
+      "description": "Fasting sample before the OGTT/IVGTT in healthy women after normal pregnancy (Table 1 CNT column); short fasted arm",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 31.8,
+          "sd": 5.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.3,
+          "sd": 5.9,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fgdm_fasting_glucose",
+      "description": "Fasting plasma glucose in women with former gestational diabetes (mean ± SE, n = 104)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_fgdm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.08,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 104
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column fGDM",
+        "quote": "Fasting glucose (mmol/L) | 5.08 ± 0.08 | 4.62 ± 0.06 | 0.0008"
+      }
+    },
+    {
+      "id": "cnt_fasting_glucose",
+      "description": "Fasting plasma glucose in healthy women after normal pregnancy (mean ± SE, n = 35)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_cnt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.62,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.06,
+        "n": 35
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column CNT",
+        "quote": "Fasting glucose (mmol/L) | 5.08 ± 0.08 | 4.62 ± 0.06 | 0.0008"
+      }
+    },
+    {
+      "id": "fgdm_fasting_insulin",
+      "description": "Fasting insulin in women with former gestational diabetes (mean ± SE, n = 104)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_fgdm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 60.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 104
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', column fGDM",
+        "quote": "Fasting insulin (pmol/L) | 60 ± 4 | 57 ± 5 | 0.668"
+      }
+    },
+    {
+      "id": "cnt_fasting_insulin",
+      "description": "Fasting insulin in healthy women after normal pregnancy (mean ± SE, n = 35)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_cnt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 57.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 35
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', column CNT",
+        "quote": "Fasting insulin (pmol/L) | 60 ± 4 | 57 ± 5 | 0.668"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "C-peptide fasting values, AUCs and dynamic AUCs in OGTT and IVGTT (Table 1, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Glucose AUC in OGTT and IVGTT (Table 1) is printed as 'mol/L 3 h'. This unit is not accepted. Suprabasal glucose AUC (dAUCGL) is printed in 'mmol/L 3 h'.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Beta-cell function indices BCOG and BCIV, and percent incretin effect, overall and normalized to BMI (Table 2, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index_ratio_of_areas"
+      }
+    },
+    {
+      "what": "IVGTT with insulin infusion at minute 20: full glucose and insulin time courses are not tabulated",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

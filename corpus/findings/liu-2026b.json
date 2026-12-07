@@ -1,0 +1,1216 @@
+{
+  "paper": "liu-2026b",
+  "citation": {
+    "authors": "Liu D, Tian P, Hou Y et al.",
+    "title": "Characteristics and correlation analysis of postprandial free fatty acids and cortisol levels in males after different meals: a clinical trial",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2026,
+    "doi": "10.3389/fendo.2026.1760358",
+    "pmid": "41928891",
+    "pmcid": "PMC13038557"
+  },
+  "population": {
+    "n": 11,
+    "sex": "male",
+    "age_years": {
+      "mean": 37.45,
+      "sd": 5.07,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.33,
+      "sd": 1.63,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eleven healthy Han Chinese men aged 30-50 y (enrolment range), screened by normal OGTT, lipids, blood pressure, liver, kidney and thyroid function; crossover design. Age and BMI are mean ± SD from Results, Basic data."
+  },
+  "protocols": [
+    {
+      "name": "hf_meal",
+      "description": "700 kcal high-fat mixed liquid meal (Table 1: 26.3 g carbohydrate, 46.7 g fat, 43.8 g protein) after an overnight fast, observed 6 h",
+      "duration_min": 361,
+      "start_hour": 7.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 26.3,
+          "fat_g": 46.7,
+          "protein_g": 43.8,
+          "fat_g_by_type": {
+            "saturated": 14.5,
+            "monounsaturated": 21.4,
+            "polyunsaturated": 10.9
+          },
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 9.5,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fat_meal",
+      "description": "75 g fat as medium-chain triglyceride beverage (Table 1: 5.6 g carbohydrate, 75 g fat, no protein) after an overnight fast, observed 6 h",
+      "duration_min": 361,
+      "start_hour": 7.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 5.6,
+          "fat_g": 75.0,
+          "protein_g": 0.0,
+          "fat_g_by_type": {
+            "saturated": 23.3,
+            "monounsaturated": 34.3,
+            "polyunsaturated": 17.4
+          },
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 9.5,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "protein_meal",
+      "description": "75 g whey protein drink (Table 1: 3.8 g carbohydrate, 0.9 g fat, 75 g protein) after an overnight fast, observed 6 h",
+      "duration_min": 361,
+      "start_hour": 7.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 3.8,
+          "fat_g": 0.9,
+          "protein_g": 75.0,
+          "protein_source": "whey",
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 9.5,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "glucose_meal",
+      "description": "75 g glucose in 300 mL (OGTT) after an overnight fast, observed 3 h",
+      "duration_min": 181,
+      "start_hour": 7.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 9.5,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "hf_ffa_a",
+      "description": "Serum FFA after the high-fat mixed meal, 0-3 h, mean ± SD",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "hf_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.59,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.19,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.51,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.14,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.43,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.12,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 0.64,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.19,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 5, column High fat, 0-3 h",
+        "quote": "0h | 0.59 ± 0.19 ; 1h | 0.51 ± 0.14 ; 2h | 0.43 ± 0.120* ; 3h | 0.64 ± 0.19b"
+      }
+    },
+    {
+      "id": "hf_ffa_b",
+      "description": "Serum FFA after the high-fat mixed meal, 4-6 h, mean ± SD",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "hf_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 240,
+          "value": 0.75,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.27,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 0.84,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.33,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 1.11,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.39,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 5, column High fat, 4-6 h",
+        "quote": "4h | 0.75 ± 0.27abc ; 5h | 0.84 ± 0.33abc ; 6h | 1.11 ± 0.39*abcde"
+      }
+    },
+    {
+      "id": "fat_ffa_a",
+      "description": "Serum FFA after the 75 g fat meal, 0-3 h, mean ± SD",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "fat_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.68,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.2,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.87,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.15,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 1.47,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.37,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 1.53,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.33,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 5, column Fat, 0-3 h",
+        "quote": "0h | 0.68 ± 0.20 ; 1h | 0.87 ± 0.15* ; 2h | 1.47 ± 0.37*a ; 3h | 1.53 ± 0.33*a"
+      }
+    },
+    {
+      "id": "fat_ffa_b",
+      "description": "Serum FFA after the 75 g fat meal, 4-6 h, mean ± SD",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "fat_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 240,
+          "value": 1.78,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.48,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 1.77,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.54,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 1.51,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.57,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 5, column Fat, 4-6 h",
+        "quote": "4h | 1.78 ± 0.48*a ; 5h | 1.77 ± 0.54*ab ; 6h | 1.51 ± 0.57*ad"
+      }
+    },
+    {
+      "id": "protein_ffa_a",
+      "description": "Serum FFA after the 75 g protein meal, 0-3 h, mean ± SD",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "protein_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.57,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.1,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.33,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.06,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.23,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.07,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 0.25,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.1,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 5, column Protein, 0-3 h",
+        "quote": "0h | 0.57 ± 0.10 ; 1h | 0.33 ± 0.06*a ; 2h | 0.23 ± 0.07*a ; 3h | 0.25 ± 0.10*"
+      }
+    },
+    {
+      "id": "protein_ffa_b",
+      "description": "Serum FFA after the 75 g protein meal, 4-6 h, mean ± SD",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "protein_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 240,
+          "value": 0.39,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.15,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 0.46,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.23,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 0.54,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.18,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 5, column Protein, 4-6 h",
+        "quote": "4h | 0.39 ± 0.15*bc ; 5h | 0.46 ± 0.23bc ; 6h | 0.54 ± 0.18abcd"
+      }
+    },
+    {
+      "id": "glucose_ffa_curve",
+      "description": "Serum FFA after the 75 g glucose meal, mean ± SD",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "glucose_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.71,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.17,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 0.54,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.16,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.1,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.26,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.06,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 0.47,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.24,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 5, column Glucose",
+        "quote": "0h | 0.71 ± 0.17 ; 0.5h | 0.54 ± 0.16* ; 1h | 0.40 ± 0.10*# ; 2h | 0.26 ± 0.06*#a ; 3h | 0.47 ± 0.24*b"
+      }
+    },
+    {
+      "id": "hf_glucose_a",
+      "description": "Serum glucose after the high-fat mixed meal, 0-3 h, mean ± SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "hf_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.02,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.55,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 5.29,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.7,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.25,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.44,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.37,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.31,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column High fat, 0-3 h (unit mmol/L from Figure 1 axis)",
+        "quote": "0h | 5.02 ± 0.55 ; 1h | 5.29 ± 0.70 ; 2h | 5.25 ± 0.44 ; 3h | 4.37 ± 0.31*ab"
+      }
+    },
+    {
+      "id": "hf_glucose_b",
+      "description": "Serum glucose after the high-fat mixed meal, 4-6 h, mean ± SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "hf_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 240,
+          "value": 4.37,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.29,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 4.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.27,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 4.77,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.31,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column High fat, 4-6 h (unit mmol/L from Figure 1 axis)",
+        "quote": "4h | 4.37 ± 0.29*ab ; 5h | 4.40 ± 0.27*ab ; 6h | 4.77 ± 0.31*abcde"
+      }
+    },
+    {
+      "id": "fat_glucose_a",
+      "description": "Serum glucose after the 75 g fat meal, 0-3 h, mean ± SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "fat_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.92,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.32,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 4.68,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.36,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 4.74,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.4,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.24,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column Fat, 0-3 h (unit mmol/L from Figure 1 axis)",
+        "quote": "0h | 4.92 ± 0.32 ; 1h | 4.68 ± 0.36 ; 2h | 4.74 ± 0.40 ; 3h | 4.70 ± 0.24*"
+      }
+    },
+    {
+      "id": "fat_glucose_b",
+      "description": "Serum glucose after the 75 g fat meal, 4-6 h, mean ± SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "fat_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 240,
+          "value": 4.86,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.12,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 4.43,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.18,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 4.53,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.24,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column Fat, 4-6 h (unit mmol/L from Figure 1 axis)",
+        "quote": "4h | 4.86 ± 0.12c ; 5h | 4.43 ± 0.18*abcd ; 6h | 4.53 ± 0.24*d"
+      }
+    },
+    {
+      "id": "protein_glucose_a",
+      "description": "Serum glucose after the 75 g protein meal, 0-3 h, mean ± SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "protein_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.01,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.64,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 4.59,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.38,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 4.49,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.57,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.57,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.5,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column Protein, 0-3 h (unit mmol/L from Figure 1 axis)",
+        "quote": "0h | 5.01 ± 0.64 ; 1h | 4.59 ± 0.38 ; 2h | 4.49 ± 0.57 ; 3h | 4.57 ± 0.50*"
+      }
+    },
+    {
+      "id": "protein_glucose_b",
+      "description": "Serum glucose after the 75 g protein meal, 4-6 h, mean ± SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "protein_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 240,
+          "value": 4.32,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.42,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 4.45,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.35,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 4.68,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.27,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column Protein, 4-6 h (unit mmol/L from Figure 1 axis)",
+        "quote": "4h | 4.32 ± 0.42* ; 5h | 4.45 ± 0.35* ; 6h | 4.68 ± 0.27de"
+      }
+    },
+    {
+      "id": "glucose_glucose_curve",
+      "description": "Serum glucose after the 75 g glucose load (OGTT), mean ± SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "glucose_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.04,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.27,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 8.43,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.92,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 8.38,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.35,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.84,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.48,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 3.87,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.57,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column Glucose (unit mmol/L from Figure 1 axis)",
+        "quote": "0h | 5.04 ± 0.27 ; 0.5h | 8.43 ± 0.92* ; 1h | 8.38 ± 2.35* ; 2h | 5.84 ± 1.48#a ; 3h | 3.87 ± 0.57*#ab"
+      }
+    },
+    {
+      "id": "hf_insulin_a",
+      "description": "Serum insulin after the high-fat mixed meal, 0-3 h, mean ± SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "hf_meal"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 8.41,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.42,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 58.64,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 30.49,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 44.58,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 33.46,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 20.31,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 11.71,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, column High fat, 0-3 h (unit µU/mL from Figure 1 axis)",
+        "quote": "0h | 8.41 ± 4.42 ; 1h | 58.64 ± 30.49* ; 2h | 44.58 ± 33.46* ; 3h | 20.31 ± 11.71*ab"
+      }
+    },
+    {
+      "id": "hf_insulin_b",
+      "description": "Serum insulin after the high-fat mixed meal, 4-6 h, mean ± SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "hf_meal"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 240,
+          "value": 8.38,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.09,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 5.43,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.06,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 4.72,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.43,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, column High fat, 4-6 h (unit µU/mL from Figure 1 axis)",
+        "quote": "4h | 8.38 ± 4.09abc ; 5h | 5.43 ± 2.06*abcd ; 6h | 4.72 ± 2.43*abcd"
+      }
+    },
+    {
+      "id": "fat_insulin_a",
+      "description": "Serum insulin after the 75 g fat meal, 0-3 h, mean ± SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "fat_meal"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 9.13,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 3.77,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 15.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.8,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 11.94,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.42,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 8.74,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 3.91,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, column Fat, 0-3 h (unit µU/mL from Figure 1 axis)",
+        "quote": "0h | 9.13 ± 3.77 ; 1h | 15.20 ± 8.80* ; 2h | 11.94 ± 5.42* ; 3h | 8.74 ± 3.91ab"
+      }
+    },
+    {
+      "id": "fat_insulin_b",
+      "description": "Serum insulin after the 75 g fat meal, 4-6 h, mean ± SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "fat_meal"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 240,
+          "value": 9.36,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 6.66,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 6.22,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.22,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 6.04,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 3.07,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, column Fat, 4-6 h (unit µU/mL from Figure 1 axis)",
+        "quote": "4h | 9.36 ± 6.66ab ; 5h | 6.22 ± 4.22*abcd ; 6h | 6.04 ± 3.07*abc"
+      }
+    },
+    {
+      "id": "protein_insulin_a",
+      "description": "Serum insulin after the 75 g protein meal, 0-3 h, mean ± SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "protein_meal"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 7.08,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.77,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 37.34,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 15.03,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 33.84,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 17.16,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 17.69,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 7.91,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, column Protein, 0-3 h (unit µU/mL from Figure 1 axis)",
+        "quote": "0h | 7.08 ± 2.77 ; 1h | 37.34 ± 15.03* ; 2h | 33.84 ± 17.16* ; 3h | 17.69 ± 7.91*ab"
+      }
+    },
+    {
+      "id": "protein_insulin_b",
+      "description": "Serum insulin after the 75 g protein meal, 4-6 h, mean ± SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "protein_meal"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 240,
+          "value": 10.87,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.55,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 5.78,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.31,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 3.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.61,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, column Protein, 4-6 h (unit µU/mL from Figure 1 axis)",
+        "quote": "4h | 10.87 ± 5.55*abc ; 5h | 5.78 ± 4.31abcd ; 6h | 3.60 ± 1.61*abcd"
+      }
+    },
+    {
+      "id": "glucose_insulin_a",
+      "description": "Serum insulin after the 75 g glucose load (OGTT), 0-1 h, mean ± SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "glucose_meal"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 6.87,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.73,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 52.74,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 22.35,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 73.65,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 41.94,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, column Glucose, 0-1 h (unit µU/mL from Figure 1 axis)",
+        "quote": "0h | 6.87 ± 2.73 ; 0.5h | 52.74 ± 22.35* ; 1h | 73.65 ± 41.94*"
+      }
+    },
+    {
+      "id": "glucose_insulin_b",
+      "description": "Serum insulin after the 75 g glucose load (OGTT), 2-3 h, mean ± SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "glucose_meal"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 120,
+          "value": 41.33,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 26.66,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 7.85,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 6.41,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, column Glucose, 2-3 h (unit µU/mL from Figure 1 axis)",
+        "quote": "2h | 41.33 ± 26.66*a ; 3h | 7.85 ± 6.41#ab"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "serum cortisol after each meal (Table 6, Figure 4): the table prints no unit and the figure axis unit is implausible for values of 70-160",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "75 g fructose meal arm: glucose, insulin and FFA curves (Tables 2, 3, 5); fructose differs from glucose at equal grams",
+      "missing": {
+        "kind": "input",
+        "name": "sugar_type"
+      }
+    },
+    {
+      "what": "triglycerides, total cholesterol, LDL-C and HDL-C after meals (Table 4, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "cross-sectional correlations between cortisol and FFA at each time (Table 8); cortisol not enterable",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "mixed-effects comparison of cortisol slopes after high-fat and fat meals (Table 7)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "paper": "sathananthan-2013",
+  "citation": {
+    "authors": "Sathananthan M, Farrugia LP, Miles JM et al.",
+    "title": "Direct Effects of Exendin-(9,39) and GLP-1-(9,36)amide on Insulin Action, β-Cell Function, and Glucose Metabolism in Nondiabetic Subjects",
+    "journal": "Diabetes",
+    "year": 2013,
+    "doi": "10.2337/db13-0140",
+    "pmid": "23545708",
+    "pmcid": "PMC3717878"
+  },
+  "reported": [
+    {
+      "what": "Fasting and peak plasma glucose on the saline control day (mean ± unlabelled spread, n = 11). The paper never says whether the ± is SD or SEM.",
+      "location": {
+        "where": "Results, Plasma glucose, insulin, C-peptide, and glucagon concentrations, paragraph 1",
+        "quote": "Fasting glucose concentrations did not differ among study days (5.2 ± 0.1 vs. 5.1 ± 0.1 vs. 5.1 ± 0.1 vs. 5.1 ± 0.1 mmol/L for the saline, Ex 30, Ex 300, and GLP-1-[9,36] study days, respectively; P = 0.14)."
+      }
+    },
+    {
+      "what": "Integrated area above basal glucose on the saline day compared with Ex 300 (mean ± unlabelled spread). The spread is not labelled as SD or SEM.",
+      "location": {
+        "where": "Results, Plasma glucose, insulin, C-peptide, and glucagon concentrations, paragraph 1",
+        "quote": "365 ± 43 vs. 492 ± 49 mmol per 6 h; P = 0.05"
+      }
+    },
+    {
+      "what": "Insulin action (Si) on the saline day (mean ± unlabelled spread). The spread is not labelled as SD or SEM.",
+      "location": {
+        "where": "Results, Insulin action, β-cell responsivity, DI, and hepatic extraction, paragraph 1",
+        "quote": "lower with Ex 300 than saline (18 ± 3 vs. 25 ± 4 10−4 dL/kg[min per μU/mL]; P = 0.03)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "Every number in the paper is given as 'mean ± x', and neither the text, the methods nor the figure captions say whether x is SD or SEM, so no finding can carry an honest uncertainty."
+}

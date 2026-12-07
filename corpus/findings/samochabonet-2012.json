@@ -1,0 +1,211 @@
+{
+  "paper": "samochabonet-2012",
+  "citation": {
+    "authors": "Samocha-Bonet D, Campbell LV, Mori TA et al.",
+    "title": "Overfeeding Reduces Insulin Sensitivity and Increases Oxidative Stress, without Altering Markers of Mitochondrial Content and Function in Humans",
+    "journal": "PLoS ONE",
+    "year": 2012,
+    "doi": "10.1371/journal.pone.0036320",
+    "pmid": "22586466",
+    "pmcid": "PMC3346759"
+  },
+  "population": {
+    "n": 40,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 37.0,
+      "sd": 12.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.6,
+      "sd": 3.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Forty non-obese sedentary men (n=20) and women (n=20), 37±2 y (SEM) and BMI 25.6±0.6 kg/m2 (SEM). The SDs are computed as SEM x sqrt(40). Some participants had a first-degree relative with type 2 diabetes (n=17), and 5 women were post-menopausal. The paper does not describe a glucose-tolerance screen, so the status is unselected. Baseline values are those before the 28-day overfeeding."
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasted_morning",
+      "description": "Baseline (day 0, before overfeeding) fasting morning measurements after a standardised baseline diet; no meal in the arm",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Baseline fasting blood glucose, whole cohort, mean ± SEM (n=40)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.06,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/L)', whole cohort Baseline column",
+        "quote": "Glucose (mmol/L) | 4.5±0.06"
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Baseline fasting serum insulin (RIA), whole cohort, mean ± SEM (n=40)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 65.5,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.3,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (pmol/L)', whole cohort Baseline column",
+        "quote": "Fasting insulin (pmol/L) | 65.5±3.3"
+      }
+    },
+    {
+      "id": "baseline_fasting_nefa",
+      "description": "Baseline fasting serum NEFA, whole cohort, mean ± SEM (n=40)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row 'NEFA(mmol/L)', whole cohort Baseline column",
+        "quote": "NEFA(mmol/L) | 0.30±0.02"
+      }
+    },
+    {
+      "id": "baseline_fasting_lactate",
+      "description": "Baseline fasting plasma lactate, whole cohort, mean ± SEM (n=40)",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.68,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.04,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row 'Lactate (mmol/L)', whole cohort Baseline column",
+        "quote": "Lactate (mmol/L) | 0.68±0.04"
+      }
+    },
+    {
+      "id": "baseline_respiratory_quotient",
+      "description": "Baseline fasting respiratory quotient by indirect calorimetry, whole cohort, mean ± SEM (n=40)",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.81,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row 'Respiratory quotient', whole cohort Baseline column",
+        "quote": "Respiratory quotient | 0.81±0.01"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Day 3 and day 28 of overfeeding (+1040 kcal/day, 45% fat) fasting glucose, insulin, NEFA, lactate, RQ, HOMA-IR, weight (Table 1)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_overfeeding"
+      }
+    },
+    {
+      "what": "Glucose infusion rate during the hyperinsulinemic-euglycemic clamp (60 mU/m2/min), baseline and day 28, in µmol/kg FFM/min (Table 1); no plasma insulin level is printed and the unit is per fat-free mass",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Urinary F2-isoprostanes and skeletal muscle protein carbonyls (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "oxidative_stress_markers"
+      }
+    },
+    {
+      "what": "Skeletal muscle mitochondrial proteins (complexes I, II and V, PGC1α, UCP3, MnSOD, CPT1b), enzyme activities (citrate synthase, βHAD, hexokinase, PFK) and ex vivo palmitate oxidation (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_mitochondrial_content"
+      }
+    },
+    {
+      "what": "Serum antioxidant capacity (ABTS assay), Results text",
+      "missing": {
+        "kind": "marker",
+        "name": "serum_antioxidant_capacity"
+      }
+    },
+    {
+      "what": "Baseline body weight, BMI and total body fat percentage (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

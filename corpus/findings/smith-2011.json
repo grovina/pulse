@@ -1,0 +1,196 @@
+{
+  "paper": "smith-2011",
+  "citation": {
+    "authors": "Smith TJ, Schwarz JM, Montain SJ et al.",
+    "title": "High protein diet maintains glucose production during exercise-induced energy deficit: a controlled trial",
+    "journal": "Nutrition & Metabolism",
+    "year": 2011,
+    "doi": "10.1186/1743-7075-8-26",
+    "pmid": "21527019",
+    "pmcid": "PMC3100238"
+  },
+  "population": {
+    "n": 19,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.0,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "vo2max": {
+      "mean": 59.0,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Nineteen healthy, aerobically trained men who completed the isotope infusions (of 26 recruited). Age and VO2peak are mean ± SD from the Abstract. Abstract: 'Nineteen men ([mean ± SD] 23 ± 2 y, VO2peak 59 ± 5 ml·kg-1·min-1)'. VO2peak was measured on a cycle ergometer. BMI is not printed. Height and weight are in Table 1 per group.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "fasted_rest_d4",
+      "description": "Resting fasted morning blood sample on study day 4 (end of the 4-day energy-balance run-in), after fasting from 18:00 the evening before. The paper does not state the draw time of the biochemistry sample; 06:00 (the infusion start) and 12 h of fasting are inferred, and the arm duration is assumed. The 4 days of controlled diet and exercise, and the protein-level difference between groups, are not entered.",
+      "duration_min": 30,
+      "start_hour": 6.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "d4_fasting_glucose",
+      "description": "Fasting plasma glucose on D4 (energy balance), all 19 men pooled",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_rest_d4"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 92.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.9,
+        "n": 19
+      },
+      "location": {
+        "where": "Results, Blood Biochemistries, paragraph 2 (pooled D4 value)",
+        "quote": "glucose: 92.1 ± 7.9 mg·dL-1"
+      }
+    },
+    {
+      "id": "d4_fasting_insulin",
+      "description": "Fasting plasma insulin on D4 (energy balance), all 19 men pooled",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_rest_d4"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.9,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.7,
+        "n": 19
+      },
+      "location": {
+        "where": "Results, Blood Biochemistries, paragraph 2 (pooled D4 value)",
+        "quote": "insulin: 6.9 ± 2.7 μU·mL-1"
+      }
+    },
+    {
+      "id": "d4_fasting_bhb",
+      "description": "Fasting plasma beta-hydroxybutyrate on D4 (energy balance), all 19 men pooled",
+      "marker": "bhb",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_rest_d4"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.13,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.08,
+        "n": 19
+      },
+      "location": {
+        "where": "Results, Blood Biochemistries, paragraph 1 (pooled D4 value)",
+        "quote": "D4 (0.13 ± 0.08 mmol·L-1)"
+      }
+    },
+    {
+      "id": "d4_fasting_glucagon",
+      "description": "Fasting plasma glucagon on D4 (energy balance), all 19 men pooled",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_rest_d4"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 50.4,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 21.4,
+        "n": 19
+      },
+      "location": {
+        "where": "Results, Blood Biochemistries, paragraph 3 (pooled D4 value)",
+        "quote": "D4: 50.4 ± 21.4 pg·mL-1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Day-12 values after 7 days of added exercise (1000 kcal/d) with energy balance, deficit, or deficit plus high protein: glucose, insulin, BHB, glucagon, endogenous glucose production, gluconeogenic fraction, glycogen breakdown, by group (Table 4, Results)",
+      "missing": {
+        "kind": "timescale",
+        "name": "days_of_exercise_energy_deficit"
+      }
+    },
+    {
+      "what": "High-protein (1.8 g/kg/d) against moderate-protein diet for 11 days (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "multi_day_dietary_protein_intervention"
+      }
+    },
+    {
+      "what": "Endogenous glucose production by group on D4 and D12 and its change. Table 4 prints the unit as g·kg-1·min-1 although the Abstract gives mg·kg-1·min-1 for the same quantity, so the unit is ambiguous (Table 4, Abstract)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Fraction of glucose production from gluconeogenesis (MIDA) and derived glycogen breakdown (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "glycogen_breakdown"
+      }
+    },
+    {
+      "what": "Fasting free fatty acids and glycerol by group on D4 and D12 (Table 4). No pooled value is printed, and the group arms differ only in the multi-day intervention.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Resting RER, VO2 and substrate oxidation rates by group (Table 3). The measurement time and state are not tied to a fasted sample, and the carbohydrate and fat oxidation units are inconsistent.",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Mean change from D4 with 95% CI, by group, for GP, fgng, GB and blood chemistries (Figures 2 and 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

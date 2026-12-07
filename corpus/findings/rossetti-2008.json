@@ -1,0 +1,291 @@
+{
+  "paper": "rossetti-2008",
+  "citation": {
+    "authors": "Rossetti P, Porcellati F, Busciantella Ricci N et al.",
+    "title": "Effect of Oral Amino Acids on Counterregulatory Responses and Cognitive Function During Insulin-Induced Hypoglycemia in Nondiabetic and Type 1 Diabetic People",
+    "journal": "Diabetes",
+    "year": 2008,
+    "doi": "10.2337/db08-0276",
+    "pmid": "18390791",
+    "pmcid": "PMC2453632"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 32.0,
+      "sd": 7.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.0,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Ten healthy nondiabetic volunteers (5 men), age 32 ± 7 years, BMI 23 ± 2 kg/m2 (means ± SD). The ten type 1 diabetic subjects (age 30 ± 8, BMI 22.7 ± 1.8) are not entered. Findings use the nondiabetic group only."
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasted",
+      "description": "Nondiabetic subjects fasted in the morning at the General Clinical Research Center, before insulin was started. Table 1 basal levels are the average of the -30 and 0 min samples (08:30 to 09:00 on the paper's clock, insulin started at 0900 h). Modelled as a 30 min fasted run-in.",
+      "duration_min": 30,
+      "start_hour": 8.5,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "hypo_placebo",
+      "description": "Hyperinsulinemic stepped-down glucose clamp, nondiabetic subjects, placebo drink (2 g sucrose and 1 g aspartame, treated as no meal) at 30 min. Insulin infusion 2 mU/kg/min from 0 min. Plasma insulin was only plotted (Fig. 1, about 190 uU/mL, read from the plot), so it is entered as an approximate plateau. Plasma glucose is 90 mg/dL to 60 min, then falls to 47 mg/dL by 120 min (stepped approximation of the plotted fall) and is held at 47 until 160 min. Steps are read from Fig. 1.",
+      "duration_min": 161,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 161,
+            "level": 190.0
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 90.0
+          },
+          {
+            "from_min": 60,
+            "to_min": 75,
+            "level": 82.0
+          },
+          {
+            "from_min": 75,
+            "to_min": 90,
+            "level": 70.0
+          },
+          {
+            "from_min": 90,
+            "to_min": 105,
+            "level": 58.0
+          },
+          {
+            "from_min": 105,
+            "to_min": 120,
+            "level": 50.0
+          },
+          {
+            "from_min": 120,
+            "to_min": 161,
+            "level": 47.0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "insulin_clamp",
+        "glucose_clamp"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "basal_glucagon_nondiabetic",
+      "description": "Basal plasma glucagon (mean of -30 and 0 min), nondiabetic subjects, hypoglycemia-placebo study column",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 67.0,
+      "unit": "ng/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, Glucagon, Basal levels, nondiabetic, Hypoglycemia-placebo column",
+        "quote": "Basal levels (ng/l) | 67 ± 4 | 69 ± 5 | 77 ± 4"
+      }
+    },
+    {
+      "id": "basal_adrenaline_nondiabetic",
+      "description": "Basal plasma adrenaline (mean of -30 and 0 min), nondiabetic subjects, hypoglycemia-placebo study column",
+      "marker": "epinephrine",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.2,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, Adrenaline, Basal levels, nondiabetic, Hypoglycemia-placebo column",
+        "quote": "Basal levels (nmol/l) | 0.2 ± 0.1 | 0.1 ± 0.1† | 0.4 ± 0.1§"
+      }
+    },
+    {
+      "id": "hypo_placebo_glucagon_cmax",
+      "description": "Per-person maximal plasma glucagon during the clamped hypoglycemia period (120-160 min), nondiabetic, placebo study",
+      "marker": "glucagon",
+      "statistic": "peak_value",
+      "protocols": [
+        "hypo_placebo"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 161
+      },
+      "value": 142.0,
+      "unit": "ng/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 20.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, Glucagon, Cmax, nondiabetic, Hypoglycemia-placebo column",
+        "quote": "Cmax (ng/l) | 142 ± 20 | 394 ± 36§ | 137 ± 18"
+      }
+    },
+    {
+      "id": "hypo_placebo_adrenaline_cmax",
+      "description": "Per-person maximal plasma adrenaline during the clamped hypoglycemia period (120-160 min), nondiabetic, placebo study",
+      "marker": "epinephrine",
+      "statistic": "peak_value",
+      "protocols": [
+        "hypo_placebo"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 161
+      },
+      "value": 2.8,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, Adrenaline, Cmax, nondiabetic, Hypoglycemia-placebo column",
+        "quote": "Cmax (nmol/l) | 2.8 ± 0.4 | 2.7 ± 0.5 | 0.7 ± 0.1§"
+      }
+    },
+    {
+      "id": "hypo_placebo_gir_plateau",
+      "description": "Glucose infusion rate during the hypoglycemic plateau (120-160 min), nondiabetic, placebo study",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hypo_placebo"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 160
+      },
+      "value": 5.5,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Plasma glucose and insulin concentrations and rates of glucose infusion",
+        "quote": "(2.6 ± 0.4 vs. 5.5 ± 0.6 and 8.8 ± 0.9 mg · kg−1 · min−1, respectively, P < 0.001)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Oral amino acid mixture (42 g) given at 30 min in the hypoglycemia and euglycemia studies: glucagon, adrenaline, pancreatic polypeptide, C-peptide, GIR and substrate responses (Table 1, Figs 1-5)",
+      "missing": {
+        "kind": "input",
+        "name": "oral_amino_acid_mixture"
+      }
+    },
+    {
+      "what": "Plasma amino acids, BCAA and N-BCAA concentrations (Fig. 5, Results, abstract)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "Cognitive test scores (Table 2) and symptom scores (Fig. 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "cognitive_test_scores"
+      }
+    },
+    {
+      "what": "Type 1 diabetic group: all hormone, substrate and GIR values (Table 1, Figs 1-4). Arm started on a feedback insulin infusion with no clean fasted state, and diabetes trait cannot be told to the model.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Cortisol, norepinephrine, growth hormone and pancreatic polypeptide values (Table 1). Cortisol is printed in ug/l while the AUC row is ug/dl and the figure axis is ug/dl, so the unit is ambiguous. Growth hormone and pancreatic polypeptide are not model markers.",
+      "missing": {
+        "kind": "marker",
+        "name": "growth_hormone"
+      }
+    },
+    {
+      "what": "Glucagon, adrenaline and C-peptide AUCs in Table 1 (unit printed as ng·l−1·min−1 with no sampling times stated for the AUC)",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Free fatty acids, glycerol, beta-hydroxybutyrate, lactate time courses (Fig. 4); beta-OH-butyrate 200 ± 15 vs 93 ± 9 umol/l in the abstract is read from the AMINO ACID vs placebo arms, so it depends on the amino acid input",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Plasma glucose, insulin and glucagon time courses under each study condition (Figs 1-2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Euglycemia-amino acid arm values (all markers)",
+      "missing": {
+        "kind": "input",
+        "name": "oral_amino_acid_mixture"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "paper": "solisherrera-2013",
+  "citation": {
+    "authors": "Solis-Herrera C, Triplitt C, Garduno-Garcia JdJ et al.",
+    "title": "Mechanisms of Glucose Lowering of Dipeptidyl Peptidase-4 Inhibitor Sitagliptin When Used Alone or With Metformin in Type 2 Diabetes",
+    "journal": "Diabetes Care",
+    "year": 2013,
+    "doi": "10.2337/dc12-2072",
+    "pmid": "23579178",
+    "pmcid": "PMC3747902"
+  },
+  "reported": [
+    {
+      "what": "Fasting plasma glucose after 6 weeks of placebo, metformin, sitagliptin and the combination (mean ± an unlabelled spread, n = 16)",
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "FPG (Fig. 2A) decreased from 160 ± 4 mg/dL (P) to 150 ± 4 mg/dL (M), to 154 ± 4 (S)"
+      }
+    },
+    {
+      "what": "Basal and post-meal endogenous glucose production, oral glucose appearance and tissue Rd by treatment (mean ± an unlabelled spread)",
+      "location": {
+        "where": "Results, EGP paragraph",
+        "quote": "Under fasting conditions, EGP (Fig. 3A) in P (1.95 ± 0.06 mg/kg ⋅ min) decreased modestly after M (1.84 ± 0.08 mg/kg ⋅ min)"
+      }
+    },
+    {
+      "what": "Mean post-meal plasma glucose, insulin, ISR, glucagon and bioactive GLP-1 by treatment (mean ± an unlabelled spread)",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "Mean post-MTT plasma glucose decreased from 207 ± 5 mg/dL (P) to 191 ± 4 mg/dL (M)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "Neither the text, the captions nor the methods say whether the ± values are SD or SEM. The SEM reading is plausible, since a placebo fasting glucose of 160 ± 4 would be implausibly narrow as an SD. A guess is not allowed, so none of the numbers can be entered. The egg and cheese in the test meal are also given without grams of fat and protein, and the sitagliptin and metformin arms need drug inputs the model does not have."
+}

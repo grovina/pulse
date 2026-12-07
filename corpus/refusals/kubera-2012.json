@@ -1,0 +1,40 @@
+{
+  "paper": "kubera-2012",
+  "citation": {
+    "authors": "Kubera B, Hubold C, Zug S et al.",
+    "title": "The brain's supply and demand in obesity",
+    "journal": "Frontiers in Neuroenergetics",
+    "year": 2012,
+    "doi": "10.3389/fnene.2012.00004",
+    "pmid": "22408618",
+    "pmcid": "PMC3297086"
+  },
+  "reported": [
+    {
+      "what": "Baseline blood glucose in obese and normal weight men. It was drawn at 15:00 in the non-stress control session, after a standardized lunch of unstated size and time, so the pre-sample state cannot be written.",
+      "location": {
+        "where": "Table 1, row 'Baseline blood glucose [mmol/L]', mean ± SEM, obese n = 20",
+        "quote": "Baseline blood glucose [mmol/L]2 | 4.8 ± 0.1 | 4.6 ± 0.2 | 0.435"
+      }
+    },
+    {
+      "what": "Baseline serum insulin in obese and normal weight men. It was drawn at 15:00 after the same undescribed lunch.",
+      "location": {
+        "where": "Table 1, row 'Baseline serum insulin [pmol/L]', mean ± SEM",
+        "quote": "Baseline serum insulin [pmol/L]2 | 221.2 ± 34.7 | 78.3 ± 7.8 | <0.001"
+      }
+    },
+    {
+      "what": "Post-stress glucose and insulin time courses after a free-choice rich buffet, stress against control. They are shown only in Figure 3. The buffet's carbohydrate, fat and protein grams are not printed as a fixed meal: the text gives carbohydrate intake only, and the fat and protein amounts are in Figure 6. The stress input (TSST) is also not an input the model has.",
+      "location": {
+        "where": "Results, 'Obese men did not use carbohydrates for recovery from stress'",
+        "quote": "Carbohydrate intake was increased after stress in normal weight subjects by 34 g and was larger than in the obese men (183.3 ± 15.6 g vs. 120.5 ± 23.5 g; P = 0.039)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The baseline values were drawn after a standardized lunch whose size and timing are not printed, and the buffet was free-choice with its macronutrients only partly printed, so no protocol can be written."
+}

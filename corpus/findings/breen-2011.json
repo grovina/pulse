@@ -1,0 +1,346 @@
+{
+  "paper": "breen-2011",
+  "citation": {
+    "authors": "Breen L, Philp A, Shaw CS et al.",
+    "title": "Beneficial Effects of Resistance Exercise on Glycemic Control Are Not Further Improved by Protein Ingestion",
+    "journal": "PLoS ONE",
+    "year": 2011,
+    "doi": "10.1371/journal.pone.0020613",
+    "pmid": "21701685",
+    "pmcid": "PMC3119062"
+  },
+  "population": {
+    "n": 8,
+    "sex": "male",
+    "age_years": {
+      "mean": 22.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.0,
+      "sd": 2.3,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Non-exercise control group (CON, n = 8) of untrained, recreationally active young men deemed healthy by a general health questionnaire. Age and BMI are mean ± SD from Table 1 (CON column). The exercise and exercise+protein groups are not entered."
+  },
+  "protocols": [
+    {
+      "name": "con_ogtt_day2",
+      "description": "Control group on Day 2: overnight fasted, 6,6-[2H2] glucose infusion started and the 75 g glucose load (73 g glucose + 2 g [U-13C] glucose, in 300 mL water) drunk about 60 min into the infusion; the paper sets t = 0 at the end of the drink, samples every 10 min to t = 120. Here minute 60 of the arm is the paper's t = 0. The first 60 min are the fasted run-in. The tracer infusion itself is not an input.",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 60,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "glucose (dextrose) drink in 300 mL water"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "con_basal_glucose_day2",
+      "description": "Basal plasma glucose on Day 2 in CON, before the glucose load (run-in window)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "con_ogtt_day2"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Plasma glucose (CON value, first of three)",
+        "quote": "Basal plasma glucose concentrations were similar on Day 2 (24 h post-exercise) for all groups (5.6±0.3, 4.9±0.3 and 5.1±0.6 mmol·L−1 for CON, EX and EX+PRO, respectively)"
+      }
+    },
+    {
+      "id": "con_basal_insulin_day2",
+      "description": "Basal plasma insulin on Day 2 in CON, before the glucose load (run-in window)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "con_ogtt_day2"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.2,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Plasma insulin (CON value, first of three)",
+        "quote": "Basal plasma insulin concentrations were similar on Day 2 for all groups (6.2±0.7, 6.5±0.4 and 6.9±0.5 µU·ml−1 for CON, EX and EX+PRO, respectively)"
+      }
+    },
+    {
+      "id": "con_ogtt_glucose_curve",
+      "description": "Plasma glucose in CON during the 75 g OGTT, read from the CON series of Figure 2A (grey circles); the paper's t = 0 is minute 60 of the arm. Values and SEM bars (about 0.8-1.0 mmol/L) are read from the plot with generous uncertainty, SEM set to 1.0.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "con_ogtt_day2"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 6.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 80,
+          "value": 8.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 100,
+          "value": 10.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 110,
+          "value": 10.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 10.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 140,
+          "value": 9.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 160,
+          "value": 7.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 6.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 8
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, CON series, read from the plot",
+        "quote": "Plasma glucose concentration (A) and AUC (B) during OGTT 24 h following resistance exercise in untrained volunteers.Groups as per Table 1. Values are means ±SEM; n = 8 per group."
+      }
+    },
+    {
+      "id": "con_ogtt_insulin_curve",
+      "description": "Plasma insulin in CON during the 75 g OGTT, read from the CON series of Figure 3A (grey circles); the paper's t = 0 is minute 60 of the arm. Values and SEM bars (about 5-8 uU/mL) are read from the plot with generous uncertainty, SEM set to 8.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "con_ogtt_day2"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 70,
+          "value": 27.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 80,
+          "value": 36.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 46.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 100,
+          "value": 54.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 110,
+          "value": 43.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 43.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 140,
+          "value": 41.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 160,
+          "value": 38.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 27.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 8
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3A, CON series, read from the plot",
+        "quote": "Plasma insulin concentration (A) and AUC (B) during OGTT 24 h following resistance exercise in untrained volunteers.Groups as per Table 1. Values are means ±SEM; n = 8 per group."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "EX and EX+PRO arms: OGTT 24 h after a bout of leg resistance exercise (glucose and insulin curves, AUCs, Matsuda ISI, Table 3 kinetics), including the exercise-only versus control differences",
+      "missing": {
+        "kind": "timescale",
+        "name": "exercise_24h_before_test"
+      }
+    },
+    {
+      "what": "EX+PRO arm: 25 g whey protein co-ingested with the glucose load 24 h after exercise (Figure 3, insulin AUC)",
+      "missing": {
+        "kind": "timescale",
+        "name": "exercise_24h_before_test"
+      }
+    },
+    {
+      "what": "Glucose AUC and insulin AUC during OGTT (abstract, Figures 2B and 3B); the printed units (mmol/L:120 min, uU/mL:120 min) give values far below a trapezoid area over 120 min",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Tracer glucose kinetics Ra total, Ra gut, EGP and Rd in g/min (Table 3, Figure 4); the loader cannot convert g/min to mg/kg/min without a per-person body mass",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Glucose disposal (Rd as % of Ra), time for Rd to match Ra, ingested glucose appearance % (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "percent_ratio_of_rates"
+      }
+    },
+    {
+      "what": "Muscle glycogen content and its changes (Figure 5, Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_glycogen_concentration"
+      }
+    },
+    {
+      "what": "Muscle Akt, AS160/TBC1D4, p70S6K and PRAS40 phosphorylation (Figure 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_signalling_phosphorylation"
+      }
+    },
+    {
+      "what": "Fasting Day 1 glucose and insulin, HOMA-IR, and peak glucose as percent above basal (Results)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

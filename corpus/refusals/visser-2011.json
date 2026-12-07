@@ -1,0 +1,33 @@
+{
+  "paper": "visser-2011",
+  "citation": {
+    "authors": "Visser ME, Lammers NM, Nederveen AJ et al.",
+    "title": "Hepatic steatosis does not cause insulin resistance in people with familial hypobetalipoproteinaemia",
+    "journal": "Diabetologia",
+    "year": 2011,
+    "doi": "10.1007/s00125-011-2157-x",
+    "pmid": "21547498",
+    "pmcid": "PMC3131507"
+  },
+  "reported": [
+    {
+      "what": "Basal EGP, clamp insulin levels, EGP suppression and Rd in 7 FHBL patients and 7 matched controls. All are printed as median (min–max), not mean with SD or SEM. The mean ± SEM versions are only in the electronic supplementary material, which is not in the text provided.",
+      "location": {
+        "where": "Results, Glucose metabolism, paragraph 2",
+        "quote": "EGP at baseline was 11.5 (10.1–13.2) μmol (kg FFM)−1 min−1 in patients and 13.0 (11.4–14.0) μmol (kg FFM)−1 min−1 in controls (p = 0.3)."
+      }
+    },
+    {
+      "what": "Fasting glucose, insulin, NEFA, lipolysis and substrate oxidation at baseline and in the two clamp steps (Table 3), all as medians with ranges (Table 3 footnote: Data are median (range))",
+      "location": {
+        "where": "Table 3, row 'Glucose (mmol/l)', Basal state columns FHBL and Control",
+        "quote": "Glucose (mmol/l) | 5.5 (4.2–5.6) | 5.0 (4.0–5.5)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_range"
+  },
+  "detail": "Every number in the paper is a median with a min–max range. The statistics need a mean with an SD, SEM or CI, and a median is not a mean. The mean ± SEM values are only in the supplementary tables."
+}

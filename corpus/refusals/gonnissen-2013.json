@@ -1,0 +1,33 @@
+{
+  "paper": "gonnissen-2013",
+  "citation": {
+    "authors": "Gonnissen HKJ, Mazuy C, Rutters F et al.",
+    "title": "Sleep Architecture When Sleeping at an Unusual Circadian Time and Associations with Insulin Sensitivity",
+    "journal": "PLoS ONE",
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0072877",
+    "pmid": "23951335",
+    "pmcid": "PMC3738551"
+  },
+  "reported": [
+    {
+      "what": "Polysomnographic sleep architecture (total sleep time, WASO, stage 1, stage 2, SWS, REM sleep, sleep and REM latency, sleep efficiency) over the 24h control night and the 21h and 27h circadian-misalignment cycles",
+      "location": {
+        "where": "Results, Effects of sleep curtailment/extension; Table 2",
+        "quote": "Subjects slept on average 375.5±8.9min during the 21h cycle and 490.2±7.0min during the 27h cycle compared to 438.8±6.0min during the 24h cycle."
+      }
+    },
+    {
+      "what": "Inter-individual regressions of REM sleep in the second part of the night against fasting insulin, HOMA-IR and cortisol after lunch during phase delay (R2 values, n=13)",
+      "location": {
+        "where": "Results, Inter-individual relationships; Figure 3",
+        "quote": "Particularly the amount of REM sleep during the second part of the night was inversely related to fasting insulin levels (R2=0.374, P=0.026, Figure 3B) and to the HOMA-IR index (R2=0.382, P=0.024, Figure 3C)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "sleep_stages"
+  },
+  "detail": "The paper's reported results are polysomnographic sleep-stage durations and their regressions with fasting insulin, HOMA-IR and cortisol. The model has no series for sleep stages, and the glucose, insulin and cortisol values themselves are not printed here (they were published in an earlier paper)."
+}

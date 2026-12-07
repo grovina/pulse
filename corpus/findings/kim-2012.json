@@ -1,0 +1,106 @@
+{
+  "paper": "kim-2012",
+  "citation": {
+    "authors": "Kim SJ, Lee H, Choue R",
+    "title": "Short-Term Effects of Ratio of Energy Nutrients on Appetite-Related Hormones in Female College Students",
+    "journal": "Clinical Nutrition Research",
+    "year": 2012,
+    "doi": "10.7762/cnr.2012.1.1.58",
+    "pmid": "23430784",
+    "pmcid": "PMC3572807"
+  },
+  "population": {
+    "n": 10,
+    "sex": "female",
+    "age_years": {
+      "mean": 22.3,
+      "sd": 3.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Ten healthy Korean female college students, BMI 18.5 to <23 kg/m2 (enrolment criterion), randomized crossover. Age is mean ± SD from Results; mean height 161.8 ± 5.3 cm and weight 52.4 ± 4.7 kg, and no BMI mean is printed."
+  },
+  "protocols": [
+    {
+      "name": "high_protein_meal",
+      "description": "High-protein solid breakfast after an overnight fast, eaten within 20 min, at t=0. Energy 520 kcal (the paper's mean), 30% carbohydrate, 50% protein, 20% fat of energy. Grams derived: carbohydrate 520x0.30/4 = 39 g (the paper also states 39 g), protein 520x0.50/4 = 65 g, fat 520x0.20/9 = 11.6 g. The arm is cut at 60 min because the entered finding is the 30 min sample.",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 39.0,
+          "fat_g": 11.6,
+          "protein_g": 65.0,
+          "form": "solid",
+          "food": "rice, chicken breast, soybean paste soup, salad"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "hpm_insulin_30min",
+      "description": "Serum insulin 30 min after the high-protein meal. Table 2 reports mean ± SE, and the Results text gives this value; the assay is the Millipore Bio-plex gut hormone panel.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_protein_meal"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 2.8,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Blood levels of appetite-related hormones, paragraph 3",
+        "quote": "HPM increased insulin significantly only at 30 minutes (2.8 ± 0.7 ng/mL)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Absolute serum ghrelin at each time after RM, HPM and HFM (Results text, Table 2); the Bio-plex assay is not comparable to the model's nominal ghrelin",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Insulin at other times and after RM and HFM, and leptin (Table 2, Figure 2); the table body is not in the text, and the figure shows percentage changes",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "PYY concentrations after the meals (Table 2, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "pyy"
+      }
+    },
+    {
+      "what": "VAS hunger, fullness and desire to eat (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    }
+  ]
+}

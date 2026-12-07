@@ -1,0 +1,40 @@
+{
+  "paper": "fellinger-2025",
+  "citation": {
+    "authors": "Fellinger E, Brandt T, Schittenhelm A et al.",
+    "title": "Virtual stress testing: Analyzing endocrine, metabolic, cardiovascular, and psychological responses to the TSST-VR",
+    "journal": "Neurobiology of Stress",
+    "year": 2025,
+    "doi": "10.1016/j.ynstr.2025.100760",
+    "pmid": "41466805",
+    "pmcid": "PMC12744532"
+  },
+  "reported": [
+    {
+      "what": "Heart rate rose from baseline (T1) to the post-arithmetic peak (T5) of the virtual Trier Social Stress Test (mock job interview plus serial subtraction in a VR headset). The test is a psychosocial stressor, which the protocol cannot express.",
+      "location": {
+        "where": "Results, Baseline-to-peak analysis",
+        "quote": "Post-hoc analysis revealed statistically significant (p < .001) higher HR measures in T5 than T1 (MDiff = 13.04, 95 %-CI [8.19–17.90]."
+      }
+    },
+    {
+      "what": "RMSSD fell from T1 to T5 during the TSST-VR.",
+      "location": {
+        "where": "Results, Baseline-to-peak analysis",
+        "quote": "Post-hoc analysis revealed statistically significant (p < .001) lower RMSSD measures in T5 compared to T1 (MDiff = 17.75, 95 %-CI [3.28–32.22])."
+      }
+    },
+    {
+      "what": "Salivary cortisol AUCi and AUCg differed between high and low cortisol responders. Responders were grouped by their own cortisol rise, and the stressor is again not an expressible input.",
+      "location": {
+        "where": "Results, Cortisol levels and AUCg and AUCi",
+        "quote": "Independent t-tests showed that HCR had significantly higher AUCi values (M = 119.57, SD = 84.04, overall AUCi = 1315.3) compared to LCR (M = −21.30, SD = 29.05, overall AUCi = −276.9), t(22) = −5.67, p < .001."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress"
+  },
+  "detail": "Every dynamic result depends on the TSST-VR psychosocial stressor, which the protocol cannot express. The pre-stress baselines are not clean fasted samples: glucose came from an interstitial sensor and the table's n of 21 conflicts with the text's n of 24. Cortisol was salivary. HR and RMSSD baselines were taken at the first sample (minute 0) after a non-fasted run-in. None of these could be entered honestly."
+}

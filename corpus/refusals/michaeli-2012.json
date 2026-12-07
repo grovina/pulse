@@ -1,0 +1,40 @@
+{
+  "paper": "michaeli-2012",
+  "citation": {
+    "authors": "Michaeli B, Martinez A, Revelly JP et al.",
+    "title": "Effects of endotoxin on lactate metabolism in humans",
+    "journal": "Critical Care",
+    "year": 2012,
+    "doi": "10.1186/cc11444",
+    "pmid": "22839504",
+    "pmcid": "PMC3580724"
+  },
+  "reported": [
+    {
+      "what": "Intravenous endotoxin (LPS, 2 ng/kg) versus saline placebo in healthy men: plasma lactate, energy expenditure, lipid oxidation, glucose production, glucagon, FFA and temperature responses over 390 min. Every LPS-arm number depends on an input the protocol cannot express.",
+      "location": {
+        "where": "Materials and methods, Subjects and protocol",
+        "quote": "endotoxin (LPS day: 2 ng/kg; US Pharmacopeial Convention, Rockville, MD, USA) or placebo (placebo day: NaCl 0.9%) was administrated as an intravenous bolus (T0)."
+      }
+    },
+    {
+      "what": "Placebo-arm endogenous lactate production and lactate clearance in trial 2, measured during an exogenous lactate infusion (10 umol/kg/min). The model has no series for lactate production or clearance and no lactate-infusion input.",
+      "location": {
+        "where": "Table 1, row 'T270 (placebo)'",
+        "quote": "T270 (placebo) | 13.8 ± 2.8 | 10.2 ± 2.1"
+      }
+    },
+    {
+      "what": "Plasma lactate time course in trial 1 (LPS versus control), plotted in Figure 5 only. Neither the caption nor the text says whether the error bars are SD or SEM, so the placebo-day curve cannot be entered.",
+      "location": {
+        "where": "Results, Lactate metabolism (Figure 5)",
+        "quote": "Lactate concentrations peaked at T90 and declined progressively thereafter but remained higher than in the control experiment until the end of the observation period."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "endotoxin_lps_injection"
+  },
+  "detail": "The paper's central intervention is an IV endotoxin bolus, which the protocol inputs cannot express. The placebo arm offers nothing enterable: the only labelled-SD numbers (Table 1) are lactate production and clearance during a lactate infusion, which have no series or input in the model, and the placebo lactate curve is figure-only with unlabelled error bars."
+}

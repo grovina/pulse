@@ -1,0 +1,280 @@
+{
+  "paper": "conte-2012",
+  "citation": {
+    "authors": "Conte C, Fabbrini E, Kars M et al.",
+    "title": "Multiorgan Insulin Sensitivity in Lean and Obese Subjects",
+    "journal": "Diabetes Care",
+    "year": 2012,
+    "doi": "10.2337/dc11-1951",
+    "pmid": "22474039",
+    "pmcid": "PMC3357234"
+  },
+  "population": {
+    "n": 40,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": {
+      "mean": 36.2,
+      "sd": 3.79,
+      "min": 30.3,
+      "max": 44.2
+    },
+    "status": "unselected",
+    "description": "Forty sedentary obese subjects (BMI 30.3-44.2 kg/m2) with normal fasting glucose and normal oral glucose tolerance (2-h OGTT screened, no IFG or diabetes). BMI mean 36.2 +/- 0.6 (SEM) from the abstract; the SD of 3.79 is computed as SEM x sqrt(40). Age and sex are not in the supplied text (Table 1 is empty), so sex is entered as mixed and age is left null. Given as unselected, not healthy, because the paper shows that these subjects are insulin resistant. 14 obese subjects received 7 then 50 mU/m2/min insulin, and the other 26 received 20 then 50."
+  },
+  "protocols": [
+    {
+      "name": "obese_low_high_clamp",
+      "description": "Obese subjects (n=14), overnight-fasted. [6,6-2H2]glucose tracer from 06:00, 3.5 h basal period (210 min), then stage 1 low-dose insulin (7 mU/m2/min, measured systemic insulin 151 pmol/L) for 180 min, then stage 2 high-dose insulin (50 mU/m2/min, 595 pmol/L) for 210 min, with euglycemia at 5.5 mmol/L. Steady state is taken in the last 30 min of each period. The 595 pmol/L figure is the obese group mean over all 40 subjects.",
+      "duration_min": 601,
+      "start_hour": 6.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "init": "cold",
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 210,
+            "to_min": 390,
+            "level": 151.0
+          },
+          {
+            "from_min": 390,
+            "to_min": 601,
+            "level": 595.0
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 210,
+            "to_min": 601,
+            "level": 5.5
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "assumed": [
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "obese_med_high_clamp",
+      "description": "Obese subjects (n=26 for the medium dose; n=40 for the high dose, which all obese subjects received), overnight-fasted. 3.5 h basal period (210 min), then stage 1 medium-dose insulin (20 mU/m2/min, measured 295 pmol/L) for 180 min, then stage 2 high-dose insulin (50 mU/m2/min, 595 pmol/L) for 210 min, with euglycemia at 5.5 mmol/L. The high-dose findings pool all 40 obese subjects, including the 14 who had the low-dose first stage.",
+      "duration_min": 601,
+      "start_hour": 6.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "init": "cold",
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 210,
+            "to_min": 390,
+            "level": 295.0
+          },
+          {
+            "from_min": 390,
+            "to_min": 601,
+            "level": 595.0
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 210,
+            "to_min": 601,
+            "level": 5.5
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "assumed": [
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "egp_ratio_low_dose",
+      "description": "Endogenous glucose Ra (hepatic output) in the last 30 min of low-dose insulin relative to basal. The paper prints suppression of 69 +/- 2% (mean +/- SEM), so the ratio is 1 - 0.69 = 0.31 and the SEM is 0.02. Obese subjects, n=14.",
+      "marker": "hepatic_output",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "obese_low_high_clamp"
+      ],
+      "window": {
+        "start_min": 360,
+        "end_min": 390
+      },
+      "baseline_window": {
+        "start_min": 180,
+        "end_min": 210
+      },
+      "value": 0.31,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 14
+      },
+      "location": {
+        "where": "Abstract; Results, Glucose kinetics",
+        "quote": "The decrease in endogenous glucose Ra was greater during low-, medium-, and high-dose insulin infusions (69 ± 2, 74 ± 2, and 90 ± 2%)"
+      }
+    },
+    {
+      "id": "egp_ratio_medium_dose",
+      "description": "Endogenous glucose Ra in the last 30 min of medium-dose insulin relative to basal. Suppression is 74 +/- 2% (SEM), so the ratio is 0.26. Obese subjects, n=26.",
+      "marker": "hepatic_output",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "obese_med_high_clamp"
+      ],
+      "window": {
+        "start_min": 360,
+        "end_min": 390
+      },
+      "baseline_window": {
+        "start_min": 180,
+        "end_min": 210
+      },
+      "value": 0.26,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 26
+      },
+      "location": {
+        "where": "Abstract",
+        "quote": "The decrease in endogenous glucose Ra was greater during low-, medium-, and high-dose insulin infusions (69 ± 2, 74 ± 2, and 90 ± 2%)"
+      }
+    },
+    {
+      "id": "egp_ratio_high_dose",
+      "description": "Endogenous glucose Ra in the last 30 min of high-dose insulin relative to basal. Suppression is 90 +/- 2% (SEM), so the ratio is 0.10. All 40 obese subjects pooled; entered on the medium-then-high protocol.",
+      "marker": "hepatic_output",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "obese_med_high_clamp"
+      ],
+      "window": {
+        "start_min": 570,
+        "end_min": 600
+      },
+      "baseline_window": {
+        "start_min": 180,
+        "end_min": 210
+      },
+      "value": 0.1,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 40
+      },
+      "location": {
+        "where": "Abstract; Results, Glucose kinetics",
+        "quote": "The decrease in endogenous glucose Ra was greater during low-, medium-, and high-dose insulin infusions (69 ± 2, 74 ± 2, and 90 ± 2%)"
+      }
+    },
+    {
+      "id": "glucose_rd_ratio_low_dose",
+      "description": "Glucose disposal (Rd) in the last 30 min of low-dose insulin relative to basal. The paper prints a 24 +/- 5% (SEM) increase, so the ratio is 1.24 and the SEM is 0.05. Obese subjects, n=14.",
+      "marker": "glucose_disposal",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "obese_low_high_clamp"
+      ],
+      "window": {
+        "start_min": 360,
+        "end_min": 390
+      },
+      "baseline_window": {
+        "start_min": 180,
+        "end_min": 210
+      },
+      "value": 1.24,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 14
+      },
+      "location": {
+        "where": "Abstract",
+        "quote": "Insulin-mediated increase in glucose disposal ranged from 24 ± 5% at low to 253 ± 19% at high physiological insulin concentrations."
+      }
+    },
+    {
+      "id": "glucose_rd_ratio_high_dose",
+      "description": "Glucose disposal (Rd) in the last 30 min of high-dose insulin relative to basal. The paper prints a 253 +/- 19% (SEM) increase, so the ratio is 3.53 and the SEM is 0.19. All 40 obese subjects pooled; entered on the medium-then-high protocol.",
+      "marker": "glucose_disposal",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "obese_med_high_clamp"
+      ],
+      "window": {
+        "start_min": 570,
+        "end_min": 600
+      },
+      "baseline_window": {
+        "start_min": 180,
+        "end_min": 210
+      },
+      "value": 3.53,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.19,
+        "n": 40
+      },
+      "location": {
+        "where": "Abstract",
+        "quote": "Insulin-mediated increase in glucose disposal ranged from 24 ± 5% at low to 253 ± 19% at high physiological insulin concentrations."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Lean subjects (n=26): clamped at 70 and 399 pmol/L systemic insulin. Basal glucose Ra and Rd, per kg FFM, and suppression of Ra and stimulation of Rd are in Fig. 3 as medians with IQR, or in text without numbers",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Basal glucose Ra and Rd per kg fat-free mass in lean and obese subjects (Results, lean vs obese comparison)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Palmitate Ra and glycerol Ra (adipose tissue lipolysis) at baseline and at each insulin dose, and the palmitate/glycerol ratio",
+      "missing": {
+        "kind": "marker",
+        "name": "palmitate_glycerol_ra"
+      }
+    },
+    {
+      "what": "Plasma C-peptide at baseline and during the clamps, and the estimated portal and hepatic sinusoidal insulin concentrations",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Table 1 subject characteristics (age, sex, fasting glucose, insulin, lipids): the table body is empty in the supplied text",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    }
+  ]
+}

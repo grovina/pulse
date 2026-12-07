@@ -1,0 +1,40 @@
+{
+  "paper": "newsom-2013",
+  "citation": {
+    "authors": "Newsom SA, Everett AC, Hinko A et al.",
+    "title": "A Single Session of Low-Intensity Exercise Is Sufficient to Enhance Insulin Sensitivity Into the Next Day in Obese Adults",
+    "journal": "Diabetes Care",
+    "year": 2013,
+    "doi": "10.2337/dc12-2606",
+    "pmid": "23757424",
+    "pmcid": "PMC3747878"
+  },
+  "reported": [
+    {
+      "what": "Next-morning clamp insulin sensitivity (glucose Rd per steady-state insulin, µmol/min per µU/mL), CON vs EX50 vs EX65. The text gives only percent differences. The absolute values appear only in Figure 3A, and the model has no series or unit for this index.",
+      "location": {
+        "where": "Results, Insulin sensitivity after exercise",
+        "quote": "Insulin sensitivity measured the morning after exercise using the clamp procedure was significantly elevated (∼35%) above control levels when measured the morning after EX50 (P = 0.01)"
+      }
+    },
+    {
+      "what": "Muscle glycogen the morning after exercise, in mmol/kg dry muscle (CON 440 ± 39, EX65 343 ± 33, EX50 377 ± 33). The model's muscle_glycogen series is in grams for the whole muscle, and the paper gives no dry-muscle mass to convert it.",
+      "location": {
+        "where": "Results, Muscle glycogen",
+        "quote": "Glycogen concentration was significantly lower the morning after EX65 compared with CON (343 ± 33 vs. 440 ± 39 mmol/kg dry muscle; P = 0.007)."
+      }
+    },
+    {
+      "what": "Meal tolerance test glucose and insulin curves 1 h after exercise. The meal is given only as about 20% of daily energy, and the daily energy requirement is not printed, so the grams cannot be derived.",
+      "location": {
+        "where": "Experimental protocol",
+        "quote": "a meal tolerance test was conducted by providing a standardized meal (∼20% of total daily energy requirements; 55% carbohydrate, 30% fat, and 15% protein)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "clamp_insulin_sensitivity_index"
+  },
+  "detail": "The main outcome is a clamp insulin-sensitivity index (glucose Rd per steady-state insulin) printed only as percentages and in Figure 3A. Fatty acid Rd also has no series. The meal grams are not printed. The table of participant characteristics came through empty, and the other numbers are in units or markers the model lacks, so no finding can be entered."
+}

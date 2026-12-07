@@ -1,0 +1,100 @@
+{
+  "paper": "gunnerud-2012b",
+  "citation": {
+    "authors": "Gunnerud U, Holst JJ, Östman E et al.",
+    "title": "The glycemic, insulinemic and plasma amino acid responses to equi-carbohydrate milk meals, a pilot- study of bovine and human milk",
+    "journal": "Nutrition Journal",
+    "year": 2012,
+    "doi": "10.1186/1475-2891-11-83",
+    "pmid": "23057765",
+    "pmcid": "PMC3499386"
+  },
+  "population": {
+    "n": 9,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 22.0,
+      "max": 30.0
+    },
+    "bmi": {
+      "mean": 25.8,
+      "sd": 3.4,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Nine healthy, non-smoking volunteers (6 M, 3 F), aged 22-30 years, BMI 25.8 ± 3.4 kg/m2 (mean ± SD), without drug treatment, with normal fasting blood glucose."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting blood glucose sample drawn on arrival at the laboratory at 8 am, before any test meal",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting blood glucose of the nine subjects. The paper reports results as mean ± SEM, so the 0.05 is taken as SEM. The value is whole-blood glucose by glucose oxidase-peroxidase.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 9
+      },
+      "location": {
+        "where": "Methods, Test subjects and study design",
+        "quote": "All subjects had normal fasting blood glucose levels (4.4 ± 0.05 mmol/l)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose, insulin, GLP-1 and GIP iAUC 0-120 min for WWB, human milk, whey, casein and bovine milk (Table 2). Samples include a 7.5 min draw, so the whole-minute `times` list cannot reproduce the areas.",
+      "missing": {
+        "kind": "operator",
+        "name": "fractional_minute_sampling_times"
+      }
+    },
+    {
+      "what": "Incremental glucose, insulin, GLP-1 and GIP time courses by meal (Figures 1 and 2). Curves are shown without readable error bars.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Plasma amino acid iAUC 0-60 min (Table 4), amino acid content of the meals (Table 3), and Spearman correlations of amino acids with insulin and incretins (Table 5). These are plasma amino acids the model has no series for.",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "Equi-carbohydrate meal arms (WWB, human milk, bovine milk, whey, casein) differing in protein source, protein amount and fat (Table 1). The meal responses are not entered because their numbers are areas or figure curves.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

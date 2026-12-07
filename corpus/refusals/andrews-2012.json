@@ -1,0 +1,40 @@
+{
+  "paper": "andrews-2012",
+  "citation": {
+    "authors": "Andrews J, D'Aguiar C, Pruessner JC",
+    "title": "The Combined Dexamethasone/TSST Paradigm – A New Method for Psychoneuroendocrinology",
+    "journal": "PLoS ONE",
+    "year": 2012,
+    "doi": "10.1371/journal.pone.0038994",
+    "pmid": "22701740",
+    "pmcid": "PMC3372469"
+  },
+  "reported": [
+    {
+      "what": "Heart rate at eight sampling times (-25 to +50 min around the TSST) in the placebo and dexamethasone groups (n = 15 each). The placebo arm's pre-stress rest values could be read off the plot, but the error bars are unlabelled. Figure only; the DEX arm needs a dexamethasone input and the TSST arm needs a psychosocial stress input.",
+      "location": {
+        "where": "Figure 5 and Results, Effects of the Experimental Conditions on Heart Rate",
+        "quote": "the DEX group was significantly higher than the PLC group, in all samples (all p<0.0012), by about ten beats per minute (see Figure 5)."
+      }
+    },
+    {
+      "what": "Salivary cortisol curves in both groups (DEX group at or below the assay threshold throughout). Figure only, error bars unlabelled; the text gives only ANOVA statistics.",
+      "location": {
+        "where": "Results, Effects of the Experimental Conditions on Salivary Cortisol",
+        "quote": "a highly significant effect of Group, F(1, 28) = 91.08, p<0.0001"
+      }
+    },
+    {
+      "what": "Systolic and diastolic blood pressure, salivary alpha-amylase and subjective stress curves (Figures 3, 4, 7 and 8). Figure only, error bars unlabelled; alpha-amylase and subjective stress are also markers the model has no series for.",
+      "location": {
+        "where": "Results, Effects of the Experimental Conditions on Blood Pressure",
+        "quote": "The Post Hoc analysis of the Time effect of the systolic blood pressure revealed that systolic blood pressure levels were higher during the acute stress exposure (all p<0.02)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "All numerical results are in figures whose error bars are not labelled as SD or SEM in any caption or in the methods, so no value can be entered with a stated uncertainty; the dexamethasone dose and the TSST stressor are also inputs the model cannot express."
+}

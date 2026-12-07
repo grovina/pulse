@@ -1,0 +1,106 @@
+{
+  "paper": "vanraalte-2011",
+  "citation": {
+    "authors": "van Raalte DH, Brands M, van der Zijl NJ et al.",
+    "title": "Low-dose glucocorticoid treatment affects multiple aspects of intermediary metabolism in healthy humans: a randomised controlled trial",
+    "journal": "Diabetologia",
+    "year": 2011,
+    "doi": "10.1007/s00125-011-2174-9",
+    "pmid": "21562755",
+    "pmcid": "PMC3131514"
+  },
+  "population": {
+    "n": 8,
+    "sex": "male",
+    "age_years": {
+      "mean": 22.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.7,
+      "sd": 2.1,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Placebo arm of a three-arm trial (32 healthy white men, screened with a 75 g OGTT; normoglycaemic). Age and BMI are the placebo column of Table 1 (mean ± SD, n = 8)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_basal_pre_treatment",
+      "description": "Basal sample after a 12 h overnight fast plus a 2 h tracer equilibrium period (14 h of fasting), before treatment, at about 10:00 (clamp day starts 08:00 with tracer start)",
+      "duration_min": 30,
+      "start_hour": 10.0,
+      "meals": [],
+      "prefast_hours": 14,
+      "assumed": [
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_pretreatment_fasting_glucose",
+      "description": "Fasting plasma glucose before treatment in the placebo arm (Table 3), after 14 h fast",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_basal_pre_treatment"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row 'FPG (mmol/l)', Placebo, column Pre-treatment",
+        "quote": "Placebo | 5.0 ± 0.2 | 4.8 ± 0.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "prednisolone 7.5 mg and 30 mg arms (on-treatment glucose, insulin, glucagon, NEFA, TG, EGP, Rd, lipolysis, proteolysis, oxidation)",
+      "missing": {
+        "kind": "input",
+        "name": "prednisolone_treatment"
+      }
+    },
+    {
+      "what": "two-step hyperinsulinaemic-euglycaemic clamp results (EGP, Rd, glycerol Ra, valine Ra) in placebo arm, shown as bar graphs (Figs 1-3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "fasting insulin, glucagon, TG, REE and substrate oxidation reported as median (IQR) (Tables 2 and 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "fasting NEFA printed with unit 'nmol/l' in Table 3 (values 0.4-0.6 are implausible as nmol/l)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "placebo on-treatment fasting glucose 4.8 ± 0.3 mmol/L (same physiology as pre-treatment placebo; not entered to avoid duplicating the same protocol)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}
