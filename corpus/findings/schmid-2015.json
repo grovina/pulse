@@ -1,0 +1,384 @@
+{
+  "paper": "schmid-2015",
+  "citation": {
+    "authors": "Schmid A, Petry N, Walther B et al.",
+    "title": "Inflammatory and metabolic responses to high-fat meals with and without dairy products in men",
+    "journal": "The British Journal of Nutrition",
+    "year": 2015,
+    "doi": "10.1017/s0007114515000677",
+    "pmid": "25990454",
+    "pmcid": "PMC4498462"
+  },
+  "population": {
+    "n": 19,
+    "sex": "male",
+    "age_years": {
+      "mean": 41.8,
+      "sd": 9.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.1,
+      "sd": 8.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Nineteen men analysed (aged 25-55 y at enrolment; BMI >= 20 kg/m2; diabetes and marked dyslipidaemia excluded; normal-weight to obese). Age and BMI are mean (SD) for the 19 analysed subjects. Randomised cross-over of three high-fat meals."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting blood sample before the HFC (control) test meal, after an overnight fast of at least 8 h",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "hfc_meal",
+      "description": "HFC high-fat non-dairy control meal (bread, salami, palm fat, egg, water; Table 1: 55.0 g carbohydrate, 67.0 g fat, 41.4 g protein) eaten within 30 min, starting at minute 30 after a fasting sample at minute 0. Blood at 1, 2, 4 and 6 h after the end of intake (minutes 120, 180, 300, 420), assuming intake ran 30 to 60 min.",
+      "duration_min": 421,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 55.0,
+          "fat_g": 67.0,
+          "protein_g": 41.4,
+          "fat_g_by_type": {
+            "saturated": 26.5,
+            "monounsaturated": 28.6,
+            "polyunsaturated": 7.6
+          },
+          "fat_source": "palm fat",
+          "protein_source": "mixed"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "hfd_meal",
+      "description": "HFD isoenergetic high-fat dairy meal (bread, Tete de Moine cheese, butter, mozzarella, water; Table 1: 55.0 g carbohydrate, 67.0 g fat, 43.6 g protein) eaten within 30 min, starting at minute 30 after a fasting sample at minute 0. Blood at minutes 120, 180, 300, 420, assuming intake ran 30 to 60 min.",
+      "duration_min": 421,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 55.0,
+          "fat_g": 67.0,
+          "protein_g": 43.6,
+          "fat_g_by_type": {
+            "saturated": 39.7,
+            "monounsaturated": 16.1,
+            "polyunsaturated": 3.6
+          },
+          "fat_source": "butter and cheese",
+          "protein_source": "dairy"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "hfm_meal",
+      "description": "HFM high-fat non-dairy meal with 400 ml whole-fat milk in place of water (Table 1: 74.0 g carbohydrate, 84.0 g fat, 54.6 g protein) eaten within 30 min, starting at minute 30 after a fasting sample at minute 0. Blood at minutes 120, 180, 300, 420, assuming intake ran 30 to 60 min.",
+      "duration_min": 421,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 74.0,
+          "fat_g": 84.0,
+          "protein_g": 54.6,
+          "fat_g_by_type": {
+            "saturated": 36.5,
+            "monounsaturated": 32.5,
+            "polyunsaturated": 8.4
+          },
+          "fat_source": "palm fat and whole-fat milk",
+          "protein_source": "mixed"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose before the HFC meal visit (Table 2)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, row 'Glucose (mmol/l)', column HFC meal",
+        "quote": "Glucose (mmol/l) | 5·0 | 0·4 | 5·0 | 0·5 | 5·1 | 0·4"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting serum insulin before the HFC meal visit (Table 2)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.8,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.8,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, row 'Insulin (mU/l)', column HFC meal",
+        "quote": "Insulin (mU/l)† | 9·8 | 8·8 | 9·5 | 6·5 | 9·7 | 8·1"
+      }
+    },
+    {
+      "id": "hfc_glucose_net_iauc",
+      "description": "Net incremental AUC of glucose over 6 h after the HFC meal, trapezoid over samples at baseline and 1, 2, 4, 6 h after the end of intake; negative areas subtracted (net iAUC)",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "hfc_meal"
+      ],
+      "times": [
+        0,
+        120,
+        180,
+        300,
+        420
+      ],
+      "below_baseline": "subtracted",
+      "value": -1.4,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.2,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose (mmol/l × 6 h)', column HFC meal",
+        "quote": "Glucose (mmol/l × 6 h) | − 1·4* | 2·2 | − 0·9 | 2·3 | − 1·2* | 1·9"
+      }
+    },
+    {
+      "id": "hfd_glucose_net_iauc",
+      "description": "Net incremental AUC of glucose over 6 h after the HFD meal; negative areas subtracted",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "hfd_meal"
+      ],
+      "times": [
+        0,
+        120,
+        180,
+        300,
+        420
+      ],
+      "below_baseline": "subtracted",
+      "value": -0.9,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.3,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose (mmol/l × 6 h)', column HFD meal",
+        "quote": "Glucose (mmol/l × 6 h) | − 1·4* | 2·2 | − 0·9 | 2·3 | − 1·2* | 1·9"
+      }
+    },
+    {
+      "id": "hfm_glucose_net_iauc",
+      "description": "Net incremental AUC of glucose over 6 h after the HFM meal; negative areas subtracted",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "hfm_meal"
+      ],
+      "times": [
+        0,
+        120,
+        180,
+        300,
+        420
+      ],
+      "below_baseline": "subtracted",
+      "value": -1.2,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.9,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose (mmol/l × 6 h)', column HFM meal",
+        "quote": "Glucose (mmol/l × 6 h) | − 1·4* | 2·2 | − 0·9 | 2·3 | − 1·2* | 1·9"
+      }
+    },
+    {
+      "id": "hfc_insulin_net_iauc",
+      "description": "Net incremental AUC of insulin over 6 h after the HFC meal; negative areas subtracted",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "hfc_meal"
+      ],
+      "times": [
+        0,
+        120,
+        180,
+        300,
+        420
+      ],
+      "below_baseline": "subtracted",
+      "value": 76.5,
+      "unit": "mU/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 78.7,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (mU/l × 6 h)', column HFC meal",
+        "quote": "Insulin (mU/l × 6 h)† | 76·5*** | 78·7 | 93·6*** | 107·5 | 85·0*** | 75·8"
+      }
+    },
+    {
+      "id": "hfd_insulin_net_iauc",
+      "description": "Net incremental AUC of insulin over 6 h after the HFD meal; negative areas subtracted",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "hfd_meal"
+      ],
+      "times": [
+        0,
+        120,
+        180,
+        300,
+        420
+      ],
+      "below_baseline": "subtracted",
+      "value": 93.6,
+      "unit": "mU/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 107.5,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (mU/l × 6 h)', column HFD meal",
+        "quote": "Insulin (mU/l × 6 h)† | 76·5*** | 78·7 | 93·6*** | 107·5 | 85·0*** | 75·8"
+      }
+    },
+    {
+      "id": "hfm_insulin_net_iauc",
+      "description": "Net incremental AUC of insulin over 6 h after the HFM meal; negative areas subtracted",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "hfm_meal"
+      ],
+      "times": [
+        0,
+        120,
+        180,
+        300,
+        420
+      ],
+      "below_baseline": "subtracted",
+      "value": 85.0,
+      "unit": "mU/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 75.8,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (mU/l × 6 h)', column HFM meal",
+        "quote": "Insulin (mU/l × 6 h)† | 76·5*** | 78·7 | 93·6*** | 107·5 | 85·0*** | 75·8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose and insulin time courses after each meal at 1, 2, 4, 6 h (Figure 1 a, b; values only in the plot and online Supplementary Table S1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Plasma TAG fasting levels and net iAUC (Tables 2, 3; Figure 1d)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "Total, LDL- and HDL-cholesterol fasting levels and net iAUC (Tables 2, 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "CRP, IL-6, TNF-alpha and endotoxin fasting levels, net iAUC (CRP) and 0-6 h changes (Tables 2, 3, 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_markers"
+      }
+    },
+    {
+      "what": "Differences between meals that rest on dairy composition (cheese, butter, milk) at similar grams, and the BMI <=25 versus >25 subgroup analyses (data not shown)",
+      "missing": {
+        "kind": "input",
+        "name": "meal_details_not_read"
+      }
+    }
+  ]
+}

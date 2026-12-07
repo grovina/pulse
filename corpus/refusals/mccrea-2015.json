@@ -1,0 +1,40 @@
+{
+  "paper": "mccrea-2015",
+  "citation": {
+    "authors": "McCrea CE, West SG, Kris-Etherton PM et al.",
+    "title": "Effects of culinary spices and psychological stress on postprandial lipemia and lipase activity: results of a randomized crossover study and in vitro experiments",
+    "journal": "Journal of Translational Medicine",
+    "year": 2015,
+    "doi": "10.1186/s12967-014-0360-5",
+    "pmid": "25592751",
+    "pmcid": "PMC4322464"
+  },
+  "reported": [
+    {
+      "what": "Post-meal glucose rise, stress versus rest (least-squares means ± SE of change from baseline). The test meal's protein is not printed, only about 43 g fat and 98 g carbohydrate, so the meal cannot be written. The Trier Social Stress Test is also an input the model lacks.",
+      "location": {
+        "where": "Results, Plasma metabolites",
+        "quote": "mean overall change of 1.02. ± 0.11 vs. 0.53 ± 0.12 mmol/L, respectively"
+      }
+    },
+    {
+      "what": "Post-meal insulin rise, stress versus rest (least-squares means ± SE of change from baseline). The meal's protein is not printed.",
+      "location": {
+        "where": "Results, Plasma metabolites",
+        "quote": "mean change of 234.74 ± 22.22 vs. 196.54 ± 22.91 pmol/L, respectively"
+      }
+    },
+    {
+      "what": "Baseline glucose and insulin at the control and spice visits. They were drawn about 4 h after a bagel breakfast whose grams are not printed, so they are not a fasting state that can be written.",
+      "location": {
+        "where": "Table 3, note",
+        "quote": "Values obtained at baseline of each test day, approximately 4 hours after the standardized breakfast."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The test meal's protein content and the breakfast's composition are not printed, so no protocol can be written. Triglycerides are not a model marker, and the Trier stress task is not an available input."
+}

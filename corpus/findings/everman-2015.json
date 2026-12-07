@@ -1,0 +1,139 @@
+{
+  "paper": "everman-2015",
+  "citation": {
+    "authors": "Everman S, Mandarino LJ, Carroll CC et al.",
+    "title": "Effects of Acute Exposure to Increased Plasma Branched-Chain Amino Acid Concentrations on Insulin-Mediated Plasma Glucose Turnover in Healthy Young Subjects",
+    "journal": "PLoS ONE",
+    "year": 2015,
+    "doi": "10.1371/journal.pone.0120049",
+    "pmid": "25781654",
+    "pmcid": "PMC4363593"
+  },
+  "population": {
+    "n": 8,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.9,
+      "sd": 4.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.9,
+      "sd": 1.7,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Control (saline) subjects pooled from the 40U (n=5) and 80U (n=3) experiments, 2F/6M, deemed healthy by history, physical exam, ECG and blood and urine tests; aged 18-25 y. Table 1 column labelled 'Basal BCAA' is read as the Control group (n=8; the BCAA group is n=9). Age and BMI SDs computed as SE x sqrt(8) from Table 1 (1.7 and 0.6)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting morning sample of the Control subjects after an overnight fast starting at 10 PM, before any infusion (arrival about 07:00).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose of the Control group (n=8), Table 1",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.3,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma glucose', Control column (labelled 'Basal BCAA', 2F/6M); values are means ± SE",
+        "quote": "Plasma glucose, mg/dl | 84.0 ± 2.3"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting plasma insulin of the Control group (n=8), Table 1",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.5,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma insulin', Control column (labelled 'Basal BCAA', 2F/6M); values are means ± SE",
+        "quote": "Plasma insulin, uIU/ml | 4.5 ± 0.6"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "BCAA mixture infusion (BranchAmin) arms and all BCAA-versus-Control comparisons (Tables 2-5, Figs 2-3)",
+      "missing": {
+        "kind": "input",
+        "name": "branched_chain_amino_acid_infusion"
+      }
+    },
+    {
+      "what": "Whole-body glucose disposal rate and EGP, basal and insulin-stimulated, shown as box plots with medians and IQR (Figs 2 and 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Percent increase in GDR and glucose clearance, reported as median (1st-3rd quartile) (Abstract, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Glucose metabolic clearance in mL/kg/min and percent change (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_metabolic_clearance"
+      }
+    },
+    {
+      "what": "Plasma amino acid concentrations (Tables 2-3, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "Control-arm clamp at 40 and 80 mU/m2/min insulin with plasma insulin and glucose (Tables 4-5); no GDR value is printed as text or table for them, so there is no finding to attach",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

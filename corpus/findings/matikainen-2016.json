@@ -1,0 +1,300 @@
+{
+  "paper": "matikainen-2016",
+  "citation": {
+    "authors": "Matikainen N, Björnson E, Söderlund S et al.",
+    "title": "Minor Contribution of Endogenous GLP-1 and GLP-2 to Postprandial Lipemia in Obese Men",
+    "journal": "PLoS ONE",
+    "year": 2016,
+    "doi": "10.1371/journal.pone.0145890",
+    "pmid": "26752550",
+    "pmcid": "PMC4709062"
+  },
+  "population": {
+    "n": 65,
+    "sex": "male",
+    "age_years": {
+      "mean": 48.7,
+      "sd": 10.2,
+      "min": 21.0,
+      "max": 65.0
+    },
+    "bmi": {
+      "mean": 30.8,
+      "sd": 3.0,
+      "min": 26.5,
+      "max": 40.2
+    },
+    "status": "unselected",
+    "description": "65 overweight/obese men (waist >94 cm, BMI 26.5-40 kg/m2), screened to exclude type 2 diabetes, cardiovascular, hepatic, renal and other disease. The paper calls them healthy obese, but glucose tolerance was not screened by a test, so the status is unselected. Age and BMI are mean ± SD with observed range from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "fat_rich_meal",
+      "description": "Fat-rich mixed meal (bread, butter, cheese, ham, eggs, pepper, low-fat milk, orange juice; 63 g carbohydrate, 56 g fat, 40 g protein, 927 kcal) after a 12-h fast; samples at 0, 30, 60, 120, 180 and 240 min",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 63.0,
+          "fat_g": 56.0,
+          "protein_g": 40.0,
+          "form": "mixed",
+          "food": "bread, butter, cheese, ham, eggs, milk, orange juice"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "ogtt75",
+      "description": "75 g OGTT after an overnight fast; samples at 0, 5, 10, 30, 60, 90, 120, 180 and 240 min",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fatmeal_glucose_auc",
+      "description": "Total trapezoidal glucose AUC 0-240 min after the fat-rich meal, on the six sampling times",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "fat_rich_meal"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        120,
+        180,
+        240
+      ],
+      "value": 1338.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 165.0,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 2, row Glucose, column Fat-rich meal",
+        "quote": "Glucose (mmol/L × min) | 1338 ± 165 | 1578 ± 280***"
+      }
+    },
+    {
+      "id": "ogtt_glucose_auc",
+      "description": "Total trapezoidal glucose AUC 0-240 min after the 75 g OGTT, on the nine sampling times",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt75"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        30,
+        60,
+        90,
+        120,
+        180,
+        240
+      ],
+      "value": 1578.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 280.0,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 2, row Glucose, column OGTT",
+        "quote": "Glucose (mmol/L × min) | 1338 ± 165 | 1578 ± 280***"
+      }
+    },
+    {
+      "id": "fatmeal_insulin_auc",
+      "description": "Total trapezoidal insulin AUC 0-240 min after the fat-rich meal, on the six sampling times",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "fat_rich_meal"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        120,
+        180,
+        240
+      ],
+      "value": 79507.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 53934.0,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 2, row Insulin, column Fat-rich meal",
+        "quote": "Insulin (pmol/L × min) | 79507 ± 53934 | 96911 ± 66490***"
+      }
+    },
+    {
+      "id": "ogtt_insulin_auc",
+      "description": "Total trapezoidal insulin AUC 0-240 min after the 75 g OGTT, on the nine sampling times",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt75"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        30,
+        60,
+        90,
+        120,
+        180,
+        240
+      ],
+      "value": 96911.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 66490.0,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 2, row Insulin, column OGTT",
+        "quote": "Insulin (pmol/L × min) | 79507 ± 53934 | 96911 ± 66490***"
+      }
+    },
+    {
+      "id": "fatmeal_gip_auc",
+      "description": "Total trapezoidal GIP AUC 0-240 min after the fat-rich meal, on the six sampling times. Assay is a C-terminal 'total' GIP assay (antiserum 80867), per Methods.",
+      "marker": "gip",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "fat_rich_meal"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        120,
+        180,
+        240
+      ],
+      "value": 15125.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5968.0,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 2, row GIP, column Fat-rich meal",
+        "quote": "GIP (pmol/L × min) | 15125 ± 5968 | 7375 ± 2946***"
+      }
+    },
+    {
+      "id": "ogtt_gip_auc",
+      "description": "Total trapezoidal GIP AUC 0-240 min after the 75 g OGTT, on the nine sampling times. Assay is a C-terminal 'total' GIP assay (antiserum 80867), per Methods.",
+      "marker": "gip",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt75"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        30,
+        60,
+        90,
+        120,
+        180,
+        240
+      ],
+      "value": 7375.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2946.0,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 2, row GIP, column OGTT",
+        "quote": "GIP (pmol/L × min) | 15125 ± 5968 | 7375 ± 2946***"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "GLP-1 AUCs and fasting levels after the fat-rich meal and OGTT (Tables 1 and 2); absolute total-hormone levels are assay dependent and no baseline-relative ratio is printed",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "GLP-2 concentrations and AUCs (Tables 1 and 2, Fig 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "glp2"
+      }
+    },
+    {
+      "what": "Glucose, insulin, GLP-1, GLP-2 and GIP time courses after both tests (Fig 1, mean ± SEM, not printed as numbers)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting glucose, insulin and GIP (Table 1); a minute-0 value alone cannot be learned from",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Plasma TG, apoB48, apoB100 and lipoprotein-fraction responses (S1 Table, S3 Fig)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglyceride_rich_lipoproteins"
+      }
+    },
+    {
+      "what": "Spearman correlations between incretin AUCs and TRL AUCs, and the relative importance analysis (Figs 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglyceride_rich_lipoproteins"
+      }
+    }
+  ]
+}

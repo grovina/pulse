@@ -1,0 +1,184 @@
+{
+  "paper": "iverson-2014",
+  "citation": {
+    "authors": "Iverson JF, Gannon MC, Nuttall FQ",
+    "title": "Interaction of Ingested Leucine with Glycine on Insulin and Glucose Concentrations",
+    "journal": "Journal of Amino Acids",
+    "year": 2014,
+    "doi": "10.1155/2014/521941",
+    "pmid": "25120925",
+    "pmcid": "PMC4121211"
+  },
+  "population": {
+    "n": 9,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 23.2,
+      "sd": null,
+      "min": 18.0,
+      "max": 30.0
+    },
+    "bmi": {
+      "mean": 23.5,
+      "sd": null,
+      "min": 19.7,
+      "max": 27.2
+    },
+    "status": "healthy",
+    "description": "Nine healthy subjects (5 men, 4 women); baseline thyroid, liver and kidney function, fasting glucose, HbA1c and lipids were within normal reference ranges. Mean weight 71.9 kg, fat-free mass 52.5 kg. Age and BMI ranges are those observed in the paper."
+  },
+  "protocols": [
+    {
+      "name": "fasting_water_control",
+      "description": "Morning after a 12 h fast; fasting values are the mean of baseline samples drawn at 7:40, 7:50 and 8:00 AM",
+      "duration_min": 30,
+      "start_hour": 7.67,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ]
+    },
+    {
+      "name": "glucose_25g",
+      "description": "25 g glucose (45 mL Glutol) with 120 mL water after a 12 h fast; baseline samples 7:40, 7:50, 8:00, ingestion taken at 8:00 (minute 20), post-load samples every 10 min",
+      "duration_min": 71,
+      "start_hour": 7.67,
+      "meals": [
+        {
+          "t_min": 20,
+          "carbs_g": 25.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Mean fasting plasma glucose, 9 healthy subjects (the paper does not say which study day it is from)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_water_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 85.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "The mean fasting glucose concentration was 85 ± 0.9 mg/dL"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Mean fasting serum insulin, 9 healthy subjects",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_water_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.9,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.3,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "The mean fasting serum insulin concentration was 5.9 ± 1.3 μU/mL"
+      }
+    },
+    {
+      "id": "fasting_glucagon",
+      "description": "Mean fasting plasma glucagon; the glucagon figure is for 8 subjects",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_water_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 73.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.7,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, paragraph 5 (n = 8 from Figure 3 caption)",
+        "quote": "The mean fasting glucagon concentration was 73 ± 3.7 pg/mL"
+      }
+    },
+    {
+      "id": "glucose_alone_insulin_30min",
+      "description": "Mean serum insulin 30 min after 25 g glucose alone (the mean curve's maximum, at exactly 30 min), 9 healthy subjects",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "glucose_25g"
+      ],
+      "window": {
+        "start_min": 50,
+        "end_min": 51
+      },
+      "value": 31.3,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.7,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "reached a maximum of 31.3 ± 7.7 μU/mL at 30 minutes"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Leucine + glycine (1 mmol/kg fat-free mass each) alone or with 25 g glucose: glucose, insulin and glucagon responses, peaks and net areas (Results, Figures 1-3, Table 1). The amino acid dose is in mmol and the model has no amino-acid input.",
+      "missing": {
+        "kind": "input",
+        "name": "amino_acid_composition"
+      }
+    },
+    {
+      "what": "25 g glucose alone: glucose maximum of the mean curve (125 mg/dL at '30-40 minutes', time given only as a range); the full glucose curve is plotted only in Figure 1",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Net integrated glucose, insulin and glucagon area responses (Figures 1-3 right bars, Table 1 percentages): the area values are plotted only, and Table 1 gives only relative percentages",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

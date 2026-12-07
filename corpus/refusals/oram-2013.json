@@ -1,0 +1,40 @@
+{
+  "paper": "oram-2013",
+  "citation": {
+    "authors": "Oram RA, Rawlingson A, Shields BM et al.",
+    "title": "Urine C-peptide creatinine ratio can be used to assess insulin resistance and insulin production in people without diabetes: an observational study",
+    "journal": "BMJ Open",
+    "year": 2013,
+    "doi": "10.1136/bmjopen-2013-003193",
+    "pmid": "24353253",
+    "pmcid": "PMC3884748"
+  },
+  "reported": [
+    {
+      "what": "Spearman correlation of fasting second-void urine C-peptide creatinine ratio (UCPCR0) with serum insulin, C-peptide and HOMA2-IR in 37 people with normal renal function. The model has no urinary C-peptide/creatinine series, and HOMA2-IR is not a marker.",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "In participants without renal disease fasting second-void UCPCR0 strongly correlated with serum insulin (rs=0.69, p<0.0001), C-peptide (rs=0.73, p<0.0001) and HOMA2-IR (rs=−0.69, p<0.0001)."
+      }
+    },
+    {
+      "what": "UCPCR120 (urine C-peptide creatinine ratio at 120 min post-OGTT) against serum insulin and C-peptide AUC. UCPCR is not a marker.",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "UCPCR120 correlated with serum insulin (rs=0.78, p<0.0001) and C-peptide AUC (rs=0.8, p<0.0001)."
+      }
+    },
+    {
+      "what": "Serum fasting insulin, C-peptide, AUCs, fasting glucose and UCPCR are printed only as median (IQR), which the statistics do not cover. C-peptide is not a marker either.",
+      "location": {
+        "where": "Table 2, row 'Fasting insulin (pmol/L)', normal renal function column",
+        "quote": "Fasting insulin (pmol/L) | 8.1 (5.0–13.1)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "urine_c_peptide_creatinine_ratio"
+  },
+  "detail": "The main results are correlations of urine C-peptide creatinine ratio, which the model has no series for. The only other numbers are medians with IQR, which no statistic covers, so no arm can be entered."
+}

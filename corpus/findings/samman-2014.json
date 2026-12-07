@@ -1,0 +1,148 @@
+{
+  "paper": "samman-2014",
+  "citation": {
+    "authors": "Samman S, Crossett B, Somers M et al.",
+    "title": "Metabolic profiling of plasma amino acids shows that histidine increases following the consumption of pork",
+    "journal": "Diabetes, Metabolic Syndrome and Obesity: Targets and Therapy",
+    "year": 2014,
+    "doi": "10.2147/dmso.s60382",
+    "pmid": "24971025",
+    "pmcid": "PMC4069046"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 24.9,
+      "sd": null,
+      "min": 18.0,
+      "max": 32.0
+    },
+    "bmi": {
+      "mean": 20.8,
+      "sd": null,
+      "min": 18.9,
+      "max": 24.0
+    },
+    "status": "healthy",
+    "description": "Ten healthy adults (four male, six female) recruited at the University of Sydney, screened by questionnaire; randomized crossover of a pork meal and a chicken meal. Age and BMI are mean and range from Results."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning_pm_visit",
+      "description": "Fasting baseline (0 h) blood sample before the pork meal visit, after a 12 h fast, seated rest",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_pm_visit",
+      "description": "Fasting plasma glucose before the pork meal (PM visit baseline, Table 1); mean ± SD, n=10",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_pm_visit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma glucose', column PM",
+        "quote": "Plasma glucose (mmol/L) | 5.0±0.2 | 5.0±0.3"
+      }
+    },
+    {
+      "id": "fasting_insulin_pm_visit",
+      "description": "Fasting plasma insulin before the pork meal (PM visit baseline, Table 1); mean ± SD, n=10",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_pm_visit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 27.5,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 19.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma insulin', column PM",
+        "quote": "Plasma insulin (pmol/L) | 27.5±19.5 | 28.8±14.1"
+      }
+    },
+    {
+      "id": "fasting_nefa_pm_visit",
+      "description": "Fasting plasma NEFA before the pork meal (PM visit baseline, Table 1); mean ± SD, n=10",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_pm_visit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 433.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 197.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma NEFA', column PM",
+        "quote": "Plasma NEFA (μmol/L) | 433±197 | 452±201"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Postprandial glucose, insulin, NEFA and triglyceride curves after pork and chicken meals over 5 h (Figure 1); plotted with error bars the caption and Methods do not label as SD or SEM, and no values are printed in text or tables",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Plasma amino acids (valine, leucine+isoleucine, histidine) percent-change time courses (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "Plasma triglycerides and zinc baselines and responses (Table 1, Figure 1C)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "Stepwise regression of amino acid predictors of glucose, triglycerides, NEFA and zinc responses (Table 2, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "stepwise_regression"
+      }
+    }
+  ]
+}

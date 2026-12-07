@@ -1,0 +1,194 @@
+{
+  "paper": "tong-2014",
+  "citation": {
+    "authors": "Tong J, Davis HW, Summer S et al.",
+    "title": "Acute Administration of Unacylated Ghrelin Has No Effect on Basal or Stimulated Insulin Secretion in Healthy Humans",
+    "journal": "Diabetes",
+    "year": 2014,
+    "doi": "10.2337/db13-1598",
+    "pmid": "24550190",
+    "pmcid": "PMC4066344"
+  },
+  "population": {
+    "n": 17,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.0,
+      "sd": 4.12,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.0,
+      "sd": 4.12,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "17 healthy lean volunteers (9 men, 8 women) who completed all four infusion visits, aged 26 ± 1 y and BMI 24 ± 1 kg/m2 (mean ± SEM; SD computed as SEM x sqrt(17)). Enrolment: age 18-45 y, BMI 18-29 kg/m2, no impaired fasting glucose or diabetes. Only the saline (control) visit is entered."
+  },
+  "protocols": [
+    {
+      "name": "saline_fasting_infusion",
+      "description": "Overnight-fasted subjects, saline infusion (control visit) for the first 30 min, before the IVGTT glucose bolus; fasting glucose and insulin sampled at 0, 15, 25 and 30 min",
+      "duration_min": 31,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "saline_fasting_glucose_curve",
+      "description": "Plasma glucose during the first 30 min of saline infusion (control), read off Figure 2A (saline, solid squares); values approximate, SEM read from the error bars at about 1.5 mg/dL",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "saline_fasting_infusion"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 90.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 90.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 25,
+          "value": 89.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 89.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 17
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, saline curve (read from the plot)",
+        "quote": "Fasting plasma glucose (A) and insulin levels (B) during AG (1 µg/kg/h), UAG (4 µg/kg/h), combined AG (1 µg/kg/h) and UAG (4 µg/kg/h), or saline infusions in healthy men and women."
+      }
+    },
+    {
+      "id": "saline_fasting_insulin_curve",
+      "description": "Plasma insulin during the first 30 min of saline infusion (control), read off Figure 2B (saline, solid squares); values approximate, SEM read from the error bars at about 10 pM",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "saline_fasting_infusion"
+      ],
+      "unit": "pmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 63.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.0,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 60.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 9.0,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 25,
+          "value": 61.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.0,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 53.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 17
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2B, saline curve (read from the plot)",
+        "quote": "Fasting plasma glucose (A) and insulin levels (B) during AG (1 µg/kg/h), UAG (4 µg/kg/h), combined AG (1 µg/kg/h) and UAG (4 µg/kg/h), or saline infusions in healthy men and women."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "acylated ghrelin, unacylated ghrelin and combined infusion arms: glucose, insulin, AIRg, SI, DI, kg, GH, cortisol, glucagon, FFA (Results, Figures 2-4)",
+      "missing": {
+        "kind": "input",
+        "name": "ghrelin_infusion"
+      }
+    },
+    {
+      "what": "AIRg, SI, DI and kg (glucose disappearance constant) for the saline arm (Results, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "minimal_model_indices"
+      }
+    },
+    {
+      "what": "saline-arm insulin, glucose, glucagon, GH, cortisol and FFA during the 3-h insulin-modified IVGTT (Figures 2 and 4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "ad libitum meal intake, hunger, thirst and food preference VAS (Figures 5-8)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "plasma AG and UAG pharmacokinetics (Results, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "unacylated_ghrelin"
+      }
+    },
+    {
+      "what": "insulin-modified IVGTT (50% dextrose 11.4 g/m2 bolus plus regular insulin 0.025 U/kg over 5 min) is not entered because the paper gives no printed IVGTT curve values for the saline arm",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

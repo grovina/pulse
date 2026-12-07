@@ -1,0 +1,149 @@
+{
+  "paper": "deldicque-2013",
+  "citation": {
+    "authors": "Deldicque L, Van Proeyen K, Ramaekers M et al.",
+    "title": "Additive insulinogenic action of Opuntia ficus-indica cladode and fruit skin extract and leucine after exercise in healthy males",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "year": 2013,
+    "doi": "10.1186/1550-2783-10-45",
+    "pmid": "24144232",
+    "pmcid": "PMC3853711"
+  },
+  "population": {
+    "n": 11,
+    "sex": "male",
+    "age_years": {
+      "mean": 21.1,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "vo2max": {
+      "mean": 65.0,
+      "sd": 13.3,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eleven healthy, physically active young men who passed a medical screening. Subjects: 'age: 21.1 ± 0.9 y; ... VO2 max: 65 ± 4 ml·min-1·kg'. The paper says all data are means ± SE, so the SDs are computed as SE x sqrt(11): 0.9 gives 3.0 for age and 4 gives 13.3 for VO2max. VO2max is from the maximal incremental cycle test."
+  },
+  "protocols": [
+    {
+      "name": "placebo_post_exercise_ogtt",
+      "description": "Placebo session: after a fasted morning, 30 min cycling at 70% of VO2max, then a 2-h OGTT with 75 g glucose at OGTT t0 (protocol minute 30) and a second 75 g glucose with placebo capsules at OGTT t60 (protocol minute 90). Exercise level derived from 0.70 x 65 ml/kg/min = 45.5 ml/kg/min, so level = (45.5-3.7)/31.7 = 1.319. This is above 1.0, so the model is extrapolating. Sleep is not entered because the evening dinner and the night are covered by prefast_hours.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        },
+        {
+          "t_min": 90,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "activity": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 30,
+            "level": 1.319
+          }
+        ]
+      },
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "pl_glucose_t90",
+      "description": "Blood glucose at OGTT t90 (protocol minute 120) in the placebo session after exercise",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_post_exercise_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 6.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, first paragraph (Figure 1A)",
+        "quote": "5.7 ± 0.2 in OFI vs 6.2 ± 0.3 mmol/l in PL, P<0.05"
+      }
+    },
+    {
+      "id": "pl_insulin_t90",
+      "description": "Serum insulin at OGTT t90 (protocol minute 120) in the placebo session after exercise",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_post_exercise_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 36.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, first paragraph (Figure 1C)",
+        "quote": "50 ± 10 in OFI vs 36 ± 7 mU/l in PL, P<0.05"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Opuntia ficus-indica extract (OFI), leucine and OFI+leucine sessions: glucose, insulin and areas (Results, Figure 1)",
+      "missing": {
+        "kind": "input",
+        "name": "opuntia_ficus_indica_extract"
+      }
+    },
+    {
+      "what": "Placebo glucose and insulin areas under the curve (233 ± 33 mmol/l/2h and 3259 ± 663 mU/l/2h): the unit is printed as per 2 h and does not state the time unit or the incremental rule clearly (Results, Figure 1B and 1D)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Post-exercise baseline glucose (4.0 ± 0.1 mmol/l) and insulin (5.7 ± 0.6 mU/l), and the 30-min glucose peak (6.6 ± 0.1 mmol/l): pooled over all four conditions, not the placebo arm alone, and read only at OGTT minute 0 (Results)",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Full placebo glucose and insulin curves at 0, 30, 60, 90 and 120 min (Figure 1A and 1C)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

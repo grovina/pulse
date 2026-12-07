@@ -1,0 +1,156 @@
+{
+  "paper": "xiao-2014",
+  "citation": {
+    "authors": "Xiao C, Dash S, Morgantini C et al.",
+    "title": "Sitagliptin, a DPP-4 Inhibitor, Acutely Inhibits Intestinal Lipoprotein Particle Secretion in Healthy Humans",
+    "journal": "Diabetes",
+    "year": 2014,
+    "doi": "10.2337/db13-1654",
+    "pmid": "24584549",
+    "pmcid": "PMC4066342"
+  },
+  "population": {
+    "n": 15,
+    "sex": "male",
+    "age_years": {
+      "mean": 42.3,
+      "sd": 10.07,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.6,
+      "sd": 2.32,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Fifteen healthy men who completed both arms, with BMI 21-27 kg/m2 and normal glucose tolerance on a 75 g OGTT before enrolment. Age and BMI are mean ± SEM from Table 1. The SDs were computed as SEM x sqrt(15)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting blood sample drawn on admission at about 9:00 a.m. after an overnight fast, before the formula feeding, pancreatic clamp and drug of the kinetic study",
+      "duration_min": 30,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose of the 15 completers (Table 1), mean ± SEM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/L)'",
+        "quote": "Glucose (mmol/L) | 4.90 ± 0.1"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting plasma insulin of the 15 completers (Table 1), mean ± SEM",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 48.7,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.7,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (pmol/L)'",
+        "quote": "Insulin (pmol/L) | 48.7 ± 5.7"
+      }
+    },
+    {
+      "id": "fasting_ffa",
+      "description": "Fasting plasma free fatty acids of the 15 completers (Table 1), mean ± SEM",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.32,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.04,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma FFA (mmol/L)'",
+        "quote": "Plasma FFA (mmol/L) | 0.32 ± 0.04"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Sitagliptin 100 mg versus placebo: TRL apoB-48 and apoB-100 pool size, FCR and production rate (Results; Figures 2-3)",
+      "missing": {
+        "kind": "input",
+        "name": "sitagliptin"
+      }
+    },
+    {
+      "what": "TRL apoB-48 and apoB-100 concentrations, pool sizes, fractional catabolic rates and production rates, and TRL TG (Table 1; Figures 1-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "trl_apob_kinetics"
+      }
+    },
+    {
+      "what": "Hourly liquid-formula feeding under a somatostatin pancreatic clamp with basal insulin, glucagon and growth hormone replacement: glucose, FFA, insulin and C-peptide time courses (Supplementary Fig. 2, Figure 1C-D)",
+      "missing": {
+        "kind": "input",
+        "name": "somatostatin_pancreatic_clamp"
+      }
+    },
+    {
+      "what": "Active GLP-1 levels and incremental area, placebo versus sitagliptin (Results, first subsection)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Plasma TG and total cholesterol fasting values (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_triglyceride"
+      }
+    }
+  ]
+}

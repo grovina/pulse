@@ -1,0 +1,423 @@
+{
+  "paper": "jin-2015",
+  "citation": {
+    "authors": "Jin ES, Szuszkiewicz-Garcia M, Browning JD et al.",
+    "title": "Influence of Liver Triglycerides on Suppression of Glucose Production by Insulin in Men",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2015,
+    "doi": "10.1210/jc.2014-2404",
+    "pmid": "25250633",
+    "pmcid": "PMC4283006"
+  },
+  "population": {
+    "n": 19,
+    "sex": "male",
+    "age_years": {
+      "mean": 44.7,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Nineteen men (BMI 20-40 kg/m2, ages 30-60 y enrolment criteria) split by intrahepatic triglycerides into low IHTG (<=5.5%, n=13) and high IHTG (>5.5%, n=6). No diabetes diagnosis, but one subject had a fasting glucose of 154 mg/dL, so the group is unselected. Overall mean age is the n-weighted mean of the two group means in Table 1. Arm age and BMI SDs are computed as SE x sqrt(n) from Table 1 (mean ± SE)."
+  },
+  "protocols": [
+    {
+      "name": "low_ihtg_fasted",
+      "description": "Low IHTG men, fasting blood sampling at about 10:00 after the 6:30 pm meal the evening before (15 h fast, per Discussion)",
+      "duration_min": 30,
+      "start_hour": 10.0,
+      "meals": [],
+      "prefast_hours": 15,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 45.0,
+          "sd": 7.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.1,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "high_ihtg_fasted",
+      "description": "High IHTG men, fasting blood sampling at about 10:00 after the 6:30 pm meal the evening before (15 h fast, per Discussion)",
+      "duration_min": 30,
+      "start_hour": 10.0,
+      "meals": [],
+      "prefast_hours": 15,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 44.0,
+          "sd": 9.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.6,
+          "sd": 3.4,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "low_ihtg_clamp",
+      "description": "Low IHTG men, 2 h hyperinsulinemic-euglycemic clamp starting 12:30 (insulin 80 mU/m2/min); entered at the measured clamp plasma insulin 104.2 uU/mL and glucose 4.7 mmol/L; NEFA sampled at 100 and 110 min. prefast_hours 18 derived from last meal 6:30 pm to clamp start 12:30 pm.",
+      "duration_min": 121,
+      "start_hour": 12.5,
+      "meals": [],
+      "prefast_hours": 18,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 121,
+            "level": 104.2
+          }
+        ],
+        "unit": "uU/mL"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 121,
+            "level": 4.7
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "assumed": [
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 45.0,
+          "sd": 7.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.1,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "high_ihtg_clamp",
+      "description": "High IHTG men, 2 h hyperinsulinemic-euglycemic clamp starting 12:30 (insulin 80 mU/m2/min); entered at the measured clamp plasma insulin 105.2 uU/mL and glucose 5.1 mmol/L; NEFA sampled at 100 and 110 min. prefast_hours 18 derived from last meal 6:30 pm to clamp start 12:30 pm.",
+      "duration_min": 121,
+      "start_hour": 12.5,
+      "meals": [],
+      "prefast_hours": 18,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 121,
+            "level": 105.2
+          }
+        ],
+        "unit": "uU/mL"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 121,
+            "level": 5.1
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "assumed": [
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 44.0,
+          "sd": 9.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.6,
+          "sd": 3.4,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "low_fasting_glucose",
+      "description": "Fasting plasma glucose, low IHTG men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Plasma under fasting, row Glucose, column Low IHTG",
+        "quote": "Glucose, mmol/L | 4.7 ± 0.1 | 5.8 ± 0.6"
+      }
+    },
+    {
+      "id": "high_fasting_glucose",
+      "description": "Fasting plasma glucose, high IHTG men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, Plasma under fasting, row Glucose, column High IHTG",
+        "quote": "Glucose, mmol/L | 4.7 ± 0.1 | 5.8 ± 0.6"
+      }
+    },
+    {
+      "id": "low_fasting_insulin",
+      "description": "Fasting plasma insulin, low IHTG men",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 3.2,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Plasma under fasting, row Insulin, column Low IHTG",
+        "quote": "Insulin, μU/mL | 3.2 ± 0.4 | 10.7 ± 1.8"
+      }
+    },
+    {
+      "id": "high_fasting_insulin",
+      "description": "Fasting plasma insulin, high IHTG men",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 10.7,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.8,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, Plasma under fasting, row Insulin, column High IHTG",
+        "quote": "Insulin, μU/mL | 3.2 ± 0.4 | 10.7 ± 1.8"
+      }
+    },
+    {
+      "id": "low_fasting_nefa",
+      "description": "Fasting plasma NEFA, low IHTG men",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.99,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.04,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Plasma under fasting, row NEFAs, column Low IHTG",
+        "quote": "NEFAs, mmol/L | 0.99 ± 0.04 | 1.17 ± 0.05"
+      }
+    },
+    {
+      "id": "high_fasting_nefa",
+      "description": "Fasting plasma NEFA, high IHTG men",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.17,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, Plasma under fasting, row NEFAs, column High IHTG",
+        "quote": "NEFAs, mmol/L | 0.99 ± 0.04 | 1.17 ± 0.05"
+      }
+    },
+    {
+      "id": "low_clamp_nefa",
+      "description": "Plasma NEFA under the H-E clamp (blood chemistry drawn at 100 and 110 min), low IHTG men",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_ihtg_clamp"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 111
+      },
+      "value": 0.52,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Plasma under the H-E clamp, row NEFAs, column Low IHTG",
+        "quote": "NEFAs, mmol/L | 0.52 ± 0.01 | 0.59 ± 0.03"
+      }
+    },
+    {
+      "id": "high_clamp_nefa",
+      "description": "Plasma NEFA under the H-E clamp (blood chemistry drawn at 100 and 110 min), high IHTG men",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_ihtg_clamp"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 111
+      },
+      "value": 0.59,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.03,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, Plasma under the H-E clamp, row NEFAs, column High IHTG",
+        "quote": "NEFAs, mmol/L | 0.52 ± 0.01 | 0.59 ± 0.03"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "EGP, glycogenolysis, gluconeogenesis from glycerol and from PEP, fasting and clamp, by IHTG group (Figure 3); per kg lean body mass, scatter plots only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fractional contributions of PEP, glycogen and glycerol to glucose production (text, Figure 2C); no marker for pathway fractions",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_production_pathway_fractions"
+      }
+    },
+    {
+      "what": "[U-13C3]propionate-derived 13C glucose isotopomer enrichment during the clamp (Figure 4B)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_13c_isotopomer_enrichment"
+      }
+    },
+    {
+      "what": "Intrahepatic triglyceride content (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "intrahepatic_triglyceride"
+      }
+    },
+    {
+      "what": "C-peptide fasting and clamp (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Glycerol, triglycerides, cholesterol, AST/ALT, HbA1c (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_lipids_and_liver_enzymes"
+      }
+    },
+    {
+      "what": "2-h OGTT glucose at screening (Table 1); one high-IHTG subject did not take the OGTT so the group n is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Glucose infusion rate during the clamp (Supplemental Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

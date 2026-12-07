@@ -1,0 +1,204 @@
+{
+  "paper": "tentor-2012",
+  "citation": {
+    "authors": "Tentor J, Nakamura R, Gidlund M et al.",
+    "title": "Association of postalimentary lipemia with atherosclerotic manifestations",
+    "journal": "Brazilian Journal of Medical and Biological Research",
+    "year": 2012,
+    "doi": "10.1590/s0100-879x2012007500127",
+    "pmid": "22872287",
+    "pmcid": "PMC3854154"
+  },
+  "population": {
+    "n": 60,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 29.0,
+      "sd": 8.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.0,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Sixty normolipidemic, clinically asymptomatic adults (29 women, 31 men), aged 18 to 45 years, with no dyslipidemia, hypertension, smoking, diabetes or family history of cardiovascular disease. Screening was clinical, not by a glucose test, so status is unselected. Age and BMI are mean ± SD from Table 1 (All, N = 60)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting blood sample after an overnight fast, before the test meal (baseline or fasting period, FP)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose, all participants (Table 1, All column; N taken as 60)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, row 'FP glucose (mg/dL)', column All (N = 60)",
+        "quote": "FP glucose (mg/dL) | 84 ± 8 | 85 ± 8 | 83 ± 7 | 84 ± 8"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting insulin, all participants (Table 1, All column). Figure 2B gives N = 47 for insulin in FP.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 3.5,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.9,
+        "n": 47
+      },
+      "location": {
+        "where": "Table 1, row 'FP insulin (µIU/mL)', column All",
+        "quote": "FP insulin (µIU/mL) | 3.5 ± 1.9 | 3.8 ± 2.1 | 2.8 ± 1.4 | 2.4 ± 0.4"
+      }
+    },
+    {
+      "id": "fasting_ffa",
+      "description": "Fasting free fatty acids, all participants (Table 1, All column). Figure 2A gives N = 54 for FFA in FP.",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.7,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 54
+      },
+      "location": {
+        "where": "Table 1, row 'FP FFA (mM)', column All",
+        "quote": "FP FFA (mM) | 0.7 ± 0.3 | 0.7 ± 0.3 | 0.7 ± 0.4 | 0.7 ± 0.5"
+      }
+    },
+    {
+      "id": "resting_sbp",
+      "description": "Systolic blood pressure, all participants (Table 1, All column). Table 1 does not say when it was measured.",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 115.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure (mmHg)', column All",
+        "quote": "Systolic blood pressure (mmHg) | 115 ± 10 | 113 ± 10 | 117 ± 9 | 120 ± 11"
+      }
+    },
+    {
+      "id": "resting_dbp",
+      "description": "Diastolic blood pressure, all participants (Table 1, All column). Table 1 does not say when it was measured.",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure (mmHg)', column All",
+        "quote": "Diastolic blood pressure (mmHg) | 75 ± 8 | 74 ± 8 | 76 ± 8 | 78 ± 8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Postalimentary curves for TAG, FFA, insulin and CETP after the liquid fat meal (Figures 1A and 2). The meal was dosed at 40 g fat/m2 body surface, and body surface area is not printed, so the grams cannot be written.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Plasma triacylglycerol, total, LDL and HDL cholesterol, fasting and at TAG peak (Table 1, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "triacylglycerol"
+      }
+    },
+    {
+      "what": "CETP, LPL and HL activities, oxLDL autoantibodies, carotid intima-media thickness, ApoE genotype",
+      "missing": {
+        "kind": "marker",
+        "name": "cetp_lipase_oxldl_cimt"
+      }
+    },
+    {
+      "what": "Early, late and biphasic responder subgroups (Table 1). They are defined by the TAG response, which the model cannot be told, so only the pooled group is entered.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Univariate and multivariate regression betas for cIMT and oxLDL Ab (Tables 2 and 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficients"
+      }
+    }
+  ]
+}

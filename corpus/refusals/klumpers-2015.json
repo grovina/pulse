@@ -1,0 +1,33 @@
+{
+  "paper": "klumpers-2015",
+  "citation": {
+    "authors": "Klumpers UMH, Veltman DJ, van Tol MJ et al.",
+    "title": "Neurophysiological Effects of Sleep Deprivation in Healthy Adults, a Pilot Study",
+    "journal": "PLoS ONE",
+    "year": 2015,
+    "doi": "10.1371/journal.pone.0116906",
+    "pmid": "25608023",
+    "pmcid": "PMC4301911"
+  },
+  "reported": [
+    {
+      "what": "Saliva cortisol (nmol/L) over the day after a normal night versus the day after total sleep deprivation: time-weighted area under the curve per hour, day 1 versus day 2. The model's cortisol series is serum or plasma in ug/dL. Saliva free cortisol in nmol/L converts to about 0.2 ug/dL, below the plausible range of 1 to 40, and saliva is a different assay.",
+      "location": {
+        "where": "Table 2, row 'AUCG T1–7 / hr' (day 1) versus 'AUCG T8–14 / hr' (day 2)",
+        "quote": "AUCG T1–7 / hr | 6.55 ± 2.22 | 2.94 | 11.49"
+      }
+    },
+    {
+      "what": "Cortisol awakening response (AUCI and AUCG) blunted after total sleep deprivation, in saliva",
+      "location": {
+        "where": "Table 2, row 'CAR AUCI'",
+        "quote": "CAR AUCI | 292.08 ± 443.44 | −520.35 | 1290.15"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "salivary_cortisol"
+  },
+  "detail": "The only physiology the model carries in this paper is cortisol, and it was measured in saliva (nmol/L), a different and much lower-reading assay than the model's serum cortisol, so the numbers cannot be entered; the other outcomes (fMRI, PET, VAS, reaction time) have no series in the model."
+}

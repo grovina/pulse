@@ -1,0 +1,188 @@
+{
+  "paper": "ibfelt-2014",
+  "citation": {
+    "authors": "Ibfelt T, Fischer CP, Plomgaard P et al.",
+    "title": "The Acute Effects of Low-Dose TNF-α on Glucose Metabolism and β-Cell Function in Humans",
+    "journal": "Mediators of Inflammation",
+    "year": 2014,
+    "doi": "10.1155/2014/295478",
+    "pmid": "24692847",
+    "pmcid": "PMC3945645"
+  },
+  "population": {
+    "n": 10,
+    "sex": "male",
+    "age_years": {
+      "mean": 26.0,
+      "sd": 13.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.6,
+      "sd": 6.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Ten healthy, non-obese, non-diabetic young men (Methods; Table 1). Table 1 footnote says values are mean ± SEM, so the SDs for age (4.2 x sqrt(10)) and BMI (1.9 x sqrt(10)) were computed by me. They look large, so the footnote may be mislabelled and the values may really be SDs."
+  },
+  "protocols": [
+    {
+      "name": "placebo_ivgtt",
+      "description": "Overnight-fasted (at least 10 h) healthy men on a 4 h placebo infusion (saline with 20% albumin), then at 240 min an IV bolus of 0.3 g/kg glucose (20% glucose) given within 30 s (entered as over_min 1), sampled to 90 min after the bolus. Only the placebo arm is entered; the TNF-α arm needs an input the model lacks.",
+      "duration_min": 331,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "glucose_bolus": {
+        "dose_g_per_kg": 0.3,
+        "start_min": 240,
+        "over_min": 1
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_fasting_glucose",
+      "description": "Fasting plasma glucose of the 10 subjects (Table 1, mean ± SEM per the footnote), taken before the infusion starts. The table does not say when the value was drawn, so a fasted-morning window is assumed.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_ivgtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose'",
+        "quote": "Fasting plasma glucose (mmol/L) | 4.5 ± 0.7"
+      }
+    },
+    {
+      "id": "placebo_ivgtt_glucose_peak",
+      "description": "Mean peak plasma glucose after the 0.3 g/kg IV glucose bolus in the placebo trial. The paper log-transformed glucose and reports geometric means with 95% CI, so this is the paper's 'mean peak concentration' with its CI. Window starts at the bolus (240 min).",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "placebo_ivgtt"
+      ],
+      "window": {
+        "start_min": 240,
+        "end_min": 331
+      },
+      "value": 21.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 20.0,
+        "high": 22.0,
+        "level": 95,
+        "n": 10
+      },
+      "location": {
+        "where": "Results 3.3, Plasma Insulin and Glucose",
+        "quote": "21.4 (20.3–22.6) mmol/L in the TNF-α trial and 21.0 (20.0–22.0) mmol/L in the placebo trial"
+      }
+    },
+    {
+      "id": "placebo_heart_rate_curve",
+      "description": "Heart rate in the placebo trial at 0, 240 (just before the bolus) and 330 min (end of the IVGTT sampling); mean ± SEM.",
+      "marker": "hr",
+      "statistic": "curve",
+      "protocols": [
+        "placebo_ivgtt"
+      ],
+      "unit": "beats/min",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 56.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.5,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 58.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.3,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 330,
+          "value": 60.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.6,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, rows 'HR (beats/min)', Placebo column",
+        "quote": "HR (beats/min) | 0 | 56 ± 3.5 ; HR (beats/min) | 240 | 58 ± 3.3 ; HR (beats/min) | 330 | 60 ± 2.6"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "TNF-α infusion trial (700 ng/h/m2 recombinant TNF-α): all markers, and TNF-α minus placebo contrasts for insulin, glucose, Ra, FFA, heart rate, temperature (Results, Table 2, Figure 1)",
+      "missing": {
+        "kind": "input",
+        "name": "tnf_alpha_infusion"
+      }
+    },
+    {
+      "what": "Plasma insulin, fasting (Table 1) and at the IVGTT peak (Results 3.3): printed in pg/mL, which converts to implausibly low µU/mL values",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Glucose, insulin and FFA time courses in the placebo trial (Figure 1b-e): geometric means with 95% CI, read from the plot only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Glucose rate of appearance (endogenous production, tracer) during the basal period: text values 14.4 (11.8-17.1) falling to 10.9 (9.3-12.4) µmol/min/kg in placebo; total Ra is not a series in the model",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_appearance"
+      }
+    },
+    {
+      "what": "Plasma TNF-α, IL-6, leukocyte counts (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_markers"
+      }
+    },
+    {
+      "what": "Tympanic temperature and MAP in the placebo trial (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

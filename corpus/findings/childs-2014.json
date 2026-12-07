@@ -1,0 +1,119 @@
+{
+  "paper": "childs-2014",
+  "citation": {
+    "authors": "Childs E, de Wit H",
+    "title": "Regular exercise is associated with emotional resilience to acute stress in healthy adults",
+    "journal": "Frontiers in Physiology",
+    "year": 2014,
+    "doi": "10.3389/fphys.2014.00161",
+    "pmid": "24822048",
+    "pmcid": "PMC4013452"
+  },
+  "population": {
+    "n": 81,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.3,
+      "sd": 3.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.2,
+      "sd": 1.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Regular exercisers (>=1 exercise occasion per week, self-reported; 35 men, 46 women) from a sample of 111 healthy adults aged 18-32 with BMI 19-29, medically screened (health and drug use questionnaire, ECG) and described by the paper as healthy. Age and BMI are mean ± SEM from Table 1 (22.3 ± 0.4 y; 22.2 ± 0.2 kg/m2). The SDs are computed as SEM x sqrt(81). The sedentary group (n=30) is left out because it differs from this group only by exercise habit, which the model cannot take as an arm.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "resting_baseline",
+      "description": "Resting seated baseline in the laboratory after 30 min of acclimatisation, before the task (pre-task baseline blood pressure, Table 2)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "exercisers_baseline_sbp",
+      "description": "Pre-task baseline systolic blood pressure of regular exercisers (n=81)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "resting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 112.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.5,
+        "n": 81
+      },
+      "location": {
+        "where": "Table 2, row 'Systolic blood pressure', column Exercisers",
+        "quote": "Systolic blood pressure (mm Hg) | 108.1 ± 2.1 | 112.1 ± 1.5"
+      }
+    },
+    {
+      "id": "exercisers_baseline_dbp",
+      "description": "Pre-task baseline diastolic blood pressure of regular exercisers (n=81)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "resting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 64.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 81
+      },
+      "location": {
+        "where": "Table 2, row 'Diastolic blood pressure', column Exercisers",
+        "quote": "Diastolic blood pressure (mm Hg) | 65.9 ± 1.6 | 64.9 ± 0.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Trier Social Stress Test versus control task: changes in heart rate, blood pressure, cortisol and mood (Table 3)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress_task"
+      }
+    },
+    {
+      "what": "Sedentary (non-exerciser) group baselines, and baseline heart rate and cortisol by group (Table 2). Exercise status cannot be entered as a second arm, and the numbers of people behind the heart rate and cortisol values are not given per group.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "POMS mood scores (anxiety, elation, friendliness, positive mood) by group (Table 3, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "mood_scores"
+      }
+    }
+  ]
+}

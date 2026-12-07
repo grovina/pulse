@@ -1,0 +1,280 @@
+{
+  "paper": "theytaz-2014",
+  "citation": {
+    "authors": "Theytaz F, de Giorgi S, Hodson L et al.",
+    "title": "Metabolic Fate of Fructose Ingested with and without Glucose in a Mixed Meal",
+    "journal": "Nutrients",
+    "year": 2014,
+    "doi": "10.3390/nu6072632",
+    "pmid": "25029210",
+    "pmcid": "PMC4113761"
+  },
+  "population": {
+    "n": 8,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.4,
+      "sd": 2.83,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.9,
+      "sd": 1.98,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eight healthy non-obese volunteers (4 male, 4 female), randomized crossover. Age and BMI are given as mean ± SEM in the text (26.4 ± 1.0 y, 21.9 ± 0.7 kg/m2); SD computed as SEM x sqrt(8). Table 1 labels them SD, but the Methods text says SEM."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting sample on the morning of the metabolic test after a 3-day weight-maintenance diet; short fasted arm",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "prolip_meal",
+      "description": "2 h fasting then at 120 min liquid protein and lipid meal: 0.3 g/kg lipid (cream) and 0.3 g/kg protein (whey), times mean body weight 63.7 kg = 19.11 g each; no carbohydrate; observed to 480 min",
+      "duration_min": 481,
+      "start_hour": 7.0,
+      "meals": [
+        {
+          "t_min": 120,
+          "carbs_g": 0.0,
+          "fat_g": 19.11,
+          "protein_g": 19.11,
+          "protein_source": "whey",
+          "form": "liquid",
+          "fat_source": "cream"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "fr_meal",
+      "description": "2 h fasting then at 120 min liquid meal: 0.5 g/kg fructose (x63.7 kg = 31.85 g carbohydrate), 0.3 g/kg lipid and 0.3 g/kg whey protein (19.11 g each)",
+      "duration_min": 481,
+      "start_hour": 7.0,
+      "meals": [
+        {
+          "t_min": 120,
+          "carbs_g": 31.85,
+          "fat_g": 19.11,
+          "protein_g": 19.11,
+          "protein_source": "whey",
+          "form": "liquid",
+          "fat_source": "cream"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "frg_meal",
+      "description": "2 h fasting then at 120 min liquid meal: 0.5 g/kg glucose plus 0.5 g/kg fructose (1.0 g/kg x 63.7 kg = 63.7 g carbohydrate), 0.3 g/kg lipid and 0.3 g/kg whey protein (19.11 g each)",
+      "duration_min": 481,
+      "start_hour": 7.0,
+      "meals": [
+        {
+          "t_min": 120,
+          "carbs_g": 63.7,
+          "fat_g": 19.11,
+          "protein_g": 19.11,
+          "protein_source": "whey",
+          "form": "liquid",
+          "fat_source": "cream"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_prolip_day",
+      "description": "Fasting plasma glucose before the ProLip test (Table 2), mean ± SEM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.74,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.15,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row 'Plasma glucose', column ProLip (mean ± SEM, n = 8)",
+        "quote": "Plasma glucose (mmol/L) | 4.74 ± 0.15"
+      }
+    },
+    {
+      "id": "fasting_insulin_prolip_day",
+      "description": "Fasting plasma insulin before the ProLip test (Table 2), mean ± SEM",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 54.2,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.6,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row 'Plasma insulin', column ProLip (mean ± SEM, n = 8)",
+        "quote": "Plasma insulin (pmol/L) | 54.2 ± 5.6"
+      }
+    },
+    {
+      "id": "ee_postprandial_prolip",
+      "description": "Energy expenditure averaged over the 360 min after the ProLip meal; n=6 because calorimetry data of 2 subjects were excluded (Table 3 gives n=6 for calorimetry-derived outputs)",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "prolip_meal"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 480
+      },
+      "value": 1.09,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 6
+      },
+      "location": {
+        "where": "Results 3.4",
+        "quote": "ProLip (1.09 ± 0.08 kcal/min,)"
+      }
+    },
+    {
+      "id": "ee_postprandial_fr",
+      "description": "Energy expenditure averaged over the 360 min after the Fr meal; n=6 because calorimetry data of 2 subjects were excluded (Table 3 gives n=6 for calorimetry-derived outputs)",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fr_meal"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 480
+      },
+      "value": 1.15,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 6
+      },
+      "location": {
+        "where": "Results 3.4",
+        "quote": "tended to be higher with Fr (1.15 ± 0.08 kcal/min, p = 0.06)"
+      }
+    },
+    {
+      "id": "ee_postprandial_frg",
+      "description": "Energy expenditure averaged over the 360 min after the Fr + G meal; n=6 because calorimetry data of 2 subjects were excluded (Table 3 gives n=6 for calorimetry-derived outputs)",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "frg_meal"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 480
+      },
+      "value": 1.13,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.07,
+        "n": 6
+      },
+      "location": {
+        "where": "Results 3.4",
+        "quote": "Fr + G (1.13 ± 0.07 kcal/min, p = 0.31, NS)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "fructose oxidation, non-oxidative fructose disposal and GNG from fructose (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "fructose_oxidation"
+      }
+    },
+    {
+      "what": "total glucose rate of appearance, basal and postprandial (Table 3, Results 3.2)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_appearance"
+      }
+    },
+    {
+      "what": "plasma fructose, 13C-lactate, lactate time courses (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "fructose"
+      }
+    },
+    {
+      "what": "TG, VLDL-TG, chylomicron-TG, apoB48 and 13C-palmitate (Figures 5 and 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_triglycerides"
+      }
+    },
+    {
+      "what": "glucose, insulin, glucagon and NEFA time courses (Figures 2 and 5)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "diet-induced thermogenesis and net lipid oxidation (Results 3.3-3.4)",
+      "missing": {
+        "kind": "marker",
+        "name": "diet_induced_thermogenesis"
+      }
+    }
+  ]
+}

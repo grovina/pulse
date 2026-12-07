@@ -1,0 +1,498 @@
+{
+  "paper": "knudsen-2014",
+  "citation": {
+    "authors": "Knudsen SH, Karstoft K, Pedersen BK et al.",
+    "title": "The immediate effects of a single bout of aerobic exercise on oral glucose tolerance across the glucose tolerance continuum",
+    "journal": "Physiological Reports",
+    "year": 2014,
+    "doi": "10.14814/phy2.12114",
+    "pmid": "25168869",
+    "pmcid": "PMC4246585"
+  },
+  "population": {
+    "n": 24,
+    "sex": "male",
+    "age_years": {
+      "mean": 56.0,
+      "sd": 4.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.8,
+      "sd": 3.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty-four overweight/obese men aged 45-65 with NGT (n=8), IGT (n=8) or T2D (n=8), classified by WHO criteria on an OGTT. Pooled age 56 ± 1 and BMI 27.8 ± 0.7 are mean ± SEM from the abstract; SDs were computed as SEM x sqrt(24). Each arm carries its own group values from Table 1, with SDs computed as SEM x sqrt(8)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_ngt",
+      "description": "Fasted morning baseline sample, NGT group (Table 1)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 53.6,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.2,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "fasted_igt",
+      "description": "Fasted morning baseline sample, IGT group (Table 1)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 54.5,
+          "sd": 7.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.2,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "impaired glucose tolerance by WHO definitions",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "Subjects were stratified as having NGT (n =8), IGT (n =8), or T2D (n =8), based on WHO definitions"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_t2d",
+      "description": "Fasted morning baseline sample, T2D group (Table 1)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 59.9,
+          "sd": 7.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.9,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes by WHO definitions",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "Subjects were stratified as having NGT (n =8), IGT (n =8), or T2D (n =8), based on WHO definitions"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "exercise_ogtt_ngt",
+      "description": "Arm starts at T=-90 min. 1 h cycling at 50% Wmax from T=-60 to 0 (minutes 30-90). Then 75 g glucose OGTT (73 g glucose + 2 g [U-13C]glucose) at T=0 (minute 90), observed 180 min. NGT group. Activity level = mean work load / 186 = 128.9 W / 186 = 0.693 (Table 3).",
+      "duration_min": 271,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 90,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "activity": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 90,
+            "level": 0.693
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "activity"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 53.6,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.2,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "exercise_ogtt_igt",
+      "description": "Arm starts at T=-90 min. 1 h cycling at 50% Wmax from T=-60 to 0 (minutes 30-90). Then 75 g glucose OGTT (73 g glucose + 2 g [U-13C]glucose) at minute 90, observed 180 min. IGT group. Activity level = 97.7 W / 186 = 0.525 (Table 3).",
+      "duration_min": 271,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 90,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "activity": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 90,
+            "level": 0.525
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "activity"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 54.5,
+          "sd": 7.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.2,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "impaired glucose tolerance by WHO definitions",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "Subjects were stratified as having NGT (n =8), IGT (n =8), or T2D (n =8), based on WHO definitions"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "exercise_ogtt_t2d",
+      "description": "Arm starts at T=-90 min. 1 h cycling at 50% Wmax from T=-60 to 0 (minutes 30-90). Then 75 g glucose OGTT (73 g glucose + 2 g [U-13C]glucose) at minute 90, observed 180 min. T2D group. Activity level = 107.1 W / 186 = 0.576 (Table 3).",
+      "duration_min": 271,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 90,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "activity": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 90,
+            "level": 0.576
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "activity"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 59.9,
+          "sd": 7.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.9,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes by WHO definitions",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "Subjects were stratified as having NGT (n =8), IGT (n =8), or T2D (n =8), based on WHO definitions"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_ngt",
+      "description": "Fasting plasma glucose, NGT group (Table 1, mean ± SEM)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column NGT",
+        "quote": "Fasting glucose (mmol/L) | 5.5 ± 0.1 | 5.7 ± 0.2 | 8.1 ± 0.9*(**)"
+      }
+    },
+    {
+      "id": "fasting_glucose_igt",
+      "description": "Fasting plasma glucose, IGT group (Table 1, mean ± SEM)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column IGT",
+        "quote": "Fasting glucose (mmol/L) | 5.5 ± 0.1 | 5.7 ± 0.2 | 8.1 ± 0.9*(**)"
+      }
+    },
+    {
+      "id": "fasting_glucose_t2d",
+      "description": "Fasting plasma glucose, T2D group (Table 1, mean ± SEM)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_t2d"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column T2D",
+        "quote": "Fasting glucose (mmol/L) | 5.5 ± 0.1 | 5.7 ± 0.2 | 8.1 ± 0.9*(**)"
+      }
+    },
+    {
+      "id": "exercise_hr_ngt",
+      "description": "Mean heart rate during the 1 h cycling bout, NGT group (Table 3, mean ± SEM), taken over the exercise minutes 30-90 of the arm",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "exercise_ogtt_ngt"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 90
+      },
+      "value": 114.8,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.2,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row 'Mean heart rate (bpm)', column NGT",
+        "quote": "Mean heart rate (bpm) | 114.8 ± 5.2 | 114.5 ± 6.8 | 117.9 ± 5.0 | 116.5 ± 3.7"
+      }
+    },
+    {
+      "id": "exercise_hr_igt",
+      "description": "Mean heart rate during the 1 h cycling bout, IGT group (Table 3, mean ± SEM), taken over the exercise minutes 30-90 of the arm",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "exercise_ogtt_igt"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 90
+      },
+      "value": 114.5,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.8,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row 'Mean heart rate (bpm)', column IGT",
+        "quote": "Mean heart rate (bpm) | 114.8 ± 5.2 | 114.5 ± 6.8 | 117.9 ± 5.0 | 116.5 ± 3.7"
+      }
+    },
+    {
+      "id": "exercise_hr_t2d",
+      "description": "Mean heart rate during the 1 h cycling bout, T2D group (Table 3, mean ± SEM), taken over the exercise minutes 30-90 of the arm",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "exercise_ogtt_t2d"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 90
+      },
+      "value": 117.9,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row 'Mean heart rate (bpm)', column T2D",
+        "quote": "Mean heart rate (bpm) | 114.8 ± 5.2 | 114.5 ± 6.8 | 117.9 ± 5.0 | 116.5 ± 3.7"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Rest-trial arm: glucose, RaTotal, Rd, RaEndo, RaOGTT time courses (Figure 1), plotted only, not read off",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Insulin, C-peptide and glucagon time courses, rest vs exercise (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting insulin by group (Table 1); the NGT cell '5.2 ± 9.5' has an SEM larger than its mean and is not usable",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Peak RaOGTT after exercise by group (Discussion): the paper does not say whether it is the mean of per-person peaks or the peak of the mean curve, and the NGT SEM looks too wide for a per-person peak",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "RaOGTT AUC difference after exercise, 0-120 min by group (Discussion); sampling minutes for the area and the rest-trial area are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Plasma adrenaline pre/post rest or exercise (Table 4); the pre and post sampling times are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Plasma noradrenaline pre/post rest or exercise (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "norepinephrine"
+      }
+    },
+    {
+      "what": "Total glucose appearance (RaTotal) and glucose clearance Rd/G (Figures 1, 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_appearance"
+      }
+    },
+    {
+      "what": "Screening 2 h OGTT glucose by group (Table 1); the screening test is a separate occasion, and the groups were chosen by it",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    }
+  ]
+}

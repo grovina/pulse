@@ -1,0 +1,40 @@
+{
+  "paper": "leproult-2014",
+  "citation": {
+    "authors": "Leproult R, Holmbäck U, Van Cauter E",
+    "title": "Circadian Misalignment Augments Markers of Insulin Resistance and Inflammation, Independently of Sleep Loss",
+    "journal": "Diabetes",
+    "year": 2014,
+    "doi": "10.2337/db13-1546",
+    "pmid": "24458353",
+    "pmcid": "PMC4030107"
+  },
+  "reported": [
+    {
+      "what": "Percentage change in minimal-model insulin sensitivity (SI) from rested baseline to the end of 5-h sleep restriction, in men: circadian misalignment -58% (SD 13%) vs alignment -32% (SD 25%). This is a percent change in a derived minimal-model index, and the model has no matching series or statistic. The protocol is also an 11-day schedule with an IVGTT that includes an insulin bolus at minute 19.",
+      "location": {
+        "where": "Results, Cardiometabolic Variables",
+        "quote": "The relative decrease in SI in men was nearly twice as large in the misaligned than in the aligned group (−58% [13%] vs. −32% [25%], P = 0.011; Fig. 6)."
+      }
+    },
+    {
+      "what": "Percentage change in hsCRP after sleep restriction in men. hsCRP is a marker the model does not carry.",
+      "location": {
+        "where": "Results, Cardiometabolic Variables",
+        "quote": "Increases in hsCRP after sleep restriction were higher in the misaligned than in the aligned groups (+146% [103%] vs. +64% [63%], P = 0.049; Fig. 6) in male participants."
+      }
+    },
+    {
+      "what": "IVGTT glucose and insulin mean (SD) curves, rested and after sleep restriction (Figure 5). The plot is too small to read values off it, and the IVGTT insulin injection at minute 19 cannot be entered.",
+      "location": {
+        "where": "Figure 5 caption",
+        "quote": "Mean (SD) glucose and insulin levels during IVGTT performed under baseline (i.e., rested) condition and after 7 days of sleep restriction to 5 h per day for the men in the circadian alignment (n = 10) and the circadian misalignment (n = 9) groups."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "minimal_model_insulin_sensitivity_percent_change"
+  },
+  "detail": "The paper's main results are percentage changes in minimal-model SI, AIRg, DI and hsCRP. The model has no series for these, Tables 1 and 2 have no readable values, and the IVGTT curves in Figure 5 cannot be read at usable resolution."
+}

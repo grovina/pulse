@@ -1,0 +1,556 @@
+{
+  "paper": "rickels-2015",
+  "citation": {
+    "authors": "Rickels MR, Fuller C, Dalton-Bakes C et al.",
+    "title": "Restoration of Glucose Counterregulation by Islet Transplantation in Long-standing Type 1 Diabetes",
+    "journal": "Diabetes",
+    "year": 2015,
+    "doi": "10.2337/db14-1620",
+    "pmid": "25524910",
+    "pmcid": "PMC4407852"
+  },
+  "population": {
+    "n": 8,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 44.0,
+      "sd": 8.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.0,
+      "sd": 2.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Healthy nondiabetic control subjects (n = 8; 4 male, 4 female), matched to the T1D subjects for sex, age and BMI. Age 44 ± 3 and BMI 25 ± 1 are mean ± SE (Table 1); the SDs are SE x sqrt(8), computed by me. T1D arms (n = 12) are entered as protocol overrides."
+  },
+  "protocols": [
+    {
+      "name": "control_hypo_clamp",
+      "description": "Nondiabetic controls: hyperinsulinemic-hypoglycemic clamp. Insulin plateau 84 uU/mL (printed). Plasma glucose steps of about 80, 65, 55 and 45 mg/dL, one hour each, over 240 min. The response is the mean of the last 60 min (180-240 min).",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 241,
+            "level": 84.0
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 80.0
+          },
+          {
+            "from_min": 60,
+            "to_min": 120,
+            "level": 65.0
+          },
+          {
+            "from_min": 120,
+            "to_min": 180,
+            "level": 55.0
+          },
+          {
+            "from_min": 180,
+            "to_min": 241,
+            "level": 45.0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "t1d_pre_hypo_clamp",
+      "description": "Long-standing C-peptide-negative T1D before islet transplantation (n = 12): the same hypoglycemic clamp, insulin plateau 99 uU/mL (printed). Glucose steps are the paper's targets.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 241,
+            "level": 99.0
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 80.0
+          },
+          {
+            "from_min": 60,
+            "to_min": 120,
+            "level": 65.0
+          },
+          {
+            "from_min": 120,
+            "to_min": 180,
+            "level": 55.0
+          },
+          {
+            "from_min": 180,
+            "to_min": 241,
+            "level": 45.0
+          }
+        ]
+      },
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 45.0,
+          "sd": 10.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.0,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_1_diabetes",
+            "what": "long-standing C-peptide-negative type 1 diabetes with hypoglycemia unawareness, before islet transplantation",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "Subjects included had long-standing C-peptide–negative T1D complicated by hypoglycemia unawareness and frequent severe hypoglycemic events"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "t1d_post_hypo_clamp",
+      "description": "The same T1D subjects 6-7 months after intrahepatic islet transplantation (n = 12): the same hypoglycemic clamp, insulin plateau 79 uU/mL (printed).",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 241,
+            "level": 79.0
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 80.0
+          },
+          {
+            "from_min": 60,
+            "to_min": 120,
+            "level": 65.0
+          },
+          {
+            "from_min": 120,
+            "to_min": 180,
+            "level": 55.0
+          },
+          {
+            "from_min": 180,
+            "to_min": 241,
+            "level": 45.0
+          }
+        ]
+      },
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 47.0,
+          "sd": 10.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.0,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_1_diabetes",
+            "what": "long-standing type 1 diabetes, 6 months after intrahepatic islet transplantation",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "underwent islet-alone transplantation (n = 12) as part of the Clinical Islet Transplantation (CIT) Consortium protocols"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_glucagon_hypo",
+      "description": "Plasma glucagon, mean of the last 60 min of the hypoglycemic clamp, nondiabetic controls",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 240
+      },
+      "value": 95.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 13.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row 'Glucagon (pg/mL)', control column",
+        "quote": "Glucagon (pg/mL) | 33 ± 3 | 60 ± 7** | 95 ± 13**†"
+      }
+    },
+    {
+      "id": "control_epinephrine_hypo",
+      "description": "Plasma epinephrine, mean of the last 60 min of the hypoglycemic clamp, nondiabetic controls (n = 6 for epinephrine)",
+      "marker": "epinephrine",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 240
+      },
+      "value": 419.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 46.0,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'Epinephrine (pg/mL)', control column; footnote b n = 6",
+        "quote": "Epinephrine (pg/mL) | 130 ± 16 | 253 ± 21** | 419 ± 46**‡"
+      }
+    },
+    {
+      "id": "control_egp_hypo",
+      "description": "Endogenous glucose production, mean of the last 60 min of the hypoglycemic clamp, nondiabetic controls",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 240
+      },
+      "value": 1.42,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.14,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row 'EGP', control column",
+        "quote": "EGP (mg ⋅ kg−1 ⋅ min−1) | 0.59 ± 0.12 | 1.18 ± 0.13* | 1.42 ± 0.14**"
+      }
+    },
+    {
+      "id": "control_ffa_hypo",
+      "description": "Free fatty acids, mean of the last 60 min of the hypoglycemic clamp, nondiabetic controls",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 240
+      },
+      "value": 114.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 18.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row 'Free fatty acids', control column",
+        "quote": "Free fatty acids (μmol/L) | 50 ± 7 | 161 ± 37* | 114 ± 18**"
+      }
+    },
+    {
+      "id": "pre_glucagon_hypo",
+      "description": "Plasma glucagon, mean of the last 60 min of the hypoglycemic clamp, T1D before transplantation",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_pre_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 240
+      },
+      "value": 33.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Glucagon (pg/mL)', before-transplant column",
+        "quote": "Glucagon (pg/mL) | 33 ± 3 | 60 ± 7** | 95 ± 13**†"
+      }
+    },
+    {
+      "id": "pre_epinephrine_hypo",
+      "description": "Plasma epinephrine, mean of the last 60 min of the hypoglycemic clamp, T1D before transplantation",
+      "marker": "epinephrine",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_pre_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 240
+      },
+      "value": 130.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 16.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Epinephrine (pg/mL)', before-transplant column",
+        "quote": "Epinephrine (pg/mL) | 130 ± 16 | 253 ± 21** | 419 ± 46**‡"
+      }
+    },
+    {
+      "id": "pre_egp_hypo",
+      "description": "Endogenous glucose production, mean of the last 60 min of the hypoglycemic clamp, T1D before transplantation",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_pre_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 240
+      },
+      "value": 0.59,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.12,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'EGP', before-transplant column",
+        "quote": "EGP (mg ⋅ kg−1 ⋅ min−1) | 0.59 ± 0.12 | 1.18 ± 0.13* | 1.42 ± 0.14**"
+      }
+    },
+    {
+      "id": "pre_ffa_hypo",
+      "description": "Free fatty acids, mean of the last 60 min of the hypoglycemic clamp, T1D before transplantation",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_pre_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 240
+      },
+      "value": 50.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Free fatty acids', before-transplant column",
+        "quote": "Free fatty acids (μmol/L) | 50 ± 7 | 161 ± 37* | 114 ± 18**"
+      }
+    },
+    {
+      "id": "post_glucagon_hypo",
+      "description": "Plasma glucagon, mean of the last 60 min of the hypoglycemic clamp, T1D after islet transplantation",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_post_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 240
+      },
+      "value": 60.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Glucagon (pg/mL)', after-transplant column",
+        "quote": "Glucagon (pg/mL) | 33 ± 3 | 60 ± 7** | 95 ± 13**†"
+      }
+    },
+    {
+      "id": "post_epinephrine_hypo",
+      "description": "Plasma epinephrine, mean of the last 60 min of the hypoglycemic clamp, T1D after islet transplantation",
+      "marker": "epinephrine",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_post_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 240
+      },
+      "value": 253.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 21.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Epinephrine (pg/mL)', after-transplant column",
+        "quote": "Epinephrine (pg/mL) | 130 ± 16 | 253 ± 21** | 419 ± 46**‡"
+      }
+    },
+    {
+      "id": "post_egp_hypo",
+      "description": "Endogenous glucose production, mean of the last 60 min of the hypoglycemic clamp, T1D after islet transplantation",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_post_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 240
+      },
+      "value": 1.18,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.13,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'EGP', after-transplant column",
+        "quote": "EGP (mg ⋅ kg−1 ⋅ min−1) | 0.59 ± 0.12 | 1.18 ± 0.13* | 1.42 ± 0.14**"
+      }
+    },
+    {
+      "id": "post_ffa_hypo",
+      "description": "Free fatty acids, mean of the last 60 min of the hypoglycemic clamp, T1D after islet transplantation",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_post_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 240
+      },
+      "value": 161.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 37.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Free fatty acids', after-transplant column",
+        "quote": "Free fatty acids (μmol/L) | 50 ± 7 | 161 ± 37* | 114 ± 18**"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "C-peptide suppression during the clamps (Table 2, Figure 1A)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "pancreatic polypeptide responses (Table 2, Figure 1C)",
+      "missing": {
+        "kind": "marker",
+        "name": "pancreatic_polypeptide"
+      }
+    },
+    {
+      "what": "autonomic symptom score changes (Table 2, Figure 2B)",
+      "missing": {
+        "kind": "marker",
+        "name": "autonomic_symptom_score"
+      }
+    },
+    {
+      "what": "time courses of glucagon, epinephrine and EGP during the clamp (Figures 1B, 2A, 2C)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "hyperinsulinemic-euglycemic control clamp values (only shown in figures)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "continuous glucose monitoring, HbA1c, Clarke score, lability index and insulin requirement before and after transplant (Table 1, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "islet_transplant_immunosuppression"
+      }
+    }
+  ]
+}

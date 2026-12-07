@@ -1,0 +1,437 @@
+{
+  "paper": "belinova-2014",
+  "citation": {
+    "authors": "Belinova L, Kahleova H, Malinska H et al.",
+    "title": "Differential Acute Postprandial Effects of Processed Meat and Isocaloric Vegan Meals on the Gastrointestinal Hormone Response in Subjects Suffering from Type 2 Diabetes and Healthy Controls: A Randomized Crossover Study",
+    "journal": "PLoS ONE",
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0107561",
+    "pmid": "25222490",
+    "pmcid": "PMC4164634"
+  },
+  "population": {
+    "n": 50,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 54.0,
+      "sd": 8.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.4,
+      "sd": 2.5,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Healthy controls with normal glucose tolerance (23 men, 27 women), Table 1, mean ± SD. 49 completed and are analysed in Figure 2 (one did not complete). The T2D group in the same paper is not entered."
+  },
+  "protocols": [
+    {
+      "name": "m_meal_healthy",
+      "description": "Processed meat hamburger meal after overnight fast (Table 2: 31 g carbohydrate, 26 g lipid, 24 g protein, 455 kcal); sampled 0, 30, 60, 120, 180 min",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 31.0,
+          "fat_g": 26.0,
+          "protein_g": 24.0,
+          "fat_g_by_type": {
+            "saturated": 10.0,
+            "monounsaturated": 7.0,
+            "polyunsaturated": 9.0
+          },
+          "protein_source": "meat",
+          "form": "solid",
+          "food": "pork hamburger in wheat bun with cheese"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "v_meal_healthy",
+      "description": "Vegan couscous burger meal after overnight fast (Table 2: 60 g carbohydrate, 19 g lipid, 13 g protein, 456 kcal); sampled 0, 30, 60, 120, 180 min",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 60.0,
+          "fat_g": 19.0,
+          "protein_g": 13.0,
+          "fat_g_by_type": {
+            "saturated": 6.0,
+            "monounsaturated": 5.0,
+            "polyunsaturated": 8.0
+          },
+          "protein_source": "plant",
+          "form": "solid",
+          "food": "couscous burger in wheat bun"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "hc_m_meal_glucose_curve",
+      "description": "Plasma glucose in healthy controls after the M-meal, read from the plot of Figure 2A (mean with 95% CI; values and CI half-widths read by eye, roughly ±0.1-0.15 mmol/L)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "m_meal_healthy"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 4.9,
+            "high": 5.1,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 5.7,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 5.55,
+            "high": 5.85,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 5.2,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 5.1,
+            "high": 5.3,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.2,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 5.1,
+            "high": 5.3,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 4.9,
+            "high": 5.1,
+            "level": 95,
+            "n": 49
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, healthy controls, M-meal (squares, dashed); read from the plot",
+        "quote": "Data are expressed as mean with 95%CI."
+      }
+    },
+    {
+      "id": "hc_v_meal_glucose_curve",
+      "description": "Plasma glucose in healthy controls after the V-meal, read from the plot of Figure 2A (mean with 95% CI; values and CI half-widths read by eye)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "v_meal_healthy"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 4.9,
+            "high": 5.1,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 6.4,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 6.25,
+            "high": 6.55,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 5.5,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 5.35,
+            "high": 5.65,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.3,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 5.2,
+            "high": 5.4,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.95,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 4.8,
+            "high": 5.1,
+            "level": 95,
+            "n": 49
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, healthy controls, V-meal (circles, dashed); read from the plot",
+        "quote": "Data are expressed as mean with 95%CI."
+      }
+    },
+    {
+      "id": "hc_m_meal_insulin_curve",
+      "description": "Immunoreactive insulin in healthy controls after the M-meal, read from the plot of Figure 2B (mean with 95% CI; read by eye)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "m_meal_healthy"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 4.0,
+            "high": 6.0,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 26.5,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 24.0,
+            "high": 29.0,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 23.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 21.0,
+            "high": 25.0,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 16.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 14.5,
+            "high": 17.5,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 7.5,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 6.0,
+            "high": 9.0,
+            "level": 95,
+            "n": 49
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2B, healthy controls, M-meal (squares, dashed); read from the plot",
+        "quote": "Data are expressed as mean with 95%CI."
+      }
+    },
+    {
+      "id": "hc_v_meal_insulin_curve",
+      "description": "Immunoreactive insulin in healthy controls after the V-meal, read from the plot of Figure 2B (mean with 95% CI; read by eye)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "v_meal_healthy"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 4.0,
+            "high": 6.0,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 35.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 33.0,
+            "high": 37.0,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 28.5,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 26.5,
+            "high": 30.5,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 14.5,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 13.5,
+            "high": 15.5,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 5.5,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 4.7,
+            "high": 6.3,
+            "level": 95,
+            "n": 49
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2B, healthy controls, V-meal (circles, dashed); read from the plot",
+        "quote": "Data are expressed as mean with 95%CI."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "T2D patients' glucose, insulin, C-peptide, triglyceride and FFA curves after both meals (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Healthy-control FFA curves after both meals (Figure 2E)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "C-peptide curves (Figure 2C)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Triglyceride curves (Figure 2D)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "GIP and GLP-1 curves (Figure 3A-B), plotted only in the figure, with no absolute levels in text",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Ghrelin and leptin curves (Figure 3E-F)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "PP and PYY curves (Figure 3C-D)",
+      "missing": {
+        "kind": "marker",
+        "name": "pancreatic_polypeptide_pyy"
+      }
+    },
+    {
+      "what": "Oxidative stress markers: TBARS, SOD, ascorbic acid, reduced glutathione (Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "oxidative_stress_markers"
+      }
+    },
+    {
+      "what": "Fasting glucose in Table 1 (healthy 5±0.44, T2D 8.0±3.1 mmol/L) is a minute-0 value only",
+      "missing": {
+        "kind": "source",
+        "name": "duration_min"
+      }
+    }
+  ]
+}

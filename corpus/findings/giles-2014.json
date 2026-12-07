@@ -1,0 +1,145 @@
+{
+  "paper": "giles-2014",
+  "citation": {
+    "authors": "Giles GE, Mahoney CR, Brunyé TT et al.",
+    "title": "Stress Effects on Mood, HPA Axis, and Autonomic Response: Comparison of Three Psychosocial Stress Paradigms",
+    "journal": "PLoS ONE",
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0113618",
+    "pmid": "25502466",
+    "pmcid": "PMC4264740"
+  },
+  "population": {
+    "n": 24,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 20.63,
+      "sd": 1.91,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 20.91,
+      "sd": 2.89,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty-four undergraduate students (7 male, 17 female), non-nicotine users, no prescription medication other than oral contraceptives, with no history of depression, anxiety, cardiac disease, hypertension or insomnia. Within-subject design with four counterbalanced sessions."
+  },
+  "protocols": [
+    {
+      "name": "control_task_afternoon",
+      "description": "Non-stressful 20-minute seated arithmetic control task in the afternoon, with heart rate recorded at baseline, during the task and at 0, 10 and 20 min post-task. The timeline is assumed: baseline 0-10 min, task 10-30 min, then three 10-minute post-task blocks (30-40, 40-50 and 50-60 min). No food is described.",
+      "duration_min": 60,
+      "start_hour": 13.5,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_hr_curve",
+      "description": "Heart rate in the control-task session at pre-stress baseline, during the task, and at 0, 10 and 20 min post-task. Values are read off Figure 3 (dashed dark line). Error bars are read as about ±3.3 bpm SE, with a generous reading uncertainty. Curve times are assumed centres of the intervals (see protocol).",
+      "marker": "hr",
+      "statistic": "curve",
+      "protocols": [
+        "control_task_afternoon"
+      ],
+      "unit": "bpm",
+      "points": [
+        {
+          "t_min": 5,
+          "value": 79.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.3,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 20,
+          "value": 80.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.3,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 35,
+          "value": 74.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 73.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 55,
+          "value": 72.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3 (values read from the plot, Control line); caption",
+        "quote": "Heart rate was lower than baseline during all time points post-Control task F(4,92) = 9.121, p<0.01."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "TSST, SECPT and MAT stress arms: heart rate, cortisol, alpha-amylase, POMS and N-back (Figures 3-4, Tables 1-5)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "salivary cortisol curves by condition (Figure 4, read at about 0.2-0.4 ug/dL); the values are far below the model's plausible serum range and the assay is salivary",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "salivary alpha-amylase (Table 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    },
+    {
+      "what": "POMS mood subscales (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "mood_scores"
+      }
+    },
+    {
+      "what": "N-back working-memory reaction time, hit rate and d' (Tables 2-4)",
+      "missing": {
+        "kind": "marker",
+        "name": "working_memory_performance"
+      }
+    }
+  ]
+}
