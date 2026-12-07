@@ -1,0 +1,466 @@
+{
+  "paper": "gipson-2025",
+  "citation": {
+    "authors": "Gipson EZ, Deru LS, Graves PG et al.",
+    "title": "The effects of initiating a 24-hour fast with a low versus a high carbohydrate shake on glycemic control in older adults: a randomized crossover study",
+    "journal": "Nutrition & Metabolism",
+    "year": 2025,
+    "doi": "10.1186/s12986-025-00920-5",
+    "pmid": "40234969",
+    "pmcid": "PMC11998415"
+  },
+  "population": {
+    "n": 24,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 58.3,
+      "sd": 7.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 32.2,
+      "sd": 6.3,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty-four sedentary adults aged 50 or older with BMI above 27 (13 male, 11 female), without diagnosed chronic or metabolic disease and taking no medication that alters metabolism; crossover design. Age and BMI are mean ± SD from Table 1, cumulative column."
+  },
+  "protocols": [
+    {
+      "name": "lchf_shake_fast",
+      "description": "24 h water-only fast started at 08:00 with a low carbohydrate/high fat shake (25% of daily energy, mean 591.11 kcal). Grams derived from the printed energy and percentages (carbohydrate 4.36%, fat 66.21%, protein 29.43%): carbs 591.11x0.0436/4 = 6.4 g, fat 591.11x0.6621/9 = 43.5 g, protein 591.11x0.2943/4 = 43.5 g. Food was withheld from 20:00 the evening before (12 h). Sleep is assumed to run 23:00 to 07:00.",
+      "duration_min": 1441,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 6.4,
+          "fat_g": 43.5,
+          "protein_g": 43.5,
+          "protein_source": "mixed",
+          "form": "liquid",
+          "food": "HlthCode chocolate macadamia shake"
+        }
+      ],
+      "prefast_hours": 12,
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 900,
+            "to_min": 1380,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "meals",
+        "sleep_wake"
+      ]
+    },
+    {
+      "name": "hclf_shake_fast",
+      "description": "24 h water-only fast started at 08:00 with an isocaloric high carbohydrate/low fat shake (mean 591.11 kcal). Grams derived from the printed energy and percentages (carbohydrate 56.78%, fat 13.15%, protein 30.06%): carbs 591.11x0.5678/4 = 83.9 g, fat 591.11x0.1315/9 = 8.6 g, protein 591.11x0.3006/4 = 44.4 g. Food was withheld from 20:00 the evening before (12 h). Sleep is assumed to run 23:00 to 07:00.",
+      "duration_min": 1441,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 83.9,
+          "fat_g": 8.6,
+          "protein_g": 44.4,
+          "protein_source": "dairy",
+          "form": "liquid",
+          "food": "Carnation Breakfast Essentials high protein shake made with 2% milk"
+        }
+      ],
+      "prefast_hours": 12,
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 900,
+            "to_min": 1380,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "meals",
+        "sleep_wake"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "lchf_bhb_curve",
+      "description": "Capillary BHB at 0, 1, 4, 8, 12 and 24 h of the fast after the LC/HF shake, mean and SD",
+      "marker": "bhb",
+      "statistic": "curve",
+      "protocols": [
+        "lchf_shake_fast"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.15,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.05,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.22,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.09,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 0.23,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.11,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 480,
+          "value": 0.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.27,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 720,
+          "value": 0.54,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.27,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 1440,
+          "value": 0.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.28,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, row LC/HF (columns 0, 1, 4, 8, 12, 24 h)",
+        "quote": "LC/HF | 0.15 ± 0.05a | 0.22 ± 0.09a | 0.23 ± 0.11a | 0.40 ± 0.27b* | 0.54 ± 0.27c* | 0.50 ± 0.28c*"
+      }
+    },
+    {
+      "id": "hclf_bhb_curve",
+      "description": "Capillary BHB at 0, 1, 4, 8, 12 and 24 h of the fast after the HC/LF shake, mean and SD",
+      "marker": "bhb",
+      "statistic": "curve",
+      "protocols": [
+        "hclf_shake_fast"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.13,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.07,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.15,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.05,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 0.18,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.07,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 480,
+          "value": 0.29,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.15,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 720,
+          "value": 0.32,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.16,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 1440,
+          "value": 0.31,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.21,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, row HC/LF (columns 0, 1, 4, 8, 12, 24 h)",
+        "quote": "HC/LF | 0.13 ± 0.07a | 0.15 ± 0.05a | 0.18 ± 0.07a | 0.29 ± 0.15b | 0.32 ± 0.16b | 0.31 ± 0.21b"
+      }
+    },
+    {
+      "id": "lchf_bhb_auc",
+      "description": "Total (not baseline-subtracted) trapezoidal area under the capillary BHB curve over the 24 h fast after the LC/HF shake, over the printed sampling times 0, 1, 4, 8, 12, 24 h; mean ± SD of per-person areas",
+      "marker": "bhb",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "lchf_shake_fast"
+      ],
+      "times": [
+        0,
+        60,
+        240,
+        480,
+        720,
+        1440
+      ],
+      "value": 10.23,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.3,
+        "n": 24
+      },
+      "location": {
+        "where": "Results, Beta-Hydroxybutyrate",
+        "quote": "The average AUC for the LC/HF fast was 10.23 ± 4.30 mmol/L*hour"
+      }
+    },
+    {
+      "id": "hclf_bhb_auc",
+      "description": "Total (not baseline-subtracted) trapezoidal area under the capillary BHB curve over the 24 h fast after the HC/LF shake, over the printed sampling times 0, 1, 4, 8, 12, 24 h; mean ± SD of per-person areas",
+      "marker": "bhb",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "hclf_shake_fast"
+      ],
+      "times": [
+        0,
+        60,
+        240,
+        480,
+        720,
+        1440
+      ],
+      "value": 6.54,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.51,
+        "n": 24
+      },
+      "location": {
+        "where": "Results, Beta-Hydroxybutyrate",
+        "quote": "the average AUC for HC/LF fast was 6.54 ± 2.51 mmol/L*hour"
+      }
+    },
+    {
+      "id": "lchf_glucagon_curve",
+      "description": "Plasma glucagon at 0, 1 and 24 h after the LC/HF shake, mean and SD (multiplex bead assay)",
+      "marker": "glucagon",
+      "statistic": "curve",
+      "protocols": [
+        "lchf_shake_fast"
+      ],
+      "unit": "pg/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 99.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 71.78,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 174.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 84.4,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 1440,
+          "value": 102.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 62.2,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, row Glucagon pg/mL, LC/HF (0 h, 1 h, 24 h)",
+        "quote": "Glucagon pg/mL | LC/HF | 99.10 ± 71.78a | 174.8 ± 84.4b* | 102.5 ± 62.2a"
+      }
+    },
+    {
+      "id": "hclf_glucagon_curve",
+      "description": "Plasma glucagon at 0, 1 and 24 h after the HC/LF shake, mean and SD (multiplex bead assay)",
+      "marker": "glucagon",
+      "statistic": "curve",
+      "protocols": [
+        "hclf_shake_fast"
+      ],
+      "unit": "pg/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 100.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 76.8,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 137.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 86.2,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 1440,
+          "value": 110.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 72.8,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, row Glucagon pg/mL, HC/LF (0 h, 1 h, 24 h)",
+        "quote": "Glucagon pg/mL | HC/LF | 100.1 ± 76.8a | 137.9 ± 86.2b | 110.2 ± 72.8a"
+      }
+    },
+    {
+      "id": "lchf_glp1_ratio_1h",
+      "description": "Total GLP-1 (assay form not stated) at 1 h over the 0 h baseline after the LC/HF shake: 445.5/218.9. SE of the ratio propagated from the printed SDs with n = 24, the two taken as independent, which overstates the error of a paired design.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "lchf_shake_fast"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 2.035,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.205,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 3, row GLP-1 pg/mL, LC/HF (0 h and 1 h)",
+        "quote": "GLP-1pg/mL | LC/HF | 218.9 ± 86.4a | 445.5 ± 131.8b*"
+      }
+    },
+    {
+      "id": "hclf_glp1_ratio_1h",
+      "description": "Total GLP-1 (assay form not stated) at 1 h over the 0 h baseline after the HC/LF shake: 354.3/223.8. SE of the ratio propagated from the printed SDs with n = 24, the two taken as independent, which overstates the error of a paired design.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "hclf_shake_fast"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.583,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.182,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 3, row GLP-1 pg/mL, HC/LF (0 h and 1 h)",
+        "quote": "GLP-1pg/mL | HC/LF | 223.8 ± 96.3a | 354.3 ± 128.0b"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Subcutaneous (Freestyle Libre) glucose curve every 15 min and glucose AUC 0-3 h and 0-24 h (Fig. 3, Results, Glucose); the sensor reads interstitial fluid",
+      "missing": {
+        "kind": "marker",
+        "name": "interstitial_glucose"
+      }
+    },
+    {
+      "what": "Plasma insulin at 0, 1, 24 and 48 h (Table 3, pg/mL by multiplex); values convert outside the plausible insulin range",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Plasma GIP at 0, 1, 24 and 48 h (Table 3); 1 h values convert to the top of the plausible range, and the form (total or active) is not stated",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Hormone values at 48 h (24 h after the fast was broken, with uncontrolled intake in between) (Table 3)",
+      "missing": {
+        "kind": "input",
+        "name": "uncontrolled_free_living_intake"
+      }
+    }
+  ]
+}
