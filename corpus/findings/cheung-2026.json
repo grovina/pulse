@@ -1,0 +1,213 @@
+{
+  "paper": "cheung-2026",
+  "citation": {
+    "authors": "Cheung YYY, Tan TYL, Koa TB et al.",
+    "title": "Glucose homeostasis during recurrent periods of sleep restriction and recovery in healthy young adults",
+    "journal": "Sleep",
+    "year": 2026,
+    "doi": "10.1093/sleep/zsaf339",
+    "pmid": "41165770",
+    "pmcid": "PMC13089489"
+  },
+  "population": {
+    "n": 15,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 23.0,
+      "sd": 1.81,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.36,
+      "sd": 2.06,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Control group of the 48 analysed healthy young adults (15 of them; 53% male). Age and BMI are mean and SD from Table 1, control column. Participants with a 2-h baseline OGTT glucose above 7.8 mmol/L were excluded, so this group is screened as normal glucose tolerance."
+  },
+  "protocols": [
+    {
+      "name": "control_b2_ogtt",
+      "description": "Control group, baseline day B2 (after 8-h TIB nights): morning 75 g OGTT; glucose drink 15-30 min after waking (lights-on 08:00); samples at 0, 15, 30, 60 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.4,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_b2_glucose_curve",
+      "description": "Control group plasma glucose during the baseline (B2) OGTT, read from the Figure 4B plot (black circles); the SEM is read from the error bars and is approximate",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "control_b2_ogtt"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.35,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 7.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 8.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4B, control panel, B2 circles (values read from the plot); sampling times from Methods, Oral glucose tolerance test",
+        "quote": "Blood samples were collected before (0 min) and 15, 30, 60, and 120 min after 75 g glucose solution consumption"
+      }
+    },
+    {
+      "id": "control_b2_insulin_curve",
+      "description": "Control group plasma insulin during the baseline (B2) OGTT, read from the Figure 4D plot (black circles); the SEM is read from the error bars and is approximate",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "control_b2_ogtt"
+      ],
+      "unit": "mIU/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 8.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 48.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 67.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.0,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 88.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 14.0,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 48.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.0,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4D, control panel, B2 circles (values read from the plot); sampling times from Methods, Oral glucose tolerance test",
+        "quote": "Blood samples were collected before (0 min) and 15, 30, 60, and 120 min after 75 g glucose solution consumption"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Stable short sleep (n=18) and variable short sleep (n=15) groups' baseline (B2) OGTT glucose and insulin curves (Figure 4B, 4D); same B2 protocol, different group traits/BMI/age not entered by this reader",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "All M15 and M25 OGTT results for the three groups, and the control group's M15/M25 results (Figure 4, text). They follow 5 to 10 nights of sleep manipulation across days.",
+      "missing": {
+        "kind": "timescale",
+        "name": "multi_day_sleep_restriction"
+      }
+    },
+    {
+      "what": "Per-group glucose and insulin changes from B2 with 95% CIs, e.g. variable group 2-h glucose from B2 to M15 (Results)",
+      "missing": {
+        "kind": "timescale",
+        "name": "multi_day_sleep_restriction"
+      }
+    },
+    {
+      "what": "Glucose and insulin AUC, Matsuda index and insulinogenic index by group and day (Figures 4A, 4C, 5; Supplementary tables)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Polysomnographic TIB and TST by night (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

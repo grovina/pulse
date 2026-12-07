@@ -1,0 +1,359 @@
+{
+  "paper": "briscoe-2008",
+  "citation": {
+    "authors": "Briscoe VJ, Ertl AC, Tate DB et al.",
+    "title": "Effects of a Selective Serotonin Reuptake Inhibitor, Fluoxetine, on Counterregulatory Responses to Hypoglycemia in Healthy Individuals",
+    "journal": "Diabetes",
+    "year": 2008,
+    "doi": "10.2337/db08-0236",
+    "pmid": "18567822",
+    "pmcid": "PMC2518497"
+  },
+  "population": {
+    "n": 14,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 29.0,
+      "sd": 8.9,
+      "min": 20.0,
+      "max": 44.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Healthy nondepressed volunteers (7 male, 7 female in the fluoxetine-randomised group), studied here only in the drug-free pretreatment clamp. Age is for all 20 subjects (mean 29, SE 2, range 20-44); the SD of 8.9 is SE x sqrt(20), computed by me. BMI is printed as '24 ± 3' for the 20 subjects without a stated error type, so it is left null. n = 14 for the pretreatment findings is my reading: the paper does not label the pretreatment n in its tables."
+  },
+  "protocols": [
+    {
+      "name": "pretreatment_hypo_clamp",
+      "description": "Drug-free baseline hyperinsulinemic-hypoglycemic clamp after a 10 h overnight fast. [3-3H]glucose tracer starts at 0 min. Insulin is infused at 9 pmol/kg/min from 120 to 240 min, entered at the printed steady-state plasma level of 631 pmol/L. Glucose falls at 0.06 mmol/min to a 2.9 mmol/L nadir, reached in about 40 min (inferred from the printed rate and nadir), so the clamp is entered from 160 min. Basal samples are at 110 and 120 min, and the final 30 min are 210-240 min.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 241,
+            "level": 631.0
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 160,
+            "to_min": 241,
+            "level": 2.9
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "assumed": [
+        "start_hour",
+        "glucose_clamp"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "pre_epinephrine_final30",
+      "description": "Plasma epinephrine over the final 30 min of the pretreatment hypoglycemic clamp (SE as printed)",
+      "marker": "epinephrine",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pretreatment_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 241
+      },
+      "value": 5065.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 797.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Results, Neuroendocrine counterregulatory hormones",
+        "quote": "compared with those pretreatment (5,065 ± 797 pmol/l)"
+      }
+    },
+    {
+      "id": "pre_cortisol_final30",
+      "description": "Plasma cortisol over the final 30 min of the pretreatment hypoglycemic clamp. The text order (postfluoxetine 1,242; pretreatment 883; placebo 678) gives the pretreatment value.",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pretreatment_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 241
+      },
+      "value": 883.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 55.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Results, Neuroendocrine counterregulatory hormones",
+        "quote": "(1,242 ± 110 and 883 ± 55 nmol/l; P < 0.01)"
+      }
+    },
+    {
+      "id": "pre_cortisol_basal",
+      "description": "Basal plasma cortisol before insulin, pretreatment study (samples at 110 and 120 min)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pretreatment_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 110,
+        "end_min": 121
+      },
+      "value": 359.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 27.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Results, Neuroendocrine counterregulatory hormones",
+        "quote": "359 ± 27"
+      }
+    },
+    {
+      "id": "pre_egp_final30",
+      "description": "Tracer-derived endogenous glucose production over the final 30 min of the pretreatment clamp",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pretreatment_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 241
+      },
+      "value": 10.3,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 14
+      },
+      "location": {
+        "where": "Results, Glucose kinetics",
+        "quote": "pretreatment (10.3 ± 1.1)"
+      }
+    },
+    {
+      "id": "pre_gir_final30",
+      "description": "Exogenous glucose infusion rate over the final 30 min of the pretreatment clamp",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pretreatment_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 241
+      },
+      "value": 3.1,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 14
+      },
+      "location": {
+        "where": "Results, Glucose kinetics",
+        "quote": "prefluoxetine 3.1 ± 1.1"
+      }
+    },
+    {
+      "id": "pre_hr_final30",
+      "description": "Heart rate over the final 30 min of the pretreatment clamp (Table 3, SE)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pretreatment_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 241
+      },
+      "value": 69.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 3, Heart rate (beats/min), row Pretreatment, column Final 30 min",
+        "quote": "Pretreatment | 62 ± 3 | 69 ± 3"
+      }
+    },
+    {
+      "id": "pre_hr_basal",
+      "description": "Basal heart rate before insulin, pretreatment study (Table 3, SE)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pretreatment_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 110,
+        "end_min": 121
+      },
+      "value": 62.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 3, Heart rate (beats/min), row Pretreatment, column Basal period",
+        "quote": "Pretreatment | 62 ± 3 | 69 ± 3"
+      }
+    },
+    {
+      "id": "pre_sbp_final30",
+      "description": "Systolic blood pressure over the final 30 min of the pretreatment clamp (Table 3, SE)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pretreatment_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 241
+      },
+      "value": 121.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 3, Systolic blood pressure (mmHg), row Pretreatment, column Final 30 min",
+        "quote": "Pretreatment | 116 ± 3 | 121 ± 5"
+      }
+    },
+    {
+      "id": "pre_lactate_final30",
+      "description": "Blood lactate over the final 30 min of the pretreatment clamp (Table 2, SE)",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pretreatment_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 241
+      },
+      "value": 1.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 2, Lactate, row Pretreatment, column Final 30 min",
+        "quote": "Pretreatment | 0.5 ± 0.07 | 1.3 ± 0.08"
+      }
+    },
+    {
+      "id": "pre_nefa_final30",
+      "description": "NEFA over the final 30 min of the pretreatment clamp (Table 2, SE)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pretreatment_hypo_clamp"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 241
+      },
+      "value": 114.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 13.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 2, NEFA, row Pretreatment, column Final 30 min",
+        "quote": "Pretreatment | 390 ± 53 | 114 ± 13"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Postfluoxetine clamp (80 mg/day fluoxetine for 6 weeks): epinephrine, norepinephrine, cortisol, pancreatic polypeptide, EGP, glucose infusion rate, MSNA, glycerol, lactate, heart rate and blood pressure responses (Results, Tables 2-3)",
+      "missing": {
+        "kind": "input",
+        "name": "fluoxetine_ssri"
+      }
+    },
+    {
+      "what": "Postplacebo time-control clamp in 6 subjects (epinephrine, cortisol, EGP, infusion rate, etc.); not entered separately because it repeats the drug-free pretreatment conditions with n = 6",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Norepinephrine levels (nmol/L)",
+      "missing": {
+        "kind": "marker",
+        "name": "norepinephrine"
+      }
+    },
+    {
+      "what": "Muscle sympathetic nerve activity (bursts/min)",
+      "missing": {
+        "kind": "marker",
+        "name": "msna"
+      }
+    },
+    {
+      "what": "Pancreatic polypeptide levels",
+      "missing": {
+        "kind": "marker",
+        "name": "pancreatic_polypeptide"
+      }
+    },
+    {
+      "what": "Plasma glycerol, alanine and beta-hydroxybutyrate (Table 2). Table 2 prints the beta-hydroxybutyrate unit as umol/l, while the text gives mmol/l for the same numbers, so the unit is ambiguous.",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Glucagon and growth hormone time courses (Figure 3, text); the plot gives no readable values",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Hypoglycemic symptom scores (Figure 5B)",
+      "missing": {
+        "kind": "marker",
+        "name": "hypoglycemia_symptom_score"
+      }
+    }
+  ]
+}

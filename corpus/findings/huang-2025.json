@@ -1,0 +1,223 @@
+{
+  "paper": "huang-2025",
+  "citation": {
+    "authors": "Huang Y, Bell ZW, Alhamwi A et al.",
+    "title": "Acute Effects of Oral Microbial Protease Co-ingestion with Whey Protein on Postprandial Plasma Amino Acid Concentrations, Appetite, and Satiety in Healthy Adults: A Randomized, Double-Blind, Placebo-Controlled, Crossover Clinical Trial",
+    "journal": "The Journal of Nutrition",
+    "year": 2025,
+    "doi": "10.1016/j.tjnut.2025.07.006",
+    "pmid": "40675336",
+    "pmcid": "PMC12799412"
+  },
+  "population": {
+    "n": 24,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 25.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.6,
+      "sd": 2.9,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty-four healthy, recreationally active young adults (12 female, 12 male), screened by a medical questionnaire; obesity and diabetes were excluded. Crossover design. Age and BMI are mean (SD) from Table 2, total column."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting plasma glucose from the baseline-characteristics table (Table 2), entered on a fasted morning; the paper does not say when it was drawn. Fast of 12 h derived from the standardized dinner at 20:00 and arrival at 08:00 (08:00 - 20:00 the previous day = 12 h).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "wpc_placebo",
+      "description": "Placebo arm: 31.9 g whey protein concentrate in 250 mL water with a maltodextrin placebo capsule, drunk within 5 min after an overnight fast (standardized dinner at 20:00, arrival 08:00, beverage after a 10-min rest; fast of about 12 h derived as 08:00 - 20:00). The beverage is entered as 25 g protein (the paper's '25 g protein'), 2.23 g fat and 1.28 g carbohydrate (Table 1, 31.9 g column). Sampled to 240 min.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 1.28,
+          "fat_g": 2.23,
+          "protein_g": 25.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein concentrate in water"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose of all 24 participants (Table 2, total column)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.24,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.59,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose', column Total (N = 24)",
+        "quote": "Fasting glucose (mmol/L) | 4.24 (0.59) | 4.27 (0.57) | 4.20 (0.63)"
+      }
+    },
+    {
+      "id": "placebo_glucose_iauc",
+      "description": "Covariate-adjusted mean glucose iAUC over 240 min after whey protein with placebo. Sampled at 0, 15, 30, 45, 60, 75, 90, 105, 120, 150, 180 and 240 min. The paper does not say how area below baseline is handled.",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "wpc_placebo"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        150,
+        180,
+        240
+      ],
+      "below_baseline": "unstated",
+      "value": 46.1,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10.3,
+        "n": 24
+      },
+      "location": {
+        "where": "Results, Plasma glucose and insulin concentrations",
+        "quote": "was 40.1 (SE: 10.3) and 46.1 (SE: 10.3) in the P3 and placebo treatments"
+      }
+    },
+    {
+      "id": "placebo_insulin_iauc",
+      "description": "Covariate-adjusted mean insulin iAUC over 240 min after whey protein with placebo. Sampled at 0, 15, 30, 45, 60, 75, 90, 105, 120, 150, 180 and 240 min. The paper does not say how area below baseline is handled.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "wpc_placebo"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        150,
+        180,
+        240
+      ],
+      "below_baseline": "unstated",
+      "value": 1722.0,
+      "unit": "uIU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 165.0,
+        "n": 24
+      },
+      "location": {
+        "where": "Results, Plasma glucose and insulin concentrations",
+        "quote": "was 1675 (SE: 165) and 1722 (SE: 165) in the P3 and placebo treatments"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "microbial protease mixture P3 co-ingested with whey protein versus placebo: amino acid, glucose, insulin, ghrelin and VAS differences between arms",
+      "missing": {
+        "kind": "input",
+        "name": "microbial_protease_supplement"
+      }
+    },
+    {
+      "what": "plasma total, essential and branched-chain amino acids and leucine: curves, iAUC, Cmax and Tmax (Figures 5-8, Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "plasma active ghrelin and total PYY (geometric mean ghrelin 449 pg/mL for placebo, iAUC, Figure 10); the active ghrelin assay does not match the model's nominal ghrelin level",
+      "missing": {
+        "kind": "marker",
+        "name": "active_ghrelin"
+      }
+    },
+    {
+      "what": "active GLP-1 iAUC and time course (Figure 10)",
+      "missing": {
+        "kind": "marker",
+        "name": "active_glp1"
+      }
+    },
+    {
+      "what": "VAS hunger, fullness, satiation, desire to eat and prospective food consumption (Figure 11)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "ad libitum meal energy intake at 240 min (Figure 12)",
+      "missing": {
+        "kind": "marker",
+        "name": "ad_libitum_energy_intake"
+      }
+    },
+    {
+      "what": "glucose and insulin time courses, unadjusted mean and SD (Figure 9)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "in vitro INFOGEST gastric digesta amino acids and free amino nitrogen (Figures 2-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "in_vitro_digesta_amino_acids"
+      }
+    }
+  ]
+}

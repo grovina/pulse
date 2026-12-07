@@ -1,0 +1,40 @@
+{
+  "paper": "chiriac-2025",
+  "citation": {
+    "authors": "Chiriacò M, Tricò D, Petrie JR et al.",
+    "title": "Impact of overweight and obesity on fasting insulin secretion in men and women without diabetes: effect sizes and mechanisms",
+    "journal": "Diabetologia",
+    "year": 2025,
+    "doi": "10.1007/s00125-025-06643-9",
+    "pmid": "41413296",
+    "pmcid": "PMC12956986"
+  },
+  "reported": [
+    {
+      "what": "Change in fasting plasma glucose over 3.5 years of follow-up in weight gainers, stable-weight participants and weight losers. This is a multi-year longitudinal change that a minutes-to-days simulator cannot roll.",
+      "location": {
+        "where": "Results, Mechanisms through which overweight and obesity increase FIS, paragraph 4",
+        "quote": "FPG increased in all the three groups but its rise was greater in those who gained weight (+0.20 ± 0.63 mmol/l) than in those who remained weight stable (+0.11 ± 0.55 mmol/l, p<0.03) or lost weight (+0.06 ± 0.55 mmol/l, p<0.006)"
+      }
+    },
+    {
+      "what": "Change in ISR@5 (beta cell insulin secretion at 5 mmol/l glucose, from OGTT C-peptide modelling) over 3.5 years. The model has no ISR@5 series, and the change spans years.",
+      "location": {
+        "where": "Results, Mechanisms through which overweight and obesity increase FIS, paragraph 4",
+        "quote": "ISR@5 declined in both weight losers and those with stable weight (−0.17 ± 1.9 and −0.16 ± 1.0 U/h, respectively; p<0.002 for both) but not in weight gainers (−0.06 ± 1.1 U/h)."
+      }
+    },
+    {
+      "what": "Cross-sectional regression results: standardised betas for fat mass, waist, leptin and insulin sensitivity against fasting insulin secretion, glucose and ISR@5. These are multivariable association statistics, not levels in a protocol.",
+      "location": {
+        "where": "Table 1",
+        "quote": "Fat mass (kg) | 0.27 | 9.7 | 4"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "timescale",
+    "name": "multi_year_follow_up"
+  },
+  "detail": "The paper's printed numbers are 3.5-year changes and regression coefficients. Its fasting insulin secretion and ISR@5 results have no marker series. The EGP data appear only in figures, and per kg of fat-free mass, so no baseline arm with a printed value and spread can be entered."
+}

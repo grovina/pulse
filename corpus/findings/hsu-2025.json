@@ -1,0 +1,383 @@
+{
+  "paper": "hsu-2025",
+  "citation": {
+    "authors": "Hsu CW, Tseng CS, Metcalfe RS et al.",
+    "title": "Acute impairments in glucose tolerance following one night of partial sleep restriction are not rescued by moderate-intensity walking in young men",
+    "journal": "European Journal of Applied Physiology",
+    "year": 2025,
+    "doi": "10.1007/s00421-025-05909-9",
+    "pmid": "40841449",
+    "pmcid": "PMC12948875"
+  },
+  "population": {
+    "n": 11,
+    "sex": "male",
+    "age_years": {
+      "mean": 26.0,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.8,
+      "sd": 2.6,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 48.0,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eleven young, healthy, recreationally active men with no cardiovascular or metabolic disease and fasting glucose 4.2-5.2 mmol/L (aged 23-31 at enrolment). Age, BMI and VO2max are mean ± SD from Table 1 ('V̇O2max (ml/kg/min) | 48 ± 5', from the treadmill incremental test). Randomised cross-over, three trials 1-3 weeks apart.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "normal_sleep",
+      "description": "Day 1 standardised dinner (12.25 kcal/kg x 71 kg mean body mass = 869.75 kcal; 59% carbohydrate = 128.3 g, 13% protein = 28.3 g, 28% fat = 27.1 g), then sleep 23:00-07:00 (8 h window). At 08:00 sit for 30 min, then 75 g OGTT at 08:30. Arm minute 780 is 08:00 on day 2 (the paper's minute 0 in Fig. 2); the OGTT is at minute 810; samples to minute 930 (paper's 150).",
+      "duration_min": 931,
+      "start_hour": 19.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 128.3,
+          "fat_g": 27.1,
+          "protein_g": 28.3,
+          "form": "mixed",
+          "food": "sausage fried rice and sugar free soy milk"
+        },
+        {
+          "t_min": 810,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose drink"
+        }
+      ],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 240,
+            "to_min": 720,
+            "level": 0.0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "meals"
+      ]
+    },
+    {
+      "name": "sleep_restriction",
+      "description": "Same dinner as normal_sleep (869.75 kcal: 128.3 g carbohydrate, 28.3 g protein, 27.1 g fat), then sleep only 04:00-07:00 (3 h window). At 08:00 sit for 30 min, then 75 g OGTT at 08:30. Arm minute 780 is 08:00 on day 2.",
+      "duration_min": 931,
+      "start_hour": 19.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 128.3,
+          "fat_g": 27.1,
+          "protein_g": 28.3,
+          "form": "mixed",
+          "food": "sausage fried rice and sugar free soy milk"
+        },
+        {
+          "t_min": 810,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose drink"
+        }
+      ],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 540,
+            "to_min": 720,
+            "level": 0.0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "meals"
+      ]
+    },
+    {
+      "name": "sleep_restriction_walk",
+      "description": "As sleep_restriction, but at 08:00 a brisk walk (5 min warm-up at 5 km/h, then 30 min at ~50% VO2max) replaces sitting, then 75 g OGTT. Activity level from the measured 52% VO2max x 48 mL/kg/min = 24.96 mL/kg/min: (24.96 - 3.7)/31.7 = 0.67, applied over minutes 780-810 (warm-up folded in).",
+      "duration_min": 931,
+      "start_hour": 19.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 128.3,
+          "fat_g": 27.1,
+          "protein_g": 28.3,
+          "form": "mixed",
+          "food": "sausage fried rice and sugar free soy milk"
+        },
+        {
+          "t_min": 810,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose drink"
+        }
+      ],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 540,
+            "to_min": 720,
+            "level": 0.0
+          }
+        ]
+      },
+      "activity": {
+        "segments": [
+          {
+            "from_min": 780,
+            "to_min": 810,
+            "level": 0.67
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "meals",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ns_glucose_tauc",
+      "description": "Total (trapezoid) glucose AUC over the sampling minutes of the normal-sleep trial (paper's 0-150 min; arm minutes 780-930). Unit is mmol/L x min: the Fig. 2B title reads 'tAUC (0-150 min)', and the text prints only 'mmol/L'. CI is the 95% CI printed.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "normal_sleep"
+      ],
+      "times": [
+        780,
+        810,
+        825,
+        840,
+        855,
+        870,
+        900,
+        930
+      ],
+      "value": 924.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 865.0,
+        "high": 982.0,
+        "level": 95,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Glucose and insulin responses during the OGTT; Fig. 2B",
+        "quote": "tAUC for glucose was lower in the NS trial (924 [95% CI 865, 982] mmol/L)"
+      }
+    },
+    {
+      "id": "sr_glucose_tauc",
+      "description": "Total (trapezoid) glucose AUC over the sampling minutes after one night of 3 h sleep opportunity, with sedentary morning (paper's 0-150 min). Unit mmol/L x min as in the NS finding.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "sleep_restriction"
+      ],
+      "times": [
+        780,
+        810,
+        825,
+        840,
+        855,
+        870,
+        900,
+        930
+      ],
+      "value": 1012.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 945.0,
+        "high": 1080.0,
+        "level": 95,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Glucose and insulin responses during the OGTT; Fig. 2B",
+        "quote": "the SR (1012 [95% CI 945, 1080] mmol/L, p = 0.018"
+      }
+    },
+    {
+      "id": "sre_glucose_tauc",
+      "description": "Total (trapezoid) glucose AUC over the sampling minutes after one night of 3 h sleep opportunity plus 30 min brisk walking before the OGTT (paper's 0-150 min). Unit mmol/L x min as in the NS finding.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "sleep_restriction_walk"
+      ],
+      "times": [
+        780,
+        810,
+        825,
+        840,
+        855,
+        870,
+        900,
+        930
+      ],
+      "value": 1006.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 933.0,
+        "high": 1080.0,
+        "level": 95,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Glucose and insulin responses during the OGTT; Fig. 2B",
+        "quote": "the SRE trials (1006 [933, 1080] mmol/L, p = 0.002"
+      }
+    },
+    {
+      "id": "ns_fasting_nefa",
+      "description": "Fasting plasma NEFA at the baseline sample on the morning after normal sleep (95% CI as printed).",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "normal_sleep"
+      ],
+      "window": {
+        "start_min": 780,
+        "end_min": 781
+      },
+      "value": 0.31,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 0.22,
+        "high": 0.39,
+        "level": 95,
+        "n": 11
+      },
+      "location": {
+        "where": "Discussion, paragraph on NEFAs; Fig. 4C",
+        "quote": "compared to the NS trial (0.31 [95% CI 0.22, 0.39] mmol/L)"
+      }
+    },
+    {
+      "id": "sr_fasting_nefa",
+      "description": "Fasting plasma NEFA at the baseline sample on the morning after sleep restriction (95% CI as printed).",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sleep_restriction"
+      ],
+      "window": {
+        "start_min": 780,
+        "end_min": 781
+      },
+      "value": 0.39,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 0.33,
+        "high": 0.46,
+        "level": 95,
+        "n": 11
+      },
+      "location": {
+        "where": "Discussion, paragraph on NEFAs; Fig. 4C",
+        "quote": "SR (0.39 [95% CI 0.33, 0.46] mmol/L, Cohen’s d = 0.79)"
+      }
+    },
+    {
+      "id": "sre_fasting_nefa",
+      "description": "Fasting plasma NEFA at the baseline sample on the morning after sleep restriction, before the exercise bout of the SRE trial (95% CI as printed).",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sleep_restriction_walk"
+      ],
+      "window": {
+        "start_min": 780,
+        "end_min": 781
+      },
+      "value": 0.39,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 0.3,
+        "high": 0.48,
+        "level": 95,
+        "n": 11
+      },
+      "location": {
+        "where": "Discussion, paragraph on NEFAs; Fig. 4C",
+        "quote": "SRE (0.39 [95% CI 0.3, 0.48] mmol/L, Cohen’s d = 0.68)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "glucose and insulin time courses in each trial, with 95% CI error bars (Fig. 2A, 2C); no values printed in the text",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "insulin tAUC per trial (Fig. 2D); the text prints only 'p = 0.472'",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "fasting cortisol (Fig. 4A) and CRP (Fig. 4B); no values in the text, only p-values",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "triacylglycerols, total cholesterol, ALT and AST time courses (Fig. 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "triacylglycerol"
+      }
+    },
+    {
+      "what": "C-reactive protein, AST and ALT concentrations (Figs. 3-4)",
+      "missing": {
+        "kind": "marker",
+        "name": "crp_ast_alt"
+      }
+    },
+    {
+      "what": "sleep duration and efficiency measured by wearable, subjective sleep adequacy, exercise intensity and heart rate during the SRE walk (Results, Sleep and exercise characteristics)",
+      "missing": {
+        "kind": "marker",
+        "name": "sleep_duration_wearable"
+      }
+    }
+  ]
+}

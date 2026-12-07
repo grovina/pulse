@@ -1,0 +1,33 @@
+{
+  "paper": "bradshaw-2026",
+  "citation": {
+    "authors": "Bradshaw L, Moreno-Cabañas A, Spellanzon B et al.",
+    "title": "Metabolic, Endocrine, and Appetite Responses to Carbohydrate Compared with Niacin Ingestion During Exercise in Healthy Females and Males",
+    "journal": "The Journal of Nutrition",
+    "year": 2026,
+    "doi": "10.1016/j.tjnut.2026.101773",
+    "pmid": "42567359",
+    "pmcid": "PMC13814768"
+  },
+  "reported": [
+    {
+      "what": "Mean respiratory exchange ratio during 1 h of cycling at 95% LT1 in the three arms (FAST, CARB, NIACIN). The exercise oxygen uptake or power is not printed, so the activity level cannot be written.",
+      "location": {
+        "where": "Results, Substrate oxidation",
+        "quote": "Mean respiratory exchange ratio (RER) during exercise was lower in FAST compared with CARB (FAST 0.88 ± 0.02 compared with CARB 0.94 ± 0.02, P < 0.001)"
+      }
+    },
+    {
+      "what": "Plasma NEFA, insulin, glucose, lactate, total GLP-1 and leptin time courses across the three arms. These appear only in Figures 4 and 5, and the exercise intensity they depend on is not printed.",
+      "location": {
+        "where": "Results, Metabolite and hormone concentrations",
+        "quote": "There was a significant difference in plasma GLP-1TOTAL concentrations between conditions (time × condition interaction P < 0.001; Figure 5A)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "Every arm includes 1 h of cycling at 95% of lactate threshold 1, but the paper prints no oxygen uptake or power for it, so the exercise input cannot be written. The niacin arm also needs a drug input the model lacks, and the plasma time courses are figure-only."
+}

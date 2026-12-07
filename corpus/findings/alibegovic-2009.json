@@ -1,0 +1,328 @@
+{
+  "paper": "alibegovic-2009",
+  "citation": {
+    "authors": "Alibegovic AC, Højbjerre L, Sonne MP et al.",
+    "title": "Impact of 9 Days of Bed Rest on Hepatic and Peripheral Insulin Action, Insulin Secretion, and Whole-Body Lipolysis in Healthy Young Male Offspring of Patients With Type 2 Diabetes",
+    "journal": "Diabetes",
+    "year": 2009,
+    "doi": "10.2337/db09-0369",
+    "pmid": "19720789",
+    "pmcid": "PMC2780872"
+  },
+  "population": {
+    "n": 20,
+    "sex": "male",
+    "age_years": {
+      "mean": 25.0,
+      "sd": 1.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.1,
+      "sd": 2.3,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty healthy young Caucasian male control (CON) subjects, values from Table 1 before bed rest (means ± SD). Top level describes CON; the first-degree relative (FDR) arm overrides it (n = 13, age 26.4 ± 4.4, BMI 24.9 ± 3.1)."
+  },
+  "protocols": [
+    {
+      "name": "con_basal_prebedrest",
+      "description": "CON subjects, before bed rest: 10-h overnight fast, basal period of the clamp day starting 07:00, 150 min of tracer infusion",
+      "duration_min": 150,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": []
+    },
+    {
+      "name": "fdr_basal_prebedrest",
+      "description": "FDR subjects (offspring of patients with type 2 diabetes, n = 13), before bed rest: same basal period of the clamp day",
+      "duration_min": 150,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 26.4,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.9,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "first_degree_relative_type_2_diabetes",
+            "what": "at least one parent with type 2 diabetes and one additional family member with type 2 diabetes",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "Inclusion criteria were the presence of at least one parent with type 2 diabetes and one additional family member with type 2 diabetes."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "con_basal_glucose",
+      "description": "Basal fasting plasma glucose, CON before bed rest",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "con_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 4.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma glucose, Basal, CON before bed rest",
+        "quote": "Basal | 4.8 ± 0.4 | 4.6 ± 0.4 | 4.8 ± 0.3 | 4.6 ± 0.4"
+      }
+    },
+    {
+      "id": "fdr_basal_glucose",
+      "description": "Basal fasting plasma glucose, FDR before bed rest",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fdr_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 4.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma glucose, Basal, FDR before bed rest",
+        "quote": "Basal | 4.8 ± 0.4 | 4.6 ± 0.4 | 4.8 ± 0.3 | 4.6 ± 0.4"
+      }
+    },
+    {
+      "id": "con_basal_insulin",
+      "description": "Basal fasting plasma insulin, CON before bed rest (table notes the data were log-transformed for testing; mean ± SD printed)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "con_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 28.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma insulin, Basal, CON before bed rest",
+        "quote": "Basal | 32 ± 10 | 28 ± 10 | 51 ± 22† | 37 ± 18†"
+      }
+    },
+    {
+      "id": "fdr_basal_insulin",
+      "description": "Basal fasting plasma insulin, FDR before bed rest",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fdr_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 32.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma insulin, Basal, FDR before bed rest",
+        "quote": "Basal | 32 ± 10 | 28 ± 10 | 51 ± 22† | 37 ± 18†"
+      }
+    },
+    {
+      "id": "con_basal_ffa",
+      "description": "Basal fasting plasma free fatty acids, CON before bed rest",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "con_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 461.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 227.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma free fatty acids, Basal, CON before bed rest",
+        "quote": "Basal | 366 ± 76 | 461 ± 227 | 283 ± 128 | 258 ± 131†"
+      }
+    },
+    {
+      "id": "fdr_basal_ffa",
+      "description": "Basal fasting plasma free fatty acids, FDR before bed rest",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fdr_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 366.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 76.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma free fatty acids, Basal, FDR before bed rest",
+        "quote": "Basal | 366 ± 76 | 461 ± 227 | 283 ± 128 | 258 ± 131†"
+      }
+    },
+    {
+      "id": "con_basal_rq",
+      "description": "Basal respiratory quotient (indirect calorimetry), CON before bed rest",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "con_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 0.82,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.03,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, Respiration quotient (basal), CON before bed rest",
+        "quote": "Respiration quotient | 0.83 ± 0.02 | 0.82 ± 0.03 | 0.87 ± 0.04† | 0.86 ± 0.05†"
+      }
+    },
+    {
+      "id": "fdr_basal_rq",
+      "description": "Basal respiratory quotient (indirect calorimetry), FDR before bed rest",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fdr_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 0.83,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.02,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Respiration quotient (basal), FDR before bed rest",
+        "quote": "Respiration quotient | 0.83 ± 0.02 | 0.82 ± 0.03 | 0.87 ± 0.04† | 0.86 ± 0.05†"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "all after-bed-rest values (9 days of bed rest): glucose, insulin, FFA, RQ, M value, HIR, lipolysis (Tables 2-4)",
+      "missing": {
+        "kind": "input",
+        "name": "bed_rest"
+      }
+    },
+    {
+      "what": "Hyperinsulinemic-euglycemic clamp at 80 mU/m2/min: measured insulin-stimulated plasma insulin and glucose, M value and glucose/fat oxidation (Table 2), expressible with a measured insulin plateau but not yet entered",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Basal Ra glucose and Ra glycerol per kg fat-free mass (Table 4), HIR index, Di indices",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Basal plasma glycerol and whole-body lipolysis (Ra glycerol) (Tables 2 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "glycerol"
+      }
+    },
+    {
+      "what": "Basal and insulin-stimulated plasma C-peptide (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "IVGTT first-phase insulin response, AUC10min and PHI1 (Table 2); IVGTT sampling minutes are printed in the Methods (150-160 min) so these are not yet entered",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Basal and insulin-stimulated plasma lactate (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Fasting insulin and C-peptide across 9 bed rest days (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

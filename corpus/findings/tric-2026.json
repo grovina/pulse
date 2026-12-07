@@ -1,0 +1,305 @@
+{
+  "paper": "tric-2026",
+  "citation": {
+    "authors": "Tricò D, Wu T, Cimbalo N et al.",
+    "title": "Oral glucose absorption is enhanced in early metabolic dysfunction-associated steatotic liver disease",
+    "journal": "Diabetologia",
+    "year": 2026,
+    "doi": "10.1007/s00125-026-06730-5",
+    "pmid": "42012683",
+    "pmcid": "PMC13236804"
+  },
+  "population": {
+    "n": 42,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 45.0,
+      "sd": 14.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.7,
+      "sd": 4.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Forty-two volunteers aged 18-65 y (25 men, 17 women) who completed the dual-tracer OGTT: 20 with MASLD without fibrosis and 22 controls. Type 2 diabetes was excluded, but IFG/IGT was present in 85% of the MASLD group and 63.6% of controls, so the group is unselected. Age and BMI are the pooled mean ± SD from Results, Participants."
+  },
+  "protocols": [
+    {
+      "name": "masld_ogtt",
+      "description": "MASLD group: 75 g OGTT (73.5 g dextrose + 1.5 g [U-13C]glucose in 300 ml, drunk over 5 min) after a 12 h overnight fast, with a 6,6-[2H2]glucose infusion started 2 h earlier. The drink is at minute 0, which is about 10:00 (admission 08:00 plus the 2 h infusion run-in).",
+      "duration_min": 121,
+      "start_hour": 10.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 14,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 28.7,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "masld",
+            "what": "metabolic dysfunction-associated steatotic liver disease without fibrosis, diagnosed by ultrasound",
+            "location": {
+              "where": "Methods, MASLD assessment",
+              "quote": "MASLD was defined as the presence of SLD associated with at least one cardiometabolic risk factor"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "control_ogtt",
+      "description": "Control group without MASLD: the same 75 g OGTT. The drink is at minute 0, which is about 10:00 (admission 08:00 plus the 2 h infusion run-in).",
+      "duration_min": 121,
+      "start_hour": 10.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 14,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 24.9,
+          "sd": 4.2,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": []
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "masld_glucose_1h",
+      "description": "Plasma glucose 1 h after the 75 g OGTT, MASLD group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "masld_ogtt"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 10.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.8,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row '1 h glucose', MASLD column",
+        "quote": "1 h glucose, mmol/l | 10.0±1.8 | 8.4±1.6"
+      }
+    },
+    {
+      "id": "control_glucose_1h",
+      "description": "Plasma glucose 1 h after the 75 g OGTT, control group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 8.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.6,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, row '1 h glucose', Control column",
+        "quote": "1 h glucose, mmol/l | 10.0±1.8 | 8.4±1.6"
+      }
+    },
+    {
+      "id": "masld_glucose_2h",
+      "description": "Plasma glucose 2 h after the 75 g OGTT, MASLD group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "masld_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 8.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.5,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row '2 h glucose', MASLD column",
+        "quote": "2 h glucose, mmol/l | 8.9±2.5 | 7.9±2.0"
+      }
+    },
+    {
+      "id": "control_glucose_2h",
+      "description": "Plasma glucose 2 h after the 75 g OGTT, control group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 7.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, row '2 h glucose', Control column",
+        "quote": "2 h glucose, mmol/l | 8.9±2.5 | 7.9±2.0"
+      }
+    },
+    {
+      "id": "masld_glucose_peak",
+      "description": "Peak plasma glucose during the OGTT (mean of each person's own peak), MASLD group",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "masld_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 10.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.9,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose peak', MASLD column",
+        "quote": "Glucose peak, mmol/l | 10.5±1.9 | 9.2±1.9"
+      }
+    },
+    {
+      "id": "control_glucose_peak",
+      "description": "Peak plasma glucose during the OGTT (mean of each person's own peak), control group",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 9.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.9,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose peak', Control column",
+        "quote": "Glucose peak, mmol/l | 10.5±1.9 | 9.2±1.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "RaO (oral glucose appearance) profiles and AUC0-60/AUC0-120 differences between groups, in µmol/kg (Fig. 1c-e, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Total absorbed oral glucose at 1 h and 2 h, in grams, by group (Fig. 1g-h, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Endogenous glucose production and glucose clearance time courses (Fig. 1i-l)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Plasma insulin, C-peptide, ISR, glucagon, GLP-1, GIP and NEFA curves by group (Figs. 2-3; GLP-1 given only as AUC differences)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting insulin by group (Table 1), printed as median with IQR",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Fasting glucose by group (Table 1, mean ± SD): a minute-0 value only, not entered",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Study 2 (Adelaide cohort, n=91): blood glucose at 60 min and 120 min, T50 and gastric retention by HSI group (Table 3). Study 2 used a different measurement (13C-acetate breath test, glucometer) and the groups were defined by a calculated index, not a measurement the model carries.",
+      "missing": {
+        "kind": "marker",
+        "name": "gastric_emptying_t50"
+      }
+    },
+    {
+      "what": "Logistic regression odds ratios for MASLD (Table 2) and insulin sensitivity or clearance indices (GCl/Ins, EGP x ISR, HOMA-IR, Matsuda, Adipo-IR)",
+      "missing": {
+        "kind": "operator",
+        "name": "odds_ratio"
+      }
+    }
+  ]
+}

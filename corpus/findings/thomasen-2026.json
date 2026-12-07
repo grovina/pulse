@@ -1,0 +1,362 @@
+{
+  "paper": "thomasen-2026",
+  "citation": {
+    "authors": "Thomasen M, Misiakou MA, Li SS et al.",
+    "title": "Metabolic, enterohepatic and gut microbial effects of atorvastatin in healthy men",
+    "journal": "Endocrine Connections",
+    "year": 2026,
+    "doi": "10.1530/ec-25-0721",
+    "pmid": "41738774",
+    "pmcid": "PMC12978631"
+  },
+  "population": {
+    "n": 15,
+    "sex": "male",
+    "age_years": {
+      "mean": 26.0,
+      "sd": null,
+      "min": 21.0,
+      "max": 35.0
+    },
+    "bmi": {
+      "mean": 25.0,
+      "sd": null,
+      "min": 22.0,
+      "max": 31.0
+    },
+    "status": "healthy",
+    "description": "Fifteen healthy young Caucasian men screened for HbA1c < 43 mmol/mol and fasting plasma glucose < 6 mmol/L, in a randomised double-blind crossover of atorvastatin versus placebo. Age and BMI are mean (range) from Table 1. Only the placebo arm is entered."
+  },
+  "protocols": [
+    {
+      "name": "placebo_mixed_meal",
+      "description": "After 14 days of placebo and a 10 h overnight fast: 30 min of baseline sampling, then a liquid mixed meal (200 mL, 1,260 kJ: 36.8 g carbohydrate, 11.6 g protein, 12.0 g lipid) ingested over 5 min at minute 30 of the arm (the paper's time 0); sampled to 240 min after the meal. Placebo arm only.",
+      "duration_min": 271,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 36.8,
+          "fat_g": 12.0,
+          "protein_g": 11.6,
+          "form": "liquid",
+          "food": "liquid mixed meal (Nutricia)"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "screening_fasted",
+      "description": "Fasted morning screening sample (fasting plasma glucose, Table 1); time of day and fast length not stated for the screening visit",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_glucose_curve",
+      "description": "Plasma glucose after the mixed meal under placebo, read from the Figure 1A line graph (open circles; mean ± SEM). Times are shifted by +30 min because the meal is at minute 30 of the arm. SEM is read by eye, about 0.1 to 0.2 mmol/L, and set generously.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "placebo_mixed_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 6.35,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 6.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 5.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 4.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 4.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 4.85,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 270,
+          "value": 4.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A (values read from the plot, placebo open circles); Figure 1 caption",
+        "quote": "during a standardised mixed meal test (meal served at time 0 min) in 15 healthy men following double-blind 14-day placebo treatment"
+      }
+    },
+    {
+      "id": "placebo_insulin_curve",
+      "description": "Serum insulin after the mixed meal under placebo, read from the Figure 1C line graph (open circles; mean ± SEM). Times shifted by +30 min. SEM read by eye and set generously.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "placebo_mixed_meal"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 50,
+          "value": 260.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 50.0,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 560.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 100.0,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 495.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 80.0,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 300.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 50.0,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 130.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 25.0,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 60.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 15.0,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1C (values read from the plot, placebo open circles); Figure 1 caption",
+        "quote": "during a standardised mixed meal test (meal served at time 0 min) in 15 healthy men following double-blind 14-day placebo treatment"
+      }
+    },
+    {
+      "id": "placebo_glucagon_curve",
+      "description": "Plasma glucagon after the mixed meal under placebo, read from the Figure 1G line graph (open circles; mean ± SEM). Times shifted by +30 min. SEM read by eye, about 0.8 pmol/L.",
+      "marker": "glucagon",
+      "statistic": "curve",
+      "protocols": [
+        "placebo_mixed_meal"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 9.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.9,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 8.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.9,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.8,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 6.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.8,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 6.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.8,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 270,
+          "value": 5.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.8,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1G (values read from the plot, placebo open circles); Figure 1 caption",
+        "quote": "during a standardised mixed meal test (meal served at time 0 min) in 15 healthy men following double-blind 14-day placebo treatment"
+      }
+    },
+    {
+      "id": "screening_fasting_glucose",
+      "description": "Mean fasting plasma glucose of the 15 men at screening (mean with range, Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "screening_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "range",
+        "low": 4.3,
+        "high": 5.5,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose'",
+        "quote": "Fasting plasma glucose (mmol/L) | 5.0 (4.3–5.5)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "atorvastatin 40/80 mg arm and all atorvastatin-minus-placebo differences (glucagon, GIP, GLP-1, C4, lipids, bile acids; Table 2, Figures 1-5)",
+      "missing": {
+        "kind": "input",
+        "name": "atorvastatin"
+      }
+    },
+    {
+      "what": "Table 2 placebo medians with interquartile ranges (fasting, peak, AUC of glucose, insulin, C-peptide, glucagon, GIP, GLP-1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "placebo-arm GLP-1 and GIP levels (Figure 3, Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "C-peptide time course (Figure 1E, Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "gastrin, FGF19, C4, individual bile acids, amino acids, paracetamol, gallbladder volume (Table 2, Figures 2-5)",
+      "missing": {
+        "kind": "marker",
+        "name": "gastrin_fgf19_c4_bile_acid_species"
+      }
+    },
+    {
+      "what": "CCK levels in the placebo arm (Figure 3G, Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "gut microbiome composition (Figure 6, Supplementary)",
+      "missing": {
+        "kind": "marker",
+        "name": "gut_microbiome_composition"
+      }
+    }
+  ]
+}

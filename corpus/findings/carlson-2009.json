@@ -1,0 +1,225 @@
+{
+  "paper": "carlson-2009",
+  "citation": {
+    "authors": "Carlson JJ, Turpin AA, Wiebke G et al.",
+    "title": "Pre- and post- prandial appetite hormone levels in normal weight and severely obese women",
+    "journal": "Nutrition & Metabolism",
+    "year": 2009,
+    "doi": "10.1186/1743-7075-6-32",
+    "pmid": "19671157",
+    "pmcid": "PMC2731765"
+  },
+  "population": {
+    "n": 23,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Twenty-three women aged 25-50 (enrolment range; no age statistics are printed in the text): 10 normal weight (BMI 23.1 ± 1.3) and 13 severely obese (BMI 44.5 ± 7.1). Exclusions were pregnancy, recent dieting, medications, smoking, menopause and recent cancer. No glucose tolerance test screening was reported, so the status is unselected. BMI is given per arm, taken from the abstract."
+  },
+  "protocols": [
+    {
+      "name": "nw_fasted",
+      "description": "Normal-weight women, fasting pre-prandial blood sample after a 12 h fast, morning arrival by 07:30",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 23.1,
+          "sd": 1.3,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": []
+      }
+    },
+    {
+      "name": "so_fasted",
+      "description": "Severely obese women (BMI 40-49 enrolment), fasting pre-prandial blood sample after a 12 h fast, morning start at the same time as the NW group",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 44.5,
+          "sd": 7.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": []
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "nw_fasting_leptin",
+      "description": "Baseline fasting leptin, normal-weight women",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nw_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 10.1,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "Baseline leptin levels were significantly higher in the SO group (48.1 ± 16.2 ng/ml) than in the NW group (10.1 ± 4.5 ng/ml)"
+      }
+    },
+    {
+      "id": "so_fasting_leptin",
+      "description": "Baseline fasting leptin, severely obese women",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "so_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 48.1,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16.2,
+        "n": 13
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "Baseline leptin levels were significantly higher in the SO group (48.1 ± 16.2 ng/ml) than in the NW group (10.1 ± 4.5 ng/ml)"
+      }
+    },
+    {
+      "id": "nw_fasting_insulin",
+      "description": "Baseline fasting insulin, normal-weight women",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nw_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.5,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.7,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "Although baseline insulin levels were higher in the SO group (11.4 ± 6.3 μU/ml) than in the NW group (6.5 ± 8.7 μU/ml)"
+      }
+    },
+    {
+      "id": "so_fasting_insulin",
+      "description": "Baseline fasting insulin, severely obese women",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "so_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.4,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.3,
+        "n": 13
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "Although baseline insulin levels were higher in the SO group (11.4 ± 6.3 μU/ml) than in the NW group (6.5 ± 8.7 μU/ml)"
+      }
+    },
+    {
+      "id": "so_baseline_glucose_leptin_corr",
+      "description": "Pearson correlation across the severely obese women between baseline glucose and baseline leptin",
+      "marker": "leptin",
+      "statistic": "correlation",
+      "partner": "glucose",
+      "protocols": [
+        "so_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -0.59,
+      "unit": "r",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 13
+      },
+      "location": {
+        "where": "Results, last paragraph",
+        "quote": "There was a significant inverse correlation in the SO group between baseline glucose levels and leptin at baseline (r = -0.59, p = 0.033)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Postprandial leptin and insulin curves, 0-120 min, by group (Figures 1 and 4). The error bars are not labelled in the captions.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Meal grams of carbohydrate, fat and protein. Only 60/20/20 percent of energy and a quarter of Harris-Benedict needs are given, and the actual energy is given as a group mean (720.8 kcal NW, 588.5 kcal SO).",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Total ghrelin baseline and postprandial levels (Results, Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Adiponectin baseline and postprandial levels (Results, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Postprandial correlations of insulin with leptin and ghrelin, and of baseline glucose with postprandial leptin or ghrelin, at individual time points (Results). Each needs the meal, whose grams are not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    }
+  ]
+}

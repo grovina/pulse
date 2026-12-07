@@ -1,0 +1,121 @@
+{
+  "paper": "deutz-2026",
+  "citation": {
+    "authors": "Deutz MT, Askow AT, Garvey SM et al.",
+    "title": "Oral Multienzyme Supplementation Alters Postprandial Plasma Nutrient Concentrations after a Mixed Meal in Healthy Middle-Aged and Older Adults: A Randomized, Double-Blind, Placebo-Controlled, Crossover Trial",
+    "journal": "The Journal of Nutrition",
+    "year": 2026,
+    "doi": "10.1016/j.tjnut.2026.101400",
+    "pmid": "41662956",
+    "pmcid": "PMC13084569"
+  },
+  "population": {
+    "n": 25,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 56.0,
+      "sd": 11.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.3,
+      "sd": 1.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty-five generally healthy, physically active middle-aged and older adults (10 male, 15 female) who completed the crossover trial and adhered to protocol (full analysis set). Age and BMI are mean ± SD from Table 1, Total column. Enrolment required BMI 18-29.99 kg/m2 and fasting glucose of 100 mg/dL or less."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting plasma glucose after an overnight fast (12 ± 2 h) at the morning treatment visit, before the mixed meal",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting glucose of the 25 completers (Table 1, Total column), drawn after an overnight fast. The paper does not say whether this is plasma or whole blood; the Methods say plasma glucose was measured on a YSI analyzer.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.99,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.39,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column Total (n = 25)",
+        "quote": "Fasting glucose (mmol·L−1) | 5.00 ± 0.43 | 4.98 ± 0.38 | 4.99 ± 0.39"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "multienzyme supplement (ENZ) versus placebo with the meal: all treatment comparisons",
+      "missing": {
+        "kind": "input",
+        "name": "digestive_enzyme_supplement"
+      }
+    },
+    {
+      "what": "plasma amino acids (leucine, BCAA, EAA, TAA): iAUC, Cmax, Tmax (Table 2, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "glucose, insulin and total NEFA postprandial time courses for the placebo arm after the 435 kcal mixed meal (Figure 4); values and error bars are not printed in the text",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "total NEFA Cmax (ENZ 1694.9, PLA 1431.3), reported in an odd unit (umol/L/300 min) and mainly an enzyme contrast; insulin and glucose iAUC, Cmax and Tmax are only in Supplemental Table 2, which is not provided",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "appetite VAS scores (fullness, thirst, hunger and others; Table 3, Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "soft clustering of amino acid responses and logistic regression of responders (Figure 6)",
+      "missing": {
+        "kind": "operator",
+        "name": "cluster_membership_and_logistic_regression"
+      }
+    },
+    {
+      "what": "baseline SBP and DBP at the screening visit (Table 1), with no stated measurement context",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    }
+  ]
+}

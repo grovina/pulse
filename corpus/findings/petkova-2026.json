@@ -1,0 +1,673 @@
+{
+  "paper": "petkova-2026",
+  "citation": {
+    "authors": "Petkova YP, Johnston JD, Collins AL",
+    "title": "The Acute Effect of Consuming Whey Versus a Plant-Based Protein Blend on Postprandial Metabolism and Appetite in a Sample of Healthy Adults",
+    "journal": "Food Science & Nutrition",
+    "year": 2026,
+    "doi": "10.1002/fsn3.71485",
+    "pmid": "41695112",
+    "pmcid": "PMC12900885"
+  },
+  "population": {
+    "n": 15,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.0,
+      "sd": 4.44,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.0,
+      "sd": 1.68,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Fifteen adults (nine females, six males) with no pre-existing metabolic condition, BMI 18.5-27 kg/m2, age 18-45 y enrolment criteria; crossover design. No glucose tolerance test was reported, so status is unselected. Age and BMI are mean ± SD from Methods, Participants."
+  },
+  "protocols": [
+    {
+      "name": "whey_20g",
+      "description": "Fasted morning (fast from 20:00 the evening before), 20 g protein from whey isolate (23 g powder: 1.15 g carbohydrate, 0.15 g fat; Table 1) in 300 mL water, drunk within 10 min; sampling 0-180 min",
+      "duration_min": 181,
+      "start_hour": 8.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 1.15,
+          "fat_g": 0.15,
+          "protein_g": 20.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein isolate in water"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "plant_20g",
+      "description": "Fasted morning (fast from 20:00 the evening before), 20 g protein from a pea, brown rice and pumpkin seed blend (26 g powder: 0 g carbohydrate, 1.43 g fat; Table 1) in 300 mL water, drunk within 10 min; sampling 0-180 min",
+      "duration_min": 181,
+      "start_hour": 8.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.0,
+          "fat_g": 1.43,
+          "protein_g": 20.0,
+          "protein_source": "plant",
+          "form": "liquid",
+          "food": "pea, rice and pumpkin seed protein in water"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "water_control",
+      "description": "Fasted morning (fast from 20:00 the evening before), equal volume of water only (300 mL); sampling 0-180 min",
+      "duration_min": 181,
+      "start_hour": 8.5,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "whey_insulin_curve",
+      "description": "Plasma insulin after 20 g whey, read from the Figure 2A line graph (approximate, generous error); fasting value is the t=0 point",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "whey_20g"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 2.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 13.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.5,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 21.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.5,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 10.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.0,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 4.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 2.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 1.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A (read from the plot)",
+        "quote": "N=15 Results expressed as mean (±SEM)."
+      }
+    },
+    {
+      "id": "plant_insulin_curve",
+      "description": "Plasma insulin after 20 g plant protein blend, read from the Figure 2A line graph (approximate, generous error)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "plant_20g"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 2.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 12.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.5,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 15.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.5,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 8.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 4.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 2.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 1.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A (read from the plot)",
+        "quote": "N=15 Results expressed as mean (±SEM)."
+      }
+    },
+    {
+      "id": "water_insulin_curve",
+      "description": "Plasma insulin after water only, read from the Figure 2A line graph (approximate, generous error)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "water_control"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 2.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 1.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 1.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 1.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 1.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 1.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 1.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A (read from the plot)",
+        "quote": "N=15 Results expressed as mean (±SEM)."
+      }
+    },
+    {
+      "id": "whey_nefa_curve",
+      "description": "Plasma NEFA after 20 g whey, read from the Figure 2D line graph (approximate, generous error)",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "whey_20g"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.43,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 0.38,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 0.24,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.05,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.08,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.03,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 0.12,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.05,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.26,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 0.49,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.07,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2D (read from the plot)",
+        "quote": "N=15 Results expressed as mean (±SEM)."
+      }
+    },
+    {
+      "id": "plant_nefa_curve",
+      "description": "Plasma NEFA after 20 g plant protein blend, read from the Figure 2D line graph (approximate, generous error)",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "plant_20g"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.43,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 0.42,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 0.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.17,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.05,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 0.26,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.07,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.35,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.07,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 0.48,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.07,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2D (read from the plot)",
+        "quote": "N=15 Results expressed as mean (±SEM)."
+      }
+    },
+    {
+      "id": "water_nefa_curve",
+      "description": "Plasma NEFA after water only, read from the Figure 2D line graph (approximate, generous error)",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "water_control"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.52,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.07,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 0.45,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 0.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.05,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 0.53,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.05,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.49,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 0.58,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.08,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2D (read from the plot)",
+        "quote": "N=15 Results expressed as mean (±SEM)."
+      }
+    },
+    {
+      "id": "water_glucose_curve",
+      "description": "Plasma glucose after water only, read from the Figure 2C line graph (approximate); the paper reports no effect of condition or time on glucose",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "water_control"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 4.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 4.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 4.85,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2C (read from the plot)",
+        "quote": "N=15 Results expressed as mean (±SEM)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma GLP-1 curves and iAUC, three arms (Figure 2B); a lone level without baseline ratio is assay-dependent",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Plasma ketones curves and dAUC (Figure 2E); beta-hydroxybutyrate model marker but values read here not entered",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "RER by time and condition (Table 2): header says Mean (SD) while the caption says mean (SEM), so the uncertainty kind is ambiguous",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "REE (kcal) curves and iAUC (Figure 3); values in kcal, not a unit in the table for a daily/min rate",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Hunger, fullness and desire-to-eat VAS (Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "Ad libitum lunch energy intake (1275, 1309 and 1425 kcal) and rest-of-day intake",
+      "missing": {
+        "kind": "marker",
+        "name": "energy_intake"
+      }
+    },
+    {
+      "what": "Whey versus plant protein differences in insulin and NEFA at specific timepoints (p-values only)",
+      "missing": {
+        "kind": "input",
+        "name": "meal_details_not_read"
+      }
+    }
+  ]
+}

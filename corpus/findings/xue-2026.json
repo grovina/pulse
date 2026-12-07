@@ -1,0 +1,428 @@
+{
+  "paper": "xue-2026",
+  "citation": {
+    "authors": "Xue P, Meth EMS, Noory SFM et al.",
+    "title": "Overnight wakefulness impairs next-day postprandial glucose in young women independent of sex hormones",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2026,
+    "doi": "10.1210/clinem/dgag038",
+    "pmid": "41618682",
+    "pmcid": "PMC13271793"
+  },
+  "population": {
+    "n": 52,
+    "sex": "female",
+    "age_years": {
+      "mean": 25.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.0,
+      "sd": 1.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Fifty-two reproductive-aged women with no history of physical, psychiatric or sleep disorders and HbA1c <5.7% (5.1 ± 0.2%); 49 completed the night-shift condition. Within-subject design, sleep night always first."
+  },
+  "protocols": [
+    {
+      "name": "sleep_then_ogtt",
+      "description": "Standardized dinner at ~20:00 (~65 g carbohydrate, ~20 g fat, ~20 g protein), sleep 23:00-07:00, fasting venous sample ~07:30, 75 g OGTT at ~09:00 (t=780 min), glucose at 0, 30, 60, 90, 120 min after ingestion",
+      "duration_min": 901,
+      "start_hour": 20.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 65.0,
+          "fat_g": 20.0,
+          "protein_g": 20.0
+        },
+        {
+          "t_min": 780,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 180,
+            "to_min": 660,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "wake_then_ogtt",
+      "description": "Same dinner at ~20:00, then kept awake all night under supervision at ~180 lux with no food, fasting venous sample ~07:30, 75 g OGTT at ~09:00 (t=780 min)",
+      "duration_min": 901,
+      "start_hour": 20.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 65.0,
+          "fat_g": 20.0,
+          "protein_g": 20.0
+        },
+        {
+          "t_min": 780,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "glucose_60min_wake_minus_sleep",
+      "description": "Adjusted mean difference in 60-min post-OGTT glucose, night of wakefulness minus sleep (adjusted for baseline glucose and P/E ratio)",
+      "marker": "glucose",
+      "statistic": "delta_means",
+      "protocols": [
+        "sleep_then_ogtt",
+        "wake_then_ogtt"
+      ],
+      "window": {
+        "start_min": 840,
+        "end_min": 841
+      },
+      "value": 0.58,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 0.11,
+        "high": 1.05,
+        "level": 95,
+        "n": 47
+      },
+      "location": {
+        "where": "Results, OGTT, paragraph 1",
+        "quote": "adjusted estimated mean difference vs sleep = 0.58 mmol/L, 95% CI: 0.11 to 1.05, P = .016"
+      }
+    },
+    {
+      "id": "glucose_peak_wake_minus_sleep",
+      "description": "Adjusted mean difference in post-OGTT peak glucose (highest of 30-120 min values), night of wakefulness minus sleep",
+      "marker": "glucose",
+      "statistic": "delta_peaks",
+      "protocols": [
+        "sleep_then_ogtt",
+        "wake_then_ogtt"
+      ],
+      "window": {
+        "start_min": 810,
+        "end_min": 901
+      },
+      "value": 0.42,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 0.03,
+        "high": 0.81,
+        "level": 95,
+        "n": 47
+      },
+      "location": {
+        "where": "Results, OGTT, paragraph 2",
+        "quote": "adjusted mean difference = 0.42 mmol/L, 95% CI: 0.03 to 0.81, P = .037"
+      }
+    },
+    {
+      "id": "rq_curve_sleep",
+      "description": "Respiratory quotient before and 30-120 min after OGTT following the sleep night (model estimates, 95% CI)",
+      "marker": "rq",
+      "statistic": "curve",
+      "protocols": [
+        "sleep_then_ogtt"
+      ],
+      "unit": "ratio",
+      "points": [
+        {
+          "t_min": 780,
+          "value": 0.785,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 0.766,
+            "high": 0.804,
+            "level": 95,
+            "n": 52
+          }
+        },
+        {
+          "t_min": 810,
+          "value": 0.808,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 0.788,
+            "high": 0.828,
+            "level": 95,
+            "n": 52
+          }
+        },
+        {
+          "t_min": 840,
+          "value": 0.817,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 0.796,
+            "high": 0.838,
+            "level": 95,
+            "n": 52
+          }
+        },
+        {
+          "t_min": 870,
+          "value": 0.819,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 0.797,
+            "high": 0.842,
+            "level": 95,
+            "n": 52
+          }
+        },
+        {
+          "t_min": 900,
+          "value": 0.817,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 0.795,
+            "high": 0.839,
+            "level": 95,
+            "n": 52
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Sleep column (all five rows)",
+        "quote": "Pre-OGTT | 0.756 [0.741 to 0.772] | 0.785 [0.766 to 0.804] ; +30 minutes | 0.792 [0.775 to 0.808] | 0.808 [0.788 to 0.828] ; +60 minutes | 0.820 [0.800 to 0.840] | 0.817 [0.796 to 0.838] ; +90 minutes | 0.829 [0.802 to 0.838] | 0.819 [0.797 to 0.842] ; +120 minutes | 0.819 [0.799 to 0.839] | 0.817 [0.795 to 0.839]"
+      }
+    },
+    {
+      "id": "rq_curve_wake",
+      "description": "Respiratory quotient before and 30, 60 and 120 min after OGTT following the night of wakefulness (model estimates, 95% CI); the +90 min row is omitted because its printed interval is asymmetric and likely a misprint",
+      "marker": "rq",
+      "statistic": "curve",
+      "protocols": [
+        "wake_then_ogtt"
+      ],
+      "unit": "ratio",
+      "points": [
+        {
+          "t_min": 780,
+          "value": 0.756,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 0.741,
+            "high": 0.772,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 810,
+          "value": 0.792,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 0.775,
+            "high": 0.808,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 840,
+          "value": 0.82,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 0.8,
+            "high": 0.84,
+            "level": 95,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 900,
+          "value": 0.819,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 0.799,
+            "high": 0.839,
+            "level": 95,
+            "n": 49
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Night shift column (rows Pre-OGTT, +30, +60, +120 minutes)",
+        "quote": "Pre-OGTT | 0.756 [0.741 to 0.772] | 0.785 [0.766 to 0.804] ; +30 minutes | 0.792 [0.775 to 0.808] | 0.808 [0.788 to 0.828] ; +60 minutes | 0.820 [0.800 to 0.840] | 0.817 [0.796 to 0.838] ; +120 minutes | 0.819 [0.799 to 0.839] | 0.817 [0.795 to 0.839]"
+      }
+    },
+    {
+      "id": "fasting_insulin_sleep",
+      "description": "Fasting serum insulin ~07:30 (~30 min after waking) after the sleep night",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sleep_then_ogtt"
+      ],
+      "window": {
+        "start_min": 690,
+        "end_min": 691
+      },
+      "value": 34.3,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.5,
+        "n": 49
+      },
+      "location": {
+        "where": "Results, HOMA-IR",
+        "quote": "Fasting insulin levels were also comparable (sleep: 34.3 ± 12.5 pmol/L; night shift: 34.4 ± 14.4 pmol/L; P = .985)."
+      }
+    },
+    {
+      "id": "fasting_insulin_wake",
+      "description": "Fasting serum insulin ~07:30 after the night of wakefulness",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wake_then_ogtt"
+      ],
+      "window": {
+        "start_min": 690,
+        "end_min": 691
+      },
+      "value": 34.4,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.4,
+        "n": 46
+      },
+      "location": {
+        "where": "Results, HOMA-IR",
+        "quote": "Fasting insulin levels were also comparable (sleep: 34.3 ± 12.5 pmol/L; night shift: 34.4 ± 14.4 pmol/L; P = .985)."
+      }
+    },
+    {
+      "id": "fasting_leptin_sleep",
+      "description": "Fasting serum leptin ~07:30 after the sleep night",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sleep_then_ogtt"
+      ],
+      "window": {
+        "start_min": 690,
+        "end_min": 691
+      },
+      "value": 11.64,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.99,
+        "n": 49
+      },
+      "location": {
+        "where": "Results, LAR, paragraph 1",
+        "quote": "(12.31 ± 7.08 ng/mL) than after sleep (11.64 ± 6.99 ng/mL; P = .057 for condition"
+      }
+    },
+    {
+      "id": "fasting_leptin_wake",
+      "description": "Fasting serum leptin ~07:30 after the night of wakefulness",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wake_then_ogtt"
+      ],
+      "window": {
+        "start_min": 690,
+        "end_min": 691
+      },
+      "value": 12.31,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.08,
+        "n": 46
+      },
+      "location": {
+        "where": "Results, LAR, paragraph 1",
+        "quote": "(12.31 ± 7.08 ng/mL) than after sleep (11.64 ± 6.99 ng/mL; P = .057 for condition"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "glucose mean ± SEM curves for each condition (Figure 2); values only in the plot, caption has no numbers",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "fasting (pre-OGTT) blood glucose by condition (Results, HOMA-IR); the paper does not say whether it is the capillary or the venous sample",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "RQ at +90 min after the night shift (Table 1): the printed interval is asymmetric around the estimate, likely a misprint",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "estradiol, progesterone and P/E ratio, and their (null) associations with glucose (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "estradiol_progesterone"
+      }
+    },
+    {
+      "what": "adiponectin, and the leptin-to-adiponectin ratio (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "HOMA-IR model estimates by condition (Results, HOMA-IR)",
+      "missing": {
+        "kind": "operator",
+        "name": "covariate_adjusted_estimate"
+      }
+    },
+    {
+      "what": "RQ-adjusted 60-min and peak glucose estimates (sensitivity analysis)",
+      "missing": {
+        "kind": "operator",
+        "name": "covariate_adjusted_estimate"
+      }
+    },
+    {
+      "what": "individual peak glucose times and distributions (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

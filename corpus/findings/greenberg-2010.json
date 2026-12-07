@@ -1,0 +1,349 @@
+{
+  "paper": "greenberg-2010",
+  "citation": {
+    "authors": "Greenberg JA, Owen DR, Geliebter A",
+    "title": "Decaffeinated Coffee and Glucose Metabolism in Young Men",
+    "journal": "Diabetes Care",
+    "year": 2010,
+    "doi": "10.2337/dc09-1539",
+    "pmid": "19918017",
+    "pmcid": "PMC2809264"
+  },
+  "population": {
+    "n": 11,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.5,
+      "sd": 5.7,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.6,
+      "sd": 4.2,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eleven healthy male nonsmokers in a randomized crossover trial; four visits at least a week apart. Age and BMI are mean ± SD from Results. No caffeinated drinks, foods or medications for 1 week; no alcohol or exercise for 48 h before each visit."
+  },
+  "protocols": [
+    {
+      "name": "placebo_water_then_ogtt",
+      "description": "Warm water (placebo) drunk at t=-60 min relative to the OGTT, then 75 g glucose in water at t=0. Arm minute 0 is the first blood draw (T=-90), so the OGTT is at arm minute 90. Samples at T=-90, -60, 0, 10, 30, 60, 90 and 120 min, which are arm minutes 0, 30, 90, 100, 120, 150, 180 and 210. The water is not modelled.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 90,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose in water"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_ogtt_glucose_curve",
+      "description": "Plasma glucose, placebo (warm water) visit, before and during the 75 g OGTT (mean ± SEM, n=11)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "placebo_water_then_ogtt"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 4.25,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.14,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 4.35,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.19,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 100,
+          "value": 4.57,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.66,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.28,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 7.38,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.7,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 6.95,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.79,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 5.45,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.57,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Glucose (mmol/l), row Placebo, T=-90 to T=120",
+        "quote": "Placebo | 4.50 ± 0.15 | 4.25 ± 0.14 | 4.35 ± 0.19 | 4.57 ± 0.20a | 6.66 ± 0.28a | 7.38 ± 0.70 | 6.95 ± 0.79 | 5.45 ± 0.57"
+      }
+    },
+    {
+      "id": "placebo_ogtt_insulin_curve",
+      "description": "Plasma insulin, placebo (warm water) visit, before and during the 75 g OGTT (mean ± SEM, n=11). The table header misprints the unit as 'Φmol /l'; the Results text gives insulin in pmol/l.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "placebo_water_then_ogtt"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 105.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 33.3,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 85.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 25.6,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 71.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 17.4,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 100,
+          "value": 124.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 21.7,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 331.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 51.8,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 421.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 44.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 413.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 51.2,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 296.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 55.2,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Insulin row Placebo, T=-90 to T=120",
+        "quote": "Placebo | 105.3 ± 33.3 | 85.1 ± 25.6 | 71.2 ± 17.4 | 124.8 ± 21.7a | 331.2 ± 51.8a | 421.4 ± 44.0a | 413.4 ± 51.2 | 296.4 ± 55.2"
+      }
+    },
+    {
+      "id": "placebo_ogtt_gip_curve",
+      "description": "Plasma total GIP, placebo (warm water) visit, before and during the 75 g OGTT (mean ± SEM, n=11). The assay is a total GIP ELISA.",
+      "marker": "gip",
+      "statistic": "curve",
+      "protocols": [
+        "placebo_water_then_ogtt"
+      ],
+      "unit": "pg/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 68.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 15.3,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 65.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 14.6,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 58.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 16.9,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 100,
+          "value": 106.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 17.7,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 157.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 18.2,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 164.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 17.1,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 166.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 18.4,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 143.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 17.9,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, GIP (pg/ml) row Placebo, T=-90 to T=120",
+        "quote": "Placebo | 68.8 ± 15.3 | 65.0 ± 14.6 | 58.4 ± 16.9a | 106.7 ± 17.7 | 157.3 ± 18.2 | 164.6 ± 17.1 | 166.0 ± 18.4 | 143.2 ± 17.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Decaffeinated coffee, caffeinated coffee and caffeine (6 mg/kg) beverages 60 min before the OGTT: glucose, insulin and GIP curves and AUCs (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "caffeine_or_coffee_ingestion"
+      }
+    },
+    {
+      "what": "Placebo 3-h glucose AUC printed as 4.35 ± 1.01, which is implausible for a glucose AUC and looks like a misprint (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Insulin and GIP 3-h AUC, placebo (Table 1). The sampling minutes are given, but the AUC unit and time unit are not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Insulin sensitivity index (Belfiore) by beverage (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index_belfiore"
+      }
+    }
+  ]
+}

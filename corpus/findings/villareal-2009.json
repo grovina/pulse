@@ -1,0 +1,260 @@
+{
+  "paper": "villareal-2009",
+  "citation": {
+    "authors": "Villareal DT, Koster JC, Robertson H et al.",
+    "title": "Kir6.2 Variant E23K Increases ATP-Sensitive K+ Channel Activity and Is Associated With Impaired Insulin Release and Enhanced Insulin Sensitivity in Adults With Normal Glucose Tolerance",
+    "journal": "Diabetes",
+    "year": 2009,
+    "doi": "10.2337/db09-0025",
+    "pmid": "19491206",
+    "pmcid": "PMC2712777"
+  },
+  "population": {
+    "n": 18,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 46.25,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.1,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Study 1: nine K/K and nine age-, sex- and BMI-matched E/E unrelated adults (6 women in each group) with normal glucose tolerance. Age and BMI are means from Table 1, averaged over the two groups. Each arm's own mean and SD are given in the protocol overrides. The SDs there are the Table 1 SE times sqrt(9), which I computed."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_ee",
+      "description": "E/E genotype: 75 g oral glucose after an overnight fast. Samples from -15 min, with the load at t=15 so the -15 and 0 min samples form the run-in. Observed for 300 min.",
+      "duration_min": 316,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 15,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 45.9,
+          "sd": 8.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.8,
+          "sd": 3.9,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "ogtt_kk",
+      "description": "K/K genotype (homozygous E23K): the same 75 g oral glucose test, with the load at t=15.",
+      "duration_min": 316,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 15,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 46.6,
+          "sd": 11.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.4,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "kcnj11_e23k_kk",
+            "what": "homozygous for the Kir6.2 E23K variant (K/K genotype)",
+            "location": {
+              "where": "Research design and methods, Study 1",
+              "quote": "Nine subjects with the K/K genotype and nine age-, sex-, and BMI-matched subjects with the E/E genotype"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ee_fasting_glucose",
+      "description": "Fasting plasma glucose, E/E group (Table 1). The paper does not say which draw this is, so it is taken as the -15 and 0 min OGTT samples.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ee"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column E/E",
+        "quote": "Fasting glucose (mmol/l) | 5.1 ± 0.2 | 5.2 ± 0.1 | 0.73"
+      }
+    },
+    {
+      "id": "kk_fasting_glucose",
+      "description": "Fasting plasma glucose, K/K group (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_kk"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 5.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column K/K",
+        "quote": "Fasting glucose (mmol/l) | 5.1 ± 0.2 | 5.2 ± 0.1 | 0.73"
+      }
+    },
+    {
+      "id": "ee_2h_glucose",
+      "description": "2-h plasma glucose after 75 g glucose, E/E group (Table 1). The load is at t=15, so 2 h is minute 135.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ee"
+      ],
+      "window": {
+        "start_min": 135,
+        "end_min": 136
+      },
+      "value": 6.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row '2-h glucose', column E/E",
+        "quote": "2-h glucose (mmol/l) | 6.9 ± 0.3 | 6.8 ± 0.3 | 0.62"
+      }
+    },
+    {
+      "id": "kk_2h_glucose",
+      "description": "2-h plasma glucose after 75 g glucose, K/K group (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_kk"
+      ],
+      "window": {
+        "start_min": 135,
+        "end_min": 136
+      },
+      "value": 6.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row '2-h glucose', column K/K",
+        "quote": "2-h glucose (mmol/l) | 6.9 ± 0.3 | 6.8 ± 0.3 | 0.62"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Insulin and C-peptide AUC in the OGTT and graded glucose infusion, study 1 (Results). The text lists 'E/E vs. K/K' values, but K/K is stated to be about 40% lower, so the order of the values is ambiguous.",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Glucose, insulin and C-peptide curves in the OGTT and GGI (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Graded glucose infusion (1 to 8 mg/kg/min, 40 min each) and the ISR-glucose dose-response (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Hepatic and peripheral insulin sensitivity from the clamp, with tracer infusion (Figure 6, Results). The clamp insulin is given only as an infusion rate (40 mU/m2/min).",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Study 2 cross-sectional OGTT results by genotype in 461 volunteers (Table 2): glucose, insulin and C-peptide AUC, ISR AUC, insulin sensitivity and insulin clearance",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "C-peptide and insulin secretion rate (ISR) series",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "In vitro KATP channel patch-clamp, 86Rb efflux and open-probability data (Figures 3-5)",
+      "missing": {
+        "kind": "marker",
+        "name": "katp_channel_electrophysiology"
+      }
+    }
+  ]
+}

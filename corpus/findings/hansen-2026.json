@@ -1,0 +1,174 @@
+{
+  "paper": "hansen-2026",
+  "citation": {
+    "authors": "Hansen NL, Johnsen SBB, Sturlaugsson Jóhönnuson EM et al.",
+    "title": "Exogenous glucagon acutely reduces insulin clearance in healthy humans",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2026,
+    "doi": "10.1210/jendso/bvag257",
+    "pmid": "43074784",
+    "pmcid": "PMC13789533"
+  },
+  "population": {
+    "n": 15,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 28.0,
+      "sd": 3.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.3,
+      "sd": 1.5,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Fifteen healthy participants (9 men, 6 women), inclusion age 25 to 70 y and BMI of 25 or less. Table 1 prints mean ± SEM: age 28 ± 0.8 y and BMI 22.3 ± 0.4. I computed the SDs as SEM x sqrt(15), which gives 3.1 for age and 1.5 for BMI."
+  },
+  "protocols": [
+    {
+      "name": "fasted_baseline",
+      "description": "Morning after an overnight (~10 h) fast, before the infusion starts; the baseline is the mean of samples at -15 and 0 min.",
+      "duration_min": 15,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Baseline plasma glucose on the glucagon study day, mean of the -15 and 0 min samples",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, row Glucose Baseline, glucagon study day column",
+        "quote": "Baseline | mmol/L | 5.1 ± 0.1 | 5.0 ± 0.1"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Baseline plasma insulin on the glucagon study day, mean of the -15 and 0 min samples",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 52.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.2,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, row Insulin Baseline, glucagon study day column",
+        "quote": "Baseline | pmol/L | 52 ± 5.2 | 45 ± 4.5"
+      }
+    },
+    {
+      "id": "fasting_glucagon",
+      "description": "Baseline plasma glucagon on the glucagon study day, mean of the -15 and 0 min samples",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 8.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, row Glucagon Baseline, glucagon study day column",
+        "quote": "Baseline | pmol/L | 8 ± 1 | 7 ± 1"
+      }
+    },
+    {
+      "id": "fasting_cortisol",
+      "description": "Fasting plasma cortisol on the glucagon study day, drawn at -15 and 0 min; the paper prints the mean with a 95% CI",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 427.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 277.0,
+        "high": 576.0,
+        "level": 95,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, Glucagon concentrations and fasting cortisol",
+        "quote": "The fasting cortisol concentration was 427 (277-576) nmol/L on the glucagon study day"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucagon infusion of 10 ng/kg/min for 4 h: glucose, insulin, C-peptide and glucagon time courses, peaks and bsAUCs (Table 2, Figures 2-5)",
+      "missing": {
+        "kind": "input",
+        "name": "glucagon_infusion"
+      }
+    },
+    {
+      "what": "C-peptide at baseline, peak and bsAUC, and the C-peptide:insulin molar ratio as an insulin clearance measure (Table 2, Figures 4 and 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Glucose clamp study day (adjustable 20% glucose infusion): the infusion rate profile is shown only in a supplementary figure, and 42 g total is printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Plasma glucose, insulin and glucagon time-course points in Figures 2, 3 and 5 are plotted but were not read off",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

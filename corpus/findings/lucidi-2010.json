@@ -1,0 +1,310 @@
+{
+  "paper": "lucidi-2010",
+  "citation": {
+    "authors": "Lucidi P, Rossetti P, Porcellati F et al.",
+    "title": "Mechanisms of Insulin Resistance After Insulin-Induced Hypoglycemia in Humans: The Role of Lipolysis",
+    "journal": "Diabetes",
+    "year": 2010,
+    "doi": "10.2337/db09-0745",
+    "pmid": "20299466",
+    "pmcid": "PMC2874695"
+  },
+  "population": {
+    "n": 8,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 28.0,
+      "sd": 5.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.8,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eight healthy volunteers (three women, five men), no family history of diabetes, on no medication; each studied four times in random order. Age 28 ± 1.8 and BMI 22.8 ± 0.7 are mean ± SE; the SDs (5.1 and 2.0) were computed as SE x sqrt(8)."
+  },
+  "protocols": [
+    {
+      "name": "euglycemic_study1",
+      "description": "Study 1: 10:00-13:00 hyperinsulinemic-euglycemic clamp (insulin 1 mU/kg/min, plasma insulin read from Fig. 1 as ~430 pmol/L, plasma glucose ~4.7 mmol/L read from Fig. 1), insulin off 180-420 min with euglycemia kept, then a second 2-h euglycemic insulin clamp 420-540 min. Bed rest, supine, tracer infused. Arm minute 0 = start of the morning clamp.",
+      "duration_min": 541,
+      "start_hour": 10.0,
+      "meals": [],
+      "prefast_hours": 14,
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 541,
+            "level": 4.7
+          }
+        ]
+      },
+      "insulin_clamp": {
+        "unit": "pmol/L",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 180,
+            "level": 430.0
+          },
+          {
+            "from_min": 420,
+            "to_min": 541,
+            "level": 430.0
+          }
+        ]
+      },
+      "assumed": [
+        "prefast_hours",
+        "glucose_clamp",
+        "insulin_clamp"
+      ]
+    },
+    {
+      "name": "hypoglycemic_study2",
+      "description": "Study 2: same as study 1 but plasma glucose allowed to fall to 3.2 mmol/L during the 10:00-13:00 insulin infusion (0-180 min), then recovered to euglycemia (~4.6 mmol/L read from Fig. 1) from 180 min; second euglycemic insulin clamp 420-540 min. Insulin ~430 pmol/L read from Fig. 1.",
+      "duration_min": 541,
+      "start_hour": 10.0,
+      "meals": [],
+      "prefast_hours": 14,
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 180,
+            "level": 3.2
+          },
+          {
+            "from_min": 180,
+            "to_min": 541,
+            "level": 4.6
+          }
+        ]
+      },
+      "insulin_clamp": {
+        "unit": "pmol/L",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 180,
+            "level": 430.0
+          },
+          {
+            "from_min": 420,
+            "to_min": 541,
+            "level": 430.0
+          }
+        ]
+      },
+      "assumed": [
+        "prefast_hours",
+        "glucose_clamp",
+        "insulin_clamp"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "study1_t3_gir",
+      "description": "Glucose infusion rate in the last 30 min (510-540) of the second euglycemic clamp after morning euglycemia (study 1)",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "euglycemic_study1"
+      ],
+      "window": {
+        "start_min": 510,
+        "end_min": 540
+      },
+      "value": 34.1,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.2,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Plasma glucose and insulin concentrations and rates of glucose infusion",
+        "quote": "510–540 min, 16.8 ± 2.3 vs. 34.1 ± 2.2 μmol/kg/min, study 2 vs. study 1"
+      }
+    },
+    {
+      "id": "study2_t3_gir",
+      "description": "Glucose infusion rate in the last 30 min (510-540) of the second euglycemic clamp after morning hypoglycemia (study 2)",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hypoglycemic_study2"
+      ],
+      "window": {
+        "start_min": 510,
+        "end_min": 540
+      },
+      "value": 16.8,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.3,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Plasma glucose and insulin concentrations and rates of glucose infusion",
+        "quote": "510–540 min, 16.8 ± 2.3 vs. 34.1 ± 2.2 μmol/kg/min, study 2 vs. study 1"
+      }
+    },
+    {
+      "id": "study1_t3_disposal",
+      "description": "Glucose utilization in t3 (last 30 min of the second clamp assumed, per the paper's description of t3 means), study 1",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "euglycemic_study1"
+      ],
+      "window": {
+        "start_min": 510,
+        "end_min": 540
+      },
+      "value": 31.9,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.15,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Rates of endogenous glucose production, glucose utilization",
+        "quote": "utilization (16.9 ± 1.85 vs. 31.9 ± 3.15 μmol/kg/min, P = 0.001)"
+      }
+    },
+    {
+      "id": "study2_t3_disposal",
+      "description": "Glucose utilization in t3 (last 30 min), study 2 after morning hypoglycemia",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hypoglycemic_study2"
+      ],
+      "window": {
+        "start_min": 510,
+        "end_min": 540
+      },
+      "value": 16.9,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.85,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Rates of endogenous glucose production, glucose utilization",
+        "quote": "utilization (16.9 ± 1.85 vs. 31.9 ± 3.15 μmol/kg/min, P = 0.001)"
+      }
+    },
+    {
+      "id": "study1_t3_egp",
+      "description": "Endogenous glucose production in t3 (last 30 min), study 1",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "euglycemic_study1"
+      ],
+      "window": {
+        "start_min": 510,
+        "end_min": 540
+      },
+      "value": 0.1,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Rates of endogenous glucose production, glucose utilization",
+        "quote": "lower suppression of endogenous glucose production (2 ± 0.3 vs. 0.1 ± 0.1 μmol/kg/min)"
+      }
+    },
+    {
+      "id": "study2_t3_egp",
+      "description": "Endogenous glucose production in t3 (last 30 min), study 2 after morning hypoglycemia",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hypoglycemic_study2"
+      ],
+      "window": {
+        "start_min": 510,
+        "end_min": 540
+      },
+      "value": 2.0,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Rates of endogenous glucose production, glucose utilization",
+        "quote": "lower suppression of endogenous glucose production (2 ± 0.3 vs. 0.1 ± 0.1 μmol/kg/min)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Studies 3 and 4 (acipimox; acipimox plus Intralipid/heparin): GIR, EGP, utilization, oxidation (Results, Fig. 1-2)",
+      "missing": {
+        "kind": "input",
+        "name": "acipimox"
+      }
+    },
+    {
+      "what": "Intralipid plus heparin infusion in study 4 to replace FFA and glycerol",
+      "missing": {
+        "kind": "input",
+        "name": "lipid_heparin_infusion"
+      }
+    },
+    {
+      "what": "Glucose and lipid oxidation, nonoxidative utilization (indirect calorimetry) in t3",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Counterregulatory hormones (glucagon, adrenaline, norepinephrine, cortisol, GH) curves (Fig. 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "FFA, glycerol, beta-hydroxybutyrate, lactate, alanine curves (Fig. 4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Glycerol",
+      "missing": {
+        "kind": "marker",
+        "name": "glycerol"
+      }
+    },
+    {
+      "what": "GIR and EGP in t2 (300-420 min), studies 1 and 2",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

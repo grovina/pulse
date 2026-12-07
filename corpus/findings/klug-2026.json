@@ -1,0 +1,170 @@
+{
+  "paper": "klug-2026",
+  "citation": {
+    "authors": "Klug L, Diekmann C, Kopp C et al.",
+    "title": "Delayed Plasma Amino Acid Response following Ingestion of Extruded Pea Protein Compared with Nonextruded Pea Proteins in Healthy Adults: A Randomized Crossover Trial",
+    "journal": "The Journal of Nutrition",
+    "year": 2026,
+    "doi": "10.1016/j.tjnut.2026.101746",
+    "pmid": "42520972",
+    "pmcid": "PMC13814765"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 23.8,
+      "sd": 3.09,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.6,
+      "sd": 1.81,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty healthy, nonsmoking university students (10 males, 10 females), screened with anamnesis and laboratory tests; BMI 18.5-24.9 and age 20-40 y were enrolment criteria. Age and BMI are mean ± SD from Table 3."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting baseline values (Table 3) after an overnight fast, with no meal. Participants arrived 07:00-08:30.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose of the 20 participants (baseline characteristics table)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 80.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.77,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'Plasma glucose (mg/dL)', column Total (n = 20)",
+        "quote": "Plasma glucose (mg/dL) | 80 ± 3.77"
+      }
+    },
+    {
+      "id": "fasting_sbp",
+      "description": "Systolic blood pressure at baseline, measured fasting and seated (Table 3)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 120.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.66,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'Systolic BP (mm Hg)', column Total (n = 20)",
+        "quote": "Systolic BP (mm Hg) | 120 ± 11.66"
+      }
+    },
+    {
+      "id": "fasting_dbp",
+      "description": "Diastolic blood pressure at baseline, measured fasting and seated (Table 3)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.03,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'Diastolic BP (mm Hg)', column Total (n = 20)",
+        "quote": "Diastolic BP (mm Hg) | 75 ± 8.03"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "plasma amino acid curves, iAUC, Cmax and Tmax for methionine, lysine, leucine, BCAA and EAA after pea concentrate, isolate, extrudate and whey meals (Figures 2-3, Supplemental tables)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "serum uric acid iAUC and time course by meal (Figure 4, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "uric_acid"
+      }
+    },
+    {
+      "what": "serum urea time course and iAUC by meal (Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "urea"
+      }
+    },
+    {
+      "what": "serum acetaminophen (gastric emptying marker) Cmax and Tmax by meal, with 1000 mg acetaminophen co-ingested (Figure 4, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "acetaminophen"
+      }
+    },
+    {
+      "what": "postprandial glucose and insulin time courses and iAUC by meal (Figure 5); not printed as numbers in the text",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "visual analog scale hunger, satiety and fullness (Supplemental Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "pea extrudate versus pea concentrate or isolate differences in protein matrix and processing, with equal grams of protein and macros",
+      "missing": {
+        "kind": "input",
+        "name": "protein_processing_structure"
+      }
+    }
+  ]
+}

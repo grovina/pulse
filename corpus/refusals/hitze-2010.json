@@ -1,0 +1,33 @@
+{
+  "paper": "hitze-2010",
+  "citation": {
+    "authors": "Hitze B, Hubold C, van Dyken R et al.",
+    "title": "How the Selfish Brain Organizes its Supply and Demand",
+    "journal": "Frontiers in Neuroenergetics",
+    "year": 2010,
+    "doi": "10.3389/fnene.2010.00007",
+    "pmid": "20616886",
+    "pmcid": "PMC2899523"
+  },
+  "reported": [
+    {
+      "what": "Trier Social Stress Test raised epinephrine, ACTH and cortisol from pre-stress baseline within the stress session (e.g. epinephrine 18.3 to 31.5 pg/ml), and carbohydrate intake from a rich buffet rose from 149 g (non-stress) to 183 g (stress). The protocol's main manipulation is psychosocial stress, which the model cannot be given.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Social stress increased concentrations of epinephrine 72% (18.3 ± 1.3 vs. 31.5 ± 5.8 pg/ml; P < 0.05)"
+      }
+    },
+    {
+      "what": "Glucose and insulin curves after the rich buffet in the stress and non-stress sessions (n = 10). They are figure-only, and the buffet's fat and protein are printed only in the Figure 3 bars.",
+      "location": {
+        "where": "Figure 4 and Results, 'Stress-extra carbohydrates increase blood glucose concentrations'",
+        "quote": "In the stress session, blood glucose concentrations after rich buffet ingestion increased by 47%, but only by 33% in the non-stress session."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress"
+  },
+  "detail": "The paper's contrast is a Trier Social Stress Test versus a non-stress session, and the protocol has no psychosocial-stress input. The non-stress arm alone cannot be entered cleanly: subjects ate an unquantified standardized lunch before the baseline samples, the buffet's fat and protein are only in a bar chart, the hormone baselines have no stated sampling time or group, and glucose and insulin are figure-only."
+}

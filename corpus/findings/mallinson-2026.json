@@ -1,0 +1,199 @@
+{
+  "paper": "mallinson-2026",
+  "citation": {
+    "authors": "Mallinson JE, Keeton M, Nixon A et al.",
+    "title": "Effect of an Acute Prolonged Overnight Fast on Skeletal Muscle Insulin and Anabolic Sensitivity in Healthy Men",
+    "journal": "The Journal of Nutrition",
+    "year": 2026,
+    "doi": "10.1016/j.tjnut.2026.101660",
+    "pmid": "42259439",
+    "pmcid": "PMC13494168"
+  },
+  "population": {
+    "n": 9,
+    "sex": "male",
+    "age_years": {
+      "mean": 22.6,
+      "sd": 3.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.0,
+      "sd": 2.5,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Nine healthy, physically active young men (screened medically; HOMA-IR 1.00 ± 0.54), aged 18-35 y at enrolment and BMI ≤27 kg/m2; randomized crossover. Age and BMI are mean ± SD from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "control_10h",
+      "description": "Control trial: standardized evening meal at 22:30, arrival 08:00, liquid meal at 09:00 (10 h after the last meal) of 0.8 g/kg dextrose + 0.35 g/kg milk protein + 2 g chocolate powder (0.46 g protein, 0.2 g CHO, 0.4 g fat). Body mass 75.9 kg (Table 1): carbs 0.8x75.9 + 0.2 = 60.9 g; protein 0.35x75.9 + 0.46 = 27.0 g; fat 0.4 g. The arm starts at 08:00 so prefast at start is 9 h; samples to 3 h after the meal.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 60,
+          "carbs_g": 60.9,
+          "fat_g": 0.4,
+          "protein_g": 27.0,
+          "protein_source": "dairy",
+          "form": "liquid",
+          "food": "dextrose and milk protein drink"
+        }
+      ],
+      "prefast_hours": 9,
+      "assumed": [
+        "duration_min",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "long_of_16h",
+      "description": "Long OF trial: standardized evening meal at 16:30, arrival 08:00, the same liquid meal at 09:00 (16 h after the last meal); carbs 60.9 g, protein 27.0 g, fat 0.4 g derived from 75.9 kg body mass as in the control arm. The arm starts at 08:00 so prefast at start is 15 h.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 60,
+          "carbs_g": 60.9,
+          "fat_g": 0.4,
+          "protein_g": 27.0,
+          "protein_source": "dairy",
+          "form": "liquid",
+          "food": "dextrose and milk protein drink"
+        }
+      ],
+      "prefast_hours": 15,
+      "assumed": [
+        "duration_min",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "glucose_long_of_minus_control",
+      "description": "Arterialized blood glucose, treatment difference (Long OF minus Control) over the sampled period to 3 h after the meal. Window 0-240 assumed to match the ANOVA treatment effect.",
+      "marker": "glucose",
+      "statistic": "delta_means",
+      "protocols": [
+        "control_10h",
+        "long_of_16h"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 240
+      },
+      "value": 0.12,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": -0.14,
+        "high": 0.38,
+        "level": 95,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Blood metabolic markers",
+        "quote": "0.12 (−0.14, 0.38) mmol/L"
+      }
+    },
+    {
+      "id": "insulin_long_of_minus_control",
+      "description": "Serum insulin, treatment difference (Long OF minus Control) over the sampled period to 3 h after the meal. Window 0-240 assumed to match the ANOVA treatment effect.",
+      "marker": "insulin",
+      "statistic": "delta_means",
+      "protocols": [
+        "control_10h",
+        "long_of_16h"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 240
+      },
+      "value": -7.4,
+      "unit": "mIU/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": -14.4,
+        "high": -0.4,
+        "level": 95,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Blood metabolic markers",
+        "quote": "−7.4 (−14.4, −0.4) mIU/L"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "fasting (baseline) serum total GIP lower in Long OF than Control, D -12.9 (-19.7, -6.2) pg/mL (Results, Serum GIP and plasma FFA); a pre-meal difference only reflects the start state, so the model cannot move it",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "[1-13C]phenylalanine incorporation into myofibrillar protein and plasma enrichment (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_protein_tracer_incorporation"
+      }
+    },
+    {
+      "what": "forearm BCAA uptake and plasma phenylalanine (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "forearm glucose uptake (Figure 3C-D)",
+      "missing": {
+        "kind": "marker",
+        "name": "forearm_glucose_uptake"
+      }
+    },
+    {
+      "what": "Matsuda index, Control vs Long OF (Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "matsuda_index"
+      }
+    },
+    {
+      "what": "glucose and insulin iAUC differences between trials (Figure 3B, 3F)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "24 h continuous (interstitial) glucose monitoring profiles and CV (Figure 4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "postprandial plasma FFA and GIP time courses (Figure 5)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "respiratory exchange ratio and substrate oxidation (data not shown)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

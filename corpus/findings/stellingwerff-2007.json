@@ -1,0 +1,313 @@
+{
+  "paper": "stellingwerff-2007",
+  "citation": {
+    "authors": "Stellingwerff T, Boon H, Gijsen AP et al.",
+    "title": "Carbohydrate supplementation during prolonged cycling exercise spares muscle glycogen but does not affect intramyocellular lipid use",
+    "journal": "Pflugers Archiv",
+    "year": 2007,
+    "doi": "10.1007/s00424-007-0236-0",
+    "pmid": "17333244",
+    "pmcid": "PMC1915642"
+  },
+  "population": {
+    "n": 10,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.7,
+      "sd": 1.9,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 59.8,
+      "sd": 5.6,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Ten endurance-trained male cyclists; an oral glucose tolerance test was performed in each subject per WHO criteria (Table 1: plasma glucose at 120 min 3.9 ± 1.1 mmol/L, HbA1c 5.2%). Age, BMI and VO2max are mean ± SD from Table 1 (VO2max from the incremental cycling test: 59.8 ± 5.6 ml/kg/min)."
+  },
+  "protocols": [
+    {
+      "name": "cycling_con",
+      "description": "Overnight fasted; 60 min rest then 180 min cycling at 50% Wmax (199 W, 63% VO2max) with water-only placebo drinks. Activity level = (0.63 x 59.8 - 3.7)/31.7 = 1.07 (199 W / 186 gives the same); above 1.0 the model is extrapolating.",
+      "duration_min": 240,
+      "start_hour": 8.5,
+      "meals": [],
+      "prefast_hours": 10,
+      "activity": {
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 240,
+            "level": 1.07
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "activity"
+      ]
+    },
+    {
+      "name": "cycling_cho",
+      "description": "Same exercise as CON with an 8% carbohydrate drink (50% glucose, 50% maltodextrin): 7 ml/kg at t=60 then 2.5 ml/kg every 20 min to t=240. Grams derived with the mean body mass of 72.5 kg (Table 1): 7 x 72.5 x 0.08 = 40.6 g at 60 min, 2.5 x 72.5 x 0.08 = 14.5 g at each of 80..240 min (about 0.7 g/kg/h). The final drink (paper t=240) is entered at 239 because the arm ends at 240 min. Activity level 1.07 as in CON (0.63 x 59.8 - 3.7)/31.7.",
+      "duration_min": 240,
+      "start_hour": 8.5,
+      "meals": [
+        {
+          "t_min": 60,
+          "carbs_g": 40.6,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "8% glucose/maltodextrin drink"
+        },
+        {
+          "t_min": 80,
+          "carbs_g": 14.5,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "8% glucose/maltodextrin drink"
+        },
+        {
+          "t_min": 100,
+          "carbs_g": 14.5,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "8% glucose/maltodextrin drink"
+        },
+        {
+          "t_min": 120,
+          "carbs_g": 14.5,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "8% glucose/maltodextrin drink"
+        },
+        {
+          "t_min": 140,
+          "carbs_g": 14.5,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "8% glucose/maltodextrin drink"
+        },
+        {
+          "t_min": 160,
+          "carbs_g": 14.5,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "8% glucose/maltodextrin drink"
+        },
+        {
+          "t_min": 180,
+          "carbs_g": 14.5,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "8% glucose/maltodextrin drink"
+        },
+        {
+          "t_min": 200,
+          "carbs_g": 14.5,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "8% glucose/maltodextrin drink"
+        },
+        {
+          "t_min": 220,
+          "carbs_g": 14.5,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "8% glucose/maltodextrin drink"
+        },
+        {
+          "t_min": 239,
+          "carbs_g": 14.5,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "8% glucose/maltodextrin drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "activity": {
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 240,
+            "level": 1.07
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "con_exercise_rer",
+      "description": "Respiratory exchange ratio averaged over 3 h of cycling, CON (water) trial; window is the exercise period",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "cycling_con"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 240
+      },
+      "value": 0.86,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.01,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row 'RER', Exercise average, CON",
+        "quote": "RER | 0.89 ± 0.01 | 0.90 ± 0.01 | 0.86 ± 0.01 | 0.90 ± 0.01a | 0.84 ± 0.01 | 0.89 ± 0.01a | 0.86 ± 0.01 | 0.89 ± 0.01a"
+      }
+    },
+    {
+      "id": "cho_exercise_rer",
+      "description": "Respiratory exchange ratio averaged over 3 h of cycling, CHO trial; window is the exercise period",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "cycling_cho"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 240
+      },
+      "value": 0.89,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.01,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row 'RER', Exercise average, CHO",
+        "quote": "RER | 0.89 ± 0.01 | 0.90 ± 0.01 | 0.86 ± 0.01 | 0.90 ± 0.01a | 0.84 ± 0.01 | 0.89 ± 0.01a | 0.86 ± 0.01 | 0.89 ± 0.01a"
+      }
+    },
+    {
+      "id": "con_exercise_ee",
+      "description": "Whole-body energy expenditure during exercise, CON trial",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "cycling_con"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 240
+      },
+      "value": 57.3,
+      "unit": "kJ/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.9,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Substrate source utilization during exercise",
+        "quote": "57.3 ± 5.9 and 57.8 ± 6.4 kJ min−1 in the CON and CHO trial"
+      }
+    },
+    {
+      "id": "cho_exercise_ee",
+      "description": "Whole-body energy expenditure during exercise, CHO trial",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "cycling_cho"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 240
+      },
+      "value": 57.8,
+      "unit": "kJ/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Substrate source utilization during exercise",
+        "quote": "57.3 ± 5.9 and 57.8 ± 6.4 kJ min−1 in the CON and CHO trial"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "plasma glucose, FFA, glycerol, TG, lactate, insulin time courses (Fig. 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "plasma epinephrine and norepinephrine curves (Fig. 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "glucose Ra/Rd (tracer-derived total) per hour (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_appearance"
+      }
+    },
+    {
+      "what": "palmitate Ra, Rd, Rox and plasma FFA oxidation (Table 2, Fig. 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "palmitate_kinetics"
+      }
+    },
+    {
+      "what": "fiber-type-specific IMTG and muscle glycogen content by microscopy in arbitrary units (Fig. 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "fibre_type_imtg_glycogen_au"
+      }
+    },
+    {
+      "what": "VO2 and VCO2 printed as 'ml' with no per-minute unit (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "total carbohydrate and fat oxidation rates in g/min and substrate source utilization (Figs. 4-5)",
+      "missing": {
+        "kind": "marker",
+        "name": "substrate_oxidation_rates"
+      }
+    }
+  ]
+}

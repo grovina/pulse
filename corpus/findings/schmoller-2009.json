@@ -1,0 +1,161 @@
+{
+  "paper": "schmoller-2009",
+  "citation": {
+    "authors": "Schmoller A, Voss M, Gehring H et al.",
+    "title": "Short Hypoxia Does not Affect Plasma Leptin in Healthy Men under Euglycemic Clamp Conditions",
+    "journal": "International Journal of Endocrinology",
+    "year": 2009,
+    "doi": "10.1155/2009/270698",
+    "pmid": "19946426",
+    "pmcid": "PMC2778504"
+  },
+  "population": {
+    "n": 14,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Fourteen healthy normal-weight men aged 20-25 years (enrolment criterion; BMI of 25 kg/m2 or less); no smokers, no medication. Mean age and BMI are not printed.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "normoxic_clamp",
+      "description": "Normoxic control session: overnight fast of at least 12 h (12 h entered; the paper gives only the lower bound), hyperinsulinemic-euglycemic clamp for 6 h (arrival 11:00; baseline leptin sample at clamp start, minute 0; the sham/normoxic 30-min period starts at minute 180 and runs to minute 210). Insulin plateau about 420 pmol/L and glucose about 5.2 mmol/L were read off Figure 1; they are approximate.",
+      "duration_min": 361,
+      "start_hour": 11.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 10,
+            "to_min": 361,
+            "level": 420.0
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 10,
+            "to_min": 361,
+            "level": 5.2
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "insulin_clamp",
+        "glucose_clamp"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "normoxic_clamp_leptin_curve",
+      "description": "Plasma leptin during the normoxic control session of a 6 h euglycemic hyperinsulinemic clamp, read from Figure 2 (black squares). Paper time 0 is the start of the hypoxia/normoxia period, which is minute 180 of the arm. Values and SEM were read from the plot with generous uncertainty (about 0.05-0.1 ng/mL reading error on top).",
+      "marker": "leptin",
+      "statistic": "curve",
+      "protocols": [
+        "normoxic_clamp"
+      ],
+      "unit": "ng/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 2.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 170,
+          "value": 2.55,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 3.05,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.45,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 270,
+          "value": 3.25,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.45,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 3.45,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.45,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 330,
+          "value": 3.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 3.85,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2, black squares (read from the plot); Results 3.2",
+        "quote": "Overall, leptin levels increased significantly during hypoxia (P < .001) and normoxia (P < .001) in the overall time course of 6 hours of measurements."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "hypoxic session (SaO2 75% for 30 min) leptin curve, AUC and session comparison (Figure 2, Results 3.2)",
+      "missing": {
+        "kind": "input",
+        "name": "hypoxia"
+      }
+    },
+    {
+      "what": "epinephrine and norepinephrine under hypoxia versus control (Figure 3, bars, values only in the figure)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "glucose infusion rates during hypoxic versus normoxic periods (reported in an earlier paper)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

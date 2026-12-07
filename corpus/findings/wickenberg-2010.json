@@ -1,0 +1,170 @@
+{
+  "paper": "wickenberg-2010",
+  "citation": {
+    "authors": "Wickenberg J, Ingemansson SL, Hlebowicz J",
+    "title": "Effects of Curcuma longa (turmeric) on postprandial plasma glucose and insulin in healthy subjects",
+    "journal": "Nutrition Journal",
+    "year": 2010,
+    "doi": "10.1186/1475-2891-9-43",
+    "pmid": "20937162",
+    "pmcid": "PMC2964546"
+  },
+  "population": {
+    "n": 14,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 29.0,
+      "sd": 1.0,
+      "min": 25.0,
+      "max": 38.0
+    },
+    "bmi": {
+      "mean": 23.9,
+      "sd": 2.7,
+      "min": 20.1,
+      "max": 31.5
+    },
+    "status": "healthy",
+    "description": "Fourteen healthy subjects (7 males, 7 females) from southern Sweden. Those with thyroid disorders or diabetes were excluded, and fasting plasma glucose was checked on the day to be normal (<=7.0 mmol/L). Age and BMI are mean ± SD with the printed ranges. Crossover design. Only the placebo-capsule reference OGTT arm is entered."
+  },
+  "protocols": [
+    {
+      "name": "reference_ogtt",
+      "description": "75 g/250 mL standard OGTT after a 12-h fast, taken after swallowing 15 placebo (lactose) capsules; samples at 0, 15, 30, 45, 60, 90 and 120 min. The capsules carry about 8.4 g lactose in total (15 x 560 mg), which is not entered.",
+      "duration_min": 121,
+      "start_hour": 9.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "reference_insulin_iauc_0_120",
+      "description": "Serum insulin incremental AUC 0-120 min after the reference OGTT (placebo capsules). The paper says only that the AUC was calculated above baseline and does not say how negative areas were handled, so below_baseline is unstated. Samples at 0, 15, 30, 45, 60, 90, 120 min.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "reference_ogtt"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "below_baseline": "unstated",
+      "value": 2749.5,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 283.7,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 2, row '0-120 min', column Reference (all values mean ± SEM, n = 14)",
+        "quote": "0-120 min | 2749.5 ± 283.7 | 3570.9 ± 410.7*"
+      }
+    },
+    {
+      "id": "reference_insulin_iauc_0_60",
+      "description": "Serum insulin incremental AUC 0-60 min after the reference OGTT (placebo capsules). Below-baseline handling is not stated. Samples at 0, 15, 30, 45, 60 min.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "reference_ogtt"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60
+      ],
+      "below_baseline": "unstated",
+      "value": 1521.7,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 147.3,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 2, row '0-60 min', column Reference (all values mean ± SEM, n = 14)",
+        "quote": "0-60 min | 1521.7 ± 147.3 | 2021.0 ± 285.9"
+      }
+    },
+    {
+      "id": "reference_insulin_iauc_0_30",
+      "description": "Serum insulin incremental AUC 0-30 min after the reference OGTT (placebo capsules). Below-baseline handling is not stated. Samples at 0, 15, 30 min.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "reference_ogtt"
+      ],
+      "times": [
+        0,
+        15,
+        30
+      ],
+      "below_baseline": "unstated",
+      "value": 584.3,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 61.2,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 2, row '0-30 min', column Reference (all values mean ± SEM, n = 14)",
+        "quote": "0-30 min | 584.3 ± 61.2 | 838.1 ± 152.7*"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "6 g Curcuma longa (turmeric) capsule arm: insulin AUCs (Table 2), insulinemic index (Table 3), glucose AUC and GI (Table 1), and the incremental insulin and glucose curves (Figures 1-2)",
+      "missing": {
+        "kind": "input",
+        "name": "curcuma_longa_supplement"
+      }
+    },
+    {
+      "what": "Reference-arm incremental glucose and insulin time courses (Figures 1 and 2) are plotted only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Glucose AUC in Table 1 is printed in 'mU min/L', which is not a glucose unit",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Fasting plasma glucose (5.75 ± 0.13 mmol/L), where the ± is not labelled as SD or SEM",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    }
+  ]
+}

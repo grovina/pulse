@@ -1,0 +1,294 @@
+{
+  "paper": "hjerrild-2011",
+  "citation": {
+    "authors": "Hjerrild BE, Holst JJ, Juhl CB et al.",
+    "title": "Delayed β-cell response and glucose intolerance in young women with Turner syndrome",
+    "journal": "BMC Endocrine Disorders",
+    "year": 2011,
+    "doi": "10.1186/1472-6823-11-6",
+    "pmid": "21406078",
+    "pmcid": "PMC3068952"
+  },
+  "population": {
+    "n": 26,
+    "sex": "female",
+    "age_years": {
+      "mean": 33.7,
+      "sd": 5.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.5,
+      "sd": 3.1,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "13 women with Turner syndrome (TS) and 13 age- and BMI-matched controls (26 in all). Top-level age and BMI are the control group's (Table 1); each arm carries its own values. BMI above 30 and known diabetes were exclusion criteria. Participants were not screened as healthy by a glucose test, so status is unselected. VO2max in Table 1 is estimated from a sub-maximal test, so it is not entered."
+  },
+  "protocols": [
+    {
+      "name": "ts_fasted",
+      "description": "Women with Turner syndrome, morning after an overnight fast from 10 pm; resting measurements (blood pressure, DXA fat mass)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 33.2,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.6,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "turner_syndrome",
+            "what": "women with TS verified by karyotyping, all on hormone replacement therapy",
+            "location": {
+              "where": "Methods, first paragraph",
+              "quote": "The study group consisted of 13 women with TS verified by karyotyping"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "control_fasted",
+      "description": "Age- and BMI-matched control women, morning after an overnight fast from 10 pm; resting measurements (blood pressure, DXA fat mass)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 33.7,
+          "sd": 5.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.5,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ts_sbp",
+      "description": "Systolic blood pressure in women with Turner syndrome (Table 1; measured on day one, taken as a fasted morning value)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ts_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 115.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.4,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure', TS column",
+        "quote": "Systolic blood pressure (mmHg) | 115.1 ± 11.4 | 116.5 ± 9.2"
+      }
+    },
+    {
+      "id": "control_sbp",
+      "description": "Systolic blood pressure in control women (Table 1)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 116.5,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.2,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure', Control column",
+        "quote": "Systolic blood pressure (mmHg) | 115.1 ± 11.4 | 116.5 ± 9.2"
+      }
+    },
+    {
+      "id": "ts_dbp",
+      "description": "Diastolic blood pressure in women with Turner syndrome (Table 1)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ts_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 73.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.4,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure', TS column",
+        "quote": "Diastolic blood pressure (mmHg) | 73.6 ± 12.4 | 70.4 ± 9.2"
+      }
+    },
+    {
+      "id": "control_dbp",
+      "description": "Diastolic blood pressure in control women (Table 1)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 70.4,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.2,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure', Control column",
+        "quote": "Diastolic blood pressure (mmHg) | 73.6 ± 12.4 | 70.4 ± 9.2"
+      }
+    },
+    {
+      "id": "ts_fat_mass",
+      "description": "DXA fat mass in women with Turner syndrome (Table 1)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ts_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 17.7,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.6,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'FM (kg)', TS column",
+        "quote": "FM (kg) | 17.7 ± 4.6 | 21.5 ± 6.6"
+      }
+    },
+    {
+      "id": "control_fat_mass",
+      "description": "DXA fat mass in control women (Table 1)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 21.5,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.6,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'FM (kg)', Control column",
+        "quote": "FM (kg) | 17.7 ± 4.6 | 21.5 ± 6.6"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "OGTT (75 g) glucose, insulin, C-peptide, FFA, triglycerides, GLP-1, GIP, GH and IGF-I curves in TS and controls (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "IVGTT (25 g bolus) glucose and insulin responses and AUCs corrected for body weight (Results, IVGTT). The unit mmol/l*60 min*kg is not convertible, and the dose per kg differs between arms.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Hyperinsulinemic euglycemic clamp M-value (mg/kg*30 min) and clamp insulin (nmol/l; implausible as printed)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Graded hyperglycaemic clamp with arginine and GLP-1 boluses: glucose, insulin, glucagon, GH and FFA (Figures 3 and 4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Baseline and clamp cortisol and norepinephrine, epinephrine and glucagon AUCs (Results, Hyperinsulinemic euglycemic clamp). The day and time of the baseline sample are not clearly stated.",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Insulin pulsatility: deconvolution burst mass, amplitude, ApEn, spectral and autocorrelation measures (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_pulsatility_indices"
+      }
+    },
+    {
+      "what": "Waist-hip ratio, hip circumference, lean body mass (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_hip_ratio"
+      }
+    }
+  ]
+}
