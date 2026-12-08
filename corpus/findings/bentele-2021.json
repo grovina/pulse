@@ -1,0 +1,178 @@
+{
+  "paper": "bentele-2021",
+  "citation": {
+    "authors": "Bentele UU, Meier M, Benz ABE et al.",
+    "title": "The impact of maternal care and blood glucose availability on the cortisol stress response in fasted women",
+    "journal": "Journal of Neural Transmission",
+    "year": 2021,
+    "doi": "10.1007/s00702-021-02350-y",
+    "pmid": "33978833",
+    "pmcid": "PMC8423636"
+  },
+  "population": {
+    "n": 100,
+    "sex": "female",
+    "age_years": {
+      "mean": 22.12,
+      "sd": 2.56,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Young women recruited at the University of Constance, aged 18 to 30 with BMI 17.5 to 30 by enrolment criteria, no glucose-tolerance screening. Age is mean and SD of the N = 122 enrolled women; the analysed sample was N = 100 after exclusion of 18 cortisol non-responders. Findings use the 'high maternal care' (PBI MC score 27 to <33) subgroup: sugar n = 18, water n = 15."
+  },
+  "protocols": [
+    {
+      "name": "sugar_drink_high_mc",
+      "description": "Fasted women (high maternal care group, n = 18) drink 400 ml grape juice containing 64 g glucose at -20 min relative to stressor onset (Fig. 1). The arm starts at the first glucose sample (-30 min), so t_min 0 is -30 min, drink at t=10, stressor onset at t=30, last glucose sample at t=55. The TSST-G stressor itself is not an input the model has and is not entered.",
+      "duration_min": 56,
+      "start_hour": 9.0,
+      "meals": [
+        {
+          "t_min": 10,
+          "carbs_g": 64.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "400 ml grape juice"
+        }
+      ],
+      "prefast_hours": 8,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "water_drink_high_mc",
+      "description": "Fasted women (high maternal care group, n = 15) drink 400 ml water at -20 min relative to stressor onset; same timing as the sugar arm (t_min 0 is -30 min).",
+      "duration_min": 56,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "glucose_curve_sugar_high_mc",
+      "description": "Capillary blood glucose at -30, 0 and +25 min relative to stressor onset after 64 g glucose juice, high-MC group, read from Fig. 2i (mean ± SE, read off the plot; approximate to about 2 mg/dL). Sample times -30, 0, 25 from Methods and Fig. 1.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "sugar_drink_high_mc"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 91.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 18
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 129.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 18
+          }
+        },
+        {
+          "t_min": 55,
+          "value": 114.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.5,
+            "n": 18
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2i (read from the plot); sampling times from Results, Preliminary analyses",
+        "quote": "Growth curve analysis of the three blood glucose assessments (timepoints: − 30, 0, + 25 min)"
+      }
+    },
+    {
+      "id": "glucose_curve_water_high_mc",
+      "description": "Capillary blood glucose at -30, 0 and +25 min relative to stressor onset after water, high-MC group, read from Fig. 2i (mean ± SE, read off the plot; approximate to about 2 mg/dL).",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "water_drink_high_mc"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 85.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.5,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 90.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.5,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 55,
+          "value": 93.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.5,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2i (read from the plot); sampling times from Results, Preliminary analyses",
+        "quote": "Growth curve analysis of the three blood glucose assessments (timepoints: − 30, 0, + 25 min)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Blood glucose curves of the very high and low maternal care groups (Fig. 2i): the model cannot tell maternal-care groups apart, so only one group's two arms are entered",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Salivary cortisol stress trajectories and AUCi by drink and MC group (Fig. 3a)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Salivary alpha amylase trajectories and AUCi (Fig. 3b, Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    },
+    {
+      "what": "Trier Social Stress Test for Groups as the stressor, and Affect Grid pleasure and arousal ratings",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    }
+  ]
+}

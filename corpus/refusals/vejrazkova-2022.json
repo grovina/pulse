@@ -1,0 +1,33 @@
+{
+  "paper": "vejrazkova-2022",
+  "citation": {
+    "authors": "Vejrazkova D, Vankova M, Vcelak J et al.",
+    "title": "The rs10830963 Polymorphism of the MTNR1B Gene: Association With Abnormal Glucose, Insulin and C-peptide Kinetics",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2022,
+    "doi": "10.3389/fendo.2022.868364",
+    "pmid": "35733780",
+    "pmcid": "PMC9207528"
+  },
+  "reported": [
+    {
+      "what": "Fasting glucose, insulin, C-peptide and glucagon by MTNR1B genotype (CC, CG, GG), given as medians with the 95% confidence limits of the median. Neither the mean nor the SD is printed.",
+      "location": {
+        "where": "Table 2, column CC (n=545), row 'Basal glycemia'",
+        "quote": "Basal glycemia (mM/l) | 4.7 [4.6; 4.7]"
+      }
+    },
+    {
+      "what": "HOMA-B (and the glucose AUC and insulinogenic index plotted in Figure 1) by genotype, given as medians with the 95% confidence limits of the median and no SD. The 3-hour OGTT time courses are only in the Supplementary Material.",
+      "location": {
+        "where": "Table 2, column CC (n=545), row 'HOMA_B'; Figure 1 plots medians",
+        "quote": "HOMA_B (mIU/mM) | 112.5 [106.7; 118.2]"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_ci_of_median"
+  },
+  "detail": "All group values are medians with a confidence interval of the median, or medians with no spread. The statistics list has no median, and a median cannot be entered as a mean without misstating it."
+}

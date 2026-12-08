@@ -1,0 +1,415 @@
+{
+  "paper": "mndezgarca-2022",
+  "citation": {
+    "authors": "Méndez-García LA, Bueno-Hernández N, Cid-Soto MA et al.",
+    "title": "Ten-Week Sucralose Consumption Induces Gut Dysbiosis and Altered Glucose and Insulin Levels in Healthy Young Adults",
+    "journal": "Microorganisms",
+    "year": 2022,
+    "doi": "10.3390/microorganisms10020434",
+    "pmid": "35208888",
+    "pmcid": "PMC8880058"
+  },
+  "population": {
+    "n": 40,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.7,
+      "sd": 3.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.9,
+      "sd": 4.5,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Forty healthy young adults (20 control, 20 sucralose) screened by HOMA-IR <=2.5 and BMI 18.5-29.9 kg/m2, aged 18-35, with no diabetes or hypertension. Age and BMI are the control group's basal values from Table 1 (sucralose group basal: 22.9 ± 3.4 y, 24.3 ± 2.6 kg/m2)."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_75g",
+      "description": "75 g oral glucose in sterile water at minute 0; serum glucose sampled at 0, 15, 30, 45, 60, 75, 90, 105, 120 and 180 min. Used for the control group at 0 and 10 weeks of water and for the sucralose group at 0 weeks, before any sucralose.",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_0wk_glucose_curve",
+      "description": "Serum glucose during the 75 g OGTT, control group at 0 weeks, read from the plot of Figure 2A (filled circles). Error bars are small; SD is set to about 8 mg/dL as a generous reading.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 90.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 109.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 128.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 126.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 109.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 89.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 96.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 97.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 98.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 77.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, read from the plot (filled circles, control 0 weeks); Results paragraph 3",
+        "quote": "In controls, blood glucose values at the different time points of the OGTT showed no significant differences at the beginning (0 weeks) and end (10 weeks) of the study (inter-action p value = 0.20) (Figure 2A)."
+      }
+    },
+    {
+      "id": "control_10wk_glucose_curve",
+      "description": "Serum glucose during the 75 g OGTT, control group after 10 weeks of drinking water, read from the plot of Figure 2A (open circles). SD set to about 8 mg/dL as a generous reading.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 91.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 115.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 119.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 112.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 101.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 95.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 96.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 98.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 96.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 79.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, read from the plot (open circles, control 10 weeks); Results paragraph 3",
+        "quote": "In controls, blood glucose values at the different time points of the OGTT showed no significant differences at the beginning (0 weeks) and end (10 weeks) of the study (inter-action p value = 0.20) (Figure 2A)."
+      }
+    },
+    {
+      "id": "sucralose_0wk_glucose_curve",
+      "description": "Serum glucose during the 75 g OGTT, sucralose group at 0 weeks (before any sucralose), read from the plot of Figure 2C (filled circles). SD set to about 8 mg/dL as a generous reading.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 88.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 111.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 125.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 117.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 103.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 97.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 95.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 96.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 93.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 78.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2C, read from the plot (filled circles, sucralose 0 weeks); Results paragraph 3",
+        "quote": "However, no significant differences were reached (interaction p value = 0.89) (Figure 2C)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose curve after 10 weeks of 48 mg/day sucralose and the 8 ± 1.7% higher AUCG (Fig. 2C, Fig. 3A, Results). The model has no input for sucralose.",
+      "missing": {
+        "kind": "input",
+        "name": "sucralose"
+      }
+    },
+    {
+      "what": "Serum insulin OGTT curves for all four arms (Fig. 2B, 2D). The axis unit is printed as 'µU/L' but the values (fasting about 8) match µU/mL, so the unit is not safe to convert.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "AUC of glucose and insulin by group (Fig. 3). Plotted in arbitrary units (a.u.), so no convertible unit is printed.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Fasting values at baseline and 10 weeks (Table 1, e.g. blood glucose, serum insulin mU/L, HOMA-IR). They are drawn at minute 0 of the OGTT, so are carried by the curve first points.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Spearman correlations of AUCG with AUCI and with bacterial abundance (Fig. 5). These are correlations of AUCs, not of window means, and the bacterial abundances are not markers the model has.",
+      "missing": {
+        "kind": "marker",
+        "name": "gut_microbiota_abundance"
+      }
+    },
+    {
+      "what": "Relative abundance of Bifidobacterium longum, Bacteroides uniformis, Lactobacillus acidophilus and Blautia coccoides by qPCR (Fig. 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "gut_microbiota_abundance"
+      }
+    }
+  ]
+}

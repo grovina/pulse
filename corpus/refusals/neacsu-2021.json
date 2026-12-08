@@ -1,0 +1,33 @@
+{
+  "paper": "neacsu-2021",
+  "citation": {
+    "authors": "Neacsu M, Vaughan NJ, Multari S et al.",
+    "title": "Hemp and buckwheat are valuable sources of dietary amino acids, beneficially modulating gastrointestinal hormones and promoting satiety in healthy volunteers",
+    "journal": "European Journal of Nutrition",
+    "year": 2021,
+    "doi": "10.1007/s00394-021-02711-z",
+    "pmid": "34716790",
+    "pmcid": "PMC8854285"
+  },
+  "reported": [
+    {
+      "what": "Postprandial plasma GLP-1, ghrelin, PYY and insulin after hemp, buckwheat, fava bean and meat test meals, shown only as curves in Fig. 5 (with an AUC/iAUC table without any spread). Plasma glucose is reported in the text only as ANOVA p-values, with no means. The meals' carbohydrate, fat and protein grams are not printed in the main text, and the portion actually eaten varied from 65% to 93%.",
+      "location": {
+        "where": "Results, Gastrointestinal hormones; Fig. 5 caption",
+        "quote": "Plasma average concentrations (pg/ml ± SEM), n = 10 for ghrelin, PYY, GLP1 and insulin before (0 min) and 30, 60, 90, 120, 180 and 300 min after the fava bean, meat, buckwheat and hemp test meals."
+      }
+    },
+    {
+      "what": "Hunger VAS at 300 min: buckwheat 35.60, meat 48.50, lupin 51.10, fava bean 51.70 mm. The text prints no SD or SEM for these, and the meals' macronutrient grams are not given.",
+      "location": {
+        "where": "Results, Satiety and hunger",
+        "quote": "Hunger score was significantly lower at 300 min after the buckwheat meal (35.60) vs meat meal (48.50), lupin meal (51.10) and fava bean meal (51.70)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The main text prints no carbohydrate, fat or protein grams for the test meals (only the 30 g protein target, 125 g flour and 30 g butter, with composition in the supplement), and the amount eaten varied by meal, so no protocol can be written. The hormone results are also figure-only, and glucose has no printed means."
+}

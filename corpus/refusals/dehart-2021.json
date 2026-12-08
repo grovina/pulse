@@ -1,0 +1,33 @@
+{
+  "paper": "dehart-2021",
+  "citation": {
+    "authors": "de Hart NM, Mahmassani ZS, Reidy PT et al.",
+    "title": "Acute Effects of Cheddar Cheese Consumption on Circulating Amino Acids and Human Skeletal Muscle",
+    "journal": "Nutrients",
+    "year": 2021,
+    "doi": "10.3390/nu13020614",
+    "pmid": "33668674",
+    "pmcid": "PMC7917914"
+  },
+  "reported": [
+    {
+      "what": "Plasma insulin, glucose and NEFA curves over 300 min after 65 g Cheddar cheese (20 g protein) or 370 mL 2% milk (n = 24, crossover). The values appear only in Figure 2, and the error bars on the plot are not labelled as SD or SEM in the caption, the Methods or the Results.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Plasma (A) insulin (pmol/L), (B) glucose (mg/dL), and (C) non-esterified fatty acids (mmol/L) in the fasted state (0 min) and over a 300 min time period following the ingestion of either cheese (solid line) or milk (dotted line) in men and women (n = 24)."
+      }
+    },
+    {
+      "what": "Plasma BCAA, leucine, isoleucine, valine, total EAA and total NEAA curves and 5 h AUCs, shown only in Figure 3 with unlabelled error bars. Amino acid concentrations are also not a marker the model carries.",
+      "location": {
+        "where": "Figure 3 caption",
+        "quote": "Plasma levels (μmol/L) of (A) branched-chain amino acids (Total BCAA), (B) leucine, (C) isoleucine, (D) valine, (E) essential amino acids (Total EAA), and (F) non-essential amino acids (Total NEAA) in the fasted state (0 min) and over a 300 min time period following the ingestion of either cheese (solid line) or milk (dotted line) in men and women (n = 24)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "Every measured outcome (insulin, glucose, NEFA, amino acids) is printed only in figures whose error bars are not labelled SD or SEM, and the tables hold only subject characteristics and product composition, so no finding can be entered without guessing the uncertainty."
+}

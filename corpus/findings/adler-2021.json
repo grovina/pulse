@@ -1,0 +1,196 @@
+{
+  "paper": "adler-2021",
+  "citation": {
+    "authors": "Adler GK, Hornik ES, Murray G et al.",
+    "title": "Acute effects of the food preservative propionic acid on glucose metabolism in humans",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2021,
+    "doi": "10.1136/bmjdrc-2021-002336",
+    "pmid": "34312159",
+    "pmcid": "PMC8314753"
+  },
+  "population": {
+    "n": 27,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 30.0,
+      "sd": 9.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.7,
+      "sd": 3.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "27 healthy men and women analysed in protocol 1 (15 women, 12 men; Table 1). Enrolment was ages 18-55 and BMI 20-35 kg/m2. Screening was by medical history, examination and laboratory tests. Age and BMI are mean (SD) from Table 1. EGP data exist for 26 of them."
+  },
+  "protocols": [
+    {
+      "name": "fasted_baseline_t120",
+      "description": "Placebo study visit: fasted morning, deuterated glucose infusion started about 08:00 (T=0). The baseline blood sample is drawn at T=120 min, before any study capsule. Only the placebo visit is entered.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_glucose_placebo_visit",
+      "description": "Plasma glucose at the T=120 min baseline sample, placebo visit (before any capsule)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline_t120"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 84.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.0,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, Placebo Study Visit column",
+        "quote": "Glucose (mg/dL) | 84.6 (7.0)"
+      }
+    },
+    {
+      "id": "baseline_insulin_placebo_visit",
+      "description": "Plasma insulin at the T=120 min baseline sample, placebo visit",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline_t120"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 6.9,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.1,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, Placebo Study Visit column",
+        "quote": "Insulin (µIU/mL) | 6.9 (5.1)"
+      }
+    },
+    {
+      "id": "baseline_glucagon_placebo_visit",
+      "description": "Plasma glucagon at the T=120 min baseline sample, placebo visit (Millipore assay)",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline_t120"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 62.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.0,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, Placebo Study Visit column",
+        "quote": "Glucagon (pg/mL) | 62 (13)"
+      }
+    },
+    {
+      "id": "baseline_epinephrine_placebo_visit",
+      "description": "Plasma epinephrine at the T=120 min baseline sample, placebo visit",
+      "marker": "epinephrine",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline_t120"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 30.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 17.0,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, Placebo Study Visit column",
+        "quote": "Epinephrine (pg/mL) | 30 (17)"
+      }
+    },
+    {
+      "id": "baseline_egp_placebo_visit",
+      "description": "Endogenous glucose production at the T=120 min baseline, placebo visit (n=26 with EGP data)",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline_t120"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 10.6,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.5,
+        "n": 26
+      },
+      "location": {
+        "where": "Table 1, Placebo Study Visit column",
+        "quote": "EGP (µmol/kg/min) | 10.6 (1.5)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Propionic acid (calcium propionate 1500 mg) arm: glucagon, norepinephrine, epinephrine and EGP responses versus placebo (Figures 2 and 3)",
+      "missing": {
+        "kind": "input",
+        "name": "propionic_acid_oral_dose"
+      }
+    },
+    {
+      "what": "Norepinephrine baseline and time course (Table 1, Figures 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "norepinephrine"
+      }
+    },
+    {
+      "what": "Placebo time courses over T=135-240 min in protocol 1 (Figure 2) and during the euglycemic and hypoglycemic clamps (Figure 3). They are least-squares means with SE, plotted with error bars that are hard to read.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Clamp-start and 60 min clamp least-squares means (Table 2). Clamp insulin is printed, but the arm is entered through plasma levels the paper measured only per arm and combines the drug with the clamp; the placebo arms could be entered later.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

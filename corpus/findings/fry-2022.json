@@ -1,0 +1,140 @@
+{
+  "paper": "fry-2022",
+  "citation": {
+    "authors": "Fry JL, Munson BD, Thompson KL et al.",
+    "title": "The T allele of TCF7L2 rs7903146 is associated with decreased glucose tolerance after bed rest in healthy older adults",
+    "journal": "Scientific Reports",
+    "year": 2022,
+    "doi": "10.1038/s41598-022-10683-1",
+    "pmid": "35477971",
+    "pmcid": "PMC9046412"
+  },
+  "population": {
+    "n": 31,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 65.0,
+      "sd": 8.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.9,
+      "sd": 2.9,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Thirty-one generally healthy older adults (18 men, 13 women) with fasting glucose <100 mg/dL, no chronic disease and no recent corticosteroid use. Baseline OGTT glucose tolerance was not screened. Age and BMI are mean ± SD from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "baseline_ogtt",
+      "description": "Baseline 75 g OGTT (before bed rest) after diet stabilization and an overnight fast. A 30 min fasted run-in precedes the load at minute 30. Samples at 0, 30, 60, 90 and 120 min after the load. The 2 h sample is therefore at minute 150.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "Glucola 75 g glucose"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Fasting blood glucose of the 31 participants at baseline (Table 1), taken as the pre-load run-in of the baseline OGTT",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 82.5,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.4,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mg/dL)'",
+        "quote": "Fasting glucose (mg/dL) | 82.5 ± 6.4"
+      }
+    },
+    {
+      "id": "baseline_2h_ogtt_glucose",
+      "description": "Baseline 2-h OGTT blood glucose, mean and SD read from the bar and error bar of Figure 1C (approximately 111 mg/dL; SD about 25 mg/dL; reading uncertainty a few mg/dL). The 2 h sample is at minute 150 of the arm.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 111.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 25.0,
+        "n": 31
+      },
+      "location": {
+        "where": "Figure 1C (read from the plot; bars are mean and SD per the Figure 1 caption)",
+        "quote": "2 h post-OGTT blood glucose before and after bed rest"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Post-bed-rest OGTT (2-h glucose about 134 mg/dL, fasting glucose, Matsuda-ISI) after 7 days of horizontal bed rest (Fig. 1)",
+      "missing": {
+        "kind": "timescale",
+        "name": "days_of_bed_rest"
+      }
+    },
+    {
+      "what": "Fasting and 2-h insulin, HOMA-IR (medians with IQR, Fig. 1B, 1D, 1F)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Full glucose and insulin OGTT curves before and after bed rest (Supplementary Table S1, not in the paper text)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Matsuda insulin sensitivity index before and after bed rest (Fig. 1E)",
+      "missing": {
+        "kind": "marker",
+        "name": "matsuda_isi"
+      }
+    },
+    {
+      "what": "TCF7L2 rs7903146 genotype effect on 2-h glucose change (Figs. 2 and 3), and the other nine variants (supplementary tables); genotype-group values are plotted per person only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

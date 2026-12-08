@@ -1,0 +1,387 @@
+{
+  "paper": "trinh-2021",
+  "citation": {
+    "authors": "Trinh B, Peletier M, Simonsen C et al.",
+    "title": "Blocking endogenous IL-6 impairs mobilization of free fatty acids during rest and exercise in lean and obese men",
+    "journal": "Cell Reports Medicine",
+    "year": 2021,
+    "doi": "10.1016/j.xcrm.2021.100396",
+    "pmid": "34622233",
+    "pmcid": "PMC8484687"
+  },
+  "population": {
+    "n": 13,
+    "sex": "male",
+    "age_years": {
+      "mean": 26.0,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.1,
+      "sd": 1.2,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Lean group of 13 apparently healthy men (Table 1, mean ± SD) with normal fasting glucose and 2 h OGTT glucose; (pre-)diabetes and medication were exclusion criteria. The obese group (n = 9, age 29 ± 3, BMI 34.3 ± 2.8) is entered as its own arm. Only the saline (placebo) visit is entered; the tocilizumab visits are left out."
+  },
+  "protocols": [
+    {
+      "name": "lean_saline_rest_exercise_recovery",
+      "description": "Lean men, saline day, fasted. Run-in 0-120 min, rest 120-210, cycling 210-300, recovery 300-360 (phase timing from Figure 1). Exercise level derived from the printed exercise VO2 (Table 2) 2,183 mL/min divided by the printed lean body weight 78.7 kg = 27.74 mL/kg/min; level = (27.74 - 3.7)/31.7 = 0.76. Saline infusion and isotope tracers are not modelled.",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "activity": {
+        "segments": [
+          {
+            "from_min": 210,
+            "to_min": 300,
+            "level": 0.76
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "activity"
+      ]
+    },
+    {
+      "name": "obese_saline_rest_exercise_recovery",
+      "description": "Obese men (n = 9), saline day, fasted. Same phases as the lean arm. Exercise level derived from the printed exercise VO2 (Table 2) 2,066 mL/min divided by the printed obese body weight 115.2 kg = 17.93 mL/kg/min; level = (17.93 - 3.7)/31.7 = 0.45.",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "activity": {
+        "segments": [
+          {
+            "from_min": 210,
+            "to_min": 300,
+            "level": 0.45
+          }
+        ]
+      },
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 29.0,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 34.3,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "lean_rq_rest",
+      "description": "Respiratory exchange ratio at rest (last 10 min of rest phase), lean, saline day",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_saline_rest_exercise_recovery"
+      ],
+      "window": {
+        "start_min": 200,
+        "end_min": 210
+      },
+      "value": 0.73,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, RER Rest, Lean Saline column",
+        "quote": "Rest | 0.73 ± 0.01 | 0.75 ± 0.01 | 0.73 ± 0.01 | 0.74 ± 0.01 | 0.74 ± 0.01 | 0.74 ± 0.01"
+      }
+    },
+    {
+      "id": "lean_rq_exercise",
+      "description": "Respiratory exchange ratio during exercise (last 30 min of exercise), lean, saline day",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_saline_rest_exercise_recovery"
+      ],
+      "window": {
+        "start_min": 270,
+        "end_min": 300
+      },
+      "value": 0.85,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, RER Exercise, Lean Saline column",
+        "quote": "Exercise | 0.85 ± 0.01 | 0.86 ± 0.01 | 0.86 ± 0.01 | 0.85 ± 0.01 | 0.85 ± 0.01 | 0.86 ± 0.01"
+      }
+    },
+    {
+      "id": "lean_rq_recovery",
+      "description": "Respiratory exchange ratio in recovery (last 10 min), lean, saline day",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_saline_rest_exercise_recovery"
+      ],
+      "window": {
+        "start_min": 350,
+        "end_min": 360
+      },
+      "value": 0.71,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, RER Recovery, Lean Saline column",
+        "quote": "Recovery | 0.71 ± 0.01 | 0.72 ± 0.01 | 0.72 ± 0.01 | 0.72 ± 0.01 | 0.72 ± 0.01 | 0.73 ± 0.01"
+      }
+    },
+    {
+      "id": "lean_vo2_rest",
+      "description": "Oxygen uptake at rest (last 10 min), lean, saline day",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_saline_rest_exercise_recovery"
+      ],
+      "window": {
+        "start_min": 200,
+        "end_min": 210
+      },
+      "value": 287.0,
+      "unit": "mL/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Oxygen uptake Rest, Lean Saline column",
+        "quote": "Rest | 287 ± 5 | 280 ± 8 | 298 ± 10 | 349 ± 11 | 338 ± 10 | 348 ± 11"
+      }
+    },
+    {
+      "id": "lean_vo2_recovery",
+      "description": "Oxygen uptake in recovery (last 10 min), lean, saline day",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_saline_rest_exercise_recovery"
+      ],
+      "window": {
+        "start_min": 350,
+        "end_min": 360
+      },
+      "value": 308.0,
+      "unit": "mL/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Oxygen uptake Recovery, Lean Saline column",
+        "quote": "Recovery | 308 ± 6 | 299 ± 7 | 313 ± 10 | 372 ± 9 | 357 ± 12b | 365 ± 13"
+      }
+    },
+    {
+      "id": "obese_rq_rest",
+      "description": "Respiratory exchange ratio at rest, obese, saline day",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_saline_rest_exercise_recovery"
+      ],
+      "window": {
+        "start_min": 200,
+        "end_min": 210
+      },
+      "value": 0.74,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, RER Rest, Obese Saline column",
+        "quote": "Rest | 0.73 ± 0.01 | 0.75 ± 0.01 | 0.73 ± 0.01 | 0.74 ± 0.01 | 0.74 ± 0.01 | 0.74 ± 0.01"
+      }
+    },
+    {
+      "id": "obese_rq_exercise",
+      "description": "Respiratory exchange ratio during exercise, obese, saline day",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_saline_rest_exercise_recovery"
+      ],
+      "window": {
+        "start_min": 270,
+        "end_min": 300
+      },
+      "value": 0.85,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, RER Exercise, Obese Saline column",
+        "quote": "Exercise | 0.85 ± 0.01 | 0.86 ± 0.01 | 0.86 ± 0.01 | 0.85 ± 0.01 | 0.85 ± 0.01 | 0.86 ± 0.01"
+      }
+    },
+    {
+      "id": "obese_rq_recovery",
+      "description": "Respiratory exchange ratio in recovery, obese, saline day",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_saline_rest_exercise_recovery"
+      ],
+      "window": {
+        "start_min": 350,
+        "end_min": 360
+      },
+      "value": 0.72,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, RER Recovery, Obese Saline column",
+        "quote": "Recovery | 0.71 ± 0.01 | 0.72 ± 0.01 | 0.72 ± 0.01 | 0.72 ± 0.01 | 0.72 ± 0.01 | 0.73 ± 0.01"
+      }
+    },
+    {
+      "id": "obese_vo2_rest",
+      "description": "Oxygen uptake at rest, obese, saline day",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_saline_rest_exercise_recovery"
+      ],
+      "window": {
+        "start_min": 200,
+        "end_min": 210
+      },
+      "value": 349.0,
+      "unit": "mL/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 11.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, Oxygen uptake Rest, Obese Saline column",
+        "quote": "Rest | 287 ± 5 | 280 ± 8 | 298 ± 10 | 349 ± 11 | 338 ± 10 | 348 ± 11"
+      }
+    },
+    {
+      "id": "obese_vo2_recovery",
+      "description": "Oxygen uptake in recovery, obese, saline day",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_saline_rest_exercise_recovery"
+      ],
+      "window": {
+        "start_min": 350,
+        "end_min": 360
+      },
+      "value": 372.0,
+      "unit": "mL/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 9.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, Oxygen uptake Recovery, Obese Saline column",
+        "quote": "Recovery | 308 ± 6 | 299 ± 7 | 313 ± 10 | 372 ± 9 | 357 ± 12b | 365 ± 13"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Exercise-phase oxygen uptake, lean and obese (Table 2): it sets the exercise input level, so it cannot also be a finding",
+      "missing": {
+        "kind": "input",
+        "name": "exercise_vo2_used_as_input"
+      }
+    },
+    {
+      "what": "Tocilizumab arms (day 1 and day 21) for all markers (Table 2, Figures 2-5): IL-6 receptor blockade cannot be given to the model",
+      "missing": {
+        "kind": "input",
+        "name": "tocilizumab"
+      }
+    },
+    {
+      "what": "Palmitate, glycerol and glucose kinetics (Ra, Rd, palmitate oxidation, re-esterification; Figures 3 and 4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Total fat and carbohydrate oxidation in mg/min/kg (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "substrate_oxidation_rate"
+      }
+    },
+    {
+      "what": "Plasma cortisol, insulin, glucagon and catecholamine time courses (Figure 5)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting baseline values (glucose, FFA, BP, HR; Table 1): measured at screening or at an unstated time, so not entered as a minute-0 value",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Plasma IL-6, leptin, TNF-alpha, triglycerides, glycerol",
+      "missing": {
+        "kind": "marker",
+        "name": "il6"
+      }
+    }
+  ]
+}

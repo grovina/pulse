@@ -1,0 +1,233 @@
+{
+  "paper": "lahiry-2021",
+  "citation": {
+    "authors": "Lahiry S, Chatterjee M, Chatterjee S",
+    "title": "Impact of oral anticholinergic on insulin response to oral glucose load in patients with impaired glucose tolerance",
+    "journal": "Indian Journal of Pharmacology",
+    "year": 2021,
+    "doi": "10.4103/ijp.ijp_792_19",
+    "pmid": "34414907",
+    "pmcid": "PMC8411968"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Twenty adults aged 18-55 by enrolment (Table 1 ranges 28-77 y): 10 with normal glucose tolerance (NGT) and 10 with impaired glucose tolerance (IGT, WHO definition). Group-specific age, sex and BMI are given in each protocol's population override (Table 1)."
+  },
+  "protocols": [
+    {
+      "name": "ngt_ogtt_control",
+      "description": "NGT group, 75 g OGTT on day 1 without hyoscine, after an overnight fast; 30 min run-in, load at minute 30, samples to 120 min after the load. Paper's mM/L is entered as mmol/L.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 45.6,
+          "sd": 13.5,
+          "min": 28.0,
+          "max": 62.0
+        },
+        "bmi": {
+          "mean": 23.0,
+          "sd": 0.8,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "igt_ogtt_control",
+      "description": "IGT group, 75 g OGTT on day 1 without hyoscine, after an overnight fast; 30 min run-in, load at minute 30, samples to 120 min after the load. Paper's mM/L is entered as mmol/L.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 49.4,
+          "sd": 16.1,
+          "min": 29.0,
+          "max": 77.0
+        },
+        "bmi": {
+          "mean": 28.8,
+          "sd": 2.3,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "IGT by WHO definition (2 h PG <11.1 and >7.8 mmol/L)",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "10 who had IGT (as per the World Health Organization definition of IGT"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ngt_fasting_glucose",
+      "description": "Fasting plasma glucose, NGT, no hyoscine (Table 2; the table's footnote defines SEM, so the ± is read as SEM)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_ogtt_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.13,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, NGT Hyoscine (-) column",
+        "quote": "Fasting PG (mM/L) | 4.6±0.13"
+      }
+    },
+    {
+      "id": "igt_fasting_glucose",
+      "description": "Fasting plasma glucose, IGT, no hyoscine (Table 2; ± read as SEM)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_ogtt_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, IGT Hyoscine (-) column",
+        "quote": "Fasting PG (mM/L) | 4.6±0.13 | 4.7±0.32 | 0.775 | 6.7±0.08"
+      }
+    },
+    {
+      "id": "ngt_fasting_insulin",
+      "description": "Fasting plasma insulin, NGT, no hyoscine (Table 2; ± read as SEM)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_ogtt_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.5,
+      "unit": "mIU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.32,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, NGT Hyoscine (-) column",
+        "quote": "Fasting PI (mIU/L) | 6.5±1.32"
+      }
+    },
+    {
+      "id": "igt_fasting_insulin",
+      "description": "Fasting plasma insulin, IGT, no hyoscine (Table 2; ± read as SEM)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_ogtt_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.8,
+      "unit": "mIU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.82,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, IGT Hyoscine (-) column",
+        "quote": "Fasting PI (mIU/L) | 6.5±1.32 | 5.7±0.87 | 0.618 | 11.8±1.82"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All hyoscine butylbromide (20 mg, 30 min before the OGTT) arms: fasting, Cmax, AUC and indices (Tables 2 and 3)",
+      "missing": {
+        "kind": "input",
+        "name": "hyoscine_butylbromide"
+      }
+    },
+    {
+      "what": "Plasma glucose and insulin AUC 0-120 min and Cmax at t=60 min (Table 2): the printed values do not agree with each other (IGT glucose AUC mean 11.4 mmol/L exceeds the Cmax of 11.1; NGT insulin AUC mean 28 mIU/L sits too close to the Cmax of 30.5 given fasting 6.5; NGT insulin Cmax 30.5±15.42 has an implausible spread if SEM) and Table 2 does not label its ±, so the table cannot be trusted",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Insulinogenic index IGI 0-30 and insulin/glucose AUC 60-120 ratio (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "insulin_glucose_index_ratio"
+      }
+    },
+    {
+      "what": "Serial 30-min glucose and insulin values (0-120 min) are not printed in any table or in the text",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

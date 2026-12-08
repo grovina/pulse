@@ -1,0 +1,33 @@
+{
+  "paper": "flynn-2022",
+  "citation": {
+    "authors": "Flynn CR, Tamboli RA, Antoun J et al.",
+    "title": "Caloric Restriction and Weight Loss Are Primary Factors in the Early Tissue-Specific Metabolic Changes After Bariatric Surgery",
+    "journal": "Diabetes Care",
+    "year": 2022,
+    "doi": "10.2337/dc22-0069",
+    "pmid": "35724307",
+    "pmcid": "PMC9346980"
+  },
+  "reported": [
+    {
+      "what": "Hepatic fat content by MRI/MRS fell after surgical or dietary intervention (pooled 20 subjects)",
+      "location": {
+        "where": "Results, paragraph 4",
+        "quote": "from 12.9 ± 11.4% fat content at baseline (range 2.7–38.9) to 10.8 ± 10.2% after intervention (2.5–32.5)"
+      }
+    },
+    {
+      "what": "Hepatic, skeletal muscle and adipose tissue insulin sensitivity indices before and after RYGB, VSG or diet (values only in Figure 1 bars, derived indices with no model marker)",
+      "location": {
+        "where": "Figure 1 caption (group sizes)",
+        "quote": "Data are means ± SEM for n = 11 RYGB and n = 15 VSG (A–C), n = 14 diet (A), and n = 13 diet (B and C)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "hepatic_fat_content"
+  },
+  "detail": "The paper's printed numeric results are hepatic fat percentage and clamp-derived insulin sensitivity indices, which the model has no series for; fasting glucose, insulin and free fatty acid values are only in supplementary tables not provided, and the interventions (bariatric surgery, a post-surgical diet over 1 week) cannot be expressed as protocol inputs."
+}

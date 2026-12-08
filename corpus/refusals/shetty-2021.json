@@ -1,0 +1,33 @@
+{
+  "paper": "shetty-2021",
+  "citation": {
+    "authors": "Shetty VB, Smith G, Paramalingam N et al.",
+    "title": "Antidiuretic hormone and the activation of glucose production during high intensity aerobic exercise",
+    "journal": "Metabolism Open",
+    "year": 2021,
+    "doi": "10.1016/j.metop.2021.100113",
+    "pmid": "34381988",
+    "pmcid": "PMC8333141"
+  },
+  "reported": [
+    {
+      "what": "Plasma ADH (arginine vasopressin) rose from rest to the end of exercise at 80% VO2peak and returned to baseline within 30 min (Fig. 1A, abstract and Results). Mean and SEM are printed, but the model has no ADH series.",
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "increased significantly, peaking at the end of exercise to 10.5 ± 2.1 pmol/L (Fig. 1A)"
+      }
+    },
+    {
+      "what": "Correlation of glucose Ra with the percent increase in ADH at the end of exercise (rho = 0.49, p = 0.150). ADH is not a model series, so the correlation cannot be entered.",
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "The correlation between glucose Ra and change in ADH levels at the end of exercise was not statistically significant (rho = 0.49, p = 0.150, Fig. 1D)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "adh"
+  },
+  "detail": "The paper's main result is ADH and its link to glucose Ra in ten people with type 1 diabetes, and the model has no ADH series. The endogenous glucose Ra and plasma insulin time courses are given only in Fig. 1 (no numbers in the text). Their sampling points (baseline, mid-exercise, end of exercise, recovery) are tied to each person's own exercise end, which lasted a variable 8.5 to 40 min, so they cannot be placed on a fixed time axis. The basal insulin clamp is given as an infusion rate, not a plasma level."
+}

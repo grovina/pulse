@@ -1,0 +1,468 @@
+{
+  "paper": "shahkhalili-2021",
+  "citation": {
+    "authors": "Shahkhalili Y, Monnard C, Grathwohl D et al.",
+    "title": "Comparison of the acute metabolic effect of different infant formulas and human milk in healthy adults: a randomized trial",
+    "journal": "Nutrition & Diabetes",
+    "year": 2021,
+    "doi": "10.1038/s41387-021-00154-3",
+    "pmid": "33859173",
+    "pmcid": "PMC8050262"
+  },
+  "population": {
+    "n": 29,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 30.9,
+      "sd": 8.7,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.3,
+      "sd": 1.8,
+      "min": 19.3,
+      "max": 24.9
+    },
+    "status": "healthy",
+    "description": "29 healthy adults (13 women, 16 men) who adhered to the protocol; age and BMI are mean (SD) from Table 2, and the BMI range is from Results. The human-milk arm is a subgroup of 8 of these subjects; all arms are entered with this population."
+  },
+  "protocols": [
+    {
+      "name": "intact_formula",
+      "description": "600 mL intact-protein formula (70/30 whey/casein) drunk within 10 min after an overnight fast: 43.86 g carbohydrate, 19.3 g fat, 7.08 g protein (Table 1). Two baseline samples at -30 and 0 min before the drink; the drink is placed at minute 30 of the arm.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 43.86,
+          "fat_g": 19.3,
+          "protein_g": 7.08,
+          "protein_source": "dairy",
+          "form": "liquid",
+          "food": "intact protein infant formula"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "phw_formula",
+      "description": "600 mL partially hydrolyzed 100% whey formula drunk within 10 min after an overnight fast: 43.85 g carbohydrate, 19.2 g fat, 7.41 g protein (Table 1). Drink at minute 30 of the arm, after the two baseline samples.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 43.85,
+          "fat_g": 19.2,
+          "protein_g": 7.41,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "partially hydrolyzed whey infant formula"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "hpphw_formula",
+      "description": "600 mL high-protein partially hydrolyzed whey formula drunk within 10 min after an overnight fast: 45.96 g carbohydrate, 22.8 g fat, 12.24 g protein (Table 1). Drink at minute 30 of the arm.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 45.96,
+          "fat_g": 22.8,
+          "protein_g": 12.24,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "high-protein hydrolyzed whey infant formula"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "human_milk",
+      "description": "600 mL human milk drunk within 10 min after an overnight fast: 42 g carbohydrate, 22.2 g fat, 7.2 g protein (Table 1, average in-house analysis). Drink at minute 30 of the arm. Subgroup of 8.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 42.0,
+          "fat_g": 22.2,
+          "protein_g": 7.2,
+          "form": "liquid",
+          "food": "human milk"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "insulin_iauc_intact",
+      "description": "Insulin iAUC 0-180 min after the drink, INTACT. Published as an area divided by the time period, so in the unit of the marker (per_span). Baseline is the mean of the -30 and 0 min samples. The paper does not say how stretches below baseline are treated.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "intact_formula"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 11.79,
+      "unit": "uIU/mL",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.56,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 3, Insulin iAUC, INTACT column",
+        "quote": "Insulin, μIU/ml | iAUC | 11.79 | (6.56)"
+      }
+    },
+    {
+      "id": "insulin_iauc_phw",
+      "description": "Insulin iAUC 0-180 min after the drink, PHw, per_span, baseline mean of -30 and 0 min samples; treatment of stretches below baseline not stated.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "phw_formula"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 11.92,
+      "unit": "uIU/mL",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.13,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 3, Insulin iAUC, PHw column",
+        "quote": "Insulin, μIU/ml | iAUC | 11.79 | (6.56) | 11.92 | (7.13)"
+      }
+    },
+    {
+      "id": "insulin_iauc_hpphw",
+      "description": "Insulin iAUC 0-180 min after the drink, HPPHW, per_span, baseline mean of -30 and 0 min samples; treatment of stretches below baseline not stated.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "hpphw_formula"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 18.66,
+      "unit": "uIU/mL",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.62,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 3, Insulin iAUC, HPPHW column",
+        "quote": "Insulin, μIU/ml | iAUC | 11.79 | (6.56) | 11.92 | (7.13) | 18.66 | (11.62)"
+      }
+    },
+    {
+      "id": "insulin_iauc_hm",
+      "description": "Insulin iAUC 0-180 min after the drink, human milk subgroup (n = 8), per_span, baseline mean of -30 and 0 min samples; treatment of stretches below baseline not stated.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "human_milk"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 13.1,
+      "unit": "uIU/mL",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.41,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, Insulin iAUC, HM column",
+        "quote": "Insulin, μIU/ml | iAUC | 11.79 | (6.56) | 11.92 | (7.13) | 18.66 | (11.62) | 13.10 | (6.41)"
+      }
+    },
+    {
+      "id": "glucose_iauc_intact",
+      "description": "Glucose iAUC 0-180 min after the drink, INTACT, per_span (area divided by time period, in the marker's unit); baseline mean of -30 and 0 min samples; below-baseline treatment not stated.",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "intact_formula"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 0.24,
+      "unit": "mmol/L",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.21,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 3, Glucose iAUC, INTACT column",
+        "quote": "Glucose, mmol/l | iAUC | 0.24 | (0.21)"
+      }
+    },
+    {
+      "id": "glucose_iauc_phw",
+      "description": "Glucose iAUC 0-180 min after the drink, PHw, per_span; baseline mean of -30 and 0 min samples; below-baseline treatment not stated.",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "phw_formula"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 0.24,
+      "unit": "mmol/L",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.25,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 3, Glucose iAUC, PHw column",
+        "quote": "Glucose, mmol/l | iAUC | 0.24 | (0.21) | 0.24 | (0.25)"
+      }
+    },
+    {
+      "id": "glucose_iauc_hpphw",
+      "description": "Glucose iAUC 0-180 min after the drink, HPPHW, per_span; baseline mean of -30 and 0 min samples; below-baseline treatment not stated.",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "hpphw_formula"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 0.45,
+      "unit": "mmol/L",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.39,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 3, Glucose iAUC, HPPHW column",
+        "quote": "Glucose, mmol/l | iAUC | 0.24 | (0.21) | 0.24 | (0.25) | 0.45 | (0.39)"
+      }
+    },
+    {
+      "id": "glucose_iauc_hm",
+      "description": "Glucose iAUC 0-180 min after the drink, human milk subgroup (n = 8), per_span; baseline mean of -30 and 0 min samples; below-baseline treatment not stated.",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "human_milk"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 0.4,
+      "unit": "mmol/L",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.28,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, Glucose iAUC, HM column",
+        "quote": "Glucose, mmol/l | iAUC | 0.24 | (0.21) | 0.24 | (0.25) | 0.45 | (0.39) | 0.40 | (0.28)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Insulin and glucose Cmax by formula (Table 3); insulin Cmax is described as a maximal increase while glucose Cmax is an absolute level, so not entered",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Insulin and glucose time courses (Figures 2 and 3, mean ± SEM)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Active GLP-1 iAUC (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "active_glp1"
+      }
+    },
+    {
+      "what": "C-peptide iAUC (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Glucagon iAUC (Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Triglyceride iAUC and free fatty acid nAUC (Table 3); the triglyceride unit is printed as 'mol/l'",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Essential amino acid iAUC (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "essential_amino_acids"
+      }
+    }
+  ]
+}

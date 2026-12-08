@@ -1,0 +1,155 @@
+{
+  "paper": "pham-2022",
+  "citation": {
+    "authors": "Pham T, Knowles S, Bermingham E et al.",
+    "title": "Plasma Amino Acid Appearance and Status of Appetite Following a Single Meal of Red Meat or a Plant-Based Meat Analog: A Randomized Crossover Clinical Trial",
+    "journal": "Current Developments in Nutrition",
+    "year": 2022,
+    "doi": "10.1093/cdn/nzac082",
+    "pmid": "35669048",
+    "pmcid": "PMC9154224"
+  },
+  "population": {
+    "n": 29,
+    "sex": "male",
+    "age_years": {
+      "mean": 28.0,
+      "sd": 3.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.5,
+      "sd": 2.7,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "29 young men (20-34 y; 30 recruited, 29 completed all four visits) in a crossover trial. The paper calls them 'Thirty healthy men' and excluded chronic health conditions, obesity (BMI >= 30) and medications. Age and BMI are mean ± SD from Table 1 (n = 29), measured at the first clinic visit. 9 of 29 had BMI above 25."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning_visit",
+      "description": "Clinic visit beginning 07:30 after an overnight water-only fast; resting blood pressure and heart rate before the test meal (Table 1, first visit)",
+      "duration_min": 30,
+      "start_hour": 7.5,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_sbp",
+      "description": "Resting systolic blood pressure at the first visit, fasted morning (Table 1, mean ± SD, n = 29)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_visit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 118.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.8,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic pressure, mm Hg'",
+        "quote": "Systolic pressure, mm Hg | 118.2 ± 11.8"
+      }
+    },
+    {
+      "id": "baseline_dbp",
+      "description": "Resting diastolic blood pressure at the first visit, fasted morning (Table 1, mean ± SD, n = 29)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_visit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 77.7,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.1,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic pressure, mm Hg'",
+        "quote": "Diastolic pressure, mm Hg | 77.7 ± 9.1"
+      }
+    },
+    {
+      "id": "baseline_hr",
+      "description": "Resting heart rate at the first visit, fasted morning (Table 1, mean ± SD, n = 29)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_visit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 66.3,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.1,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row 'Heart rate, bpm'",
+        "quote": "Heart rate, bpm | 66.3 ± 9.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma amino acid concentrations and Pre-adjusted AUCs, by individual and pooled class (Tables 1 and 5, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "Glucose and insulin curves for all four meals (Figure 3A, 3B), and by BMI status (Figure 3C, 3D); plotted only, not read",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Hunger, fullness, satisfaction and appetite visual analog scores (Figure 4, Supplemental Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_score"
+      }
+    },
+    {
+      "what": "Fasting glucose and insulin by BMI status (5.09 vs 4.88 mmol/L; 10.38 vs 6.75 uU/mL; Results); no SD or SEM printed, and the groups are defined by BMI",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Test-meal arms (Pasture, Grain, Lamb, Beyond Burger wraps) with their glucose and insulin responses; meal composition is in Table 3 but the responses are only in the Figure 3 plots",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

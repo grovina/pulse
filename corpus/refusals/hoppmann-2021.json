@@ -1,0 +1,47 @@
+{
+  "paper": "hoppmann-2021",
+  "citation": {
+    "authors": "Hoppmann U, Engler H, Krause S et al.",
+    "title": "Systemic Catecholaminergic Deficiency in Depressed Patients with and without Coronary Artery Disease",
+    "journal": "Journal of Clinical Medicine",
+    "year": 2021,
+    "doi": "10.3390/jcm10050986",
+    "pmid": "33801190",
+    "pmcid": "PMC7957892"
+  },
+  "reported": [
+    {
+      "what": "Plasma epinephrine at baseline and 5, 15, 30 and 60 min after the TSST in four groups (+D-CAD, +D+CAD, -D+CAD, -D-CAD). It is shown only as boxplots (Figure 1) and as ANOVA statistics. The text prints no group means or SDs.",
+      "location": {
+        "where": "Results 3.2 (group effect on epinephrine; time course in Figure 1)",
+        "quote": "A significant main group effect (F(3; 83) = 3.63, p = 0.016) was found for epinephrine"
+      }
+    },
+    {
+      "what": "Plasma norepinephrine time course after the TSST by group. It is shown only as boxplots (Figure 3) and as ANOVA statistics.",
+      "location": {
+        "where": "Results 3.2 (norepinephrine; time course in Figure 3)",
+        "quote": "Norepinephrine values showed a time effect (F(2.4; 198.5) = 4.27, p = 0.011)"
+      }
+    },
+    {
+      "what": "Plasma dopamine time course after the TSST by group. It is shown only as boxplots (Figure 2) and as ANOVA statistics. The model also has no dopamine series.",
+      "location": {
+        "where": "Results 3.2 (dopamine; time course in Figure 2)",
+        "quote": "For dopamine levels, there was a significant time (F(2.4; 201.6) = 4.94, p = 0.005)"
+      }
+    },
+    {
+      "what": "Baseline hs-CRP by group, as mean ± SD. This is the only group-level mean and SD printed in the text. hs-CRP is not a marker the model carries.",
+      "location": {
+        "where": "Results 3.3",
+        "quote": "No group effect was found at baseline for hs-CRP (+D+CAD: 3.2 mg/L ± SD: 4.9"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "figure_only"
+  },
+  "detail": "The catecholamine results, which are the paper's main findings, are printed only as boxplots and ANOVA statistics. No group mean with a labelled SD or SEM is printed, so no value can be entered."
+}

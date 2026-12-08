@@ -1,0 +1,246 @@
+{
+  "paper": "obayamamoto-2020",
+  "citation": {
+    "authors": "Oba-Yamamoto C, Takeuchi J, Nakamura A et al.",
+    "title": "Combination of alcohol and glucose consumption as a risk to induce reactive hypoglycemia",
+    "journal": "Journal of Diabetes Investigation",
+    "year": 2020,
+    "doi": "10.1111/jdi.13375",
+    "pmid": "33448697",
+    "pmcid": "PMC8015820"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 36.1,
+      "sd": 6.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.7,
+      "sd": 2.6,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Ten healthy volunteers without diabetes or diagnosed impaired glucose tolerance (5 women, 5 men), with normal glucose tolerance per Table 1. Age and BMI are mean ± SD from Table 1. Seven had active ADH1B and ALDH2 and three had inactive ALDH2."
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "75 g oral glucose (Trelan-G75g) after an overnight fast, with blood drawn at 0, 15, 30, 60, 120 and 180 min (visit 1)",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "Trelan-G75g glucose load"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Plasma glucose during the 75 g OGTT, mean ± SD, n = 10",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 87.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.8,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 129.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 11.4,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 138.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 37.9,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 124.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 33.2,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 101.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 24.4,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 70.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 19.5,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Glucose (mg/dL), OGTT column",
+        "quote": "0′ | 87.7 ± 8.8 ; 15′ | 129.7 ± 11.4 ; 30′ | 138.2 ± 37.9 ; 60′ | 124.2 ± 33.2 ; 120′ | 101.9 ± 24.4 ; 180′ | 70.8 ± 19.5"
+      }
+    },
+    {
+      "id": "ogtt_insulin_curve",
+      "description": "Plasma immunoreactive insulin during the 75 g OGTT, mean ± SD, n = 10",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.7,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 34.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 15.9,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 48.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 23.7,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 52.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 27.2,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 43.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 23.8,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 8.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 9.0,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, IRI (μU/mL), OGTT column",
+        "quote": "0′ | 4.8 ± 1.7 ; 15′ | 34.1 ± 15.9 ; 30′ | 48.0 ± 23.7 ; 60′ | 52.3 ± 27.2 ; 120′ | 43.6 ± 23.8 ; 180′ | 8.9 ± 9.0"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "OGATT arm (75 g glucose plus 20 g alcohol as shochu): glucose, insulin and triglyceride curves (Table 2), and the hypoglycemia count (Table 3)",
+      "missing": {
+        "kind": "input",
+        "name": "alcohol_ingestion"
+      }
+    },
+    {
+      "what": "OATT arm (20 g alcohol alone): ethanol curves (Table 4), with glucose and insulin in Table S1",
+      "missing": {
+        "kind": "input",
+        "name": "alcohol_ingestion"
+      }
+    },
+    {
+      "what": "Blood ethanol concentrations (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "ethanol"
+      }
+    },
+    {
+      "what": "Triglyceride change from baseline during the OGTT (Table 2, ΔTG)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglyceride"
+      }
+    },
+    {
+      "what": "PG-AUC and IRI-AUC for the OGTT (Table 3): the time unit of the areas is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Matsuda index, insulinogenic index and disposition index for the OGTT (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "Hypoglycemia incidence after the OGTT (1 of 10, Table 3): a count, not a mean",
+      "missing": {
+        "kind": "operator",
+        "name": "incidence_count"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1045 @@
+{
+  "paper": "gbl-2022",
+  "citation": {
+    "authors": "Göbl C, Morettini M, Salvatori B et al.",
+    "title": "Temporal Patterns of Glucagon and Its Relationships with Glucose and Insulin following Ingestion of Different Classes of Macronutrients",
+    "journal": "Nutrients",
+    "year": 2022,
+    "doi": "10.3390/nu14020376",
+    "pmid": "35057557",
+    "pmcid": "PMC8780023"
+  },
+  "population": {
+    "n": 36,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 62.5,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.0,
+      "sd": 3.3,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Pooled cohort of 18 people with normal glucose tolerance (11 men, 7 women; age 62 ± 5 y, BMI 25 ± 2) and 18 untreated type 2 diabetes patients (13 men, 5 women; age 63 ± 5 y, BMI 27 ± 4). The paper gives age and BMI only per subgroup. The pooled mean is the average of the two subgroup means, and the pooled SD (age 5, BMI 3.3) was computed by me from the two subgroups' SDs. All findings use the pooled 36 (Table 1, mean ± SE, so uncertainty is entered as sem with n = 36). The NGT and type 2 diabetes subgroups are not reported separately.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "half of the cohort (18 of 36) had type 2 diabetes, untreated by glucose-lowering drugs",
+        "location": {
+          "where": "Methods 2.1 Participants",
+          "quote": "we analyzed 18 participants with normal glucose tolerance (NGT) and 18 patients with type 2 diabetes"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "mixed_meal",
+      "description": "Liquid mixed meal of 550 kcal: glucose 330 kcal = 83 g, protein 30 g, fat 110 kcal (24 mL Calogen), 400 mL total, consumed within 5 min after an overnight fast. Fat grams derived as 110 kcal / 9 = 12.2 g. Observed 300 min.",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 83.0,
+          "fat_g": 12.2,
+          "protein_g": 30.0,
+          "protein_source": "mixed",
+          "form": "liquid",
+          "fat_source": "Calogen Neutral (long-chain triglyceride emulsion)"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "meals"
+      ]
+    },
+    {
+      "name": "glucose_load",
+      "description": "Oral glucose 330 kcal = 83 g in 400 mL water, consumed within 5 min after an overnight fast. Observed 300 min.",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 83.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "protein_load",
+      "description": "Protein mixture 110 kcal = 30 g (ISO WHEY, milk and egg proteins) in 400 mL water after an overnight fast. Observed 300 min.",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 30.0,
+          "protein_source": "mixed",
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fat_load",
+      "description": "Fat emulsion 110 kcal = 24 mL (Calogen Neutral, 50% long-chain triglycerides) in water to 400 mL after an overnight fast. Fat grams derived as 110 kcal / 9 = 12.2 g. Observed 300 min.",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.0,
+          "fat_g": 12.2,
+          "protein_g": 0.0,
+          "fat_source": "Calogen Neutral (long-chain triglyceride emulsion)",
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "mm_glucagon_auc",
+      "description": "Glucagon AUC 0-300 min after the mixed meal (trapezoid over the glucagon sampling times, total area including fasting level)",
+      "marker": "glucagon",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "mixed_meal"
+      ],
+      "times": [
+        0,
+        10,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180,
+        300
+      ],
+      "value": 50.87,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.51,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, AUC values, Glucagon, Mixed Meal column",
+        "quote": "Glucagon (pmol/L·h) | 50.87 ± 3.51 | 25.34 ± 1.78 1 | 72.24 ± 4.39 2,3 | 32.78 ± 2.22 4,5,6"
+      }
+    },
+    {
+      "id": "glu_glucagon_auc",
+      "description": "Glucagon AUC 0-300 min after oral glucose (trapezoid, total area)",
+      "marker": "glucagon",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "glucose_load"
+      ],
+      "times": [
+        0,
+        10,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180,
+        300
+      ],
+      "value": 25.34,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.78,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, AUC values, Glucagon, Glucose column",
+        "quote": "Glucagon (pmol/L·h) | 50.87 ± 3.51 | 25.34 ± 1.78 1 | 72.24 ± 4.39 2,3 | 32.78 ± 2.22 4,5,6"
+      }
+    },
+    {
+      "id": "prot_glucagon_auc",
+      "description": "Glucagon AUC 0-300 min after protein ingestion (trapezoid, total area)",
+      "marker": "glucagon",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "protein_load"
+      ],
+      "times": [
+        0,
+        10,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180,
+        300
+      ],
+      "value": 72.24,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.39,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, AUC values, Glucagon, Protein column",
+        "quote": "Glucagon (pmol/L·h) | 50.87 ± 3.51 | 25.34 ± 1.78 1 | 72.24 ± 4.39 2,3 | 32.78 ± 2.22 4,5,6"
+      }
+    },
+    {
+      "id": "fat_glucagon_auc",
+      "description": "Glucagon AUC 0-300 min after fat ingestion (trapezoid, total area)",
+      "marker": "glucagon",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "fat_load"
+      ],
+      "times": [
+        0,
+        10,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180,
+        300
+      ],
+      "value": 32.78,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.22,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, AUC values, Glucagon, Fat column",
+        "quote": "Glucagon (pmol/L·h) | 50.87 ± 3.51 | 25.34 ± 1.78 1 | 72.24 ± 4.39 2,3 | 32.78 ± 2.22 4,5,6"
+      }
+    },
+    {
+      "id": "mm_glucagon_dauc",
+      "description": "Suprabasal glucagon AUC 0-300 min after the mixed meal (AUC minus fasting value, net; negative values printed so negative areas are subtracted)",
+      "marker": "glucagon",
+      "statistic": "incremental_area",
+      "protocols": [
+        "mixed_meal"
+      ],
+      "times": [
+        0,
+        10,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180,
+        300
+      ],
+      "below_baseline": "subtracted",
+      "value": 17.58,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.66,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, ΔAUC values, Glucagon, Mixed Meal column",
+        "quote": "Glucagon (pmol/L·h) | 17.58 ± 2.66 | −11.02 ± 2.77 1 | 35.54 ± 3.49 2,3 | −1.39 ± 1.38 4,5,6"
+      }
+    },
+    {
+      "id": "glu_glucagon_dauc",
+      "description": "Suprabasal glucagon AUC 0-300 min after oral glucose (net)",
+      "marker": "glucagon",
+      "statistic": "incremental_area",
+      "protocols": [
+        "glucose_load"
+      ],
+      "times": [
+        0,
+        10,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180,
+        300
+      ],
+      "below_baseline": "subtracted",
+      "value": -11.02,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.77,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, ΔAUC values, Glucagon, Glucose column",
+        "quote": "Glucagon (pmol/L·h) | 17.58 ± 2.66 | −11.02 ± 2.77 1 | 35.54 ± 3.49 2,3 | −1.39 ± 1.38 4,5,6"
+      }
+    },
+    {
+      "id": "prot_glucagon_dauc",
+      "description": "Suprabasal glucagon AUC 0-300 min after protein (net)",
+      "marker": "glucagon",
+      "statistic": "incremental_area",
+      "protocols": [
+        "protein_load"
+      ],
+      "times": [
+        0,
+        10,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180,
+        300
+      ],
+      "below_baseline": "subtracted",
+      "value": 35.54,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.49,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, ΔAUC values, Glucagon, Protein column",
+        "quote": "Glucagon (pmol/L·h) | 17.58 ± 2.66 | −11.02 ± 2.77 1 | 35.54 ± 3.49 2,3 | −1.39 ± 1.38 4,5,6"
+      }
+    },
+    {
+      "id": "fat_glucagon_dauc",
+      "description": "Suprabasal glucagon AUC 0-300 min after fat (net)",
+      "marker": "glucagon",
+      "statistic": "incremental_area",
+      "protocols": [
+        "fat_load"
+      ],
+      "times": [
+        0,
+        10,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180,
+        300
+      ],
+      "below_baseline": "subtracted",
+      "value": -1.39,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.38,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, ΔAUC values, Glucagon, Fat column",
+        "quote": "Glucagon (pmol/L·h) | 17.58 ± 2.66 | −11.02 ± 2.77 1 | 35.54 ± 3.49 2,3 | −1.39 ± 1.38 4,5,6"
+      }
+    },
+    {
+      "id": "mm_glucose_auc",
+      "description": "Glucose AUC 0-300 min after the mixed meal (trapezoid over glucose sampling times, total area)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "mixed_meal"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "value": 36.4,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.78,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, AUC values, Glucose, Mixed Meal column",
+        "quote": "Glucose (mmol/L·h) | 36.40 ± 1.78 | 38.67 ± 1.74 1 | 30.65 ± 0.91 2,3 | 31.90 ± 0.81 4,5,6"
+      }
+    },
+    {
+      "id": "glu_glucose_auc",
+      "description": "Glucose AUC 0-300 min after oral glucose (total area)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "glucose_load"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "value": 38.67,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.74,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, AUC values, Glucose, Glucose column",
+        "quote": "Glucose (mmol/L·h) | 36.40 ± 1.78 | 38.67 ± 1.74 1 | 30.65 ± 0.91 2,3 | 31.90 ± 0.81 4,5,6"
+      }
+    },
+    {
+      "id": "prot_glucose_auc",
+      "description": "Glucose AUC 0-300 min after protein (total area)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "protein_load"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "value": 30.65,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.91,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, AUC values, Glucose, Protein column",
+        "quote": "Glucose (mmol/L·h) | 36.40 ± 1.78 | 38.67 ± 1.74 1 | 30.65 ± 0.91 2,3 | 31.90 ± 0.81 4,5,6"
+      }
+    },
+    {
+      "id": "fat_glucose_auc",
+      "description": "Glucose AUC 0-300 min after fat (total area)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "fat_load"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "value": 31.9,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.81,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, AUC values, Glucose, Fat column",
+        "quote": "Glucose (mmol/L·h) | 36.40 ± 1.78 | 38.67 ± 1.74 1 | 30.65 ± 0.91 2,3 | 31.90 ± 0.81 4,5,6"
+      }
+    },
+    {
+      "id": "mm_glucose_dauc",
+      "description": "Suprabasal glucose AUC 0-300 min after the mixed meal (net)",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "mixed_meal"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "subtracted",
+      "value": 5.26,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.97,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, ΔAUC values, Glucose, Mixed Meal column",
+        "quote": "Glucose (mmol/L·h) | 5.26 ± 0.97 | 6.52 ± 1.08 | −0.27 ± 0.52 2,3 | 0.89 ± 0.51 4,5"
+      }
+    },
+    {
+      "id": "glu_glucose_dauc",
+      "description": "Suprabasal glucose AUC 0-300 min after oral glucose (net)",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "glucose_load"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "subtracted",
+      "value": 6.52,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.08,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, ΔAUC values, Glucose, Glucose column",
+        "quote": "Glucose (mmol/L·h) | 5.26 ± 0.97 | 6.52 ± 1.08 | −0.27 ± 0.52 2,3 | 0.89 ± 0.51 4,5"
+      }
+    },
+    {
+      "id": "prot_glucose_dauc",
+      "description": "Suprabasal glucose AUC 0-300 min after protein (net)",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "protein_load"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "subtracted",
+      "value": -0.27,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.52,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, ΔAUC values, Glucose, Protein column",
+        "quote": "Glucose (mmol/L·h) | 5.26 ± 0.97 | 6.52 ± 1.08 | −0.27 ± 0.52 2,3 | 0.89 ± 0.51 4,5"
+      }
+    },
+    {
+      "id": "fat_glucose_dauc",
+      "description": "Suprabasal glucose AUC 0-300 min after fat (net)",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "fat_load"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "subtracted",
+      "value": 0.89,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.51,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, ΔAUC values, Glucose, Fat column",
+        "quote": "Glucose (mmol/L·h) | 5.26 ± 0.97 | 6.52 ± 1.08 | −0.27 ± 0.52 2,3 | 0.89 ± 0.51 4,5"
+      }
+    },
+    {
+      "id": "mm_insulin_auc",
+      "description": "Insulin AUC 0-300 min after the mixed meal (trapezoid over insulin sampling times, total area)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "mixed_meal"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "value": 1362.9,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 195.7,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, AUC values, Insulin, Mixed Meal column",
+        "quote": "Insulin (pmol/L·h) | 1362.9 ± 195.7 | 839.7 ± 109.9 1 | 340.2 ± 48.1 2,3 | 142.8 ± 23.8 4,5,6"
+      }
+    },
+    {
+      "id": "glu_insulin_auc",
+      "description": "Insulin AUC 0-300 min after oral glucose (total area)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "glucose_load"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "value": 839.7,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 109.9,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, AUC values, Insulin, Glucose column",
+        "quote": "Insulin (pmol/L·h) | 1362.9 ± 195.7 | 839.7 ± 109.9 1 | 340.2 ± 48.1 2,3 | 142.8 ± 23.8 4,5,6"
+      }
+    },
+    {
+      "id": "prot_insulin_auc",
+      "description": "Insulin AUC 0-300 min after protein (total area)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "protein_load"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "value": 340.2,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 48.1,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, AUC values, Insulin, Protein column",
+        "quote": "Insulin (pmol/L·h) | 1362.9 ± 195.7 | 839.7 ± 109.9 1 | 340.2 ± 48.1 2,3 | 142.8 ± 23.8 4,5,6"
+      }
+    },
+    {
+      "id": "fat_insulin_auc",
+      "description": "Insulin AUC 0-300 min after fat (total area)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "fat_load"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "value": 142.8,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 23.8,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, AUC values, Insulin, Fat column",
+        "quote": "Insulin (pmol/L·h) | 1362.9 ± 195.7 | 839.7 ± 109.9 1 | 340.2 ± 48.1 2,3 | 142.8 ± 23.8 4,5,6"
+      }
+    },
+    {
+      "id": "mm_insulin_dauc",
+      "description": "Suprabasal insulin AUC 0-300 min after the mixed meal (net)",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "mixed_meal"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "subtracted",
+      "value": 1136.3,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 169.2,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, ΔAUC values, Insulin, Mixed Meal column",
+        "quote": "Insulin (pmol/L·h) | 1136.3 ± 169.2 | 602.5 ± 90.8 1 | 129.9 ± 31.6 2,3 | −33.8 ± 8.9 4,5,6"
+      }
+    },
+    {
+      "id": "glu_insulin_dauc",
+      "description": "Suprabasal insulin AUC 0-300 min after oral glucose (net)",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "glucose_load"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "subtracted",
+      "value": 602.5,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 90.8,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, ΔAUC values, Insulin, Glucose column",
+        "quote": "Insulin (pmol/L·h) | 1136.3 ± 169.2 | 602.5 ± 90.8 1 | 129.9 ± 31.6 2,3 | −33.8 ± 8.9 4,5,6"
+      }
+    },
+    {
+      "id": "prot_insulin_dauc",
+      "description": "Suprabasal insulin AUC 0-300 min after protein (net)",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "protein_load"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "subtracted",
+      "value": 129.9,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 31.6,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, ΔAUC values, Insulin, Protein column",
+        "quote": "Insulin (pmol/L·h) | 1136.3 ± 169.2 | 602.5 ± 90.8 1 | 129.9 ± 31.6 2,3 | −33.8 ± 8.9 4,5,6"
+      }
+    },
+    {
+      "id": "fat_insulin_dauc",
+      "description": "Suprabasal insulin AUC 0-300 min after fat (net)",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "fat_load"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "subtracted",
+      "value": -33.8,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.9,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, ΔAUC values, Insulin, Fat column",
+        "quote": "Insulin (pmol/L·h) | 1136.3 ± 169.2 | 602.5 ± 90.8 1 | 129.9 ± 31.6 2,3 | −33.8 ± 8.9 4,5,6"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucagon, glucose and insulin by test (Table 1): fasting values are minute-0 samples, so the number could not be moved by training",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "C-peptide fasting values, AUC and ΔAUC (Table 1) and model-derived insulin secretion (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Beta-cell function parameters, ISIcomp insulin sensitivity, insulin clearance (Table 2): authors' own model-derived indices",
+      "missing": {
+        "kind": "marker",
+        "name": "model_derived_beta_cell_parameters"
+      }
+    },
+    {
+      "what": "Individual-participant regressions of glucagon on glucose and insulin: counts of significant cases and R2 (Tables 3, 4, Figures 1-3)",
+      "missing": {
+        "kind": "operator",
+        "name": "count_of_significant_regressions"
+      }
+    },
+    {
+      "what": "Whole-cohort mixed-effect regression of ΔAUC glucagon on ΔAUC glucose and insulin (Results 3.5)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    },
+    {
+      "what": "Number of fluctuations in glucagon curves (Table 5, Figure 4)",
+      "missing": {
+        "kind": "operator",
+        "name": "curve_shape_fluctuation_count"
+      }
+    },
+    {
+      "what": "Numbers of tests with positive or negative ΔAUC glucagon per test (Results 3.1)",
+      "missing": {
+        "kind": "operator",
+        "name": "count_of_positive_negative_cases"
+      }
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "paper": "elovaris-2021",
+  "citation": {
+    "authors": "Elovaris RA, Bitarafan V, Agah S et al.",
+    "title": "Comparative Effects of the Branched-Chain Amino Acids, Leucine, Isoleucine and Valine, on Gastric Emptying, Plasma Glucose, C-Peptide and Glucagon in Healthy Men",
+    "journal": "Nutrients",
+    "year": 2021,
+    "doi": "10.3390/nu13051613",
+    "pmid": "34064996",
+    "pmcid": "PMC8150294"
+  },
+  "population": {
+    "n": 15,
+    "sex": "male",
+    "age_years": {
+      "mean": 27.0,
+      "sd": null,
+      "min": 20.0,
+      "max": 51.0
+    },
+    "bmi": {
+      "mean": 23.0,
+      "sd": null,
+      "min": 20.0,
+      "max": 25.0
+    },
+    "status": "healthy",
+    "description": "Fifteen healthy, normal-weight, unrestrained-eating men, crossover on four occasions. Age 27 ± 3 y (range 20-51), BMI 23 ± 0.5 kg/m2 (range 20-25). The paper does not label the ± for age and BMI, so no SD is entered."
+  },
+  "protocols": [
+    {
+      "name": "control_drink",
+      "description": "Control intragastric suspension (10 mL ORA-Plus, saline, 100 mL, no amino acid) at t=-31 min, then 350 mL Resource Plus drink (74 g carbohydrate, 18 g protein, 15 g fat) at t=-1 min. Arm minute 0 is t=-31 min; the drink is at arm minute 30; sampling to t=120 min (arm minute 151).",
+      "duration_min": 152,
+      "start_hour": 8.5,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 74.0,
+          "fat_g": 15.0,
+          "protein_g": 18.0,
+          "form": "liquid",
+          "food": "Resource Plus mixed-nutrient drink"
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "leucine_drink",
+      "description": "10 g leucine suspension intragastrically at t=-31 min (arm minute 1, entered as 10 g protein), then the same 350 mL Resource Plus drink at t=-1 min (arm minute 30).",
+      "duration_min": 152,
+      "start_hour": 8.5,
+      "meals": [
+        {
+          "t_min": 1,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 10.0,
+          "protein_source": "other",
+          "form": "liquid",
+          "food": "10 g leucine suspension"
+        },
+        {
+          "t_min": 30,
+          "carbs_g": 74.0,
+          "fat_g": 15.0,
+          "protein_g": 18.0,
+          "form": "liquid",
+          "food": "Resource Plus mixed-nutrient drink"
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "isoleucine_drink",
+      "description": "10 g isoleucine suspension intragastrically at t=-31 min (arm minute 1, entered as 10 g protein), then the same 350 mL Resource Plus drink at t=-1 min (arm minute 30).",
+      "duration_min": 152,
+      "start_hour": 8.5,
+      "meals": [
+        {
+          "t_min": 1,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 10.0,
+          "protein_source": "other",
+          "form": "liquid",
+          "food": "10 g isoleucine suspension"
+        },
+        {
+          "t_min": 30,
+          "carbs_g": 74.0,
+          "fat_g": 15.0,
+          "protein_g": 18.0,
+          "form": "liquid",
+          "food": "Resource Plus mixed-nutrient drink"
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "valine_drink",
+      "description": "10 g valine suspension intragastrically at t=-31 min (arm minute 1, entered as 10 g protein), then the same 350 mL Resource Plus drink at t=-1 min (arm minute 30).",
+      "duration_min": 152,
+      "start_hour": 8.5,
+      "meals": [
+        {
+          "t_min": 1,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 10.0,
+          "protein_source": "other",
+          "form": "liquid",
+          "food": "10 g valine suspension"
+        },
+        {
+          "t_min": 30,
+          "carbs_g": 74.0,
+          "fat_g": 15.0,
+          "protein_g": 18.0,
+          "form": "liquid",
+          "food": "Resource Plus mixed-nutrient drink"
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "peak_glucose_control",
+      "description": "Peak plasma glucose after the drink, control arm (arm minutes 30 to the end)",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "control_drink"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 152
+      },
+      "value": 7.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 15
+      },
+      "location": {
+        "where": "Results 3.1, peak plasma glucose",
+        "quote": "control: 7.0 ± 0.2 mmol/L, leucine: 6.3 ± 0.2 mmol/L, isoleucine: 6.0 ± 0.1 mmol/L, valine: 6.8 ± 0.2 mmol/L"
+      }
+    },
+    {
+      "id": "peak_glucose_leucine",
+      "description": "Peak plasma glucose after the drink, leucine arm",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "leucine_drink"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 152
+      },
+      "value": 6.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 15
+      },
+      "location": {
+        "where": "Results 3.1, peak plasma glucose",
+        "quote": "control: 7.0 ± 0.2 mmol/L, leucine: 6.3 ± 0.2 mmol/L, isoleucine: 6.0 ± 0.1 mmol/L, valine: 6.8 ± 0.2 mmol/L"
+      }
+    },
+    {
+      "id": "peak_glucose_isoleucine",
+      "description": "Peak plasma glucose after the drink, isoleucine arm",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "isoleucine_drink"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 152
+      },
+      "value": 6.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 15
+      },
+      "location": {
+        "where": "Results 3.1, peak plasma glucose",
+        "quote": "control: 7.0 ± 0.2 mmol/L, leucine: 6.3 ± 0.2 mmol/L, isoleucine: 6.0 ± 0.1 mmol/L, valine: 6.8 ± 0.2 mmol/L"
+      }
+    },
+    {
+      "id": "peak_glucose_valine",
+      "description": "Peak plasma glucose after the drink, valine arm",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "valine_drink"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 152
+      },
+      "value": 6.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 15
+      },
+      "location": {
+        "where": "Results 3.1, peak plasma glucose",
+        "quote": "control: 7.0 ± 0.2 mmol/L, leucine: 6.3 ± 0.2 mmol/L, isoleucine: 6.0 ± 0.1 mmol/L, valine: 6.8 ± 0.2 mmol/L"
+      }
+    },
+    {
+      "id": "glucose_auc_post_control",
+      "description": "Total trapezoid glucose AUC, t=15-120 min after the drink, control. Samples at t=15, 30, 45, 60, 90, 120 (arm minutes 46, 61, 76, 91, 121, 151), taken from the sampling schedule in Methods.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_drink"
+      ],
+      "times": [
+        46,
+        61,
+        76,
+        91,
+        121,
+        151
+      ],
+      "value": 678.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 14.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, Plasma glucose, AUC15–120 min, Control column",
+        "quote": "AUC15–120 min, mmol/L × min | 678 ± 14"
+      }
+    },
+    {
+      "id": "glucose_auc_post_leucine",
+      "description": "Total trapezoid glucose AUC, t=15-120 min after the drink, leucine arm",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "leucine_drink"
+      ],
+      "times": [
+        46,
+        61,
+        76,
+        91,
+        121,
+        151
+      ],
+      "value": 654.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 20.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, Plasma glucose, AUC15–120 min, Leucine column",
+        "quote": "AUC15–120 min, mmol/L × min | 678 ± 14 | 654 ± 20"
+      }
+    },
+    {
+      "id": "glucose_auc_post_isoleucine",
+      "description": "Total trapezoid glucose AUC, t=15-120 min after the drink, isoleucine arm",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "isoleucine_drink"
+      ],
+      "times": [
+        46,
+        61,
+        76,
+        91,
+        121,
+        151
+      ],
+      "value": 616.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 17.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, Plasma glucose, AUC15–120 min, Isoleucine column",
+        "quote": "AUC15–120 min, mmol/L × min | 678 ± 14 | 654 ± 20 | 616 ± 17*"
+      }
+    },
+    {
+      "id": "glucose_auc_post_valine",
+      "description": "Total trapezoid glucose AUC, t=15-120 min after the drink, valine arm",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "valine_drink"
+      ],
+      "times": [
+        46,
+        61,
+        76,
+        91,
+        121,
+        151
+      ],
+      "value": 687.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 24.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, Plasma glucose, AUC15–120 min, Valine column",
+        "quote": "AUC15–120 min, mmol/L × min | 678 ± 14 | 654 ± 20 | 616 ± 17* | 687 ± 24 #"
+      }
+    },
+    {
+      "id": "glucose_auc_pre_control",
+      "description": "Total trapezoid glucose AUC over the 30 min between the intragastric treatment and the drink, control. Samples at t=-31, -20, -10, -1 (arm minutes 0, 11, 21, 30).",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "control_drink"
+      ],
+      "times": [
+        0,
+        11,
+        21,
+        30
+      ],
+      "value": 137.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, Plasma glucose, AUC−31–−1 min, Control column",
+        "quote": "AUC−31–−1 min, mmol/L × min | 137 ± 3"
+      }
+    },
+    {
+      "id": "glucose_auc_pre_leucine",
+      "description": "Total trapezoid glucose AUC, t=-31 to -1 min, leucine arm",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "leucine_drink"
+      ],
+      "times": [
+        0,
+        11,
+        21,
+        30
+      ],
+      "value": 135.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, Plasma glucose, AUC−31–−1 min, Leucine column",
+        "quote": "AUC−31–−1 min, mmol/L × min | 137 ± 3 | 135 ± 1"
+      }
+    },
+    {
+      "id": "glucose_auc_pre_isoleucine",
+      "description": "Total trapezoid glucose AUC, t=-31 to -1 min, isoleucine arm",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "isoleucine_drink"
+      ],
+      "times": [
+        0,
+        11,
+        21,
+        30
+      ],
+      "value": 139.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, Plasma glucose, AUC−31–−1 min, Isoleucine column",
+        "quote": "AUC−31–−1 min, mmol/L × min | 137 ± 3 | 135 ± 1 | 139 ± 2"
+      }
+    },
+    {
+      "id": "glucose_auc_pre_valine",
+      "description": "Total trapezoid glucose AUC, t=-31 to -1 min, valine arm",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "valine_drink"
+      ],
+      "times": [
+        0,
+        11,
+        21,
+        30
+      ],
+      "value": 143.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, Plasma glucose, AUC−31–−1 min, Valine column",
+        "quote": "AUC−31–−1 min, mmol/L × min | 137 ± 3 | 135 ± 1 | 139 ± 2 | 143 ± 2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma C-peptide AUCs (-31 to -1, -1 to 30, 15 to 120 min) and curves by treatment (Table 1, Figure 2B)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Plasma glucagon AUCs (Table 1; the control value of 0 ± 87 suggests baseline-subtracted areas) and curves (Figure 2C)",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Gastric emptying by 13C-acetate breath test, AUC0-30 and AUC0-120 (Table 1, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "gastric_emptying_13c_breath"
+      }
+    },
+    {
+      "what": "Plasma glucose curves by treatment over time (Figure 2A), not read off the plot",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Within-subject correlations of glucose at t=30 min with early C-peptide, glucagon and gastric emptying (Results 3.6)",
+      "missing": {
+        "kind": "operator",
+        "name": "within_subject_correlation"
+      }
+    },
+    {
+      "what": "Nausea and bloating VAS ratings (data not shown)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

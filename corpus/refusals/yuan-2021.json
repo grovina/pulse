@@ -1,0 +1,33 @@
+{
+  "paper": "yuan-2021",
+  "citation": {
+    "authors": "Yuan T, Song S, Zhao T et al.",
+    "title": "Patterns of Insulin Secretion During First-Phase Insulin Secretion in Normal Chinese Adults",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2021,
+    "doi": "10.3389/fendo.2021.738427",
+    "pmid": "34867781",
+    "pmcid": "PMC8635794"
+  },
+  "reported": [
+    {
+      "what": "Mean glucose, insulin and C-peptide curves at 0, 3, 5, 7 and 10 min of a 25 g IV glucose test, for the three groups G1, G2 and G3 (Figure 1A-C). The curves are shown only in a plot, and the paper prints no SD or SEM for them.",
+      "location": {
+        "where": "Methods, Measurements (sampling schedule for Figure 1A-C)",
+        "quote": "Glucose solution (25 g; 50 ml of 50% glucose) was injected intravenously within 1 min, and blood samples were obtained from the opposite arm before (0 min) and at 3, 5, 7, and 10 min after glucose infusion for plasma glucose, insulin, and C-peptide determinations."
+      }
+    },
+    {
+      "what": "AUCGlu is the only mean ± SD in Table 2. Its unit is not printed, so it cannot be entered. The other IVGTT indices (AUCIns, AUCC-p, the Ins/Glu ratios) are medians with an interquartile range.",
+      "location": {
+        "where": "Table 2, row AUCGlu",
+        "quote": "AUCGlu | 137.07 ± 24.97"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The IVGTT curves are shown only in a figure without printed SD or SEM, and the one mean ± SD in the tables (AUCGlu) has no printed unit, so no finding can be written with a stated uncertainty."
+}

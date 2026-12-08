@@ -1,0 +1,176 @@
+{
+  "paper": "cremonini-2022",
+  "citation": {
+    "authors": "Cremonini E, Daveri E, Iglesias DE et al.",
+    "title": "A randomized placebo-controlled cross-over study on the effects of anthocyanins on inflammatory and metabolic responses to a high-fat meal in healthy subjects",
+    "journal": "Redox Biology",
+    "year": 2022,
+    "doi": "10.1016/j.redox.2022.102273",
+    "pmid": "35255426",
+    "pmcid": "PMC8902616"
+  },
+  "population": {
+    "n": 25,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 24.5,
+      "sd": 4.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.6,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty-five healthy volunteers aged 19-35 y with BMI 21-29.9 kg/m2 (14 female, 11 male). Table 2 prints age 24.5 ± 0.9 and BMI 23.6 ± 0.4 as mean ± SE; SDs were computed as SE x sqrt(25)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasted baseline of the participants (Table 2) after a 12 h fast, before the high-fat meal",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Baseline fasting plasma glucose of the participants (Table 2, mean ± SE, n = 25)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 80.3,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.9,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row 'Glucose (mg/dL)'",
+        "quote": "Glucose (mg/dL) | 80.3 ± 1.9"
+      }
+    },
+    {
+      "id": "baseline_sbp",
+      "description": "Baseline systolic blood pressure (Table 2, mean ± SE, n = 25)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 115.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row 'Systolic'",
+        "quote": "Systolic 115 ± 2"
+      }
+    },
+    {
+      "id": "baseline_dbp",
+      "description": "Baseline diastolic blood pressure (Table 2, mean ± SE, n = 25)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 73.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row 'Diastolic'",
+        "quote": "Diastolic 73 ± 1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Placebo-arm glucose and insulin incremental AUCs after the high-fat meal (Results; Fig. 3A, 3B): printed as 'AUC/5 h' in mg/dL and mU/L with no stated time unit or below-baseline rule, and the text also calls the glucose value an average concentration",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "CDRE arm (320.4 mg anthocyanins in 4 g powder) glucose and insulin incremental AUCs, and CDRE vs placebo differences (Fig. 3A, 3B; Results)",
+      "missing": {
+        "kind": "input",
+        "name": "anthocyanin_extract"
+      }
+    },
+    {
+      "what": "Plasma LPS and LPS-binding protein incremental AUCs (Fig. 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "lps_endotoxin"
+      }
+    },
+    {
+      "what": "Triglyceride, total, HDL and LDL cholesterol baselines and incremental AUCs (Table 2, Fig. 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "GIP and GLP-1 incremental AUCs (Fig. 3C, 3D), including units of uM and ug/mL that are not convertible",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Time courses of glucose, insulin, FFA and other hormones at 0, 0.5, 1, 2, 3, 5 h: only incremental AUC bars are plotted, not per-time values",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Baseline insulin printed as 0.27 mU/dL (Table 2), a unit that converts to an implausible level",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "PBMC mRNA and phosphoprotein signalling (Figs. 5 and 6), serum anthocyanin metabolites (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "pbmc_inflammatory_signalling"
+      }
+    }
+  ]
+}

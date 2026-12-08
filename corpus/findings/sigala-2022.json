@@ -1,0 +1,162 @@
+{
+  "paper": "sigala-2022",
+  "citation": {
+    "authors": "Sigala DM, Hieronimus B, Medici V et al.",
+    "title": "The Dose-Response Effects of Consuming High Fructose Corn Syrup-Sweetened Beverages on Hepatic Lipid Content and Insulin Sensitivity in Young Adults",
+    "journal": "Nutrients",
+    "year": 2022,
+    "doi": "10.3390/nu14081648",
+    "pmid": "35458210",
+    "pmcid": "PMC9030734"
+  },
+  "population": {
+    "n": 23,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 25.4,
+      "sd": 6.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.8,
+      "sd": 3.3,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Aspartame (0% HFCS) group at baseline, 11 men and 12 women. Age and BMI are mean ± SD from Table 1. Inclusion was aged 18-40 y, BMI 18-35 kg/m2, and fasting glucose of 125 mg/dL or less; glucose tolerance was not screened by a test, so status is unselected."
+  },
+  "protocols": [
+    {
+      "name": "baseline_ogtt",
+      "description": "Baseline 3-h 75 g OGTT after a 14-h overnight fast, fasting sample at 08:00, samples at 0, 30, 60, 90, 120 and 180 min (inpatient, standardized low-sugar diet)",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 14,
+      "assumed": [
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "aspartame_baseline_ogtt_glucose_auc",
+      "description": "Total (not incremental) trapezoidal glucose AUC over the 3-h OGTT at baseline, aspartame group, samples 0, 30, 60, 90, 120, 180 min",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 20.9,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, OGTT Glucose AUC (mmol/L × 3 h), Baseline row, Aspartame column",
+        "quote": "Baseline | 20.9 ± 0.7 | 19.2 ± 0.8 | 19.1 ± 1.0 | 21.1 ± 0.7"
+      }
+    },
+    {
+      "id": "aspartame_baseline_ogtt_insulin_auc",
+      "description": "Total trapezoidal insulin AUC over the 3-h OGTT at baseline, aspartame group, samples 0, 30, 60, 90, 120, 180 min",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 1392.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 184.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, OGTT Insulin AUC (pmol/L × 3 h), Baseline row, Aspartame column",
+        "quote": "Baseline | 1392 ± 184 | 1033 ± 65 | 1292 ± 162 | 1335 ± 106"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Baseline OGTT glucose and insulin AUCs of the 10%, 17.5% and 25% HFCS groups (Table 2). They are the same kind of people as the aspartame group and are not entered to avoid counting near-duplicate baselines.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Post-intervention OGTT AUCs and percent changes by HFCS dose after 2 weeks of HFCS-sweetened beverages (Table 2, Figures 3-4). The 12-day outpatient ad libitum diet with sweetened beverages cannot be entered as an input.",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_dietary_intervention"
+      }
+    },
+    {
+      "what": "Hepatic lipid content by MRI-PDFF (Table 2, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hepatic_lipid_content"
+      }
+    },
+    {
+      "what": "Matsuda ISI and Predicted M ISI indices (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "24-h post-meal lactate, glucose and insulin amplitudes (Table 2, Figures 7-8). The statistic is the mean of the post-meal peak minus the pre-meal nadir, and the 24-h meal timing is not fully specified.",
+      "missing": {
+        "kind": "operator",
+        "name": "post_meal_amplitude"
+      }
+    },
+    {
+      "what": "OGTT glucose and insulin time courses (Figures 5-6)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Mediation analysis, correlation and attenuation statistics (Tables 3-4) for changes after intervention",
+      "missing": {
+        "kind": "operator",
+        "name": "mediation_attenuation"
+      }
+    }
+  ]
+}

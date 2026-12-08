@@ -1,0 +1,33 @@
+{
+  "paper": "tait-2022",
+  "citation": {
+    "authors": "Tait JL, Drain JR, Corrigan SL et al.",
+    "title": "Impact of military training stress on hormone response and recovery",
+    "journal": "PLoS ONE",
+    "year": 2022,
+    "doi": "10.1371/journal.pone.0265121",
+    "pmid": "35271678",
+    "pmcid": "PMC8912193"
+  },
+  "reported": [
+    {
+      "what": "Salivary testosterone at waking, 30 min post-waking and bedtime on days 1, 5, 9, 13 and 15 of a military training exercise. Waking concentration on day 9 was 28% lower than on day 1 and 38% lower than on day 5. The values are given only in Fig 2, in pg/mL. The model has no salivary testosterone series.",
+      "location": {
+        "where": "Results, Testosterone",
+        "quote": "There was a within-group difference in waking testosterone concentration (p<0.001) (Fig 2); day 9 concentration was lower than days 1 (28%; p = 0.003), 5 (38%; p<0.001), 13 (28%; p = 0.006), and 15 (35%; p<0.001)."
+      }
+    },
+    {
+      "what": "Salivary cortisol at waking, 30 min post-waking and bedtime across the 16-day study. Fig 2 shows waking values of about 4–6.5 ng/mL, which are about 0.4–0.65 ug/dL. That is below the model's plausible serum range for cortisol (1 to 40 ug/dL), so the values cannot be entered. The text reports the mean CAR as 51.6 ± 14.2% (SEM).",
+      "location": {
+        "where": "Results, Cortisol",
+        "quote": "with an average CAR of 51.6 ± 14.2% across the training period (mean ± SEM)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "salivary_testosterone"
+  },
+  "detail": "The main results are salivary testosterone and the testosterone/cortisol ratio over days of field training with sleep deprivation. The model has no testosterone series, salivary cortisol (ng/mL) is far below its serum cortisol range, and the field-stress exposure is not an expressible input."
+}

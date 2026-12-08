@@ -1,0 +1,295 @@
+{
+  "paper": "ueoka-2022",
+  "citation": {
+    "authors": "Ueoka H, Fukuba Y, Yamaoka Endo M et al.",
+    "title": "Effects of soy protein isolate and soy peptide preload on gastric emptying rate and postprandial glycemic control in healthy humans",
+    "journal": "Journal of Physiological Anthropology",
+    "year": 2022,
+    "doi": "10.1186/s40101-022-00299-9",
+    "pmid": "35761316",
+    "pmcid": "PMC9235268"
+  },
+  "population": {
+    "n": 9,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Nine healthy young Japanese subjects (seven females, two males; age 22 ± 3 years; height 162 ± 5 cm; weight 56 ± 6 kg, mean ± SD). Normotensive, non-smoking, no medication, no history of autonomic dysfunction or cardiovascular disease. Females were studied in the late follicular phase. BMI is not printed."
+  },
+  "protocols": [
+    {
+      "name": "spi_preload_ogtt",
+      "description": "Experiment 2: baseline sample at minute 0, then a 200 mL drink with 20 g soy protein isolate powder (entered as 20 g protein; the powder's protein content is not printed). 75 g OGTT 30 min later (minute 30). Samples at baseline, -5 (minute 25), and 15, 30, 45, 60, 90, 120 min of the OGTT (minutes 45, 60, 75, 90, 120, 150).",
+      "duration_min": 151,
+      "start_hour": 8.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 20.0,
+          "protein_source": "plant",
+          "form": "liquid",
+          "food": "soy protein isolate drink"
+        },
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "glucose drink (Trelan-G)"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "meals"
+      ]
+    },
+    {
+      "name": "pep_preload_ogtt",
+      "description": "Experiment 2: the same design with 20 g soy peptide powder (entered as 20 g protein; protein content of the powder not printed) as the preload, then the 75 g OGTT 30 min later.",
+      "duration_min": 151,
+      "start_hour": 8.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 20.0,
+          "protein_source": "plant",
+          "form": "liquid",
+          "food": "soy peptide drink"
+        },
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "glucose drink (Trelan-G)"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "spi_ogtt_glucose_curve",
+      "description": "Experiment 2: blood glucose after the SPI preload and OGTT, read from Fig. 2A (open circles), mean ± SE; values read off the plot, with SE read from error bars (about ±1-2 mg/dL reading error). Times are minutes from baseline/preload.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "spi_preload_ogtt"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 85.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 25,
+          "value": 85.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 125.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 134.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 118.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 109.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 110.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 92.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 9
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A (read from the plot)",
+        "quote": "Time courses of blood glucose responses (A), plasma insulin responses (B), and the gastric emptying rate (C) in experiment 2."
+      }
+    },
+    {
+      "id": "pep_ogtt_glucose_curve",
+      "description": "Experiment 2: blood glucose after the PEP preload and OGTT, read from Fig. 2A (filled diamonds), mean ± SE; values read off the plot, with SE read from error bars (about ±1-2 mg/dL reading error).",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "pep_preload_ogtt"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 79.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 25,
+          "value": 85.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 106.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 126.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 122.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 118.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 110.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 101.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 9
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A (read from the plot)",
+        "quote": "Time courses of blood glucose responses (A), plasma insulin responses (B), and the gastric emptying rate (C) in experiment 2."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma insulin time courses, experiment 2 (Fig. 2B): the axis unit is printed as mU/mL, which read as printed is implausible (about 1000-fold too high) and is not in the unit table; it was not re-labelled as uU/mL",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Tmax-calc of the 13C-sodium acetate breath test (gastric emptying), experiments 1 and 2 (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "gastric_emptying_tmax"
+      }
+    },
+    {
+      "what": "Experiment 1 (preload drink alone) glucose and insulin time courses (Fig. 1A, 1B)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Peak and iAUC of glucose and insulin in experiment 2: stated only as not significantly different, with no values printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

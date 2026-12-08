@@ -1,0 +1,316 @@
+{
+  "paper": "gordon-2022",
+  "citation": {
+    "authors": "Gordon RA, Zumbro EL, Castleberry TJ et al.",
+    "title": "Whey protein improves glycemia during an oral glucose tolerance test compared to vigorous-intensity aerobic exercise in young adult men",
+    "journal": "BMC Sports Science, Medicine and Rehabilitation",
+    "year": 2022,
+    "doi": "10.1186/s13102-022-00540-z",
+    "pmid": "35907903",
+    "pmcid": "PMC9338680"
+  },
+  "population": {
+    "n": 11,
+    "sex": "male",
+    "age_years": {
+      "mean": 24.3,
+      "sd": 5.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.0,
+      "sd": 5.6,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 38.3,
+      "sd": 6.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Eleven apparently healthy, sedentary men who completed the study. Age, BMI and VO2max are mean ± SE in Table 1 (24.3 ± 1.6 y, 26.0 ± 1.7, 38.3 ± 1.8 mL/kg/min); SDs were computed as SE x sqrt(11). VO2max is from the Bruce treadmill test. Screening was a fasting glucose below 100 mg/dL, with no OGTT, so status is unselected. Enrolment age was 18 to 44 y."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting blood sample on the morning of the water-preload (R) trial, drawn before any beverage after a 10-12 h fast.",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 11,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "water_preload_ogtt",
+      "description": "R trial: 250 mL water at minute 0, then 75 g glucose OGTT at minute 30. OGTT samples at 0, 15, 30, 60, 90 and 120 min are arm minutes 30, 45, 60, 90, 120 and 150. Fasted 10-12 h; arrival 06:00-08:00.",
+      "duration_min": 151,
+      "start_hour": 7.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose tolerance test beverage"
+        }
+      ],
+      "prefast_hours": 11,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "whey_preload_ogtt",
+      "description": "W trial: 50 g whey protein isolate in 250 mL water at minute 0 (consumed within 5 min), then 75 g glucose OGTT at minute 30. Same timeline as the water-preload arm.",
+      "duration_min": 151,
+      "start_hour": 7.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 50.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein isolate in water"
+        },
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose tolerance test beverage"
+        }
+      ],
+      "prefast_hours": 11,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_r",
+      "description": "Fasting plasma glucose before the R trial (Table 3), mean ± SE. The arm is a short fasted run-in.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.97,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose (mmol/L)', column R",
+        "quote": "Glucose (mmol/L) | 4.97 ± 0.1"
+      }
+    },
+    {
+      "id": "preload_insulin_water",
+      "description": "Plasma insulin over the 30-min preload period (timepoints -30 to 0) after the water preload, mean ± SE. The paper does not say whether this is a mean of the samples. Luminex assay, in pg/mL.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "water_preload_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 891.6,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 165.2,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Insulin and C-peptide",
+        "quote": "R (891.6 ± 165.2 pg/mL"
+      }
+    },
+    {
+      "id": "preload_insulin_whey",
+      "description": "Plasma insulin over the 30-min preload period (timepoints -30 to 0) after 50 g whey protein, mean ± SE. The paper does not say whether this is a mean of the samples. Luminex assay, in pg/mL.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "whey_preload_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1742.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 238.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Insulin and C-peptide",
+        "quote": "W (1742.0 ± 238.0 pg/mL)"
+      }
+    },
+    {
+      "id": "preload_glucagon_water",
+      "description": "Plasma glucagon over the 30-min preload period (timepoints -30 to 0) after the water preload, mean ± SE. The paper does not say whether this is a mean of the samples.",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "water_preload_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 67.7,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10.3,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Incretins and glucagon",
+        "quote": "R (67.7 ± 10.3; p < 0.01)"
+      }
+    },
+    {
+      "id": "preload_glucagon_whey",
+      "description": "Plasma glucagon over the 30-min preload period (timepoints -30 to 0) after 50 g whey protein, mean ± SE. The paper does not say whether this is a mean of the samples.",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "whey_preload_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 140.9,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 11.6,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Incretins and glucagon",
+        "quote": "W (140.9 ± 11.6 pg/mL)"
+      }
+    },
+    {
+      "id": "preload_gip_water",
+      "description": "Plasma GIP over the 30-min preload period (timepoints -30 to 0) after the water preload, mean ± SE. The paper does not say whether the Luminex assay reads total or active GIP, or whether the value is a mean of the samples.",
+      "marker": "gip",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "water_preload_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 60.9,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.1,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Incretins and glucagon",
+        "quote": "R (60.9 ± 8.1 pg/mL"
+      }
+    },
+    {
+      "id": "preload_gip_whey",
+      "description": "Plasma GIP over the 30-min preload period (timepoints -30 to 0) after 50 g whey protein, mean ± SE. The paper does not say whether the Luminex assay reads total or active GIP, or whether the value is a mean of the samples.",
+      "marker": "gip",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "whey_preload_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 169.5,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 19.5,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Incretins and glucagon",
+        "quote": "W (169.5 ± 19.5 pg/mL)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose iAUC for R, EX, W and EXW (abstract and Results, e.g. 122.7 ± 29.8 and -32.9 ± 22.3 'mmol/L'). The time unit of the area is not printed, and the treatment of values below baseline is not stated.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "EX and EXW trials: 60 min walking at 70% VO2max the evening before the OGTT (12-14 h earlier). Their exact timing and the evening meal are not printed, so the bout cannot be placed in the protocol.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Glucose, insulin, glucagon, GIP and GLP-1 curves through the OGTT (Figs 3A, 4A, 6A, 6C, 7A) and their iAUCs (Figs 3B, 4B, 6B, 6D, 7B). Values are printed only in plots.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "C-peptide fasting values, preload values and iAUC (Table 3, Fig 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "GLP-1 absolute levels in pg/mL, fasting (Table 3) and over the preload period; no change from baseline is printed.",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Fasting insulin, GIP and glucagon in Table 3 for the four trials. The same people and fasting state as the R arm, entered only for glucose.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

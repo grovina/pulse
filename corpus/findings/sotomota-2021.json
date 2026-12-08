@@ -1,0 +1,100 @@
+{
+  "paper": "sotomota-2021",
+  "citation": {
+    "authors": "Soto-Mota A, Norwitz NG, Evans RD, Clarke K",
+    "title": "Exogenous d-β-hydroxybutyrate lowers blood glucose in part by decreasing the availability of L-alanine for gluconeogenesis",
+    "journal": "Endocrinology, Diabetes & Metabolism",
+    "year": 2021,
+    "doi": "10.1002/edm2.300",
+    "pmid": "34787952",
+    "pmcid": "PMC8754249"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 40.0,
+      "sd": 16.0,
+      "min": 19.0,
+      "max": 70.0
+    },
+    "bmi": {
+      "mean": 23.2,
+      "sd": 2.4,
+      "min": 19.0,
+      "max": 27.0
+    },
+    "status": "healthy",
+    "description": "Ten healthy volunteers (5 men, 5 women) of normal weight. Age and BMI are mean (SD) with ranges from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "fasted_24h",
+      "description": "Baseline blood sample after a 24 h fast, before the ketone ester drink (the drink is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 24,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_24h",
+      "description": "Baseline blood glucose after a 24 h fast, before the ketone ester drink (the quote reads this as the pre-drink value)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_24h"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.97,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.39,
+        "n": 10
+      },
+      "location": {
+        "where": "Abstract",
+        "quote": "lowered glucose from 4.97 ± SD 0.39 to 3.77 ± SD 0.40 mmol/L"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose, βHB, L-alanine, L-glutamine, FFA, lactate and C-peptide after the 25 g ketone ester drink, with and without 2 g L-alanine (Results, Figures 1-3)",
+      "missing": {
+        "kind": "input",
+        "name": "ketone_ester_ingestion"
+      }
+    },
+    {
+      "what": "Percent change of glucose, alanine and glutamine over time, as plotted (Figures 1-3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "L-alanine and L-glutamine concentrations",
+      "missing": {
+        "kind": "marker",
+        "name": "alanine"
+      }
+    },
+    {
+      "what": "Correlation of ketone dose with peak βHB and with glucose change (R2 values)",
+      "missing": {
+        "kind": "input",
+        "name": "ketone_ester_ingestion"
+      }
+    }
+  ]
+}

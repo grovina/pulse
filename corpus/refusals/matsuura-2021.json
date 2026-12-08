@@ -1,0 +1,33 @@
+{
+  "paper": "matsuura-2021",
+  "citation": {
+    "authors": "Matsuura N, Motoshima H, Uchida K et al.",
+    "title": "Effects of Lactococcus lactis subsp. cremoris YRC3780 daily intake on the HPA axis response to acute psychological stress in healthy Japanese men",
+    "journal": "European Journal of Clinical Nutrition",
+    "year": 2021,
+    "doi": "10.1038/s41430-021-00978-3",
+    "pmid": "34349248",
+    "pmcid": "PMC8993685"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol 40 min after the Trier Social Stress Test in cortisol responders (placebo n = 7, YRC3780 n = 8), mean ± SD in nmol/L. The responder subgroup is defined by the cortisol rise itself. Fig 3A plots this as an increase over the -10 min sample.",
+      "location": {
+        "where": "Results, HPA axis and sympathetic nervous system response to the TSST",
+        "quote": "significantly lower in the YRC3780 group (4.2 ± 4.4 nmol/L) (mean ± SD) than in the placebo group (7.6 ± 4.7 nmol/L)"
+      }
+    },
+    {
+      "what": "Diurnal salivary cortisol profiles at baseline and weeks 2 to 8 by group, mean ± SEM. They are printed only in the figure.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Data are expressed as the mean ± SEM (placebo, n = 13; YRC3780, n = 14)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychological_stress"
+  },
+  "detail": "The only physiological outcomes are cortisol responses to the Trier Social Stress Test after 8 weeks of capsule intake, and the protocol has no psychosocial stressor input (the capsule is a second unmodelled input); the diurnal cortisol profiles are figure-only."
+}

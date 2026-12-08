@@ -1,0 +1,33 @@
+{
+  "paper": "meyhfer-2022",
+  "citation": {
+    "authors": "Meyhöfer S, Dembinski K, Schultes B et al.",
+    "title": "Sleep deprivation prevents counterregulatory adaptation to recurrent hypoglycaemia",
+    "journal": "Diabetologia",
+    "year": 2022,
+    "doi": "10.1007/s00125-022-05702-9",
+    "pmid": "35445819",
+    "pmcid": "PMC9174142"
+  },
+  "reported": [
+    {
+      "what": "Adrenaline, GH and glucagon responses (difference from baseline) during stepwise hypoglycaemic clamps 1 and 3, after sleep versus sleep deprivation. The values are only in Figs 2 and 3. The clamp was run at a fixed insulin infusion rate and the paper prints no plasma insulin level.",
+      "location": {
+        "where": "Methods, Study procedure",
+        "quote": "human insulin (Insuman Rapid, 40 U/ml, Sanofi-Aventis, Germany) was continuously infused into the participant"
+      }
+    },
+    {
+      "what": "ACTH, cortisol, noradrenaline and symptom-score responses at the 2.5 mmol/l plateau (Fig. 4). The text prints only p values, not the means or SEMs.",
+      "location": {
+        "where": "Results, Counterregulatory hormones",
+        "quote": "Cortisol concentrations showed a reduction in clamp 3 in both conditions"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "insulin_infusion_rate"
+  },
+  "detail": "The hypoglycaemic clamps are specified only by an insulin infusion rate (1.5 mU/kg/min) with no measured plasma insulin, so insulin_clamp cannot be set. The hormone results are also given only as p values in the text and as plots in the figures."
+}
