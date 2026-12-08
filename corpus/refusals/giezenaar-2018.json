@@ -1,0 +1,26 @@
+{
+  "paper": "giezenaar-2018",
+  "citation": {
+    "authors": "Giezenaar C, Luscombe-Marsh ND, Hutchison AT et al.",
+    "title": "Dose-Dependent Effects of Randomized Intraduodenal Whey-Protein Loads on Glucose, Gut Hormone, and Amino Acid Concentrations in Healthy Older and Younger Men",
+    "journal": "Nutrients",
+    "year": 2018,
+    "doi": "10.3390/nu10010078",
+    "pmid": "29329233",
+    "pmcid": "PMC5793306"
+  },
+  "reported": [
+    {
+      "what": "Plasma insulin, glucagon, ghrelin, GIP, GLP-1, PYY and amino acid concentrations at 0, 15, 30, 45 and 60 min of intraduodenal whey-protein infusions (30, 90, 180 kcal) and saline control, in 10 younger and 10 older men (Table 1, Figures 2 to 4)",
+      "location": {
+        "where": "Methods 2.2 Protocol",
+        "quote": "The infusions were administered at a rate of 4 mL/min (240 mL over 60 min)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "intraduodenal_protein_infusion"
+  },
+  "detail": "Every reported response is to hydrolysed whey protein infused directly into the duodenum over 60 min, bypassing gastric emptying, and the protocol inputs have no intraduodenal infusion; a meal at t=0 would be a different intervention."
+}

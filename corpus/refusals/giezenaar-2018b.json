@@ -1,0 +1,33 @@
+{
+  "paper": "giezenaar-2018b",
+  "citation": {
+    "authors": "Giezenaar C, van der Burgh Y, Lange K et al.",
+    "title": "Effects of Substitution, and Adding of Carbohydrate and Fat to Whey-Protein on Energy Intake, Appetite, Gastric Emptying, Glucose, Insulin, Ghrelin, CCK and GLP-1 in Healthy Older Men—A Randomized Controlled Trial",
+    "journal": "Nutrients",
+    "year": 2018,
+    "doi": "10.3390/nu10020113",
+    "pmid": "29360778",
+    "pmcid": "PMC5852689"
+  },
+  "reported": [
+    {
+      "what": "Blood glucose, plasma insulin and CCK time courses after the P280, M280 and M504 drinks (mean ± SEM, n = 13) are printed only as plots in Figure 3; no per-time values are printed in the text or a table",
+      "location": {
+        "where": "Figure 3 caption",
+        "quote": "Mean (±SEM) concentrations of blood glucose and plasma insulin, ghrelin, cholecystokinin (CCK) and glucagon-like peptide-1 (GLP-1) in healthy older men (n = 13)"
+      }
+    },
+    {
+      "what": "Gastric emptying T50, T100, retention and rates (Table 1) are for a marker the model has no series for",
+      "location": {
+        "where": "Table 1",
+        "quote": "50% emptying time (T50; min) | 12 ± 2 a | 78 ± 11 b | 26 ± 2 a | 93 ± 13 b"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "figure_only"
+  },
+  "detail": "The usable curves (glucose, insulin, CCK after each drink) are shown only in Figure 3, with no printed numbers to quote, and the other reported outcomes are markers the model lacks or assay-dependent levels."
+}
