@@ -1,0 +1,40 @@
+{
+  "paper": "killick-2015",
+  "citation": {
+    "authors": "Killick R, Hoyos CM, Melehan KL et al.",
+    "title": "Metabolic and hormonal effects of ‘catch‐up’ sleep in men with chronic, repetitive, lifestyle‐driven sleep restriction",
+    "journal": "Clinical Endocrinology",
+    "year": 2015,
+    "doi": "10.1111/cen.12747",
+    "pmid": "25683266",
+    "pmcid": "PMC4858168"
+  },
+  "reported": [
+    {
+      "what": "Fasting morning leptin, 10 h vs 6 h time in bed over three weekend nights (n = 8 pairs). Meals were chosen from a menu and given only as total kcal, with no carbohydrate, fat or protein grams, so the three-day protocol cannot be written.",
+      "location": {
+        "where": "Results, Metabolic outcomes – appetite hormones, cortisol and testosterone",
+        "quote": "Leptin was significantly reduced following 10h ‘catch‐up’ sleep compared to 6 h (−1·69 ng/ml (−0·6, −2·8); P = 0·003)"
+      }
+    },
+    {
+      "what": "Glucose AUC of the 75 g OGTT after three nights, 10 h vs 6 h, in younger men only. The n of that subgroup is not printed, and the preceding three days of meals are not given in grams.",
+      "location": {
+        "where": "Results, Metabolic outcomes – insulin sensitivity",
+        "quote": "Glucose AUC was significantly lower in 10 h compared to 6 h in the younger men"
+      }
+    },
+    {
+      "what": "Insulin sensitivity from minimal modelling, 10 h vs 6 h. The model has no insulin-sensitivity index marker and no operator for the minimal-model SI.",
+      "location": {
+        "where": "Results, Metabolic outcomes – insulin sensitivity",
+        "quote": "Insulin sensitivity (ISx) was significantly increased following three nights of ‘catch‐up’ sleep (10 h) compared to continuing sleep restriction (6 h)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The sleep-length contrast (10 h vs 6 h over three nights) can be expressed, but the ad libitum menu meals are printed only as kcal totals. The exposure for every endpoint (fasting leptin, OGTT glucose) therefore cannot be written without inventing meal grams, and PYY, testosterone and minimal-model insulin sensitivity have no model series."
+}

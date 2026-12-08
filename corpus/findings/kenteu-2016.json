@@ -1,0 +1,146 @@
+{
+  "paper": "kenteu-2016",
+  "citation": {
+    "authors": "Kenteu B, Noubiap JJN, Etoa MC et al.",
+    "title": "Acute glycaemic effects of co-trimoxazole at prophylactic dose in healthy adults",
+    "journal": "BMC Endocrine Disorders",
+    "year": 2016,
+    "doi": "10.1186/s12902-016-0142-6",
+    "pmid": "27927207",
+    "pmcid": "PMC5143444"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 23.0,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.3,
+      "sd": 3.6,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty healthy volunteers in Yaounde, Cameroon (15 men, 5 women) with normal glucose tolerance and normal hepatic and renal function. Age and BMI are mean (SD) from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "control_ogtt",
+      "description": "75 g oral glucose load without co-trimoxazole (control arm); the paper gives no fasting duration or clock hour, so a morning overnight-fast start is assumed. Capillary glucose sampled at 0, 30, 60, 90, 120 and 180 min.",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_ogtt_glucose_curve",
+      "description": "Capillary blood glucose during the control 75 g OGTT (no co-trimoxazole), mean and SD, n=20",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.83,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.39,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 8.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.11,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 8.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.17,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 7.33,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.94,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.78,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.72,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.39,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column 'Glycaemia during control OGTT' Mean (SD)",
+        "quote": "T0 | 4.83 (0.39) | 4.72 (0.28) | 2.30 | 0,667 ; T30 | 8.00 (1.11) | 7.44 (0.78) | 6.94 | 0,048 ; T60 | 8.00 (1.17) | 7.67 (1.00) | 4.17 | 0,121 ; T90 | 7.33 (0.94) | 7.11 (0.83) | 3.03 | 0,205 ; T120 | 6.78 (1.00) | 6.67 (1.00) | 1.64 | 0,351 ; T180 | 4.72 (1.39) | 4.72 (1.56) | 0 | 0,747"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "OGTT with 960 mg co-trimoxazole given 60 min before the glucose load: glucose curve (Table 2) and the control-versus-test comparisons",
+      "missing": {
+        "kind": "input",
+        "name": "co_trimoxazole"
+      }
+    },
+    {
+      "what": "C-peptide at 0, 60 and 180 min, control and test (text, Fig. 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Ratio of glucose AUC, control versus test (96.7 %), and counts of participants with a >10 % fall in glucose",
+      "missing": {
+        "kind": "input",
+        "name": "co_trimoxazole"
+      }
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "paper": "kim-2016",
+  "citation": {
+    "authors": "Kim Y, Keogh JB, Clifton PM",
+    "title": "Differential Effects of Red Meat/Refined Grain Diet and Dairy/Chicken/Nuts/Whole Grain Diet on Glucose, Insulin and Triglyceride in a Randomized Crossover Study",
+    "journal": "Nutrients",
+    "year": 2016,
+    "doi": "10.3390/nu8110687",
+    "pmid": "27809219",
+    "pmcid": "PMC5133075"
+  },
+  "population": {
+    "n": 51,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 35.1,
+      "sd": 15.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.7,
+      "sd": 6.9,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Fifty-one adults without type 2 diabetes (15 men, 36 women); 17 with normal glucose tolerance and 34 with impaired fasting glucose or impaired glucose tolerance. Age and BMI are mean ± SD from Table 3 (all participants). Enrolment BMI was 18-45 kg/m2. Crossover design: each participant ate a test meal after four weeks of the matching diet."
+  },
+  "protocols": [
+    {
+      "name": "red_meat_meal",
+      "description": "Fasted morning meal tolerance test after four weeks of the red meat/refined grain diet: ham sandwich (80 g white bread, 105 g leg ham) with 250 mL orange juice (Table 2 totals: 68.46 g CHO, 27.77 g protein, 13.17 g fat, 2.88 g fibre, 29.01 g sugar). Meal at minute 5; samples drawn at 0 to 180 min after the meal, shifted by 5 min.",
+      "duration_min": 186,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 5,
+          "carbs_g": 68.46,
+          "fat_g": 13.17,
+          "protein_g": 27.77,
+          "fibre_g": 2.88,
+          "sugars_g": 29.01,
+          "protein_source": "meat",
+          "food": "white bread ham sandwich and orange juice"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "dairy_meal",
+      "description": "Fasted morning meal tolerance test after four weeks of the dairy/chicken/nuts/whole grain diet: chicken sandwich on wholegrain bread with Greek yogurt, reduced fat milk, cashews and peanuts (Table 2 totals: 53.72 g CHO, 33.4 g protein, 22.56 g fat, 5.62 g fibre, 20.28 g sugar). Meal at minute 5; samples drawn at 0 to 180 min after the meal, shifted by 5 min.",
+      "duration_min": 186,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 5,
+          "carbs_g": 53.72,
+          "fat_g": 22.56,
+          "protein_g": 33.4,
+          "fibre_g": 5.62,
+          "sugars_g": 20.28,
+          "protein_source": "mixed",
+          "food": "wholegrain chicken sandwich, yogurt, milk and nuts"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "red_meat_glucose_auc",
+      "description": "Total glucose AUC over 3 h after the red meat/refined grain meal, trapezoid over the printed sampling times; printed as mmol/L/3 h and read as mmol/L x h",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "red_meat_meal"
+      ],
+      "times": [
+        5,
+        15,
+        25,
+        35,
+        45,
+        55,
+        65,
+        80,
+        95,
+        125,
+        155,
+        185
+      ],
+      "value": 16.8,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.8,
+        "n": 51
+      },
+      "location": {
+        "where": "Table 6, row 'Glucose AUC', column Red Meat/Refined Grain Diet, All (n = 51)",
+        "quote": "Glucose AUC (mmol/L/3 h) | 16.8 ± 2.8 | 16.2 ± 2.5"
+      }
+    },
+    {
+      "id": "dairy_glucose_auc",
+      "description": "Total glucose AUC over 3 h after the dairy/chicken/nuts/wholegrain meal, trapezoid over the printed sampling times; printed as mmol/L/3 h and read as mmol/L x h",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "dairy_meal"
+      ],
+      "times": [
+        5,
+        15,
+        25,
+        35,
+        45,
+        55,
+        65,
+        80,
+        95,
+        125,
+        155,
+        185
+      ],
+      "value": 16.2,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.5,
+        "n": 51
+      },
+      "location": {
+        "where": "Table 6, row 'Glucose AUC', column Dairy/Chicken/Nuts/Wholegrain Diet, All (n = 51)",
+        "quote": "Glucose AUC (mmol/L/3 h) | 16.8 ± 2.8 | 16.2 ± 2.5"
+      }
+    },
+    {
+      "id": "red_meat_glucose_iauc",
+      "description": "Glucose incremental AUC over 3 h after the red meat/refined grain meal; baseline handling not stated",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "red_meat_meal"
+      ],
+      "times": [
+        5,
+        15,
+        25,
+        35,
+        45,
+        55,
+        65,
+        80,
+        95,
+        125,
+        155,
+        185
+      ],
+      "below_baseline": "unstated",
+      "value": 0.9,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.3,
+        "n": 51
+      },
+      "location": {
+        "where": "Table 6, row 'Glucose iAUC', column Red Meat/Refined Grain Diet, All (n = 51)",
+        "quote": "Glucose iAUC (mmol/L/3 h) | 0.9 ± 2.3 | 0.3 ± 1.6"
+      }
+    },
+    {
+      "id": "dairy_glucose_iauc",
+      "description": "Glucose incremental AUC over 3 h after the dairy/chicken/nuts/wholegrain meal; baseline handling not stated",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "dairy_meal"
+      ],
+      "times": [
+        5,
+        15,
+        25,
+        35,
+        45,
+        55,
+        65,
+        80,
+        95,
+        125,
+        155,
+        185
+      ],
+      "below_baseline": "unstated",
+      "value": 0.3,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.6,
+        "n": 51
+      },
+      "location": {
+        "where": "Table 6, row 'Glucose iAUC', column Dairy/Chicken/Nuts/Wholegrain Diet, All (n = 51)",
+        "quote": "Glucose iAUC (mmol/L/3 h) | 0.9 ± 2.3 | 0.3 ± 1.6"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "insulin AUC and iAUC, fasting insulin, fasting glucose and TG AUC/iAUC, printed as median and interquartile range (Table 6)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "C-peptide AUC and iAUC (Table 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "serum triglyceride AUC and iAUC (Table 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglyceride"
+      }
+    },
+    {
+      "what": "glucose AUC and iAUC in the normal glucose tolerance (n = 17) and IFG/IGT (n = 34) subgroups (Table 6)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "mean ± SD glucose and insulin time courses after each meal (Figures 2 and 4), not read from the plots",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "effect of the preceding four-week diets on insulin sensitivity and insulin clearance",
+      "missing": {
+        "kind": "input",
+        "name": "four_week_diet_pattern"
+      }
+    }
+  ]
+}

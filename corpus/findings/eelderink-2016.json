@@ -1,0 +1,333 @@
+{
+  "paper": "eelderink-2016",
+  "citation": {
+    "authors": "Eelderink C, Noort MWJ, Sozer N et al.",
+    "title": "Difference in postprandial GLP-1 response despite similar glucose kinetics after consumption of wheat breads with different particle size in healthy men",
+    "journal": "European Journal of Nutrition",
+    "year": 2016,
+    "doi": "10.1007/s00394-016-1156-6",
+    "pmid": "26857762",
+    "pmcid": "PMC5346412"
+  },
+  "population": {
+    "n": 10,
+    "sex": "male",
+    "age_years": {
+      "mean": 24.0,
+      "sd": 1.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.0,
+      "sd": 0.63,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Ten healthy Dutch men, crossover design. Age 24 ± 0.6 years and BMI 22 ± 0.2 kg/m2 are mean ± SEM; the SDs are computed as SEM x sqrt(10)."
+  },
+  "protocols": [
+    {
+      "name": "control_bread",
+      "description": "Control bread (138 g) providing 50 g available carbohydrate, eaten with 10 g light margarine (4 g fat), 2 slices lean ham (5 g fat, 6 g protein) and 250 mL water within 20 min. Fat is 4+5 = 9 g and protein is 6 g (ham only; the bread's protein was not measured). Arm starts 60 min before the meal (basal samples at -60, -30, -15 min); meal at minute 60 of the arm.",
+      "duration_min": 241,
+      "start_hour": 7.0,
+      "meals": [
+        {
+          "t_min": 60,
+          "carbs_g": 50.0,
+          "fat_g": 9.0,
+          "protein_g": 6.0,
+          "form": "solid",
+          "food": "wheat flour and bran bread with margarine and ham"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "kernel_bread",
+      "description": "Kernel bread (137 g, 85% of flour replaced by broken wheat kernels) providing 50 g available carbohydrate, eaten with 10 g light margarine (4 g fat), 2 slices lean ham (5 g fat, 6 g protein) and 250 mL water within 20 min. Fat is 4+5 = 9 g and protein is 6 g (ham only; the bread's protein was not measured). Arm starts 60 min before the meal; meal at minute 60 of the arm.",
+      "duration_min": 241,
+      "start_hour": 7.0,
+      "meals": [
+        {
+          "t_min": 60,
+          "carbs_g": 50.0,
+          "fat_g": 9.0,
+          "protein_g": 6.0,
+          "form": "solid",
+          "food": "broken wheat kernel bread with margarine and ham"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "cb_fasting_glucose",
+      "description": "Fasting plasma glucose before control bread (basal samples at -60, -30, -15 min)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_bread"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 46
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, Glucose, CB row, column Fasting values",
+        "quote": "CB | 5.1 ± 0.1 | 8.3 ± 0.3 | 40.5 ± 3.2 | 163.2 ± 20.5 | 197.0 ± 23.4"
+      }
+    },
+    {
+      "id": "kb_fasting_glucose",
+      "description": "Fasting plasma glucose before kernel bread",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "kernel_bread"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 46
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, Glucose, KB row, column Fasting values",
+        "quote": "KB | 5.0 ± 0.1 | 8.2 ± 0.3 | 34.5 ± 2.3 | 159.4 ± 30.1 | 195.4 ± 35.4"
+      }
+    },
+    {
+      "id": "cb_peak_glucose",
+      "description": "Peak plasma glucose in the first 2 h after control bread",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "control_bread"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 181
+      },
+      "value": 8.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, Glucose, CB row, column Peak values",
+        "quote": "CB | 5.1 ± 0.1 | 8.3 ± 0.3 | 40.5 ± 3.2 | 163.2 ± 20.5 | 197.0 ± 23.4"
+      }
+    },
+    {
+      "id": "kb_peak_glucose",
+      "description": "Peak plasma glucose in the first 2 h after kernel bread",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "kernel_bread"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 181
+      },
+      "value": 8.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, Glucose, KB row, column Peak values",
+        "quote": "KB | 5.0 ± 0.1 | 8.2 ± 0.3 | 34.5 ± 2.3 | 159.4 ± 30.1 | 195.4 ± 35.4"
+      }
+    },
+    {
+      "id": "cb_fasting_insulin",
+      "description": "Fasting plasma insulin before control bread",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_bread"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 46
+      },
+      "value": 4.9,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, Insulin, CB row, column Fasting values",
+        "quote": "CB | 4.9 ± 0.5 | 69.9 ± 10.5 | 43.5 ± 3.5 | 3290.9 ± 528.8 | 4193.0 ± 936.6"
+      }
+    },
+    {
+      "id": "kb_fasting_insulin",
+      "description": "Fasting plasma insulin before kernel bread",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "kernel_bread"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 46
+      },
+      "value": 5.0,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, Insulin, KB row, column Fasting values",
+        "quote": "KB | 5.0 ± 0.5 | 48.7 ± 4.5 | 36.0 ± 2.4 | 2262.1 ± 205.4 | 2707.6 ± 292.9"
+      }
+    },
+    {
+      "id": "cb_peak_insulin",
+      "description": "Peak plasma insulin in the first 2 h after control bread",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "control_bread"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 181
+      },
+      "value": 69.9,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, Insulin, CB row, column Peak values",
+        "quote": "CB | 4.9 ± 0.5 | 69.9 ± 10.5 | 43.5 ± 3.5 | 3290.9 ± 528.8 | 4193.0 ± 936.6"
+      }
+    },
+    {
+      "id": "kb_peak_insulin",
+      "description": "Peak plasma insulin in the first 2 h after kernel bread",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "kernel_bread"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 181
+      },
+      "value": 48.7,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, Insulin, KB row, column Peak values",
+        "quote": "KB | 5.0 ± 0.5 | 48.7 ± 4.5 | 36.0 ± 2.4 | 2262.1 ± 205.4 | 2707.6 ± 292.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "iAUC (0-2 h, 0-6 h) of glucose and insulin (Table 2): the paper does not print the time unit of the areas",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "GLP-1 fasting, peak and iAUC (Table 2); the kernel-bread iAUC is significantly lower than control bread. Absolute GLP-1 levels depend on the assay, and the ratio between arms is not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "GIP, glucagon and CCK fasting, peak and iAUC (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Tracer kinetics: RaE (oral glucose appearance), RaT, EGP and GCR (Table 2, Fig. 4). The RaE iAUC and peak are in mg/kg/min with no printed time unit or sampling times, so they were not entered.",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Plasma bile acids: total, conjugated and unconjugated (Table 2, Fig. 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_bile_acids_fractions"
+      }
+    },
+    {
+      "what": "13CO2 in breath (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "breath_13co2"
+      }
+    },
+    {
+      "what": "Time-course curves of glucose, insulin and incretins (Figs. 3 and 5), plotted as baseline-subtracted changes",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Particle-size structure of the bread (kernel against flour at equal grams of macronutrient): the model reads only grams, so the two meal arms are the same to it.",
+      "missing": {
+        "kind": "input",
+        "name": "starch_structure"
+      }
+    },
+    {
+      "what": "Correlations between markers across time points, 0-6 h (Table 3). They are within-subject correlations by the Bland-Altman method, not between-person correlations of window means.",
+      "missing": {
+        "kind": "operator",
+        "name": "within_subject_correlation"
+      }
+    }
+  ]
+}

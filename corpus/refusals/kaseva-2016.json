@@ -1,0 +1,33 @@
+{
+  "paper": "kaseva-2016",
+  "citation": {
+    "authors": "Kaseva N, Pyhälä R, Pesonen AK et al.",
+    "title": "Diurnal Cortisol Patterns and Dexamethasone Suppression Test Responses in Healthy Young Adults Born Preterm at Very Low Birth Weight",
+    "journal": "PLoS ONE",
+    "year": 2016,
+    "doi": "10.1371/journal.pone.0162650",
+    "pmid": "27618620",
+    "pmcid": "PMC5019381"
+  },
+  "reported": [
+    {
+      "what": "Day 1 salivary cortisol (nmol/L) as geometric means with geometric SDs: on awakening, peak, awakening response, AUCs and 22:00. These are salivary values, not plasma or serum cortisol.",
+      "location": {
+        "where": "Table 2, rows 'Upon awakening' and 'At 22:00 hours, before taking dexamethasone', Day 1",
+        "quote": "Upon awakening | 7.6 (2.2) | 7.8 (1.7)"
+      }
+    },
+    {
+      "what": "Salivary cortisol after a 0.5 mg dexamethasone tablet at 22:00, with the day 2/day 1 awakening ratio.",
+      "location": {
+        "where": "Table 2, row 'Dexamethasone suppression response'",
+        "quote": "Dexamethasone suppression response h | 0.08 (6.5) | 0.06 (3.9) | -1.1 (-53.5, 103.8) | .97"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "salivary_cortisol"
+  },
+  "detail": "The paper measures only salivary cortisol, in nmol/L. The model's cortisol series is serum or plasma in µg/dL, and the converted salivary values (about 0.3 µg/dL) fall below its plausible range. The paper also prints geometric SDs with no CI, and the dexamethasone dose is an input the protocol cannot express."
+}

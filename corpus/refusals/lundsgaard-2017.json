@@ -1,0 +1,33 @@
+{
+  "paper": "lundsgaard-2017",
+  "citation": {
+    "authors": "Lundsgaard AM, Fritzen AM, Sjøberg KA et al.",
+    "title": "Circulating FGF21 in humans is potently induced by short term overfeeding of carbohydrates",
+    "journal": "Molecular Metabolism",
+    "year": 2017,
+    "doi": "10.1016/j.molmet.2016.11.001",
+    "pmid": "28123934",
+    "pmcid": "PMC5220397"
+  },
+  "reported": [
+    {
+      "what": "Arterial plasma glucose and insulin after the control diet, sampled 6 h after a 1.6 MJ breakfast whose composition is only in a supplemental table; the state cannot be written as a fast",
+      "location": {
+        "where": "Table 1, rows 'Glucose' and 'Insulin', column CON",
+        "quote": "Glucose, mmol l−1 | 5.7 ± 0.1 | 5.6 ± 0.0"
+      }
+    },
+    {
+      "what": "The breakfast eaten at 5 A.M. before sampling is given only as energy, with its composition in Supplemental Table S5",
+      "location": {
+        "where": "Methods, Experimental protocol",
+        "quote": "subjects ingested a light standardized breakfast (1.6 MJ) at 5 A.M at home (Supplemental Table S5)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The samples were drawn 6 h after a 1.6 MJ breakfast whose grams of carbohydrate, fat and protein are only in an unprinted supplement, so the arm cannot be written as a fast or as a meal; the hypercaloric CHO and FAT arms also need multi-day overfeeding and FGF21 is not a marker."
+}

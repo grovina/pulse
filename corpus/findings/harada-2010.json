@@ -1,0 +1,210 @@
+{
+  "paper": "harada-2010",
+  "citation": {
+    "authors": "Harada N, Hamasaki A, Yamane S et al.",
+    "title": "Plasma gastric inhibitory polypeptide and glucagon-like peptide-1 levels after glucose loading are associated with different factors in Japanese subjects",
+    "journal": "Journal of Diabetes Investigation",
+    "year": 2010,
+    "doi": "10.1111/j.2040-1124.2010.00078.x",
+    "pmid": "24843483",
+    "pmcid": "PMC4014918"
+  },
+  "population": {
+    "n": 17,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 31.7,
+      "sd": 5.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.1,
+      "sd": 3.7,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "17 Japanese healthy volunteers (14 male, 3 female) with normal glucose tolerance by WHO criteria. Age and BMI are mean ± SE in Table 1 (31.7 ± 1.3 y; 23.1 ± 0.9 kg/m2). The SD was computed as SE x sqrt(17)."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_75g",
+      "description": "75 g OGTT after an overnight fast of 10-16 h. The run-in starts 15 min before the load, which is given at minute 15. Samples were taken at -15 to 180 min relative to the load.",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 15,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting serum insulin (Table 1), entered over the 15-min pre-load run-in of the OGTT arm",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 25.2,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.7,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (pmol/L)'",
+        "quote": "Fasting insulin (pmol/L) | 25.2 ± 3.7"
+      }
+    },
+    {
+      "id": "ogtt_total_gip_curve",
+      "description": "Plasma total GIP during the 75 g OGTT, read from the plot of Figure 1g (mean ± SE). Values and error bars are approximate readings with a generous uncertainty. Samples at -15, 0, 10, 30, 60, 90, 120 and 180 min relative to the load.",
+      "marker": "gip",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 10.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 10.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 25,
+          "value": 38.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 40.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 40.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 40.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 135,
+          "value": 42.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 195,
+          "value": 32.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 17
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1g (read from the plot; caption of Figure 1)",
+        "quote": "(g) total gastric inhibitory polypeptide (GIP) and (h) total glucagon‐like peptide‐1 (GLP‐1) during oral glucose tolerance test in 17 Japanese subjects. Mean ± SE"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting plasma glucose in Table 1 (6.1 ± 0.2 mmol/L) conflicts with the Figure 1a plot (about 5.5) and with the text's NGT criterion of fasting glucose below 6.1 mmol/L. Glucose curve in Figure 1a is small and imprecise to read.",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Total GLP-1 curve (Figure 1h) is figure-only, with no absolute-level baseline printed",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Insulin, C-peptide, FFA, TG and glucagon time courses (Figure 1b-f)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "C-peptide AUC (CPR) and its correlation with AUC-GIP (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Regression and correlation of AUC-GIP and AUC-GLP-1 with BMI, AUCs, insulinogenic index, HOMA indices and ISI (Figures 2-3, Results). The correlations are among AUC and index values that have no marker, and only some r values are printed.",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    },
+    {
+      "what": "HOMA-IR, HOMA-beta, insulinogenic index and ISI composite (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_indices"
+      }
+    }
+  ]
+}
