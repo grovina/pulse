@@ -1,0 +1,191 @@
+{
+  "paper": "bachlechner-2017",
+  "citation": {
+    "authors": "Bachlechner S, Denzer-Lippmann MY, Wielopolski J et al.",
+    "title": "The Effects of Different Isocaloric Oral Nutrient Solutions on Psychophysical, Metabolic, Cognitive, and Olfactory Function in Young Male Subjects",
+    "journal": "Frontiers in Psychology",
+    "year": 2017,
+    "doi": "10.3389/fpsyg.2017.01988",
+    "pmid": "29218021",
+    "pmcid": "PMC5704390"
+  },
+  "population": {
+    "n": 20,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.8,
+      "sd": 3.22,
+      "min": 20.0,
+      "max": 32.0
+    },
+    "bmi": {
+      "mean": 22.79,
+      "sd": 1.44,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty healthy young male volunteers screened for psychiatric illness, eating disorders, somatic illness, smoking and BMI > 25; no glucose tolerance test was reported, so status is unselected. Age range 20-32 years, mean 23.80 +/- 3.22; BMI 22.79 +/- 1.44 kg/m2 (Methods, Participants). Crossover design."
+  },
+  "protocols": [
+    {
+      "name": "carb_solution",
+      "description": "1,500 mL isocaloric (600 kcal) carbohydrate solution drunk within 30 min (entered as one load at the 0 min sample, i.e. minute 60 of the arm, after a 60 min fasted run-in). Table 1 lists glucose 63.98 g plus maltodextrin 92.74 g, so carbs_g = 156.72 (the sum, with maltodextrin counted as available carbohydrate). The examination day starts at 08:00 with the -60 min sample (Figure 1). Fat and protein are 0. Arm minute = paper time + 60.",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 60,
+          "carbs_g": 156.72,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "carb_glucose_curve",
+      "description": "Plasma glucose at -60, 0, 60, 120, 180, 240 and 300 min relative to carbohydrate solution intake (arm minutes 0, 60, 120, 180, 240, 300, 360). Values and SEM bars were read from the plot (Figure 3E) with generous uncertainty, taking the SEM as 3-4 mg/dL for most points and 8 at the peak. The caption says the bars are standard errors of the means.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "carb_solution"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 95.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 92.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 113.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 92.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 87.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 73.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 88.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3E (read from the plot; carbohydrate solution curve), caption",
+        "quote": "(E) glucose, (F) triglyceride, and (G) urea of all participants (n = 20)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "protein and fat solution arms (glucose, glucagon, triglyceride, urea curves, Figure 3): grams of protein and of fat are not printed, only ingredient masses of whey protein powder and Liquigen",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "placebo (1,500 mL, 0 kcal) arm glucose and other curves (Figure 3); Table 3 prints only differences without spread",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "differences from the 0 min sample for each solution (Table 3): printed with p-values only, no SD or SEM",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "serum insulin curves (Figure 3C and Table 3) are in mg/dL, which is not an accepted insulin unit",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "active and desacyl ghrelin curves (Figure 3A-B, Table 3): the ghrelin assay had no acid or protease inhibitor and the active form differs from the model's nominal level",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "hunger, food craving and mood VAS ratings (Figure 2, Table 2); correlations of ghrelin with them (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "cognitive tests and olfactory tests (Tables 5-6, Figures 4-5)",
+      "missing": {
+        "kind": "marker",
+        "name": "cognitive_olfactory_scores"
+      }
+    },
+    {
+      "what": "plasma urea and triglyceride curves (Figure 3F-G, Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "urea"
+      }
+    }
+  ]
+}

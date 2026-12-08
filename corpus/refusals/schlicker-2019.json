@@ -1,0 +1,40 @@
+{
+  "paper": "schlicker-2019",
+  "citation": {
+    "authors": "Schlicker L, Boers HM, Dudek CA et al.",
+    "title": "Postprandial Metabolic Effects of Fiber Mixes Revealed by in vivo Stable Isotope Labeling in Humans",
+    "journal": "Metabolites",
+    "year": 2019,
+    "doi": "10.3390/metabo9050091",
+    "pmid": "31067731",
+    "pmcid": "PMC6571904"
+  },
+  "reported": [
+    {
+      "what": "Flatbread breakfast (control, GG2, GG4) given during a deuterated-glucose infusion. The paper prints no carbohydrate, fat or protein grams for the meal and refers the reader to Boers et al. for the test-product details, so no protocol can be written. The infusion is also an input the model cannot take.",
+      "location": {
+        "where": "Methods 3.1.2 Experimental Design",
+        "quote": "At 2 h after the start of the infusion each morning at each test day, subjects consumed three freshly made flatbreads with 250 mL of mineral water as breakfast."
+      }
+    },
+    {
+      "what": "Glucose, lactate and alanine levels and AUC0-120 appear only as relative values normalised to baseline in Figure 3. The text gives percentage reductions, not levels. Of the glucose results, the text prints only that the maximum fell by 6% (GG4) and 5% (GG2) and that GG4 significantly reduced the AUC.",
+      "location": {
+        "where": "Results 2.3",
+        "quote": "its maximum level after 45 min was reduced by 6% in case of GG4 and by 5% in case of GG2"
+      }
+    },
+    {
+      "what": "13C isotopic enrichment of plasma glucose and downstream metabolites (maximum 0.98% in glucose), and modelled appearance rates (glucose reduced by 20% and 38% for GG2 and GG4)",
+      "location": {
+        "where": "Results 2.2 and 2.4",
+        "quote": "we observed a maximum of 0.98% isotopic enrichment in plasma glucose"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The paper does not print the flatbread's macronutrient grams (they are in Boers et al.), and its glucose, lactate and alanine results are only relative curves or percentage changes. The 13C enrichments and appearance rates are not markers the model carries."
+}

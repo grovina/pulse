@@ -1,0 +1,495 @@
+{
+  "paper": "nakayama-2018",
+  "citation": {
+    "authors": "Nakayama K, Sanbongi C, Ikegami S",
+    "title": "Effects of Whey Protein Hydrolysate Ingestion on Postprandial Aminoacidemia Compared with a Free Amino Acid Mixture in Young Men",
+    "journal": "Nutrients",
+    "year": 2018,
+    "doi": "10.3390/nu10040507",
+    "pmid": "29671767",
+    "pmcid": "PMC5946292"
+  },
+  "population": {
+    "n": 11,
+    "sex": "male",
+    "age_years": {
+      "mean": 24.5,
+      "sd": 2.65,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 20.5,
+      "sd": 1.66,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eleven healthy young men who completed a 4x4 Latin square crossover. Age 24.5 ± 0.8 and BMI 20.5 ± 0.5 are mean ± SEM from Results 3.1; the SDs were computed as SEM x sqrt(11)."
+  },
+  "protocols": [
+    {
+      "name": "wph_7_5g",
+      "description": "Fasted men drink 7.5 g whey protein hydrolysate (0 g fat, 1.1 g carbohydrate per Table 2) in 200 mL water; 30 min run-in added before the drink, samples to 120 min after ingestion",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 1.1,
+          "fat_g": 0.0,
+          "protein_g": 7.5,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein hydrolysate in 200 mL water"
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "wph_5_0g",
+      "description": "Fasted men drink 5.0 g whey protein hydrolysate (0.8 g carbohydrate per Table 2) in 200 mL water; 30 min run-in added before the drink",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 0.8,
+          "fat_g": 0.0,
+          "protein_g": 5.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein hydrolysate in 200 mL water"
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "wph_3_3g",
+      "description": "Fasted men drink 3.3 g whey protein hydrolysate (0.5 g carbohydrate per Table 2) in 200 mL water; 30 min run-in added before the drink",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 0.5,
+          "fat_g": 0.0,
+          "protein_g": 3.3,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein hydrolysate in 200 mL water"
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "eaa_2_5g",
+      "description": "Fasted men drink 2.5 g free essential amino acid mixture (no carbohydrate or fat) in 200 mL water; 30 min run-in added before the drink",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 2.5,
+          "protein_source": "other",
+          "form": "liquid",
+          "food": "free EAA mixture in 200 mL water"
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "wph75_dglucose_20",
+      "description": "Change in plasma glucose from baseline 20 min after 7.5 g WPH",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wph_7_5g"
+      ],
+      "window": {
+        "start_min": 50,
+        "end_min": 51
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.3,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row WPH 7.5 g, column 20 min",
+        "quote": "WPH 7.5 g | 0.9 ± 0.7 | 2.9 ± 1.3 | 1.5 ± 1.1 | −2.2 ± 1.9 | −2.5 ± 1.0 | −0.4 ± 1.2 | 0.9 ± 1.0"
+      }
+    },
+    {
+      "id": "wph75_dglucose_60",
+      "description": "Change in plasma glucose from baseline 60 min after 7.5 g WPH",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wph_7_5g"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -2.5,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row WPH 7.5 g, column 60 min",
+        "quote": "WPH 7.5 g | 0.9 ± 0.7 | 2.9 ± 1.3 | 1.5 ± 1.1 | −2.2 ± 1.9 | −2.5 ± 1.0 | −0.4 ± 1.2 | 0.9 ± 1.0"
+      }
+    },
+    {
+      "id": "wph75_dglucose_120",
+      "description": "Change in plasma glucose from baseline 120 min after 7.5 g WPH",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wph_7_5g"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row WPH 7.5 g, column 120 min",
+        "quote": "WPH 7.5 g | 0.9 ± 0.7 | 2.9 ± 1.3 | 1.5 ± 1.1 | −2.2 ± 1.9 | −2.5 ± 1.0 | −0.4 ± 1.2 | 0.9 ± 1.0"
+      }
+    },
+    {
+      "id": "wph50_dglucose_20",
+      "description": "Change in plasma glucose from baseline 20 min after 5.0 g WPH",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wph_5_0g"
+      ],
+      "window": {
+        "start_min": 50,
+        "end_min": 51
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.4,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row WPH 5.0 g, column 20 min",
+        "quote": "WPH 5.0 g | 1.8 ± 1.0 | 1.9 ± 1.4 | 1.7 ± 1.2 | −0.7 ± 1.8 | −0.4 ± 1.1 | 0.1 ± 1.0 | 0.4 ± 1.0"
+      }
+    },
+    {
+      "id": "wph50_dglucose_60",
+      "description": "Change in plasma glucose from baseline 60 min after 5.0 g WPH",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wph_5_0g"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -0.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row WPH 5.0 g, column 60 min",
+        "quote": "WPH 5.0 g | 1.8 ± 1.0 | 1.9 ± 1.4 | 1.7 ± 1.2 | −0.7 ± 1.8 | −0.4 ± 1.1 | 0.1 ± 1.0 | 0.4 ± 1.0"
+      }
+    },
+    {
+      "id": "wph50_dglucose_120",
+      "description": "Change in plasma glucose from baseline 120 min after 5.0 g WPH",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wph_5_0g"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row WPH 5.0 g, column 120 min",
+        "quote": "WPH 5.0 g | 1.8 ± 1.0 | 1.9 ± 1.4 | 1.7 ± 1.2 | −0.7 ± 1.8 | −0.4 ± 1.1 | 0.1 ± 1.0 | 0.4 ± 1.0"
+      }
+    },
+    {
+      "id": "wph33_dglucose_20",
+      "description": "Change in plasma glucose from baseline 20 min after 3.3 g WPH",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wph_3_3g"
+      ],
+      "window": {
+        "start_min": 50,
+        "end_min": 51
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.3,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row WPH 3.3 g, column 20 min",
+        "quote": "WPH 3.3 g | 1.2 ± 0.8 | 0.3 ± 1.0 | −1.2 ± 1.4 | −2.3 ± 1.1 | −1.5 ± 1.1 | −1.1 ± 0.8 | −1.8 ± 0.8"
+      }
+    },
+    {
+      "id": "wph33_dglucose_60",
+      "description": "Change in plasma glucose from baseline 60 min after 3.3 g WPH",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wph_3_3g"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -1.5,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row WPH 3.3 g, column 60 min",
+        "quote": "WPH 3.3 g | 1.2 ± 0.8 | 0.3 ± 1.0 | −1.2 ± 1.4 | −2.3 ± 1.1 | −1.5 ± 1.1 | −1.1 ± 0.8 | −1.8 ± 0.8"
+      }
+    },
+    {
+      "id": "wph33_dglucose_120",
+      "description": "Change in plasma glucose from baseline 120 min after 3.3 g WPH",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wph_3_3g"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -1.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.8,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row WPH 3.3 g, column 120 min",
+        "quote": "WPH 3.3 g | 1.2 ± 0.8 | 0.3 ± 1.0 | −1.2 ± 1.4 | −2.3 ± 1.1 | −1.5 ± 1.1 | −1.1 ± 0.8 | −1.8 ± 0.8"
+      }
+    },
+    {
+      "id": "eaa_dglucose_20",
+      "description": "Change in plasma glucose from baseline 20 min after 2.5 g EAA mixture",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "eaa_2_5g"
+      ],
+      "window": {
+        "start_min": 50,
+        "end_min": 51
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.5,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.2,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row EAA, column 20 min",
+        "quote": "EAA | 2.5 ± 1.0 | 0.5 ± 1.2 | −0.3 ± 1.1 | −0.4 ± 1.2 | −0.5 ± 0.9 | −0.5 ± 0.8 | −0.1 ± 1.2"
+      }
+    },
+    {
+      "id": "eaa_dglucose_60",
+      "description": "Change in plasma glucose from baseline 60 min after 2.5 g EAA mixture",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "eaa_2_5g"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -0.5,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row EAA, column 60 min",
+        "quote": "EAA | 2.5 ± 1.0 | 0.5 ± 1.2 | −0.3 ± 1.1 | −0.4 ± 1.2 | −0.5 ± 0.9 | −0.5 ± 0.8 | −0.1 ± 1.2"
+      }
+    },
+    {
+      "id": "eaa_dglucose_120",
+      "description": "Change in plasma glucose from baseline 120 min after 2.5 g EAA mixture",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "eaa_2_5g"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -0.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.2,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row EAA, column 120 min",
+        "quote": "EAA | 2.5 ± 1.0 | 0.5 ± 1.2 | −0.3 ± 1.1 | −0.4 ± 1.2 | −0.5 ± 0.9 | −0.5 ± 0.8 | −0.1 ± 1.2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "plasma EAA, leucine and individual amino acid changes and AUCs (Figures 1-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "plasma insulin changes from baseline and AUCs by dose (Figure 4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "plasma IGF-1 changes and AUCs (Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "igf1"
+      }
+    },
+    {
+      "what": "glucose changes at 10, 30, 45, 90 min (Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "peptide length / hydrolysis state of the whey protein hydrolysate versus free amino acids",
+      "missing": {
+        "kind": "input",
+        "name": "amino_acid_composition"
+      }
+    }
+  ]
+}

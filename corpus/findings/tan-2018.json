@@ -1,0 +1,377 @@
+{
+  "paper": "tan-2018",
+  "citation": {
+    "authors": "Tan HC, Yew TW, Chacko S et al.",
+    "title": "Comprehensive assessment of insulin resistance in non-obese Asian Indian and Chinese men",
+    "journal": "Journal of Diabetes Investigation",
+    "year": 2018,
+    "doi": "10.1111/jdi.12844",
+    "pmid": "29582571",
+    "pmcid": "PMC6215953"
+  },
+  "population": {
+    "n": 26,
+    "sex": "male",
+    "age_years": {
+      "mean": 26.9,
+      "sd": 5.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.5,
+      "sd": 1.1,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Thirteen non-obese Chinese and 13 non-obese Indian men, matched 1:1 for age, BMI and body fat, with normal fasting glucose (<6.0 mmol/L) and HbA1c (<6%) and no first-degree relative with type 2 diabetes. Top-level age and BMI are the Chinese group's (Table 1); each arm overrides them with its own group's printed values."
+  },
+  "protocols": [
+    {
+      "name": "chinese_clamp",
+      "description": "Chinese men: fasted sample (minutes 0-30), then a 180 min hyperinsulinemic-euglycemic clamp (40 mU/m2/min) from minute 30. Plasma insulin entered at the measured clamp steady-state level (Table 2, 96.5 uU/mL) and glucose at the measured clamp level (95.9 mg/dL). Final 30 min of the clamp is minutes 180-210.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 211,
+            "level": 96.5
+          }
+        ],
+        "unit": "uU/mL"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 211,
+            "level": 95.9
+          }
+        ],
+        "unit": "mg/dL"
+      },
+      "population": {
+        "age_years": {
+          "mean": 26.9,
+          "sd": 5.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.5,
+          "sd": 1.1,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese men",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Chinese and Indian men, defined by BMI 18.5–25 kg/m2"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "indian_clamp",
+      "description": "Indian men: fasted sample (minutes 0-30), then a 180 min hyperinsulinemic-euglycemic clamp (40 mU/m2/min) from minute 30. Plasma insulin entered at the measured clamp steady-state level (Table 2, 111.7 uU/mL) and glucose at the measured clamp level (99.7 mg/dL). Final 30 min of the clamp is minutes 180-210.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 211,
+            "level": 111.7
+          }
+        ],
+        "unit": "uU/mL"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 211,
+            "level": 99.7
+          }
+        ],
+        "unit": "mg/dL"
+      },
+      "population": {
+        "age_years": {
+          "mean": 26.5,
+          "sd": 4.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.0,
+          "sd": 1.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_indian",
+            "what": "Indian men",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Chinese and Indian men, defined by BMI 18.5–25 kg/m2"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "chinese_fasting_glucose",
+      "description": "Fasting plasma glucose, Chinese men, at the fasted sample before the clamp (Table 2)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "chinese_clamp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 83.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.9,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Glucose (mg/dL), Fasting, Chinese column",
+        "quote": "Fasting | 83.4 ± 5.9 | 83.8 ± 4.0 | 0.856"
+      }
+    },
+    {
+      "id": "indian_fasting_glucose",
+      "description": "Fasting plasma glucose, Indian men, at the fasted sample before the clamp (Table 2)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "indian_clamp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 83.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Glucose (mg/dL), Fasting, Indian column",
+        "quote": "Fasting | 83.4 ± 5.9 | 83.8 ± 4.0 | 0.856"
+      }
+    },
+    {
+      "id": "chinese_fasting_insulin",
+      "description": "Fasting plasma insulin, Chinese men (Table 2)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "chinese_clamp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.48,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.5,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Insulin (μU/mL), Fasting, Chinese column",
+        "quote": "Fasting | 7.48 ± 2.5 | 9.56 ± 3.2 | 0.079"
+      }
+    },
+    {
+      "id": "indian_fasting_insulin",
+      "description": "Fasting plasma insulin, Indian men (Table 2)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "indian_clamp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.56,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.2,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Insulin (μU/mL), Fasting, Indian column",
+        "quote": "Fasting | 7.48 ± 2.5 | 9.56 ± 3.2 | 0.079"
+      }
+    },
+    {
+      "id": "chinese_fasting_ffa",
+      "description": "Fasting plasma free fatty acids, Chinese men (Table 2)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "chinese_clamp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 197.4,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 93.9,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Free fatty acid (μmol/L), Fasting, Chinese column",
+        "quote": "Fasting | 197.4 ± 93.9 | 175.7 ± 60.8 | 0.491"
+      }
+    },
+    {
+      "id": "indian_fasting_ffa",
+      "description": "Fasting plasma free fatty acids, Indian men (Table 2)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "indian_clamp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 175.7,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 60.8,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Free fatty acid (μmol/L), Fasting, Indian column",
+        "quote": "Fasting | 197.4 ± 93.9 | 175.7 ± 60.8 | 0.491"
+      }
+    },
+    {
+      "id": "chinese_clamp_ffa",
+      "description": "Plasma free fatty acids during the final 30 min of the insulin clamp, Chinese men (Table 2)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "chinese_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 210
+      },
+      "value": 25.6,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.4,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Free fatty acid (μmol/L), Clamp, Chinese column",
+        "quote": "Clamp | 25.6 ± 13.4 | 29.3 ± 3.7 | 0.486"
+      }
+    },
+    {
+      "id": "indian_clamp_ffa",
+      "description": "Plasma free fatty acids during the final 30 min of the insulin clamp, Indian men (Table 2)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "indian_clamp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 210
+      },
+      "value": 29.3,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.7,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Free fatty acid (μmol/L), Clamp, Indian column",
+        "quote": "Clamp | 25.6 ± 13.4 | 29.3 ± 3.7 | 0.486"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Respiratory quotient, fasting and during the last 30 min of the clamp, both groups (Figure 2a, bar chart with no printed values)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Endogenous glucose production and glucose Rd (including Rd per steady-state insulin), fasting and clamp (Table 2, Figure 1). They are printed per kg fat-free mass (mg/kgFFM/min), a unit the loader does not accept.",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_ffm"
+      }
+    },
+    {
+      "what": "Insulin metabolic clearance rate (Table 2) and its correlations with adiposity, SSIns and other parameters (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_clearance_rate"
+      }
+    },
+    {
+      "what": "Clamp glucose and clamp insulin steady-state levels (Table 2). They are entered as the clamp inputs, not as findings.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Plasma pyruvate, 3-hydroxybutyryl acylcarnitine, amino acids and acylcarnitine species, fasting and clamp (Figures 2b-c, 3, 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids_acylcarnitines"
+      }
+    }
+  ]
+}

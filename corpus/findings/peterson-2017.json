@@ -1,0 +1,245 @@
+{
+  "paper": "peterson-2017",
+  "citation": {
+    "authors": "Peterson CM, Zhang B, Johannsen DL et al.",
+    "title": "Eight Weeks of Overfeeding Alters Substrate Partitioning Without Affecting Metabolic Flexibility in Men",
+    "journal": "International journal of obesity (2005)",
+    "year": 2017,
+    "doi": "10.1038/ijo.2017.58",
+    "pmid": "28262678",
+    "pmcid": "PMC5461218"
+  },
+  "population": {
+    "n": 29,
+    "sex": "male",
+    "age_years": {
+      "mean": 27.0,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.5,
+      "sd": 2.3,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty-nine initially healthy men (aged 20-40 and BMI 22.5-32.5 kg/m2 at enrolment; chronic disease excluded) who completed 8 weeks of 40% overfeeding. All findings entered here are the baseline (pre-overfeeding) values."
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasted_morning",
+      "description": "Baseline visit before overfeeding: fasted morning measurements (hood calorimetry for fasting RQ, fasting blood samples, body composition, resting vitals)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_rq",
+      "description": "Fasting respiratory quotient by hood indirect calorimetry (30 min fasting) at baseline, before the clamp",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.874,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.044,
+        "n": 29
+      },
+      "location": {
+        "where": "Results, Respiratory Quotients and Metabolic Flexibility, paragraph 2 (baseline value)",
+        "quote": "The fasting RQ was unchanged in response to overfeeding (0.874 ± 0.044 vs. 0.866 ± 0.032"
+      }
+    },
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Baseline fasting glucose (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.0,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting Glucose (mg/dl)', column Baseline",
+        "quote": "Fasting Glucose (mg/dl) | 91 ± 7 | 2 ± 6 | 0.12"
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Baseline fasting insulin (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.0,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting Insulin (mU/l)', column Baseline",
+        "quote": "Fasting Insulin (mU/l) | 5.4 ± 4.0 | 0.5 ± 2.6 | 0.35"
+      }
+    },
+    {
+      "id": "baseline_fat_mass",
+      "description": "Baseline fat mass by DXA (Table 1)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 16.0,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.8,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row 'FM (kg)', column Baseline",
+        "quote": "FM (kg) | 16.0 ± 4.8 | 4.2 ± 1.4"
+      }
+    },
+    {
+      "id": "baseline_heart_rate",
+      "description": "Baseline heart rate (Table 1; time of measurement not stated)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 66.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row 'Heart Rate (beats/min)', column Baseline",
+        "quote": "Heart Rate (beats/min) | 66 ± 9 | 2 ± 7 | 0.13"
+      }
+    },
+    {
+      "id": "baseline_sbp",
+      "description": "Baseline systolic blood pressure (Table 1; time of measurement not stated)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 114.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.0,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic Blood Pressure (mm Hg)', column Baseline",
+        "quote": "Systolic Blood Pressure (mm Hg) | 114 ± 7 | 2 ± 7 | 0.24"
+      }
+    },
+    {
+      "id": "baseline_dbp",
+      "description": "Baseline diastolic blood pressure (Table 1; time of measurement not stated)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic Blood Pressure (mm Hg)', column Baseline",
+        "quote": "Diastolic Blood Pressure (mm Hg) | 71 ± 6 | 1 ± 5 | 0.12"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Two-step hyperinsulinemic-euglycemic clamp (10 and 50 mU/min/m2): GIR, oxidative and nonoxidative disposal, clamp RQ and metabolic flexibility, thermic effect of glucose (Table 1, Figures 1B, 1D, 3, 4B). Plasma insulin during the clamp is not printed.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "24-hour chamber RQ, awake RQ, sleep RQ, chamber metabolic flexibility, 24 h substrate oxidation, 24 h and sleep energy expenditure, thermic effect of food (Figures 1A, 1C, 2, 4A, Table 1). The meal times and gram amounts in the chamber are not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Post-overfeeding values and changes after 8 weeks of 40% overfeeding (all tables and figures)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_overfeeding"
+      }
+    },
+    {
+      "what": "Correlations of metabolic adaptation with change in sleep RQ and with carbohydrate and fat oxidation (Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "metabolic_adaptation"
+      }
+    }
+  ]
+}

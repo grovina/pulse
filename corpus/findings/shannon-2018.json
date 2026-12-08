@@ -1,0 +1,249 @@
+{
+  "paper": "shannon-2018",
+  "citation": {
+    "authors": "Shannon C, Merovci A, Xiong J et al.",
+    "title": "Effect of Chronic Hyperglycemia on Glucose Metabolism in Subjects With Normal Glucose Tolerance",
+    "journal": "Diabetes",
+    "year": 2018,
+    "doi": "10.2337/db18-0439",
+    "pmid": "30213826",
+    "pmcid": "PMC6245228"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 45.0,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.3,
+      "sd": 1.1,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Lean NGT subjects without family history of T2D (FH-, n=10 in Table 1; sex 7 male/3 female). Age and BMI are mean ± SD from Table 1 (footnote: 'Data are mean ± SD or n'). Subjects were screened as healthy with normal glucose tolerance by OGTT. Findings use the baseline insulin clamp before the 3-day glucose infusion."
+  },
+  "protocols": [
+    {
+      "name": "baseline_clamp_fh_neg",
+      "description": "FH- subjects, 07:00 after a 10-h fast: 2-h basal [3-3H]glucose equilibration, then a 4-h euglycemic insulin clamp (80 mU/m2/min) at the measured steady-state plasma insulin 163 uU/mL and glucose 94.8 mg/dL (Table 2, baseline clamp).",
+      "duration_min": 360,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 360,
+            "level": 163.0
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 360,
+            "level": 94.8
+          }
+        ]
+      },
+      "assumed": []
+    },
+    {
+      "name": "baseline_clamp_fh_pos",
+      "description": "FH+ subjects (two or more first-degree relatives with T2D), same 2-h basal plus 4-h euglycemic insulin clamp at the measured steady-state insulin 172 uU/mL and glucose 95.9 mg/dL (Table 2, baseline clamp).",
+      "duration_min": 360,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 360,
+            "level": 172.0
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 360,
+            "level": 95.9
+          }
+        ]
+      },
+      "population": {
+        "age_years": {
+          "mean": 43.0,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.1,
+          "sd": 1.2,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "first_degree_relative_type_2_diabetes",
+            "what": "two or more first-degree relatives with T2D",
+            "location": {
+              "where": "Research Design and Methods, Subjects",
+              "quote": "FH+ was defined as two or more first-degree relatives (mother, father, siblings, or children) with T2D"
+            }
+          }
+        ]
+      },
+      "assumed": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "fh_neg_clamp_tgd",
+      "description": "Insulin-stimulated total glucose disposal in FH- subjects, baseline euglycemic clamp (last 30 min of the 4-h clamp)",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_clamp_fh_neg"
+      ],
+      "window": {
+        "start_min": 330,
+        "end_min": 360
+      },
+      "value": 11.49,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.91,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, baseline insulin clamp, row TGD, column FH-",
+        "quote": "TGD (mg/kg/min) | 11.49 ± 0.91"
+      }
+    },
+    {
+      "id": "fh_pos_clamp_tgd",
+      "description": "Insulin-stimulated total glucose disposal in FH+ subjects, baseline euglycemic clamp (last 30 min)",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_clamp_fh_pos"
+      ],
+      "window": {
+        "start_min": 330,
+        "end_min": 360
+      },
+      "value": 9.32,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.49,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, baseline insulin clamp, row TGD, column FH+",
+        "quote": "TGD (mg/kg/min) | 11.49 ± 0.91 | 9.32 ± 0.49"
+      }
+    },
+    {
+      "id": "fh_neg_basal_egp",
+      "description": "Basal endogenous glucose production in FH- subjects, last 30 min of the 2-h tracer equilibration before the baseline clamp",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_clamp_fh_neg"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 120
+      },
+      "value": 2.33,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, baseline insulin clamp, row bEGP, column FH-",
+        "quote": "bEGP (mg/kg/min) | 2.33 ± 0.08"
+      }
+    },
+    {
+      "id": "fh_pos_basal_egp",
+      "description": "Basal endogenous glucose production in FH+ subjects, last 30 min of the basal tracer equilibration before the baseline clamp",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_clamp_fh_pos"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 120
+      },
+      "value": 2.09,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.09,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, baseline insulin clamp, row bEGP, column FH+",
+        "quote": "bEGP (mg/kg/min) | 2.33 ± 0.08 | 2.09 ± 0.09"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "3-day glucose infusion raising plasma glucose by ~45 mg/dL, then repeat clamp: TGD, bEGP, rEGP and fasting insulin/FFA/glucose on days 1-4 (Table 2 post-infusion, Figure 2)",
+      "missing": {
+        "kind": "timescale",
+        "name": "days_of_hyperglycemia"
+      }
+    },
+    {
+      "what": "glucose oxidation, nonoxidative glucose disposal, lipid oxidation and RER from indirect calorimetry (Table 2, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_oxidation"
+      }
+    },
+    {
+      "what": "muscle biopsy measures: glycogen, G6P, GS, GSK3b, PDH, PDK4, Akt, O-GlcNAc, GFAT1, OGT, LCAC (Figures 4-6)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_enzyme_signaling"
+      }
+    },
+    {
+      "what": "OGTT glucose and insulin time courses by group (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "saline-infusion control group (n=5) clamp values (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "paper": "eldor-2017",
+  "citation": {
+    "authors": "Eldor R, Norton L, Fourcaudot M et al.",
+    "title": "Increased lipid availability for three days reduces whole body glucose uptake, impairs muscle mitochondrial function and initiates opposing effects on PGC-1α promoter methylation in healthy subjects",
+    "journal": "PLoS ONE",
+    "year": 2017,
+    "doi": "10.1371/journal.pone.0188208",
+    "pmid": "29261667",
+    "pmcid": "PMC5737973"
+  },
+  "population": {
+    "n": 9,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 37.2,
+      "sd": 9.6,
+      "min": 22.0,
+      "max": 40.0
+    },
+    "bmi": {
+      "mean": 23.6,
+      "sd": 3.6,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Nine healthy normal glucose tolerant subjects (4 females/5 males) who all had a normal 2-hour OGTT. Age 37.2±3.2 years (range 22-40) and BMI 23.6±1.2 kg/m2 are printed as mean ± standard error (the paper states values are mean ± SE). The SDs are computed as SE x sqrt(9)."
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasted_morning",
+      "description": "Baseline study before any lipid infusion: fasting samples after a 10-hour overnight fast, in the morning before the basal tracer period of the clamp",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_ffa",
+      "description": "Baseline fasting plasma FFA before the 3-day lipid infusion (mean ± SE, n = 9)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 440.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 93.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Plasma FFA concentration",
+        "quote": "Baseline fasting plasma FFA concentration was 440±93 μmol/L."
+      }
+    },
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Baseline fasting plasma glucose of the nine completers (mean ± SE, n = 9)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 99.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Methods, Subjects",
+        "quote": "FPG = 99±3 mg/dl"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Baseline fasting insulin 3.6±0.7 printed as 'mIU/ml' in the text (Results); the printed unit converts to an implausible level and Fig 1c uses μIU/ml, so it is a misprint and is left out",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "3-day intravenous Liposyn (20% triglyceride) plus heparin infusion arm: post-infusion FFA, insulin, TGD, EGP, hyperglycemic clamp insulin and mitochondrial results",
+      "missing": {
+        "kind": "input",
+        "name": "lipid_infusion"
+      }
+    },
+    {
+      "what": "Insulin-stimulated total glucose disposal and EGP suppression in the euglycemic clamp (80 mU/m2/min insulin infusion; Results, Fig 1a-b); plasma insulin during the clamp is not printed",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Insulin responses in the two-step hyperglycemic clamp (+125 and +300 mg/dL, arginine) at baseline (Results, Fig 1c)",
+      "missing": {
+        "kind": "input",
+        "name": "hyperglycemic_clamp_with_arginine"
+      }
+    },
+    {
+      "what": "Mitochondrial ATP synthesis, H2O2 production, PGC-1α expression, promoter methylation and DNMT expression (Figs 2-4)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_mitochondrial_function_and_methylation"
+      }
+    }
+  ]
+}

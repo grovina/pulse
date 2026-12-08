@@ -1,0 +1,39 @@
+{
+  "paper": "bertozzi-2019",
+  "citation": {
+    "authors": "Bertozzi B, Backhaus J, Iwen A et al.",
+    "title": "MON-115 Acute BAT Activation Improves Glucose Tolerance and Beta-Cell Secretion and Facilities Lipid over Glucose Utilization in Obese Metabolically Healthy Males",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2019,
+    "doi": "10.1210/js.2019-mon-115",
+    "pmcid": "PMC6551049"
+  },
+  "reported": [
+    {
+      "what": "Fasting glucose was lower during moderate cold exposure than at thermoneutrality. Only a p-value is printed, with no glucose values or uncertainties.",
+      "location": {
+        "where": "Abstract, Major results",
+        "quote": "Compared to thermoneutrality, fasting glucose was significantly decreased upon moderate cold exposure (p=0.03)."
+      }
+    },
+    {
+      "what": "Plasma glucose AUC after the glucose challenge was reduced in the cold arm. Only a p-value is printed.",
+      "location": {
+        "where": "Abstract, Major results",
+        "quote": "The AUC of plasma glucose was reduced following the glucose challenge (total AUC p=0.009)"
+      }
+    },
+    {
+      "what": "Serum insulin was higher during the first 30 minutes of the ivGTT and over its whole duration in the cold arm. Only p-values are printed.",
+      "location": {
+        "where": "Abstract, Major results",
+        "quote": "larger concentrations of serum insulin were found both during the first 30 minutes of the ivGTT and over its entire duration (AUC t0-t30 p=0.002, total AUC p<0.001)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The record is a conference abstract. It prints no glucose, insulin or lipid values, only p-values, and the one number it gives for the group is age and BMI (a ± with no stated SD or SEM). So no finding can be written. The cold-exposure arm would also need a water-perfused cooling suit input, which the model does not have."
+}

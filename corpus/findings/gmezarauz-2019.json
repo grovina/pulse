@@ -1,0 +1,108 @@
+{
+  "paper": "gmezarauz-2019",
+  "citation": {
+    "authors": "Gómez-Arauz AY, Bueno-Hernández N, Palomera LF et al.",
+    "title": "A Single 48 mg Sucralose Sip Unbalances Monocyte Subpopulations and Stimulates Insulin Secretion in Healthy Young Adults",
+    "journal": "Journal of Immunology Research",
+    "year": 2019,
+    "doi": "10.1155/2019/6105059",
+    "pmid": "31183389",
+    "pmcid": "PMC6512026"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 21.55,
+      "sd": 2.18,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.58,
+      "sd": 3.63,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Placebo arm (n = 20; 8 women, 12 men) of a parallel-group trial of healthy adult volunteers aged 18-35 with HOMA <= 3.8. Age and BMI are mean ± SD from Table 1, placebo column."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting blood glucose of the placebo group after an 8-10 h overnight fast, before the OGTT (Table 1 baseline; draw time not stated)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_fasting_glucose",
+      "description": "Baseline blood glucose of the placebo group (Table 1), taken as the fasting level before the 75 g OGTT. The table does not state the draw time; it is assumed to be the fasting sample.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 88.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.65,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'Blood glucose (mg/dL)', column Placebo",
+        "quote": "Blood glucose (mg/dL) | 88.20 ± 6.65"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "48 mg sucralose sip 15 min before the OGTT: glucose and insulin curves and differences versus placebo (Figure 1, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "sucralose_sweetener"
+      }
+    },
+    {
+      "what": "placebo-arm glucose curve through the OGTT (Figure 1a); values are only in the plot and were not entered",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "serum insulin curve in the placebo arm (Figure 1b) and baseline insulin (Table 1): the paper prints the unit as µU/L, which the loader would read 1000-fold too low",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "monocyte subpopulation percentages and CD11c/CD206 expression (Figures 2-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "monocyte_subpopulations"
+      }
+    },
+    {
+      "what": "correlations of monocyte subsets with glucose and insulin (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "monocyte_subpopulations"
+      }
+    }
+  ]
+}

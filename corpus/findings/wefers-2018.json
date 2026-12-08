@@ -1,0 +1,169 @@
+{
+  "paper": "wefers-2018",
+  "citation": {
+    "authors": "Wefers J, van Moorsel D, Hansen J et al.",
+    "title": "Circadian misalignment induces fatty acid metabolism gene profiles and compromises insulin sensitivity in human skeletal muscle",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "year": 2018,
+    "doi": "10.1073/pnas.1722295115",
+    "pmid": "29987027",
+    "pmcid": "PMC6065021"
+  },
+  "population": {
+    "n": 14,
+    "sex": "male",
+    "age_years": {
+      "mean": 22.4,
+      "sd": 2.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.3,
+      "sd": 2.1,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Fourteen healthy lean young men, nonsmokers, no medication, not shift workers; randomized crossover of a control and a 12-h shifted (circadian misalignment) protocol in a respiration chamber."
+  },
+  "protocols": [
+    {
+      "name": "control_fasted_morning",
+      "description": "Control (circadian aligned) condition: overnight-fasted plasma sample 15 min after waking, 7 AM, after a 23:00-07:00 sleep opportunity",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_7am_glucose",
+      "description": "Plasma glucose in the overnight fasted state at 7 AM, control condition",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 14
+      },
+      "location": {
+        "where": "Results, Circadian Misalignment Alters Fasting Plasma Metabolites (Fig. 2A); 7 AM value, control",
+        "quote": "control: 5.0 ± 0.1 and 5.0 ± 0.1 mmol/L, 7 AM and 7 PM"
+      }
+    },
+    {
+      "id": "control_7am_insulin",
+      "description": "Plasma insulin in the overnight fasted state at 7 AM, control condition",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.0,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 14
+      },
+      "location": {
+        "where": "Results, Circadian Misalignment Alters Fasting Plasma Metabolites (Fig. 2B); 7 AM value, control",
+        "quote": "control: 12.0 ± 1.1 and 7.4 ± 0.7 µU/mL, 7 AM and 7 PM"
+      }
+    },
+    {
+      "id": "control_7am_ffa",
+      "description": "Plasma free fatty acids in the overnight fasted state at 7 AM, control condition",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 389.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 47.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Results, Circadian Misalignment Alters Fasting Plasma Metabolites (Fig. 2C); 7 AM value, control",
+        "quote": "control: 389 ± 47 and 433 ± 51 µmol/L, 7 AM and 7 PM"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Circadian-misalignment arm (12-h behavioural shift, expressible as shifted sleep_wake and meals): fasted glucose, insulin, FFA, triglycerides at 7 PM and 7 AM (Fig. 2) and basal FFA before the clamp",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Sleeping metabolic rate and RER, control vs misalignment (Results, Circadian Misalignment Increases Sleeping Metabolic Rate)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Two-step hyperinsulinemic euglycemic clamp: EGP, delta Rd, glucose oxidation, NOGD control vs misalignment (Fig. 3); plasma insulin during the clamp is not printed, only the infusion rates 10 and 40 mU/m2/min",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Control 7 PM pre-dinner values (non-fasted, after lunch and snack) for glucose, insulin, FFA, triglycerides (Fig. 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Plasma triglycerides (Fig. 2D)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "Muscle clock gene mRNA, mitochondrial respiration, microarray and pathway analyses (Figs. 4, 5, SI)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_gene_expression"
+      }
+    },
+    {
+      "what": "Core body temperature curves (SI Appendix Fig. S1) are in SI only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

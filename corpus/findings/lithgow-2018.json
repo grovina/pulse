@@ -1,0 +1,346 @@
+{
+  "paper": "lithgow-2018",
+  "citation": {
+    "authors": "Lithgow HM, Leggate M",
+    "title": "The Effect of a Single Bout of High Intensity Intermittent Exercise on Glucose Tolerance in Non-diabetic Older Adults",
+    "journal": "International Journal of Exercise Science",
+    "year": 2018,
+    "doi": "10.70252/wfkf5811",
+    "pmid": "29795727",
+    "pmcid": "PMC5955290"
+  },
+  "population": {
+    "n": 14,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 64.0,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.7,
+      "sd": 2.8,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 29.5,
+      "sd": 6.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Fourteen healthy, recreationally active older adults (12 men, 2 women) who completed all trials; BMI 20-30 kg/m2 at enrolment. Age, BMI and VO2peak are mean ± SD from Table 1 (Table 1, Relative VO2peak: '29.5 ± 6.6'; incremental cycle test to exhaustion). Glucose tolerance was not screened by a test, and three participants had fasting glucose above 7.0 mmol/L in the control trial, so status is unselected."
+  },
+  "protocols": [
+    {
+      "name": "control_ogtt",
+      "description": "Control trial (no exercise the day before): 75 g OGTT after an overnight fast. 82.5 g dextrose monohydrate (= 75 g glucose) in 290 mL water plus 10 mL lemon juice, drunk within 5 min; samples at 0, 30, 60, 90, 120 min; participants seated at rest.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "dextrose monohydrate drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "control_fasted",
+      "description": "Control trial fasted sample (and baseline resting HR/BP) drawn before the OGTT drink, after an overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose on the control (no exercise) trial, n=14; three participants exceeded 7.0 mmol/L.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.9,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose', column Control",
+        "quote": "Fasting glucose, mmol·L−1 | 6.2 ± 0.9"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting plasma insulin on the control (no exercise) trial, n=14.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.6,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.4,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting insulin', column Control",
+        "quote": "Fasting insulin, mU·L−1 | 5.6 ± 2.4"
+      }
+    },
+    {
+      "id": "baseline_sbp",
+      "description": "Resting systolic blood pressure at the baseline visit (supine after 5 min rest, morning after overnight fast), n=14; timing of the table value assumed to be the fasted morning.",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 138.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure'",
+        "quote": "Systolic blood pressure (mmHg) | 138 ± 9"
+      }
+    },
+    {
+      "id": "baseline_dbp",
+      "description": "Resting diastolic blood pressure at the baseline visit (supine after 5 min rest, morning after overnight fast), n=14.",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 85.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure'",
+        "quote": "Diastolic blood pressure (mmHg) | 85 ± 6"
+      }
+    },
+    {
+      "id": "baseline_hr_rest",
+      "description": "Resting heart rate from the baseline participant table, n=14; the paper does not say when it was taken, entered on the fasted morning.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 64.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, row 'HR rest'",
+        "quote": "HR rest (bpm) | 64 ± 8"
+      }
+    },
+    {
+      "id": "control_ogtt_glucose_curve",
+      "description": "Plasma glucose during the 75 g OGTT, control trial, read from the plot (Figure 2, solid line). Bars read as one-sided SD tops, with generous uncertainty; values approximate to about ±0.3 mmol/L.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.9,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 8.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.7,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 8.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.4,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 7.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.5,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.7,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2 (read from the plot, control line)",
+        "quote": "Plasma glucose concentrations in response to a 75 g OGTT for all three trials: control, MOD, and HIIT."
+      }
+    },
+    {
+      "id": "control_ogtt_insulin_curve",
+      "description": "Plasma insulin during the 75 g OGTT, control trial, read from the plot (Figure 3, solid line). Values approximate (about ±3 mU/L); SDs read from one-sided bars, generous.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "unit": "mU/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.4,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 36.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 30.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 48.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 35.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 51.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 56.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 44.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 62.0,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3 (read from the plot, control line)",
+        "quote": "Plasma insulin concentrations in response to a 75 g OGTT for all three trials: control, MOD, and HIIT."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "OGTT after HIIT or MOD exercise 24 h earlier: glucose and insulin curves, fasting values, and the HIIT-vs-control insulin difference (Table 2, Figures 2-3, Results); the diet between the exercise bout and the next-morning OGTT is not reported",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Glucose AUC and insulin AUC (Table 2): printed in mmol·h−1·L−1 and mU·h−1·L−1, which do not match the magnitudes of 0-120 min areas, so the time unit is implausible",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "ISI (Matsuda) and HOMA-IR indices (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "IL-6, TNF-alpha, CRP, cholesterol, triglycerides, HDL and LDL cholesterol at fasting (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_and_lipid_markers"
+      }
+    }
+  ]
+}

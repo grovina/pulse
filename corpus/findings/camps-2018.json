@@ -1,0 +1,265 @@
+{
+  "paper": "camps-2018",
+  "citation": {
+    "authors": "Camps SG, Lim J, Ishikado A et al.",
+    "title": "Co-Ingestion of Rice Bran Soymilk or Plain Soymilk with White Bread: Effects on the Glycemic and Insulinemic Response",
+    "journal": "Nutrients",
+    "year": 2018,
+    "doi": "10.3390/nu10040449",
+    "pmid": "29617350",
+    "pmcid": "PMC5946234"
+  },
+  "population": {
+    "n": 15,
+    "sex": "male",
+    "age_years": {
+      "mean": 28.6,
+      "sd": 6.2,
+      "min": 22.4,
+      "max": 41.6
+    },
+    "bmi": {
+      "mean": 22.5,
+      "sd": 2.32,
+      "min": 19.4,
+      "max": 26.5
+    },
+    "status": "healthy",
+    "description": "Fifteen analysed healthy Chinese men in Singapore (17 completed, 2 excluded); the paper calls them healthy and excluded metabolic disease, with fasting glucose below 7 mmol/L. Age and BMI are mean ± SEM from Table 2; SD computed as SEM x sqrt(15)."
+  },
+  "protocols": [
+    {
+      "name": "bread",
+      "description": "Control: white bread (95.8 g) with 195 mL liquid; Table 1: 50.0 g available CHO, 1.8 g fat, 9.5 g protein, 2.4 g fibre. 30 min fasted run-in, meal at minute 30, samples to 120 min after the meal.",
+      "duration_min": 151,
+      "start_hour": 9.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 50.0,
+          "fat_g": 1.8,
+          "protein_g": 9.5,
+          "fibre_g": 2.4,
+          "form": "mixed",
+          "food": "white bread"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "rbs",
+      "description": "White bread (89.5 g) with 195 mL rice bran soymilk; Table 1: 56.4 g available CHO (65.0 total minus 8.6 fibre), 5.1 g fat, 12.3 g protein. 30 min run-in, meal at minute 30.",
+      "duration_min": 151,
+      "start_hour": 9.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 56.4,
+          "fat_g": 5.1,
+          "protein_g": 12.3,
+          "fibre_g": 8.6,
+          "protein_source": "mixed",
+          "form": "mixed",
+          "food": "white bread and rice bran soymilk"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "sfs",
+      "description": "White bread (91.4 g) with 195 mL sugar-free soymilk; Table 1: 50.0 g available CHO (54.8 total minus 4.8 fibre), 5.3 g fat, 16.9 g protein. 30 min run-in, meal at minute 30.",
+      "duration_min": 151,
+      "start_hour": 9.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 50.0,
+          "fat_g": 5.3,
+          "protein_g": 16.9,
+          "fibre_g": 4.8,
+          "protein_source": "mixed",
+          "form": "mixed",
+          "food": "white bread and sugar-free soymilk"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting blood glucose of the 15 analysed men (Table 2), entered as the mean over the fasted run-in before the control meal. Capillary finger-prick HemoCue readings.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "bread"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting blood glucose (mmol/L)', column Mean ± SEM",
+        "quote": "Fasting blood glucose (mmol/L) | 4.7 ± 0.1"
+      }
+    },
+    {
+      "id": "gi_rbs_vs_bread",
+      "description": "Glycemic index of white bread with rice bran soymilk relative to white bread alone (control = 100): ratio of 0-120 min glucose iAUC (positive area only), printed as GI 83.1 (SEM 7.7). The paper's GI is a mean of per-person ratios; here it is taken as the ratio of increments.",
+      "marker": "glucose",
+      "statistic": "ratio_increments",
+      "protocols": [
+        "bread",
+        "rbs"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.831,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.077,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "the GI of white bread when co-ingested with RBS was 83.1 (±7.7)"
+      }
+    },
+    {
+      "id": "gi_sfs_vs_bread",
+      "description": "Glycemic index of white bread with sugar-free soymilk relative to white bread alone (control = 100): ratio of 0-120 min glucose iAUC, printed as 77.5 (SEM 10.1).",
+      "marker": "glucose",
+      "statistic": "ratio_increments",
+      "protocols": [
+        "bread",
+        "sfs"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.775,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.101,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "the GI of white bread when co-ingested with SFS was 77.5 (±10.1)"
+      }
+    },
+    {
+      "id": "ii_rbs_vs_bread",
+      "description": "Insulinemic index of white bread with rice bran soymilk relative to white bread alone (control = 100): ratio of 0-120 min insulin iAUC, printed as 111.4 (SEM 12.0).",
+      "marker": "insulin",
+      "statistic": "ratio_increments",
+      "protocols": [
+        "bread",
+        "rbs"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.114,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.12,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "the II of white bread when co-ingested with RBS was 111.4 (±12.0)"
+      }
+    },
+    {
+      "id": "ii_sfs_vs_bread",
+      "description": "Insulinemic index of white bread with sugar-free soymilk relative to white bread alone (control = 100): ratio of 0-120 min insulin iAUC, printed as 99.0 (SEM 9.5).",
+      "marker": "insulin",
+      "statistic": "ratio_increments",
+      "protocols": [
+        "bread",
+        "sfs"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.99,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.095,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "the II of white bread when co-ingested with SFS was 99.0 (±9.5)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose and insulin time courses over 180 min for control, RBS and SFS (Figures 1a and 2a)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Absolute glucose and insulin iAUC values (Figures 1b and 2b)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Glucose/insulin ratio of iAUC over the first 30 min (control 123.5, RBS 43.1, SFS 60.0; Figure 3 and Results). It is a ratio of two areas on a x1000 scale and is not one of the statistics.",
+      "missing": {
+        "kind": "operator",
+        "name": "ratio_of_areas_across_markers"
+      }
+    }
+  ]
+}

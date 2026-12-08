@@ -1,0 +1,40 @@
+{
+  "paper": "mchill-2018",
+  "citation": {
+    "authors": "McHill AW, Hull JT, McMullan CJ et al.",
+    "title": "Chronic Insufficient Sleep Has a Limited Impact on Circadian Rhythmicity of Subjective Hunger and Awakening Fasted Metabolic Hormones",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2018,
+    "doi": "10.3389/fendo.2018.00319",
+    "pmid": "29946297",
+    "pmcid": "PMC6005823"
+  },
+  "reported": [
+    {
+      "what": "Fasted glucose and insulin at 60-degree circadian-phase bins, Control vs chronic sleep restriction, during a 20 h forced-desynchrony protocol. The values and SEM error bars appear only in the plot, and the text prints no numbers for them.",
+      "location": {
+        "where": "Results, second subsection (Figure 3)",
+        "quote": "fasted insulin and glucose levels did not have significant condition or condition-by-circadian phase interaction effects between CSR and Control conditions (Figure 3, all p > 0.12)"
+      }
+    },
+    {
+      "what": "Subjective hunger, fasted leptin and fasted ghrelin by circadian-phase bin and condition. These are plotted only (Figure 2), with SEM error bars, and the text prints no per-bin means.",
+      "location": {
+        "where": "Results, first subsection (Figure 2)",
+        "quote": "Leptin, a satiety hormone, exhibited significant circadian rhythmicity (Figures 2C,D, both p < 0.05), with a peak at 0° and a nadir at 120° for both the Control and CSR conditions."
+      }
+    },
+    {
+      "what": "Fasted adiponectin and cortisol by circadian-phase bin and condition. These are plotted only (Figure 4), with SEM error bars, and the text prints no per-bin means.",
+      "location": {
+        "where": "Results, second subsection (Figure 4)",
+        "quote": "Finally, fasted cortisol also exhibited an expected robust circadian rhythm (Figures 4C,D, both p < 0.001) with a peak in the early morning hours at 60° and a nadir during the evening at 300° for both conditions."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "figure_only"
+  },
+  "detail": "Every outcome is a single fasted draw 5 min after waking on a 20 h forced-desynchrony schedule, binned by each person's circadian phase (60-degree bins). Draw clock times therefore differ across people and days, and the figures' clock-hour axis is only for a hypothetical 2300-0700 sleeper. Meal and sleep timing for a bin cannot be given as one protocol. The only measured values are in the figures, and the text prints no per-bin means. The population's age and BMI are in the text but are not findings."
+}

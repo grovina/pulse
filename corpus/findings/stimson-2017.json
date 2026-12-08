@@ -1,0 +1,170 @@
+{
+  "paper": "stimson-2017",
+  "citation": {
+    "authors": "Stimson RH, Anderson AJ, Ramage LE et al.",
+    "title": "Acute physiological effects of glucocorticoids on fuel metabolism in humans are permissive but not direct",
+    "journal": "Diabetes, Obesity & Metabolism",
+    "year": 2017,
+    "doi": "10.1111/dom.12899",
+    "pmid": "28177189",
+    "pmcid": "PMC5484992"
+  },
+  "population": {
+    "n": 20,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Twenty healthy men (BMI 20 to 25 kg/m2 inclusion; normal screening blood tests), randomised to a low-insulin or a high-insulin group (n = 10 each) in a crossover of three glucocorticoid phases. Age and BMI are given per insulin group in Table 1 (mean ± SEM). SDs were computed as SEM x sqrt(10) and are used for the arm overrides. Visits used metyrapone on the Low GC phase; fat mass was taken from the Low GC column, with no hydrocortisone."
+  },
+  "protocols": [
+    {
+      "name": "fasted_low_insulin_group",
+      "description": "Visit baseline after an overnight fast in the low-insulin group, Low GC phase (metyrapone plus placebo), before infusions; fat mass by bioimpedance (Table 1). Age SD 4.7 x sqrt(10) = 14.9; BMI SD 0.5 x sqrt(10) = 1.6.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 36.9,
+          "sd": 14.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.2,
+          "sd": 1.6,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_high_insulin_group",
+      "description": "Visit baseline after an overnight fast in the high-insulin group, Low GC phase (metyrapone plus placebo), before infusions; fat mass by bioimpedance (Table 1). Age SD 5.2 x sqrt(10) = 16.4; BMI SD 0.4 x sqrt(10) = 1.3.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 29.9,
+          "sd": 16.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.0,
+          "sd": 1.3,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fat_mass_low_insulin_group",
+      "description": "Fat mass (bioimpedance) of the low-insulin group at the Low GC visit, Table 1 column Low insulin / Low GC",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_low_insulin_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13.6,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.8,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass (kg)', column Low insulin (n = 10) / Low GC",
+        "quote": "Fat mass (kg) | 13.6 ± 0.8 | 14.1 ± 1.0 | 14.1 ± 0.9 | 12.7 ± 1.2 | 13.4 ± 1.3 | 13.0 ± 1.3"
+      }
+    },
+    {
+      "id": "fat_mass_high_insulin_group",
+      "description": "Fat mass (bioimpedance) of the high-insulin group at the Low GC visit, Table 1 column High insulin / Low GC",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_high_insulin_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.7,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.2,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass (kg)', column High insulin (n = 10) / Low GC",
+        "quote": "Fat mass (kg) | 13.6 ± 0.8 | 14.1 ± 1.0 | 14.1 ± 0.9 | 12.7 ± 1.2 | 13.4 ± 1.3 | 13.0 ± 1.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glycerol Ra, NEFA, EGP and glucose disposal under low, medium and high cortisol with low or high insulin, at steady state and during adrenaline (Figure 2; values are bar-only)",
+      "missing": {
+        "kind": "input",
+        "name": "hydrocortisone_infusion"
+      }
+    },
+    {
+      "what": "Somatostatin pancreatic clamp with glucagon and growth hormone replacement, metyrapone blockade and the adrenaline infusion, present in every infusion arm",
+      "missing": {
+        "kind": "input",
+        "name": "somatostatin_pancreatic_clamp"
+      }
+    },
+    {
+      "what": "Heart rate and blood pressure at steady state and during adrenaline (Table 1), total glucose infused (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "hydrocortisone_infusion"
+      }
+    },
+    {
+      "what": "Adipose and adipocyte mRNA for ATGL, HSL, CGI-58, G0S2 and others (Figure 3), and in vitro glycerol release (Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipose_gene_expression"
+      }
+    },
+    {
+      "what": "Hormone time courses: cortisol, insulin, glucose, GH, adrenaline and glucagon (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting NEFA, temperature, cholesterol and triglycerides by GC phase (Table 1), drawn after overnight metyrapone and hydrocortisone doses",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    }
+  ]
+}

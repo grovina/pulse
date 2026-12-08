@@ -1,0 +1,40 @@
+{
+  "paper": "kapitza-2017",
+  "citation": {
+    "authors": "Kapitza C, Dahl K, Jacobsen JB et al.",
+    "title": "Effects of semaglutide on beta cell function and glycaemic control in participants with type 2 diabetes: a randomised, double-blind, placebo-controlled trial",
+    "journal": "Diabetologia",
+    "year": 2017,
+    "doi": "10.1007/s00125-017-4289-0",
+    "pmid": "28526920",
+    "pmcid": "PMC5491562"
+  },
+  "reported": [
+    {
+      "what": "IVGTT first- and second-phase insulin AUC, semaglutide versus placebo, as change-from-baseline treatment ratios (ETR). These are drug-effect ratios and need a semaglutide input.",
+      "location": {
+        "where": "Results, paragraph 2 and Figure 3",
+        "quote": "ETR [95% CI] 3.02 [2.53, 3.60] and 2.10 [1.86, 2.37]"
+      }
+    },
+    {
+      "what": "24 h meal test: semaglutide versus placebo treatment ratios for glucose and glucagon AUC0-24h. Only ratios are printed; absolute placebo or baseline levels appear only in Figure 5, with no error bars.",
+      "location": {
+        "where": "Table 2, row 'Glucose', column Overall",
+        "quote": "Glucose | 0.78 (0.74, 0.83) | 0.71 (0.67, 0.76) | 0.79 (0.74, 0.85) | 0.80 (0.75, 0.86) | 0.78 (0.74, 0.82)"
+      }
+    },
+    {
+      "what": "Graded glucose infusion test in semaglutide, placebo and untreated healthy groups: insulin secretion rate and glucagon AUC over 5-12 mmol/l, printed as geometric mean with coefficient of variation. This is neither an SD of the logs nor a CI. ISR is also not a model marker.",
+      "location": {
+        "where": "Table 3, row 'ISR AUC5-12mmol, pmol/kg'",
+        "quote": "ISR AUC5–12mmol, pmol/kg | 43.9 (44.6) | 19.5 (43.3) | 45.7 (31.0)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "glp1_receptor_agonist_semaglutide"
+  },
+  "detail": "The paper's main results are effects of once-weekly semaglutide, a drug input the protocol cannot express. The placebo and baseline arms are plotted only as geometric-mean curves with no error bars (Figures 2 and 5), and the printed numbers are treatment ratios. Nothing can be entered with a stated uncertainty."
+}

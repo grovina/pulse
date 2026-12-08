@@ -1,0 +1,621 @@
+{
+  "paper": "someya-2018",
+  "citation": {
+    "authors": "Someya Y, Tamura Y, Suzuki R et al.",
+    "title": "Characteristics of Glucose Metabolism in Underweight Japanese Women",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2018,
+    "doi": "10.1210/js.2017-00418",
+    "pmid": "29600294",
+    "pmcid": "PMC5838825"
+  },
+  "population": {
+    "n": 84,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "84 Japanese women in four groups: young underweight (n=31), young normal-weight (n=13), postmenopausal underweight (n=30) and postmenopausal normal-weight (n=10). Diabetes, hypertension, dyslipidemia and chronic disease were excluded. Glucose tolerance was not screened by a test, and some women had IGT. Per-group age and BMI are given in each protocol."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_young_underweight",
+      "description": "Young underweight women (BMI 17.4): 30 min fasted run-in, then 75 g oral glucose at minute 30; samples at 0, 30, 60, 90, 120 min after the load (minutes 30, 60, 90, 120, 150 of the arm).",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 24.7,
+          "sd": 2.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 17.4,
+          "sd": 0.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "ogtt_young_normal",
+      "description": "Young normal-weight women (BMI 20.4): 30 min fasted run-in, then 75 g oral glucose at minute 30; samples at minutes 30, 60, 90, 120, 150 of the arm.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 25.2,
+          "sd": 3.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 20.4,
+          "sd": 1.2,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "ogtt_post_underweight",
+      "description": "Postmenopausal underweight women (BMI 17.1): 30 min fasted run-in, then 75 g oral glucose at minute 30; samples at minutes 30, 60, 90, 120, 150 of the arm.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 56.2,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 17.1,
+          "sd": 0.7,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "ogtt_post_normal",
+      "description": "Postmenopausal normal-weight women (BMI 20.3): 30 min fasted run-in, then 75 g oral glucose at minute 30; samples at minutes 30, 60, 90, 120, 150 of the arm.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 56.8,
+          "sd": 5.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 20.3,
+          "sd": 1.0,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "yu_glucose_auc",
+      "description": "Glucose AUC during the 75 g OGTT, young underweight women. Table header is 'x 10^3', so 14.0 is entered as 14000 mg/dL x min. Samples at 0, 30, 60, 90, 120 min after the load; no baseline rule is stated, so this is the total trapezoid area.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_young_underweight"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 14000.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2300.0,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, row 'AUC for glucose during OGTT', column Young Underweight (n = 31)",
+        "quote": "AUC for glucose during OGTT, mg/min/dL × 103 | 14.0 ± 2.3 | 13.8 ± 2.5 | 16.2 ± 3.0 | 14.7 ± 1.1"
+      }
+    },
+    {
+      "id": "yu_insulin_auc",
+      "description": "Insulin AUC during the 75 g OGTT, young underweight women. Table header is 'x 10^3', so 5.1 is entered as 5100 uU/mL x min. Total trapezoid area.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_young_underweight"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 5100.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3100.0,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, row 'AUC for insulin during OGTT', column Young Underweight (n = 31)",
+        "quote": "AUC for insulin during OGTT, μU/min/mL × 103 | 5.1 ± 3.1 | 4.2 ± 1.5 | 3.2 ± 0.9 | 3.2 ± 1.4"
+      }
+    },
+    {
+      "id": "yu_fasting_glucose",
+      "description": "Fasting plasma glucose, young underweight women, taken as the mean over the fasted run-in.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_young_underweight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 85.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose', column Young Underweight",
+        "quote": "Fasting plasma glucose, mg/dL | 85.4 ± 6.0 | 86.0 ± 6.8 | 90.9 ± 6.2 | 93.2 ± 11.2"
+      }
+    },
+    {
+      "id": "yu_fasting_insulin",
+      "description": "Fasting plasma insulin, young underweight women, taken as the mean over the fasted run-in.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_young_underweight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 3.6,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.2,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma insulin', column Young Underweight",
+        "quote": "Fasting plasma insulin, μU/mL | 3.6 ± 1.2 | 4.1 ± 1.8 | 3.4 ± 1.3 | 4.5 ± 1.7"
+      }
+    },
+    {
+      "id": "yn_glucose_auc",
+      "description": "Glucose AUC during the 75 g OGTT, young normal-weight women. Table header is 'x 10^3', so 13.8 is entered as 13800 mg/dL x min. Total trapezoid area.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_young_normal"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 13800.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2500.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'AUC for glucose during OGTT', column Young Normal Weight (n = 13)",
+        "quote": "AUC for glucose during OGTT, mg/min/dL × 103 | 14.0 ± 2.3 | 13.8 ± 2.5 | 16.2 ± 3.0 | 14.7 ± 1.1"
+      }
+    },
+    {
+      "id": "yn_insulin_auc",
+      "description": "Insulin AUC during the 75 g OGTT, young normal-weight women. Table header is 'x 10^3', so 4.2 is entered as 4200 uU/mL x min. Total trapezoid area.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_young_normal"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 4200.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1500.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'AUC for insulin during OGTT', column Young Normal Weight (n = 13)",
+        "quote": "AUC for insulin during OGTT, μU/min/mL × 103 | 5.1 ± 3.1 | 4.2 ± 1.5 | 3.2 ± 0.9 | 3.2 ± 1.4"
+      }
+    },
+    {
+      "id": "yn_fasting_glucose",
+      "description": "Fasting plasma glucose, young normal-weight women, taken as the mean over the fasted run-in.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_young_normal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 86.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.8,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose', column Young Normal Weight",
+        "quote": "Fasting plasma glucose, mg/dL | 85.4 ± 6.0 | 86.0 ± 6.8 | 90.9 ± 6.2 | 93.2 ± 11.2"
+      }
+    },
+    {
+      "id": "yn_fasting_insulin",
+      "description": "Fasting plasma insulin, young normal-weight women, taken as the mean over the fasted run-in.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_young_normal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.1,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.8,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma insulin', column Young Normal Weight",
+        "quote": "Fasting plasma insulin, μU/mL | 3.6 ± 1.2 | 4.1 ± 1.8 | 3.4 ± 1.3 | 4.5 ± 1.7"
+      }
+    },
+    {
+      "id": "pu_glucose_auc",
+      "description": "Glucose AUC during the 75 g OGTT, postmenopausal underweight women. Table header is 'x 10^3', so 16.2 is entered as 16200 mg/dL x min. Total trapezoid area.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_post_underweight"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 16200.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3000.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row 'AUC for glucose during OGTT', column Postmenopausal Underweight (n = 30)",
+        "quote": "AUC for glucose during OGTT, mg/min/dL × 103 | 14.0 ± 2.3 | 13.8 ± 2.5 | 16.2 ± 3.0 | 14.7 ± 1.1"
+      }
+    },
+    {
+      "id": "pu_insulin_auc",
+      "description": "Insulin AUC during the 75 g OGTT, postmenopausal underweight women. Table header is 'x 10^3', so 3.2 is entered as 3200 uU/mL x min. Total trapezoid area.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_post_underweight"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 3200.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 900.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row 'AUC for insulin during OGTT', column Postmenopausal Underweight (n = 30)",
+        "quote": "AUC for insulin during OGTT, μU/min/mL × 103 | 5.1 ± 3.1 | 4.2 ± 1.5 | 3.2 ± 0.9 | 3.2 ± 1.4"
+      }
+    },
+    {
+      "id": "pu_fasting_glucose",
+      "description": "Fasting plasma glucose, postmenopausal underweight women, taken as the mean over the fasted run-in.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_post_underweight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 90.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.2,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose', column Postmenopausal Underweight",
+        "quote": "Fasting plasma glucose, mg/dL | 85.4 ± 6.0 | 86.0 ± 6.8 | 90.9 ± 6.2 | 93.2 ± 11.2"
+      }
+    },
+    {
+      "id": "pu_fasting_insulin",
+      "description": "Fasting plasma insulin, postmenopausal underweight women, taken as the mean over the fasted run-in.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_post_underweight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 3.4,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.3,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma insulin', column Postmenopausal Underweight",
+        "quote": "Fasting plasma insulin, μU/mL | 3.6 ± 1.2 | 4.1 ± 1.8 | 3.4 ± 1.3 | 4.5 ± 1.7"
+      }
+    },
+    {
+      "id": "pn_glucose_auc",
+      "description": "Glucose AUC during the 75 g OGTT, postmenopausal normal-weight women. Table header is 'x 10^3', so 14.7 is entered as 14700 mg/dL x min. Total trapezoid area.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_post_normal"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 14700.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1100.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'AUC for glucose during OGTT', column Postmenopausal Normal Weight (n = 10)",
+        "quote": "AUC for glucose during OGTT, mg/min/dL × 103 | 14.0 ± 2.3 | 13.8 ± 2.5 | 16.2 ± 3.0 | 14.7 ± 1.1"
+      }
+    },
+    {
+      "id": "pn_insulin_auc",
+      "description": "Insulin AUC during the 75 g OGTT, postmenopausal normal-weight women. Table header is 'x 10^3', so 3.2 is entered as 3200 uU/mL x min. Total trapezoid area.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_post_normal"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 3200.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1400.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'AUC for insulin during OGTT', column Postmenopausal Normal Weight (n = 10)",
+        "quote": "AUC for insulin during OGTT, μU/min/mL × 103 | 5.1 ± 3.1 | 4.2 ± 1.5 | 3.2 ± 0.9 | 3.2 ± 1.4"
+      }
+    },
+    {
+      "id": "pn_fasting_glucose",
+      "description": "Fasting plasma glucose, postmenopausal normal-weight women, taken as the mean over the fasted run-in.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_post_normal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 93.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.2,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose', column Postmenopausal Normal Weight",
+        "quote": "Fasting plasma glucose, mg/dL | 85.4 ± 6.0 | 86.0 ± 6.8 | 90.9 ± 6.2 | 93.2 ± 11.2"
+      }
+    },
+    {
+      "id": "pn_fasting_insulin",
+      "description": "Fasting plasma insulin, postmenopausal normal-weight women, taken as the mean over the fasted run-in.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_post_normal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.5,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.7,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma insulin', column Postmenopausal Normal Weight",
+        "quote": "Fasting plasma insulin, μU/mL | 3.6 ± 1.2 | 4.1 ± 1.8 | 3.4 ± 1.3 | 4.5 ± 1.7"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose and insulin at each OGTT time point (0, 30, 60, 90, 120 min) for the four groups (Figure 1); error bars are not labelled as SD or SEM in the caption",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Correlations of 2-hour OGTT glucose with lean body mass, insulinogenic index, IMCL, HDL, HbA1c etc. in underweight women (Table 2, Figure 2); the 2-hour glucose is not a model person factor and the partners are mostly not model markers",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_with_non_model_partner"
+      }
+    },
+    {
+      "what": "Insulinogenic index, IGT prevalence, HbA1c (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulinogenic_index"
+      }
+    },
+    {
+      "what": "Intramyocellular and intrahepatic lipid (1H-MRS), DXA lean and fat mass, muscle strength, triglycerides and cholesterol, dietary intake, physical activity (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "intramyocellular_lipid"
+      }
+    },
+    {
+      "what": "Multiple linear regression betas for 2-hour glucose determinants (Results B)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    }
+  ]
+}

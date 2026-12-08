@@ -1,0 +1,292 @@
+{
+  "paper": "carey-2017",
+  "citation": {
+    "authors": "Carey M, Gospin R, Goyal A et al.",
+    "title": "Opioid Receptor Activation Impairs Hypoglycemic Counterregulation in Humans",
+    "journal": "Diabetes",
+    "year": 2017,
+    "doi": "10.2337/db16-1478",
+    "pmid": "28860128",
+    "pmcid": "PMC5652610"
+  },
+  "population": {
+    "n": 12,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 32.3,
+      "sd": 7.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.1,
+      "sd": 3.5,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twelve healthy volunteers without diabetes (7 men, 5 women), in good health and taking no medications. Age and BMI are given as mean ± SEM (32.3 ± 2.2 y; 25.1 ± 1.0 kg/m2); the SDs shown are SE x sqrt(12), computed by the reader. Only the control arm (saline on day 1) is entered."
+  },
+  "protocols": [
+    {
+      "name": "hypo_clamp_after_saline",
+      "description": "Day 2 hyperinsulinemic stepped hypoglycemic clamp after saline infusion on day 1. Minute 0 is the start of the insulin infusion. Per Fig 1B and Fig 2, glucose holds at about 90 until 50 min, ramps to 80 (reached about 80 min), holds to 100, ramps to 70 (reached about 130), holds to 150, ramps to 60 (reached about 180), holds to 200. Ramps are entered as their midpoint levels (85, 75, 65). Insulin plateau is 38.3 uU/mL, the paper's measured mean during the control clamps.",
+      "duration_min": 201,
+      "start_hour": 10.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 201,
+            "level": 38.3
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 10,
+            "to_min": 50,
+            "level": 90.0
+          },
+          {
+            "from_min": 50,
+            "to_min": 80,
+            "level": 85.0
+          },
+          {
+            "from_min": 80,
+            "to_min": 100,
+            "level": 80.0
+          },
+          {
+            "from_min": 100,
+            "to_min": 130,
+            "level": 75.0
+          },
+          {
+            "from_min": 130,
+            "to_min": 150,
+            "level": 70.0
+          },
+          {
+            "from_min": 150,
+            "to_min": 180,
+            "level": 65.0
+          },
+          {
+            "from_min": 180,
+            "to_min": 201,
+            "level": 60.0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "saline_epinephrine_70step",
+      "description": "Plasma epinephrine at the 70 mg/dL glucose step after saline on day 1 (window = plateau, Fig 1B; the paper does not state its averaging window)",
+      "marker": "epinephrine",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hypo_clamp_after_saline"
+      ],
+      "window": {
+        "start_min": 130,
+        "end_min": 150
+      },
+      "value": 133.9,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.7,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Plasma Epinephrine and Norepinephrine Concentrations",
+        "quote": "averaging 133.9 ± 2.7 pg/mL in the control studies"
+      }
+    },
+    {
+      "id": "saline_epinephrine_60step",
+      "description": "Plasma epinephrine at the 60 mg/dL glucose step after saline on day 1 (window = plateau, Fig 1B)",
+      "marker": "epinephrine",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hypo_clamp_after_saline"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 200
+      },
+      "value": 419.4,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 20.4,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Plasma Epinephrine and Norepinephrine Concentrations",
+        "quote": "The average plasma epinephrine concentration at the 60 mg/dL glucose step was 419.4 ± 20.4 pg/mL in the control studies"
+      }
+    },
+    {
+      "id": "saline_gir_90step",
+      "description": "Glucose infusion rate at the 90 mg/dL step, saline control (window = plateau)",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hypo_clamp_after_saline"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 50
+      },
+      "value": 1.6,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Glucose Infusion Rates",
+        "quote": "1.6 ± 0.4 vs. 1.4 ± 0.4 mg/kg/min at 90 mg/dL"
+      }
+    },
+    {
+      "id": "saline_gir_80step",
+      "description": "Glucose infusion rate at the 80 mg/dL step, saline control (window = plateau)",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hypo_clamp_after_saline"
+      ],
+      "window": {
+        "start_min": 80,
+        "end_min": 100
+      },
+      "value": 2.1,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Glucose Infusion Rates",
+        "quote": "2.1 ± 0.1 vs. 2.2 ± 0.2 mg/kg/min at 80 mg/dL"
+      }
+    },
+    {
+      "id": "saline_gir_70step",
+      "description": "Glucose infusion rate at the 70 mg/dL step, saline control (window = plateau)",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hypo_clamp_after_saline"
+      ],
+      "window": {
+        "start_min": 130,
+        "end_min": 150
+      },
+      "value": 1.8,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Glucose Infusion Rates",
+        "quote": "the mean glucose infusion rate was 1.8 ± 0.2 vs. 2.1 ± 0.2 mg/kg/min at 70 mg/dL"
+      }
+    },
+    {
+      "id": "saline_gir_60step",
+      "description": "Glucose infusion rate at the 60 mg/dL step, saline control (window = plateau)",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hypo_clamp_after_saline"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 200
+      },
+      "value": 0.4,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Glucose Infusion Rates",
+        "quote": "0.4 ± 0.3 vs. 0.8 ± 0.2 mg/kg/min at 60 mg/dL"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Day 2 clamp after antecedent morphine infusion (0.1 ug/kg/min x 2 on day 1): epinephrine, glucagon, EGP, glucose infusion rate and symptoms",
+      "missing": {
+        "kind": "input",
+        "name": "morphine"
+      }
+    },
+    {
+      "what": "Plasma norepinephrine at the 60 mg/dL step (control 258.6 ± 9.8 pg/mL)",
+      "missing": {
+        "kind": "marker",
+        "name": "norepinephrine"
+      }
+    },
+    {
+      "what": "Plasma C-peptide at baseline and at the clamp nadir (text and Fig 3B)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Glucagon, cortisol, growth hormone, EGP and Rd by glucose step (Figures 4C-E, 5A-B)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Edinburgh Hypoglycemia Score symptom counts (Figure 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "hypoglycemia_symptom_score"
+      }
+    },
+    {
+      "what": "Additional 6 men: three episodes of hypoglycemic clamp, insulin given as about 1.5 mU/kg/min infusion, target 54 mg/dL, peak epinephrine",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Day 1 morphine or saline infusion hormone and glucose values (Supplementary Table 1, not in the paper text)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "paper": "gbl-2017",
+  "citation": {
+    "authors": "Göbl CS, Bozkurt L, Tura A et al.",
+    "title": "Assessment of glucose regulation in pregnancy after gastric bypass surgery",
+    "journal": "Diabetologia",
+    "year": 2017,
+    "doi": "10.1007/s00125-017-4437-6",
+    "pmid": "28918470",
+    "pmcid": "PMC6448941"
+  },
+  "population": {
+    "n": 63,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Sixty-three pregnant women studied at 24-28 weeks of gestation: 25 after Roux-en-Y gastric bypass, 19 non-operated obese controls (pre-conceptional BMI >= 35) and 19 normal-weight, normal-glucose-tolerant controls (pre-conceptional BMI < 25). Each arm carries its own age and BMI (BMI at the first study visit, from Results, Baseline characteristics).",
+    "traits": [
+      {
+        "name": "pregnancy",
+        "what": "pregnant women studied at 24-28 weeks of gestation",
+        "location": {
+          "where": "Methods, Study participants and experimental methods",
+          "quote": "performed between 24 and 28 weeks of gestation"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_rygb",
+      "description": "3 h 75 g OGTT in pregnant women after RYGB, samples at 0, 30, 60, 90, 120, 150, 180 min",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 31.9,
+          "sd": 7.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.0,
+          "sd": 5.2,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "pregnancy",
+            "what": "pregnant women studied at 24-28 weeks of gestation",
+            "location": {
+              "where": "Methods, Study participants and experimental methods",
+              "quote": "performed between 24 and 28 weeks of gestation"
+            }
+          },
+          {
+            "name": "roux_en_y_gastric_bypass",
+            "what": "history of Roux-en-Y gastric bypass surgery",
+            "location": {
+              "where": "Methods, Study participants and experimental methods",
+              "quote": "25 women with a history of RYGB"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_obese",
+      "description": "3 h 75 g OGTT in pregnant non-operated obese control women (pre-conceptional BMI >= 35)",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 31.9,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 41.1,
+          "sd": 4.3,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "pregnancy",
+            "what": "pregnant women studied at 24-28 weeks of gestation",
+            "location": {
+              "where": "Methods, Study participants and experimental methods",
+              "quote": "performed between 24 and 28 weeks of gestation"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_normal_weight",
+      "description": "3 h 75 g OGTT in pregnant normal-weight, normal-glucose-tolerant control women",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 30.8,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.1,
+          "sd": 2.5,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "pregnancy",
+            "what": "pregnant women studied at 24-28 weeks of gestation",
+            "location": {
+              "where": "Methods, Study participants and experimental methods",
+              "quote": "performed between 24 and 28 weeks of gestation"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "rygb_ogtt_glucose_max",
+      "description": "Maximum plasma glucose during the 3 h OGTT, pregnant women after RYGB (mean of individual maxima)",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "ogtt_rygb"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": 9.95,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.33,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Maximum' under Glucose during OGTT, RYGB column",
+        "quote": "Maximum | 21 | 9.95 ± 2.33 | 17 | 8.71 ± 1.84* | 19 | 7.01 ± 1.24*"
+      }
+    },
+    {
+      "id": "obese_ogtt_glucose_max",
+      "description": "Maximum plasma glucose during the 3 h OGTT, pregnant obese controls",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "ogtt_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": 8.71,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.84,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'Maximum' under Glucose during OGTT, Obese control column",
+        "quote": "Maximum | 21 | 9.95 ± 2.33 | 17 | 8.71 ± 1.84* | 19 | 7.01 ± 1.24*"
+      }
+    },
+    {
+      "id": "nw_ogtt_glucose_max",
+      "description": "Maximum plasma glucose during the 3 h OGTT, pregnant normal-weight controls",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "ogtt_normal_weight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": 7.01,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.24,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, row 'Maximum' under Glucose during OGTT, Normal weight control column",
+        "quote": "Maximum | 21 | 9.95 ± 2.33 | 17 | 8.71 ± 1.84* | 19 | 7.01 ± 1.24*"
+      }
+    },
+    {
+      "id": "rygb_ogtt_glucose_mean",
+      "description": "Mean plasma glucose over the 3 h OGTT (window approximates the mean of the 7 samples), pregnant women after RYGB",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_rygb"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": 5.38,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.92,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Mean' under Glucose during OGTT, RYGB column",
+        "quote": "Mean | 21 | 5.38 ± 0.92 | 17 | 6.73 ± 1.05* | 19 | 5.38 ± 0.90"
+      }
+    },
+    {
+      "id": "obese_ogtt_glucose_mean",
+      "description": "Mean plasma glucose over the 3 h OGTT, pregnant obese controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": 6.73,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.05,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'Mean' under Glucose during OGTT, Obese control column",
+        "quote": "Mean | 21 | 5.38 ± 0.92 | 17 | 6.73 ± 1.05* | 19 | 5.38 ± 0.90"
+      }
+    },
+    {
+      "id": "nw_ogtt_glucose_mean",
+      "description": "Mean plasma glucose over the 3 h OGTT, pregnant normal-weight controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_normal_weight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": 5.38,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.9,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, row 'Mean' under Glucose during OGTT, Normal weight control column",
+        "quote": "Mean | 21 | 5.38 ± 0.92 | 17 | 6.73 ± 1.05* | 19 | 5.38 ± 0.90"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "OGTT glucose nadir (RYGB 2.36 ± 0.66, obese 4.67 ± 0.57, normal weight 3.83 ± 0.67 mmol/L) (Results, OGTT glucose kinetics)",
+      "missing": {
+        "kind": "operator",
+        "name": "minimum_value"
+      }
+    },
+    {
+      "what": "Fasting glucose by group (Table 1); a minute-0 value only",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Insulin, C-peptide and glucagon during OGTT: medians with IQR (Table 1) and spaghetti plots (Fig. 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Glucagon and C-peptide time courses (Fig. 1d-i)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "IVGTT indices (CSI, AIRg, DI), medians with IQR or mean differences with CI (Results, Fig. 2, Tables 2-3); the IVGTT also includes an insulin infusion at 20-25 min given as U/kg",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Postpartum re-examination and BMI-matched comparison (Tables 2 and 3), medians with IQR",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Neonatal birthweight percentiles and their correlations with maternal glucose",
+      "missing": {
+        "kind": "marker",
+        "name": "birthweight_percentile"
+      }
+    }
+  ]
+}

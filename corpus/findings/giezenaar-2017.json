@@ -1,0 +1,321 @@
+{
+  "paper": "giezenaar-2017",
+  "citation": {
+    "authors": "Giezenaar C, Hutchison AT, Luscombe-Marsh ND et al.",
+    "title": "Effect of Age on Blood Glucose and Plasma Insulin, Glucagon, Ghrelin, CCK, GIP, and GLP-1 Responses to Whey Protein Ingestion",
+    "journal": "Nutrients",
+    "year": 2017,
+    "doi": "10.3390/nu10010002",
+    "pmid": "29267221",
+    "pmcid": "PMC5793230"
+  },
+  "population": {
+    "n": 32,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Sixteen healthy older adults (8 men, 8 women; age 72 ± 1 y SEM; BMI 25 ± 1) and 16 healthy younger adults (8 men, 8 women; 24 ± 1 y; BMI 23 ± 0.4), crossover design. Each age group has its own arm. Arm SDs were computed as SEM x sqrt(16)."
+  },
+  "protocols": [
+    {
+      "name": "older_fasted_morning",
+      "description": "Older adults, fasting sample on the study morning after an overnight fast from a ~19:00 standardized meal; subjects arrived ~08:30. Run-in before the drink.",
+      "duration_min": 30,
+      "start_hour": 8.5,
+      "meals": [],
+      "prefast_hours": 13,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 72.0,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.0,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "younger_fasted_morning",
+      "description": "Younger adults, fasting sample on the study morning after an overnight fast from a ~19:00 standardized meal; subjects arrived ~08:30. Run-in before the drink.",
+      "duration_min": 30,
+      "start_hour": 8.5,
+      "meals": [],
+      "prefast_hours": 13,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 24.0,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.0,
+          "sd": 1.6,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "older_fasting_glucose",
+      "description": "Baseline blood glucose after an overnight fast, older adults",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "older_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "blood glucose (mean ± SEM; older and younger: 5.4 ± 0.1 and 5.4 ± 0.1 mmol/L)"
+      }
+    },
+    {
+      "id": "younger_fasting_glucose",
+      "description": "Baseline blood glucose after an overnight fast, younger adults",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "younger_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "blood glucose (mean ± SEM; older and younger: 5.4 ± 0.1 and 5.4 ± 0.1 mmol/L)"
+      }
+    },
+    {
+      "id": "older_fasting_insulin",
+      "description": "Baseline plasma total insulin after an overnight fast, older adults",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "older_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 3.3,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "insulin was lower (older vs. younger: 3.3 ± 0.4 vs. 5.3 ± 0.6 mU/L, p = 0.006)"
+      }
+    },
+    {
+      "id": "younger_fasting_insulin",
+      "description": "Baseline plasma total insulin after an overnight fast, younger adults",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "younger_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "insulin was lower (older vs. younger: 3.3 ± 0.4 vs. 5.3 ± 0.6 mU/L, p = 0.006)"
+      }
+    },
+    {
+      "id": "older_fasting_glucagon",
+      "description": "Baseline plasma total glucagon after an overnight fast, older adults",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "older_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 64.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "plasma glucagon (64 ± 4 and 68 ± 4 pg/mL)"
+      }
+    },
+    {
+      "id": "younger_fasting_glucagon",
+      "description": "Baseline plasma total glucagon after an overnight fast, younger adults",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "younger_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 68.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "plasma glucagon (64 ± 4 and 68 ± 4 pg/mL)"
+      }
+    },
+    {
+      "id": "older_fasting_gip",
+      "description": "Baseline plasma total GIP after an overnight fast, older adults",
+      "marker": "gip",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "older_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "GIP (13 ± 2 vs. 16 ± 2 pmol/L)"
+      }
+    },
+    {
+      "id": "younger_fasting_gip",
+      "description": "Baseline plasma total GIP after an overnight fast, younger adults",
+      "marker": "gip",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "younger_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 16.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "GIP (13 ± 2 vs. 16 ± 2 pmol/L)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting plasma CCK-8, older 4.8 ± 0.6 vs younger 3.3 ± 0.4 pmol/L (Results paragraph 1); the gate found the model's fasting CCK does not respond to its parameters, so it cannot be entered yet",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Whey protein 30 g and 70 g drinks versus control: time courses and AUCs of glucose, insulin, glucagon, ghrelin, CCK, GIP, GLP-1 (Figure 1, a-c); values are plotted only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Peak and time to peak of CCK and GIP, older vs younger (Results paragraph 3); reported pooled over the three drinks, so the load is not defined",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Fasting GLP-1 older vs younger (Results paragraph 1); a lone absolute level",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Fasting total ghrelin older vs younger (Results paragraph 1); absolute ghrelin level",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Whey protein drinks (30 g, 70 g protein) as a meal: protein-only load with the drinks' time courses not given in text",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Gastric emptying T50 and ad libitum energy intake per load (Results, Table 1 footnote); within-subject correlations with gut hormone AUCs (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "gastric_emptying_t50"
+      }
+    }
+  ]
+}

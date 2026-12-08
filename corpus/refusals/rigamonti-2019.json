@@ -1,0 +1,33 @@
+{
+  "paper": "rigamonti-2019",
+  "citation": {
+    "authors": "Rigamonti AE, Leoncini R, Casnici C et al.",
+    "title": "Whey Proteins Reduce Appetite, Stimulate Anorexigenic Gastrointestinal Peptides and Improve Glucometabolic Homeostasis in Young Obese Women",
+    "journal": "Nutrients",
+    "year": 2019,
+    "doi": "10.3390/nu11020247",
+    "pmid": "30678029",
+    "pmcid": "PMC6412413"
+  },
+  "reported": [
+    {
+      "what": "Glucose and insulin curves (0-120 min, mean ± SD, n = 9) after a whey-protein or a maltodextrin drink in young obese women. The values are in Figure 4 only. The drink is 45 g whey protein isolate or 43 g maltodextrin dissolved in 300 mL semi-skimmed milk. The milk is given only as 585 kJ, with no carbohydrate, fat or protein grams, so the meal cannot be written.",
+      "location": {
+        "where": "Methods 2.1 and Figure 4 caption",
+        "quote": "dissolved in 300 mL of semi-skimmed milk, corresponding to 585 kj, for a total of 1300 kj of metabolizable energy"
+      }
+    },
+    {
+      "what": "Total GLP-1, PYY and PP curves after each drink (Figure 3, mean ± SD, n = 9). These are figure-only, and the drink has the same unprintable milk composition.",
+      "location": {
+        "where": "Figure 3 caption",
+        "quote": "Values are expressed as mean ± SD. The number of subjects was 9."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The paper gives the 300 mL of milk in each drink only as 585 kJ, with no carbohydrate, fat or protein grams. The macronutrients cannot be derived without assuming them. The fasting T0 values are a single minute-0 sample and would fail the gate's parameter-sensitivity check."
+}

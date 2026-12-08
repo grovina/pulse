@@ -1,0 +1,220 @@
+{
+  "paper": "stahlhut-2018",
+  "citation": {
+    "authors": "Stahlhut RW, Myers JP, Taylor JA et al.",
+    "title": "Experimental BPA Exposure and Glucose-Stimulated Insulin Response in Adult Men and Women",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2018,
+    "doi": "10.1210/js.2018-00151",
+    "pmid": "30302422",
+    "pmcid": "PMC6169468"
+  },
+  "population": {
+    "n": 8,
+    "sex": "male",
+    "age_years": {
+      "mean": 28.1,
+      "sd": null,
+      "min": 21.0,
+      "max": 37.0
+    },
+    "bmi": {
+      "mean": 24.5,
+      "sd": null,
+      "min": 19.4,
+      "max": 28.9
+    },
+    "status": "unselected",
+    "description": "Experiment 1 (OGTT): eight men with BMI <30, nonsmokers, no prescription medications, no diabetes or prediabetes by history; HbA1c 4.9 to 5.5%. No glucose-tolerance test screening, so status is unselected. Age and BMI are the mean and observed range from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_fasted_men",
+      "description": "Experiment 1 men, fasting sample drawn 10 min before the BPA or vehicle dose and before the 100 g glucose drink; arm ends before the dose and glucose are given. Fasting values are the average of each man's BPA and control visits.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "clamp_fasted_mixed",
+      "description": "Experiment 2 (hyperglycemic clamp) participants (5 men, 3 postmenopausal women), fasting sample at clamp time 0, drawn just before the glucose infusion began; arm ends before the infusion. Fasting values are the average of each subject's BPA and control visits.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 54.0,
+          "sd": null,
+          "min": 33.0,
+          "max": 63.0
+        },
+        "bmi": {
+          "mean": 31.0,
+          "sd": null,
+          "min": 22.2,
+          "max": 35.7
+        },
+        "status": "unselected"
+      },
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_men_fasting_glucose",
+      "description": "Fasting plasma glucose of the 8 men in Experiment 1 (Table 1, mean row). Uncertainty is the range of the eight individual values printed in Table 1 (84.0 to 102.5 mg/dL); no SD is printed. The fasting sample precedes the BPA dose.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_fasted_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 95.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "range",
+        "low": 84.0,
+        "high": 102.5,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Mean', column Fasting Glucose; range from rows M1 to M8",
+        "quote": "Mean | 28.1 | 24.5 | 5.2 | 95.6 | 5.5 | 1.31"
+      }
+    },
+    {
+      "id": "ogtt_men_fasting_insulin",
+      "description": "Fasting serum insulin of the 8 men in Experiment 1 (Table 1, mean row). Uncertainty is the range of the eight individual values printed in Table 1 (1.9 to 11.4 uU/mL). The fasting sample precedes the BPA dose.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_fasted_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "range",
+        "low": 1.9,
+        "high": 11.4,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Mean', column Fasting Insulin; range from rows M1 to M8",
+        "quote": "Mean | 28.1 | 24.5 | 5.2 | 95.6 | 5.5 | 1.31"
+      }
+    },
+    {
+      "id": "clamp_fasting_glucose",
+      "description": "Fasting glucose of the 8 hyperglycemic-clamp subjects (Table 3, mean row). Uncertainty is the range of the eight individual values printed in Table 3 (87.6 to 98.5 mg/dL). The fasting sample precedes the glucose infusion and the BPA dose.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_fasted_mixed"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "range",
+        "low": 87.6,
+        "high": 98.5,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row 'Mean', column Fasting Glucose; range from rows M1 to F3",
+        "quote": "Mean | 54.0 | 31.0 | 5.6 | 91.7 | 11.0 | 2.51"
+      }
+    },
+    {
+      "id": "clamp_fasting_insulin",
+      "description": "Fasting insulin of the 8 hyperglycemic-clamp subjects (Table 3, mean row). Uncertainty is the range of the eight individual values printed in Table 3 (3.3 to 19.8 uU/mL). The fasting sample precedes the glucose infusion and the BPA dose.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_fasted_mixed"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.0,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "range",
+        "low": 3.3,
+        "high": 19.8,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row 'Mean', column Fasting Insulin; range from rows M1 to F3",
+        "quote": "Mean | 54.0 | 31.0 | 5.6 | 91.7 | 11.0 | 2.51"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Oral BPA dose of 50 ug/kg versus vehicle, and every BPA-minus-control percentage change in insulin, C-peptide, insulinogenic index, AUC and Cmax (Tables 2 and 4, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "bisphenol_a_exposure"
+      }
+    },
+    {
+      "what": "Serum C-peptide levels, AUCs, Cmax and the C-peptide-based index (Tables 2 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Serum unconjugated BPA and BPA-glucuronide concentrations, Cmax, Tmax and AUC (Tables 2 and 4, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "bpa_serum_concentration"
+      }
+    },
+    {
+      "what": "Correlations of HbA1c and uBPA Cmax with the percentage change in insulinogenic index, insulin Cmax and C-peptide AUC (Figures 2 and 4)",
+      "missing": {
+        "kind": "input",
+        "name": "bisphenol_a_exposure"
+      }
+    },
+    {
+      "what": "Glucose, insulin and C-peptide time courses after the 100 g OGTT and during the 8 mM hyperglycemic clamp, and the glucose infusion rates (Supplemental Figures 1 and 4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Control-session insulinogenic index, Matsuda index and disposition index (Table 2): derived indices, and printed per subject without an SD",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    }
+  ]
+}

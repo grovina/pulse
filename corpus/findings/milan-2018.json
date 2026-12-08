@@ -1,0 +1,249 @@
+{
+  "paper": "milan-2018",
+  "citation": {
+    "authors": "Milan AM, Hodgkinson AJ, Mitchell SM et al.",
+    "title": "Digestive Responses to Fortified Cow or Goat Dairy Drinks: A Randomised Controlled Trial",
+    "journal": "Nutrients",
+    "year": 2018,
+    "doi": "10.3390/nu10101492",
+    "pmid": "30322081",
+    "pmcid": "PMC6213413"
+  },
+  "population": {
+    "n": 30,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 25.05,
+      "sd": null,
+      "min": 18.0,
+      "max": 28.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Thirty healthy, lactose-tolerant young adults (15 men, 15 women) completed this crossover. The paper reports ages of 18-28 years, so the age bounds come from the paper's stated range. Mean age is the average of the two sex means in Table 3 (25.3 and 24.8). No screening glucose test was reported, so status is unselected. Mean body weight was 66.55 kg, the average of the sex means 74.8 and 58.3 kg."
+  },
+  "protocols": [
+    {
+      "name": "wg_milk",
+      "description": "Whole goat-protein fortified milk after an overnight fast. Dose is 0.23 g/kg protein x 66.55 kg mean weight = 15.3 g protein, which is 695.8 mL at 2.2 g protein/100 mL (Table 1). Carbohydrate is (6.1 total - 0.2 fibre) x 6.958 = 41.0 g. Fat is 3.1 x 6.958 = 21.6 g. Fibre is 0.2 x 6.958 = 1.4 g. Sampling at 0, 15, 30, 45, 60, 75, 90, 120, 180, 240 and 300 min.",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 41.0,
+          "fat_g": 21.6,
+          "protein_g": 15.3,
+          "fibre_g": 1.4,
+          "protein_source": "dairy",
+          "form": "liquid",
+          "food": "whole goat-protein fortified milk drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "wc_milk",
+      "description": "Whole cow-protein fortified milk after an overnight fast. Dose is 15.3 g protein, or 695.8 mL, from 0.23 g/kg x 66.55 kg. Carbohydrate is (7.0 - 0.3 fibre) x 6.958 = 46.6 g. Fat is 2.1 x 6.958 = 14.6 g. Fibre is 0.3 x 6.958 = 2.1 g. Same sampling times as the other arms.",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 46.6,
+          "fat_g": 14.6,
+          "protein_g": 15.3,
+          "fibre_g": 2.1,
+          "protein_source": "dairy",
+          "form": "liquid",
+          "food": "whole cow-protein fortified milk drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "hc_milk",
+      "description": "Partially-hydrolysed whey cow-protein fortified milk after an overnight fast. Dose is 15.3 g protein, or 695.8 mL. Carbohydrate is 11.0 x 6.958 = 76.5 g. Fat is 3.6 x 6.958 = 25.0 g. No fibre. Same sampling times as the other arms.",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 76.5,
+          "fat_g": 25.0,
+          "protein_g": 15.3,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "partially hydrolysed whey fortified milk drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "wg_insulin_iauc",
+      "description": "Incremental insulin AUC after whole goat fortified milk. Fasting values were subtracted, and the paper does not say how negative stretches were handled. Taken over the sampling times 0-300 min as listed in the Methods.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "wg_milk"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 3796.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 518.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Results 3.4 Plasma Hormone Response",
+        "quote": "Insulin AUC was greatest after HC, followed by WC and WG (8089 ± 1396, 5202 ± 788, and 3796 ± 518 µU·min/mL, respectively"
+      }
+    },
+    {
+      "id": "wc_insulin_iauc",
+      "description": "Incremental insulin AUC after whole cow fortified milk. Fasting values were subtracted, and the paper does not say how negative stretches were handled. Taken over the sampling times 0-300 min as listed in the Methods.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "wc_milk"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 5202.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 788.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Results 3.4 Plasma Hormone Response",
+        "quote": "Insulin AUC was greatest after HC, followed by WC and WG (8089 ± 1396, 5202 ± 788, and 3796 ± 518 µU·min/mL, respectively"
+      }
+    },
+    {
+      "id": "hc_insulin_iauc",
+      "description": "Incremental insulin AUC after partially-hydrolysed whey fortified milk. Fasting values were subtracted, and the paper does not say how negative stretches were handled. Taken over the sampling times 0-300 min as listed in the Methods.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "hc_milk"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 8089.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1396.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Results 3.4 Plasma Hormone Response",
+        "quote": "Insulin AUC was greatest after HC, followed by WC and WG (8089 ± 1396, 5202 ± 788, and 3796 ± 518 µU·min/mL, respectively"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma amino acid AUCs, by individual amino acid (Table 4) and in pooled groups (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "Glucose, insulin, GLP-1 and leptin time courses (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Paracetamol recovery curve and AUC, used as a gastric emptying proxy (Figure 4A; Results 3.5)",
+      "missing": {
+        "kind": "marker",
+        "name": "paracetamol"
+      }
+    },
+    {
+      "what": "Breath hydrogen curve (Figure 4B)",
+      "missing": {
+        "kind": "marker",
+        "name": "breath_hydrogen"
+      }
+    },
+    {
+      "what": "Appetite and digestive comfort VAS scores (Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "Baseline characteristics by sex: glucose, insulin, HOMA-IR (Table 3); the SEM label is doubtful because the values look like SDs",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    }
+  ]
+}

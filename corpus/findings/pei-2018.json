@@ -1,0 +1,408 @@
+{
+  "paper": "pei-2018",
+  "citation": {
+    "authors": "Pei R, DiMarco DM, Putt KK et al.",
+    "title": "Premeal Low-Fat Yogurt Consumption Reduces Postprandial Inflammation and Markers of Endotoxin Exposure in Healthy Premenopausal Women in a Randomized Controlled Trial",
+    "journal": "The Journal of Nutrition",
+    "year": 2018,
+    "doi": "10.1093/jn/nxy046",
+    "pmid": "29767743",
+    "pmcid": "PMC5991203"
+  },
+  "population": {
+    "n": 120,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "120 apparently healthy premenopausal women aged 21-55 y, 60 nonobese (BMI 18.5-27) and 60 obese (BMI 30-40), 30 per group (CN, YN, CO, YO). Diabetes was an exclusion criterion, but glucose tolerance was not tested, so status is unselected. Age and BMI means were not printed in this paper (they are in the companion paper). The BMI ranges are enrolment criteria, used per arm only because nothing else is given."
+  },
+  "protocols": [
+    {
+      "name": "week0_control_nonobese",
+      "description": "CN, week 0: 216 g soy pudding immediately before the challenge meal (56-60 g fat, 82 g carbohydrate, 28-30 g protein, ~960 kcal), blood at 0-4 h. Derived premeal grams: 216 g is 2/3 of the 324 g that supplied 66 g carbohydrate, so 44 g carbohydrate and 2 g fat (3 g x 2/3). Protein is about 3 g (4-6 g per 324 g, scaled). Summed with the challenge meal at fat 58 g (mid of 56-60) and protein 30 g: carbohydrate 126 g, fat 60 g, protein 33 g, given at t=0 as one meal.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 126.0,
+          "fat_g": 60.0,
+          "protein_g": 33.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ],
+      "population": {
+        "bmi": {
+          "mean": null,
+          "sd": null,
+          "min": 18.5,
+          "max": 27.0
+        }
+      }
+    },
+    {
+      "name": "week0_yogurt_nonobese",
+      "description": "YN, week 0: 226 g low-fat yogurt immediately before the same challenge meal. Same derived grams as the control arm: 226 g is 2/3 of 339 g (66 g carbohydrate, 3 g fat), so 44 g carbohydrate and 2 g fat. Total carbohydrate 126 g, fat 60 g, protein 33 g at t=0.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 126.0,
+          "fat_g": 60.0,
+          "protein_g": 33.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ],
+      "population": {
+        "bmi": {
+          "mean": null,
+          "sd": null,
+          "min": 18.5,
+          "max": 27.0
+        }
+      }
+    },
+    {
+      "name": "week0_control_obese",
+      "description": "CO, week 0: same as the nonobese control arm (216 g soy pudding then the challenge meal; carbohydrate 126 g, fat 60 g, protein 33 g, derived as above) in obese women.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 126.0,
+          "fat_g": 60.0,
+          "protein_g": 33.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ],
+      "population": {
+        "bmi": {
+          "mean": null,
+          "sd": null,
+          "min": 30.0,
+          "max": 40.0
+        }
+      }
+    },
+    {
+      "name": "week0_yogurt_obese",
+      "description": "YO, week 0: same as the nonobese yogurt arm (226 g yogurt then the challenge meal; carbohydrate 126 g, fat 60 g, protein 33 g, derived as above) in obese women.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 126.0,
+          "fat_g": 60.0,
+          "protein_g": 33.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ],
+      "population": {
+        "bmi": {
+          "mean": null,
+          "sd": null,
+          "min": 30.0,
+          "max": 40.0
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "cn_glucose_auc",
+      "description": "Total glucose AUC 0-4 h, week 0, control nonobese; trapezoid on hourly samples; includes the fasting level",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "week0_control_nonobese"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240
+      ],
+      "value": 299.5,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.9,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose', column CN",
+        "quote": "Glucose (mg/dL · h) | 299.5 ± 7.9"
+      }
+    },
+    {
+      "id": "yn_glucose_auc",
+      "description": "Total glucose AUC 0-4 h, week 0, yogurt nonobese",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "week0_yogurt_nonobese"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240
+      ],
+      "value": 317.4,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.3,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose', column YN",
+        "quote": "Glucose (mg/dL · h) | 299.5 ± 7.9 | 317.4 ± 8.3"
+      }
+    },
+    {
+      "id": "co_glucose_auc",
+      "description": "Total glucose AUC 0-4 h, week 0, control obese",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "week0_control_obese"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240
+      ],
+      "value": 375.5,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10.5,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose', column CO",
+        "quote": "Glucose (mg/dL · h) | 299.5 ± 7.9 | 317.4 ± 8.3 | 375.5 ± 10.5"
+      }
+    },
+    {
+      "id": "yo_glucose_auc",
+      "description": "Total glucose AUC 0-4 h, week 0, yogurt obese",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "week0_yogurt_obese"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240
+      ],
+      "value": 346.8,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.7,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose', column YO",
+        "quote": "Glucose (mg/dL · h) | 299.5 ± 7.9 | 317.4 ± 8.3 | 375.5 ± 10.5 | 346.8 ± 6.7"
+      }
+    },
+    {
+      "id": "cn_glucose_net_iauc",
+      "description": "Net incremental glucose area 0-4 h (AUC minus baseline x time, so stretches below baseline count negative), week 0, control nonobese",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "week0_control_nonobese"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240
+      ],
+      "below_baseline": "subtracted",
+      "value": -44.9,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.7,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 2, row 'Glucose', column CN",
+        "quote": "Glucose (mg/dL · h) | −44.9 ± 7.7"
+      }
+    },
+    {
+      "id": "yn_glucose_net_iauc",
+      "description": "Net incremental glucose area 0-4 h, week 0, yogurt nonobese",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "week0_yogurt_nonobese"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240
+      ],
+      "below_baseline": "subtracted",
+      "value": -19.4,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.1,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 2, row 'Glucose', column YN",
+        "quote": "Glucose (mg/dL · h) | −44.9 ± 7.7 | −19.4 ± 8.1#"
+      }
+    },
+    {
+      "id": "co_glucose_net_iauc",
+      "description": "Net incremental glucose area 0-4 h, week 0, control obese",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "week0_control_obese"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240
+      ],
+      "below_baseline": "subtracted",
+      "value": 16.7,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10.1,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 2, row 'Glucose', column CO",
+        "quote": "Glucose (mg/dL · h) | −44.9 ± 7.7 | −19.4 ± 8.1# | 16.7 ± 10.1"
+      }
+    },
+    {
+      "id": "yo_glucose_net_iauc",
+      "description": "Net incremental glucose area 0-4 h, week 0, yogurt obese",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "week0_yogurt_obese"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240
+      ],
+      "below_baseline": "subtracted",
+      "value": -10.8,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 2, row 'Glucose', column YO",
+        "quote": "Glucose (mg/dL · h) | −44.9 ± 7.7 | −19.4 ± 8.1# | 16.7 ± 10.1 | −10.8 ± 6.0*"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "sCD14, LBP, LBP:sCD14 ratio, LPS activity and IL-6 areas at week 0 and week 9 (Tables 1-3, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "endotoxin_inflammation_markers"
+      }
+    },
+    {
+      "what": "plasma triglyceride areas at week 0 and week 9 (Tables 1-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglyceride"
+      }
+    },
+    {
+      "what": "week 9 glucose delta-AUC (week 9 minus week 0) by group (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "delta_of_areas_across_visits"
+      }
+    },
+    {
+      "what": "postprandial insulin at week 9, plotted as incremental change from baseline only (Figure 2); the absolute levels are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "hourly incremental glucose at weeks 0 and 9 (Figure 1D, 1H): values are too small to read reliably off the plot",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "the 9-week daily yogurt or soy pudding intervention and week 9 challenge meal",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_dietary_intervention"
+      }
+    }
+  ]
+}

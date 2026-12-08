@@ -1,0 +1,219 @@
+{
+  "paper": "desouza-2017",
+  "citation": {
+    "authors": "de Souza JFT, Dáttilo M, de Mello MT et al.",
+    "title": "High-Intensity Interval Training Attenuates Insulin Resistance Induced by Sleep Deprivation in Healthy Males",
+    "journal": "Frontiers in Physiology",
+    "year": 2017,
+    "doi": "10.3389/fphys.2017.00992",
+    "pmid": "29270126",
+    "pmcid": "PMC5725446"
+  },
+  "population": {
+    "n": 11,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.67,
+      "sd": 0.98,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.18,
+      "sd": 3.35,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eleven healthy, physically active young men aged 18-30 y with habitual 7-8 h sleep, no diabetes or impaired glucose tolerance. Age and BMI are mean ± SD from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "rs_ogtt",
+      "description": "Regular-sleep condition (8 h night), then 75 g anhydrous glucose in 300 mL water after an 8 h overnight fast; samples at 0, 30, 60, 90, 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 8,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "rs_ogtt_glucose_curve",
+      "description": "Plasma glucose during the 75 g OGTT after a regular night of sleep (RS condition). Values read off the plot in Figure 2A with generous uncertainty; error bars are SEM.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "rs_ogtt"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 85.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 113.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 89.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 80.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 66.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, RS curve, read from the plot; sampling times from Methods, Oral glucose tolerance test",
+        "quote": "Plasma glucose and plasma insulin levels were tested at 0, 30, 60, 90, and 120 min."
+      }
+    },
+    {
+      "id": "rs_ogtt_insulin_curve",
+      "description": "Plasma insulin during the 75 g OGTT after a regular night of sleep (RS condition). Values read off the plot in Figure 3A with generous uncertainty; error bars are SEM.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "rs_ogtt"
+      ],
+      "unit": "uIU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 33.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 23.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 21.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 10.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3A, RS curve, read from the plot; sampling times from Methods, Oral glucose tolerance test",
+        "quote": "Plasma glucose and plasma insulin levels were tested at 0, 30, 60, 90, and 120 min."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "24 h total sleep deprivation (SD) OGTT arm: glucose, insulin, AUC, FFA (Figures 2-4). The preceding wake night with fasting and its meals cannot be written cleanly.",
+      "missing": {
+        "kind": "input",
+        "name": "total_sleep_deprivation"
+      }
+    },
+    {
+      "what": "HIIT+RS and HIIT+SD arms: six sessions of 8-12 x 60 s at peak power output over 2 weeks, with the following OGTT (Figures 2-4)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Glucose and insulin AUC bars during OGTT (Figures 2B, 3B). Sampling-time basis is unclear; the plotted values are inconsistent with a trapezoidal total area over 0-120 min.",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Fasting FFA and cortisol bars in the RS arm (Figure 4), mean ± SD. They are single fasting values (minute 0 only), which cannot be trained on.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "HOMA-IR and Matsuda index (Results text)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Time-trial performance (Figure 5), polysomnography and actigraphy sleep measures (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "exercise_performance_time_trial"
+      }
+    }
+  ]
+}
