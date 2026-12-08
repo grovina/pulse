@@ -1,0 +1,163 @@
+{
+  "paper": "mcveay-2019",
+  "citation": {
+    "authors": "McVeay C, Fitzgerald PCE, Horowitz M et al.",
+    "title": "Effects of Duodenal Infusion of Lauric Acid and L-Tryptophan, Alone and Combined, on Fasting Glucose, Insulin and Glucagon in Healthy Men",
+    "journal": "Nutrients",
+    "year": 2019,
+    "doi": "10.3390/nu11112697",
+    "pmid": "31703434",
+    "pmcid": "PMC6893799"
+  },
+  "population": {
+    "n": 16,
+    "sex": "male",
+    "age_years": {
+      "mean": 24.0,
+      "sd": 6.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.9,
+      "sd": 1.6,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Sixteen healthy, lean, weight-stable, unrestrained-eating men, crossover design. Age 24 ± 1.5 years and BMI 22.9 ± 0.4 kg/m2 are printed without a label; the paper reports its data as mean ± SEM, so SD was computed as SEM x sqrt(16) (6.0 and 1.6). Insulin data are from 15 men."
+  },
+  "protocols": [
+    {
+      "name": "saline_control",
+      "description": "Fasted morning, intraduodenal isotonic saline (control) at 3 mL/min for 90 min; samples every 15 min from t=0 to 90; infusion starts at minute 0, 90 min, so 91 simulated minutes",
+      "duration_min": 91,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_glucose_auc",
+      "description": "Plasma glucose area under the curve 0-90 min during duodenal saline (control), trapezoid on samples at 0, 15, 30, 45, 60, 90 min; total area (not incremental)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "saline_control"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90
+      ],
+      "value": 426.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma glucose AUC', column Control",
+        "quote": "Plasma glucose AUC (mmol/L*min) | 426 ± 7"
+      }
+    },
+    {
+      "id": "control_insulin_auc",
+      "description": "Plasma insulin area under the curve 0-90 min during duodenal saline (control), trapezoid on samples at 0, 15, 30, 45, 60, 90 min; total area; n = 15",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "saline_control"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90
+      ],
+      "value": 210.0,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 35.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma insulin AUC', column Control",
+        "quote": "Plasma insulin AUC (mU/L*min) | 210 ± 35"
+      }
+    },
+    {
+      "id": "control_glucagon_auc",
+      "description": "Plasma glucagon area under the curve 0-90 min during duodenal saline (control), trapezoid on samples at 0, 15, 30, 45, 60, 90 min; total area",
+      "marker": "glucagon",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "saline_control"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90
+      ],
+      "value": 3849.0,
+      "unit": "pg/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 457.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma glucagon AUC', column Control",
+        "quote": "Plasma glucagon AUC (pg/mL*min) | 3849 ± 457"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Duodenal lauric acid (C12), L-tryptophan and C12+Trp infusion arms: glucose, insulin, glucagon AUCs, glucose nadir, insulin-to-glucose ratio (Table 1, Figure 1)",
+      "missing": {
+        "kind": "input",
+        "name": "duodenal_nutrient_infusion"
+      }
+    },
+    {
+      "what": "Plasma glucose nadir and insulin-to-glucose ratio in the control arm (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "nadir_and_ratio_of_areas"
+      }
+    },
+    {
+      "what": "Post-buffet-meal values at t = 120 min (Figure 1) and the ad libitum buffet meal, whose composition is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Time courses of glucose, insulin and glucagon in each arm (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

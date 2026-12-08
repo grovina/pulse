@@ -1,0 +1,32 @@
+{
+  "paper": "liu-2020",
+  "citation": {
+    "authors": "Liu PY, Takahashi P, Yang R et al.",
+    "title": "OR02-02 Possible Age and Time-Of-Day Differences in the Hypothalamo-Pituitary-Testicular, and Adrenal, Response to Total Overnight Sleep Restriction",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2020,
+    "doi": "10.1210/jendso/bvaa046.261",
+    "pmcid": "PMC7209420"
+  },
+  "reported": [
+    {
+      "what": "Total overnight sleep deprivation versus sleep (22:00 to 06:00) in young (n=17) and older (n=18) men: testosterone fell in the morning and afternoon, LH fell in the morning, and cortisol rose in the afternoon. The abstract gives only directions and P values, with no means, SDs or other values.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Time-of-day analyses revealed that sleep restriction significantly reduced Te in the morning (6AM-9AM) and afternoon (3PM-6PM), reduced LH in the morning, and increased F in the afternoon, particularly in older men."
+      }
+    },
+    {
+      "what": "Deconvolution-derived LH, testosterone and cortisol secretion parameters and cross-approximate entropy synchrony, awake versus sleep. The abstract gives only significance statements.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Sleep deprivation had multiple effects on 24-hour (6PM-6PM) Te secretion with significant reductions in mean concentrations, basal, total and pulsatile secretion, and pulse frequency (each P<0.05), in the absence of detectable changes in LH."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "Only the conference abstract is available, and it prints no hormone concentrations, effect sizes or uncertainties, only directions and P values, so no finding can be entered."
+}

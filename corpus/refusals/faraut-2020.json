@@ -1,0 +1,40 @@
+{
+  "paper": "faraut-2020",
+  "citation": {
+    "authors": "Faraut B, Andrillon T, Drogou C et al.",
+    "title": "Daytime Exposure to Blue-Enriched Light Counters the Effects of Sleep Restriction on Cortisol, Testosterone, Alpha-Amylase and Executive Processes",
+    "journal": "Frontiers in Neuroscience",
+    "year": 2020,
+    "doi": "10.3389/fnins.2019.01366",
+    "pmid": "31998056",
+    "pmcid": "PMC6961531"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol, testosterone and alpha-amylase after two 3 h sleep-restricted nights, with and without four 30-min blue-light sessions. Values appear only as bar charts, and salivary levels (cortisol about 0.1-0.3 ug/dL) are outside the model's serum cortisol range.",
+      "location": {
+        "where": "Results, Salivary Cortisol, Testosterone, Alpha-Amylase and IgA; Figure 2",
+        "quote": "Salivary cortisol, testosterone and alpha-amylase levels were measured every two-and-a-half hours during the daytime period (11:00 to 18:30)."
+      }
+    },
+    {
+      "what": "The blue-light intervention: four 30-min sessions at 100 lux at eye level on the day after the second restricted night",
+      "location": {
+        "where": "Methods, Experimental Design",
+        "quote": "four 30-min sessions of blue light exposure (using a Philips® goLITE BLU light) at 10:30, 13:00, 15:30 and 18:00"
+      }
+    },
+    {
+      "what": "Go/NoGo d', memory d', Stanford sleepiness, tense/calm VAS and POMS mood scores, all shown in figures only",
+      "location": {
+        "where": "Figures 3-5",
+        "quote": "Mean ± SEM; ∗P < 0.05, ∗∗P < 0.01, ∗∗∗P < 0.001 vs. the respective same time control sleep conditions."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "blue_light_exposure"
+  },
+  "detail": "The paper's main contrast needs a timed blue-light input, which the protocol cannot express. Its salivary cortisol, testosterone and alpha-amylase values are also figure-only and not comparable to the model's serum markers."
+}

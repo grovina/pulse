@@ -1,0 +1,245 @@
+{
+  "paper": "chen-2019",
+  "citation": {
+    "authors": "Chen YC, Smith HA, Hengist A et al.",
+    "title": "Co-ingestion of whey protein hydrolysate with milk minerals rich in calcium potently stimulates glucagon-like peptide-1 secretion: an RCT in healthy adults",
+    "journal": "European Journal of Nutrition",
+    "year": 2019,
+    "doi": "10.1007/s00394-019-02092-4",
+    "pmid": "31531707",
+    "pmcid": "PMC7413905"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.0,
+      "sd": 7.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.7,
+      "sd": 2.4,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Study 1: twenty healthy adults (14 men, 6 women), mean ± SD age 26 ± 7 y and BMI 23.7 ± 2.4 kg/m2 (Table 2). Excluded were metabolic, cardio-pulmonary or musculoskeletal disease and BMI outside 18.5 to 30."
+  },
+  "protocols": [
+    {
+      "name": "calcitr",
+      "description": "Study 1: calcium citrate (1000 mg Ca) in 500 mL water with 80 mg sucralose after an overnight fast; no macronutrients (Table 1); 120 min observed",
+      "duration_min": 121,
+      "start_hour": 8.5,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "milk_minerals",
+      "description": "Study 1: milk minerals rich in calcium (1058 mg Ca) in 500 mL water with sucralose; carbohydrate 0.3 g, fat and protein below 0.1 g (Table 1); 120 min observed",
+      "duration_min": 121,
+      "start_hour": 8.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.3,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "milk_minerals_protein",
+      "description": "Study 1: milk minerals (1058 mg Ca total) plus 58.8 g whey protein hydrolysate providing 50 g protein, 1.5 g carbohydrate, fat below 0.1 g (Table 1), in 500 mL water with sucralose; 120 min observed",
+      "duration_min": 121,
+      "start_hour": 8.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 1.5,
+          "fat_g": 0.0,
+          "protein_g": 50.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein hydrolysate drink with milk minerals"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "gip_peak_milk_minerals_protein",
+      "description": "Mean of each person's peak total GIP over 120 min after milk minerals plus 50 g whey protein hydrolysate (study 1)",
+      "marker": "gip",
+      "statistic": "peak_value",
+      "protocols": [
+        "milk_minerals_protein"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 177.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 45.0,
+        "n": 20
+      },
+      "unusual_value_ok": "paper reports a mean peak of 177 pmol/L after 50 g whey hydrolysate, above the usual range",
+      "location": {
+        "where": "Results, Study 1, paragraph 1",
+        "quote": "Peak GIP concentrations reached 177 ± 45 pmol L−1 with MILK MINERALS + PROTEIN"
+      }
+    },
+    {
+      "id": "gip_peak_milk_minerals",
+      "description": "Mean of each person's peak total GIP over 120 min after milk minerals alone (study 1)",
+      "marker": "gip",
+      "statistic": "peak_value",
+      "protocols": [
+        "milk_minerals"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 54.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 25.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Results, Study 1, paragraph 1",
+        "quote": "compared to 54 ± 25 pmol L−1 and 52 ± 25 pmol L−1 with MILK MINERALS and CALCITR, respectively"
+      }
+    },
+    {
+      "id": "ee_protein_minus_milk_minerals",
+      "description": "Postprandial energy expenditure, milk minerals plus protein minus milk minerals alone. Gas was collected at 60 and 120 min, so the window 60 to 121 min is an assumption.",
+      "marker": "energy_expenditure",
+      "statistic": "delta_means",
+      "protocols": [
+        "milk_minerals",
+        "milk_minerals_protein"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 121
+      },
+      "value": 1.1,
+      "unit": "kJ/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 20
+      },
+      "location": {
+        "where": "Results, Study 1, paragraph 2",
+        "quote": "MILK MINERALS + PROTEIN increased postprandial energy expenditure by 1.1 ± 0.4 kJ min−1 and 1.0 ± 0.5 kJ min−1 compared to both MILK MINERALS and CALCITR"
+      }
+    },
+    {
+      "id": "ee_protein_minus_calcitr",
+      "description": "Postprandial energy expenditure, milk minerals plus protein minus calcium citrate. Gas was collected at 60 and 120 min, so the window 60 to 121 min is an assumption.",
+      "marker": "energy_expenditure",
+      "statistic": "delta_means",
+      "protocols": [
+        "calcitr",
+        "milk_minerals_protein"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 121
+      },
+      "value": 1.0,
+      "unit": "kJ/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 20
+      },
+      "location": {
+        "where": "Results, Study 1, paragraph 2",
+        "quote": "MILK MINERALS + PROTEIN increased postprandial energy expenditure by 1.1 ± 0.4 kJ min−1 and 1.0 ± 0.5 kJ min−1 compared to both MILK MINERALS and CALCITR"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "peak total GIP after calcium citrate alone (52 ± 25 pmol/L, Results, Study 1); the calcium citrate arm has no macronutrient or other input the model can read, so the number cannot move with the parameters",
+      "missing": {
+        "kind": "input",
+        "name": "calcium_supplement"
+      }
+    },
+    {
+      "what": "GLP-1 peaks and iAUC (91, 43, 46 pmol/L peaks; iAUC 43.7, 6.6, 5.3 pmol/L x 120 min), studies 1 to 3. They are absolute levels or areas, and baseline-ratio entry needs printed baselines and curves that are only in Figures 1, 4 and 5.",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "GLP-1 curves in Fig. 1a, 4a and 5a; GIP iAUC in Fig. 1c, 4c and 5c",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "plasma PYY peaks and iAUC (n = 16 in study 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "pyy"
+      }
+    },
+    {
+      "what": "study 2 (PROTEIN vs MILK MINERALS + PROTEIN, n = 6) and study 3 (CONTROL vs MILK MINERALS, n = 6) hormone comparisons",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "appetite ratings (Fig. 2d)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "blood pressure curves, with a diastolic difference of 1.9 mmHg (Fig. 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "plasma glucose, respiratory exchange ratio and energy expenditure curves (Fig. 2a to c)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

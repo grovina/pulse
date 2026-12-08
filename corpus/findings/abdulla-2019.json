@@ -1,0 +1,131 @@
+{
+  "paper": "abdulla-2019",
+  "citation": {
+    "authors": "Abdulla H, Bass JJ, Stokes T et al.",
+    "title": "The effect of oral essential amino acids on incretin hormone production in youth and ageing",
+    "journal": "Endocrinology, Diabetes & Metabolism",
+    "year": 2019,
+    "doi": "10.1002/edm2.85",
+    "pmid": "31592446",
+    "pmcid": "PMC6775449"
+  },
+  "population": {
+    "n": 8,
+    "sex": "male",
+    "age_years": {
+      "mean": 69.0,
+      "sd": 3.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.5,
+      "sd": 1.9,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eight healthy older men (65-75 years enrolled) in the O.O group, no history of diabetes, liver disease or gastrointestinal abnormalities. Age and BMI are mean ± SD from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "oral_eaa_older",
+      "description": "15 g essential amino acid drink (250 mL aqueous solution, His 1.21, Ile 1.73, Leu 3.59, Lys 3.07, Met 0.95, Phe 0.91, Thr 1.13, Trp 0.48, Val 1.86 g) drunk after baseline sample following an overnight fast of 8-14 h; sampled every 15 min to 120 min. Entered as 15 g protein, no carbohydrate or fat.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 15.0,
+          "protein_source": "other",
+          "form": "liquid",
+          "food": "essential amino acid drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "older_oral_eaa_insulin_30min",
+      "description": "Plasma insulin at 30 min after 15 g oral EAA in the older group (O.O), the time of the group's peak",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "oral_eaa_older"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 68.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 35.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, 'Ageing and incretin hormone release' (Y.O vs O.O; values are mean ± SD per Figure 5 caption)",
+        "quote": "67 ± 50 vs 68 ± 35 pmol L−1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Young oral-EAA group (Y.O) insulin, GLP-1 and GIP at 30 min, printed with different values in the young-vs-IV and young-vs-old comparisons",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "IV 15 g EAA infusion arm (Y.IV) and its insulin, GIP, GLP-1 responses",
+      "missing": {
+        "kind": "input",
+        "name": "amino_acid_infusion"
+      }
+    },
+    {
+      "what": "Fasting plasma glucose by group (Table 1, FPG), no unit printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Older group total GLP-1 (261 ± 109 pmol/L at 30 min); baseline for O.O not printed so a ratio cannot be formed",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Older group total GIP at 30 min (538 ± 99 pmol/L) is outside the plausible range for the marker",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Plasma total, essential, branched-chain amino acids (Results, Figures 2 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "C-peptide and glucagon fold changes (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "paper": "hamley-2019",
+  "citation": {
+    "authors": "Hamley S, Kloosterman D, Duthie T et al.",
+    "title": "Mechanisms of hyperinsulinaemia in apparently healthy non-obese young adults: role of insulin secretion, clearance and action and associations with plasma amino acids",
+    "journal": "Diabetologia",
+    "year": 2019,
+    "doi": "10.1007/s00125-019-04990-y",
+    "pmid": "31489455",
+    "pmcid": "PMC6861536"
+  },
+  "population": {
+    "n": 254,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "254 non-obese (BMI < 30) adults aged 18-35 y (151 women, 103 men) with no previous diagnosis of diabetes or prediabetes. 14 had IFG and 19 had IGT on the study OGTT. Age and BMI are reported only as median (IQR) per group, so they are left null. The one finding uses the lowest insulin-response quartile Q1 (n = 55; 15 women, 40 men) as the reference group."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting baseline samples (-10 and 0 min) after an overnight fast of about 10 h, before the 75 g glucose drink. Arrival was 08:00-09:00.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_q1",
+      "description": "Fasting plasma glucose (mean of baseline samples), lowest insulin-response quartile Q1 (n = 55), mean ± SEM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 55
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/l)', column Q1",
+        "quote": "Fasting glucose (mmol/l) | 5.4 ± 0.1 | 5.4 ± 0.1 | 5.3 ± 0.1 | 5.3 ± 0.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucose in quartiles Q2-Q4 (Table 1); the quartiles are groups split by insulin response, which the model cannot take as separate arms",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Insulin, C-peptide, ISR, glucose and NEFA OGTT curves by quartile, IFG and IGT (Fig. 1), plotted as median and IQR",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Fasting insulin, 2 h glucose and 2 h insulin, NEFA, triacylglycerol and cholesterol by group (Table 1), and the minimal-model indices SI, GE, beta-cell responsivity, DI and insulin clearance (Table 2), all median (IQR)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Plasma amino acids by quartile, IFG and IGT, and by sex (Tables 3 and 7)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "Fasting glucose in the IFG and IGT groups. Those groups were chosen by glucose, so the measurement defines them (Table 1).",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Sex-specific quartile comparisons (Tables 5 and 6, Figs 2 and 3); mostly median (IQR) or figure-only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Spearman correlations of insulin AAB and SI with body composition (Table 8). These use the paper's own derived indices, and the model has no partner series for them.",
+      "missing": {
+        "kind": "operator",
+        "name": "rank_correlation_with_derived_index"
+      }
+    }
+  ]
+}

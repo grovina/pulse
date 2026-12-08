@@ -1,0 +1,179 @@
+{
+  "paper": "newmire-2019",
+  "citation": {
+    "authors": "Newmire DE, Rivas E, Deemer SE et al.",
+    "title": "The Impact of a Large Bolus Dose of l-leucine and l-isoleucine on Enteroendocrine and Pancreatic Hormones, and Glycemia in Healthy, Inactive Adults",
+    "journal": "Nutrients",
+    "year": 2019,
+    "doi": "10.3390/nu11112650",
+    "pmid": "31689951",
+    "pmcid": "PMC6893504"
+  },
+  "population": {
+    "n": 12,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 27.3,
+      "sd": 6.93,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.3,
+      "sd": 7.27,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twelve self-reported inactive adults (6 M / 6 F; the females were tested in the follicular phase). Metabolic disorders were excluded by self-report, with no glucose-tolerance screening. Age and BMI are mean ± SEM from Table 1 (27.3 ± 2.0 y; 26.3 ± 2.1 kg/m2). The SDs are computed as SEM x sqrt(12)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Baseline fasting sample after a 12 h overnight fast, taken before the placebo or amino acid drink",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose of all 12 participants (Table 1), after a 12 h overnight fast",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.97,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.09,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol∙L−1)'; values are mean ± SEM",
+        "quote": "Glucose (mmol∙L−1) | 4.97 ± 0.09"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting plasma insulin (Table 1). Insulin analysis used n = 11 because of equipment failure (Section 3.3).",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 96.8,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 13.3,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (pmol∙L−1)'; values are mean ± SEM",
+        "quote": "Insulin (pmol∙L−1) | 96.8 ± 13.3"
+      }
+    },
+    {
+      "id": "fasting_glucagon",
+      "description": "Fasting plasma glucagon (Table 1). Glucagon analysis used n = 10 (Section 3.3).",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 54.1,
+      "unit": "ng/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 9.7,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Glucagon (ng∙L−1)'; values are mean ± SEM",
+        "quote": "Glucagon (ng∙L−1) | 54.1 ± 9.7"
+      }
+    },
+    {
+      "id": "fasting_gip_total",
+      "description": "Fasting plasma total GIP (Table 1). GIP analysis used n = 11 (Section 3.3).",
+      "marker": "gip",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.3,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.1,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'GIPTotal (pmol∙L−1)'; values are mean ± SEM",
+        "quote": "GIPTotal (pmol∙L−1) | 12.3 ± 2.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Ile, Leu and Ile + Leu pre-load arms (0.3 g/kg LBM, about 14.7 g) ahead of the OGTT: all glucose, insulin, C-peptide, glucagon, GLP-1 and GIP responses",
+      "missing": {
+        "kind": "input",
+        "name": "amino_acid_bolus_leucine_isoleucine"
+      }
+    },
+    {
+      "what": "Placebo-arm OGTT time courses and the glucose iAUC (Figures 2-7); the paper prints them only as plots and as changes from baseline",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting C-peptide (Figure 4); the model has no C-peptide series",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Fasting active GLP-1 (Table 1), a lone level with no change from baseline printed",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Correlations between GIP, insulin, glucose and C-peptide during the Ile treatment (Figure 8)",
+      "missing": {
+        "kind": "input",
+        "name": "amino_acid_bolus_leucine_isoleucine"
+      }
+    }
+  ]
+}

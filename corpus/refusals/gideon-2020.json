@@ -1,0 +1,47 @@
+{
+  "paper": "gideon-2020",
+  "citation": {
+    "authors": "Gideon A, Sauter C, Fieres J et al.",
+    "title": "Kinetics and Interrelations of the Renin Aldosterone Response to Acute Psychosocial Stress: A Neglected Stress System",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2020,
+    "doi": "10.1210/clinem/dgz190",
+    "pmid": "31711229",
+    "pmcid": "PMC7034950"
+  },
+  "reported": [
+    {
+      "what": "Plasma aldosterone time course (10 samples, -1 to +180 min) after the TSST compared with placebo-TSST. Aldosterone is not a marker the model carries.",
+      "location": {
+        "where": "Results, Stress reactivity, Plasma aldosterone; Figure 1A",
+        "quote": "stress induction by TSST induced significant increases in plasma aldosterone (interaction group-by-time: F(3.14, 175.93) = 4.32, P = .005"
+      }
+    },
+    {
+      "what": "Plasma renin time course (-1 to +60 min) after the TSST compared with placebo-TSST. Renin is not a marker the model carries.",
+      "location": {
+        "where": "Results, Stress reactivity, Plasma renin; Figure 1C",
+        "quote": "(group-by-time-interaction: F(2.47, 135.66) = 5.15, P = .004"
+      }
+    },
+    {
+      "what": "Baseline plasma aldosterone and renin by group (Table 1). Neither is a model marker. The cortisol row has an incomplete unit ('nmol/') and is salivary, so it cannot be entered.",
+      "location": {
+        "where": "Table 1, row 'Plasma aldosterone (pg/mL)'",
+        "quote": "Plasma aldosterone (pg/mL) | 110.80 ± 12.79 (29.28–284.27)"
+      }
+    },
+    {
+      "what": "Correlations of AUCi and stress increase scores between plasma aldosterone, salivary aldosterone, renin and cortisol (Tables 3 and 4). Aldosterone and renin are not model markers.",
+      "location": {
+        "where": "Results, Associations between aldosterone, renin, and cortisol, AUCi",
+        "quote": "Higher plasma aldosterone AUCi significantly related to higher salivary aldosterone AUCi (r = .70, P < .001)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "aldosterone"
+  },
+  "detail": "The paper's main results are aldosterone and renin responses to the Trier Social Stress Test. The model has no series for either hormone and no psychosocial stress input. Salivary cortisol is a different assay from the model's cortisol, and its unit is printed incomplete ('nmol/')."
+}

@@ -1,0 +1,729 @@
+{
+  "paper": "volk-2020",
+  "citation": {
+    "authors": "Volk C, Brandsch C, Schlegelmilch U et al.",
+    "title": "Postprandial Metabolic Response to Rapeseed Protein in Healthy Subjects",
+    "journal": "Nutrients",
+    "year": 2020,
+    "doi": "10.3390/nu12082270",
+    "pmid": "32751170",
+    "pmcid": "PMC7469072"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 31.0,
+      "sd": 13.4,
+      "min": 18.0,
+      "max": 64.0
+    },
+    "bmi": {
+      "mean": 23.8,
+      "sd": 3.1,
+      "min": 18.6,
+      "max": 30.1
+    },
+    "status": "unselected",
+    "description": "Twenty apparently healthy nonsmoking adults (75% female), crossover design. Age and BMI are mean (SEM) from Table 4 with min and max; SD computed as SEM x sqrt(20) (31 ± 3 and 23.8 ± 0.7). One participant was hyperglycaemic and was excluded from the glucose and insulin analyses, so those curves use n = 19."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting baseline sample before the test meal after an overnight fast of at least 12 h",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "test_meal",
+      "description": "Test meal of 120 g boiled wheat pasta, 150 g tomato sauce and 20 g corn oil (Table 1: 93 g carbohydrate, 23.5 g fat, 16 g protein), eaten within 10 min at 08:00; sampling 15 to 180 min",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 93.0,
+          "fat_g": 23.5,
+          "protein_g": 16.0,
+          "form": "solid",
+          "food": "pasta, tomato sauce and corn oil"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "test_meal_rpi",
+      "description": "Test meal plus 28 g rapeseed protein isolate (Table 1: 93 g carbohydrate, 25.2 g fat, 41 g protein)",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 93.0,
+          "fat_g": 25.2,
+          "protein_g": 41.0,
+          "protein_source": "plant",
+          "form": "solid",
+          "food": "pasta, tomato sauce, corn oil and rapeseed protein"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "test_meal_spi",
+      "description": "Test meal plus 28 g soy protein isolate (Table 1: 93 g carbohydrate, 24.5 g fat, 41 g protein)",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 93.0,
+          "fat_g": 24.5,
+          "protein_g": 41.0,
+          "protein_source": "soy",
+          "form": "solid",
+          "food": "pasta, tomato sauce, corn oil and soy protein"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose at baseline (Table 4, mean ± SEM, n = 20)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 4, row Glucose",
+        "quote": "Glucose [mmol/L] | 4.9 ± 0.1 (4.2, 5.45)"
+      }
+    },
+    {
+      "id": "baseline_hr",
+      "description": "Resting heart rate at baseline (Table 4, mean ± SEM)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 78.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 4, row Heart rate",
+        "quote": "Heart rate [beats/min] | 78 ± 2 (59, 94)"
+      }
+    },
+    {
+      "id": "baseline_sbp",
+      "description": "Resting systolic blood pressure at baseline (Table 4, mean ± SEM)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 113.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 4, row Systolic",
+        "quote": "Systolic | 113 ± 4 (91, 156)"
+      }
+    },
+    {
+      "id": "baseline_dbp",
+      "description": "Resting diastolic blood pressure at baseline (Table 4, mean ± SEM)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 77.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 4, row Diastolic",
+        "quote": "Diastolic | 77 ± 2 (64, 99)"
+      }
+    },
+    {
+      "id": "tm_glucose_curve",
+      "description": "Plasma glucose after the test meal without added protein, read off Figure 3A (LSM ± SE; values read from the plot, approximate, SE about 0.15 mmol/L); the post-meal 0-min sample is not entered",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "test_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 15,
+          "value": 5.85,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 6.05,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 5.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 5.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 5.15,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 5.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3A, read from the plot (TM)",
+        "quote": "Data are presented as LSMs ± SEs (n = 19)."
+      }
+    },
+    {
+      "id": "rpi_glucose_curve",
+      "description": "Plasma glucose after the test meal with 28 g rapeseed protein isolate, read off Figure 3A (LSM ± SE; approximate, SE about 0.15 mmol/L); the post-meal 0-min sample is not entered",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "test_meal_rpi"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 15,
+          "value": 5.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 5.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 4.85,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 4.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 5.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.05,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 5.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3A, read from the plot (TM+RPI)",
+        "quote": "Data are presented as LSMs ± SEs (n = 19)."
+      }
+    },
+    {
+      "id": "spi_glucose_curve",
+      "description": "Plasma glucose after the test meal with 28 g soy protein isolate, read off Figure 3A (LSM ± SE; approximate, SE about 0.15 mmol/L); the post-meal 0-min sample is not entered",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "test_meal_spi"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 15,
+          "value": 5.85,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 5.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 4.75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 5.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 5.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 19
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3A, read from the plot (TM+SPI)",
+        "quote": "Data are presented as LSMs ± SEs (n = 19)."
+      }
+    },
+    {
+      "id": "tm_insulin_curve",
+      "description": "Plasma insulin after the test meal without added protein, read off Figure 3B (LSM ± SE; approximate, SE about 4 mIU/L); the post-meal 0-min sample is not entered",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "test_meal"
+      ],
+      "unit": "mIU/L",
+      "points": [
+        {
+          "t_min": 15,
+          "value": 41.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 51.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 47.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 47.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 39.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 41.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 25.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3B, read from the plot (TM)",
+        "quote": "Data are presented as LSMs ± SEs (n = 19)."
+      }
+    },
+    {
+      "id": "rpi_insulin_curve",
+      "description": "Plasma insulin after the test meal with 28 g rapeseed protein isolate, read off Figure 3B (LSM ± SE; approximate, SE about 4 mIU/L); the post-meal 0-min sample is not entered",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "test_meal_rpi"
+      ],
+      "unit": "mIU/L",
+      "points": [
+        {
+          "t_min": 15,
+          "value": 46.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 51.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 49.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 46.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 45.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 42.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 28.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3B, read from the plot (TM+RPI)",
+        "quote": "Data are presented as LSMs ± SEs (n = 19)."
+      }
+    },
+    {
+      "id": "spi_insulin_curve",
+      "description": "Plasma insulin after the test meal with 28 g soy protein isolate, read off Figure 3B (LSM ± SE; approximate, SE about 4 mIU/L); the post-meal 0-min sample is not entered",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "test_meal_spi"
+      ],
+      "unit": "mIU/L",
+      "points": [
+        {
+          "t_min": 15,
+          "value": 49.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 59.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 55.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 54.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 52.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 48.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 31.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 19
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3B, read from the plot (TM+SPI)",
+        "quote": "Data are presented as LSMs ± SEs (n = 19)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "fasting insulin 14.4 ± 14.0 mIU/L (Table 4): spread equal to the mean, ambiguous as SEM or SD",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "0-min post-meal samples of the glucose and insulin curves (Figure 3A,B): drawn immediately after the meal, not the pre-meal start state",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "glucose and insulin iAUC bars (Figure 3C,D) not printed numerically",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "plasma triglycerides, cholesterol, urea, plasma amino acids (Figures 4, 7, 8)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "IL-6, calcium, phosphate, PTH, iFGF23, zinc, copper (Figures 5, 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "satiety and appetite VAS scores (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "postprandial heart rate and blood pressure curves (Figure S2, supplement)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

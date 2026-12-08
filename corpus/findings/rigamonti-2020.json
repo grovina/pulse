@@ -1,0 +1,480 @@
+{
+  "paper": "rigamonti-2020",
+  "citation": {
+    "authors": "Rigamonti AE, Tamini S, Cicolini S et al.",
+    "title": "Evaluation of an Amino Acid Mix on the Secretion of Gastrointestinal Peptides, Glucometabolic Homeostasis, and Appetite in Obese Adolescents Administered with a Fixed-Dose or ad Libitum Meal",
+    "journal": "Journal of Clinical Medicine",
+    "year": 2020,
+    "doi": "10.3390/jcm9093054",
+    "pmid": "32971830",
+    "pmcid": "PMC7564111"
+  },
+  "population": {
+    "n": 14,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 16.6,
+      "sd": 1.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 36.4,
+      "sd": 4.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Fourteen obese adolescents (10 females, 4 males) hospitalised for a body weight reduction program; crossover design; no disease apart from morbid obesity and no drugs. Age and BMI are mean ± SD from Methods 2.1."
+  },
+  "protocols": [
+    {
+      "name": "maltodextrin_lunch",
+      "description": "After 12 h overnight fast from 08:00: drink of 18.7 g maltodextrin in 150 mL orange juice (13.1 g carbohydrate, 0.75 g protein) at minute 0, then pizza at minute 75 (3347 kJ = 800 kcal; 17.5% protein, 49% carbohydrate, 33.5% fat read as percent of energy: protein 800*0.175/4 = 35 g, carbohydrate 800*0.49/4 = 98 g, fat 800*0.335/9 = 29.8 g). Drink carbohydrate = 18.7 + 13.1 = 31.8 g.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 31.8,
+          "fat_g": 0.0,
+          "protein_g": 0.75,
+          "form": "liquid",
+          "food": "maltodextrin in orange juice"
+        },
+        {
+          "t_min": 75,
+          "carbs_g": 98.0,
+          "fat_g": 29.8,
+          "protein_g": 35.0,
+          "form": "solid",
+          "food": "pizza margherita"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "meals"
+      ]
+    },
+    {
+      "name": "amino_acid_lunch",
+      "description": "Same morning with an amino acid drink (3 g arginine + 3 g tryptophan + 6 g leucine + 6 g glutamine = 18 g, plus 0.75 g protein and 13.1 g carbohydrate from 150 mL orange juice) at minute 0, then the same pizza at minute 75 (800 kcal, percent of energy: protein 35 g, carbohydrate 98 g, fat 29.8 g).",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 13.1,
+          "fat_g": 0.0,
+          "protein_g": 18.75,
+          "protein_source": "other",
+          "form": "liquid",
+          "food": "amino acid mix in orange juice"
+        },
+        {
+          "t_min": 75,
+          "carbs_g": 98.0,
+          "fat_g": 29.8,
+          "protein_g": 35.0,
+          "form": "solid",
+          "food": "pizza margherita"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "maltodextrin_glucose_curve",
+      "description": "Serum glucose, maltodextrin arm, mean ± SD read off Figure 4 top panel (read from plot, approximate)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "maltodextrin_lunch"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 84.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 7.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 111.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 24.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 108.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 25.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 97.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 20.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 99.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 17.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 93.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 17.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 85.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 11.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 90.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 10.0,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4, top panel (glucose), read from the plot",
+        "quote": "Values are expressed as means ± SDs. The number of subjects was 14."
+      }
+    },
+    {
+      "id": "amino_acid_glucose_curve",
+      "description": "Serum glucose, amino acid arm, mean ± SD read off Figure 4 top panel (read from plot, approximate)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "amino_acid_lunch"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 84.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 6.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 93.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 7.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 84.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 92.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 12.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 104.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 14.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 104.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 11.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 104.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 14.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 99.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 14.0,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4, top panel (glucose), read from the plot",
+        "quote": "Values are expressed as means ± SDs. The number of subjects was 14."
+      }
+    },
+    {
+      "id": "maltodextrin_insulin_curve",
+      "description": "Serum insulin, maltodextrin arm, mean ± SD read off Figure 4 middle panel (read from plot, approximate)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "maltodextrin_lunch"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 16.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 10.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 76.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 60.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 68.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 45.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 101.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 75.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 152.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 82.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 143.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 64.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 85.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 50.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 75.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 35.0,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4, middle panel (insulin), read from the plot",
+        "quote": "Values are expressed as means ± SDs. The number of subjects was 14."
+      }
+    },
+    {
+      "id": "amino_acid_insulin_curve",
+      "description": "Serum insulin, amino acid arm, mean ± SD read off Figure 4 middle panel (read from plot, approximate)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "amino_acid_lunch"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 20.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 12.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 83.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 67.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 62.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 38.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 128.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 108.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 169.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 75.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 157.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 90.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 145.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 92.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 89.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 45.0,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4, middle panel (insulin), read from the plot",
+        "quote": "Values are expressed as means ± SDs. The number of subjects was 14."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Total GLP-1 curves in both arms (Figure 2 top); SD only, and the model takes GLP-1 only as a ratio to baseline with SEM or CI",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Plasma ghrelin curves (Figure 2 bottom); absolute total ghrelin levels are not entered",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Glucagon curves in both arms (Figure 4 bottom), read only roughly from the plot with very wide SDs",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "VAS hunger and satiety ratings (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "Ad libitum dinner after a second dose at T555: calorie intake (Figure 5) and post-dinner VAS",
+      "missing": {
+        "kind": "marker",
+        "name": "ad_libitum_energy_intake"
+      }
+    }
+  ]
+}

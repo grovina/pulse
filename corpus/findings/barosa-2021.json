@@ -1,0 +1,253 @@
+{
+  "paper": "barosa-2021",
+  "citation": {
+    "authors": "Barosa C, Ribeiro RT, Andrade R et al.",
+    "title": "Effects of Meal Fructose/Glucose Composition on Postprandial Glucose Appearance and Hepatic Glycogen Synthesis in Healthy Subjects",
+    "journal": "Journal of Clinical Medicine",
+    "year": 2021,
+    "doi": "10.3390/jcm10040596",
+    "pmid": "33562492",
+    "pmcid": "PMC7915433"
+  },
+  "population": {
+    "n": 12,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 23.0,
+      "max": 53.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 19.8,
+      "max": 28.7
+    },
+    "status": "healthy",
+    "description": "Twelve healthy subjects (seven males, five females; age 23-53 years; BMI 19.8-28.7 kg/m2) who each took both meals in random order at least 6 weeks apart. Age and BMI ranges are as printed in Methods 2.1."
+  },
+  "protocols": [
+    {
+      "name": "high_fructose_meal",
+      "description": "Protein meal (20 g whey isolate) with 50 g of 55/45 fructose/glucose (27.5 g fructose, 22.5 g glucose) in 300 mL water, taken after overnight fast. The run-in is 30 min, so the -30 min sample is minute 0, the meal is at minute 30 and the 180 min post-meal sample is minute 210. Deuterated body water is given but is a tracer and not entered.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 50.0,
+          "fat_g": 0.0,
+          "protein_g": 20.0,
+          "sugars_g": 50.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey isolate with 55/45 fructose/glucose drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "low_fructose_meal",
+      "description": "Protein meal (20 g whey isolate) with 50 g of 5/95 fructose/glucose in 300 mL water, taken after overnight fast. The run-in is 30 min, so the -30 min sample is minute 0, the meal is at minute 30 and the 180 min post-meal sample is minute 210. Deuterated body water is given but is a tracer and not entered.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 50.0,
+          "fat_g": 0.0,
+          "protein_g": 20.0,
+          "sugars_g": 50.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey isolate with 5/95 fructose/glucose drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "hf_insulin_curve",
+      "description": "Plasma insulin 30 min before and 180 min after the high-fructose meal (mean ± SEM, as stated in Statistical Analysis)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "high_fructose_meal"
+      ],
+      "unit": "uIU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 8.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 5.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.3,
+            "n": 12
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, row 'Insulin', High Fructose columns (-30 min, 180 min)",
+        "quote": "Insulin (µUI/mL) | 8.0 ± 1.5 | 5.5 ± 1.3 | 7.7 ± 1.2 | 5.7 ± 1.2"
+      }
+    },
+    {
+      "id": "lf_insulin_curve",
+      "description": "Plasma insulin 30 min before and 180 min after the low-fructose meal (mean ± SEM)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "low_fructose_meal"
+      ],
+      "unit": "uIU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 7.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.2,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 5.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.2,
+            "n": 12
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, row 'Insulin', Low Fructose columns (-30 min, 180 min)",
+        "quote": "Insulin (µUI/mL) | 8.0 ± 1.5 | 5.5 ± 1.3 | 7.7 ± 1.2 | 5.7 ± 1.2"
+      }
+    },
+    {
+      "id": "hf_nefa_curve",
+      "description": "Plasma NEFA 30 min before and 180 min after the high-fructose meal (mean ± SEM)",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "high_fructose_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.44,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.07,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 0.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.09,
+            "n": 12
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, row 'NEFA', High Fructose columns (-30 min, 180 min)",
+        "quote": "NEFA (mmol/L) | 0.44 ± 0.07 | 0.40 ± 0.09 | 0.35 ± 0.04 | 0.27 ± 0.05"
+      }
+    },
+    {
+      "id": "lf_nefa_curve",
+      "description": "Plasma NEFA 30 min before and 180 min after the low-fructose meal (mean ± SEM)",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "low_fructose_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.35,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.04,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 0.27,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.05,
+            "n": 12
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, row 'NEFA', Low Fructose columns (-30 min, 180 min)",
+        "quote": "NEFA (mmol/L) | 0.44 ± 0.07 | 0.40 ± 0.09 | 0.35 ± 0.04 | 0.27 ± 0.05"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "glucose excursions 0, 30, 60, 120 min for both meals (Figure 3a, means ± SEM, plotted only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "fraction of plasma glucose from gluconeogenesis (2H2O position 5) 180 min after HF vs LF meals (Abstract, Figure 5); the two arms differ only in fructose/glucose ratio at equal grams, and the denominator is total plasma glucose appearance, not glucose production",
+      "missing": {
+        "kind": "input",
+        "name": "sugar_type"
+      }
+    },
+    {
+      "what": "Krebs-cycle and triose-P gluconeogenic contributions to plasma glucose, and direct/indirect pathway contributions to hepatic glycogen synthesis (Figure 5, abstract)",
+      "missing": {
+        "kind": "marker",
+        "name": "gluconeogenic_pathway_partition"
+      }
+    },
+    {
+      "what": "triglycerides and C-peptide before and after the meals (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "2H enrichments of body water, plasma glucose and urinary glucuronide (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "deuterium_enrichment"
+      }
+    }
+  ]
+}

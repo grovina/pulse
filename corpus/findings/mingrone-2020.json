@@ -1,0 +1,108 @@
+{
+  "paper": "mingrone-2020",
+  "citation": {
+    "authors": "Mingrone G, Panunzi S, De Gaetano A et al.",
+    "title": "Insulin sensitivity depends on the route of glucose administration",
+    "journal": "Diabetologia",
+    "year": 2020,
+    "doi": "10.1007/s00125-020-05157-w",
+    "pmid": "32385603",
+    "pmcid": "PMC7286868"
+  },
+  "population": {
+    "n": 23,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 44.74,
+      "sd": 12.03,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 52.08,
+      "sd": 7.66,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty-three participants with morbid obesity (BMI >30 kg/m2 required for inclusion): nine with normal glucose tolerance, seven with impaired glucose tolerance and seven with type 2 diabetes. Diabetes duration was 2-4 years. Oral hypoglycaemic agents were stopped 24 h before the studies. Age and BMI are the pooled Total column of Table 1 (mean, SD). The pooled group is entered as unselected because it includes participants with type 2 diabetes.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting plasma glucose after a 12 h overnight fast, before the first oral or intravenous glucose load. Table 1 does not state when the baseline sample was drawn, so it is entered on a fasted morning.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_total",
+      "description": "Baseline fasting plasma glucose of all 23 participants (Table 1, Total column, mean and SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.75,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.06,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma glucose (mmol/l)', Total (N = 23) columns Mean and SD",
+        "quote": "Plasma glucose (mmol/l) | 5.35 | 0.61 | 4.905 | 0.37 | 7.10 | 3.42 | 5.75 | 2.06 | 0.0055"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Oral (25, 75 and 100 g sequential OGTT) versus isoglycaemic intravenous glucose: MCR/I, insulin AUC, ISR, insulin clearance, disposition index, insulinogenic index and EGP index. The paper prints these as 'a ± b' with no label saying SD or SEM (Results).",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Plasma glucose, insulin, C-peptide, glucagon and GLP-1 time courses in each glycaemic group (Figs 2 and 3). The shaded bands are not labelled as SD or SEM, and no values are printed.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Isoglycaemic intravenous glucose infusion with an adjustable rate (the rate is not printed)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Glucose Ra, Rd and EGP from the stable-isotope tracers, and the metabolomic and lipidomic profiles (amino acids, fatty acids, 3-hydroxybutyrate, Adipo-IR)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Mean GLP-1 levels, oral versus intravenous (printed as ng/l, 37.4 vs 12.5). The GLP-1 absolute level is assay-dependent and the paper prints no baseline-relative ratio.",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    }
+  ]
+}

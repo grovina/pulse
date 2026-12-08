@@ -1,0 +1,232 @@
+{
+  "paper": "giezenaar-2020",
+  "citation": {
+    "authors": "Giezenaar C, Lange K, Hausken T et al.",
+    "title": "Effects of Age on Acute Appetite-Related Responses to Whey-Protein Drinks, Including Energy Intake, Gastric Emptying, Blood Glucose, and Plasma Gut Hormone Concentrations—A Randomized Controlled Trial",
+    "journal": "Nutrients",
+    "year": 2020,
+    "doi": "10.3390/nu12041008",
+    "pmid": "32268554",
+    "pmcid": "PMC7231005"
+  },
+  "population": {
+    "n": 26,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Thirteen healthy younger men (18-35 y) and 13 healthy older men (65 y or older), none with diabetes or impaired fasting glycaemia, crossover design. Age and BMI are given per arm (mean ± SEM in the paper; SD computed as SEM x sqrt(13)): younger 23 ± 1 y, BMI 24 ± 1; older 75 ± 2 y, BMI 26 ± 1."
+  },
+  "protocols": [
+    {
+      "name": "young_fasted",
+      "description": "Fasting baseline of younger men after overnight fast, before drink ingestion (Table 1, mean of 4 study days)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.0,
+          "sd": 3.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.0,
+          "sd": 3.6,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "older_fasted",
+      "description": "Fasting baseline of older men after overnight fast, before drink ingestion (Table 1, mean of 4 study days)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 75.0,
+          "sd": 7.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.0,
+          "sd": 3.6,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "young_fasting_glucose",
+      "description": "Baseline blood glucose, younger men, after overnight fast",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "young_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Blood glucose', column Younger Men",
+        "quote": "Blood glucose (mmol/L) | 5.3 ± 0.1 | 5.7 ± 0.1"
+      }
+    },
+    {
+      "id": "older_fasting_glucose",
+      "description": "Baseline blood glucose, older men, after overnight fast",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "older_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Blood glucose', column Older Men",
+        "quote": "Blood glucose (mmol/L) | 5.3 ± 0.1 | 5.7 ± 0.1"
+      }
+    },
+    {
+      "id": "young_fasting_insulin",
+      "description": "Baseline plasma insulin, younger men",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "young_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma insulin', column Younger Men",
+        "quote": "Plasma insulin (mU/L) | 4.9 ± 1 | 5.2 ± 2"
+      }
+    },
+    {
+      "id": "older_fasting_insulin",
+      "description": "Baseline plasma insulin, older men",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "older_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma insulin', column Older Men",
+        "quote": "Plasma insulin (mU/L) | 4.9 ± 1 | 5.2 ± 2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "baseline plasma CCK-8 by age group (Table 1: younger 1.3 ± 0.1, older 2.0 ± 0.2 pmol/L); not entered by the reader",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "baseline plasma GLP-1 by age group (Table 1) and GLP-1 at 180 min",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "baseline plasma ghrelin (Table 1), absolute level with unspecified assay form",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "responses to the 450 mL whey-protein, mixed and control drinks (delta AUC of glucose, insulin, ghrelin, CCK, GLP-1; Figure 2): bar charts only, with no readable per-arm numbers in text or table",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "ad libitum energy intake at the buffet meal and its suppression by drinks (Table 2, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "energy_intake"
+      }
+    },
+    {
+      "what": "appetite visual analog scores (hunger, desire to eat, fullness, etc.; Table 1, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "gastric retention by 3D ultrasonography (Figure 4, Table 1 gastric volume)",
+      "missing": {
+        "kind": "marker",
+        "name": "gastric_volume_retention"
+      }
+    },
+    {
+      "what": "within-subject correlations of gastric retention with hormones and appetite (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "gastric_volume_retention"
+      }
+    }
+  ]
+}

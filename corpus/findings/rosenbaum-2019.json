@@ -1,0 +1,183 @@
+{
+  "paper": "rosenbaum-2019",
+  "citation": {
+    "authors": "Rosenbaum M, Hall KD, Guo J et al.",
+    "title": "GLUCOSE AND LIPID HOMEOSTASIS AND INFLAMMATION IN HUMANS FOLLOWING AN ISOCALORIC KETOGENIC DIET",
+    "journal": "Obesity (Silver Spring, Md.)",
+    "year": 2019,
+    "doi": "10.1002/oby.22468",
+    "pmid": "31067015",
+    "pmcid": "PMC6922028"
+  },
+  "population": {
+    "n": 17,
+    "sex": "male",
+    "age_years": {
+      "mean": 33.6,
+      "sd": 7.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "17 inpatient men without diabetes with BMI 25-35 kg/m2 (enrolment criterion; BMI mean not printed), on metabolic wards at four sites. Age is mean (SD) from Table 1. Fasting values entered here are from the baseline diet (BD: 15% protein, 50% carbohydrate, 35% fat) before the switch to the ketogenic diet.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "bd_fasted_morning",
+      "description": "Fasting morning blood sample in week 4 of the isocaloric baseline diet (15% protein, 50% carbohydrate, 35% fat); no meal in the arm",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "bd_fasting_glucose_wk4",
+      "description": "Fasting plasma glucose, week 4 of the baseline diet (Table 4, 16 subjects)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "bd_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 81.0,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 4, row 'Glucose (mg/dl)', column BD Week 4",
+        "quote": "Glucose (mg/dl) | 82 (7) | 81 (4)"
+      }
+    },
+    {
+      "id": "bd_fasting_ffa_wk4",
+      "description": "Fasting plasma free fatty acids, week 4 of the baseline diet (Table 3)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "bd_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.52,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.1,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 3, row 'Free Fatty Acids (mMol/L)', column BD Week 4",
+        "quote": "Free Fatty Acids (mMol/L) | 0.44 (0.12) | 0.52 (0.10)*"
+      }
+    },
+    {
+      "id": "bd_fasting_bhb_wk4",
+      "description": "Fasting plasma beta-hydroxybutyrate, week 4 of the baseline diet (Table 3)",
+      "marker": "bhb",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "bd_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.11,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.02,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 3, row 'β-hydroxy butyrate(mMol/L)', column BD Week 4",
+        "quote": "β-hydroxy butyrate(mMol/L) | 0.09 (0.02) | 0.11 (0.02)"
+      }
+    },
+    {
+      "id": "bd_fasting_glucagon_wk4",
+      "description": "Fasting plasma glucagon, week 4 of the baseline diet (Table 5)",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "bd_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 85.0,
+      "unit": "pg/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 33.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 5, row 'Glucagon (pg/ml)', column BD Week 4",
+        "quote": "Glucagon (pg/ml) | 101(34) | 85 (33)*"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All ketogenic-diet (KD) fasting and meal-test values (Tables 3-7, Figures 1-2): 4 weeks of an isocaloric 80% fat, 5% carbohydrate diet is a chronic background diet the protocol cannot express",
+      "missing": {
+        "kind": "input",
+        "name": "chronic_ketogenic_diet"
+      }
+    },
+    {
+      "what": "Fasting insulin (Table 4, printed as mIU/ml with values near 7, which is implausible as printed; unit mIU/ml is not convertible)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Mixed meal tests (control and ketogenic meals; glucose, insulin, C-peptide, FFA, TG and glycerol curves and relative AUCs, Table 6, Figures 1-2): meal is 20% of daily prescribed energy, and the energy in kcal or the grams are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "C-peptide, triglycerides, glycerol, cholesterol fractions, adiponectin, FGF21, PYY, CRP, IL-6, cortisol (units not printed) (Tables 3-7)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Fasting GIP and GLP-1 (Table 5): lone fasting levels without a ratio to baseline",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Insulin sensitivity and secretion indices (HOMA-IR, HOMA-beta, Belfiore, Matsuda, ISSI-2, ADIPO-IR; Table 6)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    }
+  ]
+}

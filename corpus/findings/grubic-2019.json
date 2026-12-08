@@ -1,0 +1,148 @@
+{
+  "paper": "grubic-2019",
+  "citation": {
+    "authors": "Grubic TJ, Sowinski RJ, Nevares BE et al.",
+    "title": "Comparison of ingesting a food bar containing whey protein and isomalto-oligosaccharides to carbohydrate on performance and recovery from an acute bout of resistance-exercise and sprint conditioning: an open label, randomized, counterbalanced, crossover pilot study",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "year": 2019,
+    "doi": "10.1186/s12970-019-0301-z",
+    "pmid": "31409363",
+    "pmcid": "PMC6693099"
+  },
+  "population": {
+    "n": 12,
+    "sex": "male",
+    "age_years": {
+      "mean": 22.0,
+      "sd": 1.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.3,
+      "sd": 3.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twelve highly-trained resistance-trained men, enrolled at age 18-35 y; no glucose tolerance test was reported. Age and BMI are mean ± SD from Table 1. Crossover design."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting blood draw at arrival after a 10 h fast, before the first CHO or food bar serving and the exercise bout",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_cho_visit",
+      "description": "Fasting serum glucose at the visit that went on to receive the dextrose gel (CHO). Table 2 values are read as SD: the table's insulin SDs divided by sqrt(12) match the SEMs quoted in the text.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.12,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.48,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row Glucose CHO, column Fasted",
+        "quote": "Glucose (mmol/L) | CHO | 5.12 ± 0.48"
+      }
+    },
+    {
+      "id": "fasting_glucose_fb_visit",
+      "description": "Fasting serum glucose at the visit that went on to receive the food bar (FB). Table 2 values are read as SD.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.34,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row Glucose FB, column Fasted",
+        "quote": "Glucose (mmol/L) | FB | 5.34 ± 0.40"
+      }
+    },
+    {
+      "id": "fasting_insulin_both_visits",
+      "description": "Fasting serum insulin, both visits pooled (Table 2 'Time' row). Table 2 values are read as SD.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.36,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.53,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row Insulin Time, column Fasted",
+        "quote": "Insulin (μIU/mL) | Time | 6.36 ± 3.53"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Post-exercise glucose, insulin and insulin/glucose ratio, and glucose during the exercise session (Table 2, Figs 3-4). The bout is resistance exercise at 70% of 1RM plus sprints, with CHO or food bar given three times, so no activity level can be derived.",
+      "missing": {
+        "kind": "input",
+        "name": "resistance_exercise_intensity_1rm"
+      }
+    },
+    {
+      "what": "Food bar versus dextrose gel arms: the bar has 20 g whey, 25 g IMO fibre and 7 g fat, and the gel is carbohydrate only, both given as three servings around exercise",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "48-h recovery glucose, insulin and cortisol; the paper gives them as mean changes with 95% CI",
+      "missing": {
+        "kind": "timescale",
+        "name": "recovery_48h_after_exercise"
+      }
+    },
+    {
+      "what": "Lifting volume, sprint and agility times, isokinetic strength, muscle soreness ratings, catabolic markers, sex hormones, inflammatory cytokines, appetite and hypoglycemia questionnaires",
+      "missing": {
+        "kind": "marker",
+        "name": "exercise_performance_and_recovery_outcomes"
+      }
+    }
+  ]
+}

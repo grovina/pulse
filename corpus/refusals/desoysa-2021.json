@@ -1,0 +1,40 @@
+{
+  "paper": "desoysa-2021",
+  "citation": {
+    "authors": "de Soysa AKH, Langaas M, Jakic A et al.",
+    "title": "The fat mass and obesity-associated (FTO) gene allele rs9939609 and glucose tolerance, hepatic and total insulin sensitivity, in adults with obesity",
+    "journal": "PLoS ONE",
+    "year": 2021,
+    "doi": "10.1371/journal.pone.0248247",
+    "pmid": "33684170",
+    "pmcid": "PMC7939351"
+  },
+  "reported": [
+    {
+      "what": "Meal-test glucose and insulin curves (0-150 min), by sex and FTO genotype. Fig 2 plots medians with a 25th-75th percentile band, and S2 Table gives the medians.",
+      "location": {
+        "where": "Statistical analyses, and Fig 2 caption",
+        "quote": "We present summary statistics as medians, 25th and 75th percentile values due to the presence of outliers and non-normal responses."
+      }
+    },
+    {
+      "what": "Participant characteristics (age, BMI, weight, fat-free mass, total fat, visceral fat) by genotype and sex, all as medians with 25th and 75th percentiles (Table 1)",
+      "location": {
+        "where": "Table 1 footnote",
+        "quote": "Data presented as median (25th, 75th percentile)."
+      }
+    },
+    {
+      "what": "Clamp EGP, glucose Rd and MCR (shown as boxplots in Figs 4-6). The genotype contrasts are LMM estimates with 99% bootstrap CIs, not group means with an SD or SEM.",
+      "location": {
+        "where": "Table 4, row 'Glucose Rd', males, A/A-T/T",
+        "quote": "Glucose Rd, μmol·kgFFM-1·min-1 | -2.29 (-5.45, 0.85) | -0.96 (-3.53, 1.66) | -3.25* (-6.44, -0.11)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every group-level number is a median with an interquartile range, or a genotype contrast that is an LMM/RLM model estimate with a 99% bootstrap CI; no means with SD or SEM are printed, so no finding can be entered."
+}

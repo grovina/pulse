@@ -1,0 +1,196 @@
+{
+  "paper": "lanng-2019",
+  "citation": {
+    "authors": "Lanng AR, Gasbjerg LS, Bergmann NC et al.",
+    "title": "Gluco-metabolic effects of oral and intravenous alcohol administration in men",
+    "journal": "Endocrine Connections",
+    "year": 2019,
+    "doi": "10.1530/ec-19-0317",
+    "pmid": "31518994",
+    "pmcid": "PMC6790903"
+  },
+  "population": {
+    "n": 12,
+    "sex": "male",
+    "age_years": {
+      "mean": 25.0,
+      "sd": 3.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.0,
+      "sd": 2.6,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twelve healthy Caucasian men aged 20-50 y, BMI 19-25 kg/m2, fasting glucose <6 mmol/L, HbA1c <6%, weekly alcohol intake <14 units (Methods, Subjects). Age and BMI are mean ± SD from Table 1.",
+    "traits": [
+      {
+        "name": "ancestry_caucasian",
+        "what": "healthy Caucasian men",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "We included 12 healthy Caucasian men between 20 and 50 years of age"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_baseline",
+      "description": "Overnight-fasted (10 h) baseline before the alcohol infusion on the IGEI study day; baseline is the mean of samples at -30, -15 and 0 min.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_glucose",
+      "description": "Baseline plasma glucose before intragastric ethanol infusion (mean of -30, -15, 0 min)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, Glucose, row 'Baseline', column IGEI",
+        "quote": "Baseline (mmol/L) | 4.9 ± 0.3 | 4.9 ± 0.2 | 0.54"
+      }
+    },
+    {
+      "id": "baseline_insulin",
+      "description": "Baseline serum insulin before intragastric ethanol infusion (mean of -30, -15, 0 min)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 53.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 19.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, Insulin, row 'Baseline', column IGEI",
+        "quote": "Baseline (pmol/L) | 53 ± 19 | 50 ± 18 | 0.67"
+      }
+    },
+    {
+      "id": "baseline_glucagon",
+      "description": "Baseline plasma glucagon before intragastric ethanol infusion (mean of -30, -15, 0 min)",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.8,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, Glucagon, row 'Baseline', column IGEI",
+        "quote": "Baseline (pmol/L) | 6.0 ± 3.8 | 5.1 ± 1.7 | 0.45"
+      }
+    },
+    {
+      "id": "baseline_gip",
+      "description": "Baseline total plasma GIP before intragastric ethanol infusion (mean of -30, -15, 0 min)",
+      "marker": "gip",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 17.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.7,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, GIP, row 'Baseline', column IGEI",
+        "quote": "Baseline (pmol/L) | 17 ± 7.7 | 15 ± 4.6 | 0.14"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Intragastric and intravenous ethanol infusion (0.7 g/kg): glucose, insulin, C-peptide, glucagon, GIP, GLP-1, FGF21 time courses, peaks, nadirs and AUCs (Table 2, Figures 1-6)",
+      "missing": {
+        "kind": "input",
+        "name": "ethanol_administration"
+      }
+    },
+    {
+      "what": "Plasma ethanol concentrations, AUC, peak and time to peak (Table 2, Figure 1A)",
+      "missing": {
+        "kind": "marker",
+        "name": "ethanol"
+      }
+    },
+    {
+      "what": "FGF21 baseline and time course (Table 2, Figure 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "fgf21"
+      }
+    },
+    {
+      "what": "C-peptide, insulin secretion rate, insulin/glucose ratio and insulinogenic index (Table 2, Figures 2-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Baseline total GLP-1 level (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "IVEI-day baselines (Table 2, column IVEI): the same twelve men on the other study day, duplicating the IGEI-day baselines entered",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    }
+  ]
+}

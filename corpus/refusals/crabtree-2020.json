@@ -1,0 +1,33 @@
+{
+  "paper": "crabtree-2020",
+  "citation": {
+    "authors": "Crabtree DR, Buosi W, Fyfe CL et al.",
+    "title": "Appetite Control across the Lifecourse: The Acute Impact of Breakfast Drink Quantity and Protein Content. The Full4Health Project",
+    "journal": "Nutrients",
+    "year": 2020,
+    "doi": "10.3390/nu12123710",
+    "pmid": "33266325",
+    "pmcid": "PMC7759987"
+  },
+  "reported": [
+    {
+      "what": "Total GLP-1 (pg/mL) time course at 0, 30, 60 and 120 min after the four test drinks, adults and elderly pooled (n = 172); uncertainty given only as SED",
+      "location": {
+        "where": "Table 8, rows NPWL (GLP-1 column and SED)",
+        "quote": "NPWL | 0 | 12.7 | 1.3 | <0.001 | 46.1 | 1.9 | <0.001 | 773 | 12 | <0.005"
+      }
+    },
+    {
+      "what": "Fasting leptin by age group, weight category, gender and site; given only with an SED of the difference",
+      "location": {
+        "where": "Results 3.7.1, Appetite Hormones",
+        "quote": "adults: 18.21 ng/mL; elderly: 20.86 ng/mL; p = 0.408; SED: 2.08"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The paper prints the biomarker means only with the standard error of the differences (SED), not an SD, SEM, CI or range for each mean, so no uncertainty the corpus accepts can be stated; GLP-1 would in any case have to be entered as a ratio to baseline, which needs an SEM or CI."
+}

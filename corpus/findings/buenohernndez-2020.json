@@ -1,0 +1,296 @@
+{
+  "paper": "buenohernndez-2020",
+  "citation": {
+    "authors": "Bueno-Hernández N, Esquivel-Velázquez M, Alcántara-Suárez R et al.",
+    "title": "Chronic sucralose consumption induces elevation of serum insulin in young healthy adults: a randomized, double blind, controlled trial",
+    "journal": "Nutrition Journal",
+    "year": 2020,
+    "doi": "10.1186/s12937-020-00549-5",
+    "pmid": "32284053",
+    "pmcid": "PMC7155288"
+  },
+  "population": {
+    "n": 34,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.0,
+      "sd": 3.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.2,
+      "sd": 3.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Control (water placebo) group of a three-arm trial: 34 completers (20 women, 14 men), healthy young adults aged 18-35 screened for HOMA-IR below 3.8 and without acute or chronic disease. Age and BMI are mean ± SD from Table 1 (Control column). Fewer than the 45 randomised completed the study."
+  },
+  "protocols": [
+    {
+      "name": "control_ogtt_wk0",
+      "description": "Week-0 OGTT in the water-placebo group: 60 mL water drunk at the start of the arm (minute 0 = -15 min of the paper's clock), then 75 g glucose in 240 mL water 15 min later (arm minute 15), samples through paper minute 180 (arm minute 195)",
+      "duration_min": 196,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 15,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_wk0_glucose_curve",
+      "description": "Plasma glucose through the Wk0 OGTT in the water-placebo group, read off the plot (Fig. 3a, open circles). Paper minutes 0-180 are arm minutes 15-195. Values read by eye with generous SEM (about the plotted bars). The figure's axis has no unit; mg/dL is the unit the text gives for the same assay.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "control_ogtt_wk0"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 15,
+          "value": 88.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 107.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.5,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 126.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 120.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.5,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 105.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 92.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.5,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 94.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.5,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 96.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.5,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 135,
+          "value": 96.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.5,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 195,
+          "value": 77.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 34
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3a (control Wk0), read from the plot; caption of Fig. 3",
+        "quote": "Data are mean ± SEM. *p < 0.05."
+      }
+    },
+    {
+      "id": "control_wk0_insulin_curve",
+      "description": "Plasma insulin through the Wk0 OGTT in the water-placebo group, read off the plot (Fig. 2a, open circles). Paper minutes 0-180 are arm minutes 15-195. Values read by eye with generous SEM. The figure's axis has no unit; uIU/mL is the unit the text gives for the same assay.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "control_ogtt_wk0"
+      ],
+      "unit": "uIU/mL",
+      "points": [
+        {
+          "t_min": 15,
+          "value": 8.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 40.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 85.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 9.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 79.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 9.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 70.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 49.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 50.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 53.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 135,
+          "value": 51.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 195,
+          "value": 18.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 34
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2a (control Wk0), read from the plot; caption of Fig. 2",
+        "quote": "Data are mean ± SEM. *p < 0.05."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "48 mg and 96 mg sucralose arms: insulin, glucose, AUC, Matsuda index, peaks at Wk0 and Wk10 (text, Tables 2-3, Figs. 2-4)",
+      "missing": {
+        "kind": "input",
+        "name": "sucralose_ingestion"
+      }
+    },
+    {
+      "what": "Control-group AUC, Max [Glu], Max [Ins], time to max and Matsuda index (Table 3) have no unit printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Control group Wk10 OGTT curves (Figs. 2a, 3a); chronic water placebo for 10 weeks shows no change",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Wk0 versus Wk10 sucralose-induced changes in HbA1c, diet and body composition (Table 3)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_intervention"
+      }
+    }
+  ]
+}

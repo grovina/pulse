@@ -1,0 +1,47 @@
+{
+  "paper": "ponce-2019",
+  "citation": {
+    "authors": "Ponce P, del Arco A, Loprinzi P",
+    "title": "Physical Activity versus Psychological Stress: Effects on Salivary Cortisol and Working Memory Performance",
+    "journal": "Medicina",
+    "year": 2019,
+    "doi": "10.3390/medicina55050119",
+    "pmid": "31052284",
+    "pmcid": "PMC6572132"
+  },
+  "reported": [
+    {
+      "what": "Heart rate during 15-min Trier Social Stress Test-style psychological stress (rest 73.0, mid-point 89.5, end 85.6 bpm; SD in Table 2). The stress arm needs an input the protocol cannot express.",
+      "location": {
+        "where": "Results 3.2, Heart Rate; Table 2",
+        "quote": "the psychological stress-induction also significantly increased heart rate, from 73.0 bpm to 89.5 bpm"
+      }
+    },
+    {
+      "what": "Salivary cortisol time course after control, moderate exercise, vigorous exercise and stress (Figure 2). Values are given only in the figure, as salivary ng/mL on an assay scale that does not fit the model's serum cortisol.",
+      "location": {
+        "where": "Results 3.3, Salivary Cortisol (Figure 2A)",
+        "quote": "both VIG and stress increased the salivary concentrations of cortisol (F(4,43) = 5.10, p = 0.01, η2p = 0.10)"
+      }
+    },
+    {
+      "what": "Heart rate during moderate and vigorous treadmill exercise (69.2 to 113.7 bpm and 70.8 to 181.9 bpm). The intensity is set by a percentage of estimated maximum heart rate, with no oxygen uptake printed.",
+      "location": {
+        "where": "Methods 2.2, Experimental Conditions",
+        "quote": "The moderate-intensity treadmill exercise involved exercising (walking) at approximately 60% of estimated (220-age) heart rate max."
+      }
+    },
+    {
+      "what": "Control-visit resting heart rate (71.6, SD 11.8 bpm). The paper says only that participants had no food or water for at least 60 min, so the fed or fasted state cannot be written.",
+      "location": {
+        "where": "Table 2, row 'Rest', column Control; Methods 2.5",
+        "quote": "Participants did not brush their teeth, floss, or consume food or water for at least 60-min prior to the assessment."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychological_stress"
+  },
+  "detail": "The main contrast is psychological stress (TSST) against heart-rate-prescribed exercise. Stress is not a protocol input, exercise has no printed oxygen uptake, salivary cortisol is read only from figures on an assay scale the model does not carry, and the control arm's nutritional state is not described."
+}

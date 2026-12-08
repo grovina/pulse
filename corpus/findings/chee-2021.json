@@ -1,0 +1,235 @@
+{
+  "paper": "chee-2021",
+  "citation": {
+    "authors": "Chee C, Shannon CE, Burns A et al.",
+    "title": "Increasing skeletal muscle carnitine content in older individuals increases whole-body fat oxidation during moderate-intensity exercise",
+    "journal": "Aging Cell",
+    "year": 2021,
+    "doi": "10.1111/acel.13303",
+    "pmid": "33464721",
+    "pmcid": "PMC7884033"
+  },
+  "population": {
+    "n": 7,
+    "sex": "male",
+    "age_years": {
+      "mean": 68.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.7,
+      "sd": 3.2,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Placebo (Control) arm, 0 weeks (before supplementation), n = 7 older men, from Table 1. The 14 healthy non-smoking older men were screened medically and randomised 7 and 7 to placebo or L-carnitine L-tartrate. Age and BMI are the Control 0-week mean ± SD from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning_control_0wk",
+      "description": "Fasting blood glucose and serum insulin after an overnight fast, before any intervention (Control group, 0 weeks); short fasted arm",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted_morning_carnitine_0wk",
+      "description": "Fasting blood glucose and serum insulin after an overnight fast, before any supplementation (Carnitine group, 0 weeks, n = 7; age 70 ± 2, BMI 27.2 ± 3.1 from Table 1); short fasted arm",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 70.0,
+          "sd": 2.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.2,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      },
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_0wk_fasting_glucose",
+      "description": "Fasting blood glucose, Control group at 0 weeks (Table 1, mean ± SD, n = 7)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_control_0wk"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting blood glucose', Control 0 weeks column",
+        "quote": "Fasting blood glucose (mmol/L)** | 4.7 ± 0.3 | 4.8 ± 0.6 | 5.0 ± 0.3 | 4.7 ± 0.4"
+      }
+    },
+    {
+      "id": "control_0wk_fasting_insulin",
+      "description": "Fasting serum insulin, Control group at 0 weeks (Table 1, mean ± SD, n = 7)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_control_0wk"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 10.6,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.2,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting serum insulin', Control 0 weeks column",
+        "quote": "Fasting serum insulin (mU/L) | 10.6 ± 4.2 | 12.0 ± 7.9 | 9.5 ± 5.0 | 7.9 ± 4.1"
+      }
+    },
+    {
+      "id": "carnitine_0wk_fasting_glucose",
+      "description": "Fasting blood glucose, Carnitine group at 0 weeks, before supplementation (Table 1, mean ± SD, n = 7)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_carnitine_0wk"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting blood glucose', Carnitine 0 weeks column (third value)",
+        "quote": "Fasting blood glucose (mmol/L)** | 4.7 ± 0.3 | 4.8 ± 0.6 | 5.0 ± 0.3 | 4.7 ± 0.4"
+      }
+    },
+    {
+      "id": "carnitine_0wk_fasting_insulin",
+      "description": "Fasting serum insulin, Carnitine group at 0 weeks, before supplementation (Table 1, mean ± SD, n = 7)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_carnitine_0wk"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.5,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting serum insulin', Carnitine 0 weeks column (third value)",
+        "quote": "Fasting serum insulin (mU/L) | 10.6 ± 4.2 | 12.0 ± 7.9 | 9.5 ± 5.0 | 7.9 ± 4.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Control and Carnitine fasting glucose and insulin at 25 weeks (Table 1); after daily supplement and training, not a model input",
+      "missing": {
+        "kind": "input",
+        "name": "l_carnitine_supplementation"
+      }
+    },
+    {
+      "what": "Muscle total, free and acetyl carnitine content (Figure 1, text)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_carnitine"
+      }
+    },
+    {
+      "what": "Whole-body total fat, carbohydrate and energy expenditure during 1 h cycling at 50% VO2max in J/kg lbm/min (Results, Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_lean_body_mass"
+      }
+    },
+    {
+      "what": "Plasma FFA, lactate, noradrenaline and adrenaline during exercise (Figure 4); curves overlap and error bars are not readable per group",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Plasma fatty acid Ra, Rd and palmitate oxidation (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_fatty_acid_kinetics"
+      }
+    },
+    {
+      "what": "Euglycaemic hyperinsulinaemic clamp glucose disposal in umol/kg lbm/min and steady-state insulin (Results)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_lean_body_mass"
+      }
+    },
+    {
+      "what": "Whole-body fat mass by DXA, Control and Carnitine, 0 and 24 weeks (Results; Figure 5d)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Muscle lipid droplet content, size and number (Table 2), muscle PCr, glycogen and lactate (Figure 3), gene expression (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "intramyocellular_lipid"
+      }
+    },
+    {
+      "what": "25 weeks of supplementation and twice-weekly training",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    }
+  ]
+}

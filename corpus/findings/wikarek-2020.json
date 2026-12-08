@@ -1,0 +1,220 @@
+{
+  "paper": "wikarek-2020",
+  "citation": {
+    "authors": "Wikarek T, Kocełak P, Owczarek AJ et al.",
+    "title": "Effect of Dietary Macronutrients on Postprandial Glucagon and Insulin Release in Obese and Normal-Weight Women",
+    "journal": "International Journal of Endocrinology",
+    "year": 2020,
+    "doi": "10.1155/2020/4603682",
+    "pmid": "32411223",
+    "pmcid": "PMC7210536"
+  },
+  "population": {
+    "n": 20,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Twenty young nondiabetic women: 11 obese and 9 normal-weight (Table 1). Group-specific age and BMI are given in each protocol's population override."
+  },
+  "protocols": [
+    {
+      "name": "obese_fasted",
+      "description": "Obese women, fasting morning sample before the carbohydrate test meal (Table 1)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 28.9,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.3,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "normal_fasted",
+      "description": "Normal-weight women, fasting morning sample before the carbohydrate test meal (Table 1)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.3,
+          "sd": 5.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.6,
+          "sd": 2.0,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "obese_fasting_glucose",
+      "description": "Fasting serum glucose in obese women before the carbohydrate meal (Table 1, printed in mg/L)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 841.0,
+      "unit": "mg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 75.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, Fasting serum glucose (mg/L), row 'Before carbohydrate meal administration', Obese column",
+        "quote": "Before carbohydrate meal administration | 841 ± 75 | 848 ± 98"
+      }
+    },
+    {
+      "id": "normal_fasting_glucose",
+      "description": "Fasting serum glucose in normal-weight women before the carbohydrate meal (Table 1, printed in mg/L)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "normal_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 848.0,
+      "unit": "mg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 98.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Fasting serum glucose (mg/L), row 'Before carbohydrate meal administration', Normal-weight column",
+        "quote": "Before carbohydrate meal administration | 841 ± 75 | 848 ± 98"
+      }
+    },
+    {
+      "id": "obese_fasting_insulin",
+      "description": "Fasting serum insulin in obese women before the carbohydrate meal (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.1,
+      "unit": "μIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.4,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, Fasting serum insulin (μIU/mL), row 'Before carbohydrate meal administration', Obese column",
+        "quote": "Before carbohydrate meal administration | 6.1 ± 2.4 | 5.9 ± 2.7"
+      }
+    },
+    {
+      "id": "normal_fasting_insulin",
+      "description": "Fasting serum insulin in normal-weight women before the carbohydrate meal (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "normal_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.9,
+      "unit": "μIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.7,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Fasting serum insulin (μIU/mL), row 'Before carbohydrate meal administration', Normal-weight column",
+        "quote": "Before carbohydrate meal administration | 6.1 ± 2.4 | 5.9 ± 2.7"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Carbohydrate, protein and fatty test meals: grams are not printed here (described in the earlier paper [24]); all postprandial insulin and glucagon curves, AUCs, times to peak (Table 2, Figure 1, Results 3.1-3.2)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Fasting plasma glucagon (Table 1), printed in ng/mL, which is not an accepted glucagon unit",
+      "missing": {
+        "kind": "input",
+        "name": "glucagon_in_ng_per_ml"
+      }
+    },
+    {
+      "what": "Fasting serum glucose and insulin before the protein and fatty meals (Table 1), measured on separate meal days; not entered, the carbohydrate-day fasting values stand for the fasted state",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Glucagon and insulin time courses after each meal (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Estimated return time to fasting concentration from polynomial fit",
+      "missing": {
+        "kind": "operator",
+        "name": "threshold_crossing"
+      }
+    },
+    {
+      "what": "Correlations of log10 glucagon with BMI and fat mass after the fatty meal; glucagon AUC with insulin in obese women",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    }
+  ]
+}

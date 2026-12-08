@@ -1,0 +1,40 @@
+{
+  "paper": "arvidson-2020",
+  "citation": {
+    "authors": "Arvidson E, Dahlman AS, Börjesson M et al.",
+    "title": "The effects of exercise training on hypothalamic-pituitary-adrenal axis reactivity and autonomic response to acute stress—a randomized controlled study",
+    "journal": "Trials",
+    "year": 2020,
+    "doi": "10.1186/s13063-020-04803-3",
+    "pmid": "33109273",
+    "pmcid": "PMC7590691"
+  },
+  "reported": [
+    {
+      "what": "ACTH, cortisol, systolic and diastolic blood pressure and heart rate responses to the Trier Social Stress Test (a 5-min speech and a 5-min arithmetic task; pre-test, peak and lowest values, percental reactivity and recovery), at baseline and after 6 months, in exercise and control groups (Tables 3 and 4, Figure 2)",
+      "location": {
+        "where": "Methods, Psychosocial stress test",
+        "quote": "The first part of the test was a 5-min free speech, where the participants were asked to apply for their dream job in front of the committee."
+      }
+    },
+    {
+      "what": "Pre-test values were drawn about 2 h after a standardized meal whose amounts are not printed, so they are not fasting values and the meal cannot be written (Table 4)",
+      "location": {
+        "where": "Methods, Psychosocial stress test",
+        "quote": "the participants had ingested a standardized meal containing controlled amounts of fat, protein, and carbohydrates, approximately 2 h before the test"
+      }
+    },
+    {
+      "what": "6-month aerobic exercise training intervention (three sessions per week) preceding the follow-up stress test; the effect of training on the stress response is the paper's question",
+      "location": {
+        "where": "Methods, Exercise training intervention",
+        "quote": "The goal was to reach an exercise level of three times per week, 45–60 min per session and with an average heart rate of at least 75% of peak heart rate, measured at the VO2 peak test."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_test"
+  },
+  "detail": "Every outcome is a response to a Trier Social Stress Test, which the model cannot be given as an input; the only non-stress values are pre-test samples drawn about 2 h after a meal with no printed grams, and the curves are shown only in Figure 2."
+}

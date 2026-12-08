@@ -1,0 +1,139 @@
+{
+  "paper": "patterson-2020",
+  "citation": {
+    "authors": "Patterson E, Griffin SM, Ibarra A et al.",
+    "title": "Lacticaseibacillus paracasei Lpc-37® improves psychological and physiological markers of stress and anxiety in healthy adults: a randomized, double-blind, placebo-controlled and parallel clinical trial (the Sisu study)",
+    "journal": "Neurobiology of Stress",
+    "year": 2020,
+    "doi": "10.1016/j.ynstr.2020.100277",
+    "pmid": "33385020",
+    "pmcid": "PMC7770962"
+  },
+  "population": {
+    "n": 58,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 23.25,
+      "sd": 4.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.02,
+      "sd": 2.67,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Placebo arm of the per-protocol population (n = 58 for blood pressure) in a parallel-group probiotic trial of healthy adults aged 18-45 y, stratified for sex and chronic stress. No glucose-tolerance screening was reported, so status is unselected. Age and BMI are the randomized placebo group's mean (SD) from Table 1 (n = 120 randomized, 60 per group)."
+  },
+  "protocols": [
+    {
+      "name": "placebo_baseline_morning",
+      "description": "Resting blood pressure at the baseline visit (V2, before the 5-week intervention) in the placebo group, entered as a short fasted morning arm. Time of day and fasting state were not stated.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_baseline_sbp",
+      "description": "Baseline systolic blood pressure, placebo group, per-protocol population, taken on arrival at the site at V2",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_baseline_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 119.66,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.82,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 4, row 'Systolic BP (mmHg)', Placebo, Baseline column",
+        "quote": "Placebo (n = 58) | 119.66 (13.82)"
+      }
+    },
+    {
+      "id": "placebo_baseline_dbp",
+      "description": "Baseline diastolic blood pressure, placebo group, per-protocol population, taken on arrival at the site at V2",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_baseline_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71.68,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.16,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 4, row 'Diastolic BP (mmHg)', Placebo, Baseline column",
+        "quote": "Placebo (n = 58) | 71.68 (9.16)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Lpc-37 probiotic versus placebo effects on all outcomes (Tables 2-5)",
+      "missing": {
+        "kind": "input",
+        "name": "probiotic_supplement"
+      }
+    },
+    {
+      "what": "Trier Social Stress Test responses: heart rate, blood pressure, salivary cortisol and alpha amylase, and anxiety and VAS scores (Table 2, Fig. 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress_test"
+      }
+    },
+    {
+      "what": "Salivary cortisol and alpha amylase, TSST time course (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    },
+    {
+      "what": "Psychological questionnaires and VAS scores (PSS, BAI, DASS, STAI, VAS) and online diary outcomes (Tables 4-5)",
+      "missing": {
+        "kind": "marker",
+        "name": "psychological_scores"
+      }
+    },
+    {
+      "what": "Cortisol awakening response and 8 pm cortisol, reported as counts of participants in low, normal and high categories (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "category_counts"
+      }
+    },
+    {
+      "what": "Subgroup heart-rate, systolic BP and exhaustion curves (low and high chronic stress, females) (Fig. 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "paper": "bruls-2020",
+  "citation": {
+    "authors": "Bruls YMH, op den Kamp YJM, Phielix E et al.",
+    "title": "L-carnitine infusion does not alleviate lipid-induced insulin resistance and metabolic inflexibility",
+    "journal": "PLoS ONE",
+    "year": 2020,
+    "doi": "10.1371/journal.pone.0239506",
+    "pmid": "32976523",
+    "pmcid": "PMC7518598"
+  },
+  "population": {
+    "n": 8,
+    "sex": "male",
+    "age_years": {
+      "mean": 22.0,
+      "sd": 2.83,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.2,
+      "sd": 1.13,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 42.4,
+      "sd": 7.07,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eight young (18-40 y), healthy, sedentary, lean (BMI 18-25) men; crossover design. Age, BMI and VO2max are mean ± SEM from Table 1 (n = 8); SDs computed as SEM x sqrt(8). VO2max from the incremental cycling test (Table 1: 'VO2max (ml*min-1*kg bw-1) | 42.4 ± 2.5').",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasted morning state before infusions start (visit at 06:00 after an overnight fast from 20:00); basal samples and indirect calorimetry at t = -30-0 min",
+      "duration_min": 30,
+      "start_hour": 6.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose of the 8 participants (Table 1), mean ± SEM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/L)'",
+        "quote": "Fasting glucose (mmol/L) | 4.9 ± 0.1"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting insulin of the 8 participants (Table 1), mean ± SEM",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 28.9,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.9,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (pmol/L)'",
+        "quote": "Fasting insulin (pmol/L) | 28.9 ± 3.9"
+      }
+    },
+    {
+      "id": "baseline_ffa_control_visit",
+      "description": "Baseline plasma FFA at the control (CON) visit before infusions, mean ± SEM",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 389.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 47.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Insulin sensitivity, paragraph 1",
+        "quote": "389±47 vs. 415±40 vs. 382±60 μmol/L in CON, LIPID and LIPID+CAR respectively"
+      }
+    },
+    {
+      "id": "basal_rer_control_visit",
+      "description": "Basal respiratory exchange ratio (t = -30-0 min, indirect calorimetry) at the CON visit, mean ± SEM",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.78,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row 'RER Basal (t = -30-0)', column CON",
+        "quote": "Basal (t = -30-0) | 0.78 ± 0.02 | 0.78 ± 0.02 | 0.78 ± 0.03"
+      }
+    },
+    {
+      "id": "baseline_systolic_bp",
+      "description": "Systolic blood pressure of the 8 participants (Table 1), mean ± SEM; time of measurement not stated, entered on a fasted morning",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 118.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic (mmHg)'",
+        "quote": "Systolic (mmHg) | 118 ± 2"
+      }
+    },
+    {
+      "id": "baseline_diastolic_bp",
+      "description": "Diastolic blood pressure of the 8 participants (Table 1), mean ± SEM; time of measurement not stated, entered on a fasted morning",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 72.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic (mmHg)'",
+        "quote": "Diastolic (mmHg) | 72 ± 1"
+      }
+    },
+    {
+      "id": "baseline_fat_mass",
+      "description": "Fat mass of the 8 participants by air-displacement plethysmography (Table 1), mean ± SEM",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.9,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.6,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass (kg)'",
+        "quote": "Fat mass (kg) | 12.9 ± 1.6"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Hyperinsulinemic-euglycemic clamp arms (CON, LIPID, LIPID+CAR): GIR, M-value, RER, glucose and lipid oxidation (Fig 2, Fig 3, Table 2); insulin given as 40 mU/m2/min with no plasma insulin level printed",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Intralipid 20% infusion at 90 mL/h (LIPID and LIPID+CAR arms)",
+      "missing": {
+        "kind": "input",
+        "name": "intralipid_infusion"
+      }
+    },
+    {
+      "what": "L-carnitine infusion (primed 4 mg/kg, 4 mg/kg/h) effects",
+      "missing": {
+        "kind": "input",
+        "name": "l_carnitine_infusion"
+      }
+    },
+    {
+      "what": "Plasma and skeletal muscle free carnitine and acylcarnitine profiles (Tables 3 and 4, Figs 4 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "acylcarnitines"
+      }
+    },
+    {
+      "what": "Plasma FFA time course during clamp arms (Fig 2A)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Basal glucose (CHO) and lipid oxidation rates (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "substrate_oxidation_rates"
+      }
+    },
+    {
+      "what": "Blood lipid profile (total, HDL, LDL cholesterol, triglycerides) and HbA1c (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "blood_lipid_profile"
+      }
+    }
+  ]
+}

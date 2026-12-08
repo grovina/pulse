@@ -1,0 +1,113 @@
+{
+  "paper": "ahn-2019",
+  "citation": {
+    "authors": "Ahn CH, Bae JH, Cho YM",
+    "title": "Premeal Consumption of a Protein-Enriched, Dietary Fiber-Fortified Bar Decreases Total Energy Intake in Healthy Individuals",
+    "journal": "Diabetes & Metabolism Journal",
+    "year": 2019,
+    "doi": "10.4093/dmj.2018.0202",
+    "pmid": "31339008",
+    "pmcid": "PMC6943273"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 31.4,
+      "sd": 8.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.6,
+      "sd": 3.9,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty healthy subjects with normal glucose tolerance (14 men, 6 women; Table 1 gives male sex 14 (70%)). Screened by fasting plasma glucose <100 mg/dL and HbA1c <6.0%, with no diagnosis of diabetes. Age and BMI are mean ± SD from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Baseline fasting blood sample at 08:30 after 12 h overnight fast, before the premeal bar (water-only visit baseline)",
+      "duration_min": 30,
+      "start_hour": 8.5,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose of the 20 subjects (Table 1), drawn at 08:30 after a 12 h overnight fast",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.92,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.55,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose, mmol/L'",
+        "quote": "Fasting glucose, mmol/L | 4.92±0.55"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose time course after the test meal by premeal (water, UB, PFB) (Fig. 2A)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Plasma insulin curves by premeal (Fig. 2C)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "GLP-1 iAUC by premeal, in pg/mL/min (Results); GLP-1 curve (Fig. 2E)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "PYY and active ghrelin curves and iAUCs (Fig. 2G-J)",
+      "missing": {
+        "kind": "marker",
+        "name": "pyy"
+      }
+    },
+    {
+      "what": "Ad libitum test-meal energy intake (Table 2), appetite and fullness VAS (Fig. 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "energy_intake"
+      }
+    },
+    {
+      "what": "Premeal bars (PFB, UB) with ad libitum gimbab test meal: the eaten amount is not set, so the meal protocol cannot be written",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    }
+  ]
+}
