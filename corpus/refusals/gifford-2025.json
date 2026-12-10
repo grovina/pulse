@@ -1,0 +1,75 @@
+{
+  "paper": "gifford-2025",
+  "citation": {
+    "authors": "Gifford RM, Taylor N, Kendall J, et al.",
+    "title": "Preserved circadian variation in cortisol and androgens during a ski traverse of Antarctica in summer",
+    "journal": "Scientific Reports",
+    "year": 2025,
+    "doi": "10.1038/s41598-025-01165-1",
+    "pmid": "40399306",
+    "pmcid": "PMC12095593"
+  },
+  "reported": [
+    {
+      "what": "Fasting early-morning plasma cortisol in men at four visits (35 and 14 days before, 6 and 13 days after a 47-day ski traverse). The spread is printed as ± with no SD or SEM label.",
+      "location": {
+        "where": "Table 2, 'Cortisol, ng/mL', row 'Male' (columns Pre − 35 days, Pre − 14 days, Post + 6 days, Post + 13 days)",
+        "quote": "Male | 96.1 ± 21.5 | 86.4 ± 18.9 | 113 ± 22.3 | 101 ± 22.6"
+      }
+    },
+    {
+      "what": "Fasting early-morning plasma cortisol in women at the same four visits. The spread is unlabelled in the same way.",
+      "location": {
+        "where": "Table 2, 'Cortisol, ng/mL', row 'Female'",
+        "quote": "Female | 168 ± 84.6 | 119 ± 75.2 | 137 ± 94 | 148 ± 47.8"
+      }
+    },
+    {
+      "what": "Nine-sample salivary cortisol day curve (06:15 to 22:00) before and after the expedition, mean ± SD, plotted only. This is salivary cortisol, not the blood cortisol the model carries. The Figure 2 axis reads ng/dL, while the Figure 1 axis and the area-under-curve text use ng per mL.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Salivary cortisol day curve 30 days before (filled circles) and 13 days after the expedition (triangles). Data are Mean ± SD."
+      }
+    },
+    {
+      "what": "Salivary cortisol morning and evening values by sex before, during (expedition days 1, 15 and 30) and after the traverse. It is a different matrix from blood cortisol, the ± is unlabelled and the printed unit (ng/dL) conflicts with the Figure 1 axis (ng per mL).",
+      "location": {
+        "where": "Table 1, 'Cortisol', row 'AM, Male' (columns Pre − 30 days to Post + 13 days)",
+        "quote": "AM | Male | 5.66 ± 1.55 | 4.43 ± 1.76 | 5.54 ± 0.977 | 6.39 ± 1.43 | 6.98 ± 1.67 | 6.51 ± 1.42 | 6.39 ± 1.72 | 4.9 ± 2.37"
+      }
+    },
+    {
+      "what": "Salivary cortisol awakening area under the curve and diurnal slope by sex and visit, and individual values (Table 1, Figure 1).",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "Morning cortisol, awAUC and diurnal slope increased during the expedition and then normalised to baseline levels within 13 days."
+      }
+    },
+    {
+      "what": "Salivary testosterone and androstenedione, and their ratios to cortisol, by sex, time of day and visit (Table 1, Figure 3). The model has no series for either androgen.",
+      "location": {
+        "where": "Results, paragraph on salivary testosterone",
+        "quote": "Salivary testosterone concentrations were significantly higher among men than women, as expected (Fig. 3A)."
+      }
+    },
+    {
+      "what": "Serum TSH, free T4, free T3, total T3, FSH, LH, calculated free testosterone and plasma androstenedione before and after the expedition (Table 2). The model has no series for these.",
+      "location": {
+        "where": "Results, thyroid paragraph",
+        "quote": "Thyroid stimulating hormone increased significantly after the expedition (Table 2). No changes were seen in any of free T4, free T3 or total T3 concentrations."
+      }
+    },
+    {
+      "what": "Hair cortisol before and during the expedition, plotted per participant (Figure 4). It is a long-term hair measure that the model has no series for.",
+      "location": {
+        "where": "Results, hair cortisol paragraph",
+        "quote": "No temporal trend in cortisol hair levels was seen during the study (Fig. 4)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The plasma cortisol in Table 2 could be entered as fasted early-morning arms by sex if the paper said whether its ± is SD or SEM, but neither the table, its footnote nor the methods says so, and the SD-labelled salivary day curve (Figure 2) would need a separate salivary_cortisol series."
+}

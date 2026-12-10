@@ -1,0 +1,123 @@
+{
+  "paper": "rossi-2024",
+  "citation": {
+    "authors": "Rossi A, Oosterveer MH, van Dijk TH, et al.",
+    "title": "Endogenous Glucose Production in Patients With Glycogen Storage Disease Type Ia Estimated by Oral D-[6,6-2H2]-glucose",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2024,
+    "doi": "10.1210/clinem/dgad537",
+    "pmid": "37690115",
+    "pmcid": "PMC10795891"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 17.1,
+      "max": 50.8
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 19.8,
+      "max": 28.9
+    },
+    "status": "healthy",
+    "description": "Ten healthy volunteers (5 men, 5 women), age-, sex- and BMI-matched to ten adults with glycogen storage disease type Ia, with no history of or suspected diabetes or fasting intolerance. Table 1 prints median (range): age 22.4 (17.1-50.8) years, BMI 23.2 (19.8-28.9) kg/m2. The medians are not entered as means. The one finding rests on 9 of the 10, because one volunteer's test 1 was excluded from the tracer modelling."
+  },
+  "protocols": [
+    {
+      "name": "fasted_tracer_drink",
+      "description": "Glucose-SIB test 1 in healthy volunteers: after an overnight fast, 1.25 g D-[6,6-2H2]-glucose in 200 mL water before breakfast, observed 120 min. Start is the middle of the stated 05:00-06:00 window. The fast is stated as at least 8 h; Table 2 lists 8 to 10 h for the volunteers, and 9 h is entered.",
+      "duration_min": 121,
+      "start_hour": 5.5,
+      "prefast_hours": 9,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 1.25,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "1.25 g D-[6,6-2H2]-glucose in 200 mL water"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasted_egp_time_averaged",
+      "description": "Time-averaged glucose rate of appearance over the 120 min test in fasted healthy volunteers, which the paper takes to equal endogenous glucose production. Estimated from an oral tracer with a two-compartment model and an assumed bioavailability of 0.89. Mean and SD were read from Figure 4A to about +/- 1 umol/kg/min; they are not printed as numbers. The quoted sentence gives the printed individual range.",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_tracer_drink"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 10.4,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Figure 4A, healthy volunteers: mean and SD bar read from the plot (caption: 'Mean and standard deviation are shown'). The quote is the Discussion sentence giving the printed range for the same group and test.",
+        "quote": "Time-averaged glucose Ra was 7.5 to 13.9 µmol/kg/minute (1.4-2.5 mg/kg/minute) in fasted HVs."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose Ra time course in fasted healthy volunteers (Figure 4D): a linear-fit model output with overlapping shaded SD bands and an unevenly spaced time axis. Its level largely duplicates the time-averaged value entered.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Capillary glucose in healthy volunteers and patients during tests 1 and 2, as percent of the group's median baseline, median with range (Figure 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Time-averaged and time-course glucose Ra in glycogen storage disease type Ia patients in test 1, attenuated and severe phenotypes (Table 3, Figures 4A and 4D). The meals or drip feeding before and during the test are not described well enough to write the arm.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Glucose Ra after lunch (test 2), healthy volunteers and patients (Table 3, Figure 4B). Only lunch carbohydrate per kg is given, with no fat, protein or time since the meal.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Glucose Ra at a random time at home or hotel (test 3), healthy volunteers and patients (Table 3, Figure 4C). Food before the test is not described.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Correlation of the change in glucose Ra with the change in capillary glucose in patients during test 1 (Figure 5A)",
+      "missing": {
+        "kind": "operator",
+        "name": "spearman_correlation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,764 @@
+{
+  "paper": "beaudry-2023",
+  "citation": {
+    "authors": "Beaudry M, Bissonnette S, Lamantia V, et al.",
+    "title": "Sex-Specific Models to Predict Insulin Secretion and Sensitivity in Subjects with Overweight and Obesity",
+    "journal": "International Journal of Molecular Sciences",
+    "year": 2023,
+    "doi": "10.3390/ijms24076130",
+    "pmid": "37047103",
+    "pmcid": "PMC10094028"
+  },
+  "population": {
+    "n": 98,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 45.0,
+      "max": 73.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "37 men and 61 postmenopausal women with overweight or obesity (BMI > 25 kg/m2), sedentary nonsmokers without chronic disease or diabetes (fasting glucose > 7 mmol/L excluded). Pooled baseline data of two trials (ISRCTN14476404 and NCT04496154). The age range 45-73 is the observed pooled range from the Abstract. Age and BMI by sex (mean and SD, Table 1) are given on each protocol.",
+    "traits": [
+      {
+        "name": "sedentary",
+        "what": "sedentary (less than 2 h of exercise/week)",
+        "location": {
+          "where": "Methods 4.1, Study Population",
+          "quote": "sedentary (less than 2 h of exercise/week)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "women_fasting",
+      "description": "Women, baseline measurements in the fasted morning state",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 58.4,
+          "sd": 5.84,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.0,
+          "sd": 4.38,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "postmenopausal",
+            "what": "postmenopausal women (confirmed FSH ≥ 30 U/I)",
+            "location": {
+              "where": "Methods 4.1, Study Population",
+              "quote": "postmenopausal women (confirmed FSH ≥ 30 U/I)"
+            }
+          },
+          {
+            "name": "sedentary",
+            "what": "sedentary (less than 2 h of exercise/week)",
+            "location": {
+              "where": "Methods 4.1, Study Population",
+              "quote": "sedentary (less than 2 h of exercise/week)"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "men_fasting",
+      "description": "Men, baseline measurements in the fasted morning state",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 56.4,
+          "sd": 7.16,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.3,
+          "sd": 5.09,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "women_botnia",
+      "description": "Women, modified Botnia clamp: IV glucose bolus 0.3 g/kg (20% dextrose) at minute 0, then from minute 60 a 3 h hyperinsulinemic-euglycemic clamp at the measured steady-state insulin (234 uU/mL). Glucose target 5.0 mmol/L is the middle of the printed 4.5-5.5 mmol/L range. Bolus duration of 1 min is assumed. The preceding 3-day high-carbohydrate diet (225 g/day) is not entered.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "glucose_bolus": {
+        "dose_g_per_kg": 0.3,
+        "start_min": 0,
+        "over_min": 1
+      },
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 241,
+            "level": 234.0
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 241,
+            "level": 5.0
+          }
+        ]
+      },
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 58.4,
+          "sd": 5.84,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.0,
+          "sd": 4.38,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "postmenopausal",
+            "what": "postmenopausal women (confirmed FSH ≥ 30 U/I)",
+            "location": {
+              "where": "Methods 4.1, Study Population",
+              "quote": "postmenopausal women (confirmed FSH ≥ 30 U/I)"
+            }
+          },
+          {
+            "name": "sedentary",
+            "what": "sedentary (less than 2 h of exercise/week)",
+            "location": {
+              "where": "Methods 4.1, Study Population",
+              "quote": "sedentary (less than 2 h of exercise/week)"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "glucose_bolus",
+        "glucose_clamp"
+      ]
+    },
+    {
+      "name": "men_botnia",
+      "description": "Men, modified Botnia clamp: IV glucose bolus 0.3 g/kg (20% dextrose) at minute 0, then from minute 60 a 3 h hyperinsulinemic-euglycemic clamp at the measured steady-state insulin (261 uU/mL). Glucose target 5.0 mmol/L is the middle of the printed 4.5-5.5 mmol/L range. Bolus duration of 1 min is assumed. The preceding 3-day high-carbohydrate diet (300 g/day) is not entered.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "glucose_bolus": {
+        "dose_g_per_kg": 0.3,
+        "start_min": 0,
+        "over_min": 1
+      },
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 241,
+            "level": 261.0
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 241,
+            "level": 5.0
+          }
+        ]
+      },
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 56.4,
+          "sd": 7.16,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.3,
+          "sd": 5.09,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "glucose_bolus",
+        "glucose_clamp"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "women_clamp_gir",
+      "description": "Women: glucose infusion rate over the last 30 min of the clamp",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_botnia"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 241
+      },
+      "value": 12.9,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.21,
+        "n": 61
+      },
+      "location": {
+        "where": "Table 1, GIRclamp, Women column",
+        "quote": "GIRclamp (mg/kg/min) | 12.9 ± 4.21 | 10.9 ± 4.96"
+      }
+    },
+    {
+      "id": "men_clamp_gir",
+      "description": "Men: glucose infusion rate over the last 30 min of the clamp",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_botnia"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 241
+      },
+      "value": 10.9,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.96,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, GIRclamp, Men column",
+        "quote": "GIRclamp (mg/kg/min) | 12.9 ± 4.21 | 10.9 ± 4.96"
+      }
+    },
+    {
+      "id": "women_clamp_gir_spread",
+      "description": "Women: between-person SD of the clamp glucose infusion rate",
+      "marker": "glucose_infusion_rate",
+      "statistic": "spread",
+      "protocols": [
+        "women_botnia"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 241
+      },
+      "value": 4.21,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 61
+      },
+      "location": {
+        "where": "Table 1, GIRclamp, Women column (SD)",
+        "quote": "GIRclamp (mg/kg/min) | 12.9 ± 4.21 | 10.9 ± 4.96"
+      }
+    },
+    {
+      "id": "men_clamp_gir_spread",
+      "description": "Men: between-person SD of the clamp glucose infusion rate",
+      "marker": "glucose_infusion_rate",
+      "statistic": "spread",
+      "protocols": [
+        "men_botnia"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 241
+      },
+      "value": 4.96,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, GIRclamp, Men column (SD)",
+        "quote": "GIRclamp (mg/kg/min) | 12.9 ± 4.21 | 10.9 ± 4.96"
+      }
+    },
+    {
+      "id": "women_fasting_glucose",
+      "description": "Women: fasting plasma glucose",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.13,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.57,
+        "n": 61
+      },
+      "location": {
+        "where": "Table 1, Plasma glucose, Women column",
+        "quote": "Plasma glucose (mmol/L) | 5.13 ± 0.57 | 5.22 ± 0.47"
+      }
+    },
+    {
+      "id": "men_fasting_glucose",
+      "description": "Men: fasting plasma glucose",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.22,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.47,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Plasma glucose, Men column",
+        "quote": "Plasma glucose (mmol/L) | 5.13 ± 0.57 | 5.22 ± 0.47"
+      }
+    },
+    {
+      "id": "women_fasting_glucose_spread",
+      "description": "Women: between-person SD of fasting plasma glucose",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "women_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.57,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 61
+      },
+      "location": {
+        "where": "Table 1, Plasma glucose, Women column (SD)",
+        "quote": "Plasma glucose (mmol/L) | 5.13 ± 0.57 | 5.22 ± 0.47"
+      }
+    },
+    {
+      "id": "men_fasting_glucose_spread",
+      "description": "Men: between-person SD of fasting plasma glucose",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "men_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.47,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Plasma glucose, Men column (SD)",
+        "quote": "Plasma glucose (mmol/L) | 5.13 ± 0.57 | 5.22 ± 0.47"
+      }
+    },
+    {
+      "id": "women_fasting_insulin",
+      "description": "Women: fasting plasma insulin (radioimmunoassay)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 15.3,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.28,
+        "n": 61
+      },
+      "location": {
+        "where": "Table 1, Plasma insulin, Women column",
+        "quote": "Plasma insulin (μU/mL) | 15.3 ± 7.28 | 22.1 ± 12.2"
+      }
+    },
+    {
+      "id": "men_fasting_insulin",
+      "description": "Men: fasting plasma insulin (radioimmunoassay)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 22.1,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.2,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Plasma insulin, Men column",
+        "quote": "Plasma insulin (μU/mL) | 15.3 ± 7.28 | 22.1 ± 12.2"
+      }
+    },
+    {
+      "id": "women_fasting_insulin_spread",
+      "description": "Women: between-person SD of fasting plasma insulin",
+      "marker": "insulin",
+      "statistic": "spread",
+      "protocols": [
+        "women_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.28,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 61
+      },
+      "location": {
+        "where": "Table 1, Plasma insulin, Women column (SD)",
+        "quote": "Plasma insulin (μU/mL) | 15.3 ± 7.28 | 22.1 ± 12.2"
+      }
+    },
+    {
+      "id": "men_fasting_insulin_spread",
+      "description": "Men: between-person SD of fasting plasma insulin",
+      "marker": "insulin",
+      "statistic": "spread",
+      "protocols": [
+        "men_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.2,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Plasma insulin, Men column (SD)",
+        "quote": "Plasma insulin (μU/mL) | 15.3 ± 7.28 | 22.1 ± 12.2"
+      }
+    },
+    {
+      "id": "women_fasting_nefa",
+      "description": "Women: fasting plasma non-esterified fatty acids",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.56,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.19,
+        "n": 61
+      },
+      "location": {
+        "where": "Table 1, Plasma NEFA, Women column",
+        "quote": "Plasma NEFA (mmol/L) | 0.56 ± 0.19 | 0.41 ± 0.13"
+      }
+    },
+    {
+      "id": "men_fasting_nefa",
+      "description": "Men: fasting plasma non-esterified fatty acids",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.41,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.13,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Plasma NEFA, Men column",
+        "quote": "Plasma NEFA (mmol/L) | 0.56 ± 0.19 | 0.41 ± 0.13"
+      }
+    },
+    {
+      "id": "women_sbp",
+      "description": "Women: baseline systolic blood pressure",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 121.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16.0,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, Systolic blood pressure, Women column (n = 60)",
+        "quote": "Systolic blood pressure (mmHg) 1 | 121 ± 16 | 129 ± 11"
+      }
+    },
+    {
+      "id": "men_sbp",
+      "description": "Men: baseline systolic blood pressure",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 129.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.0,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Systolic blood pressure, Men column",
+        "quote": "Systolic blood pressure (mmHg) 1 | 121 ± 16 | 129 ± 11"
+      }
+    },
+    {
+      "id": "women_dbp",
+      "description": "Women: baseline diastolic blood pressure",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 76.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, Diastolic blood pressure, Women column (n = 60)",
+        "quote": "Diastolic blood pressure (mmHg) 1 | 76 ± 9 | 81 ± 8"
+      }
+    },
+    {
+      "id": "men_dbp",
+      "description": "Men: baseline diastolic blood pressure",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 81.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Diastolic blood pressure, Men column",
+        "quote": "Diastolic blood pressure (mmHg) 1 | 76 ± 9 | 81 ± 8"
+      }
+    },
+    {
+      "id": "women_fat_mass",
+      "description": "Women: total fat mass by DEXA",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 37.2,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.62,
+        "n": 61
+      },
+      "location": {
+        "where": "Table 1, Total fat mass, Women column",
+        "quote": "Total fat mass (kg) | 37.2 ± 8.62 | 36.5 ± 13.3"
+      }
+    },
+    {
+      "id": "men_fat_mass",
+      "description": "Men: total fat mass by DEXA",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 36.5,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.3,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Total fat mass, Men column",
+        "quote": "Total fat mass (kg) | 37.2 ± 8.62 | 36.5 ± 13.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "IVGTT insulin areas by sex: first phase (0-10 min), second phase (last 50 min) and total (60 min) (Table 1); the sampling minutes are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "IVGTT glucose area under the curve by sex (Table 1); the sampling minutes are not printed and the unit has no time part",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Fasting C-peptide and first-phase and total IVGTT C-peptide secretion by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Fasting total, non-HDL, LDL and HDL cholesterol, triglycerides and apoB by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_lipids"
+      }
+    },
+    {
+      "what": "HbA1c by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Weight, lean body mass, regional fat masses, waist and hip circumference and their ratios by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    },
+    {
+      "what": "Correlation of fasting glucose with clamp insulin sensitivity in women and men (Discussion); the two measures come from different time windows",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_across_windows"
+      }
+    }
+  ]
+}

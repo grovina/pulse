@@ -1,0 +1,105 @@
+{
+  "paper": "nickelsmclean-2023",
+  "citation": {
+    "authors": "Nickels McLean N, Maestripieri D",
+    "title": "Hormonal responses to brief social interactions: The role of psychosocial stress and relationship status",
+    "journal": "PLOS ONE",
+    "year": 2023,
+    "doi": "10.1371/journal.pone.0287153",
+    "pmid": "37352264",
+    "pmcid": "PMC10289427"
+  },
+  "population": {
+    "n": 73,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.16,
+      "sd": 3.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Control condition of the study: 73 heterosexual adults (47 women, 26 men) from the University of Chicago campus and surrounding area; no health screening is reported. Age is not printed for this group. It is pooled here from the figures for all 156 recruited (62 men, 22.56 (SD 4.37); 94 women, 21.89 (SD 3.37)). Eligibility was 18 to 35 years."
+  },
+  "protocols": [
+    {
+      "name": "seated_control",
+      "description": "Afternoon laboratory visit, control condition. Baseline saliva at minute 0, after 20 minutes of questionnaires, then sitting alone doing nothing; second saliva sample about 15 minutes after the start of the control condition. Sessions ran between 11:30 and 17:30; food intake before the visit is not described.",
+      "duration_min": 16,
+      "start_hour": 14.0,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_cortisol_ratio_15min",
+      "description": "Salivary cortisol about 15 min into quiet sitting divided by the baseline sample, control group. Means and SEMs were read from the Fig 1 plot and are not printed in the text: baseline 0.180 (SEM 0.014) and post-treatment 0.161 (SEM 0.012) ug/dL. The caption states that values are mean ± SEM. The standard error of the ratio is propagated treating the two as independent, which overstates the error of a paired design. This is salivary (free) cortisol, so it is entered only as a ratio to the same group's baseline and not as a level.",
+      "marker": "cortisol",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "seated_control"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 16
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.894,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.096,
+        "n": 73
+      },
+      "location": {
+        "where": "Figure 1, control (solid line), baseline and post-treatment points with error bars, read from the plot. The values are not printed in the text; the quoted sentence (Method, Data analyses) gives only the size of the control group.",
+        "quote": "73 (47 women, 26 men) were in the control condition"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol and testosterone after the Trier Social Stress Test, at post-treatment and post-social interaction (Figures 1 and 2, TSST arm; cortisol contrasts in Results)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Control-group salivary cortisol after the 7-minute conversation with an opposite-sex research assistant (Figure 1, post-social interaction)",
+      "missing": {
+        "kind": "input",
+        "name": "social_interaction"
+      }
+    },
+    {
+      "what": "Absolute salivary cortisol concentrations (Figures 1 and 4); salivary free cortisol is not comparable with the model's blood cortisol level",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Salivary testosterone before and after the social interaction, by condition and by relationship status (Figures 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "Salivary cortisol in control participants who were single or in a relationship, before and after the social interaction (Figure 4, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "social_interaction"
+      }
+    }
+  ]
+}

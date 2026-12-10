@@ -1,0 +1,61 @@
+{
+  "paper": "liu-2025",
+  "citation": {
+    "authors": "Liu H, Li T, Chen XL, et al.",
+    "title": "Impact of setting distinct target blood glucose levels on endogenous insulin suppression and pharmacodynamics of insulin preparations",
+    "journal": "World Journal of Diabetes",
+    "year": 2025,
+    "doi": "10.4239/wjd.v16.i2.101779",
+    "pmid": "39959272",
+    "pmcid": "PMC11718471"
+  },
+  "reported": [
+    {
+      "what": "Glucose infusion rate over 8 h of a euglycemic clamp after a subcutaneous injection of 0.2 IU/kg insulin aspart, as AUC for both groups, before and after matching (Table 1) and as a time course with error bars (Figure 1D). It cannot be entered because the injected insulin dose has no model input.",
+      "location": {
+        "where": "Table 1, row 'AUCGIR, 0-8 h (mg/kg)', all four group columns",
+        "quote": "AUCGIR, 0-8 h (mg/kg)1 | 1433 ± 400 | 1465 ± 396 | 0.764 | 1433 ± 400 | 1440 ± 397 | 0.952"
+      }
+    },
+    {
+      "what": "Plasma insulin aspart exposure after the injection, as AUC (Table 1) and as a time course (Figure 1C). This is the exogenous analogue, which depends on the subcutaneous dose.",
+      "location": {
+        "where": "Table 1, row 'AUCIAsp, 0-8 h (ng/mL × h)'",
+        "quote": "AUCIAsp, 0-8 h (ng/mL × h)1 | 566 ± 51 | 562 ± 85 | 0.86 | 566 ± 51 | 571 ± 85 | 0.84"
+      }
+    },
+    {
+      "what": "Fasting blood glucose before dosing, after a 10 h fast, in two groups (Table 1, Figure 1A). The groups were defined by this measurement (below 4.00 mmol/L, or 4.00 mmol/L and above), so neither value says what the body does. No pooled value for all participants is printed.",
+      "location": {
+        "where": "Table 1, row 'Basal BG (mmol/L)'",
+        "quote": "Basal BG (mmol/L)1 | 3.91 ± 0.09 | 4.39± 0.24 | < 0.001 | 3.91 ± 0.09 | 4.35 ± 0.21 | < 0.001"
+      }
+    },
+    {
+      "what": "Target and clamped blood glucose in each group (Table 1) and the glucose time course during the clamp (Figure 1A). These are levels the investigators held with the dextrose infusion, under an insulin injection the model cannot be given.",
+      "location": {
+        "where": "Table 1, row 'Clamped BG (mmol/L)'",
+        "quote": "Clamped BG (mmol/L)1 | 3.80 ± 0.06 | 4.13 ± 0.19 | < 0.001 | 3.80 ± 0.06 | 4.10 ± 0.17 | < 0.001"
+      }
+    },
+    {
+      "what": "Basal C-peptide in both groups before and after matching (Table 1). The model has no C-peptide series.",
+      "location": {
+        "where": "Table 1, row 'Basal C-peptide (ng/mL)'",
+        "quote": "Basal C-peptide (ng/mL)1 | 1.32 ± 0.42 | 1.59 ± 0.36 | 0.006 | 1.32 ± 0.42 | 1.47 ± 0.34 | 0.161"
+      }
+    },
+    {
+      "what": "Mean post-dose C-peptide and its percent reduction from baseline (Table 1), with the time course (Figure 1B). The model has no C-peptide series, and the suppression follows the injected insulin.",
+      "location": {
+        "where": "Table 1, row 'C-peptide reduction (%)'",
+        "quote": "C-peptide reduction (%)1 | 32.5 ± 10.0 | 34.6 ± 12.2 | 0.527 | 32.5 ± 10.0 | 35.6 ± 12.1 | 0.37"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "subcutaneous_insulin_injection"
+  },
+  "detail": "Every dynamic result follows a subcutaneous injection of 0.2 IU/kg insulin aspart, which the protocol cannot express, and the only pre-dose glucose values come from groups chosen by that glucose level, while C-peptide has no model series."
+}

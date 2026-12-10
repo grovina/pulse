@@ -1,0 +1,231 @@
+{
+  "paper": "moriyasu-2024",
+  "citation": {
+    "authors": "Moriyasu K, Nakajima A, Morita M",
+    "title": "Effects of Oral Ingestion of L-Ornithine on Mental Stress and Fatigue Based on the Trier Social Stress Test in Healthy Humans: A Randomized, Double-Blind, Placebo-Controlled, Parallel-Group Trial",
+    "journal": "Journal of Clinical Medicine",
+    "year": 2024,
+    "doi": "10.3390/jcm13247583",
+    "pmid": "39768508",
+    "pmcid": "PMC11676746"
+  },
+  "population": {
+    "n": 32,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 37.2,
+      "sd": 12.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.9,
+      "sd": 1.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "The placebo group at allocation (Table 2): 32 healthy Japanese adults, 15 of them male, age and BMI mean (SD). Enrolment required age 20 to 60 years and BMI 18.5 to 25 kg/m2, non-smokers, with self-reported proneness to fatigue and stress when speaking in front of people. Participants were also ranked for enrolment by their salivary cortisol response to a stress test.",
+    "traits": [
+      {
+        "name": "ancestry_japanese",
+        "what": "healthy Japanese adults",
+        "location": {
+          "where": "Methods, 2.2 Participants",
+          "quote": "we recruited healthy Japanese adults from the authorized volunteer bank for clinical trials"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "screening1_rest",
+      "description": "Screening 1 blood sample before any supplementation. The paper does not state the time of day or the fasting state, so it is entered as a fasted morning.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "screening2_rest",
+      "description": "Screening 2 resting circulatory measurements before any supplementation. Saliva collections were completed between 12:00 and 18:00, so the visit is entered in the early afternoon. The time of the circulatory measurement and the time since the last meal are not stated.",
+      "duration_min": 30,
+      "start_hour": 12.0,
+      "meals": [],
+      "prefast_hours": 3,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_glucose_placebo",
+      "description": "Screening 1 blood glucose, placebo group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "screening1_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.6,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 2, row 'GLU (mg/dL)', column Placebo",
+        "quote": "GLU (mg/dL) | 84.6 (6.6)"
+      }
+    },
+    {
+      "id": "baseline_sbp_placebo",
+      "description": "Screening 2 systolic blood pressure, placebo group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "screening2_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 114.7,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.4,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 2, row 'Systolic blood pressure (mmHg)', column Placebo",
+        "quote": "Systolic blood pressure (mmHg) | 114.7 (11.4)"
+      }
+    },
+    {
+      "id": "baseline_dbp_placebo",
+      "description": "Screening 2 diastolic blood pressure, placebo group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "screening2_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.1,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 2, row 'Diastolic blood pressure (mmHg)', column Placebo",
+        "quote": "Diastolic blood pressure (mmHg) | 71.1 (8.1)"
+      }
+    },
+    {
+      "id": "baseline_hr_placebo",
+      "description": "Screening 2 heart rate, placebo group",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "screening2_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71.8,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.6,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 2, row 'Heart rate (bpm)', column Placebo",
+        "quote": "Heart rate (bpm) | 71.8 (8.6)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Saliva cortisol time course around the Trier Social Stress Test in both groups (Figure 3a) and its AUC (Figure 3b); saliva cortisol is not the plasma cortisol the model carries",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    },
+    {
+      "what": "Saliva cortisol baseline and Cmax at Screening 2, both groups (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    },
+    {
+      "what": "The response to the Trier Social Stress Test on day 8, a psychosocial stressor the protocol cannot express (Figure 3)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "L-ornithine 1600 mg/day against placebo over 7 days and one hour before the stress test (Figures 3 and 4)",
+      "missing": {
+        "kind": "input",
+        "name": "l_ornithine_supplement"
+      }
+    },
+    {
+      "what": "L-ornithine group baseline glucose, blood pressure and heart rate (Table 2); this randomised group cannot be told apart from the placebo group by any model input",
+      "missing": {
+        "kind": "population",
+        "name": "indistinguishable_groups"
+      }
+    },
+    {
+      "what": "Body fat ratio, both groups (Table 2); fat mass in kg is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Serum triglycerides, both groups (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "Total, LDL, HDL and non-HDL cholesterol, both groups (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "HbA1c, both groups (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    }
+  ]
+}

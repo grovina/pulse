@@ -1,0 +1,25 @@
+{
+  "paper": "hamidovic-2025",
+  "citation": {
+    "authors": "Hamidovic, Davis J, Soumare F",
+    "title": "Blunted cortisol response to acute psychosocial stress in women with premenstrual dysphoric disorder",
+    "journal": "International Journal of Neuropsychopharmacology",
+    "year": 2025,
+    "doi": "10.1093/ijnp/pyae059.471",
+    "pmcid": "PMC11814761"
+  },
+  "reported": [
+    {
+      "what": "Serum cortisol sampled through a Trier Social Stress Test in the mid-late luteal phase, in women with premenstrual dysphoric disorder (PMDD) and healthy controls with confirmed ovulatory cycles. A time by diagnosis interaction is reported, with PMDD lower than controls from +40 to +90 min after stress induction. No cortisol concentration, spread or group size is printed for either arm.",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "The linear mixed model analysis indicated a significant time*diagnosis interaction (p=0.008) such that women with PMDD displayed significantly lower serum cortisol levels at +40 through +90 minutes from the time of stress induction."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The available text is an abstract with no cortisol values, uncertainties, group sizes, tables or figures, so neither the healthy control arm nor the PMDD arm can be entered, and the Trier Social Stress Test is also a psychosocial stress input that the protocol cannot express."
+}

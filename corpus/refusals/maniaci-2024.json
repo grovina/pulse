@@ -1,0 +1,47 @@
+{
+  "paper": "maniaci-2024",
+  "citation": {
+    "authors": "Maniaci G, Daino M, Iapichino M, et al.",
+    "title": "Neurobiological and Anti‐Inflammatory Effects of a Deep Diaphragmatic Breathing Technique Based on Neofunctional Psychotherapy: A Pilot RCT",
+    "journal": "Stress and Health",
+    "year": 2024,
+    "doi": "10.1002/smi.3503",
+    "pmid": "39543797",
+    "pmcid": "PMC11636440"
+  },
+  "reported": [
+    {
+      "what": "Respiratory amplitude, breaths per minute, RMSSD, salivary cortisol, IL-6 and TNF-α from after the Trier Social Stress Test to after the intervention (breathing session or audiobook). Only ANOVA interaction statistics are printed, with no level, change or spread for either arm.",
+      "location": {
+        "where": "Results, Intervention Effects on Biomarkers",
+        "quote": "Additionally, we observed increase of HRV (RMSSD) F(1, 37) = 8.588, p = 0.006; a decrease of salivary cortisol F(1, 36) = 12.056, p < 0.001; and a decrease of IL‐6 F(1, 35) = 7.158, p = 0.011, and TNF‐α F(1, 36) = 8.135, p = 0.007."
+      }
+    },
+    {
+      "what": "Heart rate, IL-1β, state anxiety and subjective distress fell over time in both arms, and HF power and skin conductance changed in the control arm. Only F and p values are printed.",
+      "location": {
+        "where": "Results, Intervention Effects on Biomarkers",
+        "quote": "Both groups showed a significant main effect of Time through a reduction of HR F(1, 37) = 110.048, p < 0.001, IL‐1β F(1, 31) = 4.527, p = 0.041"
+      }
+    },
+    {
+      "what": "Breathing rate of roughly 6 breaths per minute during the breathing session, given as an approximate figure with no spread, under an intervention the protocol cannot express.",
+      "location": {
+        "where": "Discussion, Respiratory Parameters",
+        "quote": "The average frequency of roughly 6 BPM achieved by the participants aligns with studies concerning resonance frequency between respiratory rate and baroreflex loop"
+      }
+    },
+    {
+      "what": "Composite allostatic load index across baseline, post-stress, post-intervention and recovery, reported only as ANOVA statistics and an effect size.",
+      "location": {
+        "where": "Results, Intervention Effect on ALI",
+        "quote": "However, an interaction effect between time and group was observed F(3, 2.651) = 8.036, p = 0.001, η 2 = 0.178."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The article text, its one table and its one figure (a procedure timeline) print no physiological level or change with a spread for any arm or time point, including baseline, so nothing can be entered even apart from the stress test and breathing inputs the protocol cannot express."
+}

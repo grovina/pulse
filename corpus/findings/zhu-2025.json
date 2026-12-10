@@ -1,0 +1,111 @@
+{
+  "paper": "zhu-2025",
+  "citation": {
+    "authors": "Zhu M, Chen Y, Wan L, et al.",
+    "title": "Pharmacokinetics and pharmacodynamics of insulin lispro 25 versus the original preparation (Humalog®25) in Chinese healthy male volunteers",
+    "journal": "Frontiers in Pharmacology",
+    "year": 2025,
+    "doi": "10.3389/fphar.2025.1533548",
+    "pmid": "40070573",
+    "pmcid": "PMC11893401"
+  },
+  "population": {
+    "n": 52,
+    "sex": "male",
+    "age_years": {
+      "mean": 26.3,
+      "sd": 4.14,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.73,
+      "sd": 1.37,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "52 healthy Chinese male volunteers screened for normal insulin secretion and glucose tolerance (Methods 2.2). Enrolment criteria, not observed ranges: age 18-45 years, BMI 19-24 kg/m2, fasting plasma glucose 3.9-6.1 mmol/L, HbA1c at most 6.0%. Age and BMI are the printed mean ± value for the enrolled group (Results 3.1).",
+    "traits": [
+      {
+        "name": "ancestry_chinese",
+        "what": "healthy Chinese male subjects",
+        "location": {
+          "where": "Methods 2.3, Study design",
+          "quote": "A total of 52 healthy Chinese male subjects were enrolled"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "preinjection_fasting",
+      "description": "Fasted, supine baseline before the subcutaneous insulin injection, with samples at -30, -20 and -10 min (entered as minutes 0, 10 and 20). The injection and clamp are not entered.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_baseline",
+      "description": "Baseline blood glucose before injection, the samples at -30, -20 and -10 min, reference-formulation visit (all 52 subjects). The paper says it measured whole blood glucose by glucose oxidase.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "preinjection_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 21
+      },
+      "value": 4.55,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.26,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, row 'Baseline blood glucose (mmol/L)', column R Total (N = 52)",
+        "quote": "Baseline blood glucose (mmol/L) | 4.56 ± 0.24 | 4.52 ± 0.27 | 4.54 ± 0.26 | 4.55 ± 0.25 | 4.55 ± 0.28 | 4.55 ± 0.26"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose infusion rate during the 24 h euglycaemic clamp after 0.3 IU/kg subcutaneous premixed lispro, test and reference: time course (Figure 3), GIRmax, GIR AUC and tGIRmax (Table 4), geometric means (Table 5)",
+      "missing": {
+        "kind": "input",
+        "name": "subcutaneous_insulin_injection"
+      }
+    },
+    {
+      "what": "Plasma insulin lispro concentration after subcutaneous injection, test and reference: curves (Figure 2), Cmax, AUC, Tmax, half-life and clearance (Tables 3 and 5)",
+      "missing": {
+        "kind": "input",
+        "name": "subcutaneous_insulin_injection"
+      }
+    },
+    {
+      "what": "Blood glucose during the clamp after injection (Table 1 targeted and measured values, Figure 1A)",
+      "missing": {
+        "kind": "input",
+        "name": "subcutaneous_insulin_injection"
+      }
+    },
+    {
+      "what": "C-peptide at baseline and after injection, with its inhibition rate (Table 2, Figure 1B)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    }
+  ]
+}

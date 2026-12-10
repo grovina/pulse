@@ -1,0 +1,82 @@
+{
+  "paper": "morssinkhof-2025",
+  "citation": {
+    "authors": "Morssinkhof MW, Doyle DM, van der Werf YD, et al.",
+    "title": "Effects of gender-affirming hormones on diurnal cortisol concentrations: A prospective study",
+    "journal": "Neurobiology of Stress",
+    "year": 2025,
+    "doi": "10.1016/j.ynstr.2025.100741",
+    "pmid": "40672797",
+    "pmcid": "PMC12264607"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol 0.5 h after awakening in 11 transmasculine and 7 transfeminine participants, before and after three months of gender-affirming hormone therapy (mean and SD). The two baseline columns are the untreated arms.",
+      "location": {
+        "where": "Table 3, row 'T1: + 0.5 h (nmol/L)'",
+        "quote": "T1: + 0.5 h (nmol/L) | 11.2 (6.9) | 12.1 (7.9) | p = 0.82 | 6.3 (3.2) | 8.9 (5.2) | p = 0.25"
+      }
+    },
+    {
+      "what": "Salivary cortisol 5.5 h after awakening, same groups and visits",
+      "location": {
+        "where": "Table 3, row 'T2:+ 5.5 h (nmol/L)'",
+        "quote": "T2:+ 5.5 h (nmol/L) | 2.5 (1.1) | 3.0 (2.4) | P = 0.59 | 1.7 (0.7) | 2.5 (1.1) | P = 0.06"
+      }
+    },
+    {
+      "what": "Salivary cortisol 10.5 h after awakening, same groups and visits",
+      "location": {
+        "where": "Table 3, row 'T3:+ 10.5 h (nmol/L)'",
+        "quote": "T3:+ 10.5 h (nmol/L) | 1.5 (1.2) | 1.3 (1.2) | P = 0.63 | 2.4 (2.4) | 3.1 (2.3) | p = 0.52"
+      }
+    },
+    {
+      "what": "Salivary cortisol 0.5 h before bedtime, same groups and visits",
+      "location": {
+        "where": "Table 3, row 'T4: 0.5 h before bedtime (nmol/L)'",
+        "quote": "T4: 0.5 h before bedtime (nmol/L) | 0.7 (0.5) | 1.1 (1.5) | P = 0.12 | 0.4 (0.2) | 0.9 (0.8) | P = 0.40"
+      }
+    },
+    {
+      "what": "Daily average salivary cortisol, same groups and visits",
+      "location": {
+        "where": "Table 3, row 'Daily Average Cortisol (nmol/L)'",
+        "quote": "Daily Average Cortisol (nmol/L) | 4.0 (2.1) | 4.4 (2.7) | P = 0.77 | 2.7 (0.9) | 3.8 (1.8) | P = 0.15"
+      }
+    },
+    {
+      "what": "Daytime area under the salivary cortisol curve with respect to ground, same groups and visits",
+      "location": {
+        "where": "Table 3, row 'Area Under the Curve (nmol/L hours)'",
+        "quote": "50.5 (25.1) | 50.5 (31.4) | p = 0.85 | 36.8 (14.3) | 50.6 (23.3) | P = 0.13"
+      }
+    },
+    {
+      "what": "Wake-to-bedtime difference in salivary cortisol, same groups and visits",
+      "location": {
+        "where": "Table 3, row 'Wake-Bedtime slope (nmol/L)'",
+        "quote": "Wake-Bedtime slope (nmol/L) | −10.6 (6.6) | −11.0 (6.8) | p = 0.90 | −5.9 (3.2) | −8.0 (4.8) | p = 0.30"
+      }
+    },
+    {
+      "what": "Baseline difference in linear diurnal slope between transfeminine and transmasculine groups, from a hierarchical linear model with linear and quadratic terms",
+      "location": {
+        "where": "Results, Salivary cortisol concentrations",
+        "quote": "TF vs. TM: +1.1 nmol/L × hour, 95 % CI: 0.2 to 2.1, p = 0.02"
+      }
+    },
+    {
+      "what": "Serum testosterone, estradiol and sex hormone binding globulin before and after three months of therapy. The model has no series for these.",
+      "location": {
+        "where": "Results, Serum sex hormone concentration",
+        "quote": "Mean testosterone levels in the transmasculine group were 1.1 nmol/L (SD 0.5) at baseline and 19.4 nmol/L (SD 14.7) after three months of GAHT"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "salivary_cortisol"
+  },
+  "detail": "Every cortisol number here is salivary (essentially unbound) cortisol, which the model's serum cortisol series does not represent: the levels are not comparable, and ratios between times of day need not match either, because protein binding differs with concentration, so adding a salivary (free) cortisol series would let the untreated baseline diurnal profiles be entered, with wake time and bedtime marked as assumed."
+}

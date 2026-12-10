@@ -1,0 +1,54 @@
+{
+  "paper": "ueno-2024",
+  "citation": {
+    "authors": "Ueno M",
+    "title": "No significant difference in salivary cortisol response on the Trier Social Stress Test-Online based on coffee consumption habits",
+    "journal": "BMC Psychology",
+    "year": 2024,
+    "doi": "10.1186/s40359-024-01968-3",
+    "pmid": "39272158",
+    "pmcid": "PMC11396474"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol at eight times (-30, 0, 15, 35, 55, 70, 85 and 110 min from the start of stress) in the No, Low and High Coffee groups (n=16 each). It is plotted in Figure 2 only, with upper error bars that neither the caption nor the Methods identifies as SD, SEM or CI. This includes the resting samples before the stressor (-30 to 0 min).",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Changes in salivary cortisol concentrations during TSST-OL sessions after classification into three groups (No Coffee: N = 16, Low Coffee: N = 16, High Coffee: N = 16)."
+      }
+    },
+    {
+      "what": "Cortisol response to the online Trier Social Stress Test (speech preparation, speech and mental arithmetic), reported in the text only as significance tests and the ordering of time points. The model has no psychosocial stress input.",
+      "location": {
+        "where": "Results, Salivary cortisol concentrations",
+        "quote": "Multiple comparisons showed that the value at T5 was significantly higher than that at all other time points (ps < .05)."
+      }
+    },
+    {
+      "what": "Resting period before the stressor: 5 g of glucose after the first saliva sample, then a nature video while seated. Its cortisol values are only in Figure 2, as saliva concentrations with unlabelled error bars.",
+      "location": {
+        "where": "Methods, Online experiment (TSST-OL)",
+        "quote": "The participants were then asked to consume two pieces of glucose (5 g in total) to control their cortisol concentrations [27, 28]."
+      }
+    },
+    {
+      "what": "Counts of cortisol responders and non-responders, overall and by coffee group",
+      "location": {
+        "where": "Results, Salivary cortisol concentrations",
+        "quote": "Among the 48 participants analyzed, 26 were responders (54%) and 22 were non-responders (46%)."
+      }
+    },
+    {
+      "what": "Self-rated stress on a five-point scale at the eight time points (Figure 3)",
+      "location": {
+        "where": "Results, Self-rated stress",
+        "quote": "The main effect of time point was significant (F (4.36, 196.26) = 78.40, p < .001, ηp2 = 0.64)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The only cortisol values are salivary curves in Figure 2 whose error bars are never identified, so not even a resting ratio to baseline can be given an uncertainty; the stress response would also need a psychosocial stress input, and the absolute saliva levels are not comparable with the model's blood cortisol."
+}

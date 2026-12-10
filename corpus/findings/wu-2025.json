@@ -1,0 +1,309 @@
+{
+  "paper": "wu-2025",
+  "citation": {
+    "authors": "Wu Y, Ehlert B, Metwally AA, et al.",
+    "title": "Individual variations in glycemic responses to carbohydrates and underlying metabolic physiology",
+    "journal": "Nature Medicine",
+    "year": 2025,
+    "doi": "10.1038/s41591-025-03719-2",
+    "pmid": "40467897",
+    "pmcid": "PMC12283382"
+  },
+  "population": {
+    "n": 55,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 55.2,
+      "sd": 11.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.6,
+      "sd": 4.02,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "55 adults from the San Francisco Bay Area with no known diagnosis of diabetes (27 female, 24 male, 4 unknown). By HbA1c, 27 were euglycemic, 26 had prediabetes, 1 had type 2 diabetes and 1 was unknown. Enrolment criteria were age over 18 and under 75 years and BMI below 40 kg/m2. Age and BMI are mean and SD from Table 1.",
+    "traits": [
+      {
+        "name": "ancestry_mixed",
+        "what": "37 European, 13 Asian, 4 Hispanic and 1 mixed Asian and European",
+        "location": {
+          "where": "Results, Clinical and demographic profile of the cohort",
+          "quote": "The racial and ethnic distribution was 37 European, 13 Asian, 4 Hispanic and 1 mixed Asian and European individuals."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_baseline",
+      "description": "Resting baseline measurements in the morning after a 12 h fast (Methods: fast of 12 hours before each metabolic test). Table 1 does not say at which visit each value was drawn.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose of the cohort. Table 1 gives the cohort n of 55; the number with this value is not printed.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 94.3,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.5,
+        "n": 55
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose', column 'Mean ± s.d.'",
+        "quote": "Fasting plasma glucose, mg dl−1 | 94.3 ± 11.5"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting insulin of the cohort. Table 1 gives the cohort n of 55; the number with this value is not printed.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.88,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.79,
+        "n": 55
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', column 'Mean ± s.d.'",
+        "quote": "Fasting insulin, microIU ml−1 | 8.88 ± 5.79"
+      }
+    },
+    {
+      "id": "resting_sbp",
+      "description": "Baseline systolic blood pressure of the cohort",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 117,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.5,
+        "n": 55
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure', column 'Mean ± s.d.'",
+        "quote": "Systolic blood pressure, mmHg | 117 ± 11.5"
+      }
+    },
+    {
+      "id": "resting_dbp",
+      "description": "Baseline diastolic blood pressure of the cohort",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.65,
+        "n": 55
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure', column 'Mean ± s.d.'",
+        "quote": "Diastolic blood pressure, mmHg | 71.9 ± 8.65"
+      }
+    },
+    {
+      "id": "fasting_glucose_spread",
+      "description": "Between-person SD of fasting plasma glucose in the cohort",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.5,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 55
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose', the s.d.",
+        "quote": "Fasting plasma glucose, mg dl−1 | 94.3 ± 11.5"
+      }
+    },
+    {
+      "id": "fasting_insulin_spread",
+      "description": "Between-person SD of fasting insulin in the cohort",
+      "marker": "insulin",
+      "statistic": "spread",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.79,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 55
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', the s.d.",
+        "quote": "Fasting insulin, microIU ml−1 | 8.88 ± 5.79"
+      }
+    },
+    {
+      "id": "resting_sbp_spread",
+      "description": "Between-person SD of baseline systolic blood pressure in the cohort",
+      "marker": "sbp",
+      "statistic": "spread",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.5,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 55
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure', the s.d.",
+        "quote": "Systolic blood pressure, mmHg | 117 ± 11.5"
+      }
+    },
+    {
+      "id": "resting_dbp_spread",
+      "description": "Between-person SD of baseline diastolic blood pressure in the cohort",
+      "marker": "dbp",
+      "statistic": "spread",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.65,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 55
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure', the s.d.",
+        "quote": "Diastolic blood pressure, mmHg | 71.9 ± 8.65"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Continuous glucose monitor curves after seven 50 g carbohydrate meals: rice, bread, potatoes, pasta, grapes, beans and mixed berries (Figure 1b, Extended Data Figure 1). These are interstitial glucose readings.",
+      "missing": {
+        "kind": "marker",
+        "name": "interstitial_glucose"
+      }
+    },
+    {
+      "what": "Sensor-derived response features by meal: area above baseline, peak rise, time to peak and time to return to baseline (Figure 1c, Extended Data Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "interstitial_glucose"
+      }
+    },
+    {
+      "what": "Sensor glucose after rice preceded 10 min earlier by pea fibre, egg white or cream, and the mitigation effects (Figure 4, Extended Data Figures 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "interstitial_glucose"
+      }
+    },
+    {
+      "what": "Full composition of the carbohydrate meals, including fat, protein and fibre grams; the text gives total carbohydrate and the composition is in Supplementary Table 6",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Sensor responses and clinical values split by insulin sensitivity, beta cell function and carbohydrate response type (Figures 3 and 4c-d)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Steady-state plasma glucose from the insulin suppression test with octreotide, insulin and glucose infusions (Results, cohort profile)",
+      "missing": {
+        "kind": "input",
+        "name": "octreotide_infusion"
+      }
+    },
+    {
+      "what": "Disposition index (Results, cohort profile)",
+      "missing": {
+        "kind": "marker",
+        "name": "disposition_index"
+      }
+    },
+    {
+      "what": "HbA1c (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Fasting triglyceride, total cholesterol, HDL and LDL (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    }
+  ]
+}

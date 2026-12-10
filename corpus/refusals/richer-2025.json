@@ -1,0 +1,54 @@
+{
+  "paper": "richer-2025",
+  "citation": {
+    "authors": "Richer MJ, Grenier S, Lupien S, et al.",
+    "title": "Increasing stress resilience in older adults through a 6-week prevention program: effects on coping strategies, anxiety symptoms, and cortisol levels",
+    "journal": "Frontiers in Psychology",
+    "year": 2025,
+    "doi": "10.3389/fpsyg.2024.1499609",
+    "pmid": "39834757",
+    "pmcid": "PMC11743716"
+  },
+  "reported": [
+    {
+      "what": "Baseline (pretest) total diurnal salivary cortisol output (AUCg) from awakening, 30 min after awakening, 4 pm and bedtime samples, for the full sample and by group (Table 3). The paper prints no unit or time unit for AUCg, and no group mean clock times for awakening or bedtime.",
+      "location": {
+        "where": "Table 3, row 'AUCg', columns Full sample, SMT and Control (M, SD)",
+        "quote": "AUCg | 2.03 | 1.09 | 2.03 | 1.05 | 2.03 | 1.15"
+      }
+    },
+    {
+      "what": "Baseline salivary cortisol awakening response, as each person's percentage increase from waking to 30 min later, for the full sample and by group (Table 3). It is a mean of individual percentages with a very wide spread, not a ratio of mean levels, and no waking time is printed.",
+      "location": {
+        "where": "Table 3, row 'CAR', columns Full sample, SMT and Control (M, SD)",
+        "quote": "CAR | 35.25 | 92.95 | 40.94 | 107.46 | 28.59 | 72.63"
+      }
+    },
+    {
+      "what": "AUCg before and 3 weeks after stress management training, compared with a waitlist (Table 4; Figure 5)",
+      "location": {
+        "where": "Table 4, AUCg block, row 'Posttest' (SMT M, SD; Control M, SD)",
+        "quote": "Posttest | 1.65 | 0.77 | 2.06 | 1.10"
+      }
+    },
+    {
+      "what": "AUCg at pretest, 3 weeks and 3 months in the training and waitlist groups (Table 5; Figure 7)",
+      "location": {
+        "where": "Table 5, AUCg block, row 'Follow-up' (SMT M, SD; Control M, SD)",
+        "quote": "Follow-up | 2.05 | 0.84 | 2.56 | 1.46"
+      }
+    },
+    {
+      "what": "Cortisol awakening response before and 3 weeks after training, and at 3 months, in both groups (Tables 4 and 5)",
+      "location": {
+        "where": "Table 4, CAR block, row 'Posttest' (SMT M, SD; Control M, SD)",
+        "quote": "Posttest | 18.64 | 62.68 | 21.56 | 57.19"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "salivary_cortisol"
+  },
+  "detail": "Every physiological number is a salivary cortisol measure, which the model's plasma cortisol series cannot stand for; entering the AUCg would also need its unit, which the paper does not print, and the other outcomes are questionnaire scores or demographics."
+}

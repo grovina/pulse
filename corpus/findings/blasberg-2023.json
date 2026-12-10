@@ -1,0 +1,116 @@
+{
+  "paper": "blasberg-2023",
+  "citation": {
+    "authors": "Blasberg JU, Gallistl M, Degering M, et al.",
+    "title": "You look stressed: A pilot study on facial action unit activity in the context of psychosocial stress",
+    "journal": "Comprehensive Psychoneuroendocrinology",
+    "year": 2023,
+    "doi": "10.1016/j.cpnec.2023.100187",
+    "pmid": "37577295",
+    "pmcid": "PMC10422124"
+  },
+  "population": {
+    "n": 62,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.48,
+      "sd": 4.58,
+      "min": 20.0,
+      "max": 38.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "62 adults (48.39% female) around Leipzig, screened by telephone. Exclusions included smoking over 5 cigarettes a week, BMI below 18.5 or above 30 (an enrolment criterion; no observed BMI is printed), significant health problems, recent mental disorders, medication affecting the HPA axis, and hormonal contraceptives, pregnancy or menopause in women. Heart rate was analysed in 52 of them (10 were excluded for missing heart rate phases)."
+  },
+  "protocols": [
+    {
+      "name": "pre_stress_rest",
+      "description": "Rest in the early afternoon before the stress test, the first two ECG baseline timeframes (-62 to -52 min from stressor onset). A snack and a glass of juice were given on arrival; their content and timing are not printed, so no meal is entered and the arm starts from typical values.",
+      "duration_min": 10,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "resting_hr_baseline",
+      "description": "Geometric mean heart rate over the two pre-stress baseline timeframes (n=52). Read from Figure 2C, which plots mean ln(heart rate) with standard errors: phase 1 is about 4.348 and phase 2 about 4.356, so the average is 4.352 and exp(4.352) = 77.6 bpm. The standard error read from the bars is about 0.017 to 0.018 ln units. The SD of ln heart rate is computed as SEM x sqrt(52), about 0.13, rounded up to allow for reading error. The value is read from the plot, not printed in the text; the quote gives the timing of the two baseline timeframes.",
+      "marker": "hr",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "pre_stress_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 10
+      },
+      "value": 77.6,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.13,
+        "n": 52
+      },
+      "location": {
+        "where": "Figure 2C, time phases 1 and 2 (value and error bars read from the plot; y axis is log(Heart Rate)); timing from Methods, Autonomic activity",
+        "quote": "In detail, the first two timeframes acted as baseline phases before stressor onset (from −62 min to −52 min)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Heart rate during reading aloud, anticipation, speaking, arithmetic and recovery (time phases 3-13, Figure 2C)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary cortisol before the stressor (-50 min, Figure 2A, ln nmol/L); salivary free cortisol is not the model's plasma cortisol",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    },
+    {
+      "what": "Salivary cortisol response and recovery after the Trier Social Stress Test (-2 to +70 min, Figure 2A), and the share of participants with a rise above the responder threshold",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "High-frequency heart rate variability at baseline and through the stress test (Figure 2D); it is spectral HF power, not RMSSD",
+      "missing": {
+        "kind": "marker",
+        "name": "hf_hrv"
+      }
+    },
+    {
+      "what": "State anxiety (STAI) at each sampling time (Figure 2B)",
+      "missing": {
+        "kind": "marker",
+        "name": "state_anxiety"
+      }
+    },
+    {
+      "what": "Facial action unit intensity and occurrence rates, by phase and sex (Table 1, Figures 3-5)",
+      "missing": {
+        "kind": "marker",
+        "name": "facial_action_units"
+      }
+    },
+    {
+      "what": "Regression coefficients of cortisol, heart rate, HF-HRV and STAI reactivity on facial action units (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "facial_action_units"
+      }
+    }
+  ]
+}

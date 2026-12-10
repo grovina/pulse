@@ -1,0 +1,165 @@
+{
+  "paper": "asuzu-2025",
+  "citation": {
+    "authors": "Asuzu P, Feto NA, Wan J, et al.",
+    "title": "Selective association of plasma sphingolipid species with insulin sensitivity and secretion in normoglycemic Black and White American adults",
+    "journal": "Experimental Biology and Medicine",
+    "year": 2025,
+    "doi": "10.3389/ebm.2025.10538",
+    "pmid": "40630937",
+    "pmcid": "PMC12234368"
+  },
+  "population": {
+    "n": 240,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 43.1,
+      "sd": 12.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 29.4,
+      "sd": 6.23,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "240 adults without diabetes (150 women, 90 men; 129 African American, 111 European American) from the POP-ABC study, with baseline data. Eligibility was age 18 to 65 years. All had a screening 75 g OGTT documenting normal fasting plasma glucose (<100 mg/dL) and/or normal glucose tolerance (2-h <140 mg/dL), and the paper calls them healthy and normoglycemic. Because of the 'and/or', some may have had one of the two values above its threshold. Part of the group had a biological parent with type 2 diabetes and part came from a cohort without a family history; the split is not printed, so family history is not named as a trait.",
+    "traits": [
+      {
+        "name": "ancestry_black_and_white_american",
+        "what": "129 non-Hispanic Black (African American) and 111 non-Hispanic White (European American) adults",
+        "location": {
+          "where": "Results, Cohort description",
+          "quote": "comprised 129 African American (non-Hispanic Black) and 111 European American (non-Hispanic White) participants"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "30 min fasted run-in, then a 75 g oral glucose load (Trutol 75) at minute 30 after an overnight fast; the 2-h sample is at minute 150",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "flavored glucose solution (Trutol 75)"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose of the whole cohort after an overnight fast",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.91,
+        "n": 240
+      },
+      "location": {
+        "where": "Table 1, row 'FPG (mg/dL)', column 'All'",
+        "quote": "FPG (mg/dL) | 91.4 ± 6.91"
+      }
+    },
+    {
+      "id": "ogtt_glucose_2h",
+      "description": "Plasma glucose 2 h after a 75 g oral glucose load, whole cohort",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 123,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 26.3,
+        "n": 240
+      },
+      "location": {
+        "where": "Table 1, row '2hrPG (mg/dL)', column 'All'",
+        "quote": "2hrPG (mg/dL) | 123 ± 26.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting and 2-h glucose, age and BMI separately for African American and European American participants (Table 1); the pooled group is entered, since ancestry is not something the model can be told apart on",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_ancestry"
+      }
+    },
+    {
+      "what": "OGTT 30-min glucose sample (Methods; no value reported)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Hyperinsulinemic euglycemic clamp (2 mU/kg/min for 180 min, glucose about 100 mg/dL): no steady-state plasma insulin or glucose infusion rate is printed",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Insulin sensitivity index Si-clamp, shown only as individual points in scatter plots against sphingomyelins (Figure 1a-c); no group mean or spread is printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "IVGTT (25 g dextrose) glucose and insulin samples and the acute insulin response AIRg, shown only as individual points in scatter plots (Figure 1d-f); no group mean or spread is printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Plasma sphingolipid concentrations, total and by species (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "sphingolipids"
+      }
+    },
+    {
+      "what": "Correlations of sphingolipid species with Si-clamp, AIRg, HOMA-IR, HOMA-B, BMI, waist circumference, fasting glucose, 2-h glucose and HbA1c (Tables 2 and 3, Results, Figures 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "sphingolipids"
+      }
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+{
+  "paper": "kadowaki-2023",
+  "citation": {
+    "authors": "Kadowaki S, Tamura Y, Sugimoto D, et al.",
+    "title": "A Short-Term High-Fat Diet Worsens Insulin Sensitivity with Changes in Metabolic Parameters in Non-Obese Japanese Men",
+    "journal": "Journal of Clinical Medicine",
+    "year": 2023,
+    "doi": "10.3390/jcm12124084",
+    "pmid": "37373776",
+    "pmcid": "PMC10299415"
+  },
+  "population": {
+    "n": 21,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.8,
+      "sd": 3.1,
+      "min": 21.0,
+      "max": 29.0
+    },
+    "bmi": {
+      "mean": 20.6,
+      "sd": 1.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty-one healthy, non-diabetic, non-obese Japanese men screened by questionnaire. Age is the mean and SD (Results 3.1), with the range of 21 to 29 years from Methods 2.1. BMI is the baseline mean and SD from Table 1. All findings are from the baseline evaluation after the standard diet (days 1-5), before the high-fat overfeeding.",
+    "traits": [
+      {
+        "name": "ancestry_japanese",
+        "what": "non-obese Japanese men",
+        "location": {
+          "where": "Methods 2.1, Study Participants",
+          "quote": "Twenty-one healthy, non-diabetic, non-obese Japanese men aged between 21 and 29 years were recruited"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "meal_test_baseline",
+      "description": "Baseline meal tolerance test at 08:00 (day 5): 737 kcal with 104.4 g carbohydrate, 19.5 g fat and 35.3 g protein, sampled 0 to 240 min. The arm starts 30 min before the meal, so the meal is at minute 30. The fast of 14.5 h at minute 0 is derived from dinner at 17:00 the evening before (Methods 2.10) and the test at 08:00.",
+      "duration_min": 271,
+      "start_hour": 7.5,
+      "prefast_hours": 14.5,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 104.4,
+          "fat_g": 19.5,
+          "protein_g": 35.3
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted_morning",
+      "description": "Baseline fasting measurements of Table 1 (blood and body composition) after the standard diet. The paper does not say on which morning or after how long a fast the Table 1 values were taken.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "chamber_basal",
+      "description": "Basal metabolic rate measurement in the metabolic chamber, resting awake in bed from 06:15 to 07:00. The fast of 13.25 h is derived from dinner at 17:00 to 06:15.",
+      "duration_min": 45,
+      "start_hour": 6.25,
+      "prefast_hours": 13.25,
+      "meals": [],
+      "assumed": [
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "meal_test_fasting_glucose",
+      "description": "Fasting plasma glucose before the baseline meal test",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "meal_test_baseline"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 84.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.6,
+        "n": 21
+      },
+      "location": {
+        "where": "Results 3.4, Meal Tolerance Test (first value of the pair is baseline)",
+        "quote": "the fasting levels of glucose (84.4 ± 4.6 to 88.3 ± 6.1 mg/dL p = 0.005)"
+      }
+    },
+    {
+      "id": "meal_test_fasting_insulin",
+      "description": "Fasting insulin before the baseline meal test",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "meal_test_baseline"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 4.4,
+      "unit": "μIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.0,
+        "n": 21
+      },
+      "location": {
+        "where": "Results 3.4, Meal Tolerance Test (first value of the pair is baseline)",
+        "quote": "insulin (4.4 ± 2.0 to 5.4 ± 2.5 μIU/mL p = 0.040)"
+      }
+    },
+    {
+      "id": "meal_test_fasting_ffa",
+      "description": "Fasting free fatty acids before the baseline meal test",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "meal_test_baseline"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 665.7,
+      "unit": "μEq/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 174.9,
+        "n": 21
+      },
+      "location": {
+        "where": "Results 3.4, Meal Tolerance Test (first value of the pair is baseline)",
+        "quote": "FFA levels (665.7 ± 174.9 to 428.3 ± 229.8 μEq/L p = 0.001) were lower after HCHFD"
+      }
+    },
+    {
+      "id": "meal_test_ffa_auc",
+      "description": "Total trapezoidal area under the FFA curve, 0 to 240 min after the baseline meal. Printed as 41.6 in units of 10^3 and entered multiplied out. The plotted baseline curve (Figure 3d) confirms the direction of the power of ten.",
+      "marker": "ffa",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "meal_test_baseline"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        150,
+        210,
+        270
+      ],
+      "value": 41600.0,
+      "unit": "μEq/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8200.0,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, row 'AUC-FFA', column Baseline; sampling times from the points in Figure 3",
+        "quote": "AUC-FFA (μEq/L × min × 103) | 41.6 ± 8.2"
+      }
+    },
+    {
+      "id": "meal_test_glucagon_auc",
+      "description": "Total trapezoidal area under the glucagon curve, 0 to 240 min after the baseline meal. Printed as 7.4 in units of 10^3 and entered multiplied out. The plotted baseline curve (Figure 3h) confirms the direction of the power of ten.",
+      "marker": "glucagon",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "meal_test_baseline"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        150,
+        210,
+        270
+      ],
+      "value": 7400.0,
+      "unit": "pg/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2800.0,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, row 'AUC-glucagon', column Baseline; sampling times from the points in Figure 3",
+        "quote": "AUC-glucagon (pg/mL × min × 103) | 7.4 ± 2.8"
+      }
+    },
+    {
+      "id": "meal_test_gip_auc",
+      "description": "Total trapezoidal area under the GIP curve, 0 to 240 min after the baseline meal. The paper does not say whether its ELISA reads total or active GIP. Printed as 10.5 in units of 10^3 and entered multiplied out; Figure 3g confirms the direction of the power of ten.",
+      "marker": "gip",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "meal_test_baseline"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        150,
+        210,
+        270
+      ],
+      "value": 10500.0,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2800.0,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, row 'AUC-GIP', column Baseline; sampling times from the points in Figure 3",
+        "quote": "AUC-GIP (pmol/L × min × 103) | 10.5 ± 2.8"
+      }
+    },
+    {
+      "id": "fasting_bhb",
+      "description": "Fasting 3-hydroxybutyrate at baseline. Table 1 labels the row '3-hydroxyacetic acid', but Methods 2.7 names 3-hydroxybutyric acid as the measured analyte, and this row plus acetoacetic acid adds up to the printed total ketone bodies.",
+      "marker": "bhb",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 82.6,
+      "unit": "μmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 72.4,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row '3-hydroxyacetic acid', column Baseline",
+        "quote": "3-hydroxyacetic acid (μmol/L) | 82.6 ± 72.4"
+      }
+    },
+    {
+      "id": "fasting_bile_acids",
+      "description": "Fasting serum total bile acids at baseline",
+      "marker": "bile_acids",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "μmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.0,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Total bile acid', column Baseline",
+        "quote": "Total bile acid (μmol/L) | 5.4 ± 5.0"
+      }
+    },
+    {
+      "id": "fasting_leptin",
+      "description": "Fasting leptin at baseline",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.5,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.6,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Leptin', column Baseline",
+        "quote": "Leptin (ng/mL) | 4.5 ± 1.6"
+      }
+    },
+    {
+      "id": "baseline_fat_mass",
+      "description": "Fat mass by dual-energy X-ray absorptiometry at baseline",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.7,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.4,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass', column Baseline",
+        "quote": "Fat mass (kg) | 6.7 ± 1.4"
+      }
+    },
+    {
+      "id": "basal_energy_expenditure",
+      "description": "Basal metabolic rate in the metabolic chamber, 06:15 to 07:00, at baseline",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "chamber_basal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 45
+      },
+      "value": 0.94,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.12,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Basal metabolic rate', column Baseline",
+        "quote": "Basal metabolic rate (kcal/min) | 0.94 ± 0.12"
+      }
+    },
+    {
+      "id": "basal_rq",
+      "description": "Basal respiratory quotient in the metabolic chamber, 06:15 to 07:00, at baseline",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "chamber_basal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 45
+      },
+      "value": 0.89,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.08,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Basal RQ', column Baseline",
+        "quote": "Basal RQ | 0.89 ± 0.08"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All values after the 6-day high-calorie high-fat diet (Tables 1-3, Figure 3). The diet is +45% energy as cream on a standard diet whose absolute energy and grams are not printed, and the post-diet arm cannot be told apart from baseline.",
+      "missing": {
+        "kind": "input",
+        "name": "multi_day_diet"
+      }
+    },
+    {
+      "what": "Meal-test time courses of glucose, insulin, FFA, GIP and glucagon (Figure 3). The error bars are unlabelled and nearly constant across times within each series, and they disagree with the SDs printed for the fasting values, so they cannot be taken as the spread between subjects.",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Baseline AUC-glucose (Table 3). The printed SD is about as large as the mean and ten times the post-diet SD, which points to a misprint.",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Baseline AUC-insulin (Table 3), whose header prints the unit as IU/mL x min x 10^3",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "GLP-1 area and time course (Table 3, Figure 3f). These are absolute levels from an assay whose form (total or active) is not stated, with no usable spread for a ratio to baseline.",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "C-peptide: fasting, meal-test curve and AUC, clamp steady-state levels, and the C-peptide insulinogenic index (Tables 1-3, Figure 3c)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Triglycerides, fasting and during the meal test (Table 1, Figure 3e)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "Two-step clamp basal endogenous glucose production, per body surface area (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_surface_area"
+      }
+    },
+    {
+      "what": "Two-step clamp glucose disposal (Rd) at the second step, per kg fat-free mass (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Percent suppression of endogenous glucose production in the first clamp step (Table 2), with no absolute clamp-step production printed",
+      "missing": {
+        "kind": "operator",
+        "name": "percent_reduction_from_baseline"
+      }
+    },
+    {
+      "what": "Sleep energy expenditure and sleep RQ (Table 1). They follow a 17:00 dinner whose grams are not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Intrahepatic and intramyocellular lipid by MR spectroscopy (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "ectopic_lipid"
+      }
+    },
+    {
+      "what": "Total and high-molecular-weight adiponectin (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "FGF-21 (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "fgf21"
+      }
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "paper": "kashi-2024",
+  "citation": {
+    "authors": "Kashi DS, Hunter M, Edwards JP et al.",
+    "title": "Is the Mannheim Multicomponent Stress Test a viable alternative to the Trier Social Stress Test?",
+    "journal": "Comprehensive Psychoneuroendocrinology",
+    "year": 2024,
+    "doi": "10.1016/j.cpnec.2024.100275",
+    "pmid": "39640914",
+    "pmcid": "PMC11617684"
+  },
+  "population": {
+    "n": 31,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 23.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "31 healthy adults (18 male, 13 female, 4 of the females on oral combined contraception), non-smokers without known immune, cardiovascular or metabolic disease. Enrolment age 18 to 35 years. Age and BMI are mean (SD) from Table 1. Randomised between two stress tests (MMST n = 16, TSST n = 15). Females not on contraception were studied in the follicular phase."
+  },
+  "protocols": [
+    {
+      "name": "mmst_seated_rest",
+      "description": "MMST group, seated rest before the stress test. Minute 0 is the paper's -30 min baseline and minute 25 its -5 min pre-test point. No food in the 2 h before the trial; the earlier meal is not described. The stressor is not simulated.",
+      "duration_min": 26,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.0,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.0,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "tsst_seated_rest",
+      "description": "TSST group, seated rest before the stress test. Minute 0 is the paper's -30 min baseline and minute 25 its -5 min pre-test point. No food in the 2 h before the trial; the earlier meal is not described. The stressor is not simulated.",
+      "duration_min": 26,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.0,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.0,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "mmst_rest_hr",
+      "description": "Heart rate during seated rest before the MMST, at -30 and -5 min (read from the plot, about +/- 2 bpm)",
+      "marker": "hr",
+      "statistic": "curve",
+      "protocols": [
+        "mmst_seated_rest"
+      ],
+      "unit": "bpm",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 78.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 14.0,
+            "n": 16
+          }
+        },
+        {
+          "t_min": 25,
+          "value": 70.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 12.5,
+            "n": 16
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B, MMST (grey circles) at 'Baseline' and 'Pre'; means and SD bars read from the plot (about +/- 2 bpm)",
+        "quote": "State anxiety (A) and heart rate (B) responses to the Mannheim Multicomponent stress test (MMST, n = 16) and the Trier Social Stress Test (TSST, n = 15). Values are presented as mean ± SD."
+      }
+    },
+    {
+      "id": "tsst_rest_hr",
+      "description": "Heart rate during seated rest before the TSST, at -30 and -5 min (read from the plot, about +/- 2 bpm)",
+      "marker": "hr",
+      "statistic": "curve",
+      "protocols": [
+        "tsst_seated_rest"
+      ],
+      "unit": "bpm",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 74.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 12.0,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 25,
+          "value": 72.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 12.0,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B, TSST (white diamonds) at 'Baseline' and 'Pre'; means and SD bars read from the plot (about +/- 2 bpm)",
+        "quote": "State anxiety (A) and heart rate (B) responses to the Mannheim Multicomponent stress test (MMST, n = 16) and the Trier Social Stress Test (TSST, n = 15). Values are presented as mean ± SD."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Peak heart rate during the MMST and the TSST, and the between-test difference (Abstract, Figure 1B)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "Heart rate at +10, +20, +30 and +60 min of recovery after each stress test (Figure 1B)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "Saliva free cortisol time course at baseline, pre, post, +10, +20, +30 and +60 min for both tests, the change from pre to peak, and responder counts (Abstract, Figure 2). It is not comparable with the model's blood cortisol, and the responses also need a stress input.",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    },
+    {
+      "what": "Saliva alpha-amylase time course, change from pre to post and responder counts for both tests (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "paper": "tamaroff-2025",
+  "citation": {
+    "authors": "Tamaroff J, Nguyen S, Wilson NE, et al.",
+    "title": "Insulin Sensitivity and Insulin Secretion in Adults With Friedreich's Ataxia: The Role of Skeletal Muscle",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2025,
+    "doi": "10.1210/clinem/dgae545",
+    "pmid": "39109797",
+    "pmcid": "PMC11747682"
+  },
+  "population": {
+    "n": 35,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "11 adults with Friedreich's ataxia without diabetes (4 female) and 24 healthy controls (11 female). Age and BMI are printed only as medians with IQR, so they are null: FRDA 27 years (23, 39) and 26.9 kg/m2 (24.1, 29.4); controls 29 years (26, 39) and 24.4 kg/m2 (21.8, 27.0). Enrolment was 18 to 65 years."
+  },
+  "protocols": [
+    {
+      "name": "control_fasting",
+      "description": "Healthy controls, the two samples before the oral glucose, drawn at -35 and 0 min (09:25 and 10:00). The standardized meal was 10 h before the OGTT, so hours fasted at -35 min = 10 h - 35 min = 9.42 h, and start hour = 10:00 - 35 min = 9.42. A labelled-glucose primed constant tracer infusion was running; its rate is not printed and it is not entered.",
+      "duration_min": 36,
+      "start_hour": 9.42,
+      "prefast_hours": 9.42,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "frda_fasting",
+      "description": "Adults with Friedreich's ataxia, the two samples before the oral glucose, drawn at -35 and 0 min. Same timing as the controls: hours fasted at -35 min = 10 h - 35 min = 9.42 h, and start hour = 10:00 - 35 min = 9.42. The tracer infusion is not entered.",
+      "duration_min": 36,
+      "start_hour": 9.42,
+      "prefast_hours": 9.42,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "friedreichs_ataxia",
+            "what": "genetically confirmed Friedreich's ataxia without diabetes",
+            "location": {
+              "where": "Materials and Methods, Participants",
+              "quote": "Participants with FRDA were 18 to 65 years old, inclusive, and had genetically confirmed FRDA."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose in healthy controls at -35 and 0 min (arm minutes 0 and 35)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "control_fasting"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 82.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.6,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 35,
+          "value": 83.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.7,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4A, red points at -35 and 0 min, read from the plot (about ±1 mg/dL; SEM bars about ±0.5 mg/dL)",
+        "quote": "Data are presented as mean and SEM. Individuals with Friedreich's ataxia (n = 11; 10 with postprandial data) are shown in blue and controls (n = 24) are shown in red."
+      }
+    },
+    {
+      "id": "frda_fasting_glucose",
+      "description": "Fasting plasma glucose in Friedreich's ataxia at -35 and 0 min (arm minutes 0 and 35)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "frda_fasting"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 92.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.2,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 35,
+          "value": 91.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.7,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4A, blue points at -35 and 0 min, read from the plot (about ±1 mg/dL; SEM bars about ±0.5 mg/dL)",
+        "quote": "Data are presented as mean and SEM. Individuals with Friedreich's ataxia (n = 11; 10 with postprandial data) are shown in blue and controls (n = 24) are shown in red."
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting plasma insulin in healthy controls at -35 and 0 min (arm minutes 0 and 35)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "control_fasting"
+      ],
+      "unit": "uIU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 11.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 35,
+          "value": 9.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 5A, red points at -35 and 0 min, read from the plot (about ±1 uIU/mL; SEM bars about ±0.5 uIU/mL)",
+        "quote": "Data are presented as mean and SEM. Individuals with Friedreich's ataxia (n = 11; 10 with postprandial data) are shown in blue and controls (n = 24) are shown in red."
+      }
+    },
+    {
+      "id": "frda_fasting_insulin",
+      "description": "Fasting plasma insulin in Friedreich's ataxia at -35 and 0 min (arm minutes 0 and 35)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "frda_fasting"
+      ],
+      "unit": "uIU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 13.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.6,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 35,
+          "value": 13.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.6,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 5A, blue points at -35 and 0 min, read from the plot (about ±1 uIU/mL; SEM bars about ±0.5 uIU/mL)",
+        "quote": "Data are presented as mean and SEM. Individuals with Friedreich's ataxia (n = 11; 10 with postprandial data) are shown in blue and controls (n = 24) are shown in red."
+      }
+    },
+    {
+      "id": "control_fasting_lactate",
+      "description": "Fasting plasma lactate in healthy controls at -35 and 0 min (arm minutes 0 and 35)",
+      "marker": "lactate",
+      "statistic": "curve",
+      "protocols": [
+        "control_fasting"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.72,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.048,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 35,
+          "value": 0.67,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.038,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4C, red points at -35 and 0 min, read from the plot (about ±0.02 mmol/L; SEM bars about ±0.01 mmol/L)",
+        "quote": "Data are presented as mean and SEM. Individuals with Friedreich's ataxia (n = 11; 10 with postprandial data) are shown in blue and controls (n = 24) are shown in red."
+      }
+    },
+    {
+      "id": "frda_fasting_lactate",
+      "description": "Fasting plasma lactate in Friedreich's ataxia at -35 and 0 min (arm minutes 0 and 35)",
+      "marker": "lactate",
+      "statistic": "curve",
+      "protocols": [
+        "frda_fasting"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.81,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 35,
+          "value": 0.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.09,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4C, blue points at -35 and 0 min, read from the plot (about ±0.02 mmol/L; SEM bars about ±0.01 mmol/L)",
+        "quote": "Data are presented as mean and SEM. Individuals with Friedreich's ataxia (n = 11; 10 with postprandial data) are shown in blue and controls (n = 24) are shown in red."
+      }
+    },
+    {
+      "id": "control_fasting_ffa",
+      "description": "Fasting plasma free fatty acids in healthy controls at -35 and 0 min (arm minutes 0 and 35)",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "control_fasting"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.435,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.031,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 35,
+          "value": 0.394,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.034,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4D, red points at -35 and 0 min, read from the plot (about ±0.01 mmol/L; SEM bars about ±0.007 mmol/L)",
+        "quote": "Data are presented as mean and SEM. Individuals with Friedreich's ataxia (n = 11; 10 with postprandial data) are shown in blue and controls (n = 24) are shown in red."
+      }
+    },
+    {
+      "id": "frda_fasting_ffa",
+      "description": "Fasting plasma free fatty acids in Friedreich's ataxia at -35 and 0 min (arm minutes 0 and 35)",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "frda_fasting"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.425,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.035,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 35,
+          "value": 0.425,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.04,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4D, blue points at -35 and 0 min, read from the plot (about ±0.01 mmol/L; SEM bars about ±0.007 mmol/L)",
+        "quote": "Data are presented as mean and SEM. Individuals with Friedreich's ataxia (n = 11; 10 with postprandial data) are shown in blue and controls (n = 24) are shown in red."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Post-load glucose, lactate, FFA and insulin curves from 10 to 240 min, both groups (Figures 4A, 4C, 4D, 5A, mean and SEM): the grams of oral glucose are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "1-hour and 2-hour glucose and insulin, and glucose, insulin, lactate and FFA incremental or total areas after the oral glucose (Table 3): the grams of oral glucose are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Post-load total, enteral and endogenous glucose Ra and glucose Rd curves, percent EGP suppression and their areas (Figure 6, Table 3): the grams of oral glucose are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Basal endogenous glucose production and glucose Rd, per kg of lean mass (Table 3, Figures 6C and 6D at 0 min)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "C-peptide at fasting and after the load, and its areas (Figure 5B, Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Modelled insulin secretory rate areas (Table 3, Figure 8)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_secretion_rate"
+      }
+    },
+    {
+      "what": "Fasting respiratory exchange ratio, median and IQR, both groups (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    }
+  ]
+}

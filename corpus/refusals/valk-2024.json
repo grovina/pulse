@@ -1,0 +1,47 @@
+{
+  "paper": "valk-2024",
+  "citation": {
+    "authors": "Valk SL, Engert V, Puhlmann L, et al.",
+    "title": "Differential increase of hippocampal subfield volume after socio-affective mental training relates to reductions in diurnal cortisol",
+    "journal": "eLife",
+    "year": 2024,
+    "doi": "10.7554/elife.87634",
+    "pmid": "39196261",
+    "pmcid": "PMC11357357"
+  },
+  "reported": [
+    {
+      "what": "Diurnal saliva cortisol was sampled over two weekdays in healthy adults, but no cortisol concentration, CAR, slope or AUCg level is printed for any group or timepoint. This includes the pre-training baseline and the retest control cohort.",
+      "location": {
+        "where": "Methods, Diurnal cortisol assessments",
+        "quote": "For cortisol assessment, 14 saliva samples (7 per day) were obtained over the course of two consecutive weekdays"
+      }
+    },
+    {
+      "what": "Associations (t-values) between change in CA1-3 volume and change in log-transformed cortisol indices in the Affect module (Table 5; Figure 3 plots individual change scores only, not cortisol levels).",
+      "location": {
+        "where": "Table 5, row 'AUCg'",
+        "quote": "AUCg | –2,237, p=0.028, q=0.056 | –2,283, p=0.025, q=0.05"
+      }
+    },
+    {
+      "what": "Change in bilateral CA1-3 hippocampal subfield volume after the Affect and Perspective mental training modules.",
+      "location": {
+        "where": "Results, Change in bilateral CA1-3 volume following Affect mental training",
+        "quote": "M: 25.511, std: 130.470, CI [–1.509 52.531]"
+      }
+    },
+    {
+      "what": "Change in mean CA1-3 resting-state functional connectivity between training modules.",
+      "location": {
+        "where": "Table 4, row 't-value' under 'Affect vs Perspective'",
+        "quote": "t-value | 0.137 | 2.420"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The only measured quantity the model carries is cortisol, and the paper prints no cortisol level or cortisol change with a spread for any arm (only associations with brain change), while its group-level results are hippocampal volume and connectivity changes after months of mental training, which the model also cannot express."
+}

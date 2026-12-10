@@ -1,0 +1,235 @@
+{
+  "paper": "edeoga-2024",
+  "citation": {
+    "authors": "Edeoga C, Asuzu P, Wan J, et al.",
+    "title": "Insulin secretion, sensitivity, and clearance in normoglycemic Black and White adults with parental type 2 diabetes: association with incident dysglycemia",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2024,
+    "doi": "10.1136/bmjdrc-2024-004545",
+    "pmid": "39719314",
+    "pmcid": "PMC11683886"
+  },
+  "population": {
+    "n": 268,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 44.6,
+      "sd": 10.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.3,
+      "sd": 7.37,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "268 adults (193 women, 75 men; 145 African American, 123 European American) without diabetes, each with at least one parent with type 2 diabetes (POP-ABC baseline). By design 75% had both normal fasting glucose and normal glucose tolerance on a screening OGTT, and 25% had only one of the two, so the group is not entered as healthy. Age and BMI are mean (SD) of the pooled group.",
+    "traits": [
+      {
+        "name": "first_degree_relative_type_2_diabetes",
+        "what": "offspring of one or both parents with type 2 diabetes",
+        "location": {
+          "where": "Research design and methods, Participants",
+          "quote": "enrolled healthy offspring of parents with type 2 diabetes"
+        }
+      },
+      {
+        "name": "ancestry_african_american_and_european_american",
+        "what": "145 African American and 123 European American participants",
+        "location": {
+          "where": "Abstract",
+          "quote": "145 African American, 123 European American"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted",
+      "description": "Baseline fasting sample after an overnight fast (stated as approximately 8-12 hours), water only",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ogtt",
+      "description": "75 g oral glucose tolerance test after an overnight fast, with the 2-hour plasma glucose sample",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Baseline fasting plasma glucose, all participants",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.91,
+        "n": 268
+      },
+      "location": {
+        "where": "Table 1, row 'FPG (mg/dL)', column 'All participants'",
+        "quote": "FPG (mg/dL) | 91.9±6.91"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Baseline fasting plasma insulin, all participants",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.19,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.31,
+        "n": 268
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting insulin (µU/mL)', column 'All participants'",
+        "quote": "Fasting insulin (µU/mL) | 8.19±7.31"
+      }
+    },
+    {
+      "id": "ogtt_glucose_2h",
+      "description": "2-hour plasma glucose during the 75 g OGTT, all participants",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 123.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 25.1,
+        "n": 268
+      },
+      "location": {
+        "where": "Table 1, row '2hrPG (mg/dL)', column 'All participants'",
+        "quote": "2hrPG (mg/dL) | 123±25.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Acute insulin response (% increase) to the 25 g IV glucose bolus (Tables 2 and 3, Figure 2A). The dose is absolute and no mean body weight is printed, so the g/kg bolus cannot be written",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "The pooled acute insulin response in Table 2 does not agree with its African American and European American columns",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Areas under the glucose and insulin curves during the IV glucose tolerance test (Tables 2 and 3): the sampling span of the area is not stated",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Glucose disposal M and Si-clamp during the hyperinsulinaemic clamp, per fat-free mass (Tables 2 and 3, Figure 1D)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Plasma glucose and insulin time courses and steady-state levels during the clamp (Figure 1A-1C): the levels the clamp held are protocol inputs, and the figure's error bars are not labelled",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Basal and dynamic C-peptide to insulin molar ratios (Tables 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Insulin metabolic clearance rate during the clamp (Tables 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_clearance"
+      }
+    },
+    {
+      "what": "HOMA-B, Matsuda index, insulinogenic index and disposition index (Tables 2 and 3, Figures 1E, 1F and 2C)",
+      "missing": {
+        "kind": "operator",
+        "name": "composite_index"
+      }
+    },
+    {
+      "what": "HbA1c (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "African American and European American columns for fasting and 2-hour glucose, fasting insulin and clamp measures (Tables 1 and 2): the groups are separated by ancestry, so the pooled group is entered",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_ancestry"
+      }
+    },
+    {
+      "what": "Progressors against non-progressors to dysglycaemia (Table 3, Figure 2): groups separated by later outcome",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_outcome"
+      }
+    }
+  ]
+}

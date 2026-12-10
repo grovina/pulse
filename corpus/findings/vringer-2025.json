@@ -1,0 +1,275 @@
+{
+  "paper": "vringer-2025",
+  "citation": {
+    "authors": "Vringer M, Bijlenga D, Zhou J, et al.",
+    "title": "Physiological and psychological stress reactivity in narcolepsy type 1",
+    "journal": "Sleep",
+    "year": 2025,
+    "doi": "10.1093/sleep/zsae265",
+    "pmid": "39546396",
+    "pmcid": "PMC11893539"
+  },
+  "population": {
+    "n": 26,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 19.0,
+      "max": 55.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "26 adults (16 women, 10 men): 14 with narcolepsy type 1 and 12 healthy controls matched for sex and age. The age limits are the lowest and highest of the two observed ranges in Table 1. Each arm carries its own Table 1 age and BMI. Oral contraceptives were permitted."
+  },
+  "protocols": [
+    {
+      "name": "control_midday_rest",
+      "description": "Healthy controls on the test day before any stressor: seated waiting period from 11:30 (minutes 0-30), then the baseline T0 assessment from 12:00 to 12:25 (minutes 30-55). No meals, drinks other than water, or exercise for one hour before baseline; earlier food is not reported.",
+      "duration_min": 55,
+      "start_hour": 11.5,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "init"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 31.58,
+          "sd": 10.68,
+          "min": 19.0,
+          "max": 49.0
+        },
+        "bmi": {
+          "mean": 25.07,
+          "sd": 4.19,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "nt1_midday_rest",
+      "description": "Participants with narcolepsy type 1 on the same schedule: waiting from 11:30, baseline T0 from 12:00 to 12:25, before any stressor. Psychostimulants were withheld on the test day and other narcolepsy medications continued. Earlier food is not reported.",
+      "duration_min": 55,
+      "start_hour": 11.5,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "init"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 33.5,
+          "sd": 12.35,
+          "min": 21.0,
+          "max": 55.0
+        },
+        "bmi": {
+          "mean": 24.26,
+          "sd": 4.56,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "narcolepsy_type_1",
+            "what": "formally diagnosed with NT1 following ICSD-3 criteria",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "formally diagnosed with NT1 following ICSD-3 criteria"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_baseline_acth",
+      "description": "Resting plasma ACTH around midday (T0, 12:00-12:25), healthy controls, before the stress test",
+      "marker": "acth",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_midday_rest"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 55
+      },
+      "value": 19.64,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.63,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, ACTH in pg/mL, row T0, column Controls",
+        "quote": "T0 (intercept) | 20.35 (8.51) | 19.64 (10.63)"
+      }
+    },
+    {
+      "id": "control_baseline_cortisol",
+      "description": "Resting blood cortisol around midday (T0, 12:00-12:25), healthy controls, before the stress test",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_midday_rest"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 55
+      },
+      "value": 279.2,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 166.5,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, Cortisol in nmol/L, row T0, column Controls",
+        "quote": "T0 (intercept) | 259.37 (134.12) | 279.20 (166.50)"
+      }
+    },
+    {
+      "id": "control_baseline_hr",
+      "description": "Resting heart rate before the stress test, healthy controls. Table 2 gives T0; Figure 1 places the heart rate recording that precedes the stress test in the 11:30-12:00 waiting period.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_midday_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 72.76,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.34,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, Heart rate in bpm, row T0, column Controls",
+        "quote": "T0 (intercept) | 69.06 (8.86) | 72.76 (11.34)"
+      }
+    },
+    {
+      "id": "nt1_baseline_acth",
+      "description": "Resting plasma ACTH around midday (T0, 12:00-12:25), narcolepsy type 1, before the stress test",
+      "marker": "acth",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nt1_midday_rest"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 55
+      },
+      "value": 20.35,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.51,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 2, ACTH in pg/mL, row T0, column NT1",
+        "quote": "T0 (intercept) | 20.35 (8.51) | 19.64 (10.63)"
+      }
+    },
+    {
+      "id": "nt1_baseline_cortisol",
+      "description": "Resting blood cortisol around midday (T0, 12:00-12:25), narcolepsy type 1, before the stress test",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nt1_midday_rest"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 55
+      },
+      "value": 259.37,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 134.12,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 2, Cortisol in nmol/L, row T0, column NT1",
+        "quote": "T0 (intercept) | 259.37 (134.12) | 279.20 (166.50)"
+      }
+    },
+    {
+      "id": "nt1_baseline_hr",
+      "description": "Resting heart rate before the stress test, narcolepsy type 1 (n = 12 for heart rate). Table 2 gives T0; Figure 1 places the heart rate recording that precedes the stress test in the 11:30-12:00 waiting period.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nt1_midday_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 69.06,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.86,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, Heart rate in bpm, row T0, column NT1",
+        "quote": "T0 (intercept) | 69.06 (8.86) | 72.76 (11.34)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "ACTH, cortisol and heart rate at T1, T2 and T3 after the Trier Social Stress Test for Groups, in both groups (Table 2, Figure 3), and the rises from T0 to T1 in the total group (Results, General outcomes)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Baseline-corrected cortisol by sex and group after the stress test (Figure 5, Figures S1 and S2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "ACTH in men against women, averaged over all timepoints including those after the stress test (Results, Physiological stress)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Correlations between ACTH, cortisol, heart rate and subjective stress, pooled over all timepoints in the total group (Results, Associations between stress markers)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Correlation of baseline ACTH with duration of narcolepsy symptoms (Results, General outcomes)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_with_disease_duration"
+      }
+    }
+  ]
+}

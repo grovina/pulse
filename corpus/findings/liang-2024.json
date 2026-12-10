@@ -1,0 +1,143 @@
+{
+  "paper": "liang-2024",
+  "citation": {
+    "authors": "Liang Y, Peng X, Meng Y, et al.",
+    "title": "Effect of acute stress on working memory in pilots: Investigating the modulatory role of memory load",
+    "journal": "PLOS ONE",
+    "year": 2024,
+    "doi": "10.1371/journal.pone.0288221",
+    "pmid": "38271465",
+    "pmcid": "PMC10810460"
+  },
+  "population": {
+    "n": 42,
+    "sex": "male",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 21.0,
+      "max": 25.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Forty-two healthy male pilots aged 21-25 years, randomly assigned to a stress group (n = 21) and a control group (n = 21). The findings are from the control group."
+  },
+  "protocols": [
+    {
+      "name": "control_session",
+      "description": "Control group, seated session without acute stress. Rest for 10 min (minutes 0-10), about 5 min of questionnaires and saliva collection (10-15), 12 min C-TSST of reading and simple additions (15-27), about 5 min of collection (27-32), then 30 min of N-back tasks (32-62). Participants had not eaten for at least 2 h.",
+      "duration_min": 62,
+      "start_hour": 14.0,
+      "meals": [],
+      "prefast_hours": 2,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_hr_rest",
+      "description": "Mean heart rate of the control group over the 10 min seated Rest phase",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_session"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 10
+      },
+      "value": 76.29,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.23,
+        "n": 21
+      },
+      "location": {
+        "where": "Results, Heart rate (HR), control group, Rest phase (unit from the Fig 3(b) caption)",
+        "quote": "for the control group, no significant differences in HR were found between the Rest phase (M = 76.29, SD = 11.23)"
+      }
+    },
+    {
+      "id": "control_hr_ctsst",
+      "description": "Mean heart rate of the control group during the 12 min stress-free C-TSST (reading and simple additions)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_session"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 27
+      },
+      "value": 79.14,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.52,
+        "n": 21
+      },
+      "location": {
+        "where": "Results, Heart rate (HR), control group, C-TSST phase (unit from the Fig 3(b) caption)",
+        "quote": "the C-TSST phase (M = 79.14, SD = 10.52)"
+      }
+    },
+    {
+      "id": "control_hr_nback",
+      "description": "Mean heart rate of the control group during the 30 min seated N-back phase",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_session"
+      ],
+      "window": {
+        "start_min": 32,
+        "end_min": 62
+      },
+      "value": 74.96,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.57,
+        "n": 21
+      },
+      "location": {
+        "where": "Results, Heart rate (HR), control group, N-back phase (unit from the Fig 3(b) caption)",
+        "quote": "the N-back phase (M = 74.96, SD = 9.57)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Stress group heart rate during the TSST and the following N-back phase (Results, Heart rate; Fig 3(b))",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Stress group heart rate in the pre-stress Rest phase: a randomized group the model cannot tell apart from the control group, which is the one entered (Results, Heart rate)",
+      "missing": {
+        "kind": "population",
+        "name": "indistinguishable_randomized_groups"
+      }
+    },
+    {
+      "what": "Salivary cortisol concentrations of the control group at the end of the Rest, C-TSST and N-back phases: saliva values are not comparable with the model's blood cortisol, and the time of day is not given (Results, Salivary cortisol concentrations; Fig 3(c))",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Salivary cortisol response of the stress group to the TSST and through the N-back phase (Results, Salivary cortisol concentrations; Fig 3(c))",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    }
+  ]
+}

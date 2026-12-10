@@ -1,0 +1,1140 @@
+{
+  "paper": "thomas-2024",
+  "citation": {
+    "authors": "Thomas S, Besecker B, Choe Y, et al.",
+    "title": "Postprandial glycemic response to a high-protein diabetes-specific nutritional shake compared to isocaloric instant oatmeal in people with type 2 diabetes: a randomized, controlled, crossover trial",
+    "journal": "Frontiers in Clinical Diabetes and Healthcare",
+    "year": 2024,
+    "doi": "10.3389/fcdhc.2024.1399410",
+    "pmid": "38903056",
+    "pmcid": "PMC11188454"
+  },
+  "population": {
+    "n": 24,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 61.6,
+      "sd": 6.37,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 31.94,
+      "sd": 5.44,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "24 protocol-evaluable adults with type 2 diabetes (13 men, 11 women), HbA1c 7.67%, on oral antihyperglycemic medication, taken on the test morning. 18 of 24 Hispanic/Latino; 19 White, 4 African American, 1 Asian. Table 2 gives mean ± SEM for age (61.6 ± 1.3) and BMI (31.94 ± 1.11); SD computed here as SEM x sqrt(24). Enrolment limits were age 21-75 years, A1C >7% to 10% and BMI >18.5 to 40.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "type 2 diabetes, A1C > 7% and ≤ 10% at enrolment",
+        "location": {
+          "where": "Materials and methods",
+          "quote": "with T2DM (A1C level > 7% and ≤ 10%) managed by oral antihyperglycemic medications"
+        }
+      },
+      {
+        "name": "oral_antidiabetic_medication",
+        "what": "oral antihyperglycemic medications (no insulin, GLP-1 agonists or DPP-4 inhibitors), morning dose taken before the meal test",
+        "location": {
+          "where": "Materials and methods",
+          "quote": "Participants brought their morning dose of antihyperglycemic medications to the study site to take prior to the MTT."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "oatmeal",
+      "description": "Isocaloric instant oatmeal with water (150 kcal), eaten within 15 min from minute 0 after an 8-14 h fast. Table 1: carbohydrate 27 g and fiber 4.5 g, so available carbohydrate = 27 - 4.5 = 22.5 g (the printed carbohydrate is read as total).",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 22.5,
+          "fat_g": 3.0,
+          "protein_g": 6.0,
+          "fibre_g": 4.5,
+          "fat_g_by_type": {
+            "saturated": 0.75,
+            "monounsaturated": 0.75,
+            "polyunsaturated": 0.75
+          },
+          "form": "solid",
+          "food": "instant oatmeal prepared with water"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "dsns_hp",
+      "description": "High-protein diabetes-specific shake (Glucerna Protein Smart, 330 mL, 150 kcal), consumed within 15 min from minute 0 after an 8-14 h fast. Table 1: carbohydrate 7 g and fiber 4 g, so available carbohydrate = 7 - 4 = 3 g (the printed carbohydrate is read as total). Contains resistant maltodextrin and inulin.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 3.0,
+          "fat_g": 1.5,
+          "protein_g": 30.0,
+          "fibre_g": 4.0,
+          "fat_g_by_type": {
+            "saturated": 0.5
+          },
+          "form": "liquid",
+          "food": "high-protein diabetes-specific nutritional shake"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "oatmeal_glucose_curve",
+      "description": "Plasma glucose after instant oatmeal, read from the plot (about ±2 mg/dL reading error). The plotted baseline is about 149; the text gives an LSM of 151 ± 6.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "oatmeal"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 149,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 151,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 164,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.5,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 171,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 175,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 169,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 153,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 130,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 9,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 120,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, instant oatmeal series, values and SEM bars read from the plot; quote is the Results text on the same series' baseline",
+        "quote": "Baseline glucose concentrations were not significantly different between IOM (LSM ± SE 151 ± 6 mg/dL) and DSNS-HP (LSM ± SE 151 ± 6 mg/dL)"
+      }
+    },
+    {
+      "id": "dsns_glucose_curve",
+      "description": "Plasma glucose after the high-protein shake, read from the plot (about ±2 mg/dL reading error)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "dsns_hp"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 149,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 150,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 151,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 153,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.5,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 152,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.5,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 146,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 138,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 125,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.5,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 119,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, DSNS-HP series, values and SEM bars read from the plot; quote is the Results text on the same series' baseline",
+        "quote": "Baseline glucose concentrations were not significantly different between IOM (LSM ± SE 151 ± 6 mg/dL) and DSNS-HP (LSM ± SE 151 ± 6 mg/dL)"
+      }
+    },
+    {
+      "id": "oatmeal_insulin_curve",
+      "description": "Serum insulin after instant oatmeal, read from the plot (about ±2 mU/L reading error)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "oatmeal"
+      ],
+      "unit": "mU/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 30.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 12,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 35,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 13,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 41.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 12,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 40,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 42,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 40,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 33,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 24,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 19,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3A, instant oatmeal series, values and SEM bars read from the plot; quote is the Results text on these curves",
+        "quote": "insulin and adjusted insulin concentrations were significantly higher at time points 15–60 min and 15–45 min, respectively, for DSNS-HP compared to IOM"
+      }
+    },
+    {
+      "id": "dsns_insulin_curve",
+      "description": "Serum insulin after the high-protein shake, read from the plot (about ±2 mU/L reading error)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "dsns_hp"
+      ],
+      "unit": "mU/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 25.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 40.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 53,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 9,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 54,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 50,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 40.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 9,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 32.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 24,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 20.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3A, DSNS-HP series, values and SEM bars read from the plot; quote is the Results text on these curves",
+        "quote": "insulin and adjusted insulin concentrations were significantly higher at time points 15–60 min and 15–45 min, respectively, for DSNS-HP compared to IOM"
+      }
+    },
+    {
+      "id": "oatmeal_glucose_pauc",
+      "description": "Mean positive incremental glucose area 0-240 min after oatmeal, read from the bar chart (about ±100). The text prints only the median.",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "oatmeal"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180,
+        240
+      ],
+      "below_baseline": "ignored",
+      "value": 2780,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 680,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 2C, instant oatmeal bar and error bar, read from the plot",
+        "quote": "pAUC0–240 min was calculated by adding up only the portions of the AUC above the value at time zero."
+      }
+    },
+    {
+      "id": "dsns_glucose_pauc",
+      "description": "Mean positive incremental glucose area 0-240 min after the shake, read from the bar chart (about ±100). The text prints only the median.",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "dsns_hp"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180,
+        240
+      ],
+      "below_baseline": "ignored",
+      "value": 1370,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 490,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 2C, DSNS-HP bar and error bar, read from the plot",
+        "quote": "pAUC0–240 min was calculated by adding up only the portions of the AUC above the value at time zero."
+      }
+    },
+    {
+      "id": "oatmeal_insulin_pauc",
+      "description": "Mean positive incremental insulin area 0-240 min after oatmeal, read from the bar chart (about ±100)",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "oatmeal"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180,
+        240
+      ],
+      "below_baseline": "ignored",
+      "value": 1740,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 400,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 3C, instant oatmeal bar and error bar, read from the plot",
+        "quote": "pAUC0–240 min was calculated by adding up only the portions of the AUC above the value at time zero."
+      }
+    },
+    {
+      "id": "dsns_insulin_pauc",
+      "description": "Mean positive incremental insulin area 0-240 min after the shake, read from the bar chart (about ±100)",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "dsns_hp"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180,
+        240
+      ],
+      "below_baseline": "ignored",
+      "value": 2690,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 480,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 3C, DSNS-HP bar and error bar, read from the plot",
+        "quote": "pAUC0–240 min was calculated by adding up only the portions of the AUC above the value at time zero."
+      }
+    },
+    {
+      "id": "glp1_pauc_ratio",
+      "description": "Positive incremental total GLP-1 area, shake over oatmeal: 1012/323 = 3.13 (the printed 213% increase). SE propagated from the two LSM SEs, taken as independent, which overstates the error of a paired design.",
+      "marker": "glp1",
+      "statistic": "ratio_increments",
+      "protocols": [
+        "oatmeal",
+        "dsns_hp"
+      ],
+      "window": {
+        "start_min": 1,
+        "end_min": 241
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 3.13,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.23,
+        "n": 24
+      },
+      "location": {
+        "where": "Results, Postprandial GLP-1 response",
+        "quote": "Positive AUC0–240 min for postprandial GLP-1 response increased by 213% for DSNS-HP (LSM ± SE 1012 ± 121) compared to IOM (LSM ± SE 323 ± 121)"
+      }
+    },
+    {
+      "id": "oatmeal_glp1_ratio_15",
+      "description": "Total GLP-1 at 15 min over baseline after oatmeal: 9.3/8.2 pmol/L read from the plot. SE propagated treating the two as independent (overstates paired error).",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "oatmeal"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 16
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.13,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.14,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, instant oatmeal, 15 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "oatmeal_glp1_ratio_30",
+      "description": "Total GLP-1 at 30 min over baseline after oatmeal: 11.4/8.2 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "oatmeal"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.39,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.16,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, instant oatmeal, 30 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "oatmeal_glp1_ratio_45",
+      "description": "Total GLP-1 at 45 min over baseline after oatmeal: 10.3/8.2 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "oatmeal"
+      ],
+      "window": {
+        "start_min": 45,
+        "end_min": 46
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.26,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.14,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, instant oatmeal, 45 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "oatmeal_glp1_ratio_60",
+      "description": "Total GLP-1 at 60 min over baseline after oatmeal: 10.5/8.2 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "oatmeal"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.28,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.16,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, instant oatmeal, 60 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "oatmeal_glp1_ratio_90",
+      "description": "Total GLP-1 at 90 min over baseline after oatmeal: 9.2/8.2 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "oatmeal"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.12,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.13,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, instant oatmeal, 90 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "oatmeal_glp1_ratio_120",
+      "description": "Total GLP-1 at 120 min over baseline after oatmeal: 7.9/8.2 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "oatmeal"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.96,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.12,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, instant oatmeal, 120 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "oatmeal_glp1_ratio_180",
+      "description": "Total GLP-1 at 180 min over baseline after oatmeal: 7.5/8.2 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "oatmeal"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 181
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.91,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, instant oatmeal, 180 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "oatmeal_glp1_ratio_240",
+      "description": "Total GLP-1 at 240 min over baseline after oatmeal: 7.6/8.2 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "oatmeal"
+      ],
+      "window": {
+        "start_min": 240,
+        "end_min": 241
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.93,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.11,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, instant oatmeal, 240 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "dsns_glp1_ratio_15",
+      "description": "Total GLP-1 at 15 min over baseline after the shake: 14.0/8.7 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "dsns_hp"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 16
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.61,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.24,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, DSNS-HP, 15 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "dsns_glp1_ratio_30",
+      "description": "Total GLP-1 at 30 min over baseline after the shake: 15.6/8.7 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "dsns_hp"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.79,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.22,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, DSNS-HP, 30 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "dsns_glp1_ratio_45",
+      "description": "Total GLP-1 at 45 min over baseline after the shake: 14.6/8.7 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "dsns_hp"
+      ],
+      "window": {
+        "start_min": 45,
+        "end_min": 46
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.68,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.22,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, DSNS-HP, 45 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "dsns_glp1_ratio_60",
+      "description": "Total GLP-1 at 60 min over baseline after the shake: 14.0/8.7 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "dsns_hp"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.61,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, DSNS-HP, 60 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "dsns_glp1_ratio_90",
+      "description": "Total GLP-1 at 90 min over baseline after the shake: 13.4/8.7 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "dsns_hp"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.54,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, DSNS-HP, 90 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "dsns_glp1_ratio_120",
+      "description": "Total GLP-1 at 120 min over baseline after the shake: 12.8/8.7 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "dsns_hp"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.47,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.18,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, DSNS-HP, 120 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "dsns_glp1_ratio_180",
+      "description": "Total GLP-1 at 180 min over baseline after the shake: 11.3/8.7 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "dsns_hp"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 181
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.3,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.18,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, DSNS-HP, 180 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    },
+    {
+      "id": "dsns_glp1_ratio_240",
+      "description": "Total GLP-1 at 240 min over baseline after the shake: 12.2/8.7 pmol/L read from the plot. SE propagated treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "dsns_hp"
+      ],
+      "window": {
+        "start_min": 240,
+        "end_min": 241
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.4,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.21,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 4A, DSNS-HP, 240 and 0 min, read from the plot; quote is the Results text on this figure",
+        "quote": "GLP-1 and adjusted GLP-1 concentrations were significantly higher at all time points (15–240 min) after consuming DSNS-HP."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Median (IQR) glucose pAUC 0-240 min and median peak time of glucose for both meals (Results); the plotted mean areas are entered instead",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Median (IQR) peak and adjusted peak insulin, and early insulin pAUC 0-30 min, for both meals (Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Median (IQR) adjusted peak GLP-1 for both meals (Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Adjusted peak glucose (each person's peak minus time zero), LSM ± SE for both meals (Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "peak_change_from_baseline"
+      }
+    },
+    {
+      "what": "Absolute total GLP-1 levels and per-arm GLP-1 pAUC (Figure 4, Results); entered only as ratios",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    }
+  ]
+}

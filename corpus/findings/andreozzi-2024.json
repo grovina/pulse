@@ -1,0 +1,758 @@
+{
+  "paper": "andreozzi-2024",
+  "citation": {
+    "authors": "Andreozzi F, Mancuso E, Rubino M, et al.",
+    "title": "Glucagon kinetics assessed by mathematical modelling during oral glucose administration in people spanning from normal glucose tolerance to type 2 diabetes",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2024,
+    "doi": "10.3389/fendo.2024.1376530",
+    "pmid": "38681771",
+    "pmcid": "PMC11045965"
+  },
+  "population": {
+    "n": 50,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "50 adults from the CATAMERI study, each with at least one cardiometabolic risk factor, kept only if glucagon and insulin were significantly related during the OGTT. 28 had normal glucose tolerance (NGT; 7 male, 21 female). 22 had impaired glucose regulation or type 2 diabetes (IGR_T2D; 12 male, 10 female; 6 with type 2 diabetes). 13 of the 50 took antihypertensive, lipid-lowering or glucose-lowering (metformin) drugs; the split by group is not printed. Age and BMI are given by group only and are entered on each arm, with SD computed as SE x sqrt(n) from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_ngt",
+      "description": "75 g OGTT after a 12 h fast, sampled every 30 min for 5 h, normal glucose tolerance group (n=28). Age and BMI SD computed from the SE in Table 1.",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 35.9,
+          "sd": 11.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.0,
+          "sd": 11.1,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "ogtt_igr_t2d",
+      "description": "75 g OGTT after a 12 h fast, sampled every 30 min for 5 h, impaired glucose regulation and type 2 diabetes pooled (n=22). Age and BMI SD computed from the SE in Table 1.",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 42.2,
+          "sd": 10.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 37.5,
+          "sd": 8.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "impaired_glucose_regulation",
+            "what": "impaired glucose regulation (prediabetes) and type 2 diabetes pooled",
+            "location": {
+              "where": "Table 1 title",
+              "quote": "IGR_T2D: impaired glucose regulation (prediabetes) and type 2 diabetes pooled"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "rest_ngt",
+      "description": "Resting fasted morning for the blood pressure in the participant characteristics, normal glucose tolerance group. The paper does not say when it was measured.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 35.9,
+          "sd": 11.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.0,
+          "sd": 11.1,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "rest_igr_t2d",
+      "description": "Resting fasted morning for the blood pressure in the participant characteristics, impaired glucose regulation and type 2 diabetes pooled. The paper does not say when it was measured.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 42.2,
+          "sd": 10.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 37.5,
+          "sd": 8.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "impaired_glucose_regulation",
+            "what": "impaired glucose regulation (prediabetes) and type 2 diabetes pooled",
+            "location": {
+              "where": "Table 1 title",
+              "quote": "IGR_T2D: impaired glucose regulation (prediabetes) and type 2 diabetes pooled"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve_ngt",
+      "description": "Plasma glucose over the 5 h OGTT, NGT, mean and SE. Points at 0 and 120 min are the printed Table 1 values; the others are read from the solid line of Figure 1A (about +/-0.15 mmol/L).",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ngt"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.86,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.09,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 7.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 7.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 6.75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.22,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.87,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.19,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 5.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.22,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 5.05,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.22,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 4.15,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 3.75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 270,
+          "value": 3.95,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 4.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 28
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A, solid line (read from the plot); 0 and 120 min from Table 1, fasting and 2-hr glucose, NGT column",
+        "quote": "Fasting glucose (mmol/L) | 4.86 ± 0.09"
+      }
+    },
+    {
+      "id": "ogtt_glucose_curve_igr_t2d",
+      "description": "Plasma glucose over the 5 h OGTT, IGR_T2D, mean and SE. Points at 0 and 120 min are the printed Table 1 values; the others are read from the dashed line of Figure 1A (about +/-0.15 mmol/L).",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_igr_t2d"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.73,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.21,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 9.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.38,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 11.05,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 10.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.57,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 9.61,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.61,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 7.95,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.57,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.52,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 5.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 4.35,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 270,
+          "value": 4.15,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 4.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 22
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A, dashed line (read from the plot); 0 and 120 min from Table 1, fasting and 2-hr glucose, IGR_T2D column",
+        "quote": "Fasting glucose (mmol/L) | 4.86 ± 0.09 | 5.73 ± 0.21 *"
+      }
+    },
+    {
+      "id": "ogtt_insulin_curve_ngt",
+      "description": "Plasma insulin over the 5 h OGTT, NGT, mean and SE. The 0 min point is the printed Table 1 value; the others are read from the solid line of Figure 1B (about +/-20 pmol/L). The average of these points is below Table 1's mean insulin, whose method of calculation is not stated.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ngt"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 118.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 17.1,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 670,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 80,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 880,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 95,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 835,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 120,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 680,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 100,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 625,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 95,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 390,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 95,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 175,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 35,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 130,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 30,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 270,
+          "value": 80,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 20,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 70,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 20,
+            "n": 28
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B, solid line (read from the plot); 0 min from Table 1, fasting insulin, NGT column",
+        "quote": "Fasting insulin (pmol/L) | 118.5 ± 17.1"
+      }
+    },
+    {
+      "id": "ogtt_insulin_curve_igr_t2d",
+      "description": "Plasma insulin over the 5 h OGTT, IGR_T2D, mean and SE. The 0 min point is the printed Table 1 value; the others are read from the dashed line of Figure 1B (about +/-20 pmol/L). The average of these points is below Table 1's mean insulin, whose method of calculation is not stated.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_igr_t2d"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 155.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 32.3,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 690,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 85,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 875,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 155,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 1005,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 110,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 1005,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 115,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 730,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 110,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 450,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 100,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 325,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 55,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 215,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 30,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 270,
+          "value": 140,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 35,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 100,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 20,
+            "n": 22
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B, dashed line (read from the plot); 0 min from Table 1, fasting insulin, IGR_T2D column",
+        "quote": "Fasting insulin (pmol/L) | 118.5 ± 17.1 | 155.5 ± 32.3 *"
+      }
+    },
+    {
+      "id": "resting_sbp_ngt",
+      "description": "Systolic blood pressure, NGT group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 118.7,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.9,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure', NGT column",
+        "quote": "Systolic blood pressure (mmHg) | 118.7 ± 2.9"
+      }
+    },
+    {
+      "id": "resting_dbp_ngt",
+      "description": "Diastolic blood pressure, NGT group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure', NGT column",
+        "quote": "Diastolic blood pressure (mmHg) | 75.9 ± 2.0"
+      }
+    },
+    {
+      "id": "resting_sbp_igr_t2d",
+      "description": "Systolic blood pressure, IGR_T2D group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_igr_t2d"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 129.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure', IGR_T2D column",
+        "quote": "Systolic blood pressure (mmHg) | 118.7 ± 2.9 | 129.1 ± 3.0 *"
+      }
+    },
+    {
+      "id": "resting_dbp_igr_t2d",
+      "description": "Diastolic blood pressure, IGR_T2D group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_igr_t2d"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 82.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.2,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure', IGR_T2D column",
+        "quote": "Diastolic blood pressure (mmHg) | 75.9 ± 2.0 | 82.6 ± 2.2 *"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucagon time course (Figure 1C) and fasting and mean glucagon (Table 1) in both groups: participants were kept only if glucagon and insulin were significantly related",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "HbA1c by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Triglycerides by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "HDL and LDL cholesterol by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}

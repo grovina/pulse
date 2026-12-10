@@ -1,0 +1,485 @@
+{
+  "paper": "leppnen-2023",
+  "citation": {
+    "authors": "Leppänen J, Nuotio P, Randell K et al.",
+    "title": "High estradiol levels during a long agonist IVF protocol are associated with decreased food intake, higher leptin concentrations, and lower levels of high-sensitivity C-reactive protein",
+    "journal": "Archives of Gynecology and Obstetrics",
+    "year": 2023,
+    "doi": "10.1007/s00404-023-06950-9",
+    "pmid": "36797524",
+    "pmcid": "PMC10348986"
+  },
+  "population": {
+    "n": 54,
+    "sex": "female",
+    "age_years": {
+      "mean": 33.0,
+      "sd": 4.0,
+      "min": 24.0,
+      "max": 40.0
+    },
+    "bmi": {
+      "mean": 25.3,
+      "sd": 5.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "54 infertile women attending a long agonist IVF protocol at Kuopio University Hospital, each seen at three visits. Age is mean ± SD with the observed range (Methods, Participants). BMI is the Visit 1 mean ± SD from Table 1. Individual markers have smaller n (Table 1 footnotes: leptin 44, insulin 48, glucose 53).",
+    "traits": [
+      {
+        "name": "infertility",
+        "what": "infertile women attending IVF treatment",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "We studied 54 infertile women, ranging in age from 24 to 40 years"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "visit1_fasting",
+      "description": "Visit 1: 12 h overnight fasting sample on days 2 to 5 of the period, before any hormonal treatment",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "visit2_fasting",
+      "description": "Visit 2: 12 h overnight fasting sample during GnRH agonist downregulation (nafarelin 800 mcg/day), low estradiol, before FSH is started",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "infertility",
+            "what": "infertile women attending IVF treatment",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "We studied 54 infertile women, ranging in age from 24 to 40 years"
+            }
+          },
+          {
+            "name": "gnrh_agonist_treatment",
+            "what": "GnRH analog, nafarelin acetate 800 mcg/day",
+            "location": {
+              "where": "Methods, Study protocol and meal",
+              "quote": "agonist medication (GnRH-analog, nafarelin acetate 800 mcg/day) was initiated approximately one week before the next period"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "visit3_fasting",
+      "description": "Visit 3: 12 h overnight fasting sample after nine days of daily FSH (125 to 300 IU) in the long agonist protocol, high estradiol",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "infertility",
+            "what": "infertile women attending IVF treatment",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "We studied 54 infertile women, ranging in age from 24 to 40 years"
+            }
+          },
+          {
+            "name": "gnrh_agonist_treatment",
+            "what": "GnRH analog, nafarelin acetate 800 mcg/day",
+            "location": {
+              "where": "Methods, Study protocol and meal",
+              "quote": "agonist medication (GnRH-analog, nafarelin acetate 800 mcg/day) was initiated approximately one week before the next period"
+            }
+          },
+          {
+            "name": "fsh_ovarian_stimulation",
+            "what": "controlled ovarian stimulation with FSH 125 to 300 IU daily for nine days",
+            "location": {
+              "where": "Methods, Study protocol and meal",
+              "quote": "In Visit 3, subjects met the doctor for the third time after administering FSH daily for nine days."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "visit1_leptin",
+      "description": "Fasting plasma leptin at Visit 1 (untreated, early cycle)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "visit1_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 17887.3,
+      "unit": "pg/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13661.2,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 1, row 'Leptin (pg/ml)', column Visit 1",
+        "quote": "Leptin (pg/ml)a | 17,887.3 | 16113.4 | 21356 | < 0.001 | ± 13661.2# | ± 14397.3§ | ± 16038.2"
+      }
+    },
+    {
+      "id": "visit2_leptin",
+      "description": "Fasting plasma leptin at Visit 2 (GnRH agonist downregulation)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "visit2_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 16113.4,
+      "unit": "pg/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14397.3,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 1, row 'Leptin (pg/ml)', column Visit 2",
+        "quote": "Leptin (pg/ml)a | 17,887.3 | 16113.4 | 21356 | < 0.001 | ± 13661.2# | ± 14397.3§ | ± 16038.2"
+      }
+    },
+    {
+      "id": "visit3_leptin",
+      "description": "Fasting plasma leptin at Visit 3 (end of FSH stimulation)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "visit3_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 21356,
+      "unit": "pg/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16038.2,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 1, row 'Leptin (pg/ml)', column Visit 3",
+        "quote": "Leptin (pg/ml)a | 17,887.3 | 16113.4 | 21356 | < 0.001 | ± 13661.2# | ± 14397.3§ | ± 16038.2"
+      }
+    },
+    {
+      "id": "visit1_glucose",
+      "description": "Fasting glucose at Visit 1",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "visit1_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 53
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/l)', column Visit 1",
+        "quote": "Glucose (mmol/l)c | 5.3 ± 0.4# | 5.3 ± 0.4 | 5.1 ± 0.4¤ | 0.002"
+      }
+    },
+    {
+      "id": "visit2_glucose",
+      "description": "Fasting glucose at Visit 2",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "visit2_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 53
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/l)', column Visit 2",
+        "quote": "Glucose (mmol/l)c | 5.3 ± 0.4# | 5.3 ± 0.4 | 5.1 ± 0.4¤ | 0.002"
+      }
+    },
+    {
+      "id": "visit3_glucose",
+      "description": "Fasting glucose at Visit 3",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "visit3_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 53
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/l)', column Visit 3",
+        "quote": "Glucose (mmol/l)c | 5.3 ± 0.4# | 5.3 ± 0.4 | 5.1 ± 0.4¤ | 0.002"
+      }
+    },
+    {
+      "id": "visit1_insulin",
+      "description": "Fasting insulin at Visit 1",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "visit1_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.9,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.0,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (mU/l)', column Visit 1",
+        "quote": "Insulin (mU/l)b | 6.9 ± 3 | 7 ± 4.7 | 8.2 ± 7.3 | NS"
+      }
+    },
+    {
+      "id": "visit2_insulin",
+      "description": "Fasting insulin at Visit 2",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "visit2_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.0,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.7,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (mU/l)', column Visit 2",
+        "quote": "Insulin (mU/l)b | 6.9 ± 3 | 7 ± 4.7 | 8.2 ± 7.3 | NS"
+      }
+    },
+    {
+      "id": "visit3_insulin",
+      "description": "Fasting insulin at Visit 3",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "visit3_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.2,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.3,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (mU/l)', column Visit 3",
+        "quote": "Insulin (mU/l)b | 6.9 ± 3 | 7 ± 4.7 | 8.2 ± 7.3 | NS"
+      }
+    },
+    {
+      "id": "visit1_leptin_spread",
+      "description": "Between-person SD of fasting leptin at Visit 1",
+      "marker": "leptin",
+      "statistic": "spread",
+      "protocols": [
+        "visit1_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13661.2,
+      "unit": "pg/ml",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 44
+      },
+      "location": {
+        "where": "Table 1, row 'Leptin (pg/ml)', SD under Visit 1",
+        "quote": "Leptin (pg/ml)a | 17,887.3 | 16113.4 | 21356 | < 0.001 | ± 13661.2# | ± 14397.3§ | ± 16038.2"
+      }
+    },
+    {
+      "id": "visit1_insulin_spread",
+      "description": "Between-person SD of fasting insulin at Visit 1",
+      "marker": "insulin",
+      "statistic": "spread",
+      "protocols": [
+        "visit1_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 3.0,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 48
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (mU/l)', SD in column Visit 1",
+        "quote": "Insulin (mU/l)b | 6.9 ± 3 | 7 ± 4.7 | 8.2 ± 7.3 | NS"
+      }
+    },
+    {
+      "id": "visit1_glucose_spread",
+      "description": "Between-person SD of fasting glucose at Visit 1 (printed to one decimal)",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "visit1_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.4,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 53
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/l)', SD in column Visit 1",
+        "quote": "Glucose (mmol/l)c | 5.3 ± 0.4# | 5.3 ± 0.4 | 5.1 ± 0.4¤ | 0.002"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Postprandial leptin, GLP-1 and hs-CRP at 0, 30, 60, 120 and 240 min at three visits (Fig. 2): the breakfast is given only as food weights and 266 kcal, with no grams of carbohydrate, fat or protein",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Fasting total GLP-1 level at the three visits (Table 1, Fig. 1b), with no change from a baseline within the arm",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Fasting hs-CRP at the three visits (Table 1, Fig. 1c)",
+      "missing": {
+        "kind": "marker",
+        "name": "hs_crp"
+      }
+    },
+    {
+      "what": "Serum estradiol at the three visits, mean and range (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "estradiol"
+      }
+    },
+    {
+      "what": "HbA1c at the three visits (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Total, LDL and HDL cholesterol and total/HDL ratio at the three visits (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Fasting triglycerides at the three visits (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "Energy and macronutrient intake from 3-day food records at the three visits (Table 2, Fig. 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "energy_intake"
+      }
+    },
+    {
+      "what": "Body weight at the three visits (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_weight"
+      }
+    },
+    {
+      "what": "Spearman correlations of leptin and hs-CRP with insulin, lipids, weight and each other, and of GLP-1 with HbA1c (Table 3, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "spearman_correlation"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "paper": "naaman-2023",
+  "citation": {
+    "authors": "Naaman S, Sintetas S, Van Cauter E, Hanlon EC",
+    "title": "OR34-05 Second Phase Insulin Secretion Varies By Time Of Day And Body Mass Index",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2023,
+    "doi": "10.1210/jendso/bvad114.1044",
+    "pmcid": "PMC10555659"
+  },
+  "reported": [
+    {
+      "what": "First-phase (0-1.5 h) relative insulin secretion rate after breakfast, lunch and dinner, described as similar across meals irrespective of BMI; no values or spread are printed",
+      "location": {
+        "where": "Abstract",
+        "quote": "Irrespective of BMI, 1st phase relative ISR was similar across breakfast, lunch and dinner."
+      }
+    },
+    {
+      "what": "Second-phase (1.5-3.5 h) relative insulin secretion rate by time of day, highest at the midday meal in all BMI groups; only a p value is printed",
+      "location": {
+        "where": "Abstract",
+        "quote": "Second phase relative ISR, however, revealed significant time of day effects; with midday eliciting the highest relative ISR for all groups (p = 0.0002)."
+      }
+    },
+    {
+      "what": "Second-phase relative insulin secretion rate time-by-group interaction, lowest after dinner in the group with obesity; no values or spread are printed",
+      "location": {
+        "where": "Abstract",
+        "quote": "Specifically, 2nd phase relative ISR was lowest following dinner in those with obesity."
+      }
+    },
+    {
+      "what": "24 h blood sampling over three identical meals at 0900, 1400 and 1900 in lean, overweight and obese adults; the meals are given only as macronutrient percentages and a share of an unprinted daily energy intake, and no glucose, insulin or C-peptide concentrations are reported",
+      "location": {
+        "where": "Abstract",
+        "quote": "participants ate isocaloric identical high carbohydrate meals (20% fat, 68% carbohydrate, 12% protein) at 0900, 1400, and 1900; each meal was 33% of total caloric intake."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "This conference abstract prints only the groups' age and BMI and the direction and p values of relative insulin secretion effects, with no measured outcome value or spread that could be entered; the model also has no insulin secretion rate series, and the meals' energy and grams are not given."
+}

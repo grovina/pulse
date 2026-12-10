@@ -1,0 +1,211 @@
+{
+  "paper": "sundberg-2023",
+  "citation": {
+    "authors": "Sundberg N, Millis RM",
+    "title": "A Study of Diurnal Cortisol Adaptations in Sleep-Deprived Firefighters During a 72-Hour Work Shift: A Case Series",
+    "journal": "Cureus",
+    "year": 2023,
+    "doi": "10.7759/cureus.37504",
+    "pmid": "37064725",
+    "pmcid": "PMC10101191"
+  },
+  "population": {
+    "n": 5,
+    "sex": "male",
+    "age_years": {
+      "mean": 29.6,
+      "sd": 6.8,
+      "min": 23.0,
+      "max": 40.0
+    },
+    "bmi": {
+      "mean": 36.12,
+      "sd": 9.04,
+      "min": 23.0,
+      "max": 45.0
+    },
+    "status": "unselected",
+    "description": "Five male firefighters from one engine company working the same 72-hour shift: one normal weight and normotensive, three obese and hypertensive, one morbidly obese and normotensive. Age and BMI are mean (SD) from Table 1. The minimum and maximum are the observed subject values in the figure captions.",
+    "traits": [
+      {
+        "name": "hypertension",
+        "what": "three of the five men described as obese hypertensive (no prior diagnosis or treatment)",
+        "location": {
+          "where": "Abstract",
+          "quote": "five participants (one normal weight normotensive, three obese hypertensive, and one morbidly obese normotensive male)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_morning",
+      "description": "Baseline and resting measurements, entered as a short fasted morning arm. The paper does not say when the tabulated values were taken or whether the men had eaten.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_glucose",
+      "description": "Baseline capillary blood glucose (Cholestec LDX), labelled plasma glucose in Table 2",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.47,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 2, row 'Plasma glucose (mg/dL)', column Mean ± SD",
+        "quote": "Plasma glucose (mg/dL) | 89.6 ± 14.47 (74-113)"
+      }
+    },
+    {
+      "id": "resting_heart_rate",
+      "description": "Resting heart rate of the group. Table 1 prints no unit on this row; the figure captions print each subject's pulse per minute (for example 'pulse 81/min').",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 79.0,
+      "unit": "/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 1, row 'Resting heart rate', column Mean ± SD",
+        "quote": "Resting heart rate | 79 ± 8"
+      }
+    },
+    {
+      "id": "resting_sbp",
+      "description": "Resting systolic blood pressure of the group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 129.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 1, row 'Resting systolic blood pressure (mmHg)', column Mean ± SD",
+        "quote": "Resting systolic blood pressure (mmHg) | 129 ± 6"
+      }
+    },
+    {
+      "id": "resting_dbp",
+      "description": "Resting diastolic blood pressure of the group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 81.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.0,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 1, row 'Resting diastolic blood pressure (mmHg)', column Mean ± SD",
+        "quote": "Resting diastolic blood pressure (mmHg) | 81 ± 14"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol at 08:00 and 20:00 over days 1 to 4: group means with minimum and maximum (Figure 6), each subject's values and trend R2 (Figures 1-5), and the baseline mean (Table 2). Salivary free cortisol is not the model's plasma total cortisol.",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    },
+    {
+      "what": "Salivary testosterone, baseline (Table 2) and diurnal comparison (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "Capillary triglyceride, baseline (Table 2) and diurnal comparison (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "HDL, LDL and total cholesterol (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "HbA1c (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Body fat percent by impedance and skinfolds, and waist-to-hip ratio (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    },
+    {
+      "what": "Morning against evening glucose and systolic blood pressure over the shift: only the direction and P values are printed (Results)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Correlation of salivary cortisol with perceived stress on day 3 (Figure 7), pooled over repeated measurements",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    }
+  ]
+}

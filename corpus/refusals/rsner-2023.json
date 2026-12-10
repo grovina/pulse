@@ -1,0 +1,54 @@
+{
+  "paper": "rsner-2023",
+  "citation": {
+    "authors": "Rösner C, Tüscher O, Petrowski K",
+    "title": "Resilience as a predictor of habituation",
+    "journal": "European Archives of Psychiatry and Clinical Neuroscience",
+    "year": 2023,
+    "doi": "10.1007/s00406-023-01658-y",
+    "pmid": "37526676",
+    "pmcid": "PMC11422439"
+  },
+  "reported": [
+    {
+      "what": "Resting salivary cortisol before the Trier Social Stress Test (samples at -15 and -1 min, afternoon), on each of four test days in 56 healthy young men. Plotted as mean with SE in nmol/L and readable from the axis (Figure 2, points T = 0 and 1).",
+      "location": {
+        "where": "Materials and methods, Procedure (stress test); values plotted in Figure 2",
+        "quote": "30 min after arrival, the first salivary cortisol sample was taken (-15 min) followed by the baseline sample (-1 min) directly before the TSST and one sample during the TSST (0 min)."
+      }
+    },
+    {
+      "what": "Salivary cortisol time course (9 samples, mean with SE) through four repeated Trier Social Stress Tests, showing the stress response and its habituation (Figure 2). This needs both a salivary cortisol series and a psychosocial stress input.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Salivary cortisol responses to four TSST exposures. t2 was 1 week, t3 7 weeks, and t4 8 weeks after t1"
+      }
+    },
+    {
+      "what": "Paired t tests of the rise from the first sample to the cortisol peak on each test day (t statistics and p values only).",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "A significant difference between the first cortisol measurement and the cortisol peak was found for all four measurement days: TSST day one t(55) = − 12.18, p < 0.001"
+      }
+    },
+    {
+      "what": "Mixed-model coefficients for the interaction of resilience score and test day on AUCg, AUCi, peak, slope from baseline to peak and recovery of salivary cortisol (Table 2), computed on log-transformed values. These are statistics of the authors' model, split by a psychological score the model has no input for.",
+      "location": {
+        "where": "Table 2, row 'AUCg, BRS * 4–1'",
+        "quote": "BRS * 4–1 | − 15.05 | 160.7 | − 1.973 | 0.048"
+      }
+    },
+    {
+      "what": "AUCg across the four test days in high- against low-resilience participants (Figures 3 and 4).",
+      "location": {
+        "where": "Results, paragraph on AUCg (describing Figure 4)",
+        "quote": "Still, the value continuously decreases in the course, so the value at t4 is even lower."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "salivary_cortisol"
+  },
+  "detail": "All of the paper's physiological measurements are salivary cortisol, which the model has no series for (its `cortisol` is blood cortisol, on a very different scale), and the stress responses would also need a psychosocial stress input (the Trier Social Stress Test) that the protocol cannot express."
+}

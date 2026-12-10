@@ -1,0 +1,524 @@
+{
+  "paper": "mekonen-2023",
+  "citation": {
+    "authors": "Mekonen W, Schwaberger G, Lamprecht M, et al.",
+    "title": "Whole Body Substrate Metabolism during Different Exercise Intensities with Special Emphasis on Blood Protein Changes in Trained Subjects—A Pilot Study",
+    "journal": "Journal of Functional Morphology and Kinesiology",
+    "year": 2023,
+    "doi": "10.3390/jfmk8030102",
+    "pmid": "37489315",
+    "pmcid": "PMC10366854"
+  },
+  "population": {
+    "n": 6,
+    "sex": "male",
+    "age_years": {
+      "mean": 29.0,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.0,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 63.9,
+      "sd": 1.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Six endurance-trained men. Methods, Subjects prints age, height, weight 76 ± 4 kg, BMI 23 ± 0 and 'VO2max 63.9 ± 1 mL/kg/min' for 'Nine endurance-trained male subjects', then says three were not included and six fulfilled the criterion. The printed statistics are used for the six. The BMI SD is printed as 0 (rounded) and is not entered. The paper does not describe the subjects as healthy or report health screening."
+  },
+  "protocols": [
+    {
+      "name": "ce75",
+      "description": "About 10 min rest, then cycling at 75% VO2max (250 W) for 30 min and 1 h recovery. Activity = (0.75 x 63.9 mL/kg/min - 3.7) / 31.7 = 1.395, above 1.0, so the model is extrapolating. Pre-test food intake is not reported.",
+      "duration_min": 101,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 10,
+            "to_min": 41,
+            "level": 1.395
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ]
+    },
+    {
+      "name": "ce50",
+      "description": "About 10 min rest, then cycling at 50% VO2max (150 W) for 90 min and 1 h recovery. Activity = (0.50 x 63.9 mL/kg/min - 3.7) / 31.7 = 0.891. Pre-test food intake is not reported.",
+      "duration_min": 161,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "activity": {
+        "segments": [
+          {
+            "from_min": 10,
+            "to_min": 101,
+            "level": 0.891
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "init",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ce75_hr_rest",
+      "description": "Resting heart rate before the 30 min bout at 75% VO2max",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ce75"
+      ],
+      "window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 69.3,
+      "unit": "b/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.4,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, row 'HR (b/min)', Submaximal, Rest (0)",
+        "quote": "HR (b/min) | 71.2 ± 4.5 | 190.7 ± 4.1 * | 69.3 ± 5.4 | 182.3 ± 3.5 * | 68.2 ± 5.3 | 132.5 ± 5.3 *"
+      }
+    },
+    {
+      "id": "ce75_hr_end",
+      "description": "Heart rate at the end of 30 min cycling at 75% VO2max",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ce75"
+      ],
+      "window": {
+        "start_min": 40,
+        "end_min": 41
+      },
+      "value": 182.3,
+      "unit": "b/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.5,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, row 'HR (b/min)', Submaximal, 30 min",
+        "quote": "HR (b/min) | 71.2 ± 4.5 | 190.7 ± 4.1 * | 69.3 ± 5.4 | 182.3 ± 3.5 * | 68.2 ± 5.3 | 132.5 ± 5.3 *"
+      }
+    },
+    {
+      "id": "ce50_hr_rest",
+      "description": "Resting heart rate before the 90 min bout at 50% VO2max",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ce50"
+      ],
+      "window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 68.2,
+      "unit": "b/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.3,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, row 'HR (b/min)', Moderate, Rest (0)",
+        "quote": "HR (b/min) | 71.2 ± 4.5 | 190.7 ± 4.1 * | 69.3 ± 5.4 | 182.3 ± 3.5 * | 68.2 ± 5.3 | 132.5 ± 5.3 *"
+      }
+    },
+    {
+      "id": "ce50_hr_end",
+      "description": "Heart rate at the end of 90 min cycling at 50% VO2max",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ce50"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 101
+      },
+      "value": 132.5,
+      "unit": "b/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.3,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, row 'HR (b/min)', Moderate, 90 min",
+        "quote": "HR (b/min) | 71.2 ± 4.5 | 190.7 ± 4.1 * | 69.3 ± 5.4 | 182.3 ± 3.5 * | 68.2 ± 5.3 | 132.5 ± 5.3 *"
+      }
+    },
+    {
+      "id": "ce75_lactate_end",
+      "description": "Capillary blood lactate at the end of 30 min cycling at 75% VO2max",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ce75"
+      ],
+      "window": {
+        "start_min": 40,
+        "end_min": 41
+      },
+      "value": 6.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.3,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, row 'Lactate (mmol/L)', Submaximal, 30 min",
+        "quote": "Lactate (mmol/L) | 1.0 ± 0.2 | 10.3 ± 1.1 * | 0.8 ± 0.1 | 6.8 ± 1.3 * | 0.8 ± 0.1 | 0.8 ± 0.20"
+      }
+    },
+    {
+      "id": "ce50_lactate_end",
+      "description": "Capillary blood lactate at the end of 90 min cycling at 50% VO2max",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ce50"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 101
+      },
+      "value": 0.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, row 'Lactate (mmol/L)', Moderate, 90 min",
+        "quote": "Lactate (mmol/L) | 1.0 ± 0.2 | 10.3 ± 1.1 * | 0.8 ± 0.1 | 6.8 ± 1.3 * | 0.8 ± 0.1 | 0.8 ± 0.20"
+      }
+    },
+    {
+      "id": "ce75_glucose_end_ratio",
+      "description": "Glucose at the end of 30 min at 75% VO2max over rest: 99.5 / 100.5. SE propagated from the printed SDs (n = 6), treating the two samples as independent, which overstates the error of a paired design.",
+      "marker": "glucose",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "ce75"
+      ],
+      "window": {
+        "start_min": 40,
+        "end_min": 41
+      },
+      "baseline_window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 0.99005,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.0514,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'Glucose (mg/dL), Submaximal (30 min)', Basal Rest and End of Exercise",
+        "quote": "Glucose (mg/dL) | Submaximal (30 min) | 100.5 ± 8.2 | 99.5 ± 9.7 | 96.3 ± 8.6"
+      }
+    },
+    {
+      "id": "ce75_glucose_recovery_ratio",
+      "description": "Glucose after 1 h recovery from 30 min at 75% VO2max over rest: 96.3 / 100.5, SE propagated as independent",
+      "marker": "glucose",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "ce75"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 101
+      },
+      "baseline_window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 0.95821,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.0473,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'Glucose (mg/dL), Submaximal (30 min)', Basal Rest and Recovery (1 h)",
+        "quote": "Glucose (mg/dL) | Submaximal (30 min) | 100.5 ± 8.2 | 99.5 ± 9.7 | 96.3 ± 8.6"
+      }
+    },
+    {
+      "id": "ce50_glucose_end_ratio",
+      "description": "Glucose at the end of 90 min at 50% VO2max over rest: 81.3 / 91.3, SE propagated as independent",
+      "marker": "glucose",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "ce50"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 101
+      },
+      "baseline_window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 0.89047,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.0262,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'Glucose (mg/dL), Moderate (90 min)', Basal Rest and End of Exercise",
+        "quote": "Glucose (mg/dL) | Moderate (90 min) | 91.3 ± 6.1 | 81.3 ± 2.2 * | 88.7 ± 3.1"
+      }
+    },
+    {
+      "id": "ce50_glucose_recovery_ratio",
+      "description": "Glucose after 1 h recovery from 90 min at 50% VO2max over rest: 88.7 / 91.3, SE propagated as independent",
+      "marker": "glucose",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "ce50"
+      ],
+      "window": {
+        "start_min": 160,
+        "end_min": 161
+      },
+      "baseline_window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 0.97152,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.0299,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'Glucose (mg/dL), Moderate (90 min)', Basal Rest and Recovery (1 h)",
+        "quote": "Glucose (mg/dL) | Moderate (90 min) | 91.3 ± 6.1 | 81.3 ± 2.2 * | 88.7 ± 3.1"
+      }
+    },
+    {
+      "id": "ce75_ffa_end_ratio",
+      "description": "FFA at the end of 30 min at 75% VO2max over rest: 0.4 / 0.3, SE propagated as independent. The table heads FFA in µmol/L, which is implausible for these numbers; a ratio does not depend on the unit. The means are printed to one decimal.",
+      "marker": "ffa",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "ce75"
+      ],
+      "window": {
+        "start_min": 40,
+        "end_min": 41
+      },
+      "baseline_window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 1.3333,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.388,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'FFA (µmol/L), Submaximal (30 min)', Basal Rest and End of Exercise",
+        "quote": "FFA (µmol/L) | Submaximal (30 min) | 0.3 ± 0.2 | 0.4 ± 0.1 | 0.4 ± 0.2"
+      }
+    },
+    {
+      "id": "ce75_ffa_recovery_ratio",
+      "description": "FFA after 1 h recovery from 30 min at 75% VO2max over rest: 0.4 / 0.3, SE propagated as independent; ratio of one-decimal means",
+      "marker": "ffa",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "ce75"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 101
+      },
+      "baseline_window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 1.3333,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.454,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'FFA (µmol/L), Submaximal (30 min)', Basal Rest and Recovery (1 h)",
+        "quote": "FFA (µmol/L) | Submaximal (30 min) | 0.3 ± 0.2 | 0.4 ± 0.1 | 0.4 ± 0.2"
+      }
+    },
+    {
+      "id": "ce50_ffa_end_ratio",
+      "description": "FFA at the end of 90 min at 50% VO2max over rest: 1.1 / 0.3, SE propagated as independent from the table's SDs (the text prints 0.01 for the rest SD); ratio of one-decimal means",
+      "marker": "ffa",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "ce50"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 101
+      },
+      "baseline_window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 3.6667,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.517,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'FFA (µmol/L), Moderate (90 min)', Basal Rest and End of Exercise",
+        "quote": "FFA (µmol/L) | Moderate (90 min) | 0.3 ± 0.1 | 1.1 ± 0.1 * | 0.8 ± 0.1 *"
+      }
+    },
+    {
+      "id": "ce50_ffa_recovery_ratio",
+      "description": "FFA after 1 h recovery from 90 min at 50% VO2max over rest: 0.8 / 0.3, SE propagated as independent; ratio of one-decimal means",
+      "marker": "ffa",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "ce50"
+      ],
+      "window": {
+        "start_min": 160,
+        "end_min": 161
+      },
+      "baseline_window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 2.6667,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.388,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'FFA (µmol/L), Moderate (90 min)', Basal Rest and Recovery (1 h)",
+        "quote": "FFA (µmol/L) | Moderate (90 min) | 0.3 ± 0.1 | 1.1 ± 0.1 * | 0.8 ± 0.1 *"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Maximal incremental test arm: heart rate, lactate, glucose, FFA, RER and VO2 at rest, exhaustion and recovery (Tables 1 and 2). The ramp is given, but the peak work rate and the individual test length are not; '15 min' does not fit the measured peak VO2 under the stated ramp.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Absolute resting and post-exercise glucose and resting lactate levels (Tables 1 and 2); food before the tests is not reported, so glucose is entered only as ratios to rest",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Absolute FFA concentrations, headed µmol/L (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "RER at rest and end of exercise (Table 1); the table and the Results text print different means or SDs for the exercise values",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Oxygen uptake at rest and end of exercise (Table 1); the exercise intensity input is set from the prescribed %VO2max",
+      "missing": {
+        "kind": "source",
+        "name": "used_as_input"
+      }
+    },
+    {
+      "what": "Carbohydrate and fat oxidation rates (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "substrate_oxidation"
+      }
+    },
+    {
+      "what": "Blood glycerol at rest, end of exercise and recovery (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "glycerol"
+      }
+    },
+    {
+      "what": "Blood urea at rest, end of exercise and recovery (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "urea"
+      }
+    },
+    {
+      "what": "Plasma free amino acids, their total and BCAA (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "Total protein and plasma volume change (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_volume"
+      }
+    }
+  ]
+}

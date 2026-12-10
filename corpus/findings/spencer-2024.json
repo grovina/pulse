@@ -1,0 +1,99 @@
+{
+  "paper": "spencer-2024",
+  "citation": {
+    "authors": "Spencer C, Mill RD, Bhanji JP, et al.",
+    "title": "Acute psychosocial stress modulates neural and behavioral substrates of cognitive control",
+    "journal": "Human Brain Mapping",
+    "year": 2024,
+    "doi": "10.1002/hbm.26716",
+    "pmid": "38798117",
+    "pmcid": "PMC11128779"
+  },
+  "population": {
+    "n": 77,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 20.79,
+      "sd": 2.41,
+      "min": 18.0,
+      "max": 29.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "77 right-handed young adults from a university and its community (48.1% female, 79.2% non-White), split into a Stress group (n=39) and a Control group (n=38). Age is for the whole analytic sample. Females used no hormonal contraceptives. Neurologic or psychiatric history was not an exclusion criterion, and seven recruited participants reported such a diagnosis."
+  },
+  "protocols": [
+    {
+      "name": "control_questionnaire",
+      "description": "Control group, afternoon laboratory visit: 15 min rest, baseline blood pressure (minute 15), then a personality questionnaire or quiet sitting, with the second blood pressure at minute 46. The paper's clock has baseline at 15 min before and the second reading at 16 min after the onset of the manipulation.",
+      "duration_min": 47,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_sbp_change",
+      "description": "Control group: change in systolic blood pressure from baseline (15 min before the manipulation's onset) to just after the neutral questionnaire period (16 min after onset)",
+      "marker": "sbp",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "control_questionnaire"
+      ],
+      "window": {
+        "start_min": 46,
+        "end_min": 47
+      },
+      "baseline_window": {
+        "start_min": 15,
+        "end_min": 16
+      },
+      "value": -6.89,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.08,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 1, row 'ΔSBP (mmHg)', Control (n = 38) M and SD columns",
+        "quote": "ΔSBP (mmHg) | 3.49 | 8.65 | −6.89 | 10.08"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Stress group change in systolic blood pressure after the Trier Social Stress Test (Table 1, Figure 4b)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary cortisol at T0 to T4 in the Control group (Table 1, Figure 4c). The values are printed under 'nmol/L', but the Figure 4c axis reads 'transformed' and the Methods describe a power transformation (exponent 0.26), so they are not concentrations. The Control SDs at T2 to T4 in Table 1 also look much wider than the Figure 4c confidence intervals suggest.",
+      "missing": {
+        "kind": "operator",
+        "name": "power_transformed_mean"
+      }
+    },
+    {
+      "what": "Salivary cortisol at T0 to T4 in the Stress group, AUCi comparison and responder analysis (Table 1, Figure 4c, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Absolute systolic blood pressure at baseline, after the manipulation and at the end of the experiment (BP1 to BP3); only the change from BP1 to BP2 is reported",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

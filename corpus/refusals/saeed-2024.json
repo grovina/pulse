@@ -1,0 +1,67 @@
+{
+  "paper": "saeed-2024",
+  "citation": {
+    "authors": "Saeed H, Cummings C, Farahmandsadr M, et al.",
+    "title": "MON-333 Analysis of Patients With and Without Hypoglycemia After Roux-en-Y Gastric Bypass Reveals Distinct Patterns of Postprandial Insulin Despite Similar GLP-1 Levels",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2024,
+    "doi": "10.1210/jendso/bvae163.2378",
+    "pmcid": "PMC12047314"
+  },
+  "reported": [
+    {
+      "what": "The mixed meal test given to all three groups. Carbohydrate, protein and volume are printed, but fat is not, so the meal cannot be written for any arm, including the non-surgical control arm.",
+      "location": {
+        "where": "Abstract, methods sentences",
+        "quote": "After a 12 hour fast, participants consumed a mixed meal (Ensure Compact, 64 g CHO, 18 g protein, 236 mL) containing 1000 mg acetaminophen to estimate gastric emptying."
+      }
+    },
+    {
+      "what": "Peak postprandial glucose in the control, RYGB without hypoglycemia (RNonH) and post-bariatric hypoglycemia (PBH) groups, with a ± spread not labelled as SD or SEM",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "Peak postprandial glucose was significantly higher in PBH (207±39 mg/dl) and RNonH (209±29) vs. CON (158±27, p=0.0008)."
+      }
+    },
+    {
+      "what": "Nadir postprandial glucose in the three groups, with a ± spread not labelled as SD or SEM",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "Nadir glucose was lower in both surgical groups and lower in PBH vs. RNonH (PBH: 55±10, RNonH 69±14, CON 86±11 mg/dl, ANOVA p<0.0001, RNonH vs. PBH p=0.003)."
+      }
+    },
+    {
+      "what": "Post-meal lactate in the three groups, with a ± spread not labelled as SD or SEM and no time or window for the value",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "Post-meal lactate was higher in PBH (1.7±0.5 mmol/L) and RNonH (1.5±0.3) vs. CON (1.1±0.3, p<0.0001)"
+      }
+    },
+    {
+      "what": "Postprandial insulin compared between groups, given only as relative differences with no levels or uncertainty",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "Postprandial insulin was 60% higher in PBH vs. RNonH (p=0.001) and 3.7-fold higher than CON (p<0.0001)."
+      }
+    },
+    {
+      "what": "Peak GLP-1 and peptide YY compared between groups, given only as a fold range with no levels",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "By contrast, peak GLP1 and peptide YY were 2-4 fold higher in both surgical groups (p<0.0001), but not different between PBH and RNonH."
+      }
+    },
+    {
+      "what": "Acetaminophen levels (gastric emptying) in the two surgical groups. The model has no acetaminophen series.",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "Acetaminophen levels, reflecting gastric emptying, did not differ between surgical groups (PBH: 1.7±0.4, RNonH 1.5±0.5 mg/dl)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "Every printed level follows a mixed meal whose fat content the abstract does not give and no fasting values are printed, so no arm can be written; the ± values are also not labelled as SD or SEM, so both gaps would need filling before anything could be entered."
+}

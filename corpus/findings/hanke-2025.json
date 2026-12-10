@@ -1,0 +1,218 @@
+{
+  "paper": "hanke-2025",
+  "citation": {
+    "authors": "Hanke M, Schwarz A, Looser VN, et al.",
+    "title": "Does a Single Exercise Session Reduce the Reactivity to Acute Psychosocial Stress in Children?",
+    "journal": "European Journal of Sport Science",
+    "year": 2025,
+    "doi": "10.1002/ejsc.12273",
+    "pmid": "40018981",
+    "pmcid": "PMC11868984"
+  },
+  "population": {
+    "n": 114,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 12.2,
+      "sd": 1.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 18.1,
+      "sd": 2.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "114 healthy right-handed children aged 10 to 13 years (enrolment criterion), 57 per group (26 boys, 31 girls in each). Only children with more than 60 min or less than 30 min of MVPA per day were included. Age and BMI are those of the resting group (Table 1), which the entered finding comes from. That finding is the lower chronic stress subset of the resting group (n = 27). The paper says the resting group was matched from the resting control arm of an earlier study (Hanke et al. 2023), so these children may also appear in that publication."
+  },
+  "protocols": [
+    {
+      "name": "rest_control_condition",
+      "description": "Resting group on the stress-free control day: 20 min seated documentary (minutes 0-20), 10 min computerized Stroop task (20-30), then silent seated reading of a story from minute 30. The arm ends after the 10 min reading phase. The Stroop task and reading are not model inputs and are entered as rest.",
+      "duration_min": 40,
+      "start_hour": 15.0,
+      "meals": [],
+      "prefast_hours": 2,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_reading_hr_curve",
+      "description": "Heart rate in 1 min segments during the 10 min silent reading phase of the stress-free control condition, resting group with lower chronic stress. Minute 30 of the arm is minute 0 of the figure's task clock. Values and SEMs are read from the plot (solid black line), to about 1 bpm.",
+      "marker": "hr",
+      "statistic": "curve",
+      "protocols": [
+        "rest_control_condition"
+      ],
+      "unit": "beats/min",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 79.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 31,
+          "value": 76.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 32,
+          "value": 78.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 33,
+          "value": 78.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 34,
+          "value": 79.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 35,
+          "value": 80.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 36,
+          "value": 80.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 37,
+          "value": 79.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 38,
+          "value": 79.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 39,
+          "value": 79.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 27
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2B (lower chronic stress), solid black line (rest group, stress-free control), task minutes 0-9, read from the plot; the Figure 2 caption gives the error bars as standard errors of the mean. The quote is the Methods description of the heart-rate recording",
+        "quote": "The 2 minutes before the test instruction served as a baseline, and the measurement was terminated 2 minutes after the stress and control task. For statistical analyses, 1 minute segments were averaged and the area under the curve with respect to the increase (AUCI) was calculated."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Heart rate, salivary cortisol and anxiety responses to the Trier Social Stress Test for Children, both groups and both stress strata (Figures 2 and 3, Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stressor"
+      }
+    },
+    {
+      "what": "All exercise-group arms, including the stress-free control day, and the mean heart rate during the 20 min cycling bout. The bout was set by a heart-rate target, with no oxygen uptake or work rate printed (Methods; Figures 2 and 3, Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Salivary cortisol before and after the control task and at +15 and +30 min, resting group (Figures 2A and 3A), and its AUCI (Table 2). The model's cortisol is the blood level, not saliva",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    },
+    {
+      "what": "Heart rate AUCI on the stress-free control day, resting group (Table 2). The table prints no unit or time unit for the area",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Mean heart rate during the 20 min seated documentary in the control group (Methods, Exercise Intervention and Resting Task). The plus-minus figure is not labelled as SD or SEM",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Heart rate during the 5 min conversation about the story in the control condition (Figures 2B and 3B, minutes 10-14)",
+      "missing": {
+        "kind": "input",
+        "name": "speaking_task"
+      }
+    },
+    {
+      "what": "Heart rate just before the task (minutes -2 and -1, following the Stroop task) and just after it (+1, +2), resting group control condition (Figure 2B)",
+      "missing": {
+        "kind": "input",
+        "name": "cognitive_task"
+      }
+    },
+    {
+      "what": "Resting group with higher chronic stress, stress-free control condition (Figure 3, Table 2). The strata are split by Perceived Stress Scale score, which the model cannot be told; the lower stress stratum is entered",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "State anxiety sum scores and changes (Figures 2C and 3C, Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "state_anxiety"
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "paper": "weiserfuchs-2023",
+  "citation": {
+    "authors": "Weiser-Fuchs MT, Maggauer E, van Poppel MNM, et al.",
+    "title": "Human Milk Oligosaccharides in Maternal Serum Respond to Oral Glucose Load and Are Associated with Insulin Sensitivity",
+    "journal": "Nutrients",
+    "year": 2023,
+    "doi": "10.3390/nu15184042",
+    "pmid": "37764825",
+    "pmcid": "PMC10534497"
+  },
+  "population": {
+    "n": 99,
+    "sex": "female",
+    "age_years": {
+      "mean": 35.3,
+      "sd": 4.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.3,
+      "sd": 4.7,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "99 pregnant women the paper calls healthy, tested at 24-28 gestational weeks (Medical University of Graz). Pre-pregnancy diabetes, pre-pregnancy hypertension, smoking and multiple pregnancy were excluded. Five women (5%) were diagnosed with gestational diabetes at this test and are included in the group means. Age is from Table 1. BMI is the pre-pregnancy value from self-reported weight (Table 1); BMI at the time of the OGTT is not reported.",
+    "traits": [
+      {
+        "name": "pregnancy",
+        "what": "pregnant, tested at mid-pregnancy (24–28 weeks of gestation)",
+        "location": {
+          "where": "Methods 2.1, Study Design",
+          "quote": "A standard care oral glucose tolerance test was conducted at the clinics at mid-pregnancy (24–28 weeks of gestation)."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_75g_pregnancy",
+      "description": "75 g oral glucose after a fast of at least 8 hours, at 24-28 gestational weeks; venous samples fasting, 1 h and 2 h",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Plasma glucose fasting, 1 h and 2 h after 75 g oral glucose in mid-pregnancy, mean and SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_75g_pregnancy"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 77.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.7,
+            "n": 98
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 119.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 28.1,
+            "n": 97
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 105.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 24.3,
+            "n": 95
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, glucose rows (N and Mean ± SD columns)",
+        "quote": "Fasting Glucose (mg/dL) | 98 | 77.7 ± 5.7 ; 1 h Glucose (mg/dL) | 97 | 119.5 ± 28.1 ; 2 h Glucose (mg/dL) | 95 | 105.6 ± 24.3"
+      }
+    },
+    {
+      "id": "ogtt_insulin_curve",
+      "description": "Serum insulin fasting, 1 h and 2 h after 75 g oral glucose in mid-pregnancy, mean and SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_75g_pregnancy"
+      ],
+      "unit": "mU/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 8.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.0,
+            "n": 98
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 74.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 44.1,
+            "n": 97
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 56.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 37.3,
+            "n": 96
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, insulin rows (N and Mean ± SD columns); the unit is the table's mU/L (Methods 2.6 prints mU/mL)",
+        "quote": "Fasting Insulin (mU/L) | 98 | 8.2 ± 4.0 ; 1 h Insulin (mU/L) | 97 | 74.1 ± 44.1 ; 2 h Insulin (mU/L) | 96 | 56.4 ± 37.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Serum C-peptide fasting, 1 h and 2 h, and its 0-2 h AUC (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Glucose and insulin AUC 0-2 h (Table 2, 'AUC 1' rows): neither the concentration-time unit nor the time unit is printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "HOMA-IR, HOMA-beta, Matsuda index, C-peptide indices, insulin clearance, insulinogenic and disposition indices (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Serum 2'FL, 3'SLN, LDFT and 3'SL during the OGTT, as medians with IQR, and their AUCs (Results 3.2, Figures 1 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "human_milk_oligosaccharides"
+      }
+    },
+    {
+      "what": "Spearman correlations of the oligosaccharides with glucose, insulin, C-peptide and the indices (Results 3.3 and 3.5, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "human_milk_oligosaccharides"
+      }
+    },
+    {
+      "what": "The two metabolic clusters, formed by hierarchical clustering on glucometabolic variables (Results 3.4)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "paper": "catalnaguilar-2025",
+  "citation": {
+    "authors": "Catalán-Aguilar J, González-Bono E, Villanueva V, et al.",
+    "title": "Buffered Cortisol Response to Stress in Patients With Epilepsy and Its Association With Memory and Quality of Life",
+    "journal": "Neurology",
+    "year": 2025,
+    "doi": "10.1212/wnl.0000000000214103",
+    "pmid": "40956990",
+    "pmcid": "PMC12443036"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol at six samples in the unstressed epilepsy control group (CG-E, n = 50), the arm that needs no stress input. Figure 2 plots it only as log-transformed means adjusted for baseline as a covariate, with 95% CIs. The log base is not stated and one common baseline value is plotted for all three groups, so no concentration in nmol/L or ratio to the group's own baseline can be recovered.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Cortisol Levels (in Logarithmic Data) After Exposure to a Psychosocial Stressor in the 3 Groups With Baseline Levels as a Covariate"
+      }
+    },
+    {
+      "what": "Within-group changes in cortisol from baseline in the CG-E at 30, 45, 60 and 75 minutes, as mean differences with 95% CIs. The methods say cortisol was log-transformed for analysis, and no log base is stated.",
+      "location": {
+        "where": "Results, Cortisol Response to Psychosocial Stress",
+        "quote": "the CG-E also showed decreases in cortisol levels compared with baseline, which were significant at 30 (MD = −0.11, 95% CI −0.15 to −0.07, p < 0.0001)"
+      }
+    },
+    {
+      "what": "Differences in pre-stressor cortisol between each epilepsy group and the healthy group, with 95% CIs, on the log scale of unstated base. No group's own level is printed.",
+      "location": {
+        "where": "Results, Cortisol Response to Psychosocial Stress",
+        "quote": "EG and CG-E showing higher cortisol levels than healthy controls (MD = 0.33, 95% CI 0.18–0.49, p < 0.0001, and MD = 0.20, 95% CI 0.06–0.34, p < 0.002, respectively)"
+      }
+    },
+    {
+      "what": "Cortisol rise and fall after the Trier Social Stress Test in the healthy group (n = 59) and the exposed epilepsy group (n = 38). These arms need a psychosocial stress input, and their values are also given only on the unspecified log scale.",
+      "location": {
+        "where": "Results, Cortisol Response to Psychosocial Stress",
+        "quote": "significant increases in cortisol levels immediately after the stressor (MD = 0.13, 95% CI 0.06–0.20, p < 0.0001) and 30 minutes after the stressor onset (MD = 0.17, 95% CI 0.08–0.25, p < 0.0001)"
+      }
+    },
+    {
+      "what": "Cortisol AUCg and AUCi by group. Figure 3 shows them only as box plots with no unit printed, and the text gives only between-group differences in AUCi.",
+      "location": {
+        "where": "Results, Cortisol Response to Psychosocial Stress",
+        "quote": "which contrasts with decreases in both groups of patients with and without stress (MD = −107.90, 95% CI −176.75 to −39.05, p < 0.001, and MD = −89.19, 95% CI −152.81 to −25.56, p < 0.003, respectively)"
+      }
+    },
+    {
+      "what": "AUCg and AUCi of responders and nonresponders in the stressed epilepsy group. The groups were split by the cortisol response itself, they received the stress test, and no area unit is printed.",
+      "location": {
+        "where": "Table 3, row 'AUCg', columns Responders (n = 6) and Nonresponders (n = 32)",
+        "quote": "AUCg | 388.43 ± 145.94 | 218.74 ± 131.81"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "No arm has a usable cortisol concentration or ratio to baseline: the unstressed control arm is reported only on a log scale of unstated base and as unitless box plots, and the stressed arms also need a psychosocial stress input the model lacks."
+}

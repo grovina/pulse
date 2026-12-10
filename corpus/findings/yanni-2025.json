@@ -1,0 +1,268 @@
+{
+  "paper": "yanni-2025",
+  "citation": {
+    "authors": "Yanni AE, Kanata MC, Papaioannou V, et al.",
+    "title": "Amino acid composition of plant protein-enriched wheat biscuits differentially affects postprandial amino acid responses of overweight/obese compared to normalweight subjects",
+    "journal": "European Journal of Nutrition",
+    "year": 2025,
+    "doi": "10.1007/s00394-025-03759-x",
+    "pmid": "40690028",
+    "pmcid": "PMC12279898"
+  },
+  "population": {
+    "n": 30,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 19.1,
+      "max": 34.5
+    },
+    "status": "unselected",
+    "description": "30 apparently healthy adults in Athens (15 men, 15 women): 15 normalweight and 15 overweight/obese, entered as separate arms with their own age and BMI (mean and SD, Table 3). The BMI range is that of all 30. The paper says the samples came from further analysis of existing obtained samples and cites an earlier study of the same biscuits (reference 25), so these people may be the same as in that publication."
+  },
+  "protocols": [
+    {
+      "name": "nw_fasting",
+      "description": "Normalweight group in the morning after an overnight fast, before any test biscuit",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 25.5,
+          "sd": 4.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 21.9,
+          "sd": 1.9,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "ow_fasting",
+      "description": "Overweight/obese group in the morning after an overnight fast, before any test biscuit",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 27.5,
+          "sd": 5.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.5,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "nw_fasting_glucose",
+      "description": "Fasting glucose, normalweight group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nw_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.6,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose (mg/dL)', column Normalweight",
+        "quote": "Glucose (mg/dL) | 89.0 ± 5.6"
+      }
+    },
+    {
+      "id": "ow_fasting_glucose",
+      "description": "Fasting glucose, overweight/obese group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ow_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.2,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose (mg/dL)', column Overweight/obese",
+        "quote": "Glucose (mg/dL) | 89.0 ± 5.6 | 91.7 ± 4.2"
+      }
+    },
+    {
+      "id": "nw_fasting_insulin",
+      "description": "Fasting serum insulin (sandwich ELISA), normalweight group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nw_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.5,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (μU/mL)', column Normalweight",
+        "quote": "Insulin (μU/mL) | 4.9 ± 2.5"
+      }
+    },
+    {
+      "id": "ow_fasting_insulin",
+      "description": "Fasting serum insulin (sandwich ELISA), overweight/obese group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ow_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.1,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.9,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (μU/mL)', column Overweight/obese",
+        "quote": "Insulin (μU/mL) | 4.9 ± 2.5 | 11.1 ± 6.9"
+      }
+    },
+    {
+      "id": "ow_resting_sbp",
+      "description": "Baseline systolic blood pressure on arrival, overweight/obese group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ow_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 115.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.1,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, row 'SBP (mmHg)', column Overweight/obese",
+        "quote": "SBP (mmHg) | 103.9 ± 30.1 | 115.2 ± 10.1"
+      }
+    },
+    {
+      "id": "ow_resting_dbp",
+      "description": "Baseline diastolic blood pressure on arrival, overweight/obese group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ow_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71.4,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.7,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, row 'DBP (mmHg)', column Overweight/obese",
+        "quote": "DBP (mmHg) | 64.2 ± 19.4 | 71.4 ± 8.7"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting plasma concentrations of 24 amino acids and related compounds, normalweight and overweight/obese (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "Incremental areas of postprandial plasma amino acids over 180 min after the BCAA-enriched, arginine-enriched and conventional biscuits, both groups (Table 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "Time courses of alanine, serine, taurine, asparagine, glycine and threonine after the three biscuits, both groups (Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "Normalweight baseline systolic and diastolic blood pressure (Table 3): the printed SDs are implausibly wide for resting pressure in this group, so the cells are treated as unreliable",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Body fat percentage by group (Table 3); fat mass in kg is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

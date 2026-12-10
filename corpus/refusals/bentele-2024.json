@@ -1,0 +1,47 @@
+{
+  "paper": "bentele-2024",
+  "citation": {
+    "authors": "Bentele UU, Klink ESC, Benz ABE, et al.",
+    "title": "The effect of cognitive reappraisal and early-life maternal care on neuroendocrine stress responses",
+    "journal": "Scientific Reports",
+    "year": 2024,
+    "doi": "10.1038/s41598-024-57106-x",
+    "pmid": "38514744",
+    "pmcid": "PMC10957921"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol trajectories at 0, 10, 20, 30 and 40 min from onset of the Trier Social Stress Test in four groups of healthy young women (low or high maternal care, by reappraisal or sensory-focus instruction). They are plotted only as baseline-adjusted ln(cortisol) with SE (Figure 1a).",
+      "location": {
+        "where": "Methods, Statistical analyses (the plotted values are in Figure 1a)",
+        "quote": "we used baseline(0 min)-adjusted cortisol levels starting from stressor onset (0 to + 40 min)"
+      }
+    },
+    {
+      "what": "Cortisol reactivity as AUCi from 0 to 40 min after the stressor, in the same four groups (bar plot only). The interaction of maternal care and regulation instruction was tested on a log-transformed, shifted AUCi.",
+      "location": {
+        "where": "Results, Cortisol reactivity using the area under the curve with respect to increase (AUCi); Figure 1b",
+        "quote": "Individuals with low MC showed stronger cortisol reactivity in the control compared to the reappraisal group (F(1,87) = 4.64, p = 0.034)."
+      }
+    },
+    {
+      "what": "Rise of cortisol after the stress test across all groups, followed by a decrease, reported as growth-curve model coefficients.",
+      "location": {
+        "where": "Results, Manipulation checks, Stress induction",
+        "quote": "indicated an increase of cortisol levels after TSST cessation (between t = + 10 and t = + 20, p = 0.005, post-hoc t-tests) and subsequent decrease"
+      }
+    },
+    {
+      "what": "Saliva was sampled at seven times, including two before the stressor, but no absolute cortisol concentration is printed for any group or time. No resting or pre-stress level can therefore be entered on its own.",
+      "location": {
+        "where": "Methods, Neuroendocrine measure",
+        "quote": "Cortisol levels were determined from seven saliva samples that were collected at pre-defined timepoint (− 20, − 10, 0, + 10, + 20, + 30, + 40 min)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress"
+  },
+  "detail": "Every cortisol result is a change in response to the Trier Social Stress Test, under a regulation instruction, and the protocol has no input for psychosocial stress; the paper prints no absolute cortisol level that could be entered as a resting arm."
+}

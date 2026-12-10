@@ -1,0 +1,821 @@
+{
+  "paper": "liu-2023",
+  "citation": {
+    "authors": "Liu X, Ma C, Wang R, et al.",
+    "title": "Relationship Between Hypertriglyceridemic Waist Phenotype and Disposition Index in Chinese Men With Normal Glucose Tolerance",
+    "journal": "American Journal of Men's Health",
+    "year": 2023,
+    "doi": "10.1177/15579883231170172",
+    "pmid": "37131294",
+    "pmcid": "PMC10159256"
+  },
+  "population": {
+    "n": 180,
+    "sex": "male",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 20.0,
+      "max": 50.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "180 Chinese men with normal glucose tolerance by OGTT, aged 20 to 50 years, in three groups of 60 by waist circumference (WC) and triglycerides (TG). Hypertension, coronary disease, endocrine, liver and kidney disease and glucose- or lipid-active medication were exclusions. Each arm carries its group's printed age and BMI (mean and SD). The paper lists BMI >= 25.0 kg/m2 as an inclusion criterion, but Group A's printed BMI is 23.1; the Table 1 values are used.",
+    "traits": [
+      {
+        "name": "ancestry_chinese",
+        "what": "Chinese men",
+        "location": {
+          "where": "Limitations",
+          "quote": "Also, this study was based on Chinese men."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_group_a",
+      "description": "Group A (normal TG and normal WC): 30 min fasted run-in, then oral glucose at minute 30 after at least 8 h fasting, sampled to 3 h after the load. The dose is 1.75 g/kg with a maximum of 75 g, and Table 2 calls it a 75-g OGTT.",
+      "duration_min": 211,
+      "start_hour": 7.5,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 35.1,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.1,
+          "sd": 1.8,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "ogtt_group_b",
+      "description": "Group B (enlarged WC or elevated TG): the same run-in and 75-g OGTT",
+      "duration_min": 211,
+      "start_hour": 7.5,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 34.9,
+          "sd": 6.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.0,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese men",
+            "location": {
+              "where": "Limitations",
+              "quote": "Also, this study was based on Chinese men."
+            }
+          },
+          {
+            "name": "enlarged_waist_or_high_triglycerides",
+            "what": "increased WC or elevated TG concentrations (one of the two)",
+            "location": {
+              "where": "Methods, Definition and Grouping Method",
+              "quote": "Group B, increased WC (≥90 cm for men and ≥80 cm for women) or elevated TG concentrations (>150 mg/dL, 1.7 mmol/L)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_group_c",
+      "description": "Group C (hypertriglyceridemic waist: enlarged WC and elevated TG): the same run-in and 75-g OGTT",
+      "duration_min": 211,
+      "start_hour": 7.5,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 35.0,
+          "sd": 5.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.2,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese men",
+            "location": {
+              "where": "Limitations",
+              "quote": "Also, this study was based on Chinese men."
+            }
+          },
+          {
+            "name": "hypertriglyceridemic_waist",
+            "what": "HTGW phenotype, elevated WC and elevated TG",
+            "location": {
+              "where": "Methods, Definition and Grouping Method",
+              "quote": "Group C, HTGW phenotype, elevated WC (≥90 cm for men and ≥80 cm for women) and TG level (>150 mg/dL [1.7 mmol/L])."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "rest_group_a",
+      "description": "Group A resting blood pressure from the participants' table, entered on a fasted morning",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 35.1,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.1,
+          "sd": 1.8,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "rest_group_b",
+      "description": "Group B resting blood pressure from the participants' table, entered on a fasted morning",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 34.9,
+          "sd": 6.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.0,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese men",
+            "location": {
+              "where": "Limitations",
+              "quote": "Also, this study was based on Chinese men."
+            }
+          },
+          {
+            "name": "enlarged_waist_or_high_triglycerides",
+            "what": "increased WC or elevated TG concentrations (one of the two)",
+            "location": {
+              "where": "Methods, Definition and Grouping Method",
+              "quote": "Group B, increased WC (≥90 cm for men and ≥80 cm for women) or elevated TG concentrations (>150 mg/dL, 1.7 mmol/L)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "rest_group_c",
+      "description": "Group C resting blood pressure from the participants' table, entered on a fasted morning",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 35.0,
+          "sd": 5.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.2,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese men",
+            "location": {
+              "where": "Limitations",
+              "quote": "Also, this study was based on Chinese men."
+            }
+          },
+          {
+            "name": "hypertriglyceridemic_waist",
+            "what": "HTGW phenotype, elevated WC and elevated TG",
+            "location": {
+              "where": "Methods, Definition and Grouping Method",
+              "quote": "Group C, HTGW phenotype, elevated WC (≥90 cm for men and ≥80 cm for women) and TG level (>150 mg/dL [1.7 mmol/L])."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_fasting_group_a",
+      "description": "Fasting plasma glucose before the OGTT, Group A (mean, SD), taken over the run-in",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_a"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.21,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.73,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row FPG, column Group A",
+        "quote": "FPG (mmol/L), mean (SD) | 4.21 (0.73) | 4.22 (0.18) | 4.64 (0.75)"
+      }
+    },
+    {
+      "id": "ogtt_glucose_30min_group_a",
+      "description": "Plasma glucose 30 min after the load, Group A",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_a"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 7.26,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.18,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row OGTT 0.5-hr plasma glucose, column Group A",
+        "quote": "OGTT 0.5-hr plasma glucose (mmol/L), mean (SD) | 7.26 (2.18) | 8.75(1.30)* | 8.85 (0.68)*"
+      }
+    },
+    {
+      "id": "ogtt_glucose_60min_group_a",
+      "description": "Plasma glucose 60 min after the load, Group A",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_a"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "value": 6.03,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.64,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row OGTT 1-hr plasma glucose, column Group A",
+        "quote": "OGTT 1-hr plasma glucose (mmol/L), mean (SD) | 6.03 (1.64) | 7.96 (2.01)* | 8.69 (2.72)*"
+      }
+    },
+    {
+      "id": "ogtt_glucose_120min_group_a",
+      "description": "Plasma glucose 120 min after the load, Group A",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_a"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 4.35,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.18,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row OGTT 2-hr plasma glucose, column Group A",
+        "quote": "OGTT 2-hr plasma glucose (mmol/L), mean (SD) | 4.35 (1.18) | 5.78 (1.16)* | 5.47 (1.64)"
+      }
+    },
+    {
+      "id": "ogtt_glucose_180min_group_a",
+      "description": "Plasma glucose 180 min after the load, Group A",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_a"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 211
+      },
+      "value": 4.12,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.52,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row OGTT 3-hr plasma glucose, column Group A",
+        "quote": "OGTT 3-hr plasma glucose (mmol/L), mean (SD) | 4.12 (0.52) | 4.32(0.91) | 4.43 (0.47)"
+      }
+    },
+    {
+      "id": "ogtt_glucose_fasting_group_b",
+      "description": "Fasting plasma glucose before the OGTT, Group B (mean, SD), taken over the run-in",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_b"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.22,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.18,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row FPG, column Group B",
+        "quote": "FPG (mmol/L), mean (SD) | 4.21 (0.73) | 4.22 (0.18) | 4.64 (0.75)"
+      }
+    },
+    {
+      "id": "ogtt_glucose_30min_group_b",
+      "description": "Plasma glucose 30 min after the load, Group B",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_b"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 8.75,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.3,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row OGTT 0.5-hr plasma glucose, column Group B",
+        "quote": "OGTT 0.5-hr plasma glucose (mmol/L), mean (SD) | 7.26 (2.18) | 8.75(1.30)* | 8.85 (0.68)*"
+      }
+    },
+    {
+      "id": "ogtt_glucose_60min_group_b",
+      "description": "Plasma glucose 60 min after the load, Group B",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_b"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "value": 7.96,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.01,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row OGTT 1-hr plasma glucose, column Group B",
+        "quote": "OGTT 1-hr plasma glucose (mmol/L), mean (SD) | 6.03 (1.64) | 7.96 (2.01)* | 8.69 (2.72)*"
+      }
+    },
+    {
+      "id": "ogtt_glucose_120min_group_b",
+      "description": "Plasma glucose 120 min after the load, Group B",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_b"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 5.78,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.16,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row OGTT 2-hr plasma glucose, column Group B",
+        "quote": "OGTT 2-hr plasma glucose (mmol/L), mean (SD) | 4.35 (1.18) | 5.78 (1.16)* | 5.47 (1.64)"
+      }
+    },
+    {
+      "id": "ogtt_glucose_180min_group_b",
+      "description": "Plasma glucose 180 min after the load, Group B",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_b"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 211
+      },
+      "value": 4.32,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.91,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row OGTT 3-hr plasma glucose, column Group B",
+        "quote": "OGTT 3-hr plasma glucose (mmol/L), mean (SD) | 4.12 (0.52) | 4.32(0.91) | 4.43 (0.47)"
+      }
+    },
+    {
+      "id": "ogtt_glucose_fasting_group_c",
+      "description": "Fasting plasma glucose before the OGTT, Group C (mean, SD), taken over the run-in",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_c"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.64,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.75,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row FPG, column Group C",
+        "quote": "FPG (mmol/L), mean (SD) | 4.21 (0.73) | 4.22 (0.18) | 4.64 (0.75)"
+      }
+    },
+    {
+      "id": "ogtt_glucose_30min_group_c",
+      "description": "Plasma glucose 30 min after the load, Group C",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_c"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 8.85,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.68,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row OGTT 0.5-hr plasma glucose, column Group C",
+        "quote": "OGTT 0.5-hr plasma glucose (mmol/L), mean (SD) | 7.26 (2.18) | 8.75(1.30)* | 8.85 (0.68)*"
+      }
+    },
+    {
+      "id": "ogtt_glucose_60min_group_c",
+      "description": "Plasma glucose 60 min after the load, Group C",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_c"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "value": 8.69,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.72,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row OGTT 1-hr plasma glucose, column Group C",
+        "quote": "OGTT 1-hr plasma glucose (mmol/L), mean (SD) | 6.03 (1.64) | 7.96 (2.01)* | 8.69 (2.72)*"
+      }
+    },
+    {
+      "id": "ogtt_glucose_120min_group_c",
+      "description": "Plasma glucose 120 min after the load, Group C",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_c"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 5.47,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.64,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row OGTT 2-hr plasma glucose, column Group C",
+        "quote": "OGTT 2-hr plasma glucose (mmol/L), mean (SD) | 4.35 (1.18) | 5.78 (1.16)* | 5.47 (1.64)"
+      }
+    },
+    {
+      "id": "ogtt_glucose_180min_group_c",
+      "description": "Plasma glucose 180 min after the load, Group C",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_group_c"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 211
+      },
+      "value": 4.43,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.47,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 2, row OGTT 3-hr plasma glucose, column Group C",
+        "quote": "OGTT 3-hr plasma glucose (mmol/L), mean (SD) | 4.12 (0.52) | 4.32(0.91) | 4.43 (0.47)"
+      }
+    },
+    {
+      "id": "resting_sbp_group_a",
+      "description": "Resting systolic blood pressure, Group A",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_group_a"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 109.4,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.8,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, row SBP, column Group A",
+        "quote": "SBP (mmHg) (SD) | 109.4 (7.8) | 126.3 (11.2)* | 135.8 (9.7)*"
+      }
+    },
+    {
+      "id": "resting_sbp_group_b",
+      "description": "Resting systolic blood pressure, Group B",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_group_b"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 126.3,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.2,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, row SBP, column Group B",
+        "quote": "SBP (mmHg) (SD) | 109.4 (7.8) | 126.3 (11.2)* | 135.8 (9.7)*"
+      }
+    },
+    {
+      "id": "resting_sbp_group_c",
+      "description": "Resting systolic blood pressure, Group C",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_group_c"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 135.8,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.7,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, row SBP, column Group C",
+        "quote": "SBP (mmHg) (SD) | 109.4 (7.8) | 126.3 (11.2)* | 135.8 (9.7)*"
+      }
+    },
+    {
+      "id": "resting_dbp_group_a",
+      "description": "Resting diastolic blood pressure, Group A",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_group_a"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.3,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.2,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, row DBP, column Group A",
+        "quote": "DBP (mmHg) (SD) | 75.3 (5.2) | 84.5 (9.4) | 89.1 (7.0)*"
+      }
+    },
+    {
+      "id": "resting_dbp_group_b",
+      "description": "Resting diastolic blood pressure, Group B",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_group_b"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.5,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.4,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, row DBP, column Group B",
+        "quote": "DBP (mmHg) (SD) | 75.3 (5.2) | 84.5 (9.4) | 89.1 (7.0)*"
+      }
+    },
+    {
+      "id": "resting_dbp_group_c",
+      "description": "Resting diastolic blood pressure, Group C",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_group_c"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.0,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, row DBP, column Group C",
+        "quote": "DBP (mmHg) (SD) | 75.3 (5.2) | 84.5 (9.4) | 89.1 (7.0)*"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma insulin at 0, 0.5, 1, 2 and 3 h in the three groups, printed as median (IQR) (Table 2). Figure 2 plots the same curves without error bars and labels its axis mmol/L.",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "HOMA-IR, 1/fasting insulin, insulinogenic index and disposition index by group, printed as medians (IQR) (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "TG, HDL-C and TG/HDL-C ratio by group (Table 1); TG also defines the groups",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    }
+  ]
+}

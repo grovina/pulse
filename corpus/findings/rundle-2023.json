@@ -1,0 +1,404 @@
+{
+  "paper": "rundle-2023",
+  "citation": {
+    "authors": "Rundle M, Fiamoncini J, Thomas EL, et al.",
+    "title": "Diet-induced Weight Loss and Phenotypic Flexibility Among Healthy Overweight Adults: A Randomized Trial",
+    "journal": "The American Journal of Clinical Nutrition",
+    "year": 2023,
+    "doi": "10.1016/j.ajcnut.2023.07.002",
+    "pmid": "37661105",
+    "pmcid": "PMC10517213"
+  },
+  "population": {
+    "n": 72,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": {
+      "mean": 29.2,
+      "sd": null,
+      "min": 24.7,
+      "max": 35.6
+    },
+    "status": "unselected",
+    "description": "72 adults with overweight or obesity who completed a 12-week randomized trial: weight-loss group of 19 men and 21 women, weight-maintenance group of 16 men and 16 women. BMI average and range are for the whole cohort. Screened as healthy on HbA1c, fasting glucose and insulin, not by an oral glucose test. Age is not given in the text. The findings are from the weight-loss group, before and after the intervention."
+  },
+  "protocols": [
+    {
+      "name": "fasted_before",
+      "description": "Weight-loss group at week 1, fasted morning sample before any challenge drink. BMI SD is computed from the printed SEM: 0.47 x sqrt(40) = 2.97.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "bmi": {
+          "mean": 29.31,
+          "sd": 2.97,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasted_after",
+      "description": "The same weight-loss group at week 12, after a diet with 20% less energy, fasted morning sample. BMI SD is computed from the printed SEM: 0.47 x sqrt(40) = 2.97.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "bmi": {
+          "mean": 27.36,
+          "sd": 2.97,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_before",
+      "description": "Fasting plasma glucose at t=0 of the OGTT, weight-loss group before the intervention",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_before"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.09,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 2, OGTT t=0, row Glucose, column WLG before",
+        "quote": "Glucose | mmol/L | 5.20 | 0.09"
+      }
+    },
+    {
+      "id": "fasting_glucose_after",
+      "description": "Fasting plasma glucose at t=0 of the OGTT, weight-loss group after the intervention",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_after"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.02,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 2, OGTT t=0, row Glucose, column WLG after",
+        "quote": "Glucose | mmol/L | 5.20 | 0.09 | 5.02 | 0.08"
+      }
+    },
+    {
+      "id": "fasting_insulin_before",
+      "description": "Fasting plasma insulin at t=0 of the OGTT, weight-loss group before the intervention",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_before"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 15.27,
+      "unit": "mIU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.92,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 2, OGTT t=0, row Insulin, column WLG before",
+        "quote": "Insulin | mIU/L | 15.27 | 0.92"
+      }
+    },
+    {
+      "id": "fasting_insulin_after",
+      "description": "Fasting plasma insulin at t=0 of the OGTT, weight-loss group after the intervention",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_after"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13.56,
+      "unit": "mIU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 2, OGTT t=0, row Insulin, column WLG after",
+        "quote": "Insulin | mIU/L | 15.27 | 0.92 | 13.56 | 1.10"
+      }
+    },
+    {
+      "id": "leptin_before",
+      "description": "Plasma leptin, weight-loss group before the intervention (sampling time not stated in the table)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_before"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 15.97,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.36,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row Leptin, column WLG before",
+        "quote": "Leptin | ng/mL | 15.97 | 1.36 | 40"
+      }
+    },
+    {
+      "id": "leptin_after",
+      "description": "Plasma leptin, weight-loss group after the intervention (sampling time not stated in the table)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_after"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.98,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.2,
+        "n": 39
+      },
+      "location": {
+        "where": "Table 1, row Leptin, column WLG after",
+        "quote": "Leptin | ng/mL | 15.97 | 1.36 | 40 | 9.98 | 1.20 | 39"
+      }
+    },
+    {
+      "id": "sbp_before",
+      "description": "Systolic blood pressure, weight-loss group before the intervention",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_before"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 128.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.08,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row SBP, column WLG before",
+        "quote": "SBP | mmHg | 128.10 | 2.08 | 40"
+      }
+    },
+    {
+      "id": "sbp_after",
+      "description": "Systolic blood pressure, weight-loss group after the intervention",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_after"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 121.08,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.8,
+        "n": 39
+      },
+      "location": {
+        "where": "Table 1, row SBP, column WLG after",
+        "quote": "SBP | mmHg | 128.10 | 2.08 | 40 | 121.08 | 1.80 | 39"
+      }
+    },
+    {
+      "id": "dbp_before",
+      "description": "Diastolic blood pressure, weight-loss group before the intervention",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_before"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 79.53,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.23,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row DBP, column WLG before",
+        "quote": "DBP | mmHg | 79.53 | 1.23 | 40"
+      }
+    },
+    {
+      "id": "dbp_after",
+      "description": "Diastolic blood pressure, weight-loss group after the intervention",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_after"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71.85,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.57,
+        "n": 39
+      },
+      "location": {
+        "where": "Table 1, row DBP, column WLG after",
+        "quote": "DBP | mmHg | 79.53 | 1.23 | 40 | 71.85 | 1.57 | 39"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "OGTT areas under the curve for glucose and insulin, both groups before and after (Table 2, Figure 3): neither the concentration unit nor the time unit of the area is printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "MMTT (75 g glucose, 60 g palm oil, 20 g casein) areas under the curve for glucose and insulin, both groups before and after (Table 2): units of the area are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Fasting glucose, insulin, leptin and blood pressure of the weight-maintenance group before and after (Tables 1 to 3): a randomized group that the model's inputs cannot tell apart from the weight-loss group at baseline",
+      "missing": {
+        "kind": "population",
+        "name": "indistinguishable_arms"
+      }
+    },
+    {
+      "what": "Fasting glucose and insulin on the MMTT day (Table 3): a repeat measure of the same fasted state, and the week-12 insulin SEM in the weight-loss group looks misprinted",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Triglycerides at t=0 and as OGTT and MMTT areas (Table 2), and in the improvement subgroups (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "Amino acids and propionylcarnitine at t=0 and as OGTT and MMTT areas (Table 2, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "Total and LDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "s-E-selectin (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "e_selectin"
+      }
+    },
+    {
+      "what": "Total and regional adipose tissue volumes in litres (Table 1), which cannot be converted to fat mass in kg",
+      "missing": {
+        "kind": "input",
+        "name": "adipose_tissue_in_litres"
+      }
+    },
+    {
+      "what": "Liver fat in arbitrary units (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "liver_fat"
+      }
+    },
+    {
+      "what": "Matsuda index, HOMA-IR and HOMA beta-cell function (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Subgroups with and without improved Matsuda index after weight loss (Table 4, Figures 5 and 6)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Correlations of adipose depots and liver fat with OGTT areas and amino acids, and of their changes with weight loss (Figures 2 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "liver_fat"
+      }
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "paper": "esser-2023",
+  "citation": {
+    "authors": "Esser D, Wehrens R, Lenaerts K, et al.",
+    "title": "Evaluating and comparing tolerance, nutritional quality and bio-functional activity of bovine-plasma, corn and whey proteins, outcomes of a randomized double blind controlled trial",
+    "journal": "Current Research in Food Science",
+    "year": 2023,
+    "doi": "10.1016/j.crfs.2023.100588",
+    "pmid": "37781412",
+    "pmcid": "PMC10539881"
+  },
+  "population": {
+    "n": 36,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 62.3,
+      "sd": 7.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "36 apparently healthy, non-smoking adults (17 men, 19 women) without metabolic, gastrointestinal, inflammatory or chronic disease, recruited around Wageningen. Age is mean (SD) from Methods, Subjects, and BMI is mean (SD) from the Abstract and Table 1. The stated 30-70 year age range and 18.5-24.9 kg/m2 BMI range read as recruitment criteria and are not entered as observed minima and maxima (the reported mean BMI is 25)."
+  },
+  "protocols": [
+    {
+      "name": "fasting_rest",
+      "description": "Test day 2 before the intervention week: fasting (nothing but water after 20:00 the previous evening), blood pressure and heart rate at rest, then a fasting blood sample",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose before the whey protein week (the benchmark arm of the crossover, same 36 people in all three arms)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 4, row 'Glucose (mmol/L)', column WP before",
+        "quote": "Glucose (mmol/L) | 5.2 ± 0.4"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting plasma insulin before the whey protein week",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.2,
+      "unit": "uIU/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.1,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 4, row 'Insulin (uIU/ml)', column WP before",
+        "quote": "Insulin (uIU/ml) | 9.2 ± 7.1"
+      }
+    },
+    {
+      "id": "resting_sbp",
+      "description": "Resting systolic blood pressure after 10 min of rest, before the whey protein week",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 125,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 18,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 4, row 'Systolic BP (mmHg)', column WP before",
+        "quote": "Systolic BP (mmHg) | 125 ± 18"
+      }
+    },
+    {
+      "id": "resting_dbp",
+      "description": "Resting diastolic blood pressure after 10 min of rest, before the whey protein week",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 4, row 'Diastolic BP (mmHg)', column WP before",
+        "quote": "Diastolic BP (mmHg) | 71 ± 9"
+      }
+    },
+    {
+      "id": "resting_hr",
+      "description": "Resting heart rate, before the whey protein week",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 61,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 4, row 'Heart Rate (bpm)', column WP before",
+        "quote": "Heart Rate (bpm) | 61 ± 9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Pre-intervention fasting glucose, insulin, blood pressure and heart rate of the BP and CP periods (Table 4): repeat baselines of the same 36 people, entered once from the WP period",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_repeated_baseline"
+      }
+    },
+    {
+      "what": "Fasting glucose, insulin, blood pressure and heart rate after one week of 40 g/day bovine-plasma, corn or whey protein on top of the habitual diet, and the between-protein differences in change (Table 4); the habitual diet is not reported",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_supplementation"
+      }
+    },
+    {
+      "what": "Blood pressure rise on bovine-plasma protein, which the authors attribute to about 8.5 g/day of added salt (Table 4, Discussion)",
+      "missing": {
+        "kind": "input",
+        "name": "dietary_sodium"
+      }
+    },
+    {
+      "what": "Postprandial total and essential amino acid curves 0-180 min after 20 g of bovine-plasma, corn or whey protein in 12 participants, with AUC, peak height and time-to-peak (Figures 2-4, supplementary tables)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "Augmentation index before and after each protein week (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "augmentation_index"
+      }
+    },
+    {
+      "what": "Central systolic blood pressure before and after each protein week (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "central_blood_pressure"
+      }
+    },
+    {
+      "what": "Urinary multi-sugar excretion ratios after an acetylsalicylic acid challenge, before and after each protein week (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "intestinal_permeability"
+      }
+    }
+  ]
+}

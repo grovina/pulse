@@ -1,0 +1,61 @@
+{
+  "paper": "ueno-2023",
+  "citation": {
+    "authors": "Ueno M",
+    "title": "Relationships between drinking habits, psychological resilience, and salivary cortisol responses on the Trier Social Stress Test-Online among Japanese people",
+    "journal": "BMC Psychology",
+    "year": 2023,
+    "doi": "10.1186/s40359-023-01297-x",
+    "pmid": "37641113",
+    "pmcid": "PMC10464479"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol at seven times around the online Trier Social Stress Test (-25 to 55 min from stressor start) in four resilience-by-drinking groups of Japanese men. The values appear only in Figure 3, and neither the caption nor the Methods says whether its error bars are SD or SEM.",
+      "location": {
+        "where": "Figure 3 caption",
+        "quote": "Salivary cortisol responses for TSST-OL in each group, notably, the low-resilient–low-alcohol (LRLA, n = 10), low-resilience–high-alcohol (LRHA, n = 6), high-resilience–low-alcohol (HRLA, n = 7), and high-resilience–high-alcohol (HRHA, n = 13) groups"
+      }
+    },
+    {
+      "what": "Cortisol rise from the pre-stressor sample (T2) to the peak (T5) in three of the four groups, and no significant rise in the high-resilience, high-alcohol group. These are significance statements with no printed values.",
+      "location": {
+        "where": "Results, Salivary cortisol levels",
+        "quote": "multiple comparisons showed that cortisol levels were significantly higher at T5 (peak) compared to at T2 (baseline) in the LRLA, LRHA, and HRLA groups (p < .05)"
+      }
+    },
+    {
+      "what": "Resting pre-stressor arm (a calming video before the stressor, in an experiment run in the afternoon or evening), the only part that needs no stressor. Its salivary cortisol is plotted per group only, with unlabelled error bars and no pooled value.",
+      "location": {
+        "where": "Methods, Online experiment (TSST-OL)",
+        "quote": "After 25 min, saliva samples and self-rated stress reports were requested (T2)."
+      }
+    },
+    {
+      "what": "Counts of cortisol responders and non-responders in each group, using a fixed rise from T2 to T5 as the threshold",
+      "location": {
+        "where": "Results, Salivary cortisol levels",
+        "quote": "six (60%) and four (40%) responders and non-responders were detected in the LRLA group, five (83%) and one (17%) in the LRHA group, four (57%) and three (43%) in the HRLA group"
+      }
+    },
+    {
+      "what": "Self-rated stress on a 5-point scale at the seven time points (Figure 2), highest just after the math task",
+      "location": {
+        "where": "Results, Self-rated stress",
+        "quote": "Multiple comparisons showed significantly higher values at T4 compared to all other time points (p < .05)."
+      }
+    },
+    {
+      "what": "Salivary DHEA over the same protocol, given only in a supplementary figure",
+      "location": {
+        "where": "Methods, Participants and sample size rationale",
+        "quote": "The results of the DHEA are provided as supplemental data (Supplementary Fig. 1)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The salivary cortisol values appear only in Figure 3 with error bars not identified as SD or SEM, so none can be entered, and the model would also lack a salivary cortisol series and a psychosocial stressor input for them."
+}

@@ -1,0 +1,114 @@
+{
+  "paper": "zhang-2023",
+  "citation": {
+    "authors": "Zhang X, Scheijen JL, Stehouwer CD, et al.",
+    "title": "Increased methylglyoxal formation in plasma and tissues during a glucose tolerance test is derived from exogenous glucose",
+    "journal": "Clinical Science (London, England : 1979)",
+    "year": 2023,
+    "doi": "10.1042/cs20220753",
+    "pmid": "36661051",
+    "pmcid": "PMC10133870"
+  },
+  "population": {
+    "n": 12,
+    "sex": "male",
+    "age_years": {
+      "mean": 25.0,
+      "sd": null,
+      "min": 21.0,
+      "max": 30.0
+    },
+    "bmi": {
+      "mean": 22.5,
+      "sd": null,
+      "min": 19.2,
+      "max": 24.7
+    },
+    "status": "healthy",
+    "description": "12 healthy males reporting no medication use; average age 25 years (range 21-30) and average BMI 22.5 kg/m2 (range 19.2-24.7)."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_50g",
+      "description": "50 g oral glucose (2% of it universally 13C-labelled) after an overnight fast, observed for 6 h",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_time_to_peak",
+      "description": "Time of the plasma glucose peak after 50 g oral glucose, from the unlabelled (12C6) glucose curve. This curve carries nearly all of plasma glucose; its baseline subtraction does not move the peak time. The paper calls it a calculated peak.",
+      "marker": "glucose",
+      "statistic": "time_to_peak",
+      "protocols": [
+        "ogtt_50g"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 361
+      },
+      "value": 41,
+      "unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.1,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row '12C6 glucose', column 'Tmax (mean ± SEM, unit)'",
+        "quote": "12C6 glucose | 328114 ± 40611 (peak area MS) | 41 ± 4.1 (min)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma 12C6 glucose time course and Cmax, given only as baseline-corrected mass spectrometry peak area (Table 1, Figure 1A)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Labelled 13C6 (exogenous) plasma glucose time course, Cmax and Tmax, dose-corrected peak area (Table 1, Figure 1A)",
+      "missing": {
+        "kind": "marker",
+        "name": "exogenous_plasma_glucose"
+      }
+    },
+    {
+      "what": "Plasma 12C3 and 13C3 methylglyoxal time courses, Cmax and Tmax during the OGTT (Table 1, Figure 1B)",
+      "missing": {
+        "kind": "marker",
+        "name": "methylglyoxal"
+      }
+    },
+    {
+      "what": "Protein-bound and free plasma MG-H1 and CEL during the OGTT (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "advanced_glycation_endproducts"
+      }
+    },
+    {
+      "what": "Mouse intraperitoneal glucose tolerance test: blood glucose and 13C3 methylglyoxal in plasma and tissues (Figure 4)",
+      "missing": {
+        "kind": "population",
+        "name": "animal_subjects"
+      }
+    }
+  ]
+}

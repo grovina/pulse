@@ -1,0 +1,54 @@
+{
+  "paper": "engler-2023",
+  "citation": {
+    "authors": "Engler H, Brinkhoff A, Wilde B et al.",
+    "title": "Endotoxin-Induced Physiological and Psychological Sickness Responses in Healthy Humans: Insights into the Post-Acute Phase",
+    "journal": "Neuroimmunomodulation",
+    "year": 2023,
+    "doi": "10.1159/000534444",
+    "pmid": "37797587",
+    "pmcid": "PMC10623394"
+  },
+  "reported": [
+    {
+      "what": "Peak body temperature after intravenous endotoxin (0.8 ng/kg) in 18 healthy men, mean with SEM. No placebo value or time course is printed. This could be entered if the model had an endotoxin input.",
+      "location": {
+        "where": "Results, Systemic Inflammatory Response",
+        "quote": "a subfebrile rise in body temperature (F[8, 136] = 29.9, p < 0.001; peak: 37.7 ± 0.1°C; data not shown)"
+      }
+    },
+    {
+      "what": "Salivary cortisol after endotoxin against placebo over the acute phase (Figure 3). The endotoxin arm needs the missing input. Both arms are saliva (free) cortisol, which is not the model's blood cortisol series.",
+      "location": {
+        "where": "Results, Salivary Cortisol Response; Figure 3",
+        "quote": "salivary cortisol levels were significantly increased during the acute phase after LPS treatment, reaching peak levels at 3 h and remaining elevated until 6 h post injection"
+      }
+    },
+    {
+      "what": "Placebo-arm salivary cortisol, with SEM error bars, in the acute phase and in morning, noon and evening samples over the following 3 days (Figure 3). It is not entered because saliva cortisol is not comparable with the model's blood cortisol.",
+      "location": {
+        "where": "Results, Salivary Cortisol Response; Figure 3",
+        "quote": "Additional analyses in saliva samples collected in the morning, noon, and evening of the subsequent 3 days revealed pronounced circadian changes but no significant differences in diurnal cortisol profiles between placebo and endotoxin conditions."
+      }
+    },
+    {
+      "what": "Plasma IL-6 and IL-1ra and serum CRP time courses in both arms (Figure 1). The model has no series for any of them.",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "Plasma concentrations of IL-6 (a) and IL-1ra (b) and the serum level of CRP (c) during acute and post-acute phases after treatment with placebo and LPS (0.8 ng/kg), respectively. Means ± SEMs are shown."
+      }
+    },
+    {
+      "what": "Physical symptoms, calmness, alertness, sleepiness, mood and state anxiety questionnaire scores in both arms (Figure 2)",
+      "location": {
+        "where": "Results, Self-Reported Physical and Psychological Sickness Symptoms; Figure 2",
+        "quote": "Endotoxin administration induced a significant increase in physical symptoms (GASE score: F(8, 136) = 15.5, p < 0.001; Fig. 2a)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "endotoxin"
+  },
+  "detail": "The experiment is an intravenous endotoxin challenge, which no protocol input can express, and the placebo arm reports only salivary cortisol, cytokines, CRP and questionnaire scores, none of which is a model series."
+}

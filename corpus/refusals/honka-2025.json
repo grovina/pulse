@@ -1,0 +1,89 @@
+{
+  "paper": "honka-2025",
+  "citation": {
+    "authors": "Honka MJ, Rebelos E, Pekkarinen L, et al.",
+    "title": "Hepatic Glucose Uptake During Euglycemic Hyperinsulinemia Associates With Glycemia During Oral Glucose Tolerance Test",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2025,
+    "doi": "10.1210/jendso/bvaf054",
+    "pmid": "40391305",
+    "pmcid": "PMC12086998"
+  },
+  "reported": [
+    {
+      "what": "Whole cohort (n = 120, no diabetes): median and range of fasting glucose, 2 h OGTT glucose and clamp M-value. No mean or between-person SD is printed in the main text or tables.",
+      "location": {
+        "where": "Methods, Participants",
+        "quote": "insulin sensitivity (median M-value 32.9, range 5.7-86.1 µmol/kg body weight/min), and glycemic control (median fasting glucose 5.4 mmol/L, range 3.0-6.85 mmol/L; median OGTT 2 hours glucose 5.9, range 2.9-10.3 mmol/L)"
+      }
+    },
+    {
+      "what": "Fasting plasma glucose, median (quartiles), in groups split at the median OGTT glucose AUC",
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose', columns Low and High OGTT glucoseAUC",
+        "quote": "Fasting plasma glucose (mmol/L) | 5.2 (5.0; 5.6) | 5.6 (5.3; 6.0)"
+      }
+    },
+    {
+      "what": "Fasting plasma insulin, median (quartiles), in the same two groups",
+      "location": {
+        "where": "Table 1, row 'Fasting plasma insulin'",
+        "quote": "Fasting plasma insulin (pmol/L) | 33 (24; 47) | 54 (30; 77)"
+      }
+    },
+    {
+      "what": "OGTT 120 min plasma glucose, median (quartiles), in the same two groups, which were chosen by OGTT glucose",
+      "location": {
+        "where": "Table 1, row 'OGTT 120 min plasma glucose'",
+        "quote": "OGTT 120 min plasma glucose (mmol/L) | 5.2 (4.2; 5.7) | 7.2 (6.0; 7.9)"
+      }
+    },
+    {
+      "what": "OGTT 120 min plasma insulin, median (quartiles), in the same two groups",
+      "location": {
+        "where": "Table 1, row 'OGTT 120 min plasma insulin'",
+        "quote": "OGTT 120 min plasma insulin (pmol/L) | 132 (90; 192) | 336 (156; 504)"
+      }
+    },
+    {
+      "what": "OGTT glucose area under the curve, median (quartiles), in the two groups that this quantity defines",
+      "location": {
+        "where": "Table 1, row 'OGTT glucoseAUC'",
+        "quote": "OGTT glucoseAUC (mmol min/L) | 711 (653; 784) | 963 (891; 1082)"
+      }
+    },
+    {
+      "what": "Endogenous glucose production during the 40 mU/m2/min clamp, median (quartiles), in the same two groups. No measured clamp insulin or glucose level is printed, so the clamp arm could not be entered either.",
+      "location": {
+        "where": "Table 1, row 'Endogenous glucose production'",
+        "quote": "Endogenous glucose production (µmol/body weight kg/min) | −0.5 (−7.4; 3.4) | 4.1 (0.2; 8.6)"
+      }
+    },
+    {
+      "what": "Whole-body insulin sensitivity (M-value) during the clamp, median (quartiles), in the same two groups",
+      "location": {
+        "where": "Table 1, row 'M-value'",
+        "quote": "M-value (µmol/body weight kg/min) | 42.7 (30.7; 57.3) | 26.5 (17.1; 37.0)"
+      }
+    },
+    {
+      "what": "Hepatic and femoral muscle glucose uptake by [18F]FDG PET, median (quartiles). These are organ uptake rates per tissue volume or mass, for which the model has no series.",
+      "location": {
+        "where": "Table 1, row 'Hepatic GU'",
+        "quote": "Hepatic GU (µmol/tissue L/min) | 21.2 (16.6; 30.3) | 20.4 (14.5; 26.1)"
+      }
+    },
+    {
+      "what": "Multiple regressions predicting OGTT glucose AUC from clamp, PET and OGTT-derived predictors (Tables 2-6). These are statistics of the authors' own fits and not Pearson correlations between two markers.",
+      "location": {
+        "where": "Results, Primary Regression Finding",
+        "quote": "The model explained 30% in variation in OGTT glucose AUC (P = 3.0E-8)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every level in the paper is a median (with a range for the whole cohort, or quartiles for two groups split by the measured OGTT glucose AUC), no mean, spread SD, correlation coefficient or time course is printed, and so no number fits the available statistics."
+}

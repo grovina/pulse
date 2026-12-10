@@ -1,0 +1,54 @@
+{
+  "paper": "plank-2024",
+  "citation": {
+    "authors": "Plank AC, Maschke J, Mestermann S, Janson-Schmitt J, Sturmbauer S, Eichler A, Rohleder N",
+    "title": "Association of perinatal characteristics with biomarkers of stress and inflammation in young adults: An exploratory study",
+    "journal": "Comprehensive Psychoneuroendocrinology",
+    "year": 2024,
+    "doi": "10.1016/j.cpnec.2024.100249",
+    "pmid": "39100802",
+    "pmcid": "PMC11296062"
+  },
+  "reported": [
+    {
+      "what": "Resting salivary cortisol before the Trier Social Stress Test, in women and men, as mean (SD) of lg-transformed values (Table 1). This is saliva, not blood cortisol.",
+      "location": {
+        "where": "Table 1, outcome measures, row 'cortisol baseline' (females, males)",
+        "quote": "cortisol baseline | 46 | 0.70 (0.28) | 20 | 0.78 (0.28)"
+      }
+    },
+    {
+      "what": "Salivary cortisol time course from T0 to T6 around the stress test, mean and SEM, for men and for women with and without sex hormone use. Cortisol non-responders are excluded (Fig. 1A).",
+      "location": {
+        "where": "Fig. 1 caption, panel A",
+        "quote": "Data points: mean values, error bars: standard error of the mean. HU: (sex) hormone use. (A) males: n = 18; females, no HU: n = 16; females, HU: n = 18"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase before and after the stress test, by sex (Table 1, Fig. 1B)",
+      "location": {
+        "where": "Table 1, outcome measures, row 'sAA baseline' (females, males)",
+        "quote": "sAA baseline | 48 | 1.68 (0.44) | 20 | 1.90 (0.45)"
+      }
+    },
+    {
+      "what": "Plasma interleukin-6 before the stress test and 30 and 120 min after it, by sex and sex hormone use (Table 1, Fig. 1C)",
+      "location": {
+        "where": "Methods, IL-6 plasma levels",
+        "quote": "Blood was collected into EDTA-coated monovettes at T0, T4 and T7"
+      }
+    },
+    {
+      "what": "Regression coefficients and correlations of birth weight, birth mode, breastfeeding and vaccination status with the cortisol, alpha-amylase and IL-6 baseline and stress-response measures (Tables 2 and 3, Results)",
+      "location": {
+        "where": "Results, Pre-analyses",
+        "quote": "birth weight and cortisol recovery (r = 0.419, p = 0.003; n = 47)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "salivary_cortisol"
+  },
+  "detail": "The only cortisol measured is salivary, at a few nmol/L, which is not comparable with the model's blood cortisol. The other outcomes (alpha-amylase, IL-6) have no model series, and the stress-test responses would also need a psychosocial stress input."
+}

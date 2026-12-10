@@ -1,0 +1,61 @@
+{
+  "paper": "linnig-2025",
+  "citation": {
+    "authors": "Linnig K, Seel S, von Dawans B, et al.",
+    "title": "Open TSST VR: Psychobiological reactions to an open version of the Trier Social Stress Test in virtual reality",
+    "journal": "Behavior Research Methods",
+    "year": 2025,
+    "doi": "10.3758/s13428-025-02662-x",
+    "pmid": "40234329",
+    "pmcid": "PMC12000176"
+  },
+  "reported": [
+    {
+      "what": "Study 1 (50 healthy men): heart rate through the preparation, speech and arithmetic phases of the Open TSST-VR and of the active control, mean with SEM (Figure 2d, plot only). Both arms need a psychological stress input: the control is itself a speaking and counting task in virtual reality.",
+      "location": {
+        "where": "Study 1, Results, Heart rate",
+        "quote": "Pairwise comparisons revealed a higher heart rate during the TSST-VR preparation phase than in the control condition, t(48) = 2.14, p = 0.04, (Fig. 2d)."
+      }
+    },
+    {
+      "what": "Study 1: baseline heart rate before the task in both groups (Figure 2d, plot only). It was recorded while standing, a posture the protocol cannot express, after instructions to consume nothing but water for 2 h before testing.",
+      "location": {
+        "where": "Study 1, Method, Heart rate monitoring",
+        "quote": "Heart rate (HR) was calculated based on RR intervals and averaged over 5-min segments: baseline while standing, preparation phase, and first and second part of the TSST/control condition."
+      }
+    },
+    {
+      "what": "Study 1: free salivary cortisol at eight times in both groups, mean with SEM (Figure 2b, plot only), and baseline-to-peak responder counts (Figure 2c). The model's cortisol series is plasma cortisol, and free salivary cortisol is not comparable with it.",
+      "location": {
+        "where": "Study 1, Results, Free salivary cortisol",
+        "quote": "There were more responders (baseline-peak > 2.5 nmol/l) in the TSST-VR (n = 9; 36%) compared to the control condition (n = 2; 8%), confirmed by a significant Fisher’s exact test (p = 0.04)."
+      }
+    },
+    {
+      "what": "Study 2 (46 men and women, crossover): heart rate and salivary cortisol around the Open TSST-VR and the control, by sex and session order (Figures 5 and 6, plots only)",
+      "location": {
+        "where": "Study 2, Results, Free salivary cortisol",
+        "quote": "Thirteen (28.3%; four women) participants showed this response after the TSST-VR and four (8.7%; one woman) after the placebo procedure."
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase in both studies, reported in the text only as ANOVA statistics. The model has no series for it.",
+      "location": {
+        "where": "Study 1, Results, Salivary alpha-amylase",
+        "quote": "For salivary alpha-amylase, there was also a significant main effect for time, F(3.88, 186.43) = 4.36, ε = 0.61, p < 0.01, η2G = 0.02"
+      }
+    },
+    {
+      "what": "Self-reported stress on visual analog scales in both studies (Figures 2a and 4). This is a questionnaire score, which the model does not cover.",
+      "location": {
+        "where": "Study 1, Results, Subjective reactions",
+        "quote": "Pairwise comparisons revealed higher subjective stress + 17 min (after the VR induction) for participants in the TSST-VR compared to the control condition"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress"
+  },
+  "detail": "The paper's results are responses to a psychosocial stressor and its speaking-task control, which no protocol input can express; the pre-task values are no substitute, because baseline heart rate was recorded standing and cortisol was measured only in saliva."
+}

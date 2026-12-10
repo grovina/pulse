@@ -1,0 +1,61 @@
+{
+  "paper": "matthaeus-2024",
+  "citation": {
+    "authors": "Matthaeus H, Heim C, Voelkle MC, et al.",
+    "title": "Reducing neuroendocrine psychosocial stress response through socio-emotional dyadic but not mindfulness online training",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2024,
+    "doi": "10.3389/fendo.2024.1277929",
+    "pmid": "38978617",
+    "pmcid": "PMC11228163"
+  },
+  "reported": [
+    {
+      "what": "Baseline salivary free cortisol on arrival, mean ± SD, for the socio-emotional (n = 52), mindfulness (n = 42) and untrained control (n = 44) groups. This is the only cortisol concentration printed in the text or tables. It is salivary, not the model's blood cortisol. It was also drawn between noon and 6 p.m., with eating avoided for 2 hours but earlier meals not described.",
+      "location": {
+        "where": "Table 1, row 'Cortisol baseline (nmol/l)', columns SE, MB, CG",
+        "quote": "Cortisol baseline (nmol/l) | 3.33 ± 2.67 | 3.31 ± 1.61 | 4.2 ± 2.02"
+      }
+    },
+    {
+      "what": "Salivary cortisol time course through the Trier Social Stress Test (-40, -10, 10, 20, 30, 40, 55 min) in all three groups, with SE bars. The plotted values are model-extracted means on a Yeo-Johnson transformed scale (Table 2 footnote), although the axis is labelled nmol/l, so they cannot be read as concentrations.",
+      "location": {
+        "where": "Materials and methods, Data processing; Figure 2A; Table 2 footnote",
+        "quote": "Cortisol data were transformed using the Yeo-Johnson transformation (58) with a λ value of -0.44"
+      }
+    },
+    {
+      "what": "Differences between the control and socio-emotional groups in cortisol at +10 to +40 min after the stressor, given with p-values only and no spread",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "at timepoint +10 (Δmean = 0.12, p = .012), +20 (Δmean = 0.13, p = .019), +30 (Δmean = 0.14, p = .033) and +40 (Δmean = 0.13, p = .047)."
+      }
+    },
+    {
+      "what": "Between-group differences in total cortisol output (AUCg), with p-values only, no spread and no unit",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "We found significantly higher total cortisol output (AUCg) in CG as compared with the SE (Δmean = 11.29, p = .009), but not between CG and MB (Δmean = 7.32, p = .182)"
+      }
+    },
+    {
+      "what": "Percentage reduction of the baseline-to-peak cortisol increase after dyad training compared with control",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "Compared to the control group, the percentage reduction in the baseline-to-peak increase (Δcortisol) was 36% for dyad training (t dyad = 2.28, p = .025)."
+      }
+    },
+    {
+      "what": "Subjective stress (STAI), arousal and valence over the stress test, shown as plots with no group differences in stress response reported. These are questionnaire scores, outside the physiology the model covers.",
+      "location": {
+        "where": "Materials and methods, Trier social stress test; Figure 2B-D",
+        "quote": "Subjective stress was assessed at 10, 30, and 55 min"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "salivary_cortisol"
+  },
+  "detail": "Every cortisol result is salivary free cortisol, which the model has no series for (its cortisol is a blood level on a much higher scale); entering the stress-test response would also need a psychosocial-stress input and untransformed values, and food intake before the arrival baseline is not described."
+}

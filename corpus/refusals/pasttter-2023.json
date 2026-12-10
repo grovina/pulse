@@ -1,0 +1,40 @@
+{
+  "paper": "pasttter-2023",
+  "citation": {
+    "authors": "Pastötter B, von Dawans B, Domes G, et al.",
+    "title": "The Forward Testing Effect Is Resistant to Acute Psychosocial Retrieval Stress",
+    "journal": "Experimental Psychology",
+    "year": 2023,
+    "doi": "10.1027/1618-3169/a000571",
+    "pmid": "36916699",
+    "pmcid": "PMC10388236"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol and alpha amylase responses in the TSST-G stress group and the control group (128 students in all). The main text only says the manipulation checks succeeded. It refers to the Electronic Supplemental Materials (ESM 1) for the descriptive statistics and statistical results, and ESM 1 is not part of the text provided.",
+      "location": {
+        "where": "Results, Manipulation Checks",
+        "quote": "All manipulation checks regarding physiological responses (cortisol, alpha amylase) and subjective stress ratings (subjective stress experience, mood, physical well-being, physical tension, feeling of control, need for contact) were successful, thus validating the stress induction (see ESM 1 for the detailed methods, descriptive statistics, and statistical results)."
+      }
+    },
+    {
+      "what": "Timing of the eight saliva samples and of the TSST-G or control phases (Figure 1B). The figure is a schematic of phases and durations with no measured values. The stress arm would also need a psychosocial stress input, which the protocol format does not have.",
+      "location": {
+        "where": "Method, TSST-G Protocol",
+        "quote": "The stress induction phase between study and test of List 3 lasted about 28 min. Eight saliva samples (Salivette; Sarstedt, Nümbrecht, Germany) were collected from each participant throughout the session."
+      }
+    },
+    {
+      "what": "Immediate and final word-list recall (percent correct) and number of prior list intrusions, by practice strategy and stress group, as mean (SE) in Table 1. These are cognitive outcomes that the model has no series for, in the control group as well as the stress group.",
+      "location": {
+        "where": "Table 1, Control group, immediate recall, Testing row",
+        "quote": "Control | Immediate recall | Testing | 72.40 (3.07) | 71.09 (2.92) | 50.78 (3.88) | 0.59 (0.33)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The only physiological measure the model could hold (salivary cortisol, including in the unstressed control group) has no values printed in the main text, tables or figure, and the printed results are memory recall and intrusion counts, which the model has no series for."
+}

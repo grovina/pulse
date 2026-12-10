@@ -1,0 +1,81 @@
+{
+  "paper": "pinkson-2023",
+  "citation": {
+    "authors": "Pinkson S, Trejo J, Mendoza A, et al.",
+    "title": "OR31-05 Long-Term Effects Of Gender Affirming Hormone Therapy On Insulin Sensitivity, Insulin Secretion, And Glucose Tolerance",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2023,
+    "doi": "10.1210/jendso/bvad114.2101",
+    "pmcid": "PMC10554855"
+  },
+  "reported": [
+    {
+      "what": "Clamp insulin sensitivity (M-value, last 30 minutes) in transwomen and cisgender men. The clamp's plasma insulin and glucose levels are not printed (only an insulin infusion rate), the dose of the IVGTT that precedes the clamp is not printed, and the ± is not labelled SD or SEM.",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "There was no difference in insulin sensitivity (M-value) between transwomen and cisgender men (6.9 ± 1.2 vs 7.0 ± 1.4 mg.kg/min, p=ns)"
+      }
+    },
+    {
+      "what": "Clamp M-value in transmen and cisgender women, with the same missing clamp levels, IVGTT dose and uncertainty label",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "while it tended to be worse in transmen compared to cisgender women ( 6.03 ± 1.0 vs 7.7± 0.6 mg.kg/min, p=0.1)"
+      }
+    },
+    {
+      "what": "Inverse correlation of clamp M-value with BMI. It depends on the same clamp that cannot be written, and the abstract does not print its n or say clearly which subjects it pools.",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "In both groups M-Value was inversely related to BMI (r=-0.59; p<0.05)."
+      }
+    },
+    {
+      "what": "OGTT glucose AUC in transmen and cisgender women. The glucose load, the AUC unit and the span of the area are not printed with it, and the ± is not labelled.",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "The glucose AUC was higher in transmen vs cisgender women (5,487 ± 994 vs. 3,420 ± 533; P < 0.05)."
+      }
+    },
+    {
+      "what": "The clamp as run: IVGTT followed by an 80 mU/m2/min euglycemic clamp, with no IVGTT dose and no measured insulin or glucose level",
+      "location": {
+        "where": "Abstract, methods",
+        "quote": "participated in an OGTT and Botnia clamp (IV glucose tolerance test: IVGTT followed by hyperinsulinemic (80 mU.m2/min euglycemic clamp)."
+      }
+    },
+    {
+      "what": "Body fat content in percent, trans against cis men and women. The model carries fat mass in kg and no body weight is printed.",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "The body fat content was not different between trans or cis men (36 ± 3 vs 35 ± 1.4 % ) while it was higher in trans vs cis women (40 ± 0.8 vs 30 ± 3%)."
+      }
+    },
+    {
+      "what": "Plasma estradiol and total testosterone levels, for which the model has no series",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "Plasma estradiol in transwomen was 209 ± 92 pg/ml vs. 32 ± 6 pg/ml in cisgender men. Similarly, the total testosterone level in transmen was 319 ± 57 vs. 19 ± 4 ng/dl in cisgender women."
+      }
+    },
+    {
+      "what": "HbA1c in the four groups, for which the model has no series",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "There was no difference in HbA1c (5.4 ± 0.2 vs 5.2 ± 0.2%, p=ns) between transwomen and cismen and (5.6 ± 0.1 vs 5.5 ± 0.1, p=ns) transmen and ciswomen."
+      }
+    },
+    {
+      "what": "HDL cholesterol in transmen and cisgender women, for which the model has no series",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "HDL cholesterol was lower in transmen (41 ± 2.5 vs 55 ± 4 mg/dL, p<0.05) versus cisgender women"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "This conference abstract prints no OGTT glucose load, IVGTT dose or clamp plasma insulin and glucose levels, so neither the glucose AUC nor the M-value (nor its correlation with BMI) has a protocol that can be written, and its other numbers are markers or units the model cannot take."
+}

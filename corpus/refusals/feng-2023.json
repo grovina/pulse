@@ -1,0 +1,54 @@
+{
+  "paper": "feng-2023",
+  "citation": {
+    "authors": "Feng YZ, Chen JT, Hu ZY, et al.",
+    "title": "Effects of Sleep Reactivity on Sleep Macro-Structure, Orderliness, and Cortisol After Stress: A Preliminary Study in Healthy Young Adults",
+    "journal": "Nature and Science of Sleep",
+    "year": 2023,
+    "doi": "10.2147/nss.s415464",
+    "pmid": "37434994",
+    "pmcid": "PMC10332417"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol (mean ± SD) at -20, +1, +15 and +30 min relative to the end of the Trier Social Stress Test, in the high (H-SR) and low (L-SR) sleep reactivity subgroups of the stress group. This is the pre-stress baseline row; the unit (nmol/L) is printed on the Figure 3 axis. The value is salivary free cortisol, which cannot be entered as the model's plasma cortisol level.",
+      "location": {
+        "where": "Table 4, row '−20' (columns H-SR, L-SR)",
+        "quote": "−20 | 8.2±1.4 | 7.7±1.2"
+      }
+    },
+    {
+      "what": "Peak salivary cortisol response to the stress test at +15 min, H-SR and L-SR subgroups",
+      "location": {
+        "where": "Table 4, row '+15' (columns H-SR, L-SR)",
+        "quote": "+15 | 10.7±1.1 | 9.5±1.3"
+      }
+    },
+    {
+      "what": "Salivary cortisol during recovery at +30 min, H-SR and L-SR subgroups (the +1 min row is also in Table 4)",
+      "location": {
+        "where": "Table 4, row '+30' (columns H-SR, L-SR)",
+        "quote": "+30 | 9.5±1.6 | 8.1±1.7"
+      }
+    },
+    {
+      "what": "Polysomnography on the night after the stress test or on a control night, in four stress-by-sleep-reactivity groups: total sleep time, wake after sleep onset, efficiency, latencies, stage durations and percentages, and REM density",
+      "location": {
+        "where": "Table 2, row 'TST (min)'",
+        "quote": "TST (min) | 321.0±65.7 | 414.0±69.4 | 405.8±67.9 | 445.6±33.5"
+      }
+    },
+    {
+      "what": "EEG entropy (approximate, sample, fuzzy and multiscale) in wakefulness, REM, N1, N2 and N3, in the four groups",
+      "location": {
+        "where": "Table 3, row 'Wakefulness ApEn'",
+        "quote": "ApEn | 0.99±0.04 | 0.93±0.05 | 0.94±0.05 | 0.91±0.06"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychological_stress"
+  },
+  "detail": "The paper's response data follow a Trier Social Stress Test, which no protocol input can express. The only pre-stress and non-stress measurements are salivary cortisol (about 8 nmol/L, not comparable with the model's plasma cortisol; the control group gave no saliva) and sleep-stage and EEG-entropy outcomes, for which the model has no series."
+}
