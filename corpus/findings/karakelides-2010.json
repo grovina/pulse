@@ -1,0 +1,264 @@
+{
+  "paper": "karakelides-2010",
+  "citation": {
+    "authors": "Karakelides H, Irving BA, Short KR, et al.",
+    "title": "Age, Obesity, and Sex Effects on Insulin Sensitivity and Skeletal Muscle Mitochondrial Function",
+    "journal": "Diabetes",
+    "year": 2010,
+    "doi": "10.2337/db09-0591",
+    "pmid": "19833885",
+    "pmcid": "PMC2797949"
+  },
+  "population": {
+    "n": 48,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 19.0,
+      "max": 80.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 19.1,
+      "max": 34.3
+    },
+    "status": "unselected",
+    "description": "48 sedentary adults: 12 young lean, 12 young obese, 12 elderly lean and 12 elderly obese, six men and six women in each group. Diabetes, cardiovascular and thyroid disease were excluded, as was fasting glucose of 6.1 mmol/l or more. Age and BMI limits are the observed minima and maxima in Table 1, which prints medians. Peak VO2 is printed only in l/min and per kg fat-free mass, so vo2max is not entered.",
+    "traits": [
+      {
+        "name": "sedentary",
+        "what": "sedentary; exercising 2 or more days per week was an exclusion",
+        "location": {
+          "where": "Research Design and Methods, participants",
+          "quote": "Participants who reported exercising ≥2 days per week or whose fasting glucose levels were ≥6.1 mmol/l (≥110 mg/dl) were also excluded."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "young_fasted",
+      "description": "Young adults (lean and obese pooled), baseline vastus lateralis biopsy at 07:00 after the 22:00 snack (9 h, from the printed clock times)",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 9,
+      "population": {
+        "age_years": {
+          "mean": null,
+          "sd": null,
+          "min": 19.0,
+          "max": 29.0
+        }
+      },
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "elderly_fasted",
+      "description": "Elderly adults (lean and obese pooled), baseline biopsy at 07:00, 9 h after the 22:00 snack (from the printed clock times)",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 9,
+      "population": {
+        "age_years": {
+          "mean": null,
+          "sd": null,
+          "min": 65.0,
+          "max": 80.0
+        }
+      },
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "men_fasted",
+      "description": "Men (all age and BMI groups pooled), baseline biopsy at 07:00, 9 h after the 22:00 snack (from the printed clock times)",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 9,
+      "population": {
+        "sex": "male"
+      },
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "women_fasted",
+      "description": "Women (all age and BMI groups pooled), baseline biopsy at 07:00, 9 h after the 22:00 snack (from the printed clock times)",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 9,
+      "population": {
+        "sex": "female"
+      },
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "mapr_ppkm_elderly_over_young",
+      "description": "Maximal muscle mitochondrial ATP production per g tissue (PPKM substrates), elderly divided by young. Bars read from Figure 2A: young about 5.55 (SE 0.22), elderly about 3.98 (SE 0.30) µmol/min/g. SE of the ratio propagated for independent groups and widened slightly for reading error.",
+      "marker": "mitochondrial_capacity",
+      "statistic": "ratio_means",
+      "protocols": [
+        "young_fasted",
+        "elderly_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.72,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.07,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 2A, PPKM bars, read from the plot; ratio computed by the reader. Error bars are SE (caption).",
+        "quote": "MAPRs normalized to tissue weight showed an age effect, with the elderly groups having lower MAPRs using substrate combinations of SR, GM, PPKM, KG, and PCM but not PM (Fig. 2A)."
+      }
+    },
+    {
+      "id": "mapr_ppkm_women_over_men",
+      "description": "Maximal muscle mitochondrial ATP production per g tissue (PPKM), women divided by men. Bars read from Figure 2C: men about 5.40 (SE 0.27), women about 4.12 (SE 0.28) µmol/min/g. SE of the ratio propagated for independent groups and widened slightly for reading error.",
+      "marker": "mitochondrial_capacity",
+      "statistic": "ratio_means",
+      "protocols": [
+        "men_fasted",
+        "women_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.76,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.07,
+        "n": 24
+      },
+      "location": {
+        "where": "Figure 2C, PPKM bars, read from the plot; ratio computed by the reader. Error bars are SE (caption).",
+        "quote": "Figure 2C reveals that men had higher MAPRs normalized for tissue weight using all substrates except PCM."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Muscle ATP production per g tissue, obese against lean (PPKM, Figure 2B; BMI term in Table 3); the paper reports no significant BMI effect, and the model's prediction for this comparison does not move with its parameters",
+      "missing": {
+        "kind": "input",
+        "name": "bmi_effect_on_mitochondrial_capacity"
+      }
+    },
+    {
+      "what": "Glucose infusion rate during the 8-h clamp, its 240-480 min AUC and group and sex differences, per kg fat-free mass; body weight is not printed (Figure 1C-F, Table 3)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Fasting glucose, insulin and glucagon by group, as median (minimum, maximum) (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_range"
+      }
+    },
+    {
+      "what": "Fat mass by group, as median (minimum, maximum) (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_range"
+      }
+    },
+    {
+      "what": "Leptin by group, as median (minimum, maximum) in a printed unit of μg/ml that looks implausible (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Baseline plasma insulin by group before the clamp; the error bars are not labelled in the caption or methods (Figure 1B)",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Percent change in muscle ATP production after 8 h of insulin clamp with a concurrent amino acid infusion (Figure 3)",
+      "missing": {
+        "kind": "input",
+        "name": "amino_acid_infusion"
+      }
+    },
+    {
+      "what": "ATP production with the other substrate combinations (SR, PM, GM, KG, PCM); only PPKM, the multi-pathway mixture, stands for the single capacity series (Figure 2A-C)",
+      "missing": {
+        "kind": "marker",
+        "name": "substrate_specific_atp_production"
+      }
+    },
+    {
+      "what": "ATP production per mg mitochondrial protein, which separates mitochondrial quality from content (Figure 2D-F)",
+      "missing": {
+        "kind": "marker",
+        "name": "mitochondrial_protein_specific_atp_production"
+      }
+    },
+    {
+      "what": "Muscle mitochondrial DNA copy number by age and BMI group (Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "mtdna_copy_number"
+      }
+    },
+    {
+      "what": "Rank correlation of peak VO2 per kg fat-free mass with muscle ATP production (Figure 5)",
+      "missing": {
+        "kind": "operator",
+        "name": "spearman_correlation"
+      }
+    },
+    {
+      "what": "Peak VO2 in l/min and per kg fat-free mass, as median (minimum, maximum) (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_range"
+      }
+    },
+    {
+      "what": "Total and high molecular weight adiponectin by group (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "CRP, IL-6 and TNF-alpha by group (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_cytokines"
+      }
+    }
+  ]
+}

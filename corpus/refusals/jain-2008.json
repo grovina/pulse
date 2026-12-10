@@ -1,0 +1,75 @@
+{
+  "paper": "jain-2008",
+  "citation": {
+    "authors": "Jain R, Kabadi U, Kabadi M",
+    "title": "Is β-cell failure in type 2 diabetes mellitus reversible?",
+    "journal": "International Journal of Diabetes in Developing Countries",
+    "year": 2008,
+    "doi": "10.4103/0973-3930.41978",
+    "pmid": "19902031",
+    "pmcid": "PMC2772001"
+  },
+  "reported": [
+    {
+      "what": "Fasting glucose in 10 healthy age-matched men. The ± is not identified as SD or SEM.",
+      "location": {
+        "where": "Table 3, column 'FG (mM/l)', row Normal",
+        "quote": "Normal | 24 ± 2 | 4.9 ± 0.1 | 5.3 ± 0.2 | 02.5 ± 0.03 | 1.26 ± 0.2 | 0.72 ± 1.21"
+      }
+    },
+    {
+      "what": "Fasting glucose in 10 obese men with type 2 diabetes before treatment (insulin withdrawal, oral agents and weight loss). The ± is unidentified, and the value appears not to match the Figure 1 curve at minute 0.",
+      "location": {
+        "where": "Table 3, column 'FG (mM/l)', row Pre-treatment",
+        "quote": "Pre-treatment | 43 ± 7 | 9.6 ± 1.2 | 12.5 ± 0.9 | 0.28 ± 0.03 | 3.82 ± 1.0 | 0.02 ± 0.001"
+      }
+    },
+    {
+      "what": "Fasting glucose in the same men with diabetes after treatment. The ± is unidentified.",
+      "location": {
+        "where": "Table 3, column 'FG (mM/l)', row Post-treatment",
+        "quote": "Post-treatment | 33 ± 4bd | 6.8 ± 0.1ad | 6.2 ± 0.7bd | 0.4 ± 0.06bc | 2.28 ± 0.1 | 0.38 ± 0.11bd"
+      }
+    },
+    {
+      "what": "Glucose curves from 0 to 180 min of a 75 g OGTT for the healthy, pre-treatment and post-treatment groups. They are plotted with error bars that neither the caption nor the text identifies.",
+      "location": {
+        "where": "Materials and Methods (protocol); Figure 1, upper panel (curves)",
+        "quote": "Serum C-peptide and glucose levels were determined after an overnight fast and up to 180 min during OGTT with 75 g glucose"
+      }
+    },
+    {
+      "what": "C-peptide curves over the same OGTT in the three groups (Figure 1, lower panel), with unidentified error bars. The model also has no C-peptide series.",
+      "location": {
+        "where": "Abstract (protocol); Figure 1, lower panel (curves)",
+        "quote": "Serum C-peptide (CPEP) and glucose (G) concentrations were determined up to 180 min during an oral glucose tolerance test (OGTT) with 75 glucose in 10 obese men with T2DM"
+      }
+    },
+    {
+      "what": "Fasting C-peptide, the FG × FCPEP index and the insulinogenic index (CRCPEP/CRG) in the three groups. The ± is unidentified, and the healthy fasting C-peptide is printed as 02.5, which does not match the plotted value at minute 0.",
+      "location": {
+        "where": "Table 3, row Pre-treatment",
+        "quote": "Pre-treatment | 43 ± 7 | 9.6 ± 1.2 | 12.5 ± 0.9 | 0.28 ± 0.03 | 3.82 ± 1.0 | 0.02 ± 0.001"
+      }
+    },
+    {
+      "what": "HbA1c in the three groups, which the model has no series for. The ± is unidentified.",
+      "location": {
+        "where": "Table 3, column 'HbA1C (%)', row Post-treatment",
+        "quote": "Post-treatment | 33 ± 4bd | 6.8 ± 0.1ad | 6.2 ± 0.7bd | 0.4 ± 0.06bc | 2.28 ± 0.1 | 0.38 ± 0.11bd"
+      }
+    },
+    {
+      "what": "Fasting total cholesterol, triglycerides, HDL and LDL cholesterol, which the model has no series for. The ± is unidentified.",
+      "location": {
+        "where": "Table 2, row 'Triglycerides (mg/dl)'",
+        "quote": "Triglycerides (mg/dl) | 277 ± 41a | 142 ± 27ab | 137 ± 13"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The glucose values for all three groups (Table 3 and the Figure 1 OGTT curves) would otherwise be candidates for entry, but the text, table footnotes and figure caption never say whether the ± values or error bars are SD, SEM or something else."
+}

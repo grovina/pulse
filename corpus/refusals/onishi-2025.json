@@ -1,0 +1,61 @@
+{
+  "paper": "onishi-2025",
+  "citation": {
+    "authors": "Onishi Y, Ichihashi R, Kasuga M",
+    "title": "Sex Differences in Fasting Glucose Levels among Non-diabetic Japanese: Men Exhibit Higher Levels Than Women",
+    "journal": "Internal Medicine",
+    "year": 2025,
+    "doi": "10.2169/internalmedicine.5712-25",
+    "pmid": "40634098",
+    "pmcid": "PMC12945426"
+  },
+  "reported": [
+    {
+      "what": "Fasting plasma glucose after a 12 h overnight fast in non-diabetic Japanese, in all subjects, men and women, as median (IQR) only",
+      "location": {
+        "where": "Table 1, row 'Fasting glucose, mg/dL' (columns Total, Men, Women)",
+        "quote": "Fasting glucose, mg/dL | 91 (86, 98) | 93 (88, 101) | 90 (85, 96) | 0.001"
+      }
+    },
+    {
+      "what": "2-h glucose of the 75 g OGTT, in all subjects, men and women, as median (IQR) only",
+      "location": {
+        "where": "Table 1, row '2-h glucose, mg/dL' (columns Total, Men, Women)",
+        "quote": "2-h glucose, mg/dL | 118 (99, 145) | 118 (100, 146) | 119 (99, 142) | 0.816"
+      }
+    },
+    {
+      "what": "Insulinogenic index (0-30 min of the OGTT) by sex, as median (IQR); no insulin concentrations are printed",
+      "location": {
+        "where": "Table 1, row 'Insulinogenic index'",
+        "quote": "Insulinogenic index | 0.92 (0.57, 1.54) | 0.93 (0.57, 1.60) | 0.92 (0.56, 1.50) | 0.827"
+      }
+    },
+    {
+      "what": "HOMA-IR by sex, as median (IQR)",
+      "location": {
+        "where": "Table 1, row 'HOMA-IR'",
+        "quote": "HOMA-IR | 1.84 (1.25, 2.54) | 2.00 (1.37, 2.77) | 1.69 (1.14, 2.28) | 0.008"
+      }
+    },
+    {
+      "what": "Sex difference in fasting glucose (women against men) as a coefficient from a multiple regression adjusted for age, BMI, 2-h glucose, fat areas, insulinogenic index and HOMA-IR (Model 1; Models 2-4 in Tables 3-5 are variants). It is not an unadjusted difference of group means",
+      "location": {
+        "where": "Table 2, row 'Sex (vs. men)'",
+        "quote": "Sex (vs. men) | -2.99 (-5.29, -0.68) | -0.152 | 0.011 | 0.4055"
+      }
+    },
+    {
+      "what": "Prevalence of isolated impaired fasting glucose by sex (proportions of people above a threshold)",
+      "location": {
+        "where": "Table 1, row 'Isolated IFG'",
+        "quote": "Isolated IFG | 29/361 (8.0%) | 21/176 (11.9%) | 8/185 (4.3%) | 0.008"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every measured level (fasting and 2-h glucose, HOMA-IR, insulinogenic index) is printed only as a median with an interquartile range, and the other results are adjusted regression coefficients or prevalences, so no statistic in the contract can take any of them; with median (IQR) support, the sex-split fasting and 2-h glucose values could be entered."
+}

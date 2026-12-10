@@ -1,0 +1,237 @@
+{
+  "paper": "vaneeghen-2026",
+  "citation": {
+    "authors": "van Eeghen SA, Pyle L, Narongkiatikhun P, et al.",
+    "title": "Insulin Sensitivity and Associated Plasma Proteomics During Sex Hormone Therapy",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2026,
+    "doi": "10.1210/clinem/dgaf573",
+    "pmid": "41120110",
+    "pmcid": "PMC13017452"
+  },
+  "population": {
+    "n": 29,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "29 Amsterdam UMC participants with gender dysphoria, studied before and after 3 months of sex hormone therapy. Only the baseline (pre-hormone) values are entered. 16 were about to start feminizing therapy (assigned male at birth) and 13 masculinizing therapy (assigned female at birth). Age is printed only as median (IQR): 27 (22-31) and 20 (19-23) years. Eligibility was 17 to 40 years. Diabetes, kidney disease, cardiovascular disease, uncontrolled hypertension, previous sex hormone use and antihypertensive medication were exclusions. Some participants took other medication (Table 1).",
+    "traits": [
+      {
+        "name": "gender_dysphoria",
+        "what": "diagnosed with gender dysphoria (DSM-5), before any sex hormone therapy",
+        "location": {
+          "where": "Research Design and Methods, Participant Recruitment and Eligibility",
+          "quote": "diagnosed with gender dysphoria according to Diagnostic and Clinical Manual of Mental Disorders (fifth edition) criteria"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_assigned_male",
+      "description": "Baseline visit before feminizing hormone therapy: morning sample after a 12 h fast (participants assigned male at birth)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "population": {
+        "sex": "male",
+        "bmi": {
+          "mean": 27.1,
+          "sd": 7.3,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "baseline_assigned_female",
+      "description": "Baseline visit before masculinizing hormone therapy: morning sample after a 12 h fast (participants assigned female at birth)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "population": {
+        "sex": "female",
+        "bmi": {
+          "mean": 24.4,
+          "sd": 4.6,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_assigned_male",
+      "description": "Baseline fasting plasma glucose before feminizing hormone therapy (12 h fast)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_assigned_male"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose', column feminizing hormone therapy (n = 16)",
+        "quote": "Fasting plasma glucose, mmol/L | 5.2 (±0.5)"
+      }
+    },
+    {
+      "id": "fasting_glucose_assigned_female",
+      "description": "Baseline fasting plasma glucose before masculinizing hormone therapy (12 h fast)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_assigned_female"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose', column masculinizing hormone therapy (n = 13)",
+        "quote": "Fasting plasma glucose, mmol/L | 5.2 (±0.5) | 4.9 (±0.5)"
+      }
+    },
+    {
+      "id": "fat_mass_assigned_male",
+      "description": "Baseline fat mass by single-frequency bioimpedance before feminizing hormone therapy",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_assigned_male"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 30.2,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.5,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass, kg', column feminizing hormone therapy (n = 16)",
+        "quote": "Fat mass, kg | 30.2 (±13.5)"
+      }
+    },
+    {
+      "id": "fat_mass_assigned_female",
+      "description": "Baseline fat mass by single-frequency bioimpedance before masculinizing hormone therapy",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_assigned_female"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 23.3,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.7,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass, kg', column masculinizing hormone therapy (n = 13)",
+        "quote": "Fat mass, kg | 30.2 (±13.5) | 23.3 (±8.7)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Clamp M-value (glucose infusion per kg lean body mass) and M/I ratio at baseline in both groups (Tables 1 and 2)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_lean_body_mass"
+      }
+    },
+    {
+      "what": "The 40 mU/min/m² hyperinsulinemic-euglycemic clamp cannot be entered as an input: only the insulin infusion rate is given, and the steady-state plasma insulin is not printed (Methods)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Three-month values and changes in fat mass, lean body mass, BMI, M-value and M/I ratio on feminizing or masculinizing hormone therapy (Table 2, Figure 3), and the correlations of these changes with changes in sex hormones and hematocrit",
+      "missing": {
+        "kind": "input",
+        "name": "sex_hormone_therapy"
+      }
+    },
+    {
+      "what": "Serum estradiol concentrations before and during therapy (Table 1, Results, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "estradiol"
+      }
+    },
+    {
+      "what": "Serum testosterone concentrations before and during therapy (Table 1, Results, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "Lean body mass at baseline (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "lean_body_mass"
+      }
+    },
+    {
+      "what": "Hematocrit at baseline (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hematocrit"
+      }
+    },
+    {
+      "what": "HbA1c at baseline (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Plasma proteomic changes and their correlations with the change in M-value (Figure 4, supplement)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_proteome"
+      }
+    }
+  ]
+}

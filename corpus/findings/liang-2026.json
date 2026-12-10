@@ -1,0 +1,90 @@
+{
+  "paper": "liang-2026",
+  "citation": {
+    "authors": "Liang L, Chen CX, Chan NY, et al.",
+    "title": "Predicting acute stress recovery: A resilience index of physiological responses to Trier Social Stress Test",
+    "journal": "International Journal of Clinical and Health Psychology",
+    "year": 2026,
+    "doi": "10.1016/j.ijchp.2025.100652",
+    "pmid": "41509101",
+    "pmcid": "PMC12775958"
+  },
+  "population": {
+    "n": 248,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 30.63,
+      "sd": 4.61,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "248 adults in Hong Kong (139 female, 109 male), enrolment age 18-45 years. Excluded: current or past major physical or neurological conditions, psychiatric diagnoses (screened with SCID-CV), medication or treatment affecting the endocrine system within two weeks, pregnancy and breastfeeding. Table 1 lists 'Medical conditions' in 38 (15.3%), which the Discussion describes as most commonly dermatitis and asthma."
+  },
+  "protocols": [
+    {
+      "name": "pre_stress_rest",
+      "description": "Afternoon laboratory visit: 30 min quiet seated rest reading neutral material, then baseline heart rate before the Trier Social Stress Test (the test itself is not entered). Participants were told to avoid food or drink for only the last hour, caffeine and tobacco that day, alcohol for 24 h and strenuous exercise for 2 h; earlier meals are not reported.",
+      "duration_min": 33,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "resting_hr_pre_tsst",
+      "description": "Seated resting heart rate (pulse rate from an upper-arm cuff) after 30 min of quiet rest, before the Trier Social Stress Test",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pre_stress_rest"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 33
+      },
+      "value": 67.75,
+      "unit": "BPM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.17,
+        "n": 248
+      },
+      "location": {
+        "where": "Table 2, Heart Rate (BPM), row 'Baseline', columns M and SD",
+        "quote": "Baseline | 67.75 | 10.17 | 68.00 | 31.00 | 97.00"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Heart rate during TSST preparation, speech and calculation, peak, AUCi and the reading 35 min after the TSST (Table 2, Fig. 1c)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Mean arterial pressure at baseline, during the TSST, at recovery, peak and AUCi (Table 2, Fig. 1b); systolic and diastolic pressures are not reported separately",
+      "missing": {
+        "kind": "marker",
+        "name": "mean_arterial_pressure"
+      }
+    },
+    {
+      "what": "Salivary cortisol at baseline and at the samples after the TSST, peak and AUCi (Table 2, Fig. 1a); saliva levels are not the model's blood cortisol, and the post-stress samples also need a stress input",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    }
+  ]
+}

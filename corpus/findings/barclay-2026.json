@@ -1,0 +1,617 @@
+{
+  "paper": "barclay-2026",
+  "citation": {
+    "authors": "Barclay RD, Motei DE, Ancu O et al.",
+    "title": "Inositol hexakisphosphate kinase 1 is implicated in the insulin response to protein ingestion in older adults",
+    "journal": "Scientific Reports",
+    "year": 2026,
+    "doi": "10.1038/s41598-026-35711-2",
+    "pmid": "41708672",
+    "pmcid": "PMC13005028"
+  },
+  "population": {
+    "n": 18,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Moderately active men: nine young and nine older (the latter described as insulin-resistant). Age and BMI are given per arm from Table 1 (mean and SD)."
+  },
+  "protocols": [
+    {
+      "name": "young_whey",
+      "description": "Young men, protein-only trial: 30 min fasted run-in, then a 25 g whey protein isolate drink at minute 30 (the paper's time 0), followed for 240 min. Carbohydrate and fat of the drink are not stated and are entered as 0.",
+      "duration_min": 271,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 25.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein isolate drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "meals"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 24.9,
+          "sd": 3.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.7,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "older_whey",
+      "description": "Older men, protein-only trial: 30 min fasted run-in, then a 25 g whey protein isolate drink at minute 30 (the paper's time 0), followed for 240 min. Carbohydrate and fat of the drink are not stated and are entered as 0.",
+      "duration_min": 271,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 25.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein isolate drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "meals"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 66.2,
+          "sd": 5.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.3,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "insulin_resistance",
+            "what": "older insulin-resistant adults (HOMAIR 3.2)",
+            "location": {
+              "where": "Introduction, last paragraph",
+              "quote": "compare plasma and muscle IP6K1 in young vs older insulin-resistant adults"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "young_fasting_glucose",
+      "description": "Fasting plasma glucose, young men (participant characteristics table)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "young_whey"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.8,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Young",
+        "quote": "Fasting plasma glucose (mmol/L) | 4.1 ± 1.8"
+      }
+    },
+    {
+      "id": "older_fasting_glucose",
+      "description": "Fasting plasma glucose, older men (participant characteristics table)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "older_whey"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.4,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Older",
+        "quote": "Fasting plasma glucose (mmol/L) | 4.1 ± 1.8 | 5.4 ± 1.4*"
+      }
+    },
+    {
+      "id": "young_whey_glucose_curve",
+      "description": "Plasma glucose 60, 120 and 240 min after whey, young men. Values and SEM are approximate readings from the plot; error bars of the four series overlap.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "young_whey"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 90,
+          "value": 4.55,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.9,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 5.75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.75,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 270,
+          "value": 6.05,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 9
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2C, Young Adult Protein (open squares), read from the plot at 60, 120 and 240 min",
+        "quote": "Plasma glucose (C) Concentration and (D) area under the curve (Protein, P = 0.899; Protein + Exercise, P = 0.738)"
+      }
+    },
+    {
+      "id": "older_whey_glucose_curve",
+      "description": "Plasma glucose 60, 120 and 240 min after whey, older men. Values and SEM are approximate readings from the plot; error bars of the four series overlap.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "older_whey"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 90,
+          "value": 4.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 5.45,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.9,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 270,
+          "value": 4.45,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 9
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2C, Older Adult Protein (open triangles), read from the plot at 60, 120 and 240 min",
+        "quote": "Plasma glucose (C) Concentration and (D) area under the curve (Protein, P = 0.899; Protein + Exercise, P = 0.738)"
+      }
+    },
+    {
+      "id": "young_whey_insulin_ratio_60",
+      "description": "Insulin at 60 min over basal, young men. Computed from plot readings (about 25.8 and 9.3, SEM about 2 each); the ratio does not depend on the doubtful axis unit. Level and baseline are treated as independent.",
+      "marker": "insulin",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "young_whey"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 2.77,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.65,
+        "n": 9
+      },
+      "location": {
+        "where": "Figure 2E, Young Adult Protein, read from the plot (60 min / 0 min)",
+        "quote": "plasma insulin concentrations increased at 60 min of the post-prandial period (P = 0.026)"
+      }
+    },
+    {
+      "id": "young_whey_insulin_ratio_120",
+      "description": "Insulin at 120 min over basal, young men. Computed from plot readings (about 8.8 and 9.3, SEM about 2 each); level and baseline treated as independent.",
+      "marker": "insulin",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "young_whey"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 0.95,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.31,
+        "n": 9
+      },
+      "location": {
+        "where": "Figure 2E, Young Adult Protein, read from the plot (120 min / 0 min)",
+        "quote": "Plasma insulin E) Concentration and F) area under the curve (Protein, P = 0.359; Protein + Exercise, P = 0.006)"
+      }
+    },
+    {
+      "id": "young_whey_insulin_ratio_240",
+      "description": "Insulin at 240 min over basal, young men. Computed from plot readings (about 5.5 and 9.3, SEM about 2 each); level and baseline treated as independent.",
+      "marker": "insulin",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "young_whey"
+      ],
+      "window": {
+        "start_min": 270,
+        "end_min": 271
+      },
+      "baseline_window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 0.59,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.25,
+        "n": 9
+      },
+      "location": {
+        "where": "Figure 2E, Young Adult Protein, read from the plot (240 min / 0 min)",
+        "quote": "decreased at 240 min versus basal (P = 0.031) within the younger cohort"
+      }
+    },
+    {
+      "id": "older_whey_insulin_ratio_60",
+      "description": "Insulin at 60 min over basal, older men. Computed from plot readings (about 23 and 14, SEM about 2 each); level and baseline treated as independent.",
+      "marker": "insulin",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "older_whey"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 1.64,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.28,
+        "n": 9
+      },
+      "location": {
+        "where": "Figure 2E, Older Adult Protein, read from the plot (60 min / 0 min)",
+        "quote": "Plasma insulin E) Concentration and F) area under the curve (Protein, P = 0.359; Protein + Exercise, P = 0.006)"
+      }
+    },
+    {
+      "id": "older_whey_insulin_ratio_120",
+      "description": "Insulin at 120 min over basal, older men. Computed from plot readings (about 15.8 and 14, SEM about 2 each); level and baseline treated as independent.",
+      "marker": "insulin",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "older_whey"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 1.13,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.22,
+        "n": 9
+      },
+      "location": {
+        "where": "Figure 2E, Older Adult Protein, read from the plot (120 min / 0 min)",
+        "quote": "Plasma insulin E) Concentration and F) area under the curve (Protein, P = 0.359; Protein + Exercise, P = 0.006)"
+      }
+    },
+    {
+      "id": "older_whey_insulin_ratio_240",
+      "description": "Insulin at 240 min over basal, older men. Computed from plot readings (about 8.5 and 14, SEM about 2 each); level and baseline treated as independent.",
+      "marker": "insulin",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "older_whey"
+      ],
+      "window": {
+        "start_min": 270,
+        "end_min": 271
+      },
+      "baseline_window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 0.61,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.18,
+        "n": 9
+      },
+      "location": {
+        "where": "Figure 2E, Older Adult Protein, read from the plot (240 min / 0 min)",
+        "quote": "Plasma insulin E) Concentration and F) area under the curve (Protein, P = 0.359; Protein + Exercise, P = 0.006)"
+      }
+    },
+    {
+      "id": "young_resting_hr",
+      "description": "Resting heart rate, young men",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "young_whey"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 60,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Young",
+        "quote": "Resting heart rate (bpm) | 60 ± 11"
+      }
+    },
+    {
+      "id": "older_resting_hr",
+      "description": "Resting heart rate, older men",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "older_whey"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 54,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Older",
+        "quote": "Resting heart rate (bpm) | 60 ± 11 | 54 ± 9"
+      }
+    },
+    {
+      "id": "young_sbp",
+      "description": "Resting systolic blood pressure, young men",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "young_whey"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 129,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Young",
+        "quote": "Systolic BP (mmHg) | 129 ± 11"
+      }
+    },
+    {
+      "id": "older_sbp",
+      "description": "Resting systolic blood pressure, older men",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "older_whey"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 126,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Older",
+        "quote": "Systolic BP (mmHg) | 129 ± 11 | 126 ± 13"
+      }
+    },
+    {
+      "id": "young_dbp",
+      "description": "Resting diastolic blood pressure, young men",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "young_whey"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 77,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Young",
+        "quote": "Diastolic BP (mmHg) | 77 ± 8"
+      }
+    },
+    {
+      "id": "older_dbp",
+      "description": "Resting diastolic blood pressure, older men",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "older_whey"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 80,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Older",
+        "quote": "Diastolic BP (mmHg) | 77 ± 8 | 80 ± 6"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Absolute plasma insulin concentrations and insulin AUC (Figure 2E, 2F): the axis says pmol/L, but the basal values agree with Table 1 glucose and HOMAIR only if they are µU/mL; only ratios to basal were entered",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Plasma glucose AUC (Figure 2D): no unit, time unit or area rule printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Protein plus knee-extension resistance exercise trial in both groups: glucose and insulin time courses and AUCs (Figure 2C-F)",
+      "missing": {
+        "kind": "input",
+        "name": "resistance_exercise"
+      }
+    },
+    {
+      "what": "Plasma phenylalanine concentration, enrichment, Ra, Rd and metabolic clearance rate (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "phenylalanine"
+      }
+    },
+    {
+      "what": "Plasma leucine and BCAA time courses in arbitrary units (Tables 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "leucine"
+      }
+    },
+    {
+      "what": "Plasma and muscle IP6K1 and their correlations with HOMAIR, age, insulin and kinetics (Figures 2A-B, 4A, 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "ip6k1"
+      }
+    },
+    {
+      "what": "Muscle Akt, 4E-BP1, IGFR and LAT1 signalling as fold change (Figures 4 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_protein_signalling"
+      }
+    },
+    {
+      "what": "Body fat percentage and lean body mass (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition_percent"
+      }
+    }
+  ]
+}

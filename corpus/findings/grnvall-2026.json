@@ -1,0 +1,174 @@
+{
+  "paper": "grnvall-2026",
+  "citation": {
+    "authors": "Grönvall H, Tabrizi F, Abdelhalim S, et al.",
+    "title": "Temporal coupling of cortisol and immune cell responses in acute psychosocial stress",
+    "journal": "Brain, Behavior, & Immunity - Health",
+    "year": 2026,
+    "doi": "10.1016/j.bbih.2026.101318",
+    "pmid": "42718939",
+    "pmcid": "PMC13553561"
+  },
+  "population": {
+    "n": 302,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 37.2,
+      "sd": 11.0,
+      "min": 18.0,
+      "max": 59.0
+    },
+    "bmi": {
+      "mean": 25.34,
+      "sd": 4.85,
+      "min": 17.89,
+      "max": 48.17
+    },
+    "status": "unselected",
+    "description": "302 adult twins (192 female, 110 male) from the Swedish Twin Registry, not selected on psychiatric or medical diagnoses; only ongoing pregnancy or current severe psychiatric illness excluded.",
+    "traits": [
+      {
+        "name": "ancestry_swedish_twin_registry",
+        "what": "adult twins recruited from the Swedish Twin Registry",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "adult participants were recruited from the Swedish Twin Registry"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "pre_stress_female",
+      "description": "Women at rest in the early afternoon: the pre-stress blood sample, taken directly after catheter insertion and before the Trier Social Stress Test (the test is not entered). Food intake before the session is not reported, so the arm starts from typical values.",
+      "duration_min": 30,
+      "start_hour": 13.0,
+      "meals": [],
+      "init": "norm_center",
+      "population": {
+        "sex": "female"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "init"
+      ]
+    },
+    {
+      "name": "pre_stress_male",
+      "description": "Men at rest in the early afternoon: the pre-stress blood sample, taken directly after catheter insertion and before the Trier Social Stress Test (the test is not entered). Food intake before the session is not reported, so the arm starts from typical values.",
+      "duration_min": 30,
+      "start_hour": 13.0,
+      "meals": [],
+      "init": "norm_center",
+      "population": {
+        "sex": "male"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "pre_stress_cortisol_female",
+      "description": "Pre-stress plasma cortisol in women, early afternoon. Mean and 95% CI read from the plot (reading error about 4 nmol/L). The number of women with cortisol data is not printed, so the group's 192 is used.",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pre_stress_female"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 279,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 255,
+        "high": 302,
+        "level": 95,
+        "n": 192
+      },
+      "location": {
+        "where": "Figure 1b, Female line at 'Pre' with its shaded 95% CI, read from the plot: about 279 (255 to 302) nmol/L; the quote is the figure caption",
+        "quote": "Cortisol levels across the protocol, a) overall for the full sample, b) separated by participant sex, c) separated by age groups (above/below mean age), and d) separated by BMI (above/below mean BMI). Shaded region represents 95 % confidence intervals."
+      }
+    },
+    {
+      "id": "pre_stress_cortisol_male",
+      "description": "Pre-stress plasma cortisol in men, early afternoon. Mean and 95% CI read from the plot (reading error about 4 nmol/L). The number of men with cortisol data is not printed, so the group's 110 is used.",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pre_stress_male"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 273,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 255,
+        "high": 292,
+        "level": 95,
+        "n": 110
+      },
+      "location": {
+        "where": "Figure 1b, Male line at 'Pre' with its shaded 95% CI, read from the plot: about 273 (255 to 292) nmol/L; the quote is the figure caption",
+        "quote": "Cortisol levels across the protocol, a) overall for the full sample, b) separated by participant sex, c) separated by age groups (above/below mean age), and d) separated by BMI (above/below mean BMI). Shaded region represents 95 % confidence intervals."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma cortisol at 5 and 30 min after the Trier Social Stress Test, overall and by sex, age and BMI (Figure 1), with the changes from baseline and the sex-by-time interaction",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Pre-stress cortisol split above and below mean age and mean BMI (Figure 1c, 1d): the number of people in each half is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "group_n_not_printed"
+      }
+    },
+    {
+      "what": "Neutrophil counts before and after stress (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "neutrophil_count"
+      }
+    },
+    {
+      "what": "Lymphocyte counts before and after stress (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "lymphocyte_count"
+      }
+    },
+    {
+      "what": "Neutrophil-to-lymphocyte ratio before and after stress (Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "neutrophil_lymphocyte_ratio"
+      }
+    },
+    {
+      "what": "Regression and mixed-model associations of cortisol and cortisol AUCi with later immune cell counts (Figures 5 and 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "lymphocyte_count"
+      }
+    }
+  ]
+}

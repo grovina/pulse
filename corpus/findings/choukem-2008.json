@@ -1,0 +1,817 @@
+{
+  "paper": "choukem-2008",
+  "citation": {
+    "authors": "Choukem SP, Sobngwi E, Fetita LS, et al.",
+    "title": "Multitissue Insulin Resistance Despite Near-Normoglycemic Remission in Africans With Ketosis-Prone Diabetes",
+    "journal": "Diabetes Care",
+    "year": 2008,
+    "doi": "10.2337/dc08-0914",
+    "pmid": "18809633",
+    "pmcid": "PMC2584191"
+  },
+  "population": {
+    "n": 32,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 44.0,
+      "sd": 8.7,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.0,
+      "sd": 2.9,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "32 adults born in West and Central Africa and living in Paris: 15 with ketosis-prone diabetes in insulin-free remission and 17 controls with normal glucose tolerance. Top-level age and BMI are the controls' (Table 1, mean ± SE; SD computed as SE x sqrt(17)). Every protocol states its own group.",
+    "traits": [
+      {
+        "name": "ancestry_sub_saharan_african",
+        "what": "sub-Saharan African origin (West and Central Africa)",
+        "location": {
+          "where": "Research Design and Methods",
+          "quote": "All participants were from West and Central Africa; they were born in Africa with no other racial antecedent in their ancestry"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "clamp_control",
+      "description": "Controls: 12-h overnight fast, 70 min basal run-in (samples at -70 and -60 min), then a two-step euglycemic clamp from minute 70 at 5.5 mmol/l. Insulin is held at the measured steady-state levels SSPI1 17.4 and SSPI2 181.5 uU/ml (Table 2), for the 10 and 80 mU/m2/min steps of 100 min each. The [6,6-2H2]glucose tracer is not entered.",
+      "duration_min": 271,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 70,
+            "to_min": 171,
+            "level": 17.4
+          },
+          {
+            "from_min": 171,
+            "to_min": 271,
+            "level": 181.5
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 70,
+            "to_min": 271,
+            "level": 5.5
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 44.0,
+          "sd": 8.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.0,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_sub_saharan_african",
+            "what": "same geographic origin (West and Central Africa)",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "17 healthy control subjects of the same geographic origin, with normal glucose tolerance"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "clamp_kpd",
+      "description": "Ketosis-prone diabetes in remission, oral antidiabetic drugs stopped at least 5 days before: the same clamp, with insulin held at SSPI1 20.9 and SSPI2 189.6 uU/ml (Table 2) and glucose at 5.5 mmol/l.",
+      "duration_min": 271,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 70,
+            "to_min": 171,
+            "level": 20.9
+          },
+          {
+            "from_min": 171,
+            "to_min": 271,
+            "level": 189.6
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 70,
+            "to_min": 271,
+            "level": 5.5
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 43.9,
+          "sd": 11.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.6,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_sub_saharan_african",
+            "what": "sub-Saharan African origin",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "We studied 15 subjects of sub-Saharan African origin with KPD who were in insulin-free remission"
+            }
+          },
+          {
+            "name": "ketosis_prone_diabetes",
+            "what": "ketosis-prone diabetes in insulin-free near-normoglycemic remission",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "We studied 15 subjects of sub-Saharan African origin with KPD who were in insulin-free remission"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "resting_control",
+      "description": "Controls at rest on a fasted morning, for the participants' table (blood pressure, DXA fat mass). Table 1 does not say when these were measured.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 44.0,
+          "sd": 8.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.0,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_sub_saharan_african",
+            "what": "same geographic origin (West and Central Africa)",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "17 healthy control subjects of the same geographic origin, with normal glucose tolerance"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "resting_kpd",
+      "description": "Ketosis-prone diabetes group at rest on a fasted morning, for the participants' table (blood pressure, DXA fat mass). Table 1 does not say when these were measured.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 43.9,
+          "sd": 11.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.6,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_sub_saharan_african",
+            "what": "sub-Saharan African origin",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "We studied 15 subjects of sub-Saharan African origin with KPD who were in insulin-free remission"
+            }
+          },
+          {
+            "name": "ketosis_prone_diabetes",
+            "what": "ketosis-prone diabetes in insulin-free near-normoglycemic remission",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "We studied 15 subjects of sub-Saharan African origin with KPD who were in insulin-free remission"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose after a 12-h fast, controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 11
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, column 'Control subjects'",
+        "quote": "Fasting plasma glucose (mmol/l) | 6.3 ± 0.2 | 4.9 ± 0.1"
+      }
+    },
+    {
+      "id": "kpd_fasting_glucose",
+      "description": "Fasting plasma glucose after a 12-h fast, ketosis-prone diabetes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_kpd"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 11
+      },
+      "value": 6.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column 'KPD'",
+        "quote": "Fasting plasma glucose (mmol/l) | 6.3 ± 0.2"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting plasma insulin, controls",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 11
+      },
+      "value": 6.7,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, column 'Control subjects'",
+        "quote": "Fasting plasma insulin (μU/ml) | 9.4 ± 1.9 | 6.7 ± 1.0"
+      }
+    },
+    {
+      "id": "kpd_fasting_insulin",
+      "description": "Fasting plasma insulin, ketosis-prone diabetes",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_kpd"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 11
+      },
+      "value": 9.4,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.9,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column 'KPD'",
+        "quote": "Fasting plasma insulin (μU/ml) | 9.4 ± 1.9"
+      }
+    },
+    {
+      "id": "control_basal_egp",
+      "description": "Basal endogenous glucose production ([6,6-2H2]glucose), controls",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 11
+      },
+      "value": 3.0,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, column 'Control subjects'",
+        "quote": "bEGP (mg · kg−1 · min−1) | 4.0 ± 0.3 | 3.0 ± 0.1"
+      }
+    },
+    {
+      "id": "kpd_basal_egp",
+      "description": "Basal endogenous glucose production, ketosis-prone diabetes",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_kpd"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 11
+      },
+      "value": 4.0,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column 'KPD'",
+        "quote": "bEGP (mg · kg−1 · min−1) | 4.0 ± 0.3"
+      }
+    },
+    {
+      "id": "control_egp_low_insulin",
+      "description": "Residual endogenous glucose production, last 20 min of the low-dose step (80-100 min), controls",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_control"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 171
+      },
+      "value": 0.6,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, column 'Control subjects'",
+        "quote": "rEGP1 (mg · kg−1 · min−1) | 1.6 ± 0.2 | 0.6 ± 0.1"
+      }
+    },
+    {
+      "id": "kpd_egp_low_insulin",
+      "description": "Residual endogenous glucose production, last 20 min of the low-dose step, ketosis-prone diabetes",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_kpd"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 171
+      },
+      "value": 1.6,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column 'KPD'",
+        "quote": "rEGP1 (mg · kg−1 · min−1) | 1.6 ± 0.2"
+      }
+    },
+    {
+      "id": "kpd_egp_high_insulin",
+      "description": "Residual endogenous glucose production, last 20 min of the high-dose step (180-200 min), ketosis-prone diabetes. The paper set negative individual values to zero.",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_kpd"
+      ],
+      "window": {
+        "start_min": 250,
+        "end_min": 271
+      },
+      "value": 0.3,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 15
+      },
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "80 mU · m−2 · min−1: 0.3 ± 0.1 vs. 0 mg · kg−1 · min−1, P = 0.007"
+      }
+    },
+    {
+      "id": "control_fasting_nefa",
+      "description": "Basal plasma NEFA (no lipolysis inhibitor in the sample), controls",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 11
+      },
+      "value": 1230.0,
+      "unit": "μmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 174.1,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, column 'Control subjects'",
+        "quote": "Fasting NEFA (μmol/l) | 1,936.7 ± 161.4 | 1,230.0 ± 174.1"
+      }
+    },
+    {
+      "id": "kpd_fasting_nefa",
+      "description": "Basal plasma NEFA (no lipolysis inhibitor in the sample), ketosis-prone diabetes",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_kpd"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 11
+      },
+      "value": 1936.7,
+      "unit": "μmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 161.4,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column 'KPD'",
+        "quote": "Fasting NEFA (μmol/l) | 1,936.7 ± 161.4"
+      }
+    },
+    {
+      "id": "control_nefa_low_insulin",
+      "description": "Steady-state NEFA, last 20 min of the low-dose step, controls",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_control"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 171
+      },
+      "value": 381.6,
+      "unit": "μmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 55.9,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, column 'Control subjects'",
+        "quote": "SSNEFA1 (μmol/l) | 706.6 ± 96.5 | 381.6 ± 55.9"
+      }
+    },
+    {
+      "id": "kpd_nefa_low_insulin",
+      "description": "Steady-state NEFA, last 20 min of the low-dose step, ketosis-prone diabetes",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_kpd"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 171
+      },
+      "value": 706.6,
+      "unit": "μmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 96.5,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column 'KPD'",
+        "quote": "SSNEFA1 (μmol/l) | 706.6 ± 96.5"
+      }
+    },
+    {
+      "id": "control_nefa_high_insulin",
+      "description": "Steady-state NEFA, last 20 min of the high-dose step, controls",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_control"
+      ],
+      "window": {
+        "start_min": 250,
+        "end_min": 271
+      },
+      "value": 116.1,
+      "unit": "μmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 11.2,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, column 'Control subjects'",
+        "quote": "SSNEFA2 (μmol/l) | 187.8 ± 27.7 | 116.1 ± 11.2"
+      }
+    },
+    {
+      "id": "kpd_nefa_high_insulin",
+      "description": "Steady-state NEFA, last 20 min of the high-dose step, ketosis-prone diabetes",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_kpd"
+      ],
+      "window": {
+        "start_min": 250,
+        "end_min": 271
+      },
+      "value": 187.8,
+      "unit": "μmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 27.7,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column 'KPD'",
+        "quote": "SSNEFA2 (μmol/l) | 187.8 ± 27.7"
+      }
+    },
+    {
+      "id": "control_sbp",
+      "description": "Systolic blood pressure, controls",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "resting_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 131.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.8,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, column 'Control subjects'",
+        "quote": "Systolic blood pressure (mmHg) | 136.9 ± 3.9 | 131.6 ± 4.8"
+      }
+    },
+    {
+      "id": "kpd_sbp",
+      "description": "Systolic blood pressure, ketosis-prone diabetes",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "resting_kpd"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 136.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.9,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, column 'KPD'",
+        "quote": "Systolic blood pressure (mmHg) | 136.9 ± 3.9"
+      }
+    },
+    {
+      "id": "control_dbp",
+      "description": "Diastolic blood pressure, controls",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "resting_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.5,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, column 'Control subjects'",
+        "quote": "Diastolic blood pressure (mmHg) | 75.3 ± 3.3 | 75.1 ± 2.5"
+      }
+    },
+    {
+      "id": "kpd_dbp",
+      "description": "Diastolic blood pressure, ketosis-prone diabetes",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "resting_kpd"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.3,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.3,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, column 'KPD'",
+        "quote": "Diastolic blood pressure (mmHg) | 75.3 ± 3.3"
+      }
+    },
+    {
+      "id": "control_fat_mass",
+      "description": "Whole-body fat mass by DXA, controls",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "resting_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 14.0,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.6,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, column 'Control subjects'",
+        "quote": "Whole-body fat mass (kg) | 17.2 ± 1.7 | 14.0 ± 1.6"
+      }
+    },
+    {
+      "id": "kpd_fat_mass",
+      "description": "Whole-body fat mass by DXA, ketosis-prone diabetes",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "resting_kpd"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 17.2,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.7,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, column 'KPD'",
+        "quote": "Whole-body fat mass (kg) | 17.2 ± 1.7"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Total glucose disposal during the high-dose step, both groups (Table 2, TGD). Methods express M per kg fat-free mass and add rEGP2 to it, although the table header prints mg/kg/min.",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Residual EGP at the high-dose step in controls, printed as 0 with no spread (Table 2, Results)",
+      "missing": {
+        "kind": "source",
+        "name": "zero_uncertainty"
+      }
+    },
+    {
+      "what": "Insulinogenic index from the 75 g OGTT, both groups and by presentation with ketoacidosis or ketosis (Table 2, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "insulinogenic_index"
+      }
+    },
+    {
+      "what": "HOMA-IR, TGD x insulinogenic index, and EGP x insulin and NEFA x insulin resistance indices (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "product_of_markers"
+      }
+    },
+    {
+      "what": "Plasma triglycerides (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Whole-body lean mass (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "lean_mass"
+      }
+    }
+  ]
+}

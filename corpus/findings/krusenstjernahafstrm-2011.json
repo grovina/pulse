@@ -1,0 +1,491 @@
+{
+  "paper": "krusenstjernahafstrm-2011",
+  "citation": {
+    "authors": "Krusenstjerna-Hafstrøm T, Madsen M, Vendelbo MH, et al.",
+    "title": "Insulin and GH Signaling in Human Skeletal Muscle In Vivo following Exogenous GH Exposure: Impact of an Oral Glucose Load",
+    "journal": "PLoS ONE",
+    "year": 2011,
+    "doi": "10.1371/journal.pone.0019392",
+    "pmid": "21559284",
+    "pmcid": "PMC3086909"
+  },
+  "population": {
+    "n": 8,
+    "sex": "male",
+    "age_years": {
+      "mean": 24.6,
+      "sd": 5.09,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.2,
+      "sd": 3.39,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eight healthy young men with normal fasting glucose and HbA1c, on no medication, studied in a randomized crossover. The paper prints mean ± SE for age (24.6 ± 1.8 y) and BMI (24.2 ± 1.2); SD was computed as SE x sqrt(8)."
+  },
+  "protocols": [
+    {
+      "name": "saline_ogtt",
+      "description": "Blinded intravenous saline bolus plus 75 g oral glucose at 09:00 after a 12 h overnight fast, supine at rest, sampled to 180 min",
+      "duration_min": 181,
+      "start_hour": 9.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Plasma glucose during the saline + OGTT visit (white circles), mean ± SE, read from the plot. Where an error bar is hidden by the marker, a generous SE was assigned.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "saline_ogtt"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 5,
+          "value": 5.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 10,
+          "value": 5.75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 20,
+          "value": 7.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 7.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 40,
+          "value": 7.75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 50,
+          "value": 7.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.45,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 6.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 6.65,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 4.95,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.35,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 8
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, white circles (OGTT); values and SE read from the plot",
+        "quote": "(A) Plasma levels of glucose. OGTT, oral glucose tolerance test (75 g glucose)."
+      }
+    },
+    {
+      "id": "ogtt_insulin_curve",
+      "description": "Serum insulin during the saline + OGTT visit (white circles), mean ± SE, read from the plot. Where an error bar is hidden by the marker, a generous SE was assigned.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "saline_ogtt"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 22.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 20,
+          "value": 207.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 44.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 242.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 62.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 40,
+          "value": 238.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 60.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 194.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 23.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 118.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 17.0,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 28.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 8
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3A, white circles (OGTT); values and SE read from the plot",
+        "quote": "(A) Serum levels of insulin, no significant difference between OGTT and GH+OGTT could be recorded using ANOVA repeated measurements (p = 0.51) or AUCinsulin (p = 0.84)."
+      }
+    },
+    {
+      "id": "ogtt_ffa_curve",
+      "description": "Serum free fatty acids during the saline + OGTT visit (white circles), mean ± SE, read from the plot",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "saline_ogtt"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.41,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.045,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 20,
+          "value": 0.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.045,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 40,
+          "value": 0.18,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.03,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.11,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.025,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 0.085,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.02,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.04,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.015,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 0.095,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.03,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 0.213,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 8
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3C, white circles (OGTT); values and SE read from the plot",
+        "quote": "(C) FFA, the degree of FFA suppression was identical throughout the first 120 min between OGTT and GH + OGTT"
+      }
+    },
+    {
+      "id": "ogtt_glucose_auc",
+      "description": "Total area under the plasma glucose curve, saline + OGTT. The text prints the unit as mmol x l-1 x min-1 and the Figure 2B axis as mmol x min; it is read as mmol/L x min. The span is not stated; it is taken as all samples from 0 to 180 min, which the plotted curve reproduces. No baseline subtraction is mentioned.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "saline_ogtt"
+      ],
+      "times": [
+        0,
+        5,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "value": 1105,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 35,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Glucose",
+        "quote": "[1200±41 (OGTT+GH) vs. 1105±35 (OGTT) (p = 0.04) (Figure 2b)]"
+      }
+    },
+    {
+      "id": "ogtt_insulin_auc",
+      "description": "Total area under the serum insulin curve, saline + OGTT. The text prints the unit as pmol x l-1 x min-1; it is read as pmol/L x min. The span is not stated; it is taken as all insulin samples from 0 to 180 min, which the plotted curve reproduces.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "saline_ogtt"
+      ],
+      "times": [
+        0,
+        20,
+        30,
+        40,
+        60,
+        120,
+        180
+      ],
+      "value": 24908,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4769,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Insulin, GH, and FFA",
+        "quote": "[24908±4769 (OGTT) vs. 25523±4633 (OGTT+GH) (p = 0.843)]"
+      }
+    },
+    {
+      "id": "ogtt_insulin_cmax",
+      "description": "Mean of each subject's peak serum insulin, saline + OGTT (mean ± SE)",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "saline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": 281,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 57,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Insulin, GH, and FFA",
+        "quote": "Cmax: 281±57 (OGTT) vs. 243±33 (OGTT+GH) (p = 0.39)"
+      }
+    },
+    {
+      "id": "ogtt_insulin_tmax",
+      "description": "Time of peak serum insulin, saline + OGTT (mean ± SE)",
+      "marker": "insulin",
+      "statistic": "time_to_peak",
+      "protocols": [
+        "saline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": 49,
+      "unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 11,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Insulin, GH, and FFA",
+        "quote": "Tmax (min): 49±11 (OGTT) vs. 61±14 (OGTT+GH) (p = 0.57)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "GH bolus plus OGTT arm: glucose, insulin and FFA curves, glucose and insulin AUC, insulin Cmax and Tmax, and the contrasts with saline plus OGTT (Figures 2-3, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "growth_hormone_infusion"
+      }
+    },
+    {
+      "what": "GH bolus alone arm, fasting: glucose, insulin and FFA time courses (Figures 2A, 3A, 3C)",
+      "missing": {
+        "kind": "input",
+        "name": "growth_hormone_infusion"
+      }
+    },
+    {
+      "what": "Serum growth hormone time course in all three arms (Figure 3B)",
+      "missing": {
+        "kind": "marker",
+        "name": "growth_hormone"
+      }
+    },
+    {
+      "what": "Muscle phosphorylation of STAT5, Akt, AS160 and P38 by Western blot (Figure 4, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_insulin_signaling_proteins"
+      }
+    },
+    {
+      "what": "Muscle IGF-I and SOCS1-3 mRNA (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_gene_expression"
+      }
+    }
+  ]
+}

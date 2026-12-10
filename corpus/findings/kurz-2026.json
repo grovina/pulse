@@ -1,0 +1,157 @@
+{
+  "paper": "kurz-2026",
+  "citation": {
+    "authors": "Kurz M, Abel L, Burkhardt F, et al.",
+    "title": "Differential Effects of Body Posture on Biological and Psychological Responses in the Trier Social Stress Test",
+    "journal": "Biopsychosocial Science and Medicine",
+    "year": 2026,
+    "doi": "10.1097/psy.0000000000001450",
+    "pmid": "41257405",
+    "pmcid": "PMC12875627"
+  },
+  "population": {
+    "n": 104,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.28,
+      "sd": 3.44,
+      "min": 18.0,
+      "max": 34.0
+    },
+    "bmi": {
+      "mean": 22.12,
+      "sd": 2.41,
+      "min": 18.0,
+      "max": 30.0
+    },
+    "status": "healthy",
+    "description": "104 screened healthy young adults (60 female, 44 male; women tested in the luteal phase), randomised to a sitting or a standing group of 52 each. Age and BMI are for the whole sample. The entered findings are from the sitting group.",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "92% White",
+        "location": {
+          "where": "Methods, Participants and Study Design",
+          "quote": "ethnicity (92% White)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "seated_baseline",
+      "description": "Seated pre-task baseline in the laboratory (sitting group, control-condition day), between 12:30 and 19:00. No food or caffeine for 1 h beforehand. 200 ml of grape juice was drunk on arrival; it is not entered because its carbohydrate content is not printed. No stressor is entered.",
+      "duration_min": 10,
+      "start_hour": 15.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "seated_baseline_hr",
+      "description": "Heart rate in the seated baseline phase, sitting group, f-TSST day. Mean and SD (error bars are SDs per the Figure 2 caption) read from the bar chart, with about 1.5 bpm reading error. The analysed n for this bar is not printed; 52 is the allocated group size, and the ANOVA degrees of freedom suggest that fewer were analysed.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 10
+      },
+      "value": 79.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.0,
+        "n": 52
+      },
+      "location": {
+        "where": "Figure 2, top panel, 'Baseline', f-TSST (sitting) bar and error bar (value and SD read from the plot; the quote gives the group size)",
+        "quote": "half of the participants (n = 52) completing the TSST and f-TSST in the sitting posture and the other half (n = 52) in the standing posture"
+      }
+    },
+    {
+      "id": "seated_baseline_rmssd",
+      "description": "RMSSD in the seated baseline phase, sitting group, f-TSST day. Mean and SD (error bars are SDs per the Figure 2 caption) read from the bar chart, with about 1.5 ms reading error. The analysed n for this bar is not printed; 52 is the allocated group size, and the ANOVA degrees of freedom suggest that fewer were analysed.",
+      "marker": "hrv",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 10
+      },
+      "value": 43.0,
+      "unit": "ms",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 18.5,
+        "n": 52
+      },
+      "location": {
+        "where": "Figure 2, bottom panel, 'Baseline', f-TSST (sitting) bar and error bar (value and SD read from the plot; RMSSD per Methods; the quote gives the group size)",
+        "quote": "half of the participants (n = 52) completing the TSST and f-TSST in the sitting posture and the other half (n = 52) in the standing posture"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Heart rate and RMSSD in the preparation, talk, math and recovery phases of the TSST and f-TSST, both posture groups (Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Sitting against standing contrast in heart rate and RMSSD during the talk and math phases (Figure 2, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "posture_change"
+      }
+    },
+    {
+      "what": "Salivary cortisol time course, before and after the TSST and f-TSST, by posture group (Figure 1A)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Absolute salivary cortisol levels, including the pre-task sample (Figure 1A); saliva is not comparable with the model's blood cortisol",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase time course by condition and posture group (Figure 1B)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    },
+    {
+      "what": "Seated baseline heart rate and RMSSD of the standing group (Figure 2); the model cannot tell the two randomised groups apart at a seated baseline",
+      "missing": {
+        "kind": "population",
+        "name": "groups_not_distinguishable"
+      }
+    },
+    {
+      "what": "Seated baseline heart rate and RMSSD of the sitting group on the TSST day (Figure 2); a repeat of the entered baseline in the same people",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_arm"
+      }
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "paper": "bonnet-2011",
+  "citation": {
+    "authors": "Bonnet F, Ducluzeau PH, Gastaldelli A, et al.",
+    "title": "Liver Enzymes Are Associated With Hepatic Insulin Resistance, Insulin Secretion, and Glucagon Concentration in Healthy Men and Women",
+    "journal": "Diabetes",
+    "year": 2011,
+    "doi": "10.2337/db10-1806",
+    "pmid": "21521874",
+    "pmcid": "PMC3114399"
+  },
+  "population": {
+    "n": 1309,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Clinically healthy, nondiabetic European adults of the RISC study (586 men, 723 women), recruited at 30-60 years. Excluded: blood pressure >=140/90 mmHg, fasting glucose >=7.0 mmol/L, 2-h OGTT glucose >=11.0 mmol/L (so impaired glucose tolerance was not excluded), high lipids and ECG abnormalities. Age and BMI are printed by sex only and are given on each protocol (Table 1, mean (SD)).",
+    "traits": [
+      {
+        "name": "ancestry_european",
+        "what": "European cohort, recruited from the local population of 19 centers in 14 European countries",
+        "location": {
+          "where": "Discussion, paragraph 3",
+          "quote": "We expand these findings in a European cohort"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_men",
+      "description": "Men: 30 min fasted run-in, then a 75 g oral glucose tolerance test at minute 30, followed for 120 min",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 43.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.4,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "ogtt_women",
+      "description": "Women: 30 min fasted run-in, then a 75 g oral glucose tolerance test at minute 30, followed for 120 min",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 44.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.8,
+          "sd": 4.3,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_men",
+      "description": "Fasting plasma glucose before the OGTT, men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.8,
+        "n": 586
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column Men",
+        "quote": "Fasting glucose (mmol ⋅ L−1) | 5.3 (0.8) | 4.9 (0.6)"
+      }
+    },
+    {
+      "id": "fasting_glucose_women",
+      "description": "Fasting plasma glucose before the OGTT, women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 723
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column Women",
+        "quote": "Fasting glucose (mmol ⋅ L−1) | 5.3 (0.8) | 4.9 (0.6)"
+      }
+    },
+    {
+      "id": "glucose_2h_men",
+      "description": "Plasma glucose 120 min after the 75 g glucose load, men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 5.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.5,
+        "n": 586
+      },
+      "location": {
+        "where": "Table 1, row '2-h Glycemia', column Men",
+        "quote": "2-h Glycemia (mmol ⋅ L−1) | 5.7 (1.5) | 5.8 (1.5)"
+      }
+    },
+    {
+      "id": "glucose_2h_women",
+      "description": "Plasma glucose 120 min after the 75 g glucose load, women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 5.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.5,
+        "n": 723
+      },
+      "location": {
+        "where": "Table 1, row '2-h Glycemia', column Women",
+        "quote": "2-h Glycemia (mmol ⋅ L−1) | 5.7 (1.5) | 5.8 (1.5)"
+      }
+    },
+    {
+      "id": "fasting_insulin_men",
+      "description": "Fasting plasma insulin, men",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 37.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 20.0,
+        "n": 586
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', column Men",
+        "quote": "Fasting insulin (pmol ⋅ L−1) | 37.0 (20.0) | 33.7 (19.1)"
+      }
+    },
+    {
+      "id": "fasting_insulin_women",
+      "description": "Fasting plasma insulin, women",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 33.7,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 19.1,
+        "n": 723
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', column Women",
+        "quote": "Fasting insulin (pmol ⋅ L−1) | 37.0 (20.0) | 33.7 (19.1)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucagon by sex, median (1st-3rd quartile) (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Fasting glucagon by sex and ALT quartile (Abstract, quartiles 1 and 4; Figure 2, all four); groups split by liver enzyme activity, which the model cannot be told, and the number of people per quartile is not printed",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Fasting insulin, M/I, insulin secretion, insulin clearance and hepatic extraction by GGT and ALT quartiles (Tables 3 and 4), and hepatic insulin resistance index by quartile (Figure 1)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Hepatic insulin resistance index (fasting insulin x endogenous glucose production), median (IQR) in the tracer subset (Table 1); endogenous glucose production is not printed on its own",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Clamp insulin sensitivity M/I, median (IQR) by sex (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Basal and total insulin secretion rates from C-peptide deconvolution (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_secretion_rate"
+      }
+    },
+    {
+      "what": "Endogenous insulin clearance and hepatic insulin extraction during the OGTT (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_clearance"
+      }
+    },
+    {
+      "what": "Adiponectin (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Standardized regression coefficients of ALT and GGT with fasting and 2-h glucose, glucagon, insulin and insulin sensitivity (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    }
+  ]
+}

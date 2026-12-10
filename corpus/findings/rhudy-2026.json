@@ -1,0 +1,288 @@
+{
+  "paper": "rhudy-2026",
+  "citation": {
+    "authors": "Rhudy JL, Lowe TS, Trevino KN, et al.",
+    "title": "Biological sex, socioeconomic position, and stress physiology among Native Americans: Findings from the Oklahoma Study of Native American Pain Risk III",
+    "journal": "Psychoneuroendocrinology",
+    "year": 2026,
+    "doi": "10.1016/j.psyneuen.2026.108027",
+    "pmid": "42822380",
+    "pmcid": "PMC13726897"
+  },
+  "population": {
+    "n": 120,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 30.71,
+      "sd": 11.38,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 29.01,
+      "sd": 7.91,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "120 Native American adults (46 men, 74 women), pain-free, with no self-reported cardiovascular, neuroendocrine, musculoskeletal or neurological disorder. The paper calls them healthy. They are entered as unselected because mean BMI is 29 kg/m2 and no glucose tolerance test is reported. Age and BMI are mean (SD) from Results, Participant characteristics.",
+    "traits": [
+      {
+        "name": "ancestry_native_american",
+        "what": "self-identified as Native American, Indigenous or American Indian, including mixed race/ethnicity with one of these",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "NA participants were required to have self-identified as NA, Indigenous, American Indian, or reported mixed race/ethnicity that included one of these categories."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "male_rest",
+      "description": "Men: resting blood pressure and heart rate at visit 1, three readings at 3-min intervals, averaged. The paper gives no clock time or fasting state.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 29.15,
+          "sd": 10.828,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.013,
+          "sd": 8.695,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "female_rest",
+      "description": "Women: resting blood pressure and heart rate at visit 1, three readings at 3-min intervals, averaged. The paper gives no clock time or fasting state.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 31.68,
+          "sd": 11.673,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.014,
+          "sd": 7.447,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "male_resting_sbp",
+      "description": "Resting systolic blood pressure at visit 1, men",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 128.094,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.017,
+        "n": 46
+      },
+      "location": {
+        "where": "Table 1, row 'Resting Systolic BP (mmHg)', Male M and SD",
+        "quote": "Resting Systolic BP (mmHg) | 128.094 | 13.017"
+      }
+    },
+    {
+      "id": "female_resting_sbp",
+      "description": "Resting systolic blood pressure at visit 1, women",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 115.73,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.476,
+        "n": 74
+      },
+      "location": {
+        "where": "Table 1, row 'Resting Systolic BP (mmHg)', Female M and SD",
+        "quote": "Resting Systolic BP (mmHg) | 128.094 | 13.017 | 115.730 | 11.476"
+      }
+    },
+    {
+      "id": "male_resting_dbp",
+      "description": "Resting diastolic blood pressure at visit 1, men (the sex-specific table means imply a pooled mean of about 77.64 mmHg; the text prints 77.41)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 80.609,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.29,
+        "n": 46
+      },
+      "location": {
+        "where": "Table 1, row 'Resting Diastolic BP (mmHg)', Male M and SD",
+        "quote": "Resting Diastolic BP (mmHg) | 80.609 | 8.290"
+      }
+    },
+    {
+      "id": "female_resting_dbp",
+      "description": "Resting diastolic blood pressure at visit 1, women (the sex-specific table means imply a pooled mean of about 77.64 mmHg; the text prints 77.41)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.788,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.771,
+        "n": 74
+      },
+      "location": {
+        "where": "Table 1, row 'Resting Diastolic BP (mmHg)', Female M and SD",
+        "quote": "Resting Diastolic BP (mmHg) | 80.609 | 8.290 | 75.788 | 9.771"
+      }
+    },
+    {
+      "id": "male_resting_hr",
+      "description": "Resting heart rate at visit 1, men",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 67.065,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.48,
+        "n": 46
+      },
+      "location": {
+        "where": "Table 1, row 'Resting HR (BPM)', Male M and SD",
+        "quote": "Resting HR (BPM) | 67.065 | 13.480"
+      }
+    },
+    {
+      "id": "female_resting_hr",
+      "description": "Resting heart rate at visit 1, women",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 67.712,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.597,
+        "n": 74
+      },
+      "location": {
+        "where": "Table 1, row 'Resting HR (BPM)', Female M and SD",
+        "quote": "Resting HR (BPM) | 67.065 | 13.480 | 67.712 | 10.597"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Heart rate during the Trier Social Stress Test and the following recovery, by sex (Figure 1C, mean ± SEM; Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary cortisol response to the stress test and its recovery, by sex (Figure 1D; Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary cortisol levels, including the TSST-visit baseline, by sex (Figure 1D; plotted only on a log µg/L scale with the transform not fully specified)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    },
+    {
+      "what": "TSST-visit baseline heart rate by sex (Figure 1C), measured after a standardized snack whose composition is not given",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Mean arterial pressure at baseline, stress and recovery, by sex (Figure 1B)",
+      "missing": {
+        "kind": "marker",
+        "name": "mean_arterial_pressure"
+      }
+    },
+    {
+      "what": "Skin conductance level at baseline, stress and recovery, by sex (Figure 1A)",
+      "missing": {
+        "kind": "marker",
+        "name": "skin_conductance"
+      }
+    }
+  ]
+}

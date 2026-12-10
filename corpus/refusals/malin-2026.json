@@ -1,0 +1,54 @@
+{
+  "paper": "malin-2026",
+  "citation": {
+    "authors": "Malin SK, Battillo DJ, Beeri MS, et al.",
+    "title": "A Single Bout of Aerobic Exercise Increases Neuronal Extracellular Vesicle-Derived Insulin Signaling Biomarkers in Adults With Cardiometabolic Risk",
+    "journal": "Comprehensive Physiology",
+    "year": 2026,
+    "doi": "10.1002/cph4.70131",
+    "pmid": "41876945",
+    "pmcid": "PMC13013089"
+  },
+  "reported": [
+    {
+      "what": "Plasma glucose total area under the curve over the intranasal insulin and 75 g OGTT morning, after evening rest and after evening exercise (mean ± SEM, 15 adults). No concentration or time unit is printed for the area.",
+      "location": {
+        "where": "Table 1, Glucose, row 'tAUC0-OGTT150min', columns Rest and Exercise",
+        "quote": "tAUC0‐OGTT150min | 17106.6 ± 668.6 | 16677.6 ± 600.8"
+      }
+    },
+    {
+      "what": "Plasma insulin total area under the curve over the same morning, rest and exercise (mean ± SEM). No concentration or time unit is printed for the area.",
+      "location": {
+        "where": "Table 1, Insulin, row 'tAUC0-OGTT150min', columns Rest and Exercise",
+        "quote": "tAUC0‐OGTT150min | 4048.8 ± 483.6 | 4044.6 ± 516.4"
+      }
+    },
+    {
+      "what": "Plasma glucose and insulin fasting and 30 and 90 min after intranasal insulin: described only as unchanged or not different between conditions, with no values",
+      "location": {
+        "where": "Results, Glucose and Insulin Concentrations",
+        "quote": "plasma glucose and insulin did not change 30 or 90 min following INI in either condition"
+      }
+    },
+    {
+      "what": "Neuronal extracellular vesicle phosphoproteins (pIR, pIRS-1, pAkt, pTSC2, pp70S6K, pPTEN and others) fasting, after intranasal insulin and during the OGTT, in arbitrary units (Table 2, Figure 2); the model has no series for them",
+      "location": {
+        "where": "Table 2, row 'pPTEN-Ser380 (a.u.)', columns Rest and Exercise at 0 min, INI 30 min and OGTT 150 min",
+        "quote": "pPTEN‐Ser380 (a.u.) | 579.7 ± 145.4 | 498.6 ± 124.3 | 505.0 ± 143.5 | 570.8 ± 138.0 | 432.1 ± 87.8 | 542.9 ± 153.1"
+      }
+    },
+    {
+      "what": "Correlations of the change in fasting nEV pIR with the change in regional cerebral blood flow (Figure 3)",
+      "location": {
+        "where": "Results, Correlations",
+        "quote": "was significantly associated with increased fasting left hemisphere hippocampus CBF (r = 0.51, p = 0.05)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_not_printed"
+  },
+  "detail": "The only whole-body measurements with values are the glucose and insulin total areas in Table 1, and the paper prints neither their concentration unit nor the time unit of the area, so they cannot be entered without assuming a convention (the intranasal insulin given before the OGTT is also an input the protocol cannot express)."
+}

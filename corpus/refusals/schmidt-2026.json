@@ -1,0 +1,54 @@
+{
+  "paper": "schmidt-2026",
+  "citation": {
+    "authors": "Schmidt B, Riede M, Walter M, et al.",
+    "title": "Hypnotic safety suggestions reduce cortisol awakening response and morning heart rate in daily life",
+    "journal": "Scientific Reports",
+    "year": 2026,
+    "doi": "10.1038/s41598-026-52081-x",
+    "pmid": "42103974",
+    "pmcid": "PMC13156272"
+  },
+  "reported": [
+    {
+      "what": "Cortisol awakening response in both groups in the week before the hypnosis session, and in the control group, which had no intervention. The text prints group means with no spread, and the error bars in Figure 1 are not identified as SD, SEM or CI.",
+      "location": {
+        "where": "Results, 'Lower cortisol awakening response (CAR) with Jena Safety Anchor'",
+        "quote": "with higher CAR in the hypnosis group (mean = 5.9 nmol/l) than in the control group (mean = 2.0 nmol/l)"
+      }
+    },
+    {
+      "what": "The awakening response is a salivary cortisol difference (45 min after waking minus at waking). It has the form of a change from baseline, but its comparability with the model's cortisol series would also need checking.",
+      "location": {
+        "where": "Results, 'Lower cortisol awakening response (CAR) with Jena Safety Anchor'",
+        "quote": "We computed the CAR as a difference score between the saliva sample 45 min after waking up (S3) and the saliva sample immediately after waking up (S1)."
+      }
+    },
+    {
+      "what": "Cortisol awakening response after the hypnosis session (Figure 1). The hypnosis group's value also needs a hypnosis input that the protocol does not have.",
+      "location": {
+        "where": "Results, 'Lower cortisol awakening response (CAR) with Jena Safety Anchor'",
+        "quote": "After the hypnosis session in the second week, the difference in CAR between groups was no longer significant (p = 0.7)."
+      }
+    },
+    {
+      "what": "Morning heart rate (06:00 to 09:00, smartwatch) by group, before and after. The group means are plotted in Figure 2 only, with unlabelled error bars. The control group and the week before the session need no hypnosis input.",
+      "location": {
+        "where": "Results, 'Lower morning heart rate with Jena Safety Anchor'",
+        "quote": "analyses were restricted to data collected in the morning between 6:00 and 9:00 a.m."
+      }
+    },
+    {
+      "what": "Group by phase interaction for morning heart rate from a mixed model over repeated 10 min bins. It is an effect of hypnosis, an input the protocol does not have, and a coefficient from the authors' model.",
+      "location": {
+        "where": "Results, 'Lower morning heart rate with Jena Safety Anchor'",
+        "quote": "The estimated interaction coefficient (− 1.42 bpm) indicates that the reduction in morning heart rate from before to after the intervention was 1.42 beats per minute greater in the hypnosis group compared to the control group (Fig. 2)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The results that need no hypnosis input (the control group and the week before the session) have no labelled spread, because neither the captions, text nor methods say whether the error bars in Figures 1 and 2 are SD, SEM or CI."
+}

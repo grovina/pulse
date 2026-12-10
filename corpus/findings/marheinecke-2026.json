@@ -1,0 +1,237 @@
+{
+  "paper": "marheinecke-2026",
+  "citation": {
+    "authors": "Marheinecke R, Ramirez L, Opel N, et al.",
+    "title": "Long-term psychobiological stress responses following soft political repression",
+    "journal": "Scientific Reports",
+    "year": 2026,
+    "doi": "10.1038/s41598-026-65049-8",
+    "pmid": "42562843",
+    "pmcid": "PMC13448652"
+  },
+  "population": {
+    "n": 100,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 50.0,
+      "max": 78.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "100 former GDR citizens aged 50 to 78, mostly from Thuringia and Saxony (49 exposed to soft repression, 51 controls). The findings concern those who took the Trier Social Stress Test and had usable ECG data. Exclusions included medication affecting cortisol release and, for the stress test, severe physical health impairment.",
+    "traits": [
+      {
+        "name": "ancestry_east_german",
+        "what": "former citizens of the GDR, predominantly from Thuringia and Saxony",
+        "location": {
+          "where": "Materials and methods, Participants",
+          "quote": "The recruited sample consisted of 100 former citizens of the GDR, aged between 50 and 78 years, predominantly from the states of Thuringia and Saxony in Germany."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "control_rest",
+      "description": "Control group: 15 min baseline ECG in the late morning after a 30 min rest, before the stress test; no food, caffeine, smoking or exercise for at least 2 h. BL1 and BL2 are placed in the first and second 5 min of the recording; the paper does not give their exact minutes.",
+      "duration_min": 15,
+      "start_hour": 11.0,
+      "meals": [],
+      "prefast_hours": 2,
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "init"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 65.28,
+          "sd": 7.64,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "repression_rest",
+      "description": "Repression group that took the stress test: the same 15 min resting baseline ECG. BL1 and BL2 are placed in the first and second 5 min of the recording; the paper does not give their exact minutes.",
+      "duration_min": 15,
+      "start_hour": 11.0,
+      "meals": [],
+      "prefast_hours": 2,
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "init"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 64.93,
+          "sd": 6.43,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_east_german",
+            "what": "former citizens of the GDR, predominantly from Thuringia and Saxony",
+            "location": {
+              "where": "Materials and methods, Participants",
+              "quote": "The recruited sample consisted of 100 former citizens of the GDR, aged between 50 and 78 years, predominantly from the states of Thuringia and Saxony in Germany."
+            }
+          },
+          {
+            "name": "soft_political_repression_history",
+            "what": "at least two experiences of soft repression in the GDR",
+            "location": {
+              "where": "Materials and methods, Participants",
+              "quote": "In the repression group (n = 49), participants reported at least two experiences of soft repression"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_resting_hr_bl1",
+      "description": "Resting heart rate, first baseline 5 min period, control group (read from plot, about 1 bpm reading uncertainty). n is 46 controls tested minus 21 lost to signal quality.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 5
+      },
+      "value": 74.5,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 72.3,
+        "high": 76.7,
+        "level": 95,
+        "n": 25
+      },
+      "location": {
+        "where": "Figure 3, mean HR panel, control, BL1 (value and 95% CI read from the plot)",
+        "quote": "Mean levels (with 95% confidence intervals) of subjective stress (single-item Likert scale: “how stressed do you feel?”), STAI state, salivary cortisol (nmol/L), and mean heart rate (bpm) are shown across measurement time points"
+      }
+    },
+    {
+      "id": "control_resting_hr_bl2",
+      "description": "Resting heart rate, second baseline 5 min period, control group (read from plot, about 1 bpm reading uncertainty).",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_rest"
+      ],
+      "window": {
+        "start_min": 5,
+        "end_min": 10
+      },
+      "value": 76.4,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 73.8,
+        "high": 79.0,
+        "level": 95,
+        "n": 25
+      },
+      "location": {
+        "where": "Figure 3, mean HR panel, control, BL2 (value and 95% CI read from the plot)",
+        "quote": "Mean levels (with 95% confidence intervals) of subjective stress (single-item Likert scale: “how stressed do you feel?”), STAI state, salivary cortisol (nmol/L), and mean heart rate (bpm) are shown across measurement time points"
+      }
+    },
+    {
+      "id": "repression_resting_hr_bl1",
+      "description": "Resting heart rate, first baseline 5 min period, repression group (read from plot, about 1 bpm reading uncertainty). n is 29 tested minus 9 lost to signal quality.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "repression_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 5
+      },
+      "value": 74.5,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 72.2,
+        "high": 76.8,
+        "level": 95,
+        "n": 20
+      },
+      "location": {
+        "where": "Figure 3, mean HR panel, repression, BL1 (value and 95% CI read from the plot)",
+        "quote": "Mean levels (with 95% confidence intervals) of subjective stress (single-item Likert scale: “how stressed do you feel?”), STAI state, salivary cortisol (nmol/L), and mean heart rate (bpm) are shown across measurement time points"
+      }
+    },
+    {
+      "id": "repression_resting_hr_bl2",
+      "description": "Resting heart rate, second baseline 5 min period, repression group (read from plot, about 1 bpm reading uncertainty).",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "repression_rest"
+      ],
+      "window": {
+        "start_min": 5,
+        "end_min": 10
+      },
+      "value": 76.7,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 74.0,
+        "high": 79.4,
+        "level": 95,
+        "n": 20
+      },
+      "location": {
+        "where": "Figure 3, mean HR panel, repression, BL2 (value and 95% CI read from the plot)",
+        "quote": "Mean levels (with 95% confidence intervals) of subjective stress (single-item Likert scale: “how stressed do you feel?”), STAI state, salivary cortisol (nmol/L), and mean heart rate (bpm) are shown across measurement time points"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Heart rate during anticipation, the Trier Social Stress Test and recovery, both groups (Figure 3), and HR AUCg/AUCi group effects",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary cortisol at nine time points including baseline, both groups (Figure 3), and cortisol responder rates",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    },
+    {
+      "what": "RMSSD at baseline, both groups (Figure 3, HRV panel); no unit is printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "RMSSD during anticipation, the stress test and recovery (Figure 3)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    }
+  ]
+}

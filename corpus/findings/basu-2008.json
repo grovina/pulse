@@ -1,0 +1,122 @@
+{
+  "paper": "basu-2008",
+  "citation": {
+    "authors": "Basu R, Chandramouli V, Dicke B, et al.",
+    "title": "Plasma C5 Glucose–to–2H2O Ratio Does Not Provide an Accurate Assessment of Gluconeogenesis During Hyperinsulinemic-Euglycemic Clamps in Either Nondiabetic or Diabetic Humans",
+    "journal": "Diabetes",
+    "year": 2008,
+    "doi": "10.2337/db08-0195",
+    "pmid": "18420484",
+    "pmcid": "PMC2453627"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "The 10 nondiabetic subjects. Sex, age and BMI are only in the online supplemental Table 1, which was not available to this reader, so 'mixed' is a placeholder and not a printed value. The 10 subjects with type 2 diabetes are not entered."
+  },
+  "protocols": [
+    {
+      "name": "preclamp_fasting",
+      "description": "Nondiabetic subjects before the clamp infusions. Standard meal at 1700 h the evening before, deuterated water at 1800, 2000 and 2200 h, and clamp infusions from 1000 h. Fast length is derived as 1700 h to the pre-clamp morning at about 1000 h, about 17 h; the 30 min arm is placed just before 1000 h.",
+      "duration_min": 30,
+      "start_hour": 9.5,
+      "meals": [],
+      "prefast_hours": 16.5,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "preclamp_glucose_nondiabetic",
+      "description": "Plasma glucose before the clamp in nondiabetic subjects, mean and SEM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "preclamp_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.31,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.16,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, 'Plasma glucose and insulin concentrations' (SEM per Statistical analysis)",
+        "quote": "in the nondiabetic and diabetic subjects averaged 5.31 ± 0.16 and 5.41 ± 0.10 mmol/l, respectively, before the clamp"
+      }
+    },
+    {
+      "id": "preclamp_insulin_nondiabetic",
+      "description": "Plasma insulin before the clamp in nondiabetic subjects, mean and SEM",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "preclamp_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 31,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, 'Plasma glucose and insulin concentrations' (SEM per Statistical analysis)",
+        "quote": "Plasma insulin concentrations in the nondiabetic and diabetic subjects averaged 31 ± 4 and 178 ± 41 pmol/l, respectively, before the clamp"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Nondiabetic clamp time courses: glucose disappearance and endogenous glucose production (Fig. 1), gluconeogenesis and glycogenolysis (Fig. 3A, 3C) and final-hour glucose infusion rate. Insulin was infused with somatostatin and replacement growth hormone and glucagon.",
+      "missing": {
+        "kind": "input",
+        "name": "somatostatin_infusion"
+      }
+    },
+    {
+      "what": "Pre-clamp rates of endogenous glucose production, glucose disappearance, gluconeogenesis and glycogenolysis (Figs. 1 and 3), expressed per kg lean body mass, with lean mass not given in the text",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_lean_mass"
+      }
+    },
+    {
+      "what": "Pre-clamp gluconeogenic fraction of glucose production: only rates and enrichments are shown, not the per-person C5-to-C2 ratio as a number",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Type 2 diabetic arm: pre-clamp glucose and insulin after an overnight insulin infusion titrated to glucose (infusion not reported in this paper), and its clamp time courses",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Plasma 2H2O, C2 glucose and C5 glucose deuterium enrichments (Fig. 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "deuterium_enrichment"
+      }
+    }
+  ]
+}

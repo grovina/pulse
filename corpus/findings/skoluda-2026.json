@@ -1,0 +1,212 @@
+{
+  "paper": "skoluda-2026",
+  "citation": {
+    "authors": "Skoluda N, Ali N, Nater UM",
+    "title": "TSST-home – A pilot study investigating a home version of the ‘Trier Social Stress Test’",
+    "journal": "Comprehensive Psychoneuroendocrinology",
+    "year": 2026,
+    "doi": "10.1016/j.cpnec.2026.100369",
+    "pmid": "42571315",
+    "pmcid": "PMC13451864"
+  },
+  "population": {
+    "n": 17,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.59,
+      "sd": 2.92,
+      "min": 18.0,
+      "max": 30.0
+    },
+    "bmi": {
+      "mean": 22.35,
+      "sd": 1.41,
+      "min": 19.1,
+      "max": 24.78
+    },
+    "status": "healthy",
+    "description": "Seventeen healthy young men in Vienna. Excluded: regular smoking, drug or medication use, mental or somatic disorders, shift work, previous TSST. Methods, Participants: 'mean age ± standard deviation, range: 23.59 ± 2.92, 18-30 years; BMI: 22.35 ± 1.41, 19.10-24.78 kg/m2'."
+  },
+  "protocols": [
+    {
+      "name": "placebo_session_rest",
+      "description": "Afternoon placebo-TSST-home session at home, entered as rest. Minutes 0-30 are the acclimation period, and HR baseline is its last 5 min (25-30). Task onset is placed at minute 40, because the caption puts baseline 10-15 min before the task. The two 5-min tasks end at minute 50, and recovery II to V are 20-25, 30-35, 45-50 and 55-60 min after that. The standing speech and simple addition (about minutes 40-50) have no model input and are not entered. No findings are taken from them or from the first 20 min after them. Food before the session is not reported.",
+      "duration_min": 111,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_hr_baseline",
+      "description": "Heart rate averaged over the last 5 min of the 30-min acclimation period, placebo session. Value and SD read from the plot, to about ±1 bpm. Error bars are standard deviations (Figure 1 note).",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_session_rest"
+      ],
+      "window": {
+        "start_min": 25,
+        "end_min": 30
+      },
+      "value": 74.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Figure 1C, grey placebo-TSST-home marker and error bar at 'Baseline' (read from the plot: about 74 bpm, SD about 13); timing from the Figure 1 caption",
+        "quote": "baseline (at the end of the acclimation period, corresponding 10-15 min before task)"
+      }
+    },
+    {
+      "id": "placebo_hr_recovery_2",
+      "description": "Heart rate 20-25 min after the placebo task, during quiet recovery. Value and SD read from the plot, to about ±1 bpm.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_session_rest"
+      ],
+      "window": {
+        "start_min": 70,
+        "end_min": 75
+      },
+      "value": 70.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Figure 1C, grey placebo-TSST-home marker and error bar at 'Recovery II' (read from the plot: about 70 bpm, SD about 10)",
+        "quote": "recovery II (20-25 min after task)"
+      }
+    },
+    {
+      "id": "placebo_hr_recovery_3",
+      "description": "Heart rate 30-35 min after the placebo task, during quiet recovery. Value and SD read from the plot, to about ±1 bpm.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_session_rest"
+      ],
+      "window": {
+        "start_min": 80,
+        "end_min": 85
+      },
+      "value": 68.5,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Figure 1C, grey placebo-TSST-home marker and error bar at 'Recovery III' (read from the plot: about 68.5 bpm, SD about 12)",
+        "quote": "recovery III (30-35 min after task)"
+      }
+    },
+    {
+      "id": "placebo_hr_recovery_4",
+      "description": "Heart rate 45-50 min after the placebo task, during quiet recovery. Value and SD read from the plot, to about ±1 bpm.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_session_rest"
+      ],
+      "window": {
+        "start_min": 95,
+        "end_min": 100
+      },
+      "value": 68.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Figure 1C, grey placebo-TSST-home marker and error bar at 'Recovery IV' (read from the plot: about 68 bpm, SD about 12)",
+        "quote": "recovery IV (45-50 min after task)"
+      }
+    },
+    {
+      "id": "placebo_hr_recovery_5",
+      "description": "Heart rate 55-60 min after the placebo task, during quiet recovery. Value and SD read from the plot, to about ±1 bpm.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_session_rest"
+      ],
+      "window": {
+        "start_min": 105,
+        "end_min": 110
+      },
+      "value": 67.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.5,
+        "n": 17
+      },
+      "location": {
+        "where": "Figure 1C, grey placebo-TSST-home marker and error bar at 'Recovery V' (read from the plot: about 67 bpm, SD about 10.5)",
+        "quote": "recovery V (55-60 min after task)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "TSST-home arm: heart rate from anticipation through recovery, and its contrast with placebo (Figure 1C)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "TSST-home arm: baseline heart rate (Figure 1C), the same people at rest before the task; only the placebo session's baseline is entered",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_arm"
+      }
+    },
+    {
+      "what": "Placebo arm heart rate during anticipation, standing speech, arithmetic, post-task and recovery I (Figure 1C), which depends on standing and speaking",
+      "missing": {
+        "kind": "input",
+        "name": "posture_change"
+      }
+    },
+    {
+      "what": "Salivary cortisol time course in both arms, including the placebo afternoon decline, and cortisol responder rates (Figure 1A, Results). Salivary cortisol is not the model's blood cortisol series.",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase time course in both arms (Figure 1B)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    },
+    {
+      "what": "VAS perceived stress time course in both arms (Figure 1D)",
+      "missing": {
+        "kind": "marker",
+        "name": "perceived_stress"
+      }
+    }
+  ]
+}

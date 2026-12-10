@@ -1,0 +1,68 @@
+{
+  "paper": "mizrahi-2010",
+  "citation": {
+    "authors": "Mizrahi M, Lalazar G, Adar T, et al.",
+    "title": "Assessment of insulin resistance by a 13C glucose breath test: a new tool for early diagnosis and follow-up of high-risk patients",
+    "journal": "Nutrition Journal",
+    "year": 2010,
+    "doi": "10.1186/1475-2891-9-25",
+    "pmid": "20507559",
+    "pmcid": "PMC2890689"
+  },
+  "reported": [
+    {
+      "what": "75 g OGTT with 13C-glucose in 20 healthy volunteers, repeated around 30 min of walking at 6 km/h. Serum glucose and insulin were sampled from 0 to 180 min, but no group mean at any time is printed for either arm.",
+      "location": {
+        "where": "Methods, Determining the sensitivity of the test for detection of insulin resistance",
+        "quote": "Both oral GTT and the GBT were repeated before and after physical exercise (30 min of walking at 6 km/hr)."
+      }
+    },
+    {
+      "what": "Median glucose and median insulin across all patients at each 30 min, plotted against breath-test PDR or CPDR. The points have no spread and no time labels, and the insulin axis has no legible unit.",
+      "location": {
+        "where": "Figure 5 caption",
+        "quote": "Correlations between the median value of glucose levels for all patients together every 30 minutes during OGTT and PDR every 30 min."
+      }
+    },
+    {
+      "what": "Median HOMA IR and HOMA B plotted against breath-test recovery, with no spread or time labels",
+      "location": {
+        "where": "Figure 6 caption",
+        "quote": "Correlations between the median value of HOMA IR for all patients together every 30 minutes during OGTT and PDR every 30 min."
+      }
+    },
+    {
+      "what": "Glucose and insulin plotted against PDR or CPDR in single example patients with BMI above or below 30 (Figures 1-4). These are individual values, not group results.",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "Correlation between serum glucose levels in the oral glucose tolerance test and PDR in a patient with BMI > 30 (A) before exercise"
+      }
+    },
+    {
+      "what": "Within-subject correlations of serum glucose and insulin with PDR and CPDR, before and after exercise (Table 1). These are correlations over time within a person, not between people.",
+      "location": {
+        "where": "Table 1, row 'Before exercise'",
+        "quote": "Before exercise | -0.804 | < 0.001 | -0.701 | < 0.001 | -0.686 | < 0.001 | -0.683 | < 0.001"
+      }
+    },
+    {
+      "what": "Between-subject correlations of before-to-after-exercise ratios of insulin and glucose with ratios of breath-test recovery",
+      "location": {
+        "where": "Results, Determining the sensitivity of the GBT for assessment of insulin resistance",
+        "quote": "High between-subjects correlations were found between the insulin levels ratio and the PDR 90 ratio (r = 0.8, p < 0.001) before and after exercise"
+      }
+    },
+    {
+      "what": "Between-subject correlations of HOMA IR and HOMA B with breath-test recovery and peak time",
+      "location": {
+        "where": "Results, Glucose breath test correlates with HOMA score",
+        "quote": "At 90 min the correlation was the highest for HOMA IR(r = -0.479, p < 0.032)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The paper reports only correlations and unlabelled-time scatter plots of medians or single patients, so no glucose or insulin level, change or between-arm difference with a stated spread can be entered; the 13C breath recovery also has no model series."
+}

@@ -1,0 +1,239 @@
+{
+  "paper": "radaelli-2010",
+  "citation": {
+    "authors": "Radaelli T, Farrell KA, Huston-Presley L, Amini SB, et al.",
+    "title": "Estimates of Insulin Sensitivity Using Glucose and C-Peptide From the Hyperglycemia and Adverse Pregnancy Outcome Glucose Tolerance Test",
+    "journal": "Diabetes Care",
+    "year": 2010,
+    "doi": "10.2337/dc09-1463",
+    "pmid": "20032280",
+    "pmcid": "PMC2827494"
+  },
+  "population": {
+    "n": 78,
+    "sex": "female",
+    "age_years": {
+      "mean": 27.6,
+      "sd": 5.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.5,
+      "sd": 7.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "78 pregnant women from the HAPO study, tested at about 28 weeks' gestation, with no medical or obstetrical problems in a previous or the index pregnancy; 6 of them met GDM criteria post hoc and are included in the pooled means. BMI is the pre-pregnancy BMI of Table 1, not the BMI at the test. Race/ethnicity: 58 Caucasian, 11 African American, 7 Hispanic, 2 Asian.",
+    "traits": [
+      {
+        "name": "pregnancy",
+        "what": "pregnant, gestational age at recruitment 27.6 ± 1.2 weeks",
+        "location": {
+          "where": "Research Design and Methods",
+          "quote": "mean ± SD gestational age at recruitment was 27.6 ± 1.2 weeks"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_75g",
+      "description": "75-g oral glucose tolerance test after an 8- to 10-h overnight fast at 24-32 weeks' gestation. The load is placed at minute 30 after a 30-min fasted run-in, so minutes 60, 90, 120 and 150 are 30, 60, 90 and 120 min after the load.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose before the 75-g load, held over the run-in",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 83.5,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.5,
+        "n": 78
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "Mean fasting glucose was 83.5 ± 6.5 mg/dl"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting plasma insulin before the 75-g load, held over the run-in",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 16.0,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.1,
+        "n": 78
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "mean fasting insulin and C-peptide concentrations were 16.0 ± 8.1 μU/ml and 710 ± 304 pmol/l, respectively"
+      }
+    },
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Plasma glucose at 30, 60, 90 and 120 min after the 75-g load (protocol minutes 60 to 150), mean and SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 128.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 20.0,
+            "n": 78
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 141.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 32.5,
+            "n": 78
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 123.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 34.5,
+            "n": 78
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 118.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 29.5,
+            "n": 78
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A, values and SD error bars read from the plot (reading precision about 2 mg/dl)",
+        "quote": "The results of the 75-g OGTT: A: Glucose. B: Insulin. C: C-peptide. Data are presented as means ± SD. n = 78."
+      }
+    },
+    {
+      "id": "ogtt_insulin_curve",
+      "description": "Plasma insulin at 30, 60, 90 and 120 min after the 75-g load (protocol minutes 60 to 150), mean and SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "unit": "μU/ml",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 100.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 50.0,
+            "n": 78
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 120.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 59.0,
+            "n": 78
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 96.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 59.0,
+            "n": 78
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 95.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 61.0,
+            "n": 78
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B, values and SD error bars read from the plot (reading precision about 3 μU/ml)",
+        "quote": "The results of the 75-g OGTT: A: Glucose. B: Insulin. C: C-peptide. Data are presented as means ± SD. n = 78."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "C-peptide, fasting (text) and at 0-120 min of the OGTT (Figure 1C)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Insulin sensitivity indexes (ISOGTT, and the C-peptide versions of ISOGTT, HOMA and QUICKI), their means in Table 2, and the pooled GDM against normal glucose tolerance comparison of ISOGTT C-pep",
+      "missing": {
+        "kind": "operator",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Correlations and regressions among the insulin sensitivity indexes, and of ISOGTT C-pep with pre-pregnancy BMI (Figures 2 and 3, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "insulin_sensitivity_index"
+      }
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "paper": "jauchchara-2011",
+  "citation": {
+    "authors": "Jauch-Chara K, Schmoller A, Oltmanns KM",
+    "title": "Impaired glucose tolerance in healthy men with low body weight",
+    "journal": "Nutrition Journal",
+    "year": 2011,
+    "doi": "10.1186/1475-2891-10-16",
+    "pmid": "21299854",
+    "pmcid": "PMC3041736"
+  },
+  "population": {
+    "n": 45,
+    "sex": "male",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 18.0,
+      "max": 30.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 17.6,
+      "max": 43.6
+    },
+    "status": "healthy",
+    "description": "45 healthy male volunteers in three BMI groups of 15 (low weight, normal weight, obese). The age range of 18-30 years is the only age information printed. Each arm carries its own BMI. BMI SDs in the arms are computed as the printed SEM x sqrt(15)."
+  },
+  "protocols": [
+    {
+      "name": "low_weight_fasting",
+      "description": "Low-weight men: arrival at 08:00 after a 12 h overnight fast, baseline blood sample at 08:30 before the clamp",
+      "duration_min": 31,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "population": {
+        "bmi": {
+          "mean": 18.97,
+          "sd": 0.77,
+          "min": 17.6,
+          "max": 19.8
+        },
+        "status": "healthy"
+      },
+      "assumed": []
+    },
+    {
+      "name": "normal_weight_fasting",
+      "description": "Normal-weight men: arrival at 08:00 after a 12 h overnight fast, baseline blood sample at 08:30 before the clamp",
+      "duration_min": 31,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "population": {
+        "bmi": {
+          "mean": 21.86,
+          "sd": 1.16,
+          "min": 20.2,
+          "max": 23.5
+        },
+        "status": "healthy"
+      },
+      "assumed": []
+    },
+    {
+      "name": "obese_fasting",
+      "description": "Obese men: arrival at 08:00 after a 12 h overnight fast, baseline blood sample at 08:30 before the clamp",
+      "duration_min": 31,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "population": {
+        "bmi": {
+          "mean": 33.81,
+          "sd": 4.26,
+          "min": 30.1,
+          "max": 43.6
+        },
+        "status": "unselected"
+      },
+      "assumed": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_insulin_low_weight",
+      "description": "Baseline serum insulin in low-weight men after a 12 h fast",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_weight_fasting"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 42.88,
+      "unit": "pmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 16.33,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 2 (low weight is the first value after 'vs.'; mean ± SEM per Methods)",
+        "quote": "Baseline serum insulin concentrations were significantly higher in obese as compared with low and normal weight subjects (87.43 ± 8.95 vs. 42.88 ± 16.33 and 44.28 ± 12.14 pmol/l, respectively; all P < 0.027)"
+      }
+    },
+    {
+      "id": "fasting_insulin_normal_weight",
+      "description": "Baseline serum insulin in normal-weight men after a 12 h fast",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "normal_weight_fasting"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 44.28,
+      "unit": "pmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 12.14,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 2 (normal weight is the second value after 'vs.'; mean ± SEM per Methods)",
+        "quote": "Baseline serum insulin concentrations were significantly higher in obese as compared with low and normal weight subjects (87.43 ± 8.95 vs. 42.88 ± 16.33 and 44.28 ± 12.14 pmol/l, respectively; all P < 0.027)"
+      }
+    },
+    {
+      "id": "fasting_insulin_obese",
+      "description": "Baseline serum insulin in obese men after a 12 h fast",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_fasting"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 87.43,
+      "unit": "pmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.95,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 2 (obese is the first value; mean ± SEM per Methods)",
+        "quote": "Baseline serum insulin concentrations were significantly higher in obese as compared with low and normal weight subjects (87.43 ± 8.95 vs. 42.88 ± 16.33 and 44.28 ± 12.14 pmol/l, respectively; all P < 0.027)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose infusion rates during the clamp in low-weight, normal-weight and obese men, as group means and time courses (Results; Figure 1B). They are printed in ml/h of 20% glucose and no body weight is given.",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Correlation of glucose infusion rate with BMI in each group and cumulatively (Results; Figure 2). The rate is the absolute infusion volume, not per kg of body mass.",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Serum insulin during and after the weight-based insulin bolus and constant infusion, by group (Results; Figure 1A inset). The model has no insulin infusion input, and the inset's time axis cannot be reliably matched to the clamp start.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Fasting and pre-clamp plasma glucose by group (Figure 1A only). The SEM bars are hidden within the plot markers and cannot be read.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Insulin sensitivity index (Eriksson) by group (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    }
+  ]
+}

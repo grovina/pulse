@@ -1,0 +1,235 @@
+{
+  "paper": "darukhanavala-2011",
+  "citation": {
+    "authors": "Darukhanavala A, Booth JN, Bromley L, et al.",
+    "title": "Changes in Insulin Secretion and Action in Adults With Familial Risk for Type 2 Diabetes Who Curtail Their Sleep",
+    "journal": "Diabetes Care",
+    "year": 2011,
+    "doi": "10.2337/dc11-0777",
+    "pmid": "21836106",
+    "pmcid": "PMC3177719"
+  },
+  "population": {
+    "n": 47,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.0,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.8,
+      "sd": 2.5,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "47 healthy adults (26 female, 21 male) with at least one parent with type 2 diabetes, screened with a 75 g oral glucose challenge among other tests. Enrolment was ages 21 to 40 and BMI 19 to 27 kg/m2. The findings are from the 15 matched reference sleepers (habitual sleep over 6 h/day).",
+    "traits": [
+      {
+        "name": "family_history_type_2_diabetes",
+        "what": "at least one parent with type 2 diabetes",
+        "location": {
+          "where": "Research Design and Methods, first paragraph",
+          "quote": "who had at least one parent with type 2 diabetes were recruited through local advertisements"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_reference_sleepers",
+      "description": "75 g dextrose in 296 cc of water after an overnight fast, in the matched reference sleepers (habitual sleep over 6 h/day, n=15). The load is at minute 30, after a half-hour run-in, and samples run to 180 min after it.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "dextrose in orange-flavored water"
+        }
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 26.0,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.9,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose (average of the -15 and 0 min samples), reference sleepers",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_reference_sleepers"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 31
+      },
+      "value": 84,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, last paragraph (second value of each pair is the reference sleep group)",
+        "quote": "fasting (87 ± 7 and 84 ± 6 mg/dL) and 2-h blood glucose (105 ± 21 and 101 ± 15 mg/dL)"
+      }
+    },
+    {
+      "id": "ogtt_2h_glucose",
+      "description": "Plasma glucose 2 h after the 75 g load, reference sleepers",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_reference_sleepers"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 101,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, last paragraph (second value of each pair is the reference sleep group)",
+        "quote": "fasting (87 ± 7 and 84 ± 6 mg/dL) and 2-h blood glucose (105 ± 21 and 101 ± 15 mg/dL)"
+      }
+    },
+    {
+      "id": "ogtt_glucose_auc",
+      "description": "Trapezoidal area under the 3-h OGTT glucose curve, reference sleepers. No baseline subtraction is mentioned, so it is read as the total area.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_reference_sleepers"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "value": 17800,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2206,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, last paragraph (second value of each pair is the reference sleep group)",
+        "quote": "area under the 3-h OGTT glucose curve (19,257 ± 2,059 and 17,800 ± 2,206 mg ⋅ dL−1 ⋅ min−1)"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting serum insulin (average of the -15 and 0 min samples), reference sleepers",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_reference_sleepers"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 31
+      },
+      "value": 25,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting insulin', column 'Sleep >6 h/d'",
+        "quote": "Fasting insulin (pmol/L) | 25 ± 15"
+      }
+    },
+    {
+      "id": "ogtt_insulin_auc",
+      "description": "Area under the 3-h OGTT insulin curve, reference sleepers. Read as the total trapezoidal area over the sampling times, since no other rule or baseline subtraction is stated.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_reference_sleepers"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "value": 36992,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13306,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, row '3-h AUC insulin', column 'Sleep >6 h/d'",
+        "quote": "3-h AUC insulin (pmol ⋅ L−1 ⋅ min−1) | 36,992 ± 13,306"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Short sleepers' fasting glucose, 2-h glucose, glucose AUC, fasting insulin and insulin AUC (Results text and Table 3). The group is defined by about two weeks of free-living sleep curtailment at home, with no night-by-night schedule to enter.",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_sleep_restriction"
+      }
+    },
+    {
+      "what": "ISI, HOMA-IR, CIR and disposition index in both sleep groups (Table 3 and Results text)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_insulin_index"
+      }
+    },
+    {
+      "what": "Regression coefficients per hour of habitual sleep for insulin sensitivity, insulin secretion, glucose and HbA1c in all 47 participants (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    }
+  ]
+}

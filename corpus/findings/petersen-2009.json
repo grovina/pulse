@@ -1,0 +1,685 @@
+{
+  "paper": "petersen-2009",
+  "citation": {
+    "authors": "Petersen BL, Ward LS, Bastian ED, et al.",
+    "title": "A whey protein supplement decreases post-prandial glycemia",
+    "journal": "Nutrition Journal",
+    "year": 2009,
+    "doi": "10.1186/1475-2891-8-47",
+    "pmid": "19835582",
+    "pmcid": "PMC2766379"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 44.4,
+      "sd": 9.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 33.6,
+      "sd": 4.8,
+      "min": 26.7,
+      "max": 41.1
+    },
+    "status": "unselected",
+    "description": "Ten subjects the paper calls healthy (3 men, 7 women), all overweight or obese (BMI 26.7 to 41.1). No glucose tolerance screening is reported, so they are entered as unselected."
+  },
+  "protocols": [
+    {
+      "name": "glucose_50g",
+      "description": "Control: 50 g anhydrous glucose in 250 ml water after an overnight fast (10-14 h; 10 entered). Done twice per subject and averaged. The same beverage of choice (water, tea or coffee, with or without milk) also went with every meal and is not entered.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "glucose drink"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "glucose_50g_gilp5",
+      "description": "50 g glucose plus 5.6 g GILP powder (5 g protein; whey peptides and intact whey) in 250 ml water. The unquantified beverage of choice is not entered.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 0.03,
+          "protein_g": 5.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "glucose drink with whey peptide powder"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "glucose_50g_gilp10",
+      "description": "50 g glucose plus 11.2 g GILP powder (10 g protein; whey peptides and intact whey) in 250 ml water. The unquantified beverage of choice is not entered.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 0.06,
+          "protein_g": 10.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "glucose drink with whey peptide powder"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "glucose_50g_gilp20",
+      "description": "50 g glucose plus 22.5 g GILP powder (20 g protein; whey peptides and intact whey) in 250 ml water. The unquantified beverage of choice is not entered.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 0.12,
+          "protein_g": 20.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "glucose drink with whey peptide powder"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "iauc_glucose_control",
+      "description": "Positive incremental glucose area, 0-120 min, glucose alone (mean of two tests)",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "glucose_50g"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "below_baseline": "ignored",
+      "value": 231,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 23,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, paragraph 3 (SEM per Methods, Data Analysis)",
+        "quote": "Incremental areas under the curve (iAUC) for the GILP plus glucose meals of 0, 5, 10 and 20 g of protein were 231 ± 23, 212 ± 23, 196 ± 23, and 138 ± 13 mmol/L·min respectively."
+      }
+    },
+    {
+      "id": "iauc_glucose_gilp5",
+      "description": "Positive incremental glucose area, 0-120 min, glucose plus 5 g whey peptide protein",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "glucose_50g_gilp5"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "below_baseline": "ignored",
+      "value": 212,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 23,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, paragraph 3 (SEM per Methods, Data Analysis)",
+        "quote": "Incremental areas under the curve (iAUC) for the GILP plus glucose meals of 0, 5, 10 and 20 g of protein were 231 ± 23, 212 ± 23, 196 ± 23, and 138 ± 13 mmol/L·min respectively."
+      }
+    },
+    {
+      "id": "iauc_glucose_gilp10",
+      "description": "Positive incremental glucose area, 0-120 min, glucose plus 10 g whey peptide protein",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "glucose_50g_gilp10"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "below_baseline": "ignored",
+      "value": 196,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 23,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, paragraph 3 (SEM per Methods, Data Analysis)",
+        "quote": "Incremental areas under the curve (iAUC) for the GILP plus glucose meals of 0, 5, 10 and 20 g of protein were 231 ± 23, 212 ± 23, 196 ± 23, and 138 ± 13 mmol/L·min respectively."
+      }
+    },
+    {
+      "id": "iauc_glucose_gilp20",
+      "description": "Positive incremental glucose area, 0-120 min, glucose plus 20 g whey peptide protein",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "glucose_50g_gilp20"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "below_baseline": "ignored",
+      "value": 138,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 13,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, paragraph 3 (SEM per Methods, Data Analysis)",
+        "quote": "Incremental areas under the curve (iAUC) for the GILP plus glucose meals of 0, 5, 10 and 20 g of protein were 231 ± 23, 212 ± 23, 196 ± 23, and 138 ± 13 mmol/L·min respectively."
+      }
+    },
+    {
+      "id": "rise_control_15",
+      "description": "Glucose rise from fasting at 15 min, glucose alone",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 16
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 2.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, glucose control (circles), 15 min; read from the plot, error bars overlap other arms so SEM is approximate",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_control_30",
+      "description": "Glucose rise from fasting at 30 min, glucose alone",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 3.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, glucose control (circles), 30 min; read from the plot",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_control_45",
+      "description": "Glucose rise from fasting at 45 min, glucose alone",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g"
+      ],
+      "window": {
+        "start_min": 45,
+        "end_min": 46
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 3.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, glucose control (circles), 45 min; read from the plot",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_control_60",
+      "description": "Glucose rise from fasting at 60 min, glucose alone",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 2.85,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, glucose control (circles), 60 min; read from the plot",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_control_90",
+      "description": "Glucose change from fasting at 90 min, glucose alone",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.55,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, glucose control (circles), 90 min; read from the plot",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_control_120",
+      "description": "Glucose change from fasting at 120 min, glucose alone",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": -0.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.35,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, glucose control (circles), 120 min; read from the plot, error bars overlap other arms so SEM is approximate",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_gilp20_15",
+      "description": "Glucose rise from fasting at 15 min, glucose plus 20 g whey peptide protein",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g_gilp20"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 16
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, 20 g protein (squares), 15 min; read from the plot",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_gilp20_30",
+      "description": "Glucose rise from fasting at 30 min, glucose plus 20 g whey peptide protein",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g_gilp20"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 2.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, 20 g protein (squares), 30 min; read from the plot",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_gilp20_45",
+      "description": "Glucose rise from fasting at 45 min, glucose plus 20 g whey peptide protein",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g_gilp20"
+      ],
+      "window": {
+        "start_min": 45,
+        "end_min": 46
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 2.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, 20 g protein (squares), 45 min; read from the plot",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_gilp20_60",
+      "description": "Glucose rise from fasting at 60 min, glucose plus 20 g whey peptide protein",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g_gilp20"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.45,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, 20 g protein (squares), 60 min; read from the plot",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_gilp20_90",
+      "description": "Glucose change from fasting at 90 min, glucose plus 20 g whey peptide protein",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g_gilp20"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.15,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, 20 g protein (squares), 90 min; read from the plot",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_gilp20_120",
+      "description": "Glucose change from fasting at 120 min, glucose plus 20 g whey peptide protein",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g_gilp20"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": -0.45,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, 20 g protein (squares), 120 min; read from the plot",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_gilp10_45",
+      "description": "Glucose rise from fasting at 45 min, glucose plus 10 g whey peptide protein",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g_gilp10"
+      ],
+      "window": {
+        "start_min": 45,
+        "end_min": 46
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 3.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, 10 g protein (triangles), 45 min; read from the plot",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_gilp10_60",
+      "description": "Glucose rise from fasting at 60 min, glucose plus 10 g whey peptide protein",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g_gilp10"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 2.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.55,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, 10 g protein (triangles), 60 min; read from the plot",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    },
+    {
+      "id": "rise_gilp10_120",
+      "description": "Glucose change from fasting at 120 min, glucose plus 10 g whey peptide protein",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "glucose_50g_gilp10"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": -0.75,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.35,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, 10 g protein (triangles), 120 min; read from the plot",
+        "quote": "Incremental blood glucose response after meals containing either glucose alone (control), or glucose plus either 5, 10 or 20 g of protein from GILP. Data are expressed as Mean ± SEM."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose rise from fasting for the 5 g arm at all times and the 10 g arm at 15, 30 and 90 min (Figure 1): markers and error bars overlap too much to read each arm's SEM reliably; their areas are entered",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Linear regression slope of glucose iAUC per gram of protein, and its correlation with dose across meals (Results, Figure 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    }
+  ]
+}

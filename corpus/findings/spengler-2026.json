@@ -1,0 +1,129 @@
+{
+  "paper": "spengler-2026",
+  "citation": {
+    "authors": "Spengler FB, Doerflinger JT, Noel JA, et al.",
+    "title": "Smelling the romantic partner’s natural body odor increases psychological and autonomic but not cortisol stress responses",
+    "journal": "Scientific Reports",
+    "year": 2026,
+    "doi": "10.1038/s41598-025-27639-w",
+    "pmid": "41535314",
+    "pmcid": "PMC12804818"
+  },
+  "population": {
+    "n": 179,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.16,
+      "sd": 3.64,
+      "min": 21.0,
+      "max": 40.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 18.5,
+      "max": 30.0
+    },
+    "status": "healthy",
+    "description": "179 healthy, normosmic adults (91 women, 88 men) in heterosexual relationships. Age is from Results, Sample characteristics; Methods and Table 5 print slightly different means (26.24 and 26.2). BMI limits are the exclusion criteria (below 18.5 or above 30), the only BMI information given. Women used no hormonal contraception and were tested in the luteal phase."
+  },
+  "protocols": [
+    {
+      "name": "tsst_control_neutral_odor_men",
+      "description": "Men in the non-stressful TSST control condition with neutral odor, in the evening. Minute 0 is the study start, 35 min before the task phase (Fig. 3). 9 g glucose is taken during preparation. The holiday talk and easy arithmetic have no model input and are not entered. The resting heart-rate phase is placed at minutes 95-105, 50 min after the TSST ends at minute 45, between samples t6 (minute 90) and t7 (minute 105).",
+      "duration_min": 106,
+      "start_hour": 18.0,
+      "meals": [
+        {
+          "t_min": 10,
+          "carbs_g": 9.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "sugars_g": 9.0
+        }
+      ],
+      "init": "norm_center",
+      "population": {
+        "sex": "male"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "resting_hr_men_control",
+      "description": "Resting heart rate in men at the end of the session, control TSST and neutral odor. This is the Table 3 mixed-model intercept, whose reference levels are TSST control, control odor, resting phase and male. It is a model-estimated cell mean, not a raw mean. n is the number of men in this cell from Table 5 (46 participants, 23 women). It is an upper bound, because some heart-rate recordings failed and the per-cell count is not printed.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "tsst_control_neutral_odor_men"
+      ],
+      "window": {
+        "start_min": 95,
+        "end_min": 105
+      },
+      "value": 62.83,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 58.34,
+        "high": 67.32,
+        "level": 95,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 3, row 'Intercept', columns b and CI (reference: TSST control, control odor, resting phase, male)",
+        "quote": "Intercept | 62.83 | 2.27 | 58.34–67.32"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Heart rate, perceived stress and cortisol in the TSST stress arms, including the Table 3 and Table 4 stress and phase effects (Tables 1-4, Figures 1-2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Heart rate during the anticipation and task phases of the control TSST: preparing and giving a holiday talk, and easy arithmetic (Table 3, Figure 2a)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Effects of the partner's body odor on heart rate, perceived stress and cortisol, including moderation by sexual attractiveness (Tables 1-4, Figures 1-2)",
+      "missing": {
+        "kind": "input",
+        "name": "partner_body_odor"
+      }
+    },
+    {
+      "what": "Salivary cortisol at nine times (t0-t8) in each arm, including the evening decline in the control arms (Figure 1b, Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    },
+    {
+      "what": "Perceived stress on a visual analogue scale at t0-t8 (Figure 1a, Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "perceived_stress"
+      }
+    },
+    {
+      "what": "Resting heart rate of women, and of the whole control-TSST arms: only a sex coefficient is tabulated, and the cell means are plotted on a compressed axis with narrow intervals that cannot be read reliably (Figure 2a, Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

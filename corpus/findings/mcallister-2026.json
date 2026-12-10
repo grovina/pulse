@@ -1,0 +1,133 @@
+{
+  "paper": "mcallister-2026",
+  "citation": {
+    "authors": "McAllister MJ, Martaindale MH, Sutton N et al.",
+    "title": "Box breathing and prolonged exhalation reduces markers of physiological stress reactivity in response to a virtual trier social stress test",
+    "journal": "Comprehensive Psychoneuroendocrinology",
+    "year": 2026,
+    "doi": "10.1016/j.cpnec.2026.100360",
+    "pmid": "42388906",
+    "pmcid": "PMC13321280"
+  },
+  "population": {
+    "n": 22,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 19.9,
+      "sd": 1.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "The normal-breathing (control) group: 8 men and 14 women, university students, age 19.9 ± 1.3 years (Table 1). Screened by health history questionnaire to exclude cardiovascular, metabolic and diagnosed psychological conditions and medication for them. Enrolment ages were 18-39 years. BMI is not reported."
+  },
+  "protocols": [
+    {
+      "name": "resting_before_stressor",
+      "description": "Arrival at the laboratory (minute 0), then quiet laboratory procedures before any breathing exercise or stress test; heart rate at minute 10 (baseline) and minute 30 (pre), per Figure 1. A computer cognitive challenge from about minute 11 is not entered. Subjects were asked to arrive at least 4 h fasted (62 of 66 reported doing so); the last meal is not described, so the arm starts from typical values. Sessions ran between 10:00 and 16:00.",
+      "duration_min": 31,
+      "start_hour": 12.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "resting_hr_before_stressor",
+      "description": "Heart rate in the normal-breathing group at the baseline (minute 10) and pre (minute 30) timepoints, both before the stress test. Values and standard errors were read from the plot, to about ±0.3 bpm.",
+      "marker": "hr",
+      "statistic": "curve",
+      "protocols": [
+        "resting_before_stressor"
+      ],
+      "unit": "bpm",
+      "points": [
+        {
+          "t_min": 10,
+          "value": 73.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.0,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 69.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.2,
+            "n": 22
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 6A, NB (solid line) at Baseline and Pre, values and SEM bars read from the plot (not printed in the text); sample times from Figure 1 (T10, T30). The quote is the Results sentence on heart rate at baseline.",
+        "quote": "The three groups did not significantly differ at the pre-TSST baseline (−40 min; all pairwise p > 0.24)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Heart rate immediately after and 25 min after the virtual Trier Social Stress Test, and its pre-to-post change (Figure 6A; Results text)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "Heart rate in the box-breathing and prolonged-exhalation groups after their breathing exercise, and the between-group contrasts (Figure 6A; Results text)",
+      "missing": {
+        "kind": "input",
+        "name": "paced_breathing"
+      }
+    },
+    {
+      "what": "Baseline and pre heart rate of the box-breathing and prolonged-exhalation groups (Figure 6A): randomised groups treated alike at these times, which the model cannot tell apart from the control group; no pooled value is reported",
+      "missing": {
+        "kind": "population",
+        "name": "randomised_arms_alike_before_intervention"
+      }
+    },
+    {
+      "what": "RMSSD by group before, after and in recovery from the stress test (Table 3): no unit is printed for the values",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "SDNN by group and timepoint (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "sdnn"
+      }
+    },
+    {
+      "what": "Salivary cortisol by group at four timepoints (Figure 4): a salivary level, not comparable with the model's blood cortisol",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_cortisol"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase by group at four timepoints (Figure 3; Results text)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    },
+    {
+      "what": "Salivary secretory IgA by group at four timepoints (Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_iga"
+      }
+    }
+  ]
+}

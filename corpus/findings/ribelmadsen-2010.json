@@ -1,0 +1,896 @@
+{
+  "paper": "ribelmadsen-2010",
+  "citation": {
+    "authors": "Ribel-Madsen R, Poulsen P, Holmkvist J, et al.",
+    "title": "Impact of rs361072 in the Phosphoinositide 3-Kinase p110β Gene on Whole-Body Glucose Metabolism and Subunit Protein Expression in Skeletal Muscle",
+    "journal": "Diabetes",
+    "year": 2010,
+    "doi": "10.2337/db09-1359",
+    "pmid": "20107106",
+    "pmcid": "PMC2844820"
+  },
+  "population": {
+    "n": 5826,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Two Danish samples, each split by PIK3CB rs361072 genotype: 191 adult twins without known type 2 diabetes (Table 1) and 5,635 subjects of the population-based Inter99 cohort (Table 2). The n is the sum of the two, 191 + 5,635. Both samples include people with impaired glucose tolerance and screen-detected type 2 diabetes. Age and BMI are given per arm, as mean and SD from Tables 1 and 2."
+  },
+  "protocols": [
+    {
+      "name": "twins_aa_ogtt",
+      "description": "Danish twins, genotype AA: WHO standardized OGTT, samples at 0, 30 and 120 min. The paper names the WHO test but prints no dose; 75 g is the WHO adult load.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "population": {
+        "age_years": {
+          "mean": 44.4,
+          "sd": 17.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.5,
+          "sd": 3.7,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "pik3cb_rs361072",
+            "what": "AA",
+            "location": {
+              "where": "Table 1, caption",
+              "quote": "Characteristics of twin subjects stratified according to PIK3CB rs361072 genotypes"
+            }
+          },
+          {
+            "name": "ancestry_danish",
+            "what": "Danish healthy adult twins",
+            "location": {
+              "where": "Abstract",
+              "quote": "The functional role of rs361072 was studied in 196 Danish healthy adult twins."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "twins_ga_ogtt",
+      "description": "Danish twins, genotype GA: WHO standardized OGTT, samples at 0, 30 and 120 min. The paper names the WHO test but prints no dose; 75 g is the WHO adult load.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "population": {
+        "age_years": {
+          "mean": 42.6,
+          "sd": 16.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.6,
+          "sd": 4.1,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "pik3cb_rs361072",
+            "what": "GA",
+            "location": {
+              "where": "Table 1, caption",
+              "quote": "Characteristics of twin subjects stratified according to PIK3CB rs361072 genotypes"
+            }
+          },
+          {
+            "name": "ancestry_danish",
+            "what": "Danish healthy adult twins",
+            "location": {
+              "where": "Abstract",
+              "quote": "The functional role of rs361072 was studied in 196 Danish healthy adult twins."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "twins_gg_ogtt",
+      "description": "Danish twins, genotype GG: WHO standardized OGTT, samples at 0, 30 and 120 min. The paper names the WHO test but prints no dose; 75 g is the WHO adult load.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "population": {
+        "age_years": {
+          "mean": 41.2,
+          "sd": 16.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.8,
+          "sd": 3.7,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "pik3cb_rs361072",
+            "what": "GG",
+            "location": {
+              "where": "Table 1, caption",
+              "quote": "Characteristics of twin subjects stratified according to PIK3CB rs361072 genotypes"
+            }
+          },
+          {
+            "name": "ancestry_danish",
+            "what": "Danish healthy adult twins",
+            "location": {
+              "where": "Abstract",
+              "quote": "The functional role of rs361072 was studied in 196 Danish healthy adult twins."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "inter99_aa_ogtt",
+      "description": "Inter99 subjects, genotype AA: WHO standardized OGTT, samples at 0, 30 and 120 min. The paper names the WHO test but prints no dose; 75 g is the WHO adult load.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "population": {
+        "age_years": {
+          "mean": 46.3,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.2,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "pik3cb_rs361072",
+            "what": "AA",
+            "location": {
+              "where": "Table 2, caption",
+              "quote": "Characteristics of Inter99 subjects stratified according to PIK3CB rs361072 genotypes"
+            }
+          },
+          {
+            "name": "ancestry_danish",
+            "what": "Danish population-based Inter99 cohort",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "5,750 subjects from the Danish population-based Inter99 cohort"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "inter99_ga_ogtt",
+      "description": "Inter99 subjects, genotype GA: WHO standardized OGTT, samples at 0, 30 and 120 min. The paper names the WHO test but prints no dose; 75 g is the WHO adult load.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "population": {
+        "age_years": {
+          "mean": 46.1,
+          "sd": 7.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.2,
+          "sd": 4.6,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "pik3cb_rs361072",
+            "what": "GA",
+            "location": {
+              "where": "Table 2, caption",
+              "quote": "Characteristics of Inter99 subjects stratified according to PIK3CB rs361072 genotypes"
+            }
+          },
+          {
+            "name": "ancestry_danish",
+            "what": "Danish population-based Inter99 cohort",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "5,750 subjects from the Danish population-based Inter99 cohort"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "inter99_gg_ogtt",
+      "description": "Inter99 subjects, genotype GG: WHO standardized OGTT, samples at 0, 30 and 120 min. The paper names the WHO test but prints no dose; 75 g is the WHO adult load.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "population": {
+        "age_years": {
+          "mean": 45.9,
+          "sd": 7.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.1,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "pik3cb_rs361072",
+            "what": "GG",
+            "location": {
+              "where": "Table 2, caption",
+              "quote": "Characteristics of Inter99 subjects stratified according to PIK3CB rs361072 genotypes"
+            }
+          },
+          {
+            "name": "ancestry_danish",
+            "what": "Danish population-based Inter99 cohort",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "5,750 subjects from the Danish population-based Inter99 cohort"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "twins_aa_glucose_curve",
+      "description": "Plasma glucose at 0, 30 and 120 min of the OGTT, twins with genotype AA",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "twins_aa_ogtt"
+      ],
+      "unit": "mmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.8,
+            "n": 58
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 8.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.0,
+            "n": 58
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.4,
+            "n": 58
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column AA",
+        "quote": "Fasting glucose (mmol/l) | 5.4 ± 0.8 | 5.4 ± 0.6 | 5.3 ± 0.5 ; 30-min glucose (mmol/l) | 8.5 ± 2.0 | 8.6 ± 1.7 | 8.4 ± 1.3 ; 120-min glucose (mmol/l) | 6.7 ± 2.4 | 6.4 ± 1.3 | 6.3 ± 1.3"
+      }
+    },
+    {
+      "id": "twins_ga_glucose_curve",
+      "description": "Plasma glucose at 0, 30 and 120 min of the OGTT, twins with genotype GA",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "twins_ga_ogtt"
+      ],
+      "unit": "mmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.6,
+            "n": 87
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 8.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.7,
+            "n": 87
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.3,
+            "n": 87
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column GA",
+        "quote": "Fasting glucose (mmol/l) | 5.4 ± 0.8 | 5.4 ± 0.6 | 5.3 ± 0.5 ; 30-min glucose (mmol/l) | 8.5 ± 2.0 | 8.6 ± 1.7 | 8.4 ± 1.3 ; 120-min glucose (mmol/l) | 6.7 ± 2.4 | 6.4 ± 1.3 | 6.3 ± 1.3"
+      }
+    },
+    {
+      "id": "twins_gg_glucose_curve",
+      "description": "Plasma glucose at 0, 30 and 120 min of the OGTT, twins with genotype GG",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "twins_gg_ogtt"
+      ],
+      "unit": "mmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.5,
+            "n": 46
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 8.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.3,
+            "n": 46
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.3,
+            "n": 46
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column GG",
+        "quote": "Fasting glucose (mmol/l) | 5.4 ± 0.8 | 5.4 ± 0.6 | 5.3 ± 0.5 ; 30-min glucose (mmol/l) | 8.5 ± 2.0 | 8.6 ± 1.7 | 8.4 ± 1.3 ; 120-min glucose (mmol/l) | 6.7 ± 2.4 | 6.4 ± 1.3 | 6.3 ± 1.3"
+      }
+    },
+    {
+      "id": "twins_aa_insulin_curve",
+      "description": "Serum insulin at 0, 30 and 120 min of the OGTT, twins with genotype AA",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "twins_aa_ogtt"
+      ],
+      "unit": "pmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 33.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 17.7,
+            "n": 58
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 287.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 129.0,
+            "n": 58
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 192.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 193.9,
+            "n": 58
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column AA",
+        "quote": "Fasting insulin (pmol/l) | 33.2 ± 17.7 | 36.6 ± 20.4 | 34.7 ± 17.6 ; 30-min insulin (pmol/l) | 287.7 ± 129.0 | 347.4 ± 203.2 | 334.1 ± 169.9 ; 120-min insulin (pmol/l) | 192.4 ± 193.9 | 177.2 ± 106.8 | 154.8 ± 91.0"
+      }
+    },
+    {
+      "id": "twins_ga_insulin_curve",
+      "description": "Serum insulin at 0, 30 and 120 min of the OGTT, twins with genotype GA",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "twins_ga_ogtt"
+      ],
+      "unit": "pmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 36.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 20.4,
+            "n": 87
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 347.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 203.2,
+            "n": 87
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 177.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 106.8,
+            "n": 87
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column GA",
+        "quote": "Fasting insulin (pmol/l) | 33.2 ± 17.7 | 36.6 ± 20.4 | 34.7 ± 17.6 ; 30-min insulin (pmol/l) | 287.7 ± 129.0 | 347.4 ± 203.2 | 334.1 ± 169.9 ; 120-min insulin (pmol/l) | 192.4 ± 193.9 | 177.2 ± 106.8 | 154.8 ± 91.0"
+      }
+    },
+    {
+      "id": "twins_gg_insulin_curve",
+      "description": "Serum insulin at 0, 30 and 120 min of the OGTT, twins with genotype GG",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "twins_gg_ogtt"
+      ],
+      "unit": "pmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 34.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 17.6,
+            "n": 46
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 334.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 169.9,
+            "n": 46
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 154.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 91.0,
+            "n": 46
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column GG",
+        "quote": "Fasting insulin (pmol/l) | 33.2 ± 17.7 | 36.6 ± 20.4 | 34.7 ± 17.6 ; 30-min insulin (pmol/l) | 287.7 ± 129.0 | 347.4 ± 203.2 | 334.1 ± 169.9 ; 120-min insulin (pmol/l) | 192.4 ± 193.9 | 177.2 ± 106.8 | 154.8 ± 91.0"
+      }
+    },
+    {
+      "id": "inter99_aa_glucose_curve",
+      "description": "Plasma glucose at 0, 30 and 120 min of the OGTT, Inter99 subjects with genotype AA",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "inter99_aa_ogtt"
+      ],
+      "unit": "mmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.9,
+            "n": 1613
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 8.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.9,
+            "n": 1613
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.2,
+            "n": 1613
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column AA",
+        "quote": "Fasting glucose (mmol/l) | 5.6 ± 0.9 | 5.5 ± 0.8 | 5.5 ± 0.7 ; 30-min glucose (mmol/l) | 8.8 ± 1.9 | 8.7 ± 1.9 | 8.6 ± 1.8 ; 120-min glucose (mmol/l) | 6.2 ± 2.2 | 6.2 ± 2.1 | 6.2 ± 2.0"
+      }
+    },
+    {
+      "id": "inter99_ga_glucose_curve",
+      "description": "Plasma glucose at 0, 30 and 120 min of the OGTT, Inter99 subjects with genotype GA",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "inter99_ga_ogtt"
+      ],
+      "unit": "mmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.8,
+            "n": 2816
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 8.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.9,
+            "n": 2816
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.1,
+            "n": 2816
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column GA",
+        "quote": "Fasting glucose (mmol/l) | 5.6 ± 0.9 | 5.5 ± 0.8 | 5.5 ± 0.7 ; 30-min glucose (mmol/l) | 8.8 ± 1.9 | 8.7 ± 1.9 | 8.6 ± 1.8 ; 120-min glucose (mmol/l) | 6.2 ± 2.2 | 6.2 ± 2.1 | 6.2 ± 2.0"
+      }
+    },
+    {
+      "id": "inter99_gg_glucose_curve",
+      "description": "Plasma glucose at 0, 30 and 120 min of the OGTT, Inter99 subjects with genotype GG",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "inter99_gg_ogtt"
+      ],
+      "unit": "mmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.7,
+            "n": 1206
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 8.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.8,
+            "n": 1206
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.0,
+            "n": 1206
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column GG",
+        "quote": "Fasting glucose (mmol/l) | 5.6 ± 0.9 | 5.5 ± 0.8 | 5.5 ± 0.7 ; 30-min glucose (mmol/l) | 8.8 ± 1.9 | 8.7 ± 1.9 | 8.6 ± 1.8 ; 120-min glucose (mmol/l) | 6.2 ± 2.2 | 6.2 ± 2.1 | 6.2 ± 2.0"
+      }
+    },
+    {
+      "id": "inter99_aa_insulin_curve",
+      "description": "Serum insulin at 0, 30 and 120 min of the OGTT, Inter99 subjects with genotype AA",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "inter99_aa_ogtt"
+      ],
+      "unit": "pmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 41.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 26.4,
+            "n": 1613
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 292.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 178.0,
+            "n": 1613
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 213.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 213.5,
+            "n": 1613
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column AA",
+        "quote": "Fasting insulin (pmol/l) | 41.0 ± 26.4 | 42.4 ± 28.7 | 41.8 ± 28.1 ; 30-min insulin (pmol/l) | 292.0 ± 178.0 | 287.6 ± 176.8 | 296.0 ± 203.5 ; 120-min insulin (pmol/l) | 213.9 ± 213.5 | 219.2 ± 212.0 | 214.0 ± 208.0"
+      }
+    },
+    {
+      "id": "inter99_ga_insulin_curve",
+      "description": "Serum insulin at 0, 30 and 120 min of the OGTT, Inter99 subjects with genotype GA",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "inter99_ga_ogtt"
+      ],
+      "unit": "pmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 42.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 28.7,
+            "n": 2816
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 287.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 176.8,
+            "n": 2816
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 219.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 212.0,
+            "n": 2816
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column GA",
+        "quote": "Fasting insulin (pmol/l) | 41.0 ± 26.4 | 42.4 ± 28.7 | 41.8 ± 28.1 ; 30-min insulin (pmol/l) | 292.0 ± 178.0 | 287.6 ± 176.8 | 296.0 ± 203.5 ; 120-min insulin (pmol/l) | 213.9 ± 213.5 | 219.2 ± 212.0 | 214.0 ± 208.0"
+      }
+    },
+    {
+      "id": "inter99_gg_insulin_curve",
+      "description": "Serum insulin at 0, 30 and 120 min of the OGTT, Inter99 subjects with genotype GG",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "inter99_gg_ogtt"
+      ],
+      "unit": "pmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 41.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 28.1,
+            "n": 1206
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 296.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 203.5,
+            "n": 1206
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 214.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 208.0,
+            "n": 1206
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column GG",
+        "quote": "Fasting insulin (pmol/l) | 41.0 ± 26.4 | 42.4 ± 28.7 | 41.8 ± 28.1 ; 30-min insulin (pmol/l) | 292.0 ± 178.0 | 287.6 ± 176.8 | 296.0 ± 203.5 ; 120-min insulin (pmol/l) | 213.9 ± 213.5 | 219.2 ± 212.0 | 214.0 ± 208.0"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Insulin-stimulated glucose disposal and hepatic glucose output during the 40 mU/m2/min clamp, by genotype (Table 1); no plasma insulin or glucose level during the clamp is printed",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Basal hepatic glucose output per kg fat-free mass, by genotype (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Body fat percentage by genotype in the twins (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percentage"
+      }
+    },
+    {
+      "what": "HOMA-IR, hepatic insulin resistance index, BIGTT-Si, BIGTT-AIR and disposition index (Tables 1 and 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "composite_index"
+      }
+    },
+    {
+      "what": "Skeletal muscle p85α and p110β protein and their ratio, basal and insulin-stimulated (Table 4), with their heritability",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_pi3k_subunit_protein"
+      }
+    },
+    {
+      "what": "Type 2 diabetes odds ratios and genotype distribution (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "odds_ratio"
+      }
+    }
+  ]
+}

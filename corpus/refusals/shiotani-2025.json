@@ -1,0 +1,54 @@
+{
+  "paper": "shiotani-2025",
+  "citation": {
+    "authors": "Shiotani T, Minakata M, Toyoda E et al.",
+    "title": "Standard deviation of pulse pressure measured using wearable devices improves the estimation of acute psychological stress",
+    "journal": "Scientific Reports",
+    "year": 2025,
+    "doi": "10.1038/s41598-025-24704-2",
+    "pmid": "41266574",
+    "pmcid": "PMC12635272"
+  },
+  "reported": [
+    {
+      "what": "Heart rate at baseline, load and recovery in the seated, reading Control group, plotted only in Fig. 2c with unlabelled error bars. This arm needs no stress input and could be entered if the bars were identified.",
+      "location": {
+        "where": "Table 2, row HR, Baseline vs. load, Control (test statistics only; the heart rate values are only in Fig. 2c)",
+        "quote": "HR | Baseline vs. load | Control | 55 vs. 55 | 1217 | * | 0.58 | 0.34 | 0.75"
+      }
+    },
+    {
+      "what": "Heart rate at baseline, load (Trier Social Stress Test) and recovery in the Stressed group, plotted only in Fig. 2c with unlabelled error bars. The model also has no psychological stress input for this arm.",
+      "location": {
+        "where": "Table 2, row HR, Baseline vs. load, Stress (test statistics only; the heart rate values are only in Fig. 2c)",
+        "quote": "HR | Baseline vs. load | Stress | 57 vs. 57 | 33 | ** | − 0.96 | − 0.98 | − 0.93"
+      }
+    },
+    {
+      "what": "Salivary cortisol at three sampling times in both groups, plotted only in Fig. 2d in nmol/l with unlabelled error bars. It is saliva, not the plasma cortisol the model carries.",
+      "location": {
+        "where": "Methods, Salivary cortisol (values only in Fig. 2d)",
+        "quote": "Sampling was performed three times in the Stressed group: before stress loading (baseline), immediately after stress loading (load), and after a 30-min rest after stress loading (recovery)"
+      }
+    },
+    {
+      "what": "LF/HF ratio and HF power at the three phases in both groups, plotted only in Fig. 2e and 2f with unlabelled error bars. The model's HRV series is RMSSD, not frequency-domain measures.",
+      "location": {
+        "where": "Table 2, row LF/HF, Baseline vs. load, Stress (test statistics only; the values are only in Fig. 2e and 2f)",
+        "quote": "LF/HF | Baseline vs. load | Stress | 53 vs. 54 | 213 | ** | − 0.70 | − 0.83 | − 0.51"
+      }
+    },
+    {
+      "what": "Standard deviation of pulse pressure (SDPP) estimated from wearable PPG at the three phases in both groups (Fig. 2g). The model has no series for it.",
+      "location": {
+        "where": "Table 1, row SDPP, Load (test statistics only; the SDPP values are only in Fig. 2g)",
+        "quote": "SDPP | Load | 57 | 57 | 339 | ** | − 0.79 | − 0.86 | − 0.70"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The Control arm's heart rate is the one result that could be entered without a new model input, but it appears only in Fig. 2c, whose error bars are not identified as SD, SEM or CI in the caption or methods, while the other physiological results also need a psychological stress input or a series the model does not have."
+}

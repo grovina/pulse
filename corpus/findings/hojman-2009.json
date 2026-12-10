@@ -1,0 +1,589 @@
+{
+  "paper": "hojman-2009",
+  "citation": {
+    "authors": "Hojman P, Pedersen M, Nielsen AR, et al.",
+    "title": "Fibroblast Growth Factor-21 Is Induced in Human Skeletal Muscles by Hyperinsulinemia",
+    "journal": "Diabetes",
+    "year": 2009,
+    "doi": "10.2337/db09-0713",
+    "pmid": "19720803",
+    "pmcid": "PMC2780875"
+  },
+  "population": {
+    "n": 198,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Human study 2: 198 adults classed by oral glucose tolerance test as NGT, IGT or type 2 diabetes (men 59/18/65, women 27/12/17), with insulin-treated people excluded. No pooled age or BMI is printed, so each arm carries its own from Table 1. Arm SDs are computed from the printed 95% CI of the mean as SD = half-width / t(n-1) x sqrt(n). The clamp subjects of human study 1 contribute no entry."
+  },
+  "protocols": [
+    {
+      "name": "fasting_ngt_men",
+      "description": "Overnight-fasted venous sample, men with normal glucose tolerance (n = 59)",
+      "duration_min": 30,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 55.7,
+          "sd": 12.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.7,
+          "sd": 5.4,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_ngt_women",
+      "description": "Overnight-fasted venous sample, women with normal glucose tolerance (n = 27)",
+      "duration_min": 30,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 48.7,
+          "sd": 10.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.3,
+          "sd": 8.7,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_igt_men",
+      "description": "Overnight-fasted venous sample, men with impaired glucose tolerance (n = 18)",
+      "duration_min": 30,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 58.9,
+          "sd": 14.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.0,
+          "sd": 4.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "impaired glucose tolerance [IGT]",
+            "location": {
+              "where": "Research Design and Methods, Human study 2",
+              "quote": "divided into three distinct groups according to the result of an oral glucose tolerance test (normal glucose tolerance [NGT], impaired glucose tolerance [IGT], or type 2 diabetes)"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_igt_women",
+      "description": "Overnight-fasted venous sample, women with impaired glucose tolerance (n = 12)",
+      "duration_min": 30,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 60.5,
+          "sd": 11.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.3,
+          "sd": 6.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "impaired glucose tolerance [IGT]",
+            "location": {
+              "where": "Research Design and Methods, Human study 2",
+              "quote": "divided into three distinct groups according to the result of an oral glucose tolerance test (normal glucose tolerance [NGT], impaired glucose tolerance [IGT], or type 2 diabetes)"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_t2d_men",
+      "description": "Overnight-fasted venous sample, men with type 2 diabetes not treated with insulin (n = 65)",
+      "duration_min": 30,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 60.7,
+          "sd": 9.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.4,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes",
+            "location": {
+              "where": "Research Design and Methods, Human study 2",
+              "quote": "Individuals with type 2 diabetes were recruited, and healthy control subjects were matched by BMI."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_t2d_women",
+      "description": "Overnight-fasted venous sample, women with type 2 diabetes not treated with insulin (n = 17)",
+      "duration_min": 30,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 57.0,
+          "sd": 9.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.8,
+          "sd": 6.8,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes",
+            "location": {
+              "where": "Research Design and Methods, Human study 2",
+              "quote": "Individuals with type 2 diabetes were recruited, and healthy control subjects were matched by BMI."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_ngt_men",
+      "description": "Fasting glucose, geometric mean, NGT men",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasting_ngt_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.23,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 5.11,
+        "high": 5.35,
+        "level": 95,
+        "n": 59
+      },
+      "location": {
+        "where": "Table 1, Glucose (mmol/l), row NGT, Men columns",
+        "quote": "NGT | 5.23 | 5.11 | 5.35"
+      }
+    },
+    {
+      "id": "fasting_glucose_ngt_women",
+      "description": "Fasting glucose, geometric mean, NGT women",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasting_ngt_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.85,
+        "high": 5.22,
+        "level": 95,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, Glucose (mmol/l), row NGT, Women columns",
+        "quote": "5.00 | 4.85 | 5.22"
+      }
+    },
+    {
+      "id": "fasting_glucose_igt_men",
+      "description": "Fasting glucose, geometric mean, IGT men",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasting_igt_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.83,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 5.55,
+        "high": 6.12,
+        "level": 95,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Glucose (mmol/l), row IGT, Men columns",
+        "quote": "IGT | 5.83 | 5.55 | 6.12"
+      }
+    },
+    {
+      "id": "fasting_glucose_igt_women",
+      "description": "Fasting glucose, geometric mean, IGT women",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasting_igt_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.97,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 5.61,
+        "high": 6.35,
+        "level": 95,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, Glucose (mmol/l), row IGT, Women columns",
+        "quote": "5.97* | 5.61 | 6.35"
+      }
+    },
+    {
+      "id": "fasting_glucose_t2d_men",
+      "description": "Fasting glucose, geometric mean, type 2 diabetic men",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasting_t2d_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.39,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 8.54,
+        "high": 10.31,
+        "level": 95,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 1, Glucose (mmol/l), row T2D, Men columns",
+        "quote": "T2D | 9.39*‡ | 8.54 | 10.31"
+      }
+    },
+    {
+      "id": "fasting_glucose_t2d_women",
+      "description": "Fasting glucose, geometric mean, type 2 diabetic women",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasting_t2d_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.93,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 6.6,
+        "high": 9.53,
+        "level": 95,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, Glucose (mmol/l), row T2D, Women columns",
+        "quote": "7.93*‡ | 6.60 | 9.53"
+      }
+    },
+    {
+      "id": "fasting_insulin_ngt_men",
+      "description": "Fasting insulin, geometric mean, NGT men",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasting_ngt_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 46.5,
+      "unit": "pmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 40.4,
+        "high": 53.5,
+        "level": 95,
+        "n": 59
+      },
+      "location": {
+        "where": "Table 1, Insulin (pmol/l), row NGT, Men columns",
+        "quote": "NGT | 46.5 | 40.4 | 53.5"
+      }
+    },
+    {
+      "id": "fasting_insulin_ngt_women",
+      "description": "Fasting insulin, geometric mean, NGT women",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasting_ngt_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 39.5,
+      "unit": "pmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 30.1,
+        "high": 51.7,
+        "level": 95,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, Insulin (pmol/l), row NGT, Women columns",
+        "quote": "39.5 | 30.1 | 51.7"
+      }
+    },
+    {
+      "id": "fasting_insulin_igt_men",
+      "description": "Fasting insulin, geometric mean, IGT men",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasting_igt_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 95.8,
+      "unit": "pmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 73.7,
+        "high": 124.5,
+        "level": 95,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Insulin (pmol/l), row IGT, Men columns",
+        "quote": "IGT | 95.8* | 73.7 | 124.5"
+      }
+    },
+    {
+      "id": "fasting_insulin_igt_women",
+      "description": "Fasting insulin, geometric mean, IGT women",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasting_igt_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 63.4,
+      "unit": "pmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 48.6,
+        "high": 82.9,
+        "level": 95,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, Insulin (pmol/l), row IGT, Women columns",
+        "quote": "63.4 | 48.6 | 82.9"
+      }
+    },
+    {
+      "id": "fasting_insulin_t2d_men",
+      "description": "Fasting insulin, geometric mean, type 2 diabetic men",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasting_t2d_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71.2,
+      "unit": "pmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 58.1,
+        "high": 87.2,
+        "level": 95,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 1, Insulin (pmol/l), row T2D, Men columns",
+        "quote": "T2D | 71.2* | 58.1 | 87.2"
+      }
+    },
+    {
+      "id": "fasting_insulin_t2d_women",
+      "description": "Fasting insulin, geometric mean, type 2 diabetic women",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasting_t2d_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 69.8,
+      "unit": "pmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 48.8,
+        "high": 100.0,
+        "level": 95,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, Insulin (pmol/l), row T2D, Women columns",
+        "quote": "69.8* | 48.8 | 100.0"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma FGF-21 before and after the hyperinsulinemic-euglycemic clamp, by group and sex, and its regressions and diabetic-versus-control comparison (Figure 1B, Tables 1 and 2, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "fgf21"
+      }
+    },
+    {
+      "what": "Skeletal muscle FGF-21 mRNA during the clamp, by group and by fasting insulin quartile, and its regressions (Figures 1A and 2, Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_fgf21_mrna"
+      }
+    },
+    {
+      "what": "Human study 1 clamp (3 h and 6 h): insulin is given only as an infusion rate per m2, with no measured plasma insulin",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "HbA1c by group and sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Waist circumference and waist-to-hip ratio by group and sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_circumference"
+      }
+    }
+  ]
+}

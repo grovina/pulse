@@ -1,0 +1,505 @@
+{
+  "paper": "lanza-2008",
+  "citation": {
+    "authors": "Lanza IR, Short DK, Short KR, et al.",
+    "title": "Endurance Exercise as a Countermeasure for Aging",
+    "journal": "Diabetes",
+    "year": 2008,
+    "doi": "10.2337/db08-0349",
+    "pmid": "18716044",
+    "pmcid": "PMC2570389"
+  },
+  "population": {
+    "n": 42,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "42 healthy young (18-30 years) and older (59-76 years) adults in four groups: young sedentary (YS, 5 women, 6 men), young trained (YT, 5 women, 6 men), older sedentary (OS, 4 women, 6 men) and older trained (OT, 4 women, 6 men). Screened; plasma glucose above 99 mg/dl and BMI above 28 were exclusions. The age ranges are enrolment criteria. Per-arm age and BMI SDs are computed from the printed SEM x sqrt(n). VO2 peak is printed only per kg fat-free mass, so vo2max is not entered."
+  },
+  "protocols": [
+    {
+      "name": "fasting_ys",
+      "description": "Young sedentary adults, resting fasted blood sample (Table 1; the table does not say when it was drawn). Sedentary: exercised less than 30 min per day, twice per week",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 22.7,
+          "sd": 2.32,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.1,
+          "sd": 2.98,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_yt",
+      "description": "Young endurance-trained adults, resting fasted blood sample (Table 1; the table does not say when it was drawn)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 26.0,
+          "sd": 3.32,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.7,
+          "sd": 2.32,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "endurance_trained",
+            "what": "at least 1 h of cycling or running 6 days per week for 4 years or longer",
+            "location": {
+              "where": "Research Design and Methods, first paragraph",
+              "quote": "Trained subjects performed at least 1 h of cycling or running 6 days per week over the past 4 years or longer by self-report."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_os",
+      "description": "Older sedentary adults, resting fasted blood sample (Table 1; the table does not say when it was drawn). Sedentary: exercised less than 30 min per day, twice per week",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 65.1,
+          "sd": 4.74,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.4,
+          "sd": 2.21,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_ot",
+      "description": "Older endurance-trained adults, resting fasted blood sample (Table 1; the table does not say when it was drawn)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 65.4,
+          "sd": 5.69,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.4,
+          "sd": 3.16,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "endurance_trained",
+            "what": "at least 1 h of cycling or running 6 days per week for 4 years or longer",
+            "location": {
+              "where": "Research Design and Methods, first paragraph",
+              "quote": "Trained subjects performed at least 1 h of cycling or running 6 days per week over the past 4 years or longer by self-report."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_ys",
+      "description": "Fasting glucose, young sedentary",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ys"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.8,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.8,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mg/dl)', column YS",
+        "quote": "Glucose (mg/dl) | 84.8 ± 1.8"
+      }
+    },
+    {
+      "id": "fasting_glucose_yt",
+      "description": "Fasting glucose, young trained",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_yt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 83.2,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.2,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mg/dl)', column YT",
+        "quote": "Glucose (mg/dl) | 84.8 ± 1.8 | 83.2 ± 1.2"
+      }
+    },
+    {
+      "id": "fasting_glucose_os",
+      "description": "Fasting glucose, older sedentary",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_os"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.5,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mg/dl)', column OS",
+        "quote": "Glucose (mg/dl) | 84.8 ± 1.8 | 83.2 ± 1.2 | 89.5 ± 2.0*"
+      }
+    },
+    {
+      "id": "fasting_glucose_ot",
+      "description": "Fasting glucose, older trained",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ot"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 92.0,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.7,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mg/dl)', column OT",
+        "quote": "Glucose (mg/dl) | 84.8 ± 1.8 | 83.2 ± 1.2 | 89.5 ± 2.0* | 92.0 ± 1.7*"
+      }
+    },
+    {
+      "id": "fasting_insulin_ys",
+      "description": "Fasting insulin, young sedentary",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ys"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.0,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (μU/ml)', column YS",
+        "quote": "Insulin (μU/ml) | 6.0 ± 0.5"
+      }
+    },
+    {
+      "id": "fasting_insulin_yt",
+      "description": "Fasting insulin, young trained",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_yt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (μU/ml)', column YT",
+        "quote": "Insulin (μU/ml) | 6.0 ± 0.5 | 5.0 ± 0.4"
+      }
+    },
+    {
+      "id": "fasting_insulin_os",
+      "description": "Fasting insulin, older sedentary",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_os"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (μU/ml)', column OS",
+        "quote": "Insulin (μU/ml) | 6.0 ± 0.5 | 5.0 ± 0.4 | 5.1 ± 0.5"
+      }
+    },
+    {
+      "id": "fasting_insulin_ot",
+      "description": "Fasting insulin, older trained (the printed SEM is much larger than in the other groups)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ot"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (μU/ml)', column OT",
+        "quote": "Insulin (μU/ml) | 6.0 ± 0.5 | 5.0 ± 0.4 | 5.1 ± 0.5 | 5.1 ± 2.0"
+      }
+    },
+    {
+      "id": "fasting_glucagon_ys",
+      "description": "Fasting glucagon, young sedentary",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ys"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 151,
+      "unit": "pg/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 14,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Glucagon (pg/ml)', column YS",
+        "quote": "Glucagon (pg/ml) | 151 ± 14"
+      }
+    },
+    {
+      "id": "fasting_glucagon_yt",
+      "description": "Fasting glucagon, young trained",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_yt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 142,
+      "unit": "pg/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Glucagon (pg/ml)', column YT",
+        "quote": "Glucagon (pg/ml) | 151 ± 14 | 142 ± 8"
+      }
+    },
+    {
+      "id": "fasting_glucagon_os",
+      "description": "Fasting glucagon, older sedentary",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_os"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 138,
+      "unit": "pg/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Glucagon (pg/ml)', column OS",
+        "quote": "Glucagon (pg/ml) | 151 ± 14 | 142 ± 8 | 138 ± 6"
+      }
+    },
+    {
+      "id": "fasting_glucagon_ot",
+      "description": "Fasting glucagon, older trained",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ot"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 121,
+      "unit": "pg/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Glucagon (pg/ml)', column OT",
+        "quote": "Glucagon (pg/ml) | 151 ± 14 | 142 ± 8 | 138 ± 6 | 121 ± 10"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose infusion rate time course over the 8-h insulin clamp and its areas for 0-480 and 240-480 min, by group, per kg fat-free mass (Figure 1A)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Glucose disposal (Rd) during the clamp and endogenous glucose production fasting and during the clamp, by group, per kg fat-free mass (Figure 1B)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Percent suppression of endogenous glucose production during the clamp, by group (Results; Figure 1 caption). It is unit-free, but the paper prints the suppressed percentage and not the clamp-to-fasting ratio",
+      "missing": {
+        "kind": "operator",
+        "name": "percent_suppression_from_baseline"
+      }
+    },
+    {
+      "what": "Correlations of clamp Rd (per kg fat-free mass, all groups pooled) with age, BMI, fat mass and abdominal fat (Results, Insulin sensitivity)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "VO2 peak per kg fat-free mass, by group (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol, triglycerides and lipoprotein particle concentrations (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "blood_lipids"
+      }
+    },
+    {
+      "what": "Body fat percent, abdominal and visceral fat area, muscle mass and fat-free mass (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    },
+    {
+      "what": "Mitochondrial ATP production rates, citrate synthase activity and mtDNA abundance (Figures 2 and 3), which have no conversion to the model's mitochondrial capacity relative to the population mean",
+      "missing": {
+        "kind": "input",
+        "name": "mitochondrial_assay_units"
+      }
+    },
+    {
+      "what": "Muscle PGC-1alpha, NRF-1, TFAM, SIRT3 and proteomic abundances (Figures 4-6)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_protein_expression"
+      }
+    }
+  ]
+}

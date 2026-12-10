@@ -1,0 +1,161 @@
+{
+  "paper": "mai-2009",
+  "citation": {
+    "authors": "Mai K, Andres J, Biedasek K, et al.",
+    "title": "Free Fatty Acids Link Metabolism and Regulation of the Insulin-Sensitizing Fibroblast Growth Factor-21",
+    "journal": "Diabetes",
+    "year": 2009,
+    "doi": "10.2337/db08-1775",
+    "pmid": "19401423",
+    "pmcid": "PMC2699854"
+  },
+  "population": {
+    "n": 21,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.4,
+      "sd": 3.67,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.7,
+      "sd": 3.67,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Lipid study: 21 healthy, normal-weight subjects (13 women, 8 men), screened for systemic disease, with diabetes and a family history of diabetes excluded. Women were studied in the early follicular phase. Age 26.4 ± 0.8 years and BMI 23.7 ± 0.8 kg/m2 are mean ± SE; the SDs here are computed as SE x sqrt(21)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_baseline",
+      "description": "Pre-infusion sample at 08:00 after a 10 h overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Baseline plasma glucose before the saline/heparin infusion (second value of the 'LHI vs. SHI' pair; the lipid-day baseline of the same subjects is not entered separately). The Methods state that data are mean ± SE, so it is entered as SEM, although the printed spread is large for an SE of fasting glucose.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.84,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.54,
+        "n": 21
+      },
+      "location": {
+        "where": "Results, lipid infusion, paragraph 2 (baseline, SHI)",
+        "quote": "Glucose levels were unchanged during both LHI and SHI (baseline: 4.91 ± 0.80 vs. 4.84 ± 0.54 mmol/l"
+      }
+    },
+    {
+      "id": "fasting_ffa",
+      "description": "Basal plasma free fatty acids of the lipid-study participants (mean ± SE)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.68,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.12,
+        "n": 21
+      },
+      "location": {
+        "where": "Research Design and Methods, first paragraph",
+        "quote": "triacylglycerols 1.01 ± 0.08 mmol/l, and FFAs 0.68 ± 0.12 mmol/l"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Baseline plasma insulin before the saline/heparin infusion (mean ± SE; the lipid-day baseline of the same subjects is not entered separately)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.8,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.76,
+        "n": 21
+      },
+      "location": {
+        "where": "Results, lipid infusion, paragraph 2 (SHI baseline)",
+        "quote": "decline in insulin concentration was detected during SHI (baseline: 5.80 ± 0.76 vs. 4 h: 2.98 ± 0.32 mU/l; P < 0.05)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Lipid/heparin infusion arm: FFA, triacylglycerol, glucose, insulin and FGF-21 over 0-240 min, their areas, and FGF-21 at 300 min (Results, Figure 4)",
+      "missing": {
+        "kind": "input",
+        "name": "lipid_infusion"
+      }
+    },
+    {
+      "what": "Saline/heparin infusion arm after the infusion starts: insulin at 4 h (Results), FFA time course and area (Figure 4A, Results), and glucose and insulin areas (Results); heparin infusion cannot be entered",
+      "missing": {
+        "kind": "input",
+        "name": "heparin_infusion"
+      }
+    },
+    {
+      "what": "Triacylglycerol baseline, time course and area (Methods, Results, Figure 4B)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "Baseline total, HDL and LDL cholesterol (Methods)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Serum FGF-21 levels, its correlation with the change in FFA, and its response to hyperinsulinaemia and rosiglitazone (Figures 4C, 5-7)",
+      "missing": {
+        "kind": "marker",
+        "name": "fgf21"
+      }
+    },
+    {
+      "what": "PPARγ study in 17 subjects with impaired glucose tolerance: oral glucose tolerance and clamp results before and after 8 weeks of rosiglitazone are described but their values are not printed; the insulin rise on the clamp is given only as an approximate percentage",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

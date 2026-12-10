@@ -1,0 +1,348 @@
+{
+  "paper": "lobato-2025",
+  "citation": {
+    "authors": "Lobato CB, Pereira SS, Guimarães M, et al.",
+    "title": "Glycemic variability and entero-pancreatic hormones signatures after different bariatric surgery procedures: a cross-sectional study",
+    "journal": "International Journal of Obesity (2005)",
+    "year": 2025,
+    "doi": "10.1038/s41366-025-01865-8",
+    "pmid": "40783465",
+    "pmcid": "PMC12532710"
+  },
+  "population": {
+    "n": 30,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Thirty weight-stable adults after bariatric surgery who did the mixed-meal test: classic RYGB (n=8), long biliopancreatic limb RYGB (n=7), SADI-S (n=8) and BPD-DS (n=7). Age and BMI are given per group only (see each protocol). The non-operated controls (n=8) had no blood sampling that is entered here. The authors state that some of these data were published before (their references 4 and 5).",
+    "traits": [
+      {
+        "name": "bariatric_surgery",
+        "what": "classic RYGB, long biliopancreatic limb RYGB, SADI-S or BPD-DS",
+        "location": {
+          "where": "Abstract",
+          "quote": "We performed a cross-sectional study on glycemic variability after four different BS procedures in comparison with non-operated matched controls (n = 8)."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_c_rygb",
+      "description": "Baseline samples at 8 am after a fast of at least 8 h, before the test drink (not entered); classic Roux-en-Y gastric bypass group. Age and BMI SDs are computed from the printed 95% CI (half-width / t * sqrt(n), n=8).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 50.9,
+          "sd": 6.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.3,
+          "sd": 2.3,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "roux_en_y_gastric_bypass",
+            "what": "classic Roux-en-Y gastric bypass, biliopancreatic limb 50-100 cm, alimentary limb 120 cm",
+            "location": {
+              "where": "Abstract",
+              "quote": "The surgical groups were the classic Roux-en-Y gastric bypass (C-RYGB, n = 8)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_m_rygb",
+      "description": "Baseline samples at 8 am after a fast of at least 8 h, before the test drink (not entered); long biliopancreatic limb (200 cm) RYGB group. Age and BMI SDs are computed from the printed 95% CI (half-width / t * sqrt(n), n=7).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 51.4,
+          "sd": 7.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.6,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "roux_en_y_gastric_bypass",
+            "what": "modified long biliopancreatic limb (200 cm) Roux-en-Y gastric bypass",
+            "location": {
+              "where": "Abstract",
+              "quote": "a modified long biliopancreatic limb RYGB (M-RYGB, n = 7)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_sadi_s",
+      "description": "Baseline samples at 8 am after a fast of at least 8 h, before the test drink (not entered); SADI-S group. Age and BMI SDs are computed from the printed 95% CI (half-width / t * sqrt(n), n=8).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 47.4,
+          "sd": 6.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.9,
+          "sd": 3.8,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "single_anastomosis_duodeno_ileal_bypass_sleeve",
+            "what": "single-anastomosis duodeno-ileal bypass with sleeve gastrectomy",
+            "location": {
+              "where": "Abstract",
+              "quote": "a single-anastomosis duodeno-ileal bypass with sleeve gastrectomy (SADI-S, n = 8)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_bpd_ds",
+      "description": "Baseline samples at 8 am after a fast of at least 8 h, before the test drink (not entered); BPD-DS group. Age and BMI SDs are computed from the printed 95% CI (half-width / t * sqrt(n), n=7).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 40.4,
+          "sd": 11.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.0,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "biliopancreatic_diversion_duodenal_switch",
+            "what": "biliopancreatic diversion with duodenal switch",
+            "location": {
+              "where": "Abstract",
+              "quote": "a biliopancreatic diversion with duodenal switch (BPD-DS, n = 7)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_c_rygb",
+      "description": "Fasting blood glucose before the mixed-meal test, classic RYGB",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_c_rygb"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.2,
+        "high": 4.8,
+        "level": 95,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, Glucose, row 'Fasted (mmol/L)', column C-RYGB",
+        "quote": "Fasted (mmol/L) | 4.5 [4.2–4.8]"
+      }
+    },
+    {
+      "id": "fasting_glucose_m_rygb",
+      "description": "Fasting blood glucose before the mixed-meal test, long biliopancreatic limb RYGB",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_m_rygb"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.3,
+        "high": 4.8,
+        "level": 95,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 3, Glucose, row 'Fasted (mmol/L)', column M-RYGB",
+        "quote": "Fasted (mmol/L) | 4.6 [4.3–4.8]"
+      }
+    },
+    {
+      "id": "fasting_glucose_sadi_s",
+      "description": "Fasting blood glucose before the mixed-meal test, SADI-S",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_sadi_s"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.0,
+        "high": 4.7,
+        "level": 95,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, Glucose, row 'Fasted (mmol/L)', column SADI-S",
+        "quote": "Fasted (mmol/L) | 4.4 [4.0–4.7]"
+      }
+    },
+    {
+      "id": "fasting_glucose_bpd_ds",
+      "description": "Fasting blood glucose before the mixed-meal test, BPD-DS",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_bpd_ds"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.1,
+        "high": 4.7,
+        "level": 95,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 3, Glucose, row 'Fasted (mmol/L)', column BPD-DS",
+        "quote": "Fasted (mmol/L) | 4.4 [4.1–4.7]"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Mixed-meal test glucose peak, nadir, maximum-to-minimum ratio and total AUC 0-30 and 0-120 min by surgery group (Table 3). The drink is given only as volume, macronutrient percentages and a range of sugars, with no energy or grams.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Mixed-meal test AUCs of insulin, glucagon, total GIP, total GLP-1 and heart rate by surgery group (Table 3); the meal's energy or grams are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Fasting insulin and fasting heart rate by surgery group, printed as median (interquartile range) (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "C-peptide fasting and AUCs (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Total amino acids fasting and AUCs (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "total_amino_acids"
+      }
+    },
+    {
+      "what": "Neurotensin AUCs (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "neurotensin"
+      }
+    },
+    {
+      "what": "14-day intermittently scanned CGM metrics for the four surgery groups and non-operated controls, read from interstitial fluid (Table 2, Figures 2 and 3)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "HbA1c at assessment and before surgery (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    }
+  ]
+}

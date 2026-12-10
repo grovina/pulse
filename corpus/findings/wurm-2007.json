@@ -1,0 +1,279 @@
+{
+  "paper": "wurm-2007",
+  "citation": {
+    "authors": "Wurm S, Neumeier M, Weigert J, et al.",
+    "title": "Plasma levels of leptin, omentin, collagenous repeat-containing sequence of 26-kDa protein (CORS-26) and adiponectin before and after oral glucose uptake in slim adults",
+    "journal": "Cardiovascular Diabetology",
+    "year": 2007,
+    "doi": "10.1186/1475-2840-6-7",
+    "pmid": "17311679",
+    "pmcid": "PMC1804262"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.2,
+      "sd": 0.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.5,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty healthy young adults (6 women, 14 men), weight range 55-86 kg. Age and BMI are the whole group's mean ± SD (Methods, Subjects) and are also used for the arms split by sex. Their low HOMA index was measured in the study and was not an entry criterion."
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "75 g glucose in 300 ml water after an overnight fast; blood drawn fasting and 2 h later. A 30 min fasted run-in precedes the load at minute 30. Whole group.",
+      "duration_min": 151,
+      "start_hour": 7.5,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose dissolved in 300 ml water"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ogtt_female",
+      "description": "The same 75 g OGTT, the 6 women",
+      "duration_min": 151,
+      "start_hour": 7.5,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose dissolved in 300 ml water"
+        }
+      ],
+      "population": {
+        "sex": "female"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ogtt_male",
+      "description": "The same 75 g OGTT, the 14 men",
+      "duration_min": 151,
+      "start_hour": 7.5,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose dissolved in 300 ml water"
+        }
+      ],
+      "population": {
+        "sex": "male"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose",
+      "description": "Blood glucose fasting (minute 30, just before the load) and 2 h after 75 g oral glucose",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 88,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 7,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 79,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 14,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Oral glucose tolerance test (OGTT)",
+        "quote": "blood glucose in the fasted state was 88 ± 7 mg/dl (reference value 70 to 110 mg/dl) and 2 h after the glucose challenge 79 ± 14 mg/dl"
+      }
+    },
+    {
+      "id": "ogtt_insulin",
+      "description": "Plasma insulin fasting (minute 30, just before the load) and 2 h after 75 g oral glucose",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "mU/l",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 2.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 7.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 3.7,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Oral glucose tolerance test (OGTT)",
+        "quote": "Insulin was 2.4 ± 1 mU/l before and 7.4 ± 3.7 mU/l 2 h after oral glucose intake."
+      }
+    },
+    {
+      "id": "ogtt_leptin_female",
+      "description": "Plasma leptin in women, fasting and 2 h after 75 g oral glucose",
+      "marker": "leptin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_female"
+      ],
+      "unit": "ng/ml",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 6.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.1,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 5.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.9,
+            "n": 6
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Determination of plasma leptin and adiponectin",
+        "quote": "Leptin in females in the fasted state was 6.7 ± 2.1 ng/ml, and 2 h after glucose challenge it was 5.7 ± 1.9 ng/ml (p = 0.0006)."
+      }
+    },
+    {
+      "id": "ogtt_leptin_male",
+      "description": "Plasma leptin in men, fasting and 2 h after 75 g oral glucose",
+      "marker": "leptin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_male"
+      ],
+      "unit": "ng/ml",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 1.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.5,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 1.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.6,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Determination of plasma leptin and adiponectin",
+        "quote": "In males 1.3 ± 0.5 ng/ml were detected in the morning and 1.1 ± 0.6 ng/ml (p = 0.0005) postprandial."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Leptin 2 h after glucose as a percentage of fasting, mean ± SD of the whole group (Discussion); ratio_to_baseline takes only SEM or CI",
+      "missing": {
+        "kind": "operator",
+        "name": "ratio_to_baseline_with_sd"
+      }
+    },
+    {
+      "what": "Total adiponectin fasting and 2 h after glucose, pooled and by sex, and HMW adiponectin immunoblot (Results; Figure 1B)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Plasma resistin fasting and 2 h after glucose (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "resistin"
+      }
+    },
+    {
+      "what": "CORS-26 immunoblot before and after glucose (Results; Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cors_26"
+      }
+    },
+    {
+      "what": "Omentin immunoblot before and after glucose, between-donor variability and its lack of correlation with glucose (Results; Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "omentin"
+      }
+    }
+  ]
+}

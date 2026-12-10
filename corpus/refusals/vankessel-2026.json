@@ -1,0 +1,54 @@
+{
+  "paper": "vankessel-2026",
+  "citation": {
+    "authors": "van Kessel B, Rinne GR, Okun ML, et al.",
+    "title": "Diurnal cortisol trajectories from mid-pregnancy to one year after birth",
+    "journal": "Psychoneuroendocrinology",
+    "year": 2026,
+    "doi": "10.1016/j.psyneuen.2025.107664",
+    "pmid": "41223680",
+    "pmcid": "PMC13321385"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol AUCg, mean (SD), at three pregnancy and three postpartum assessments. No unit or time unit is printed, the cortisol data were log-transformed, and the clock times of the samples are not given.",
+      "location": {
+        "where": "Table 3, row 'AUCg', M (SD), columns Early Pregnancy to 12 mos. Postpartum",
+        "quote": "M (SD) | 35.4 (26.0) | 38.6 (22.7) | 43.4 (21.8) | 25.6 (20.2) | 26.2 (18.9) | 22.4 (12.6)"
+      }
+    },
+    {
+      "what": "Cortisol awakening response (30 min post-wake minus waking), mean (SD), at the six assessments. No unit is printed.",
+      "location": {
+        "where": "Table 3, row 'CAR', M (SD), columns Early Pregnancy to 12 mos. Postpartum",
+        "quote": "M (SD) | 0.001 (0.029) | 0.004 (0.029) | 0.007 (0.032) | 0.007 (0.026) | 0.011 (0.028) | 0.005 (0.029)"
+      }
+    },
+    {
+      "what": "Diurnal cortisol slope from waking to evening, mean (SD), at the six assessments. No unit is printed, and slope is not one of the contract's statistics.",
+      "location": {
+        "where": "Table 3, row 'Slope', M (SD), columns Early Pregnancy to 12 mos. Postpartum",
+        "quote": "M (SD) | −0.002 (0.004) | −0.002 (0.004) | −0.002 (0.004) | −0.002 (0.003) | −0.003 (0.003) | −0.003 (0.003)"
+      }
+    },
+    {
+      "what": "Model-predicted standardized AUCg trajectory across pregnancy and postpartum (Figure 1), and by gestational length (Figure 2). These are standardized model fits with no error bars.",
+      "location": {
+        "where": "Results, Area-Under-the-Curve (AUCg), paragraph 2 (describing Figure 2)",
+        "quote": "mothers of infants born −1 SD gestational length in the present sample (37.55 weeks) showed declines in cortisol across the postpartum period"
+      }
+    },
+    {
+      "what": "Model-predicted standardized CAR trajectory by Hispanic ethnicity (Figure 3). These are standardized model fits with no error bars.",
+      "location": {
+        "where": "Figure 3 caption",
+        "quote": "Hispanic women showed increasing CAR values from 4 to 12 months postpartum, while non-Hispanic women showed declining CAR levels during the same time period."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_not_printed"
+  },
+  "detail": "The only measured cortisol numbers (Table 3) are salivary indices from log-transformed data with no printed unit or sampling clock times, and the figures show only standardized model predictions, so no level, difference or area can be converted or compared with the model's cortisol."
+}

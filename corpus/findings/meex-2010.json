@@ -1,0 +1,571 @@
+{
+  "paper": "meex-2010",
+  "citation": {
+    "authors": "Meex RC, Schrauwen-Hinderling VB, Moonen-Kornips E, et al.",
+    "title": "Restoration of Muscle Mitochondrial Function and Metabolic Flexibility in Type 2 Diabetes by Exercise Training Is Paralleled by Increased Myocellular Fat Storage and Improved Insulin Sensitivity",
+    "journal": "Diabetes",
+    "year": 2010,
+    "doi": "10.2337/db09-1322",
+    "pmid": "20028948",
+    "pmcid": "PMC2828651"
+  },
+  "population": {
+    "n": 38,
+    "sex": "male",
+    "age_years": {
+      "mean": 59.0,
+      "sd": 3.58,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 29.7,
+      "sd": 3.58,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 28.8,
+      "sd": 4.47,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "38 sedentary men: 20 controls and 18 with type 2 diabetes, matched for weight, BMI and age. Top-level age, BMI and VO2max are the control group's pretraining values, and each arm overrides them with its own group's. SDs are computed as the printed SE x sqrt(n). VO2max is from a graded cycling test to exhaustion (Table 1, 'Vo2max (ml · min−1 · kg−1) | 28.8 ± 1.0' for controls, '27.5 ± 1.2' for diabetes)."
+  },
+  "protocols": [
+    {
+      "name": "control_basal",
+      "description": "Controls, pretraining: the 180 min non-insulin-stimulated tracer period before the clamp, fasted, sampled at 150-180 min",
+      "duration_min": 180,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 59.0,
+          "sd": 3.58,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.7,
+          "sd": 3.58,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 28.8,
+          "sd": 4.47,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "t2d_basal",
+      "description": "Men with type 2 diabetes, pretraining, antidiabetes medication stopped 7 days before: the 180 min non-insulin-stimulated tracer period before the clamp, fasted, sampled at 150-180 min",
+      "duration_min": 180,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 59.4,
+          "sd": 4.67,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.0,
+          "sd": 3.39,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 27.5,
+          "sd": 5.09,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes diagnosed at least 1 year before, well controlled",
+            "location": {
+              "where": "Research Design and Methods, first paragraph",
+              "quote": "Diabetic patients were diagnosed with type 2 diabetes for at least 1 year before the start of the study"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "control_table1",
+      "description": "Controls, pretraining: participant-table fasting values, entered as a short fasted morning (the table does not say when they were taken)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 59.0,
+          "sd": 3.58,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.7,
+          "sd": 3.58,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 28.8,
+          "sd": 4.47,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "t2d_table1",
+      "description": "Men with type 2 diabetes, pretraining: participant-table fasting values, entered as a short fasted morning (the table does not say when they were taken or whether medication had been stopped)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 59.4,
+          "sd": 4.67,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.0,
+          "sd": 3.39,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 27.5,
+          "sd": 5.09,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes diagnosed at least 1 year before, well controlled",
+            "location": {
+              "where": "Research Design and Methods, first paragraph",
+              "quote": "Diabetic patients were diagnosed with type 2 diabetes for at least 1 year before the start of the study"
+            }
+          },
+          {
+            "name": "oral_antidiabetic_medication",
+            "what": "metformin only or with sulfonylurea derivatives, as usual",
+            "location": {
+              "where": "Research Design and Methods, first paragraph",
+              "quote": "were using oral antidiabetes agents (metformin only or in combination with sulfonurea derivatives)"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_basal_insulin",
+      "description": "Basal plasma insulin before the clamp, controls, pretraining",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_basal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 18.1,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.4,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, Plasma insulin (mU/l), row Basal, Control pretraining",
+        "quote": "Basal | 18.1 ± 2.4 | 16.1 ± 2.1* | 16.4 ± 1.2 | 14.6 ± 0.8*"
+      }
+    },
+    {
+      "id": "t2d_basal_insulin",
+      "description": "Basal plasma insulin before the clamp, type 2 diabetes, pretraining",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_basal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 16.4,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.2,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, Plasma insulin (mU/l), row Basal, Type 2 diabetes pretraining",
+        "quote": "Basal | 18.1 ± 2.4 | 16.1 ± 2.1* | 16.4 ± 1.2 | 14.6 ± 0.8*"
+      }
+    },
+    {
+      "id": "control_basal_ffa",
+      "description": "Basal plasma free fatty acids before the clamp, controls, pretraining",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_basal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 479.0,
+      "unit": "μmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 22.9,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, Plasma FFA (μmol/l), row Basal, Control pretraining",
+        "quote": "Basal | 479.0 ± 22.9 | 454.9 ± 28.3 | 519.4 ± 25.3 | 500.1 ± 34.1"
+      }
+    },
+    {
+      "id": "t2d_basal_ffa",
+      "description": "Basal plasma free fatty acids before the clamp, type 2 diabetes, pretraining",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_basal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 519.4,
+      "unit": "μmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 25.3,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, Plasma FFA (μmol/l), row Basal, Type 2 diabetes pretraining",
+        "quote": "Basal | 479.0 ± 22.9 | 454.9 ± 28.3 | 519.4 ± 25.3 | 500.1 ± 34.1"
+      }
+    },
+    {
+      "id": "control_basal_rd",
+      "description": "Basal tracer-determined glucose disposal (Rd), controls, pretraining",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_basal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 8.7,
+      "unit": "μmol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, Rd glucose (μmol · kg−1 · min−1), row Basal, Control pretraining",
+        "quote": "Basal | 8.7 ± 0.7 | 8.3 ± 0.6 | 11.6 ± 0.7† | 9.9 ± 0.6*"
+      }
+    },
+    {
+      "id": "t2d_basal_rd",
+      "description": "Basal tracer-determined glucose disposal (Rd), type 2 diabetes, pretraining",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_basal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 11.6,
+      "unit": "μmol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, Rd glucose (μmol · kg−1 · min−1), row Basal, Type 2 diabetes pretraining",
+        "quote": "Basal | 8.7 ± 0.7 | 8.3 ± 0.6 | 11.6 ± 0.7† | 9.9 ± 0.6*"
+      }
+    },
+    {
+      "id": "control_basal_egp",
+      "description": "Basal endogenous glucose production, controls, pretraining",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_basal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 8.7,
+      "unit": "μmol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, Endogenous glucose production (μmol · kg−1 · min−1), row Basal, Control pretraining",
+        "quote": "Basal | 8.7 ± 0.6 | 8.7 ± 0.6 | 10.3 ± 0.6 | 9.1 ± 0.7"
+      }
+    },
+    {
+      "id": "t2d_basal_egp",
+      "description": "Basal endogenous glucose production, type 2 diabetes, pretraining",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_basal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 10.3,
+      "unit": "μmol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, Endogenous glucose production (μmol · kg−1 · min−1), row Basal, Type 2 diabetes pretraining",
+        "quote": "Basal | 8.7 ± 0.6 | 8.7 ± 0.6 | 10.3 ± 0.6 | 9.1 ± 0.7"
+      }
+    },
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose, controls, pretraining",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_table1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.9,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row Fasting glucose (mmol/l), Control pretraining",
+        "quote": "Fasting glucose (mmol/l) | 5.9 ± 0.1 | 5.5 ± 0.1* | 9.0 ± 0.4† | 9.0 ± 0.4†"
+      }
+    },
+    {
+      "id": "t2d_fasting_glucose",
+      "description": "Fasting plasma glucose, type 2 diabetes, pretraining",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_table1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.0,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, row Fasting glucose (mmol/l), Type 2 diabetes pretraining",
+        "quote": "Fasting glucose (mmol/l) | 5.9 ± 0.1 | 5.5 ± 0.1* | 9.0 ± 0.4† | 9.0 ± 0.4†"
+      }
+    },
+    {
+      "id": "control_fat_mass",
+      "description": "Fat mass by hydrostatic weighing, controls, pretraining",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_table1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 30.0,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.8,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row Fat mass (kg), Control pretraining",
+        "quote": "Fat mass (kg) | 30.0 ± 1.8 | 29.2 ± 2.0 | 29.4 ± 1.9 | 28.0 ± 1.8*"
+      }
+    },
+    {
+      "id": "t2d_fat_mass",
+      "description": "Fat mass by hydrostatic weighing, type 2 diabetes, pretraining",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_table1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 29.4,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.9,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, row Fat mass (kg), Type 2 diabetes pretraining",
+        "quote": "Fat mass (kg) | 30.0 ± 1.8 | 29.2 ± 2.0 | 29.4 ± 1.9 | 28.0 ± 1.8*"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Pretraining hyperinsulinemic-euglycemic clamp, both groups: clamp and delta Rd, endogenous glucose production, nonoxidative disposal, FFA and plasma insulin (Table 2). The paper prints no clamp glucose level or target.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Metabolic flexibility, the change in respiratory exchange ratio from fasting to clamp (Figure 3). It needs the clamp, whose glucose level is not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "All posttraining values after the 12-week aerobic and resistance programme (Tables 1-3, Figures 1-3)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Basal and clamp carbohydrate and lipid oxidation rates (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "substrate_oxidation"
+      }
+    },
+    {
+      "what": "Basal nonoxidative glucose disposal (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "nonoxidative_glucose_disposal"
+      }
+    },
+    {
+      "what": "In vivo mitochondrial function as the phosphocreatine recovery rate constant (Results, Figure 1), which has no conversion to the model's mitochondrial capacity scale",
+      "missing": {
+        "kind": "marker",
+        "name": "pcr_recovery_rate_constant"
+      }
+    },
+    {
+      "what": "End-exercise muscle pH (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_ph"
+      }
+    },
+    {
+      "what": "Intramyocellular lipid content by fibre type (Results, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "intramyocellular_lipid"
+      }
+    },
+    {
+      "what": "Mitochondrial complex and UCP3 protein content in arbitrary units (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "mitochondrial_protein_content"
+      }
+    },
+    {
+      "what": "Fasting HbA1c (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Fasting triacylglycerol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    }
+  ]
+}

@@ -1,0 +1,901 @@
+{
+  "paper": "tfayli-2010",
+  "citation": {
+    "authors": "Tfayli H, Bacha F, Gungor N, et al.",
+    "title": "Islet Cell Antibody–Positive Versus –Negative Phenotypic Type 2 Diabetes in Youth",
+    "journal": "Diabetes Care",
+    "year": 2010,
+    "doi": "10.2337/dc09-0305",
+    "pmid": "20028940",
+    "pmcid": "PMC2827522"
+  },
+  "population": {
+    "n": 57,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 14.5,
+      "sd": 1.37,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 36.5,
+      "sd": 5.04,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "57 pubertal obese adolescents: 25 antibody-negative and 11 antibody-positive with clinically diagnosed type 2 diabetes, and 21 obese controls with normal glucose tolerance. The top-level age and BMI are the control group's (Table 1, mean ± SE; SD computed as SE x sqrt(21)). Each protocol overrides them for its own group."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_control",
+      "description": "Obese controls: 2-h OGTT after an overnight fast, 1.75 g/kg to a maximum of 75 g. Minute 0 is the paper's -15 min and the load is at minute 15. Body weight is not printed. The 75 g cap applies to anyone over 42.9 kg (75 / 1.75), and these are obese pubertal adolescents (mean BMI 36.5), so 75 g is entered.",
+      "duration_min": 136,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 15,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 14.5,
+          "sd": 1.37,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 36.5,
+          "sd": 5.04,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_african_american_and_white",
+            "what": "12 African American and 9 white",
+            "location": {
+              "where": "Table 1, row 'Ethnicity', obese control column",
+              "quote": "Ethnicity (African American/white)† | 13/12 | 5/6 | 12/9"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "ogtt_ab_negative",
+      "description": "Antibody-negative clinically diagnosed type 2 diabetes: the same OGTT, with metformin stopped 36 h before, no long- or intermediate-acting insulin for 24 h and the last short-acting insulin 6-8 h before. 75 g is the cap of 1.75 g/kg (applies over 42.9 kg; mean BMI 36.4, weight not printed).",
+      "duration_min": 136,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 15,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 15.1,
+          "sd": 2.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 36.4,
+          "sd": 5.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "clinically diagnosed type 2 diabetes, islet cell antibody negative",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "Islet cell antibody screening revealed 25 with negative antibodies and 11 with positive antibodies."
+            }
+          },
+          {
+            "name": "ancestry_african_american_and_white",
+            "what": "13 African American and 12 white",
+            "location": {
+              "where": "Table 1, row 'Ethnicity', Ab− column",
+              "quote": "Ethnicity (African American/white)† | 13/12 | 5/6 | 12/9"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "ogtt_ab_positive",
+      "description": "Antibody-positive clinically diagnosed type 2 diabetes: the same OGTT, with metformin stopped 36 h before, no long- or intermediate-acting insulin for 24 h and the last short-acting insulin 6-8 h before. 75 g is the cap of 1.75 g/kg (applies over 42.9 kg; mean BMI 30.4, weight not printed).",
+      "duration_min": 136,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 15,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 14.0,
+          "sd": 2.32,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.4,
+          "sd": 4.31,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "islet_autoantibody_positive_diabetes",
+            "what": "clinically diagnosed type 2 diabetes with positive islet cell antibodies",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "Islet cell antibody screening revealed 25 with negative antibodies and 11 with positive antibodies."
+            }
+          },
+          {
+            "name": "ancestry_african_american_and_white",
+            "what": "5 African American and 6 white",
+            "location": {
+              "where": "Table 1, row 'Ethnicity', Ab+ column",
+              "quote": "Ethnicity (African American/white)† | 13/12 | 5/6 | 12/9"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting glucose, obese controls (BMI-adjusted mean)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 85.9,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.1,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 2, row 'GF', obese control column",
+        "quote": "GF (mg/dl) | 117.9 ± 4.7 | 130.2 ± 7.6 | 85.9 ± 5.1"
+      }
+    },
+    {
+      "id": "ab_negative_fasting_glucose",
+      "description": "Fasting glucose, antibody-negative patients (BMI-adjusted mean)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ab_negative"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 117.9,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.7,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row 'GF', Ab− column",
+        "quote": "GF (mg/dl) | 117.9 ± 4.7 | 130.2 ± 7.6 | 85.9 ± 5.1"
+      }
+    },
+    {
+      "id": "ab_positive_fasting_glucose",
+      "description": "Fasting glucose, antibody-positive patients (BMI-adjusted mean)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ab_positive"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 130.2,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.6,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, row 'GF', Ab+ column",
+        "quote": "GF (mg/dl) | 117.9 ± 4.7 | 130.2 ± 7.6 | 85.9 ± 5.1"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting insulin, obese controls (BMI-adjusted mean)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 25.5,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.9,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 2, row 'IF', obese control column",
+        "quote": "IF (μU/ml) | 47.1 ± 4.6 | 34.3 ± 7.6 | 25.5 ± 4.9"
+      }
+    },
+    {
+      "id": "ab_negative_fasting_insulin",
+      "description": "Fasting insulin, antibody-negative patients (BMI-adjusted mean; one patient's insulin data excluded)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ab_negative"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 47.1,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.6,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, row 'IF', Ab− column",
+        "quote": "IF (μU/ml) | 47.1 ± 4.6 | 34.3 ± 7.6 | 25.5 ± 4.9"
+      }
+    },
+    {
+      "id": "ab_positive_fasting_insulin",
+      "description": "Fasting insulin, antibody-positive patients (BMI-adjusted mean)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ab_positive"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 34.3,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.6,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, row 'IF', Ab+ column",
+        "quote": "IF (μU/ml) | 47.1 ± 4.6 | 34.3 ± 7.6 | 25.5 ± 4.9"
+      }
+    },
+    {
+      "id": "control_fasting_leptin",
+      "description": "Fasting leptin, obese controls",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 42.6,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.8,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Leptin', obese control column",
+        "quote": "Leptin (ng/ml) | 31.6 ± 2.9 | 23.3 ± 4.0 | 42.6 ± 3.8"
+      }
+    },
+    {
+      "id": "ab_negative_fasting_leptin",
+      "description": "Fasting leptin, antibody-negative patients",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ab_negative"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 31.6,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.9,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, row 'Leptin', Ab− column",
+        "quote": "Leptin (ng/ml) | 31.6 ± 2.9 | 23.3 ± 4.0 | 42.6 ± 3.8"
+      }
+    },
+    {
+      "id": "ab_positive_fasting_leptin",
+      "description": "Fasting leptin, antibody-positive patients",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ab_positive"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 23.3,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Leptin', Ab+ column",
+        "quote": "Leptin (ng/ml) | 31.6 ± 2.9 | 23.3 ± 4.0 | 42.6 ± 3.8"
+      }
+    },
+    {
+      "id": "control_ogtt_glucose_curve",
+      "description": "Glucose after the load, obese controls. BMI-adjusted; values and SE read from the plot with generous uncertainty.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 112,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 135,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 127,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 126,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 135,
+          "value": 117,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8,
+            "n": 21
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A, obese controls (filled circles), read from the plot at 15, 30, 60, 90 and 120 min after the load",
+        "quote": "A–F: Glucose, insulin, C-peptide, C-peptide–to–glucose ratio, GLP-1, and glucagon, respectively, during the OGTT"
+      }
+    },
+    {
+      "id": "ab_negative_ogtt_glucose_curve",
+      "description": "Glucose after the load, antibody-negative patients. BMI-adjusted; values and SE read from the plot with generous uncertainty.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ab_negative"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 145,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 9,
+            "n": 25
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 175,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10,
+            "n": 25
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 206,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 12,
+            "n": 25
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 209,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 13,
+            "n": 25
+          }
+        },
+        {
+          "t_min": 135,
+          "value": 205,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 13,
+            "n": 25
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A, Ab− (open triangles), read from the plot at 15, 30, 60, 90 and 120 min after the load",
+        "quote": "A–F: Glucose, insulin, C-peptide, C-peptide–to–glucose ratio, GLP-1, and glucagon, respectively, during the OGTT"
+      }
+    },
+    {
+      "id": "ab_positive_ogtt_glucose_curve",
+      "description": "Glucose after the load, antibody-positive patients. BMI-adjusted; values and SE read from the plot with generous uncertainty.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ab_positive"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 153,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 13,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 205,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 18,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 270,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 24,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 295,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 27,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 135,
+          "value": 300,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 27,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A, Ab+ (filled triangles), read from the plot at 15, 30, 60, 90 and 120 min after the load",
+        "quote": "A–F: Glucose, insulin, C-peptide, C-peptide–to–glucose ratio, GLP-1, and glucagon, respectively, during the OGTT"
+      }
+    },
+    {
+      "id": "control_ogtt_insulin_curve",
+      "description": "Insulin after the load, obese controls. BMI-adjusted; values and SE read from the plot with generous uncertainty. The axis prints 'µl/ml'; Table 2 gives insulin in μU/ml.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "unit": "μU/ml",
+      "unusual_value_ok": "Obese adolescents with marked hyperinsulinaemia; the plotted 30-min mean is above 200 μU/ml.",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 120,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 18,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 242,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 35,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 183,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 27,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 167,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 25,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 135,
+          "value": 155,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 24,
+            "n": 21
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B, obese controls (filled circles), read from the plot at 15, 30, 60, 90 and 120 min after the load",
+        "quote": "A–F: Glucose, insulin, C-peptide, C-peptide–to–glucose ratio, GLP-1, and glucagon, respectively, during the OGTT"
+      }
+    },
+    {
+      "id": "ab_negative_ogtt_insulin_curve",
+      "description": "Insulin after the load, antibody-negative patients (one excluded). BMI-adjusted; values and SE read from the plot with generous uncertainty.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ab_negative"
+      ],
+      "unit": "μU/ml",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 77,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 13,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 112,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 18,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 142,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 22,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 155,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 23,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 135,
+          "value": 157,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 23,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B, Ab− (open triangles), read from the plot at 15, 30, 60, 90 and 120 min after the load",
+        "quote": "A–F: Glucose, insulin, C-peptide, C-peptide–to–glucose ratio, GLP-1, and glucagon, respectively, during the OGTT"
+      }
+    },
+    {
+      "id": "ab_positive_ogtt_insulin_curve",
+      "description": "Insulin after the load, antibody-positive patients. BMI-adjusted; values and SE read from the plot with generous uncertainty.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ab_positive"
+      ],
+      "unit": "μU/ml",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 42,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 13,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 68,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 13,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 59,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 12,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 135,
+          "value": 70,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 13,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B, Ab+ (filled triangles), read from the plot at 15, 30, 60, 90 and 120 min after the load",
+        "quote": "A–F: Glucose, insulin, C-peptide, C-peptide–to–glucose ratio, GLP-1, and glucagon, respectively, during the OGTT"
+      }
+    },
+    {
+      "id": "control_ogtt_glucagon_curve",
+      "description": "Glucagon from fasting through the OGTT, obese controls. BMI-adjusted; values and SE read from the plot with generous uncertainty.",
+      "marker": "glucagon",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "unit": "pg/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 55,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 55,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 66,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 49,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 43,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 38,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 135,
+          "value": 39,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 21
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1F, obese controls (filled circles), read from the plot at -15, 0, 15, 30, 60, 90 and 120 min",
+        "quote": "A–F: Glucose, insulin, C-peptide, C-peptide–to–glucose ratio, GLP-1, and glucagon, respectively, during the OGTT"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "C-peptide: fasting values, C-peptide-to-glucose ratio, OGTT curves and AUCs (Table 2; Figure 1C, D, I, J)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "GLP-1 curves and AUC in the subset of 13 Ab−, 9 Ab+ and 14 controls; the assay reads active GLP-1 (7–36 amide and 7–37) (Figure 1E, K)",
+      "missing": {
+        "kind": "marker",
+        "name": "active_glp1"
+      }
+    },
+    {
+      "what": "Glucagon curves of the two patient groups, whose markers and error bars overlap too much to separate (Figure 1F)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Glucagon AUC by group (Results text) and glucose and insulin AUCs (Figure 1G, H); the paper does not say whether the area starts at -15 or 0 min",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Fasting and OGTT-derived indices of insulin sensitivity and secretion (HOMA, QUICKI, Matsuda, insulinogenic indices and others; Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "Clamp insulin sensitivity and first-phase insulin and C-peptide secretion in the patient groups, from the earlier clamp study; the clamp protocol and its insulin levels are not given here",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Adiponectin and proinsulin-to-insulin ratio (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    }
+  ]
+}

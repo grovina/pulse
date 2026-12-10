@@ -1,0 +1,197 @@
+{
+  "paper": "gao-2026",
+  "citation": {
+    "authors": "Gao R, Spiliotis I, Dou H, et al.",
+    "title": "Partial restoration of counterregulatory circulating glucagon by dapagliflozin and low-dose glibenclamide in men with type 1 diabetes: in vitro studies and randomised clinical crossover trial",
+    "journal": "eBioMedicine",
+    "year": 2026,
+    "doi": "10.1016/j.ebiom.2026.106298",
+    "pmid": "42155411",
+    "pmcid": "PMC13213787"
+  },
+  "population": {
+    "n": 6,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 45.8,
+      "sd": 8.6,
+      "min": 34.0,
+      "max": 56.0
+    },
+    "bmi": {
+      "mean": 28.1,
+      "sd": 2.7,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Non-diabetic healthy controls (4 men, 2 women), HbA1c 33.7 mmol/mol, no investigational medication. Table 1 prints age 45.8 ± 3.5 and BMI 28.1 ± 1.1 as mean ± SEM; SD computed as SEM x sqrt(6). The age range 34-56 is from Methods, Participants. The 12 men with type 1 diabetes are entered as a protocol population override."
+  },
+  "protocols": [
+    {
+      "name": "control_fasted",
+      "description": "Healthy controls: baseline sample at 08:00 after an overnight fast from midnight (8 h by that arithmetic), before any insulin or dextrose infusion. The clamp that follows is not entered.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "t1d_fasted",
+      "description": "Men with type 1 diabetes, baseline clamp visit without investigational medication: sample at 08:00 after an overnight fast from midnight (8 h by that arithmetic), morning fast-acting insulin bolus omitted, before any study infusion. Their usual insulin therapy is not entered. The clamp that follows is not entered.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 48.0,
+          "sd": 12.5,
+          "min": 23.0,
+          "max": 64.0
+        },
+        "bmi": {
+          "mean": 27.3,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_1_diabetes",
+            "what": "type 1 diabetes of at least 12 months, treated with multiple daily insulin injections or an insulin pump; mean duration 28.3 years",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Eligibility criteria included a T1D duration of at least 12 months, treatment with either an insulin pump (continuous subcutaneous insulin infusion) or multiple daily insulin injections"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucagon",
+      "description": "Fasting plasma glucagon in healthy controls before any infusion. Value and SEM are read from the plot (about 5.0 pM, error bar about 0.7 pM, entered generously as 0.8).",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "pM",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.8,
+        "n": 6
+      },
+      "location": {
+        "where": "Figure 4A, first (baseline) point of the healthy (black) curve, read from the plot: about 5.0 pM, SEM about 0.8 pM",
+        "quote": "Changes in plasma glucagon in response to euglycaemia and hypoglycaemia (as indicated) in healthy (black) and T1D (red) participants."
+      }
+    },
+    {
+      "id": "t1d_fasting_glucagon",
+      "description": "Fasting plasma glucagon in men with type 1 diabetes without investigational medication, before any infusion. Value and SEM are read from the plot (about 5.5 pM, error bar about 0.6 pM, entered generously as 0.7).",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "pM",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 12
+      },
+      "location": {
+        "where": "Figure 4A, first (baseline) point of the T1D (red) curve, read from the plot: about 5.5 pM, SEM about 0.7 pM",
+        "quote": "Changes in plasma glucagon in response to euglycaemia and hypoglycaemia (as indicated) in healthy (black) and T1D (red) participants."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucagon through the euglycaemic and hypoglycaemic clamp in healthy controls and T1D, including the 40-min values and percent rises (Results; Figure 4A-D). Insulin was infused at a fixed rate and plasma insulin was not reported.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Glucose infusion rate during euglycaemia and hypoglycaemia in healthy controls and untreated T1D without C-peptide (Figure 6A). Plasma insulin of the clamp was not reported.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Glucagon and glucose infusion rate after 14-18 days of glibenclamide at 0.3, 0.6 and 3 mg/day (Figures 5 and 6B-F)",
+      "missing": {
+        "kind": "input",
+        "name": "glibenclamide"
+      }
+    },
+    {
+      "what": "Glucagon and glucose infusion rate after a single 10 mg dose of dapagliflozin (Figure 7)",
+      "missing": {
+        "kind": "input",
+        "name": "dapagliflozin_single_dose"
+      }
+    },
+    {
+      "what": "Baseline fasting plasma glucose in healthy controls (Figure 3): the SEM bar is hidden inside the plot symbol",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Baseline plasma glucose in T1D (Figure 3): pooled over 59 clamps that include the glibenclamide and dapagliflozin visits, so it is not an unmedicated value",
+      "missing": {
+        "kind": "input",
+        "name": "glibenclamide"
+      }
+    },
+    {
+      "what": "Plasma somatostatin in healthy and T1D participants during the clamps (Supplementary Figure S5; text gives only an approximate level)",
+      "missing": {
+        "kind": "marker",
+        "name": "somatostatin"
+      }
+    },
+    {
+      "what": "Glucagon by C-peptide subgroup (≤6 pM against ≥30 pM) and the relation of the glucagon rise to C-peptide (Figure 4E-H)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Continuous glucose monitoring time in range with and without glibenclamide (Figure 8)",
+      "missing": {
+        "kind": "input",
+        "name": "glibenclamide"
+      }
+    }
+  ]
+}

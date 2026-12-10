@@ -1,0 +1,47 @@
+{
+  "paper": "raidl-2026",
+  "citation": {
+    "authors": "Raidl P, Vogl A, Dreisörner A, et al.",
+    "title": "Does Aerobic Capacity Protect Against Stress? Insights From Two Stress‐Induction Paradigms",
+    "journal": "Psychophysiology",
+    "year": 2026,
+    "doi": "10.1111/psyp.70350",
+    "pmid": "42338035",
+    "pmcid": "PMC13291345"
+  },
+  "reported": [
+    {
+      "what": "Heart rate during the TSST and MAST at the 25th and 75th percentile of VO2peak (geometric means predicted by the authors' multilevel model); needs the stressor as an input",
+      "location": {
+        "where": "Results, Influence of Aerobic Fitness and Stressor Type",
+        "quote": "the predicted geometric mean HR at the 25th percentile of V̇O2peak (42.6 mL/kg/min) was 78.7 bpm (95% CI [74.6, 83.1]) during the MAST and 91.8 bpm (95% CI [87.0, 96.9]) during the TSST."
+      }
+    },
+    {
+      "what": "Salivary cortisol response (AUCi) to the stressors; saliva free cortisol is not the model's blood cortisol, and the response needs the stressor as an input",
+      "location": {
+        "where": "Results, Influence of Aerobic Fitness and Stressor Type",
+        "quote": "Mean cortisol response (AUCi) was 76.1 ± 83.7 ng/mL·min."
+      }
+    },
+    {
+      "what": "Time courses of salivary cortisol, cortisone, total glucocorticoids, DHEAS, cortisone-to-cortisol ratio and stress ratings around each stressor (Figure 2, plotted only); the pre-stress saliva values are not comparable with blood cortisol, and the caption names heart rate and RMSSD but the figure image shows no panel for them",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Time course of salivary hormones, heart rate, HRV, and subjective stress responses. Error bars indicate 95% confidence intervals (CIs)."
+      }
+    },
+    {
+      "what": "Higher heart rate in women than in men, a model estimate from the stress-session time course with no resting value given for either sex",
+      "location": {
+        "where": "Results, Verification of Stress-Induction",
+        "quote": "indicating overall higher HR in women than in men (ΔHR = 6.6 bpm, 95% CI [0.5, 12.8])"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychological_stress"
+  },
+  "detail": "The reported stress responses are to the Trier Social Stress Test or the Maastricht Acute Stress Test (which also includes ice-water immersion), neither of which the protocol can express, and no pre-stress resting value comparable with a model marker is printed or plotted."
+}

@@ -1,0 +1,61 @@
+{
+  "paper": "dipietro-2010",
+  "citation": {
+    "authors": "DiPietro L, Dziura J, Yeckel CW",
+    "title": "Specific Relation Between Abdominal Obesity and Early-Phase Hyperglycemia Is Modulated by Hepatic Insulin Resistance in Healthy Older Women",
+    "journal": "Diabetes Care",
+    "year": 2010,
+    "doi": "10.2337/dc09-1365",
+    "pmid": "19808930",
+    "pmcid": "PMC2797964"
+  },
+  "reported": [
+    {
+      "what": "Basal and 30-min OGTT glucose in older women with (n=14) and without (n=9) abdominal obesity; the ± is not labelled as SD or SEM",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "In addition to significant differences in basal (99 ± 9 vs. 89 ± 8 ml/dl; P < 0.05) and 30-min (162 ± 19 vs. 132 ± 16 ml/dl; P < 0.01) glucose concentrations"
+      }
+    },
+    {
+      "what": "Glucose area under the curve, 0-60 min, by group; the ± is not labelled",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "the AUCG from 0 to 60 min was significantly higher in women with abdominal obesity than in those without [89.4 ± 11.8 vs. 76.2 ± 10.2 (mg · dl−1 · 60 min−1) · 102; P < 0.01]"
+      }
+    },
+    {
+      "what": "Insulin area under the curve, 0-60 min, by group; the ± is not labelled",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "AUCI: 20.5 ± 10.1 vs. 20.5 ± 6.3 (μU · ml−1 · 60 min−1) · 102"
+      }
+    },
+    {
+      "what": "Total body fat mass by group; the ± is not labelled",
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "there was a marked difference in total body fat (30.2 ± 5.0 vs. 20.4 ± 7.2 kg) between those with and without abdominal obesity"
+      }
+    },
+    {
+      "what": "Individual 0-30 min glucose changes plotted against clamp suppression of hepatic glucose production; the paper prints no group mean or spread for either, and no clamp plasma insulin level",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "Spearman rank order correlation between suppression of hepatic glucose production with low insulin infusion and 30-min change in glucose response"
+      }
+    },
+    {
+      "what": "Spearman correlation of the 0-30 min glucose change with suppression of hepatic glucose production, by group",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "there was a strong inverse correlation between hepatic glucose production suppression and first-phase glucose excursions (r = −0.83; P < 0.001), which was not apparent in older women without excess abdominal fat (r = 0.44; P < 0.10)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The glucose, insulin and fat mass group values carry a ± that is never identified as SD or SEM, and the paper prints no other expressible statistic with a stated uncertainty."
+}

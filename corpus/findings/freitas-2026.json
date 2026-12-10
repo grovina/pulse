@@ -1,0 +1,280 @@
+{
+  "paper": "freitas-2026",
+  "citation": {
+    "authors": "Freitas EDS, Johnson KA, Buras M et al.",
+    "title": "Plasma Amino Acid Responses to an Oral Glucose Challenge Relate More Strongly to Body Adiposity Than to Insulin Resistance",
+    "journal": "bioRxiv",
+    "year": 2026,
+    "doi": "10.64898/2026.06.14.732197",
+    "pmid": "42367910",
+    "pmcid": "PMC13308205"
+  },
+  "population": {
+    "n": 22,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 35.5,
+      "sd": null,
+      "min": 19.0,
+      "max": 48.0
+    },
+    "bmi": {
+      "mean": 28.8,
+      "sd": null,
+      "min": 19.4,
+      "max": 41.0
+    },
+    "status": "unselected",
+    "description": "22 physically inactive adults (10 women, 12 men) spanning a wide range of BMI and insulin resistance, with no history of or screening evidence for diabetes or heart, liver, kidney or gastrointestinal disease, and taking no medications or supplements. Age and BMI are mean and range (Table 1). VO2peak is printed only in ml/min and ml/kg fat-free mass/min, so vo2max is not given.",
+    "traits": [
+      {
+        "name": "physically_inactive",
+        "what": "regular physical activity on no more than two days per week",
+        "location": {
+          "where": "Methods, Study Participants",
+          "quote": "All study participants were physically inactive according to current guidelines, defined as engaging in regular physical activity on no more than two days per week"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "75 g glucose in 250 mL water after a 10-12 h overnight fast, seated at rest; samples at 0, 30, 60, 90 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "sugars_g": 75.0,
+          "form": "liquid",
+          "food": "75 g glucose dissolved in 250 mL water"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasting",
+      "description": "Fasted morning visit before the glucose drink, for the body composition measurement (bioelectrical impedance)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Plasma glucose during the 75 g OGTT, mean and individual range",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 89.4,
+          "uncertainty": {
+            "kind": "range",
+            "low": 76.4,
+            "high": 113.1,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 140.0,
+          "uncertainty": {
+            "kind": "range",
+            "low": 103.2,
+            "high": 178.5,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 146.2,
+          "uncertainty": {
+            "kind": "range",
+            "low": 62.7,
+            "high": 227.3,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 127.2,
+          "uncertainty": {
+            "kind": "range",
+            "low": 61.1,
+            "high": 208.3,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 122.8,
+          "uncertainty": {
+            "kind": "range",
+            "low": 44.9,
+            "high": 157.2,
+            "n": 22
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, row 'Glucose (mg/dl)', columns 0 to 120 min",
+        "quote": "Glucose (mg/dl) | 89.4 (76.4 – 113.1) | 140.0 (103.2 – 178.5) | 146.2 (62.7 – 227.3) | 127.2 (61.1 – 208.3) | 122.8 (44.9 – 157.2)"
+      }
+    },
+    {
+      "id": "ogtt_insulin_curve",
+      "description": "Plasma insulin during the 75 g OGTT, mean and individual range. Table 1 prints a different fasting mean (8.7) from the 0 min value here (9.3).",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "uIU/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 9.3,
+          "uncertainty": {
+            "kind": "range",
+            "low": 1.4,
+            "high": 27.8,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 53.9,
+          "uncertainty": {
+            "kind": "range",
+            "low": 14.9,
+            "high": 160.6,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 62.5,
+          "uncertainty": {
+            "kind": "range",
+            "low": 16.9,
+            "high": 246.6,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 69.4,
+          "uncertainty": {
+            "kind": "range",
+            "low": 5.8,
+            "high": 265.4,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 56.9,
+          "uncertainty": {
+            "kind": "range",
+            "low": 5.6,
+            "high": 164.2,
+            "n": 22
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, row 'Insulin (uIU/ml)', columns 0 to 120 min",
+        "quote": "Insulin (uIU/ml) | 9.3 (1.4 – 27.8) | 53.9 (14.9 – 160.6) | 62.5 (16.9 – 246.6) | 69.4 (5.8 – 265.4) | 56.9 (5.6 – 164.2)"
+      }
+    },
+    {
+      "id": "fasting_fat_mass",
+      "description": "Fat mass by bioelectrical impedance at the fasted study visit, mean and individual range",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 24.6,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "range",
+        "low": 7.7,
+        "high": 57.9,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass (kg)', columns Mean and Range",
+        "quote": "Fat mass (kg) | 24.6 | (7.7 – 57.9)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma concentrations of 18 individual amino acids at 0, 30, 60, 90 and 120 min of the OGTT, mean and range (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "Regressions of total, essential, branched-chain and non-essential amino acid responses on adiposity and insulin resistance measures (Table 4, Results), and their principal component analyses (Figures 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "Fasting glucose and insulin in Table 1: the same samples as the 0 min column of Table 2, but with a different glucose range and a different insulin mean",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "HOMA-IR and Matsuda insulin sensitivity index, mean and range (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Correlations of body fat percentage with HOMA-IR and Matsuda-ISI (Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percentage"
+      }
+    },
+    {
+      "what": "VO2peak in ml/min and per kg fat-free mass (Table 1); the exercise test is not described",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    }
+  ]
+}

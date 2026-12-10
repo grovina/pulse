@@ -1,0 +1,247 @@
+{
+  "paper": "kreider-2007",
+  "citation": {
+    "authors": "Kreider RB, Earnest CP, Lundberg J et al.",
+    "title": "Effects of ingesting protein with various forms of carbohydrate following resistance-exercise on substrate availability and markers of anabolism, catabolism, and immunity",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "year": 2007,
+    "doi": "10.1186/1550-2783-4-18",
+    "pmid": "17997840",
+    "pmcid": "PMC2206056"
+  },
+  "population": {
+    "n": 40,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Forty resistance-trained volunteers (19 men, 21 women) with at least one year of resistance training; no health screening is reported. They were randomized to four groups. The paper does not print the group sizes, so n = 10 per group is inferred as 40 / 4. Group ages are in Table 1 as mean and SEM; each arm's SD is computed as SEM x sqrt(10).",
+    "traits": [
+      {
+        "name": "resistance_trained",
+        "what": "at least one year of resistance training",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "All subjects had participated in at least one year of resistance training prior to testing"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_control",
+      "description": "Pre-exercise baseline sample, control group: overnight fast (10.9 h since last meal, Table 1), no exercise for 48 h",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10.9,
+      "population": {
+        "age_years": {
+          "mean": 20.9,
+          "sd": 2.2,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasted_sucrose",
+      "description": "Pre-exercise baseline sample, sucrose group: overnight fast (11.0 h since last meal, Table 1), no exercise for 48 h",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 11.0,
+      "population": {
+        "age_years": {
+          "mean": 24.0,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasted_honey",
+      "description": "Pre-exercise baseline sample, honey group: overnight fast (12.0 h since last meal, Table 1), no exercise for 48 h",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12.0,
+      "population": {
+        "age_years": {
+          "mean": 23.3,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasted_maltodextrin",
+      "description": "Pre-exercise baseline sample, maltodextrin group: overnight fast (11.8 h since last meal, Table 1), no exercise for 48 h",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 11.8,
+      "population": {
+        "age_years": {
+          "mean": 24.7,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_cortisol_control",
+      "description": "Fasting pre-exercise serum cortisol, control group (n = 10 inferred as 40 / 4)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 517,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 89,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, Cortisol (nmol/L), group C, Pre column (x and ± rows)",
+        "quote": "C | x | 517 | 556 | 687 | 441 | 577 | 482 | G p = 0.23 ; (nmol/L) | ± | 89 | 115 | 96 | 85 | 44 | 136"
+      }
+    },
+    {
+      "id": "baseline_cortisol_sucrose",
+      "description": "Fasting pre-exercise serum cortisol, sucrose group (n = 10 inferred as 40 / 4)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_sucrose"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 448,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 117,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, Cortisol (nmol/L), group S, Pre column (x and ± rows)",
+        "quote": "S | x | 448 | 397 | 526 | 569 | 489 | 294 | G × T p = 0.71 ; ± | 117 | 95 | 97 | 160 | 186 | 36"
+      }
+    },
+    {
+      "id": "baseline_cortisol_honey",
+      "description": "Fasting pre-exercise serum cortisol, honey group (n = 10 inferred as 40 / 4)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_honey"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 542,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 89,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, Cortisol (nmol/L), group H, Pre column (x and ± rows)",
+        "quote": "H | x | 542 | 416 | 477 | 349 | 333 | 257 | ± | 89 | 56 | 88 | 58 | 59 | 39"
+      }
+    },
+    {
+      "id": "baseline_cortisol_maltodextrin",
+      "description": "Fasting pre-exercise serum cortisol, maltodextrin group (n = 10 inferred as 40 / 4)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_maltodextrin"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 508,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 96,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, Cortisol (nmol/L), group M, Pre column (x and ± rows)",
+        "quote": "M | x | 508 | 395 | 399 | 406 | 311 | 265 | ± | 96 | 77 | 59 | 42 | 44 | 36"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Pre-exercise baseline glucose and insulin of all four groups (Figures 1 and 2): plotted only, with no printed value or numeric quote in the text, tables or captions for the verifier to match",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Glucose and insulin after exercise and at 30-120 min after 40 g whey with 120 g sucrose, honey powder or maltodextrin, and in the unsupplemented control (Figures 1 and 2; 30-min values in Results). All follow a resistance workout (3 x 10 at about 70% 1RM, nine exercises) with no oxygen uptake or work rate.",
+      "missing": {
+        "kind": "input",
+        "name": "resistance_exercise"
+      }
+    },
+    {
+      "what": "Change in glucose and insulin area under the curve after supplementation, by group (Figures 3 and 4; insulin values in Results), all after the resistance workout",
+      "missing": {
+        "kind": "input",
+        "name": "resistance_exercise"
+      }
+    },
+    {
+      "what": "Cortisol after exercise and at 30-120 min of recovery, by group (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "resistance_exercise"
+      }
+    },
+    {
+      "what": "Testosterone and testosterone to cortisol ratio at all times (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    }
+  ]
+}

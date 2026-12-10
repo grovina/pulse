@@ -1,0 +1,991 @@
+{
+  "paper": "hwang-2025",
+  "citation": {
+    "authors": "Hwang Y, Bok M, Chon S, et al.",
+    "title": "Can high-protein diabetes-specific oral nutritional supplements improve postprandial glycemic response in prediabetes? An open-label, cross-over clinical trial",
+    "journal": "Nutrition & Diabetes",
+    "year": 2025,
+    "doi": "10.1038/s41387-025-00399-2",
+    "pmid": "41249140",
+    "pmcid": "PMC12623745"
+  },
+  "population": {
+    "n": 15,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 57.1,
+      "sd": 6.16,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.0,
+      "sd": 2.09,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Fifteen adults with prediabetes (1 man, 14 women), in a cross-over with a fixed order (DSNF-Pro first, STNF second). Enrolment: HbA1c 5.6-6.4% or fasting glucose 100-125 mg/dL, age 19-65, BMI 18.5-30. Antidiabetic drugs were excluded except metformin; the paper does not report how many took it.",
+    "traits": [
+      {
+        "name": "prediabetes",
+        "what": "prediabetes by HbA1c 5.6-6.4% or fasting glucose 100-125 mg/dL",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "Inclusion criteria comprised individuals aged 19–65 with prediabetic status, as defined by the Korea Diabetes Association standards"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting",
+      "description": "Fasted morning sample for the baseline-table fasting glucose; water only",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "dsnf_pro",
+      "description": "DSNF-Pro (Nucare Glucose Plan Pro), 230 mL, 140 kcal, drunk within 5 min after a 10-12 h fast. Table 1 carbohydrate 12.00 g includes fibre 5.00 g, so carbs_g = 12.00 - 5.00 = 7.00 (the printed 140 kcal agrees with this reading). The paper also states MUFA as 60% of fat and that the product included whey protein; neither is entered as a meal detail.",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 7.0,
+          "fat_g": 6.0,
+          "protein_g": 12.0,
+          "fibre_g": 5.0,
+          "sugars_g": 2.0,
+          "fat_g_by_type": {
+            "saturated": 0.6
+          },
+          "form": "liquid",
+          "food": "Nucare Glucose Plan Pro, diabetes-specific formula"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "stnf",
+      "description": "Standard nutritional formula, 140 mL, 140 kcal, drunk within 5 min after a 10-12 h fast. Table 1 carbohydrate 21.00 g includes fibre 0.84 g, so carbs_g = 21.00 - 0.84 = 20.16.",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 20.16,
+          "fat_g": 4.2,
+          "protein_g": 4.9,
+          "fibre_g": 0.84,
+          "sugars_g": 4.9,
+          "fat_g_by_type": {
+            "saturated": 0.84
+          },
+          "form": "liquid",
+          "food": "standard nutritional formula"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting blood glucose of the study subjects (baseline table; the visit is not named)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 101.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.87,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting blood glucose (mg/dL)'",
+        "quote": "Fasting blood glucose (mg/dL) | 101.90 ± 11.87"
+      }
+    },
+    {
+      "id": "dsnf_glucose_change_30",
+      "description": "Glucose change from 0 to 30 min, DSNF-Pro",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 10.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.14,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose, column DSNF-Pro",
+        "quote": "30 min (mg/dL) | 10.80 ± 10.14"
+      }
+    },
+    {
+      "id": "dsnf_glucose_change_60",
+      "description": "Glucose change from 0 to 60 min, DSNF-Pro",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 11.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.29,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose, column DSNF-Pro",
+        "quote": "60 min (mg/dL) | 11.40 ± 11.29"
+      }
+    },
+    {
+      "id": "dsnf_glucose_change_90",
+      "description": "Glucose change from 0 to 90 min, DSNF-Pro",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 2.47,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.93,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose, column DSNF-Pro",
+        "quote": "90 min (mg/dL) | 2.47 ± 8.93"
+      }
+    },
+    {
+      "id": "dsnf_glucose_change_120",
+      "description": "Glucose change from 0 to 120 min, DSNF-Pro",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": -5.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.1,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose, column DSNF-Pro",
+        "quote": "120 min (mg/dL) | −5.60 ± 5.10"
+      }
+    },
+    {
+      "id": "dsnf_glucose_change_180",
+      "description": "Glucose change from 0 to 180 min, DSNF-Pro",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 181
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": -12.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.11,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose, column DSNF-Pro",
+        "quote": "180 min (mg/dL) | −12.80 ± 8.11"
+      }
+    },
+    {
+      "id": "stnf_glucose_change_30",
+      "description": "Glucose change from 0 to 30 min, STNF",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "stnf"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 33.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 21.9,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose, column STNF",
+        "quote": "30 min (mg/dL) | 10.80 ± 10.14 | 33.80 ± 21.90"
+      }
+    },
+    {
+      "id": "stnf_glucose_change_60",
+      "description": "Glucose change from 0 to 60 min, STNF",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "stnf"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 46.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 23.67,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose, column STNF",
+        "quote": "60 min (mg/dL) | 11.40 ± 11.29 | 46.00 ± 23.67"
+      }
+    },
+    {
+      "id": "stnf_glucose_change_90",
+      "description": "Glucose change from 0 to 90 min, STNF",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "stnf"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 21.33,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16.86,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose, column STNF",
+        "quote": "90 min (mg/dL) | 2.47 ± 8.93 | 21.33 ± 16.86"
+      }
+    },
+    {
+      "id": "stnf_glucose_change_120",
+      "description": "Glucose change from 0 to 120 min, STNF",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "stnf"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": -3.87,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.23,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose, column STNF",
+        "quote": "120 min (mg/dL) | −5.60 ± 5.10 | −3.87 ± 10.23"
+      }
+    },
+    {
+      "id": "stnf_glucose_change_180",
+      "description": "Glucose change from 0 to 180 min, STNF",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "stnf"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 181
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": -17.87,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.23,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose, column STNF",
+        "quote": "180 min (mg/dL) | −12.80 ± 8.11 | −17.87 ± 9.23"
+      }
+    },
+    {
+      "id": "dsnf_insulin_change_30",
+      "description": "Insulin change from 0 to 30 min, DSNF-Pro",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 19.59,
+      "unit": "µIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.68,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin, column DSNF-Pro",
+        "quote": "30 min (µIU/mL) | 19.59 ± 15.68"
+      }
+    },
+    {
+      "id": "dsnf_insulin_change_60",
+      "description": "Insulin change from 0 to 60 min, DSNF-Pro",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 18.37,
+      "unit": "µIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.73,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin, column DSNF-Pro",
+        "quote": "60 min (µIU/mL) | 18.37 ± 13.73"
+      }
+    },
+    {
+      "id": "dsnf_insulin_change_90",
+      "description": "Insulin change from 0 to 90 min, DSNF-Pro",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 5.94,
+      "unit": "µIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.28,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin, column DSNF-Pro",
+        "quote": "90 min (µIU/mL) | 5.94 ± 4.28"
+      }
+    },
+    {
+      "id": "dsnf_insulin_change_120",
+      "description": "Insulin change from 0 to 120 min, DSNF-Pro",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.09,
+      "unit": "µIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.94,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin, column DSNF-Pro",
+        "quote": "120 min (µIU/mL) | 0.09 ± 3.94"
+      }
+    },
+    {
+      "id": "dsnf_insulin_change_180",
+      "description": "Insulin change from 0 to 180 min, DSNF-Pro",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 181
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": -1.52,
+      "unit": "µIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.75,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin, column DSNF-Pro",
+        "quote": "180 min (µIU/mL) | −1.52 ± 4.75"
+      }
+    },
+    {
+      "id": "stnf_insulin_change_30",
+      "description": "Insulin change from 0 to 30 min, STNF",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "stnf"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 19.99,
+      "unit": "µIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.98,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin, column STNF",
+        "quote": "30 min (µIU/mL) | 19.59 ± 15.68 | 19.99 ± 10.98"
+      }
+    },
+    {
+      "id": "stnf_insulin_change_60",
+      "description": "Insulin change from 0 to 60 min, STNF",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "stnf"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 19.59,
+      "unit": "µIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.92,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin, column STNF",
+        "quote": "60 min (µIU/mL) | 18.37 ± 13.73 | 19.59 ± 8.92"
+      }
+    },
+    {
+      "id": "stnf_insulin_change_90",
+      "description": "Insulin change from 0 to 90 min, STNF",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "stnf"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 7.7,
+      "unit": "µIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.97,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin, column STNF",
+        "quote": "90 min (µIU/mL) | 5.94 ± 4.28 | 7.70 ± 5.97"
+      }
+    },
+    {
+      "id": "stnf_insulin_change_120",
+      "description": "Insulin change from 0 to 120 min, STNF",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "stnf"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.3,
+      "unit": "µIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.48,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin, column STNF",
+        "quote": "120 min (µIU/mL) | 0.09 ± 3.94 | 1.30 ± 3.48"
+      }
+    },
+    {
+      "id": "stnf_insulin_change_180",
+      "description": "Insulin change from 0 to 180 min, STNF",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "stnf"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 181
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": -0.93,
+      "unit": "µIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.72,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin, column STNF",
+        "quote": "180 min (µIU/mL) | −1.52 ± 4.75 | −0.93 ± 3.72"
+      }
+    },
+    {
+      "id": "dsnf_glucose_iauc",
+      "description": "Glucose incremental area 0-180 min, area below baseline excluded, DSNF-Pro",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "below_baseline": "ignored",
+      "value": 818.04,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 673.96,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose iAUC, column DSNF-Pro",
+        "quote": "iAUC (mg∙min/dL) | 818.04 ± 673.96"
+      }
+    },
+    {
+      "id": "stnf_glucose_iauc",
+      "description": "Glucose incremental area 0-180 min, area below baseline excluded, STNF",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "stnf"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "below_baseline": "ignored",
+      "value": 3078.05,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1726.04,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose iAUC, column STNF",
+        "quote": "iAUC (mg∙min/dL) | 818.04 ± 673.96 | 3078.05 ± 1726.04"
+      }
+    },
+    {
+      "id": "dsnf_insulin_iauc",
+      "description": "Insulin incremental area 0-180 min, area below baseline excluded, DSNF-Pro",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "below_baseline": "ignored",
+      "value": 1415.16,
+      "unit": "µIU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 896.11,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin iAUC, column DSNF-Pro",
+        "quote": "iAUC (µIU∙min/mL) | 1415.16 ± 896.11"
+      }
+    },
+    {
+      "id": "stnf_insulin_iauc",
+      "description": "Insulin incremental area 0-180 min, area below baseline excluded, STNF",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "stnf"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "below_baseline": "ignored",
+      "value": 1534.68,
+      "unit": "µIU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 534.18,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin iAUC, column STNF",
+        "quote": "iAUC (µIU∙min/mL) | 1415.16 ± 896.11 | 1534.68 ± 534.18"
+      }
+    },
+    {
+      "id": "dsnf_glucose_cmax",
+      "description": "Glucose Cmax, DSNF-Pro. SD as in Table 3 (16.70); the Results text prints 16.76.",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": 120.27,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16.7,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose Cmax, column DSNF-Pro",
+        "quote": "Cmax (mg/dL) | 120.27 ± 16.70"
+      }
+    },
+    {
+      "id": "stnf_glucose_cmax",
+      "description": "Glucose Cmax, STNF",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "stnf"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": 149.93,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 24.5,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose Cmax, column STNF",
+        "quote": "Cmax (mg/dL) | 120.27 ± 16.70 | 149.93 ± 24.50"
+      }
+    },
+    {
+      "id": "dsnf_insulin_cmax",
+      "description": "Insulin Cmax, DSNF-Pro",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": 31.69,
+      "unit": "µIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16.42,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin Cmax, column DSNF-Pro",
+        "quote": "Cmax (µIU/mL) | 31.69 ± 16.42"
+      }
+    },
+    {
+      "id": "stnf_insulin_cmax",
+      "description": "Insulin Cmax, STNF",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "stnf"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": 30.89,
+      "unit": "µIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.55,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin Cmax, column STNF",
+        "quote": "Cmax (µIU/mL) | 31.69 ± 16.42 | 30.89 ± 10.55"
+      }
+    },
+    {
+      "id": "delta_glucose_cmax",
+      "description": "Paired difference in glucose Cmax, DSNF-Pro minus STNF",
+      "marker": "glucose",
+      "statistic": "delta_peaks",
+      "protocols": [
+        "stnf",
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": -29.67,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.74,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Plasma glucose Cmax, column Difference",
+        "quote": "Cmax (mg/dL) | 120.27 ± 16.70 | 149.93 ± 24.50 | −29.67 ± 11.74"
+      }
+    },
+    {
+      "id": "delta_insulin_cmax",
+      "description": "Paired difference in insulin Cmax, DSNF-Pro minus STNF",
+      "marker": "insulin",
+      "statistic": "delta_peaks",
+      "protocols": [
+        "stnf",
+        "dsnf_pro"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 181
+      },
+      "value": 0.8,
+      "unit": "µIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.27,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 3, Serum insulin Cmax, column Difference",
+        "quote": "Cmax (µIU/mL) | 31.69 ± 16.42 | 30.89 ± 10.55 | 0.80 ± 12.27"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Serum C-peptide changes at each time, iAUC, iCmax and Cmax, both products and their differences (Table 3, Fig. 1c)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "iCmax (peak minus baseline) of glucose and insulin, both products and their differences (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "incremental_peak"
+      }
+    },
+    {
+      "what": "Paired DSNF-Pro minus STNF differences in the changes from baseline at each time and in iAUC, for glucose and insulin (Table 3, Difference column)",
+      "missing": {
+        "kind": "operator",
+        "name": "paired_difference_of_changes"
+      }
+    },
+    {
+      "what": "Resting SBP, DBP, pulse rate and body fat mass (Table 2); they were recorded at each visit and the table does not say which one it prints",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    }
+  ]
+}

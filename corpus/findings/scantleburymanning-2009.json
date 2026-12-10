@@ -1,0 +1,745 @@
+{
+  "paper": "scantleburymanning-2009",
+  "citation": {
+    "authors": "Scantlebury-Manning T, Bower J, Cianflone K, et al.",
+    "title": "Racial difference in Acylation Stimulating Protein (ASP) correlates to triglyceride in non-obese and obese African American and Caucasian women",
+    "journal": "Nutrition & Metabolism",
+    "year": 2009,
+    "doi": "10.1186/1743-7075-6-18",
+    "pmid": "19374759",
+    "pmcid": "PMC2679015"
+  },
+  "population": {
+    "n": 129,
+    "sex": "female",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 21.0,
+      "max": 73.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "129 African American and Caucasian American women, non-obese (BMI < 30), obese (BMI >= 30) and obese with type 2 diabetes. The age range is from the Abstract. Each arm carries its own age and BMI from Table 1; the SDs are computed here as SEM x sqrt(n)."
+  },
+  "protocols": [
+    {
+      "name": "aa_nonobese_fasted",
+      "description": "Fasting sample after a 12-hour fast, non-obese African American women",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 40.4,
+          "sd": 11.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.2,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_african_american",
+            "what": "African American women with African American parents and grandparents",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "African American women were included in this study only if their parents and grandparents were African American descent."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "aa_obese_fasted",
+      "description": "Fasting sample after a 12-hour fast, obese African American women without diabetes",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 37.0,
+          "sd": 7.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 38.6,
+          "sd": 10.0,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_african_american",
+            "what": "African American women with African American parents and grandparents",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "African American women were included in this study only if their parents and grandparents were African American descent."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "aa_diabetic_fasted",
+      "description": "Fasting sample after a 12-hour fast, obese African American women with type 2 diabetes (any drug therapy suspended two weeks before)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 45.3,
+          "sd": 7.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 45.9,
+          "sd": 11.6,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_african_american",
+            "what": "African American women with African American parents and grandparents",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "African American women were included in this study only if their parents and grandparents were African American descent."
+            }
+          },
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes of more than three years' duration",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "Duration of diabetes was greater than three years."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ca_nonobese_fasted",
+      "description": "Fasting sample after a 12-hour fast, non-obese Caucasian American women",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 37.0,
+          "sd": 12.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.5,
+          "sd": 2.0,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_caucasian_american",
+            "what": "Caucasian American women",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "24 non-obese Caucasian, 27 obese Caucasian, 13 obese diabetic Caucasian"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ca_obese_fasted",
+      "description": "Fasting sample after a 12-hour fast, obese Caucasian American women without diabetes",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 35.2,
+          "sd": 7.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 46.5,
+          "sd": 16.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_caucasian_american",
+            "what": "Caucasian American women",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "24 non-obese Caucasian, 27 obese Caucasian, 13 obese diabetic Caucasian"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ca_diabetic_fasted",
+      "description": "Fasting sample after a 12-hour fast, obese Caucasian American women with type 2 diabetes (any drug therapy suspended two weeks before)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 39.9,
+          "sd": 11.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 47.0,
+          "sd": 11.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_caucasian_american",
+            "what": "Caucasian American women",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "24 non-obese Caucasian, 27 obese Caucasian, 13 obese diabetic Caucasian"
+            }
+          },
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes of more than three years' duration",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "Duration of diabetes was greater than three years."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "aa_nonobese_glucose",
+      "description": "Fasting plasma glucose, non-obese African American women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "aa_nonobese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.3,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, row Glucose, column AA women Non-obese",
+        "quote": "Glucose (mg/dL) | 84.2 ± 2.3"
+      }
+    },
+    {
+      "id": "aa_obese_glucose",
+      "description": "Fasting plasma glucose, obese African American women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "aa_obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.6,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, row Glucose, column AA women Obese",
+        "quote": "91.2 ± 2.6"
+      }
+    },
+    {
+      "id": "aa_diabetic_glucose",
+      "description": "Fasting plasma glucose, obese diabetic African American women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "aa_diabetic_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 209.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 15.5,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row Glucose, column AA women Obese Diabetic",
+        "quote": "209.8 ± 15.5"
+      }
+    },
+    {
+      "id": "ca_nonobese_glucose",
+      "description": "Fasting plasma glucose, non-obese Caucasian American women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ca_nonobese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 85.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.3,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, row Glucose, column CA women Non-obese",
+        "quote": "85.1 ± 3.3"
+      }
+    },
+    {
+      "id": "ca_obese_glucose",
+      "description": "Fasting plasma glucose, obese Caucasian American women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ca_obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 96.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.1,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, row Glucose, column CA women Obese",
+        "quote": "96.2 ± 5.1"
+      }
+    },
+    {
+      "id": "ca_diabetic_glucose",
+      "description": "Fasting plasma glucose, obese diabetic Caucasian American women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ca_diabetic_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 168.5,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 19.1,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row Glucose, column CA women Obese Diabetic",
+        "quote": "168.5 ± 19.1"
+      }
+    },
+    {
+      "id": "aa_nonobese_ffa",
+      "description": "Fasting plasma NEFA, non-obese African American women",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "aa_nonobese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.503,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.06,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, row NEFA, column AA women Non-obese",
+        "quote": "NEFA(mM) | 0.503 ± 0.06"
+      }
+    },
+    {
+      "id": "aa_obese_ffa",
+      "description": "Fasting plasma NEFA, obese African American women",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "aa_obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.643,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, row NEFA, column AA women Obese",
+        "quote": "0.643 ± 0.08"
+      }
+    },
+    {
+      "id": "aa_diabetic_ffa",
+      "description": "Fasting plasma NEFA, obese diabetic African American women",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "aa_diabetic_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.059,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.162,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row NEFA, column AA women Obese Diabetic",
+        "quote": "1.059 ± 0.162"
+      }
+    },
+    {
+      "id": "ca_nonobese_ffa",
+      "description": "Fasting plasma NEFA, non-obese Caucasian American women",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ca_nonobese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.552,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, row NEFA, column CA women Non-obese",
+        "quote": "0.552 ± 0.05"
+      }
+    },
+    {
+      "id": "ca_obese_ffa",
+      "description": "Fasting plasma NEFA, obese Caucasian American women",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ca_obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.62,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, row NEFA, column CA women Obese",
+        "quote": "0.620 ± 0.05"
+      }
+    },
+    {
+      "id": "ca_diabetic_ffa",
+      "description": "Fasting plasma NEFA, obese diabetic Caucasian American women",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ca_diabetic_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.799,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.093,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row NEFA, column CA women Obese Diabetic",
+        "quote": "0.799 ± 0.093"
+      }
+    },
+    {
+      "id": "aa_nonobese_leptin",
+      "description": "Fasting plasma leptin, non-obese African American women",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "aa_nonobese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 16.4,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.6,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, row Leptin, column AA women Non-obese",
+        "quote": "Leptin (ng/mL) | 16.4 ± 1.6"
+      }
+    },
+    {
+      "id": "aa_obese_leptin",
+      "description": "Fasting plasma leptin, obese African American women",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "aa_obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 54.0,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.9,
+        "n": 25
+      },
+      "unusual_value_ok": "Printed group mean in obese women (mean BMI 38.6) in ng/mL",
+      "location": {
+        "where": "Table 1, row Leptin, column AA women Obese",
+        "quote": "54.0 ± 6.9"
+      }
+    },
+    {
+      "id": "aa_diabetic_leptin",
+      "description": "Fasting plasma leptin, obese diabetic African American women",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "aa_diabetic_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 45.8,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.7,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row Leptin, column AA women Obese Diabetic",
+        "quote": "45.8 ± 6.7"
+      }
+    },
+    {
+      "id": "ca_nonobese_leptin",
+      "description": "Fasting plasma leptin, non-obese Caucasian American women",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ca_nonobese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 20.7,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.8,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, row Leptin, column CA women Non-obese",
+        "quote": "20.7 ± 4.8"
+      }
+    },
+    {
+      "id": "ca_obese_leptin",
+      "description": "Fasting plasma leptin, obese Caucasian American women",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ca_obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 58.4,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.1,
+        "n": 27
+      },
+      "unusual_value_ok": "Printed group mean in obese women (mean BMI 46.5) in ng/mL",
+      "location": {
+        "where": "Table 1, row Leptin, column CA women Obese",
+        "quote": "58.4 ± 5.1"
+      }
+    },
+    {
+      "id": "ca_diabetic_leptin",
+      "description": "Fasting plasma leptin, obese diabetic Caucasian American women",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ca_diabetic_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 43.0,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.8,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row Leptin, column CA women Obese Diabetic",
+        "quote": "43.0 ± 4.8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting insulin in all six groups (Table 1), printed in pM at levels that look implausibly low for that unit",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "NEFA and leptin time courses over 8 h after the cream-based fat meal, four groups (Figure 2B, 2D): carbohydrate and protein grams are not printed and the fat dose is given per body surface area and as a mean volume",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Fasting and postprandial triglycerides and their AUC (Table 1, Figure 2A)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    },
+    {
+      "what": "Fasting and postprandial ASP, its AUC and its correlations (Table 1, Table 2, Figures 1 and 2C)",
+      "missing": {
+        "kind": "marker",
+        "name": "acylation_stimulating_protein"
+      }
+    },
+    {
+      "what": "Total cholesterol, apoB, HDL-C, LDL-C and LDL-C/apoB, and their correlations with leptin (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Correlations of leptin with BMI and insulin across each race's pooled non-obese, obese and diabetic women (Table 2); the pooled group's age and BMI distribution is not printed",
+      "missing": {
+        "kind": "population",
+        "name": "pooled_group_with_diabetes_mixture"
+      }
+    }
+  ]
+}

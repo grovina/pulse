@@ -1,0 +1,143 @@
+{
+  "paper": "schauer-2026",
+  "citation": {
+    "authors": "Schauer IE, Kuhn K, Bradford AP, et al.",
+    "title": "Effects of a Reprometabolic Syndrome-Inducing Eucaloric High-Fat Diet on Insulin Sensitivity, Body Composition, the Lipidome, and the Microbiome",
+    "journal": "Metabolites",
+    "year": 2026,
+    "doi": "10.3390/metabo16050286",
+    "pmid": "42187995",
+    "pmcid": "PMC13208380"
+  },
+  "population": {
+    "n": 18,
+    "sex": "female",
+    "age_years": {
+      "mean": 29.8,
+      "sd": 5.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.6,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "18 healthy, normal-weight women with regular menstrual cycles, not using reproductive hormones, with no chronic disease and normal HbA1c at screening. Enrolment criteria were age 18-38 and BMI 18-25 kg/m2. Age and BMI are mean (SD) from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "pre_diet",
+      "description": "Baseline body composition by DXA before the high-fat diet, on the participants' habitual diet. The paper gives no clock time or fasting state for the scan, so it is entered as a short fasted morning arm.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "pre_diet_fat_mass",
+      "description": "Total fat mass by DXA before the high-fat diet. The ± is entered as a between-person SD. The Methods say body composition data are reported as means ± standard error, but Table 4's pre-diet BMI (21.52 ± 1.90) matches the same cohort's BMI in Table 1, which is labelled mean ± SD (21.6 ± 2.0).",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pre_diet"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 18.5,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.4,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 4, row 'Total fat mass (kg)', column Pre",
+        "quote": "Total fat mass (kg) | 18.5 ± 4.4"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Post-diet fat mass, and pre- to post-diet changes in fat and lean mass, percent fat, visceral fat and trunk fat after about one month of the eucaloric high-fat diet (Table 4, Results 3.3)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_diet"
+      }
+    },
+    {
+      "what": "Lean mass, percent fat, visceral fat volume and trunk fat before the diet (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    },
+    {
+      "what": "Two-stage clamp glucose disposal rate divided by final serum insulin, before and after the diet (Results 3.4, Figure 2). Only infusion rates are given for insulin; neither the clamp insulin level nor the disposal rate is printed on its own.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "FFA at the end of clamp stage 1, before and after the diet (Table 4), printed with no unit",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Fitbit wristband daily steps and estimated daily energy expenditure before, during and after the diet (Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Fitbit minutes of sleep, wake after sleep onset and its episodes (Table 3, Results 3.2)",
+      "missing": {
+        "kind": "marker",
+        "name": "sleep_architecture"
+      }
+    },
+    {
+      "what": "Total testosterone, SHBG and free androgen index before and after the diet (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "Baseline total, LDL and HDL cholesterol and triglycerides (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "blood_lipids"
+      }
+    },
+    {
+      "what": "Baseline HbA1c, TSH and prolactin (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Plasma lipidomic fold changes after the diet (Table 5, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "lipidomics"
+      }
+    }
+  ]
+}

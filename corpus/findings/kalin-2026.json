@@ -1,0 +1,155 @@
+{
+  "paper": "kalin-2026",
+  "citation": {
+    "authors": "Kalin K, Rådholm K, Olsson L, et al.",
+    "title": "Effects of saccharin on insulin sensitivity in adult, overweight individuals without diabetes: a real-world pilot study",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2026,
+    "doi": "10.1210/jendso/bvag096",
+    "pmid": "42131794",
+    "pmcid": "PMC13166871"
+  },
+  "population": {
+    "n": 14,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 60.5,
+      "sd": 4.1,
+      "min": 55.0,
+      "max": 65.0
+    },
+    "bmi": {
+      "mean": 27.6,
+      "sd": 0.7,
+      "min": 26.0,
+      "max": 29.0
+    },
+    "status": "unselected",
+    "description": "14 overweight, non-obese adults without diabetes (6 men, 8 women at visit 1), recruited by newspaper advertisement. Age and BMI are the visit 1 mean (SD) from Table 1 and the abstract. The ranges are from Results, 'between 55 and 65 years of age with a BMI of 26 to 29 kg/m2'. Glucose tolerance was not screened by a test, so the status is unselected."
+  },
+  "protocols": [
+    {
+      "name": "fasted_visit1",
+      "description": "Visit 1, before any saccharin: measurements after a 10-hour overnight fast; blood pressure after a 10-minute sitting rest",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_visit1",
+      "description": "Fasting plasma glucose (HemoCue) at visit 1, before saccharin",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_visit1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.7,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, row 'fP-glucose (mmol/L)', column Visit 1 (n = 14)",
+        "quote": "fP-glucose (mmol/L) | 5.9 (0.7)"
+      }
+    },
+    {
+      "id": "resting_sbp_visit1",
+      "description": "Sitting systolic blood pressure after 10 minutes of rest at visit 1, before saccharin",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_visit1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 136.6,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.7,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, row 'SBP (mm Hg)', column Visit 1 (n = 14)",
+        "quote": "SBP (mm Hg) | 136.6 (15.7)"
+      }
+    },
+    {
+      "id": "resting_dbp_visit1",
+      "description": "Sitting diastolic blood pressure after 10 minutes of rest at visit 1, before saccharin",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_visit1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 80.1,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.7,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, row 'DBP (mm Hg)', column Visit 1 (n = 14)",
+        "quote": "DBP (mm Hg) | 80.1 (6.7)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Clamp M-value at visit 1 (Table 1; individual values in Figure 2). The clamp is described by an insulin infusion rate per body surface area, and no plasma insulin during the clamp is reported",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "M-value after 3 months of saccharin and its change from visit 1 (Table 1, Results, Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "saccharin_intake"
+      }
+    },
+    {
+      "what": "Fasting glucose and blood pressure at visits 2 to 4, during daily saccharin 5 mg/kg (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "saccharin_intake"
+      }
+    },
+    {
+      "what": "Fasting plasma C-peptide at each visit (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "HbA1c at each visit (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    }
+  ]
+}
