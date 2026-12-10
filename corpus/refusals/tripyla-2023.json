@@ -1,0 +1,68 @@
+{
+  "paper": "tripyla-2023",
+  "citation": {
+    "authors": "Tripyla A, Herzig D, Reverter-Branchat G et al.",
+    "title": "Counter-regulatory responses to postprandial hypoglycaemia in patients with post-bariatric hypoglycaemia vs surgical and non-surgical control individuals",
+    "journal": "Diabetologia",
+    "year": 2023,
+    "doi": "10.1007/s00125-022-05861-9",
+    "pmid": "36648553",
+    "pmcid": "PMC9947092"
+  },
+  "reported": [
+    {
+      "what": "Baseline characteristics (age, BMI, weight, fat mass) and fasting (t0) blood glucose, endogenous insulin, glucagon, adrenaline, cortisol and GLP-1 across all four groups (PBH after RYGB, RYGB control, SG control, and non-surgical control CN; n = 8 each), all presented as median (IQR)",
+      "location": {
+        "where": "Table 1, row 'Fasting blood glucose, mmol/l' (columns PBH, RYGB control, SG control, CN)",
+        "quote": "Fasting blood glucose, mmol/l | 4.9 (4.7 – 5.0) | 5.1 (5.0 – 5.1) | 4.9 (4.7 – 5.1) | 4.9 (4.5 – 5.2)"
+      }
+    },
+    {
+      "what": "Fasting (t0) endogenous insulin and counter-regulatory hormones (glucagon, adrenaline, noradrenaline, cortisol, GH, PP, GLP-1) across all four groups, all presented as median (IQR)",
+      "location": {
+        "where": "Table 1, row 'Fasting glucagon, pmol/l' (columns PBH, RYGB control, SG control, CN)",
+        "quote": "Fasting glucagon, pmol/l | 3.4 (2.1 – 5.6) | 4.5 (2.6 – 5.9) | 3.8 (2.4 – 6.7) | 4.9 (4.1 – 6.7)"
+      }
+    },
+    {
+      "what": "Fasting (t0) glucose fluxes (Ratot, Rd, EGP) across all four groups, all presented as median (IQR)",
+      "location": {
+        "where": "Table 1, row 'Fasting EGP, mg kg−1 min−1' (columns PBH, RYGB control, SG control, CN)",
+        "quote": "Fasting EGP, mg kg−1 min−1 | 1.82 (1.57 – 2.08) | 1.79 (1.71 – 1.89) | 1.73 (1.68 – 1.98) | 1.84 (1.53 – 2.06)"
+      }
+    },
+    {
+      "what": "Early postprandial peak blood glucose after 15 g oral glucose (plus time-course curves of glucose, endogenous insulin, RaO, Ratot, Rd and EGP in Figs. 1 and 2), all presented as median (IQR)",
+      "location": {
+        "where": "Results, Postprandial period, paragraph 1",
+        "quote": "Peak blood glucose levels significantly differed between the groups (median [IQR]: PBH 7.9 [7.7–8.1] mmol/l; RYGB 8.4 [8.0–8.4] mmol/l; SG 7.1 [6.6–8.0] mmol/l; and CN 7.1 [6.8–7.5] mmol/l; p=0.038)"
+      }
+    },
+    {
+      "what": "Peak endogenous insulin after 15 g oral glucose in RYGB control vs non-surgical control, presented as median (IQR)",
+      "location": {
+        "where": "Results, Postprandial period, paragraph 1",
+        "quote": "Peak endogenous insulin concentrations were significantly higher in the RYGB control group vs CN (median [IQR]: RYGB 358.5 [315.5–421.7] pmol/l vs CN 210.0 [171.3–242.3] pmol/l; post hoc pairwise comparison, p=0.041)."
+      }
+    },
+    {
+      "what": "Hypoglycaemic clamp (t150–t170) blood glucose, endogenous insulin and insulin aspart levels (plus counter-regulatory hormone profiles and iAUCs for glucagon, adrenaline, cortisol and GLP-1 in Figs. 3 and 4; glucose fluxes and GIR in Fig. 2; heart rate and BP in unavailable ESM Table 7), all presented as median (IQR)",
+      "location": {
+        "where": "Results, Hypoglycaemic period, paragraph 1",
+        "quote": "The median (IQR) of the mean blood glucose during the hypoglycaemic period (t150–t170) was 2.6 (2.5–2.6) mmol/l in the PBH group, 2.6 (2.5–2.7) mmol/l in the RYGB control group, 2.6 (2.5–2.7) mmol/l in the SG control group and 2.7 (2.6–2.7) mmol/l in CN (Fig. 1a)."
+      }
+    },
+    {
+      "what": "Mean insulin aspart plateau during the hypoglycaemic clamp (t150–t170) across all four groups, presented as median (IQR)",
+      "location": {
+        "where": "Results, Hypoglycaemic period, paragraph 1",
+        "quote": "The median (IQR) of the mean insulin aspart levels during t150–t170 was 945.2 (671.5–1239.2) pmol/l in the PBH group, 520.2 (399.1–752.2) pmol/l in the RYGB control group, 1033.1 (964.0–1435.2) pmol/l in the SG control group and 881.8 (740.6–1171.5) pmol/l in CN (p=0.067) (Fig. 1e)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every numerical summary in the paper—including Table 1 fasting markers (glucose, insulin, glucagon, adrenaline, cortisol, GLP-1, Rd, EGP, fat mass), postprandial peak glucose and insulin, hypoglycaemic clamp levels, and all curves and iAUC bar charts in Figs. 1–4—is reported solely as median (IQR), with no means and SD, SEM, CI or range printed anywhere (and additional postprandial, hormonal, flux and cardiocirculatory summary tables reside only in unavailable ESM)."
+}

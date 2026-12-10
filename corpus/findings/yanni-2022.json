@@ -1,0 +1,544 @@
+{
+  "paper": "yanni-2022",
+  "citation": {
+    "authors": "Yanni AE, Kokkinos A, Binou P et al.",
+    "title": "Postprandial Glucose and Gastrointestinal Hormone Responses of Healthy Subjects to Wheat Biscuits Enriched with L-Arginine or Branched-Chain Amino Acids of Plant Origin",
+    "journal": "Nutrients",
+    "year": 2022,
+    "doi": "10.3390/nu14204381",
+    "pmid": "36297065",
+    "pmcid": "PMC9611898"
+  },
+  "population": {
+    "n": 30,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.5,
+      "sd": 5.3,
+      "min": 18.0,
+      "max": 39.0
+    },
+    "bmi": {
+      "mean": 25.7,
+      "sd": 4.6,
+      "min": 19.1,
+      "max": 34.5
+    },
+    "status": "healthy",
+    "description": "Thirty healthy adults (15 males, 15 females) recruited in Athens, Greece (NCT03974165); classic biochemical parameters within normal range (fasting plasma glucose 72.6-100.0 mg/dL); excluded medications, food supplements, weight-loss dieting, food allergies/intolerances, restrictive eating, excessive exercise or trained athletes, pregnancy, breastfeeding and postmenopausal women. Mean body weight 77.8 ± 16.3 kg (range 44.0-102.6 kg). Age and BMI are mean ± SD and observed range from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "fasting",
+      "description": "Baseline fasted morning (arrival between 08:00 and 09:00 after an overnight fast) prior to the test meals; 30-min fasted window for Table 1 baseline glucose and insulin (start taken as 08:30, overnight fast as 10 h, duration as 30 min).",
+      "duration_min": 30,
+      "start_hour": 8.5,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "glucose_solution",
+      "description": "Reference oral glucose solution: 50 g anhydrous glucose diluted in 250 mL water consumed within 15 min after an overnight fast (arrival 08:00-09:00; start taken as 08:30, overnight fast as 10 h). Plasma glucose sampled at 0, 15, 30, 45, 60, 90, 120 and 180 min.",
+      "duration_min": 181,
+      "start_hour": 8.5,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "sugars_g": 50.0,
+          "form": "liquid",
+          "food": "50 g anhydrous glucose in 250 mL water"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "control_biscuit",
+      "description": "Common wheat biscuit (CB, 69.9 g portion yielding 50.0 g available carbohydrate, 9.8 g fat, 5.1 g protein, 1.4 g total dietary fiber; wheat flour 57.4% of final product) served with 250 mL tap water, consumed within 15 min after an overnight fast (arrival 08:00-09:00; 30-min fasted run-in from 08:00, meal at t_min 30 = 08:30, overnight fast taken as 10 h). Samples drawn 0-180 min postprandially (arm minutes 30-210).",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 50.0,
+          "fat_g": 9.8,
+          "protein_g": 5.1,
+          "fibre_g": 1.4,
+          "protein_source": "plant",
+          "form": "solid",
+          "food": "common wheat biscuit (69.9 g) with 250 mL water"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "bcaas_biscuit",
+      "description": "BCAA-enriched wheat biscuit (BCAAsB, 83.4 g portion yielding 50.0 g available carbohydrate, 13.1 g fat, 11.7 g protein, 3.8 g total dietary fiber; plant flours: 28.8% wheat, 18.9% millet, 4.7% white bean, 10.5% yellow lentil protein concentrate) served with 250 mL tap water, consumed within 15 min after an overnight fast (arrival 08:00-09:00; 30-min fasted run-in from 08:00, meal at t_min 30 = 08:30, overnight fast taken as 10 h). Samples drawn 0-180 min postprandially (arm minutes 30-210).",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 50.0,
+          "fat_g": 13.1,
+          "protein_g": 11.7,
+          "fibre_g": 3.8,
+          "protein_source": "plant",
+          "form": "solid",
+          "food": "wheat-millet-bean-lentil biscuit enriched in BCAAs (83.4 g) with 250 mL water"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "arg_biscuit",
+      "description": "L-arginine-enriched wheat biscuit (ArgB, 88.0 g portion yielding 50.0 g available carbohydrate, 15.1 g fat, 12.8 g protein, 4.9 g total dietary fiber; plant flours: 41.2% wheat, 11.8% defatted sesame, 5.9% yellow lentil) served with 250 mL tap water, consumed within 15 min after an overnight fast (arrival 08:00-09:00; 30-min fasted run-in from 08:00, meal at t_min 30 = 08:30, overnight fast taken as 10 h). Samples drawn 0-180 min postprandially (arm minutes 30-210).",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 50.0,
+          "fat_g": 15.1,
+          "protein_g": 12.8,
+          "fibre_g": 4.9,
+          "protein_source": "plant",
+          "form": "solid",
+          "food": "wheat-sesame-lentil biscuit enriched in L-arginine (88.0 g) with 250 mL water"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose at baseline in the 30 healthy subjects (Table 1, mean ± SD), entered over a 30-min fasted morning window.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 90.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.2,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose (mg/dL)', column Subjects (mean ± SD, n = 30)",
+        "quote": "Fasting plasma glucose (mg/dL) | 90.8 ± 7.2"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting serum insulin at baseline in the 30 healthy subjects (Table 1, mean ± SD), entered over a 30-min fasted morning window.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.9,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.8,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting serum insulin (μU/mL)', column Subjects (mean ± SD, n = 30)",
+        "quote": "Fasting serum insulin (μU/mL) | 7.9 ± 5.8"
+      }
+    },
+    {
+      "id": "gs_glucose_iauc",
+      "description": "Positive incremental area under the plasma glucose curve (0-180 min, trapezoid over 0, 15, 30, 45, 60, 90, 120 and 180 min; Methods 2.7: ignoring area under the baseline) after the 50 g oral glucose solution (GS), mean ± SEM (n = 30).",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "glucose_solution"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120,
+        180
+      ],
+      "below_baseline": "ignored",
+      "value": 2508.3,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 276.6,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose (mg*min*dL−1)', column GS (mean ± SEM, n = 30)",
+        "quote": "Glucose (mg*min*dL−1) | 2508.3 ± 276.6 | 1307.7 ± 131.7 d | 739.5 ± 126.8 b,d | 861.7 ± 127.9 a,d"
+      }
+    },
+    {
+      "id": "cb_glucose_iauc",
+      "description": "Positive incremental area under the plasma glucose curve (paper 0-180 min, arm minutes 30-210; trapezoid over 0, 15, 30, 45, 60, 90, 120 and 180 min; Methods 2.7: ignoring area under the baseline) after the common wheat biscuit (CB), mean ± SEM (n = 30).",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "control_biscuit"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        210
+      ],
+      "below_baseline": "ignored",
+      "value": 1307.7,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 131.7,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose (mg*min*dL−1)', column CB (mean ± SEM, n = 30)",
+        "quote": "Glucose (mg*min*dL−1) | 2508.3 ± 276.6 | 1307.7 ± 131.7 d | 739.5 ± 126.8 b,d | 861.7 ± 127.9 a,d"
+      }
+    },
+    {
+      "id": "bcaasb_glucose_iauc",
+      "description": "Positive incremental area under the plasma glucose curve (paper 0-180 min, arm minutes 30-210; trapezoid over 0, 15, 30, 45, 60, 90, 120 and 180 min; Methods 2.7: ignoring area under the baseline) after the BCAA-enriched biscuit (BCAAsB), mean ± SEM (n = 30).",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "bcaas_biscuit"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        210
+      ],
+      "below_baseline": "ignored",
+      "value": 739.5,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 126.8,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose (mg*min*dL−1)', column BCAAsB (mean ± SEM, n = 30)",
+        "quote": "Glucose (mg*min*dL−1) | 2508.3 ± 276.6 | 1307.7 ± 131.7 d | 739.5 ± 126.8 b,d | 861.7 ± 127.9 a,d"
+      }
+    },
+    {
+      "id": "argb_glucose_iauc",
+      "description": "Positive incremental area under the plasma glucose curve (paper 0-180 min, arm minutes 30-210; trapezoid over 0, 15, 30, 45, 60, 90, 120 and 180 min; Methods 2.7: ignoring area under the baseline) after the L-arginine-enriched biscuit (ArgB), mean ± SEM (n = 30).",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "arg_biscuit"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        210
+      ],
+      "below_baseline": "ignored",
+      "value": 861.7,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 127.9,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose (mg*min*dL−1)', column ArgB (mean ± SEM, n = 30)",
+        "quote": "Glucose (mg*min*dL−1) | 2508.3 ± 276.6 | 1307.7 ± 131.7 d | 739.5 ± 126.8 b,d | 861.7 ± 127.9 a,d"
+      }
+    },
+    {
+      "id": "cb_insulin_iauc",
+      "description": "Positive incremental area under the serum insulin curve (paper 0-180 min, arm minutes 30-210; trapezoid over the seven sampled times 0, 30, 45, 60, 90, 120 and 180 min per Methods 2.4.1; Methods 2.7: ignoring area under the baseline) after the common wheat biscuit (CB), mean ± SEM (n = 30).",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "control_biscuit"
+      ],
+      "times": [
+        30,
+        60,
+        75,
+        90,
+        120,
+        150,
+        210
+      ],
+      "below_baseline": "ignored",
+      "value": 4333.5,
+      "unit": "μIU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 336.5,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (μIU*min*mL−1)', column CB (mean ± SEM, n = 30)",
+        "quote": "Insulin (μIU*min*mL−1) | - | 4333.5 ± 336.5 | 3329.8 ± 322.6 b,c | 4153.3 ± 341.3"
+      }
+    },
+    {
+      "id": "bcaasb_insulin_iauc",
+      "description": "Positive incremental area under the serum insulin curve (paper 0-180 min, arm minutes 30-210; trapezoid over the seven sampled times 0, 30, 45, 60, 90, 120 and 180 min per Methods 2.4.1; Methods 2.7: ignoring area under the baseline) after the BCAA-enriched biscuit (BCAAsB), mean ± SEM (n = 30).",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "bcaas_biscuit"
+      ],
+      "times": [
+        30,
+        60,
+        75,
+        90,
+        120,
+        150,
+        210
+      ],
+      "below_baseline": "ignored",
+      "value": 3329.8,
+      "unit": "μIU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 322.6,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (μIU*min*mL−1)', column BCAAsB (mean ± SEM, n = 30)",
+        "quote": "Insulin (μIU*min*mL−1) | - | 4333.5 ± 336.5 | 3329.8 ± 322.6 b,c | 4153.3 ± 341.3"
+      }
+    },
+    {
+      "id": "argb_insulin_iauc",
+      "description": "Positive incremental area under the serum insulin curve (paper 0-180 min, arm minutes 30-210; trapezoid over the seven sampled times 0, 30, 45, 60, 90, 120 and 180 min per Methods 2.4.1; Methods 2.7: ignoring area under the baseline) after the L-arginine-enriched biscuit (ArgB), mean ± SEM (n = 30).",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "arg_biscuit"
+      ],
+      "times": [
+        30,
+        60,
+        75,
+        90,
+        120,
+        150,
+        210
+      ],
+      "below_baseline": "ignored",
+      "value": 4153.3,
+      "unit": "μIU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 341.3,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (μIU*min*mL−1)', column ArgB (mean ± SEM, n = 30)",
+        "quote": "Insulin (μIU*min*mL−1) | - | 4333.5 ± 336.5 | 3329.8 ± 322.6 b,c | 4153.3 ± 341.3"
+      }
+    },
+    {
+      "id": "glp1_iauc_ratio_bcaasb_over_cb",
+      "description": "Ratio of 0-180 min positive incremental areas of plasma total GLP-1 (Human Total GLP-1 ELISA, Merck-Millipore; sampled at 0, 30, 60, 90, 120 and 180 min), BCAAsB over CB (Table 3: 1193.8 / 510.3 = 2.339). Entered as a ratio of increments because no baseline GLP-1 level is printed and GLP-1 assays differ multiplicatively between papers. SE propagated from the two printed SEMs (245.7 and 112.5) as independent, which overstates the error of a paired crossover design.",
+      "marker": "glp1",
+      "statistic": "ratio_increments",
+      "protocols": [
+        "control_biscuit",
+        "bcaas_biscuit"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 211
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.339,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.706,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, row 'GLP-1 (pmol*min*L−1)', columns CB and BCAAsB (mean ± SEM, n = 30)",
+        "quote": "GLP-1 (pmol*min*L−1) | - | 510.3 ± 112.5 | 1193.8 ± 245.7 | 1358.8 ± 205.3 a"
+      }
+    },
+    {
+      "id": "glp1_iauc_ratio_argb_over_cb",
+      "description": "Ratio of 0-180 min positive incremental areas of plasma total GLP-1 (Human Total GLP-1 ELISA, Merck-Millipore; sampled at 0, 30, 60, 90, 120 and 180 min), ArgB over CB (Table 3: 1358.8 / 510.3 = 2.663). Entered as a ratio of increments because no baseline GLP-1 level is printed and GLP-1 assays differ multiplicatively between papers. SE propagated from the two printed SEMs (205.3 and 112.5) as independent, which overstates the error of a paired crossover design.",
+      "marker": "glp1",
+      "statistic": "ratio_increments",
+      "protocols": [
+        "control_biscuit",
+        "arg_biscuit"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 211
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.663,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.712,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, row 'GLP-1 (pmol*min*L−1)', columns CB and ArgB (mean ± SEM, n = 30)",
+        "quote": "GLP-1 (pmol*min*L−1) | - | 510.3 ± 112.5 | 1193.8 ± 245.7 | 1358.8 ± 205.3 a"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Time courses (0-180 min) of plasma glucose, serum insulin, total ghrelin and total GLP-1 across test meals (Figure 1A-D only; no printed timepoint values)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Baseline SBP (109.6 ± 22.8 mmHg, range 100.3-141.0) and DBP (67.8 ± 15.3 mmHg, range 57.3-93.3) in Table 1: SBP's SD of 22.8 exceeds the mathematical maximum possible SD (17.1) for values in [100.3, 141.0] with mean 109.6, and DBP shows the same anomaly (SD 15.3 vs theoretical maximum 16.4)",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Absolute total GLP-1 iAUCs for CB, BCAAsB and ArgB (Table 3, pmol*min/L): GLP-1 assays differ multiplicatively across studies and no baseline GLP-1 concentration is printed, so only inter-arm ratios of increments are entered",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Total plasma ghrelin 0-180 min negative incremental areas for CB, BCAAsB and ArgB (Table 3, pg*min/mL; total ghrelin ELISA, ignoring area above baseline): absolute total ghrelin is not comparable to the model's nominal ghrelin",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Plasma total PYY 0-180 min iAUC (Table 3) and time course (Figure 1F)",
+      "missing": {
+        "kind": "marker",
+        "name": "pyy"
+      }
+    },
+    {
+      "what": "Plasma glicentin 0-180 min iAUC (Table 3) and time course (Figure 1E)",
+      "missing": {
+        "kind": "marker",
+        "name": "glicentin"
+      }
+    },
+    {
+      "what": "Postprandial plasma L-arginine, L-leucine, L-isoleucine and L-valine 0-180 min iAUCs (Table 4) and time courses (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "Subjective appetite VAS (hunger, fullness, desire to eat) 0-180 min iAUCs (Table 3) and time courses (Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "Baseline body fat percentage and waist-to-hip ratio (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    },
+    {
+      "what": "Soluble versus insoluble dietary fiber composition of the three biscuits (Table 2; beyond total fibre_g)",
+      "missing": {
+        "kind": "input",
+        "name": "fibre_type"
+      }
+    },
+    {
+      "what": "Specific amino acid profiles (L-arginine, L-leucine, L-isoleucine, L-valine, BCAAs, IAA, TAA, AAA) distinguishing BCAAsB and ArgB beyond total protein_g and plant protein_source (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "amino_acid_composition"
+      }
+    }
+  ]
+}

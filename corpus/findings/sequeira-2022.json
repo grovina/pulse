@@ -1,0 +1,365 @@
+{
+  "paper": "sequeira-2022",
+  "citation": {
+    "authors": "Sequeira IR, Yip W, Lu LW et al.",
+    "title": "Exploring the relationship between pancreatic fat and insulin secretion in overweight or obese women without type 2 diabetes mellitus: A preliminary investigation of the TOFI_Asia cohort",
+    "journal": "PLOS ONE",
+    "year": 2022,
+    "doi": "10.1371/journal.pone.0279085",
+    "pmid": "36584200",
+    "pmcid": "PMC9803309"
+  },
+  "population": {
+    "n": 19,
+    "sex": "female",
+    "age_years": {
+      "mean": 47.3,
+      "sd": 12.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.0,
+      "sd": 3.7,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Nineteen women without T2DM from the TOFI_Asia MR cohort (9 Chinese, 10 Caucasian; 20 completed the ivGTT and 1 Caucasian woman was excluded for insufficient blood samples). Enrolment criteria were age 20-70 y, BMI 20-35 kg/m2, normoglycaemic (FPG < 5.6 mmol/L; n = 12, 63%) or impaired fasting glucose (5.6-6.9 mmol/L; n = 7, 37%: 4 Chinese, 3 Caucasian); 58% overweight, 26% with obesity, 16% normal weight. Top-level age and BMI are the pooled All (N = 19) mean ± SD from Table 1; each ethnic arm overrides them with its own Table 1 values."
+  },
+  "protocols": [
+    {
+      "name": "chinese_fasted",
+      "description": "Chinese women (n = 9) in the fasted morning state: clinic visit after an overnight fast for seated resting blood pressure and DXA total body fat, and overnight-fasted baseline before the stepped ivGTT (-10 and 0 min) for plasma glucose and insulin. Clock hour, fast length and observation window are not printed.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "age_years": {
+          "mean": 46.8,
+          "sd": 10.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.2,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese women (TOFI_Asia cohort)",
+            "location": {
+              "where": "Results, Participant characteristics",
+              "quote": "47% Chinese (n = 9; mean age 46.8 ± 10.1 y; BMI 26.2 ± 3.3 kg/m2)"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "caucasian_fasted",
+      "description": "Caucasian women (n = 10) in the fasted morning state: clinic visit after an overnight fast for seated resting blood pressure and DXA total body fat, and overnight-fasted baseline before the stepped ivGTT (-10 and 0 min) for plasma glucose and insulin. Clock hour, fast length and observation window are not printed.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "age_years": {
+          "mean": 47.7,
+          "sd": 14.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.7,
+          "sd": 4.1,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_caucasian",
+            "what": "Caucasian women (TOFI_Asia cohort)",
+            "location": {
+              "where": "Results, Participant characteristics",
+              "quote": "53% Caucasian women (n = 10; mean age 47.7 ± 14.4 y; BMI 27.7 ± 4.1 kg/m2)"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "chinese_sbp",
+      "description": "Seated resting systolic blood pressure in fasted Chinese women (Table 1, mean ± SD)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "chinese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 126.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 28.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure, SBP (mmHg)', Chinese column",
+        "quote": "Systolic blood pressure, SBP (mmHg) | 124 ± 24 | 126 ± 28 | 122 ± 20 | 0.70"
+      }
+    },
+    {
+      "id": "caucasian_sbp",
+      "description": "Seated resting systolic blood pressure in fasted Caucasian women (Table 1, mean ± SD)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "caucasian_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 122.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 20.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure, SBP (mmHg)', Caucasian column",
+        "quote": "Systolic blood pressure, SBP (mmHg) | 124 ± 24 | 126 ± 28 | 122 ± 20 | 0.70"
+      }
+    },
+    {
+      "id": "chinese_fat_mass",
+      "description": "Total body fat mass by DXA in Chinese women (Table 1, mean ± SD)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "chinese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 25.0,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.3,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Total body fat, DXA-TBF (kg)', Chinese column",
+        "quote": "Total body fat, DXA-TBF (kg) | 28.5 ± 9.2 | 25.0 ± 4.3 | 31.5 ± 11.5 | 0.13"
+      }
+    },
+    {
+      "id": "caucasian_fat_mass",
+      "description": "Total body fat mass by DXA in Caucasian women (Table 1, mean ± SD)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "caucasian_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 31.5,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Total body fat, DXA-TBF (kg)', Caucasian column",
+        "quote": "Total body fat, DXA-TBF (kg) | 28.5 ± 9.2 | 25.0 ± 4.3 | 31.5 ± 11.5 | 0.13"
+      }
+    },
+    {
+      "id": "chinese_fasting_glucose",
+      "description": "Fasting plasma glucose in Chinese women (Table 1, mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "chinese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.9,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose, FPG (mmol/L)', Chinese column",
+        "quote": "Fasting plasma glucose, FPG (mmol/L) | 5.5 ± 0.8 | 5.7 ± 0.9 | 5.3 ± 0.6 | 0.20"
+      }
+    },
+    {
+      "id": "caucasian_fasting_glucose",
+      "description": "Fasting plasma glucose in Caucasian women (Table 1, mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "caucasian_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose, FPG (mmol/L)', Caucasian column",
+        "quote": "Fasting plasma glucose, FPG (mmol/L) | 5.5 ± 0.8 | 5.7 ± 0.9 | 5.3 ± 0.6 | 0.20"
+      }
+    },
+    {
+      "id": "chinese_fasting_insulin",
+      "description": "Fasting plasma insulin in Chinese women (Table 1, mean ± SD)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "chinese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.8,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.5,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma insulin (μU/ml)', Chinese column",
+        "quote": "Fasting plasma insulin (μU/ml) | 10.5 ± 5.9 | 12.8 ± 5.5 | 8.4 ± 5.6 | 0.11"
+      }
+    },
+    {
+      "id": "caucasian_fasting_insulin",
+      "description": "Fasting plasma insulin in Caucasian women (Table 1, mean ± SD)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "caucasian_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.4,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.6,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma insulin (μU/ml)', Caucasian column",
+        "quote": "Fasting plasma insulin (μU/ml) | 10.5 ± 5.9 | 12.8 ± 5.5 | 8.4 ± 5.6 | 0.11"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Time course (mean ± SEM) of plasma glucose, plasma insulin, C-peptide and ISR during the two 30-min square-wave hyperglycaemic steps of the ivGTT (2.8 and 5.6 mmol/L above baseline), all women and by PPF group (Fig 3A-L)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "First- and second-phase delta peak ISR (Results and Fig 4A) and first- and second-phase ISR iAUC by PPF group (Fig 4B-C)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_secretion_rate"
+      }
+    },
+    {
+      "what": "Fasting and ivGTT plasma C-peptide and fasting C-peptide:glucose ratio (Fig 2C, Fig 2F, Fig 3C/G/K, Discussion)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Diastolic blood pressure (Tables 1 and 2): subgroup means do not reconcile with the printed overall mean of 67 ± 14 mmHg (Table 1: 68 ± 19 [n = 9] and 64 ± 7 [n = 10] give weighted mean 65.89; Table 2: 65 ± 15 [n = 9] and 66 ± 13 [n = 10] give weighted mean 65.53)",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Baseline SBP, DXA-TBF, FPG and fasting insulin split by MRI percentage pancreatic fat (>= 4.5% vs < 4.5%, Table 2) and FPG split by normoglycaemic vs IFG status (Results, Participant characteristics)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "HbA1c (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "HOMA2-IR (Tables 1 and 2) and fasting glucose:insulin ratio (FGIR, Fig 2E)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "DXA percent body fat and abdominal adipose tissue, MRI VAT, SAT, liver fat (%), pancreatic fat (%), pancreas volume and PVI (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    },
+    {
+      "what": "Correlations of baseline FPG and fasting plasma insulin with MRI percentage pancreatic fat (Fig 2A-B)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_with_non_model_partner"
+      }
+    }
+  ]
+}

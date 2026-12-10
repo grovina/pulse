@@ -1,0 +1,174 @@
+{
+  "paper": "abdulla-2023",
+  "citation": {
+    "authors": "Abdulla H, Phillips B, Wilkinson D et al.",
+    "title": "Effects of GLP-1 Infusion Upon Whole-body Glucose Uptake and Skeletal Muscle Perfusion During Fed-state in Older Men",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2023,
+    "doi": "10.1210/clinem/dgac613",
+    "pmid": "36260533",
+    "pmcid": "PMC9999358"
+  },
+  "population": {
+    "n": 8,
+    "sex": "male",
+    "age_years": {
+      "mean": 71.0,
+      "sd": 2.94,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.2,
+      "sd": 1.78,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eight healthy older men enrolled at 65-75 years with BMI 18-28 kg/m2, screened by clinical examination and metabolic screening to exclude metabolic disease, cardiovascular/cerebrovascular disease, uncontrolled hypertension, and medications affecting glucose metabolism or vascular tone; randomized crossover trial (NCT02370745). Age (71 ± 1.04 y) and BMI (26.2 ± 0.63 kg/m2) are mean ± SEM from Table 1; SDs were computed as SEM x sqrt(8)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting morning baseline before the postprandial clamp infusions. Volunteers fasted overnight for 10 to 12 hours (water ad libitum) and reported at 08:00, followed by cannulation and a 60-min preparatory phase before clamp start; 11 h is taken as the midpoint of the 10-12 h fast and 30 min as a short fasted run-in.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 11,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose of the eight healthy older men (Table 1), mean ± SEM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.65,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.18,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose (mM)'",
+        "quote": "Fasting plasma glucose (mM) | 5.65 ± 0.18"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting baseline plasma insulin before the without-GLP-1 (placebo) visit (mean ± SEM, Milliplex ELISA); the paper prints the unit with an extra superscript -1 ('μIU/mL−1') as it does for other '/unit' labels throughout",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.6,
+      "unit": "μIU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Plasma Insulin, C Peptide, Glucose, GIR, and Glucose Uptake, paragraph 1",
+        "quote": "Mean insulin concentrations were similar at baseline (fasted state) in both groups (5.1 ± 0.5 and 5.6 ± 0.9 μIU/mL−1, with and without GLP-1, respectively)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fed-state hyperglycemic-hyperinsulinemic clamp arm without GLP-1 (placebo): plasma insulin, glucose, GIR at 150-165 and 165-180 min, and whole-body glucose uptake M AUC (Results; Figures 4-5); co-infused with octreotide (30 ng/kg/min) as a somatostatin pancreatic clamp",
+      "missing": {
+        "kind": "input",
+        "name": "somatostatin_pancreatic_clamp"
+      }
+    },
+    {
+      "what": "Co-infusion of mixed amino acids (Vamin 14-EF, 34 mg/kg prime + 102 mg/kg/h for 3 h) in both fed-state clamp arms, which elevates plasma amino acids and alters insulin-mediated glucose disposal (Methods; Results; Figures 2B, 4-5)",
+      "missing": {
+        "kind": "input",
+        "name": "amino_acid_infusion"
+      }
+    },
+    {
+      "what": "Femoral arterial GLP-1 infusion (1.2 pmol/kg/min for 3 h) clamp arm and all with-GLP-1 versus without-GLP-1 comparisons of plasma GLP-1, insulin, glucose, GIR and M AUC (Results; Figures 2A, 4-5)",
+      "missing": {
+        "kind": "input",
+        "name": "glp1_infusion"
+      }
+    },
+    {
+      "what": "Fasting baseline plasma insulin on the with-GLP-1 visit (5.1 ± 0.5 μIU/mL) and fasting baseline leg blood glucose on the with-GLP-1 visit (5.8 ± 0.2 mM) (Results, Plasma Insulin, C Peptide, Glucose, GIR, and Glucose Uptake): the same 8 men in the same overnight-fasted state as the entered baseline findings",
+      "missing": {
+        "kind": "source",
+        "name": "same_state_repeated_column"
+      }
+    },
+    {
+      "what": "Fasting baseline leg blood glucose on the without-GLP-1 visit printed as 5.7 ± 0 mM (Results, Plasma Insulin, C Peptide, Glucose, GIR, and Glucose Uptake)",
+      "missing": {
+        "kind": "source",
+        "name": "zero_uncertainty"
+      }
+    },
+    {
+      "what": "Fasting baseline total GLP-1 concentrations (21 ± 4 and 29 ± 6 pM; Results, GLP-1 and Phenylalanine Concentrations): absolute GLP-1 levels are assay-dependent and no expressible post-intervention ratio is available",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Plasma C-peptide at baseline and during both clamp arms (Results; Figure 4B)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Plasma phenylalanine concentrations at baseline and during both clamp arms (Results; Figure 2B)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "Whole-leg femoral artery blood flow (LBF) at baseline and during both clamp arms (Results, Leg Blood Flow)",
+      "missing": {
+        "kind": "marker",
+        "name": "leg_blood_flow"
+      }
+    },
+    {
+      "what": "Skeletal muscle microvascular recruitment by contrast-enhanced ultrasound: AI replenishment AUC, MBV, MFV, and MBF fold changes (Results, Microvascular Recruitment; Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_microvascular_blood_flow"
+      }
+    },
+    {
+      "what": "DXA leg mass and appendicular skeletal muscle sarcopenic index (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    }
+  ]
+}

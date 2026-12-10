@@ -1,0 +1,276 @@
+{
+  "paper": "heeboll-2022",
+  "citation": {
+    "authors": "Heebøll S, Risikesan J, Ringgaard S et al.",
+    "title": "Impaired Glucagon-Mediated Suppression of VLDL-Triglyceride Secretion in Individuals With Metabolic Dysfunction–Associated Fatty Liver Disease (MAFLD)",
+    "journal": "Diabetes",
+    "year": 2022,
+    "doi": "10.2337/db22-0313",
+    "pmid": "36001750",
+    "pmcid": "PMC9630084"
+  },
+  "population": {
+    "n": 28,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Twenty-eight overweight or obese adults (BMI >28 kg/m2, inclusion age 38-72 years; 16 men, 12 women) without diabetes, alcohol abuse, or other chronic systemic disease except hypertension and hypercholesterolemia, grouped by hepatic fat fraction (>5.6% on MRS) and liver biopsy histology into severe MAFLD with hepatocyte ballooning and inflammation (MAFLD+, n = 11: 8 men, 3 women), mild MAFLD without ballooning (MAFLD-, n = 10: 5 men, 5 women), and matched overweight/obese controls (CON, n = 7: 3 men, 4 women). Three participants on statins (2 MAFLD-, 1 MAFLD+) paused treatment 2 weeks before the study day. All subjects had normal fasting plasma glucose and HbA1c at screening (no OGTT). Table 1 reports age and BMI per group as mean ± SEM; SDs for each arm override were computed as SEM x sqrt(n)."
+  },
+  "protocols": [
+    {
+      "name": "con_fasted_baseline",
+      "description": "Fasting morning screening blood sample in overweight/obese control subjects without MAFLD (n = 7; Table 1 at inclusion, after an overnight fast). Arm population SDs computed from Table 1 SEM x sqrt(7): age 5 x sqrt(7) = 13.23 y, BMI 1 x sqrt(7) = 2.65 kg/m2.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 58.0,
+          "sd": 13.23,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.0,
+          "sd": 2.65,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": []
+      }
+    },
+    {
+      "name": "mafld_minus_fasted_baseline",
+      "description": "Fasting morning screening blood sample in subjects with mild MAFLD (simple steatosis, hepatic FF% >5.6%, no hepatocyte ballooning; n = 10; Table 1 at inclusion, after an overnight fast). Arm population SDs computed from Table 1 SEM x sqrt(10): age 2 x sqrt(10) = 6.32 y, BMI 1 x sqrt(10) = 3.16 kg/m2.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 61.0,
+          "sd": 6.32,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 34.0,
+          "sd": 3.16,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "masld",
+            "what": "mild MAFLD (simple steatosis, hepatic FF% >5.6%, no hepatocyte ballooning)",
+            "location": {
+              "where": "Research Design and Methods, Liver Biopsy",
+              "quote": "Presence of hepatocyte ballooning along with inflammation defined MAFLD+ and no ballooning defined MAFLD−."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "mafld_plus_fasted_baseline",
+      "description": "Fasting morning screening blood sample in subjects with severe MAFLD (steatohepatitis with hepatocyte ballooning and inflammation, hepatic FF% >5.6%; n = 11; Table 1 at inclusion, after an overnight fast). Arm population SDs computed from Table 1 SEM x sqrt(11): age 2 x sqrt(11) = 6.63 y, BMI 1 x sqrt(11) = 3.32 kg/m2.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 61.0,
+          "sd": 6.63,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 35.0,
+          "sd": 3.32,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "masld",
+            "what": "severe MAFLD (steatohepatitis with hepatocyte ballooning and inflammation, hepatic FF% >5.6%)",
+            "location": {
+              "where": "Research Design and Methods, Liver Biopsy",
+              "quote": "Presence of hepatocyte ballooning along with inflammation defined MAFLD+ and no ballooning defined MAFLD−."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "con_fasting_glucose",
+      "description": "Fasting plasma glucose at inclusion in overweight/obese control subjects without MAFLD (Table 1), mean ± SEM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "con_fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma glucose, mmol/L', column 'CON subjects n = 7'",
+        "quote": "Plasma glucose, mmol/L | 6.0 ± 0.2 | 5.8 ± 0.3 | 5.5 ± 0.1"
+      }
+    },
+    {
+      "id": "mafld_minus_fasting_glucose",
+      "description": "Fasting plasma glucose at inclusion in subjects with mild MAFLD without hepatocyte ballooning (Table 1), mean ± SEM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mafld_minus_fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma glucose, mmol/L', column 'MAFLD− subjects n = 10'",
+        "quote": "Plasma glucose, mmol/L | 6.0 ± 0.2 | 5.8 ± 0.3 | 5.5 ± 0.1"
+      }
+    },
+    {
+      "id": "mafld_plus_fasting_glucose",
+      "description": "Fasting plasma glucose at inclusion in subjects with severe MAFLD with hepatocyte ballooning and inflammation (Table 1), mean ± SEM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mafld_plus_fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Plasma glucose, mmol/L', column 'MAFLD+ subjects n = 11'",
+        "quote": "Plasma glucose, mmol/L | 6.0 ± 0.2 | 5.8 ± 0.3 | 5.5 ± 0.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Pancreatic clamp study day with octreotide (60 ng/kg/min), growth hormone (3 ng/kg/min), insulin (0.2 mU/kg/min), and stepwise low/high glucagon infusions (plus titrated 20% glucose in 3 CON subjects): plasma glucagon, insulin, glucose, FFA, EGP, Rd, and RER responses (Results; Figs. 2B-E, 4; Supplementary Fig. 6; Supplementary Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "somatostatin_pancreatic_clamp"
+      }
+    },
+    {
+      "what": "Stepwise exogenous glucagon infusion (0.65 then 1.5 ng/kg/min) effects on hepatic VLDL-TG kinetics, EGP, glucose, insulin, and FFA (Results; Figs. 2-4)",
+      "missing": {
+        "kind": "input",
+        "name": "glucagon_infusion"
+      }
+    },
+    {
+      "what": "Study-day baseline (t = 0, 8 h after evening 1.4 g/kg oral glucose load) plasma glucagon, insulin, glucose, and FFA concentrations across groups (Figs. 2B-E only; no numeric values printed)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Plasma VLDL-TG concentration, hepatic VLDL-TG secretion rate, percentage suppression during HighGlucagon, VLDL-TG FA oxidation, and correlations with hepatic FF%, visceral fat, C-peptide, and palmitate flux (Results; Figs. 2F, 3, 5; Supplementary Figs. 2-4, 7)",
+      "missing": {
+        "kind": "marker",
+        "name": "vldl_triglyceride_kinetics"
+      }
+    },
+    {
+      "what": "Plasma C-peptide concentration at baseline (t = 0) and during pancreatic clamp (Results; Fig. 2A, plotted as median with range)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Plasma palmitate flux during LowGlucagon and HighGlucagon (Results; Supplementary Fig. 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "palmitate_flux"
+      }
+    },
+    {
+      "what": "DEXA body fat percentage (not in kg), fat-free mass, MRI subcutaneous and visceral fat volumes, and waist-to-hip ratio at inclusion (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    },
+    {
+      "what": "Hepatic fat fraction percentage by MRS at inclusion (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "intrahepatocellular_lipid"
+      }
+    },
+    {
+      "what": "Fasting HDL and LDL cholesterol at inclusion (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "HbA1c (% and mmol/mol, median with range) at inclusion (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    }
+  ]
+}

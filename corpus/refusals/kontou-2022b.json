@@ -1,0 +1,47 @@
+{
+  "paper": "kontou-2022b",
+  "citation": {
+    "authors": "Kontou TG, Roach GD, Sargent C",
+    "title": "Mild to Moderate Sleep Restriction Does Not Affect the Cortisol Awakening Response in Healthy Adult Males",
+    "journal": "Clocks & Sleep",
+    "year": 2022,
+    "doi": "10.3390/clockssleep4040054",
+    "pmid": "36547105",
+    "pmcid": "PMC9776856"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol concentration at awakening (08:00 h) across five time-in-bed conditions (9, 8, 7, 6, 5 h; total n = 111 healthy males) and four study days (BL, E2, E5, RC), plotted as mean ± SD in Figures 1–3 only (roughly 6–10 nmol/L in Figures 2 and 3; Figure 1 plots AUC-range bars of ~25–44 nmol/L). Salivary free cortisol (~0.2–0.4 ug/dL) is below the model's serum cortisol range (1–40 ug/dL), and no group means or SDs are printed in the text or a table.",
+      "location": {
+        "where": "Results 2.2, Cortisol at Awakening (08:00 h); Figures 1–2",
+        "quote": "There was no interaction between the time in bed and study day on the cortisol concentration at 08:00 h (F12, 318 = 1.20, p = 0.287; Figure 1) and no main effect of time in bed on the cortisol concentration at 08:00 h (F4, 106 = 1.18; p = 0.324; Figure 2a), but there was a main effect of the study day (F3, 318 = 4.02, p = 0.008; Figure 2b)."
+      }
+    },
+    {
+      "what": "Salivary cortisol awakening response at 08:00, 08:30 and 08:45 h (~6–18 nmol/L) and cortisol AUC (defined as the unweighted sum of the three concentrations, ~25–44 nmol/L) across five time-in-bed conditions and four study days, plotted as mean ± SD in Figures 3–5 only.",
+      "location": {
+        "where": "Materials and Methods 4.5, Measures; Results 2.3; Figures 3–5",
+        "quote": "The cortisol was assayed from the saliva samples collected with Salivettes (Sarstedt AG & Co, Nümbrecht, Germany). Each Salivette consisted of an outer tube with a lid and contained a synthetic swab. The Salivettes were designed to collect a minimum of 1 mL of saliva per sample. The dependent variables related to cortisol included the cortisol concentration at awakening (08:00 h) and the cortisol AUC (the sum of three consecutive cortisol measurements at 08:00 h, 08:30 h, and 08:45 h)."
+      }
+    },
+    {
+      "what": "Salivary cortisol mean increase ((08:30 h + 08:45 h)/2 − 08:00 h) across five time-in-bed conditions and four study days (~3–8 nmol/L), plotted as mean ± SD in Figure 6 only.",
+      "location": {
+        "where": "Results 2.4, Cortisol Mean Increase (MnInc); Figure 6",
+        "quote": "There was no interaction between time in bed and study day for cortisol MnInc (F10.36, 318 = 0.90 p = 0.535). There was no main effect of time in bed on cortisol MnInc (F4, 106 = 2.01; p = 0.098; Figure 6a), but there was a main effect of the study day (F2.591, 106 = 17.87, p < 0.001; Figure 6b)."
+      }
+    },
+    {
+      "what": "Polysomnographic total sleep time (mean ± SD, minutes) on BL, E2, E5 and RC across the five time-in-bed conditions; sleep duration is not a model marker.",
+      "location": {
+        "where": "Table 1, row '9 h' (columns BL, E2, E5, RC)",
+        "quote": "9 h | 472.7 ± 53.5 | 481.0 ± 37.2 | 458.2 ± 48.8 | 462.5 ± 31.5"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "salivary_cortisol"
+  },
+  "detail": "The only hormone measured is salivary free cortisol in nmol/L (about 6–18 nmol/L, or 0.2–0.65 ug/dL), a different matrix and scale from the model's serum/plasma cortisol (plausible range 1–40 ug/dL); every cortisol mean and SD is also plotted only in Figures 1–6 with no printed values in text or tables, Table 1 reports only polysomnographic total sleep time (not a model marker), and the daily laboratory meals are unquantified."
+}

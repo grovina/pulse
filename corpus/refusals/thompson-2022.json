@@ -1,0 +1,40 @@
+{
+  "paper": "thompson-2022",
+  "citation": {
+    "authors": "Thompson KI, Chau M, Lorenzetti MS et al.",
+    "title": "Acute sleep deprivation disrupts emotion, cognition, inflammation, and cortisol in young healthy adults",
+    "journal": "Frontiers in Behavioral Neuroscience",
+    "year": 2022,
+    "doi": "10.3389/fnbeh.2022.945661",
+    "pmid": "36212194",
+    "pmcid": "PMC9538963"
+  },
+  "reported": [
+    {
+      "what": "Morning plasma leptin (ng/mL) and ghrelin (pg/mL) at baseline versus after 24 h of total sleep deprivation (n = 23). Only t-statistics and p-values appear in the text; group means and SEM error bars are plotted only in Figure 2 with no printed numeric values. Absolute ghrelin levels are also excluded by assay comparability rules.",
+      "location": {
+        "where": "Results, Biomarkers of inflammation and hormonal function (and Figure 2)",
+        "quote": "There were no significant changes in leptin relative to baseline t(22) = 1.149, p = 0.263, nor were changes observed in ghrelin t(22) = −0.362, p = 0.721. Figure 2 shows the means and SEs for the biomarkers."
+      }
+    },
+    {
+      "what": "Morning salivary cortisol (µg/dL, Salimetrics immunoassay) at baseline versus after 24 h of total sleep deprivation (n = 23). Salivary free cortisol (~0.62 vs ~0.35 µg/dL in Figure 2) is not serum/plasma cortisol and falls below the model's plausible range (1 to 40 µg/dL), and its means and SEMs are shown only in Figure 2 with no numbers printed in the text.",
+      "location": {
+        "where": "Results, Biomarkers of inflammation and hormonal function (and Figure 2)",
+        "quote": "Significant differences emerged when examining morning cortisol levels at baseline versus post-sleep deprivation showing a reduction, some of which has been previously reported in Trivedi et al. (2017), t(22) = 5.196, p < 0.01, d = 1.083."
+      }
+    },
+    {
+      "what": "Salivary inflammatory markers IL-6, CRP and IL-1β (pg/mL, mean and SD, n = 23) at baseline versus post-sleep deprivation. These are the only biomarker numbers printed in the text, and the model has no series for IL-6, CRP or IL-1β.",
+      "location": {
+        "where": "Results, Biomarkers of inflammation and hormonal function",
+        "quote": "relative to baseline (mean = 66.78, SD = 37.86), IL-6 levels were significantly increased following one night of sleep deprivation (mean = 140.95, SD = 125.48), t(22) = −3.031, p < 0.01, d = 0.63. Following sleep deprivation, CRP levels (mean = 16148.84, SD = 10423.49) were also significantly increased relative to baseline (mean = 11080.38, SD = 9848.60), t(22) = −3.412, p < 0.01, d = 0.71."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "figure_only"
+  },
+  "detail": "The only marker in this paper that the model carries directly (plasma leptin; ghrelin is also plotted, though absolute ghrelin levels are not entered) has no numeric values printed in the text or any table and appears only as bar plots in Figure 2. Cortisol was measured in saliva (a different assay below the serum cortisol range) and is also figure-only, while the only text-printed biomarker numbers are salivary CRP, IL-6 and IL-1β (and Table 1 cognitive scores / mood scales), which the model has no series for; baseline fasting status is also unstated."
+}

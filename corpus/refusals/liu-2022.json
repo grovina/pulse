@@ -1,0 +1,61 @@
+{
+  "paper": "liu-2022",
+  "citation": {
+    "authors": "Liu H, Li T, Yu H et al.",
+    "title": "How to Achieve Sufficient Endogenous Insulin Suppression in Euglycemic Clamps Assessing the Pharmacokinetics and Pharmacodynamics of Long-Acting Insulin Preparations Employing Healthy Volunteers",
+    "journal": "Frontiers in Pharmacology",
+    "year": 2022,
+    "doi": "10.3389/fphar.2022.899798",
+    "pmid": "35935883",
+    "pmcid": "PMC9354408"
+  },
+  "reported": [
+    {
+      "what": "Pre-dose basal blood glucose (mean of -30, -20 and -10 min) in healthy Chinese volunteers after matching for Lantus dose proportion, reported only for Group A (postdose C-peptide reduction <50%, n = 52) and Group B (C-peptide reduction >=50%, n = 26), mean ± SD; no pooled cohort value is printed",
+      "location": {
+        "where": "Table 2, row 'Basal BG (mmol/L)', columns Group A (N = 52) and Group B (N = 26)",
+        "quote": "Basal BG (mmol/L) | 4.59 ± 0.22 | 4.35 ± 0.26"
+      }
+    },
+    {
+      "what": "Pre-dose basal serum insulin (mean of -0.5 and 0 h) in healthy Chinese volunteers, reported only for Group A (n = 52) and Group B (n = 26), mean ± SD; no pooled cohort value is printed",
+      "location": {
+        "where": "Table 2, row 'Basal insulin (pmol/L)', columns Group A (N = 52) and Group B (N = 26)",
+        "quote": "Basal insulin (pmol/L) | 50.0 ± 27.0 | 49.0 ± 25.3"
+      }
+    },
+    {
+      "what": "24 h manual euglycemic clamp glucose ('Clamped' BG, target BG set 0.28 mmol/L below individual baseline) after 0.5 IU/kg subcutaneous insulin glargine (LY2963016 or Lantus), reported only by C-peptide-reduction group, mean ± SD",
+      "location": {
+        "where": "Table 2, row '‘Clamped’ BG (mmol/L)', columns Group A (N = 52) and Group B (N = 26)",
+        "quote": "‘Clamped’ BG (mmol/L) | 4.31 ± 0.21 | 4.09 ± 0.23"
+      }
+    },
+    {
+      "what": "Postdose C-peptide reduction (%) from baseline during the 24 h clamp, used to split the cohort into Group A (<50%) and Group B (>=50%), mean ± SD (Figure 1 time course)",
+      "location": {
+        "where": "Table 2, row 'C-peptide reduction (%)', columns Group A (N = 52) and Group B (N = 26)",
+        "quote": "C-peptide reduction (%) | 39.5 ± 6.7 | 57.4 ± 5.5"
+      }
+    },
+    {
+      "what": "Pharmacodynamic parameters (AUCGIR,0-24h, GIRmax, tGIRmax, mean ± SD; AUCGIR,0-12h, median and IQR) during the 24 h euglycemic clamp after 0.5 IU/kg subcutaneous insulin glargine, reported only for Group A (n = 52) and Group B (n = 26) (Figure 4 time course)",
+      "location": {
+        "where": "Table 3, PD parameters, columns Group A (N = 52) and Group B (N = 26)",
+        "quote": "AUCGIR,0-24h (mg/kg) | 2,415 ± 953 | 2,891 ± 908 ; GIRmax (mg/kg/min) | 2.82 ± 1.06 | 3.36 ± 1.07 ; tGIRmax (min) | 666 ± 202 | 678 ± 180"
+      }
+    },
+    {
+      "what": "C-peptide-corrected insulin glargine (IGlarmax, AUCIGlar,0-12h, AUCIGlar,0-24h, tIGlarmax) and observed total insulin (Maximum total insulin, AUCTotal insulin, time to maximum) during the 24 h clamp, reported only for Group A (n = 52) and Group B (n = 26), mean ± SD (Figures 2-3 time courses)",
+      "location": {
+        "where": "Table 3, Other parameters, row 'Maximum total insulin (pmol/L)', columns Group A (N = 52) and Group B (N = 26)",
+        "quote": "Maximum total insulin (pmol/L) | 151.8 ± 42.0 | 162.1 ± 41.9"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "population",
+    "name": "group_split_by_measurement"
+  },
+  "detail": "Every physiological measurement (basal blood glucose and insulin, clamped glucose, C-peptide, total insulin/IGlar PK, and GIR PD) is reported only for two post-hoc matched subgroups of healthy Chinese volunteers split by postdose C-peptide reduction (<50%, n = 52 vs >=50%, n = 26) with no pooled cohort value printed and neither subgroup serving as an unselected healthy reference (basal glucose itself strongly predicts group membership, p < 0.001); the 24 h clamp also uses subcutaneous insulin glargine (0.5 IU/kg), which the model has no input for, and all time profiles are in figures only."
+}

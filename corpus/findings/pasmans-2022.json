@@ -1,0 +1,408 @@
+{
+  "paper": "pasmans-2022",
+  "citation": {
+    "authors": "Pasmans K, Meex RCR, Trommelen J et al.",
+    "title": "L-arabinose co-ingestion delays glucose absorption derived from sucrose in healthy men and women: a double-blind, randomised crossover trial",
+    "journal": "The British Journal of Nutrition",
+    "year": 2022,
+    "doi": "10.1017/S0007114521004153",
+    "pmid": "34657640",
+    "pmcid": "PMC9381304"
+  },
+  "population": {
+    "n": 12,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 24.0,
+      "sd": 3.46,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.2,
+      "sd": 1.73,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twelve young healthy adults (6 men, 6 women; 13 originally included, 1 male excluded from all analyses for non-fasted baseline glucose on one test day). Enrolment criteria were age 18-35 years, BMI 18.5-25.0 kg/m2, recreational sports <= 3 times/week, non-smoking, no metabolic/GI disease or medication, and normoglycaemia confirmed by a screening 2-h OGTT. Table 1 prints mean +/- SEM (n = 12): age 24 +/- 1 years, BMI 22.2 +/- 0.5 kg/m2, body mass 66.3 +/- 2.8 kg; SDs were computed as SEM x sqrt(12) (age SD 3.46 y, BMI SD 1.73 kg/m2)."
+  },
+  "protocols": [
+    {
+      "name": "screening_fasted",
+      "description": "Screening visit after an overnight fast before the screening OGTT: fasting plasma glucose and DXA fat mass (Table 1). Morning start (08:00), 10 h overnight fast, and a 30 min run-in (read at minute 29-30) are assumed because the paper gives no clock time or fast duration for the screening visit.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "sucrose_drink",
+      "description": "Control (CONT) test day: 50 g sucrose (including 570 mg [U-13C6]-glucose-labelled sucrose tracer) in 200 mL water consumed within 5 min at t = 0 min, with blood sampling at t = 0, 15, 30, 60, 90, 120, 150, 180, 210 and 240 min and 20-min ventilated-hood indirect calorimetry starting at t = 0, 30, 60, ..., 240 min. Subjects ate a standardised dinner the evening before, fasted overnight, arrived at 08:00, had cannulae placed, and began a primed continuous [6,6-2H2]-glucose tracer infusion (2.4 mg/kg prime at t = -90 min, 0.04 mg/kg/min thereafter; tracer amounts not entered). Because cannulation duration and overnight fast length are not printed, t = 0 start_hour (09:30, >= 90 min after 08:00 arrival) and prefast_hours (11.5 h: ~10 h overnight fast plus 1.5 h run-in) are assumed.",
+      "duration_min": 241,
+      "start_hour": 9.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "sugars_g": 50.0,
+          "form": "liquid",
+          "food": "50 g sucrose in 200 mL water"
+        }
+      ],
+      "prefast_hours": 11.5,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "screening_fat_mass",
+      "description": "Total body fat mass measured by DXA on the fasted screening visit (Table 1, mean +/- SEM, n = 12)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "screening_fasted"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 17.0,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.5,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass (kg)', columns Mean and SEM",
+        "quote": "Fat mass (kg) | 17·0 | 1·5"
+      }
+    },
+    {
+      "id": "screening_fasting_glucose",
+      "description": "Fasting plasma glucose on the screening visit before the OGTT (Table 1, mean +/- SEM, n = 12)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "screening_fasted"
+      ],
+      "window": {
+        "start_min": 29,
+        "end_min": 30
+      },
+      "value": 5.04,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.09,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose (mmol/l)', columns Mean and SEM",
+        "quote": "Fasting plasma glucose (mmol/l) | 5·04 | 0·09"
+      }
+    },
+    {
+      "id": "cont_glucose_curve",
+      "description": "Arterialised plasma glucose before (t = 0 min) and 30 min after (mean-curve peak, Fig. 1) ingestion of the 50 g sucrose control drink (CONT), mean +/- SEM, n = 12",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "sucrose_drink"
+      ],
+      "unit": "mmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.81,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.09,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 8.18,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.29,
+            "n": 12
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Glucose kinetics, paragraph 1 (Fig. 1)",
+        "quote": "Fasting plasma glucose concentrations were not different between CONT and L-ARA before ingestion of the drinks (4·81 ± 0·09 v. 4·89 ± 0·08 mmol/l, P > 0·05). Plasma glucose concentration increased following drink ingestion in both treatments, but increased more rapidly in CONT when compared with L-ARA (time × treatment interaction: P < 0·0001). Postprandial glycaemic response was attenuated for L-ARA compared with CONT. Specifically, for L-ARA, a peak glucose concentration of 6·62 ± 0·18 mmol/l was reached 60 min after ingestion, whereas for CONT, a peak glucose concentration of 8·18 ± 0·29 mmol/l was reached 30 min after ingestion (Fig. 1)."
+      }
+    },
+    {
+      "id": "cont_oral_glucose_appearance_curve",
+      "description": "Rate of exogenous sucrose-derived glucose appearance (RaE, [U-13C6]-glucose-labelled sucrose dual-tracer Steele equation) at t = 15, 30 and 150 min after the 50 g sucrose control drink (CONT; note that 50 g sucrose comprises ~26.3 g glucose and ~26.3 g fructose, and the tracer labels the glucose moiety), mean +/- SEM, n = 12",
+      "marker": "oral_glucose_appearance",
+      "statistic": "curve",
+      "protocols": [
+        "sucrose_drink"
+      ],
+      "unit": "µmol/kg/min",
+      "points": [
+        {
+          "t_min": 15,
+          "value": 19.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.2,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 25.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.6,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 2.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.9,
+            "n": 12
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Glucose kinetics, paragraph 3 (Fig. 2(b))",
+        "quote": "The release of exogenous sucrose-derived glucose into the circulation (RaE) was lower for L-ARA compared with CONT at t = 15 min (6·4 ± 0·4 v. 19·2 ± 3·2 µmol/kg/min, P < 0·001) and at t = 30 min (11·0 ± 0·7 v. 25·4 ± 1·6 µmol/kg/min, P < 0·001), whereas it was higher at t = 150 min (8·8 ± 0·7 v. 2·8 ± 0·9 µmol/kg/min, P < 0·01) (Fig. 2(b))."
+      }
+    },
+    {
+      "id": "cont_glucose_disposal_curve",
+      "description": "Rate of total glucose disappearance (RdT, [6,6-2H2]-glucose dual-tracer Steele equation) at t = 30 and 60 min after the 50 g sucrose control drink (CONT), mean +/- SEM, n = 12",
+      "marker": "glucose_disposal",
+      "statistic": "curve",
+      "protocols": [
+        "sucrose_drink"
+      ],
+      "unit": "µmol/kg/min",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 21.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 30.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.7,
+            "n": 12
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Glucose kinetics, paragraph 4 (Fig. 2(c))",
+        "quote": "RdT was lower for L-ARA compared with CONT at t = 30 min (12·2 ± 1·5 v. 21·2 ± 4·0 µmol/kg/min, P < 0·001) and at t = 60 min (19·0 ± 1·1 v. 30·6 ± 2·7 µmol/kg/min, P < 0·001) (Fig. 2(c))."
+      }
+    },
+    {
+      "id": "cont_insulin_curve",
+      "description": "Plasma insulin (RIA) at t = 15 and 30 min after the 50 g sucrose control drink (CONT), mean +/- SEM, n = 12",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "sucrose_drink"
+      ],
+      "unit": "µU/ml",
+      "points": [
+        {
+          "t_min": 15,
+          "value": 24.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.8,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 32.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.7,
+            "n": 12
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Plasma insulin, NEFA and free glycerol, paragraph 1 (Fig. 3(a))",
+        "quote": "The increase in insulin was less pronounced for L-ARA compared with CONT at t = 15 min (10·6 ± 0·7 v. 24·5 ± 4·8 µU/ml, P < 0·001) and at t = 30 min (14·6 ± 0·9 v. 32·7 ± 4·7 µU/ml, P < 0·001) (Fig. 3(a))."
+      }
+    },
+    {
+      "id": "cont_ffa_curve",
+      "description": "Plasma NEFA at t = 30, 210 and 240 min after the 50 g sucrose control drink (CONT), mean +/- SEM, n = 12",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "sucrose_drink"
+      ],
+      "unit": "µmol/l",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 252.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 33.0,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 210,
+          "value": 403.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 58.0,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 551.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 49.0,
+            "n": 12
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Plasma insulin, NEFA and free glycerol, paragraph 2 (Fig. 3(b))",
+        "quote": "Detailed analysis showed that plasma NEFA was higher for L-ARA compared with CONT at t = 30 min (401 ± 26 v. 252 ± 33 µmol/l, P < 0·05) (Fig. 3(b)), and lower at t = 210 min (228 ± 29 v. 403 ± 58 µmol/l, P < 0·01) and t = 240 min (326 ± 53 v. 551 ± 49 µmol/l, P < 0·001)."
+      }
+    },
+    {
+      "id": "cont_rq_30_50min",
+      "description": "Respiratory exchange ratio (RER) during the 20-min ventilated-hood indirect calorimetry measurement from t = 30 to 50 min (plotted at t = 50 min in Fig. 4(d)) after the 50 g sucrose control drink (CONT), mean +/- SEM, n = 12",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sucrose_drink"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 50
+      },
+      "value": 0.94,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, Carbohydrate oxidation, fat oxidation, energy expenditure and RER (Fig. 4(d))",
+        "quote": "Since RER reflects changes in substrate oxidation, we also observed a lower RER at t = 50 min for L-ARA compared with CONT (0·87 ± 0·01 v. 0·94 ± 0·01, P < 0·001) (Fig. 4(d))."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All outcomes in the L-arabinose arm (50 g sucrose + 7.5 g L-arabinose, L-ARA) and all L-ARA vs CONT comparisons across glucose, RaT, RaE, RdT, EGP, insulin, NEFA, free glycerol, substrate oxidation, energy expenditure, RER and breath 13CO2 (Abstract, Table 2, Results, Figs 1-5)",
+      "missing": {
+        "kind": "input",
+        "name": "l_arabinose_sucrase_inhibitor"
+      }
+    },
+    {
+      "what": "CONT plasma glucose AUC 0-1 h, 1-4 h and 0-4 h (Table 2 and Results text; also minor 420 vs 421 rounding difference between text and Table 2), insulin AUC 0-1 h and 0-4 h (Results), and NEFA AUC 0-1 h and 1-4 h (Results): printed with hour-based units (mmol/l/h, mmol/l/3 h, mmol/l/4 h, uU/ml/h, uU/ml/4 h) that contradict the numeric magnitudes (which match concentration x min); no minute unit is printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "CONT cumulative exogenous glucose appearance (Total RaE), total glucose disappearance (Total RdT) and endogenous glucose production (Total EGP) over 0-1 h, 1-4 h and 0-4 h (Table 2 and Abstract/Results): printed only in total grams (g), not per kg of body mass",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Total glucose appearance rate (RaT) at t = 15, 30 and 150 min (Results text, umol/kg/min), cumulative Total RaT 0-1 h, 1-4 h and 0-4 h in g (Table 2), and RaT time course (Fig. 2(a))",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_appearance"
+      }
+    },
+    {
+      "what": "Remaining time points of CONT plasma glucose (Fig. 1), RaE, RdT and EGP (Fig. 2(b)-(d)), plasma insulin and NEFA (Fig. 3(a)-(b)), and energy expenditure and RER (Fig. 4(c)-(d)) not printed in the text",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Screening 2-h OGTT plasma glucose (Table 1): the oral glucose dose of the screening OGTT is not stated in Methods",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Plasma free glycerol time course (Fig. 3(c)) and 0-1 h and 1-4 h AUCs (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "glycerol"
+      }
+    },
+    {
+      "what": "Carbohydrate oxidation rate at t = 50 min (Results) and 4-h time course (Fig. 4(a))",
+      "missing": {
+        "kind": "marker",
+        "name": "carbohydrate_oxidation_rate"
+      }
+    },
+    {
+      "what": "Fat oxidation rate at t = 50 min (Results) and 4-h time course (Fig. 4(b))",
+      "missing": {
+        "kind": "marker",
+        "name": "fat_oxidation_rate"
+      }
+    },
+    {
+      "what": "Breath 13CO2 enrichment at t = 90, 120, 150 and 180 min (Results) and 4-h time course (Fig. 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "breath_13co2"
+      }
+    },
+    {
+      "what": "Body mass, fat percentage, lean mass and appendicular lean mass on the screening visit (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    }
+  ]
+}

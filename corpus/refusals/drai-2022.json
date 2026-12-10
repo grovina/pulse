@@ -1,0 +1,47 @@
+{
+  "paper": "drai-2022",
+  "citation": {
+    "authors": "Drai RV, Karonova TL, Mayorov AY et al.",
+    "title": "Clinical Pharmacology of Insulin Aspart Biosimilar GP40071: Pharmacokinetic/Pharmacodynamic Comparability in Hyperinsulinemic Euglycemic Clamp Procedure",
+    "journal": "Clinical Pharmacology in Drug Development",
+    "year": 2022,
+    "doi": "10.1002/cpdd.1084",
+    "pmid": "35230749",
+    "pmcid": "PMC9541865"
+  },
+  "reported": [
+    {
+      "what": "Glucose infusion rate pharmacodynamic endpoints (GIRmax, AUCGIR0-t, tGIRmax, tGIRlag) and 8-h GIR curves (Figure 3) during an 8-hour hyperinsulinemic euglycemic clamp following a single subcutaneous abdominal injection of 0.3 IU/kg rapid-acting insulin aspart (GP-Asp or Novo-Asp) in 26 healthy Caucasian men. Pulse has no subcutaneous exogenous insulin analogue bolus input, and plasma insulin is not held at a steady-state plateau.",
+      "location": {
+        "where": "Table 3, row 'GIRmax, mg/kg/min' (and Methods, Treatments)",
+        "quote": "PD | GIRmax, mg/kg/min | 11.21 (3.43) | 10.65 (3.3) | 1.05 (94.35%–117.53%)"
+      }
+    },
+    {
+      "what": "Exogenous insulin aspart pharmacokinetic endpoints (AUCins.0-t, Cins.max, AUCins.0-inf, tmax, t1/2; Table 3, with misprinted concentration units 'μLU/mL' and 'μLU/ml/mL') and 8-h insulin aspart and C-peptide curves (Figures 1-2, figure-only). Endogenous human insulin was subtracted by double ELISA and is not reported; C-peptide is not a model marker.",
+      "location": {
+        "where": "Methods, Treatments",
+        "quote": "Both drugs were administered subcutaneously into the abdomen using a BD Micro‐Fine 0.5‐mL insulin syringe with an 8‐mm needle. In this study, the dose of insulin aspart was 0.3 IU/kg for each formulation."
+      }
+    },
+    {
+      "what": "Clamped blood glucose during the 8-hour subcutaneous insulin aspart HEC (mean 90.27 mg/100 mL across both treatments with within-clamp CV 6.25% and 6.30%, and figure-only curves in Figure 4). Pre-dose fasting plasma glucose (-60 and -30 min) is not printed in text or tables.",
+      "location": {
+        "where": "Results, HEC Quality",
+        "quote": "The mean plasma glucose level for both GP‐Asp and Novo‐Asp during HEC was 90.27 mg/100 mL and coefficient of variation (CV%) of blood glucose measurements were 6.25% for GP‐Asp and 6.30% for Novo‐Asp."
+      }
+    },
+    {
+      "what": "Baseline screening 2-hour plasma glucose after OGTT (86.4 ± 19.6 mg/100 mL) and HbA1c (5.18 ± 0.3%) in Table 2. Neither the oral glucose dose nor the fasting duration of the screening OGTT is printed in the paper, HbA1c is not a model marker, and no fasting glucose or fasting insulin baseline is printed.",
+      "location": {
+        "where": "Table 2, row '2 hours plasma glucose level after OGTT (mg/100 mL)'",
+        "quote": "2 hours plasma glucose level after OGTT (mg/100 mL) | 86.4 ± 19.6"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "subcutaneous_insulin_aspart"
+  },
+  "detail": "The entire clamp protocol is driven by a single subcutaneous injection of 0.3 IU/kg rapid-acting insulin aspart (GP40071 or NovoRapid) producing a non-stationary exogenous insulin curve that Pulse's steady-state IV insulin_clamp cannot express; no pre-dose fasting glucose or insulin values are printed, and the screening Table 2 2-hour OGTT glucose omits the oral glucose dose."
+}

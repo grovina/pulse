@@ -1,0 +1,350 @@
+{
+  "paper": "akerstrom-2022",
+  "citation": {
+    "authors": "Åkerström T, Stolpe MN, Widmer R et al.",
+    "title": "Endurance Training Improves GLP-1 Sensitivity and Glucose Tolerance in Overweight Women",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2022,
+    "doi": "10.1210/jendso/bvac111",
+    "pmid": "35935071",
+    "pmcid": "PMC9351379"
+  },
+  "population": {
+    "n": 24,
+    "sex": "female",
+    "age_years": {
+      "mean": 46.0,
+      "sd": 9.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 32.4,
+      "sd": 4.4,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 24.7,
+      "sd": 3.9,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty-four overweight/obese untrained women (26 enrolled, 2 dropped out and excluded from analysis; 9 postmenopausal) recruited at age 30 to 65 y with BMI > 25 kg/m2 and low VO2max for age, with varying degree of glucose tolerance; diabetes, impaired fasting glucose, blood pressure > 140/90 mmHg, smoking, and systemic disease were excluded, but normal glucose tolerance was not required by OGTT (mean 2-h glucose 7.3 mmol/L). Status is unselected because the cohort is obese (mean BMI 32.4 kg/m2) and was not screened for normal glucose tolerance. Baseline mean (SEM) from Table 1 (OGTT, n = 24): age 46 (2) y, weight 89.3 (2.4) kg, BMI 32.4 (0.9) kg/m2 (Table 2 Before training prints 32.4 (0.8)), VO2max 24.7 (0.8) mL/kg/min (measured during an incremental exercise test on a cycle ergometer with indirect calorimetry; Abstract: 'maximal oxygen consumption 24.7 ± 0.8 mL/kg/min'). SDs for age, BMI, and VO2max were computed as SE x sqrt(24). Six of these 24 women also completed a separate hyperglycemic clamp substudy (Table 1 Clamp column, not entered separately)."
+  },
+  "protocols": [
+    {
+      "name": "fasting_baseline",
+      "description": "Pre-training baseline morning (study day 1) starting at 08:00 after an overnight fast, with 24 h abstinence from coffee, tea, soft drinks, and alcohol and 72 h abstinence from rigorous physical exercise (Methods, Study days 1 and 3: 'The study day started at 8 am after an overnight fast'). Start hour 8.0 is stated; overnight fast length is not printed in hours, so prefast_hours 10 is assumed; no sampling window duration is printed for the single fasting blood draw, supine resting blood pressure (measured twice with 10 min rest preceding each), or baseline DXA fat mass (scanned after the OGTT on the same day, entered on this fasted morning per guide), so a 30 min fasted run-in is assumed.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ogtt_baseline",
+      "description": "Pre-training 3-hour 75 g oral glucose tolerance test on study day 1 after an overnight fast (Methods, Study days 1 and 3: 'The study day started at 8 am after an overnight fast... Blood pressure was measured twice in the supine position, with 10 minutes of rest preceding each measurement... Participants were then subjected to a 3-hour 75-g oral glucose tolerance test (OGTT)... blood was drawn before glucose ingestion at time point 0 minutes and after glucose ingestion at time points 10, 20, 30, 60, 90, 120, and 180 minutes'). Glucose load entered as carbs_g 75.0, fat_g 0.0, protein_g 0.0 at t_min 0. Duration 181 min is stated; exact clock hour of glucose ingestion is assumed as 8.0 (study day started at 08:00, preceded by anthropometry and two resting BP measurements) and overnight fast length is assumed as 10 h.",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Pre-training fasting plasma glucose on study day 1, mean (SEM), n = 24",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose, mmol/L', column 'OGTT, n = 24'",
+        "quote": "Fasting glucose, mmol/L | 5.3 (0.1)"
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Pre-training fasting plasma insulin on study day 1, mean (SEM), n = 24 (MSD kit). Results (OGTT) separately prints 54.3 ± 6.6 pmol/L (mean ± SEM) for time point 0 minutes before training in the 0 vs 180 min comparison.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 52.1,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.5,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin, pmol/L', column 'OGTT, n = 24'",
+        "quote": "Fasting insulin, pmol/L | 52.1 (6.5)"
+      }
+    },
+    {
+      "id": "baseline_sbp",
+      "description": "Pre-training resting supine systolic blood pressure on study day 1, mean (SEM), n = 24",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 129.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, row 'Blood pressure, mmHg', column 'Before training'",
+        "quote": "Blood pressure, mmHg | 129 (4)/86 (3)"
+      }
+    },
+    {
+      "id": "baseline_dbp",
+      "description": "Pre-training resting supine diastolic blood pressure on study day 1, mean (SEM), n = 24",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 86.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, row 'Blood pressure, mmHg', column 'Before training'",
+        "quote": "Blood pressure, mmHg | 129 (4)/86 (3)"
+      }
+    },
+    {
+      "id": "baseline_fat_mass",
+      "description": "Pre-training whole-body fat mass by DXA on study day 1, mean (SEM), n = 24",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 40.1,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.6,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, row 'Fat mass, kg', column 'Before training'",
+        "quote": "Fat mass, kg | 40.1 (1.6)"
+      }
+    },
+    {
+      "id": "baseline_leptin",
+      "description": "Pre-training fasting plasma leptin on study day 1, mean (SEM), n = 24 (MSD kit)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 56.8,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.8,
+        "n": 24
+      },
+      "unusual_value_ok": "Table 2 prints baseline plasma leptin 56.8 (SEM 3.8) ng/mL (and 56.7 (3.7) ng/mL after training) by MSD assay in obese women (mean BMI 32.4 kg/m2, fat mass 40.1 kg); above the marker's usual upper bound of 50 ng/mL due to high adiposity and entered as printed",
+      "location": {
+        "where": "Table 2, row 'Leptin, ng/mL', column 'Before training'",
+        "quote": "Leptin, ng/mL | 56.8 (3.8)"
+      }
+    },
+    {
+      "id": "ogtt_glucose_120min",
+      "description": "Pre-training 2-hour plasma glucose during the 75 g OGTT, mean (SEM), n = 24",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 7.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, row '2-h glucose, mmol/L', column 'OGTT, n = 24'",
+        "quote": "2-h glucose, mmol/L | 7.3 (0.3)"
+      }
+    },
+    {
+      "id": "ogtt_insulin_180min",
+      "description": "Pre-training 180-minute plasma insulin at the end of the 75 g OGTT, arithmetic mean ± SEM, n = 24",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 181
+      },
+      "value": 190.8,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 42.6,
+        "n": 24
+      },
+      "location": {
+        "where": "Results, OGTT, paragraph 3",
+        "quote": "time point 0 minutes: 54.3 ± 6.6 pmol/L vs time point 180 minutes: 190.8 ± 42.6 pmol/L (mean ± SEM)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Post-training measurements and before-vs-after training differences across 10 weeks of endurance training (Table 2 After training column; OGTT glucose changes at 120 and 180 min; post-training OGTT insulin at 0 and 180 min; post-training clamp outcomes)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Exogenous synthetic GLP-1 (7-36 amide) infusion (0.4 pmol/kg/min, 60-120 min) during the hyperglycemic clamp (Fig. 1 and Results, Hyperglycemic Glucose Clamp)",
+      "missing": {
+        "kind": "input",
+        "name": "glp1_infusion"
+      }
+    },
+    {
+      "what": "Pre-training hyperglycemic clamp time courses over 0-60 min (GIR, insulin, glucagon, glucose, GLP-1; Fig. 1A-C, E, F) and pre-training OGTT time courses over 0-180 min (total GLP-1, glucose, insulin, glucagon; Fig. 2A, C, D, F), plotted only in figures (with Fig. 1A-B and Fig. 2A-F as geometric mean ± geometric SE)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Intact (biologically active) GIP during the OGTT (Fig. 2B; also figure-only)",
+      "missing": {
+        "kind": "marker",
+        "name": "active_gip"
+      }
+    },
+    {
+      "what": "Plasma C-peptide during the hyperglycemic clamp (Fig. 1D and Results) and OGTT (Fig. 2E)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Derived OGTT indices: hepatic insulin clearance (c-peptide:insulin ratio), Matsuda index, insulinogenic index, and disposition index (Fig. 2G-J)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "Baseline visceral fat volume by MRI (Table 2, n = 18)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    },
+    {
+      "what": "Baseline total cholesterol, HDL-cholesterol, and LDL-cholesterol (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Baseline triglycerides (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "triacylglycerol"
+      }
+    },
+    {
+      "what": "Baseline plasma adiponectin (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Baseline plasma IL-6 (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "interleukin_6"
+      }
+    },
+    {
+      "what": "Baseline plasma TNF-alpha (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "tumor_necrosis_factor_alpha"
+      }
+    }
+  ]
+}
