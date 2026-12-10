@@ -1,0 +1,563 @@
+{
+  "paper": "tric-2023",
+  "citation": {
+    "authors": "Tricò D, Masoni MC, Baldi S, et al.",
+    "title": "Early time-restricted carbohydrate consumption vs conventional dieting in type 2 diabetes: a randomised controlled trial",
+    "journal": "Diabetologia",
+    "year": 2023,
+    "doi": "10.1007/s00125-023-06045-9",
+    "pmid": "37971503",
+    "pmcid": "PMC10789836"
+  },
+  "population": {
+    "n": 11,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 67.2,
+      "sd": 7.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.6,
+      "sd": 4.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Mediterranean-diet control arm (n=11, 6 women) at week 0: type 2 diabetes with overweight or obesity, HbA1c 44-64 mmol/mol at entry, on metformin and/or DPP-4 inhibitors. Age is the mean (SD) of all 23 completers, not of this arm. BMI was read from Figure 1b for this arm at week 0 (mean about 30.6, SEM about 1.4); SD computed as SEM x sqrt(11).",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "clinical diagnosis of type 2 diabetes",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "they had a clinical diagnosis of type 2 diabetes"
+        }
+      },
+      {
+        "name": "metformin",
+        "what": "chronic treatment with metformin and/or dipeptidyl peptidase-4 inhibitors (8 of 11 in this arm on metformin)",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "under chronic pharmacological treatment with metformin and/or dipeptidyl peptidase-4 inhibitors only"
+        }
+      },
+      {
+        "name": "dpp4_inhibitor",
+        "what": "2 of 11 in this arm on DPP-4 inhibitors",
+        "location": {
+          "where": "Table 1, row 'DPP-4 inhibitors'",
+          "quote": "DPP-4 inhibitors | 0 (0) | 2 (18.2)"
+        }
+      },
+      {
+        "name": "ancestry_non_hispanic_white",
+        "what": "100% non-Hispanic white ethnicity",
+        "location": {
+          "where": "Results, Study population",
+          "quote": "100% non-Hispanic white ethnicity"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "mmtt_week0",
+      "description": "Baseline mixed meal tolerance test after a 12 h overnight fast: 125 ml Nutridrink Compact (37 g carbohydrate including 19 g sugar, 12 g fat, 12 g protein), sampled to 180 min",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 37.0,
+          "fat_g": 12.0,
+          "protein_g": 12.0,
+          "sugars_g": 19.0,
+          "form": "liquid",
+          "food": "Nutridrink Compact, neutral taste, 125 ml"
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "mmtt_glucose_curve",
+      "description": "Plasma glucose during the week-0 mixed meal test, Med arm (read from plot, approximate)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "mmtt_week0"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 7.75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 8.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.45,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 9.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 10.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.55,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 10.95,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.65,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 10.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.7,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 9.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.7,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 8.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.6,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3a, blue dashed line (Med, week 0), read from the plot; minute 0 from Figure 2b, Med week 0",
+        "quote": "Data are mean ± SEM. Dashed lines in panels (a–d) and (m–p) indicate baseline values at week 0."
+      }
+    },
+    {
+      "id": "mmtt_insulin_curve",
+      "description": "Plasma insulin during the week-0 mixed meal test, Med arm (read from plot, approximate)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "mmtt_week0"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 112,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 22,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 370,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 120,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 390,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 115,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 395,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 125,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 355,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 75,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 250,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 45,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 175,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 35,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3b, blue dashed line (Med, week 0), read from the plot; minute 0 from Figure 2c, Med week 0",
+        "quote": "Data are mean ± SEM. Dashed lines in panels (a–d) and (m–p) indicate baseline values at week 0."
+      }
+    },
+    {
+      "id": "mmtt_gip_curve",
+      "description": "Plasma GIP during the week-0 mixed meal test, Med arm (read from plot, approximate; the paper does not say whether the ELISA reads total or active GIP)",
+      "marker": "gip",
+      "statistic": "curve",
+      "protocols": [
+        "mmtt_week0"
+      ],
+      "unit": "pg/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 90,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 20,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 480,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 65,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 445,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 60,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 425,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 65,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 330,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 50,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 250,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 40,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3o, Med series (blue), week 0, read from the plot; series overlap, so reading is approximate",
+        "quote": "Data are mean ± SEM. Dashed lines in panels (a–d) and (m–p) indicate baseline values at week 0."
+      }
+    },
+    {
+      "id": "mmtt_glucagon_curve",
+      "description": "Plasma glucagon during the week-0 mixed meal test, Med arm (read from plot, approximate)",
+      "marker": "glucagon",
+      "statistic": "curve",
+      "protocols": [
+        "mmtt_week0"
+      ],
+      "unit": "ng/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 40,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 63,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 9,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 59,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 9,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 53,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 40,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 33,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 31,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3p, blue dashed line (Med, week 0), read from the plot; series overlap in places, so reading is approximate",
+        "quote": "Data are mean ± SEM. Dashed lines in panels (a–d) and (m–p) indicate baseline values at week 0."
+      }
+    },
+    {
+      "id": "mmtt_nefa_curve",
+      "description": "Plasma NEFA during the week-0 mixed meal test, Med arm (read from plot, approximate)",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "mmtt_week0"
+      ],
+      "unit": "umol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 690,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 75,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 480,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 50,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 320,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 45,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 230,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 35,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 200,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 35,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 185,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 35,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 275,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 60,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3m, Med series (blue), week 0, read from the plot; the four series overlap closely, so reading is approximate",
+        "quote": "Data are mean ± SEM. Dashed lines in panels (a–d) and (m–p) indicate baseline values at week 0."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "eTRC arm week-0 mixed meal curves (Figure 3, red dashed): same protocol, groups differ only by randomisation and no pooled curve is printed",
+      "missing": {
+        "kind": "population",
+        "name": "arms_not_distinguishable"
+      }
+    },
+    {
+      "what": "Week-12 mixed meal curves and fasting glucose and insulin after both 12-week diets (Figures 2b-c, 3, solid lines)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_dietary_intervention"
+      }
+    },
+    {
+      "what": "Body weight, BMI, fat mass %, fatty liver index, waist and visceral fat over 12 weeks (Figure 1)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_dietary_intervention"
+      }
+    },
+    {
+      "what": "GLP-1 during the mixed meal test (Figure 3n): absolute levels are assay dependent, and the Med dashed series cannot be reliably separated from the others to form a ratio to baseline",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Glucose, NEFA, GIP, glucagon and insulin points at 45 min, and GIP at 15 and 30 min and insulin, NEFA and glucagon at 15 min: sampled but not entered, as they are not reliably separable in Figure 3",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "C-peptide during the mixed meal test (Figure 3c)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_peptide"
+      }
+    },
+    {
+      "what": "Insulin secretion rate, beta-cell glucose sensitivity, ISR@5.5, rate sensitivity, potentiation ratio and insulin clearance (Figure 3d-j)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_secretion_rate"
+      }
+    },
+    {
+      "what": "HbA1c at weeks 0 and 12 (Table 1, Figure 2a)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Resting blood pressure, heart rate, fasting glucose and insulin as median [Q1, Q3] (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Free-living flash glucose monitoring profiles, mean glucose, CV and time in range (Figure 2d-k): interstitial glucose",
+      "missing": {
+        "kind": "marker",
+        "name": "interstitial_glucose"
+      }
+    },
+    {
+      "what": "Triglycerides and cholesterol (Table 1, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "triglycerides"
+      }
+    }
+  ]
+}

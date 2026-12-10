@@ -1,0 +1,47 @@
+{
+  "paper": "intveen-2025",
+  "citation": {
+    "authors": "Int-Veen I, De Smet S, Pulopulos MM, et al.",
+    "title": "Cognitive appraisal modulates Theta Burst Stimulation effects on stress-reactive rumination and affect",
+    "journal": "Cognitive, Affective & Behavioral Neuroscience",
+    "year": 2025,
+    "doi": "10.3758/s13415-025-01314-z",
+    "pmid": "40551053",
+    "pmcid": "PMC12464076"
+  },
+  "reported": [
+    {
+      "what": "Heart rate (5 min epochs, averaged by phase) before, during and after the Trier Social Stress Test in healthy adults given iTBS, cTBS or sham TBS: only the model test statistic and direction of change are printed, with no level or spread for any arm or phase, including baseline",
+      "location": {
+        "where": "Results, Heart rate",
+        "quote": "1141.333, p < 0.001, φ = 3.08, indicating a significant increase due to the TSST and decrease again post-stress."
+      }
+    },
+    {
+      "what": "Heart rate variability (RMSSD) over the same phases: only the main effect of time and its direction are printed, with no values in ms",
+      "location": {
+        "where": "Results, Heart rate variability",
+        "quote": "398.388, p < 0.001, φ = 1.87, indicating a significant decrease due to the TSST and increase again post-stress."
+      }
+    },
+    {
+      "what": "Salivary cortisol (nmol/L) at six time points: only the time by stimulation interaction and the lack of an appraisal effect are reported, with no concentrations in the text, tables or main figures",
+      "location": {
+        "where": "Results, Salivary cortisol",
+        "quote": "18.999, p < 0.05, φ = 0.4, but no effect of PASA secondary appraisal."
+      }
+    },
+    {
+      "what": "Subjective stress, state rumination, and positive and negative affect over the session by stimulation arm and secondary appraisal (Figures 2-8): questionnaire ratings, which are not markers the model carries",
+      "location": {
+        "where": "Results, State rumination",
+        "quote": "compared with the group of participants with lower PASA secondary appraisal (z = -2.182, p < 0.05, d = -9.25)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The paper's text, tables and main figure captions give no heart rate, RMSSD or salivary cortisol value for any arm or phase, including the pre-stimulation baseline, so nothing can be entered; the Trier Social Stress Test and theta burst stimulation are also inputs the protocol cannot express, the other outcomes are questionnaire scores, and the supplementary file was not part of the packet."
+}

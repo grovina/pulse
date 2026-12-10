@@ -1,0 +1,54 @@
+{
+  "paper": "zhang-2024b",
+  "citation": {
+    "authors": "Zhang Y, Tam CHT, Lau ESH et al.",
+    "title": "The relationship of changes in insulin demand and insulin adequacy over the life course",
+    "journal": "Diabetologia",
+    "year": 2024,
+    "doi": "10.1007/s00125-024-06328-9",
+    "pmid": "39611962",
+    "pmcid": "PMC11832617"
+  },
+  "reported": [
+    {
+      "what": "OGTT plasma insulin time courses in children, adolescents and adults. The main text gives a group ranking and no values; the curves are in ESM Fig. 3, which is not in the packet.",
+      "location": {
+        "where": "Results, Characteristics of participants at baseline",
+        "quote": "Adolescents had the highest insulin levels during the whole OGTT period, compared with the other two age groups (ESM Fig. 3)."
+      }
+    },
+    {
+      "what": "Fasting and OGTT plasma glucose in the three age groups. The main text describes rankings and timing but gives no concentrations; it cites supplementary material (ESM Table 1, ESM Fig. 3) that is not in the packet.",
+      "location": {
+        "where": "Results, Characteristics of participants at baseline",
+        "quote": "Glucose levels were highest in adults and lowest in children at 0 min and 120 min."
+      }
+    },
+    {
+      "what": "RAD index (median and IQR) by age group and OGTT phase. It is a derived index from regression on insulin sensitivity and secretion indices.",
+      "location": {
+        "where": "Table 1, row 'Fasting-phase RAD', columns Children, Adolescents, Adults",
+        "quote": "Fasting-phase RADa | 0.63 (0.06 – 1.10) | −0.25 (−0.96 – 0.33) | 0.05 (−0.47 – 0.57)"
+      }
+    },
+    {
+      "what": "Insulin sensitivity and secretion indices (HOMA2, 1/HISI, Matsuda, Stumvoll) as scatter plots (Figure 1), and derived insulin demand and adequacy as box plots (Figure 2). Neither figure plots glucose or insulin concentrations.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Insulin sensitivity in the fasting phase, early phase and late phase of the OGTT was represented by HOMA2-%S, 1/HISI and the Matsuda index, respectively."
+      }
+    },
+    {
+      "what": "Proportion with abnormal glucose tolerance at baseline by age group, and odds ratios and discrimination statistics for later abnormal glucose tolerance (Table 2). These are prevalence and risk statistics, not physiological levels.",
+      "location": {
+        "where": "Results, Characteristics of participants at baseline",
+        "quote": "the proportion being 22.0%, 15.9% and 3.4% respectively (ESM Table 1)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The main text and tables print no glucose or insulin concentrations and the figures plot derived indices, so nothing can be entered without the supplement (ESM Table 1, ESM Fig. 3). The slug is zhang-2024b because findings/zhang-2024.json holds a different paper (Zhang J et al., beetroot juice, PMC10977014)."
+}
