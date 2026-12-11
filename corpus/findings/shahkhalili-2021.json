@@ -412,6 +412,302 @@
         "where": "Table 3, Glucose iAUC, HM column",
         "quote": "Glucose, mmol/l | iAUC | 0.24 | (0.21) | 0.24 | (0.25) | 0.45 | (0.39) | 0.40 | (0.28)"
       }
+    },
+    {
+      "id": "c_peptide_iauc_intact",
+      "description": "C-peptide iAUC 0-180 min after the drink, INTACT, per_span (area divided by time period, in the marker's unit); baseline mean of -30 and 0 min samples; below-baseline treatment not stated.",
+      "marker": "c_peptide",
+      "statistic": "incremental_area",
+      "protocols": [
+        "intact_formula"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 0.84,
+      "unit": "ng/mL",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.65,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 3, C-peptides iAUC, INTACT column",
+        "quote": "C-peptides, ng/ml | iAUC | 0.84 | (0.65) | 0.83 | (0.62) | 1.34 | (1.03) | 0.90 | (0.54)"
+      }
+    },
+    {
+      "id": "c_peptide_iauc_phw",
+      "description": "C-peptide iAUC 0-180 min after the drink, PHw, per_span; baseline mean of -30 and 0 min samples; below-baseline treatment not stated.",
+      "marker": "c_peptide",
+      "statistic": "incremental_area",
+      "protocols": [
+        "phw_formula"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 0.83,
+      "unit": "ng/mL",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.62,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 3, C-peptides iAUC, PHw column",
+        "quote": "C-peptides, ng/ml | iAUC | 0.84 | (0.65) | 0.83 | (0.62) | 1.34 | (1.03) | 0.90 | (0.54)"
+      }
+    },
+    {
+      "id": "c_peptide_iauc_hpphw",
+      "description": "C-peptide iAUC 0-180 min after the drink, HPPHW, per_span; baseline mean of -30 and 0 min samples; below-baseline treatment not stated.",
+      "marker": "c_peptide",
+      "statistic": "incremental_area",
+      "protocols": [
+        "hpphw_formula"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 1.34,
+      "unit": "ng/mL",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.03,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 3, C-peptides iAUC, HPPHW column",
+        "quote": "C-peptides, ng/ml | iAUC | 0.84 | (0.65) | 0.83 | (0.62) | 1.34 | (1.03) | 0.90 | (0.54)"
+      }
+    },
+    {
+      "id": "c_peptide_iauc_hm",
+      "description": "C-peptide iAUC 0-180 min after the drink, human milk subgroup (n = 8), per_span; baseline mean of -30 and 0 min samples; below-baseline treatment not stated.",
+      "marker": "c_peptide",
+      "statistic": "incremental_area",
+      "protocols": [
+        "human_milk"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 0.9,
+      "unit": "ng/mL",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.54,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, C-peptides iAUC, HM column",
+        "quote": "C-peptides, ng/ml | iAUC | 0.84 | (0.65) | 0.83 | (0.62) | 1.34 | (1.03) | 0.90 | (0.54)"
+      }
+    },
+    {
+      "id": "glucagon_iauc_intact",
+      "description": "Glucagon iAUC 0-180 min after the drink, INTACT, per_span; baseline mean of -30 and 0 min samples; below-baseline treatment not stated.",
+      "marker": "glucagon",
+      "statistic": "incremental_area",
+      "protocols": [
+        "intact_formula"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 5.31,
+      "unit": "pg/mL",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.16,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 3, Glucagon iAUC, INTACT column",
+        "quote": "Glucagon, pg/ml | iAUC | 5.31 | (7.16) | 4.04 | (5.44) | 4.01 | (5.78) | 2.31 | (3.79)"
+      }
+    },
+    {
+      "id": "glucagon_iauc_phw",
+      "description": "Glucagon iAUC 0-180 min after the drink, PHw, per_span; baseline mean of -30 and 0 min samples; below-baseline treatment not stated.",
+      "marker": "glucagon",
+      "statistic": "incremental_area",
+      "protocols": [
+        "phw_formula"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 4.04,
+      "unit": "pg/mL",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.44,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 3, Glucagon iAUC, PHw column",
+        "quote": "Glucagon, pg/ml | iAUC | 5.31 | (7.16) | 4.04 | (5.44) | 4.01 | (5.78) | 2.31 | (3.79)"
+      }
+    },
+    {
+      "id": "glucagon_iauc_hpphw",
+      "description": "Glucagon iAUC 0-180 min after the drink, HPPHW, per_span; baseline mean of -30 and 0 min samples; below-baseline treatment not stated.",
+      "marker": "glucagon",
+      "statistic": "incremental_area",
+      "protocols": [
+        "hpphw_formula"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 4.01,
+      "unit": "pg/mL",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.78,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 3, Glucagon iAUC, HPPHW column",
+        "quote": "Glucagon, pg/ml | iAUC | 5.31 | (7.16) | 4.04 | (5.44) | 4.01 | (5.78) | 2.31 | (3.79)"
+      }
+    },
+    {
+      "id": "glucagon_iauc_hm",
+      "description": "Glucagon iAUC 0-180 min after the drink, human milk subgroup (n = 8), per_span; baseline mean of -30 and 0 min samples; below-baseline treatment not stated.",
+      "marker": "glucagon",
+      "statistic": "incremental_area",
+      "protocols": [
+        "human_milk"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        120,
+        150,
+        180,
+        210
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "below_baseline": "unstated",
+      "value": 2.31,
+      "unit": "pg/mL",
+      "per_span": true,
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.79,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, Glucagon iAUC, HM column",
+        "quote": "Glucagon, pg/ml | iAUC | 5.31 | (7.16) | 4.04 | (5.44) | 4.01 | (5.78) | 2.31 | (3.79)"
+      }
     }
   ],
   "left_out": [
@@ -434,20 +730,6 @@
       "missing": {
         "kind": "marker",
         "name": "active_glp1"
-      }
-    },
-    {
-      "what": "C-peptide iAUC (Table 3); the series `c_peptide` exists now, so this is enterable and waits for a reader",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
-      }
-    },
-    {
-      "what": "Glucagon iAUC (Table 3)",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
       }
     },
     {

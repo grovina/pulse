@@ -732,21 +732,266 @@
         "where": "Table 1, Fasting Insulin (pmol/L), Overweight/obese column",
         "quote": "Fasting Insulin (pmol/L) | 57.77 ± 6.5"
       }
+    },
+    {
+      "id": "ctl_c_peptide_iauc_0_2h",
+      "description": "Incremental area under the serum C-peptide curve 0-2 h over the fasting concentration, Glucose control drink (samples 0, 0.5, 1, 1.5, 2 h; area below baseline subtracted, Statistical analysis)",
+      "marker": "c_peptide",
+      "statistic": "incremental_area",
+      "protocols": [
+        "glucose_drink"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "below_baseline": "subtracted",
+      "value": 2660.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 238.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 3, C-peptide, iAUC 0–2 h, column Glucose",
+        "quote": "C-peptide (pmol×h/L) | iAUC 0–2 h | 2660 ± 238 | 2770 ± 212 | 2720 ± 203"
+      }
+    },
+    {
+      "id": "inu_c_peptide_iauc_0_2h",
+      "description": "Incremental area under the serum C-peptide curve 0-2 h over the fasting concentration, Inulin drink (samples 0, 0.5, 1, 1.5, 2 h; area below baseline subtracted, Statistical analysis)",
+      "marker": "c_peptide",
+      "statistic": "incremental_area",
+      "protocols": [
+        "inulin_drink"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "below_baseline": "subtracted",
+      "value": 2770.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 212.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 3, C-peptide, iAUC 0–2 h, column Inulin",
+        "quote": "C-peptide (pmol×h/L) | iAUC 0–2 h | 2660 ± 238 | 2770 ± 212 | 2720 ± 203"
+      }
+    },
+    {
+      "id": "rs_c_peptide_iauc_0_2h",
+      "description": "Incremental area under the serum C-peptide curve 0-2 h over the fasting concentration, Resistant starch drink (samples 0, 0.5, 1, 1.5, 2 h; area below baseline subtracted, Statistical analysis)",
+      "marker": "c_peptide",
+      "statistic": "incremental_area",
+      "protocols": [
+        "rs_drink"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "below_baseline": "subtracted",
+      "value": 2720.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 203.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 3, C-peptide, iAUC 0–2 h, column Resistant Starch",
+        "quote": "C-peptide (pmol×h/L) | iAUC 0–2 h | 2660 ± 238 | 2770 ± 212 | 2720 ± 203"
+      }
+    },
+    {
+      "id": "ctl_c_peptide_iauc_2_4h",
+      "description": "Incremental area under the serum C-peptide curve 2-4 h over the fasting concentration (sample at minute 0), Glucose control drink (samples 2, 3, 4 h; area below baseline subtracted, Statistical analysis)",
+      "marker": "c_peptide",
+      "statistic": "incremental_area",
+      "protocols": [
+        "glucose_drink"
+      ],
+      "times": [
+        120,
+        180,
+        240
+      ],
+      "below_baseline": "subtracted",
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 857.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 151.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 3, C-peptide, iAUC 2–4 h, column Glucose",
+        "quote": "iAUC 2–4 h | 857 ± 151 | 1055 ± 179 | 1290 ± 241b"
+      }
+    },
+    {
+      "id": "inu_c_peptide_iauc_2_4h",
+      "description": "Incremental area under the serum C-peptide curve 2-4 h over the fasting concentration (sample at minute 0), Inulin drink (samples 2, 3, 4 h; area below baseline subtracted, Statistical analysis)",
+      "marker": "c_peptide",
+      "statistic": "incremental_area",
+      "protocols": [
+        "inulin_drink"
+      ],
+      "times": [
+        120,
+        180,
+        240
+      ],
+      "below_baseline": "subtracted",
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1055.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 179.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 3, C-peptide, iAUC 2–4 h, column Inulin",
+        "quote": "iAUC 2–4 h | 857 ± 151 | 1055 ± 179 | 1290 ± 241b"
+      }
+    },
+    {
+      "id": "rs_c_peptide_iauc_2_4h",
+      "description": "Incremental area under the serum C-peptide curve 2-4 h over the fasting concentration (sample at minute 0), Resistant starch drink (samples 2, 3, 4 h; area below baseline subtracted, Statistical analysis)",
+      "marker": "c_peptide",
+      "statistic": "incremental_area",
+      "protocols": [
+        "rs_drink"
+      ],
+      "times": [
+        120,
+        180,
+        240
+      ],
+      "below_baseline": "subtracted",
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1290.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 241.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 3, C-peptide, iAUC 2–4 h, column Resistant Starch",
+        "quote": "iAUC 2–4 h | 857 ± 151 | 1055 ± 179 | 1290 ± 241b"
+      }
+    },
+    {
+      "id": "all_fasting_tg",
+      "description": "Fasting serum triglycerides, whole group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_all"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.94,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, Triglycerides (mmol/L), Whole group column",
+        "quote": "Triglycerides (mmol/L) | 0.94 ± 0.10 | 0.68 ± 0.08 | 1.18 ± 0.15"
+      }
+    },
+    {
+      "id": "lean_fasting_tg",
+      "description": "Fasting serum triglycerides, lean group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_lean"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.68,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, Triglycerides (mmol/L), Lean column",
+        "quote": "Triglycerides (mmol/L) | 0.94 ± 0.10 | 0.68 ± 0.08 | 1.18 ± 0.15"
+      }
+    },
+    {
+      "id": "overweight_fasting_tg",
+      "description": "Fasting serum triglycerides, overweight/obese group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_overweight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.18,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.15,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Triglycerides (mmol/L), Overweight/obese column",
+        "quote": "Triglycerides (mmol/L) | 0.94 ± 0.10 | 0.68 ± 0.08 | 1.18 ± 0.15"
+      }
     }
   ],
   "left_out": [
     {
-      "what": "glucose, insulin and FFA tAUC 4-6 h after the standard lunch (Table 3): the lunch (cheese and tomato sandwich, apple juice 200 mL, water, two chocolate cookies) is given without grams in the paper, only in the supplementary information",
+      "what": "glucose, insulin, C-peptide and FFA tAUC 4-6 h after the standard lunch (Table 3): the lunch (cheese and tomato sandwich, apple juice 200 mL, water, two chocolate cookies) is given without grams in the paper, only in the supplementary information",
       "missing": {
         "kind": "source",
         "name": "input_not_printed"
-      }
-    },
-    {
-      "what": "C-peptide iAUC 0-2 h, iAUC 2-4 h, tAUC 4-6 h per drink (Table 3) and by BMI group (Table 4); the series `c_peptide` exists now, so this is enterable and waits for a reader",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
       }
     },
     {
@@ -796,13 +1041,6 @@
       "missing": {
         "kind": "source",
         "name": "figure_only"
-      }
-    },
-    {
-      "what": "fasting triglycerides (Table 1); the series `triglycerides` exists now, so this is enterable and waits for a reader",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
       }
     },
     {

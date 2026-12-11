@@ -1,0 +1,114 @@
+{
+  "paper": "yamanaka-2018",
+  "citation": {
+    "authors": "Yamanaka Y, Motoshima H, Uchida K",
+    "title": "Hypothalamic-pituitary-adrenal axis differentially responses to morning and evening psychological stress in healthy subjects",
+    "journal": "Neuropsychopharmacology Reports",
+    "year": 2018,
+    "doi": "10.1002/npr2.12042",
+    "pmid": "30480877",
+    "pmcid": "PMC7292277"
+  },
+  "population": {
+    "n": 27,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 20.5,
+      "sd": 1.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.2,
+      "sd": 2.4,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty-seven healthy young Japanese university volunteers (20 males, 7 females), non-obese, no history of psychiatric, endocrine, or sleep disorders, no night shift work (Methods 2.1, Subjects: age 20.5 ± 1.9 y, BMI 21.2 ± 2.4 kg/m2, mean ± SD)."
+  },
+  "protocols": [
+    {
+      "name": "diurnal_waking_day",
+      "description": "Baseline diurnal salivary cortisol sampling day at the end of a 2-week regular sleep-wake period (Methods 2.2): saliva collected every 2 hours from waking (ZT0) to ZT14 with caffeine and exercise prohibited throughout the day. Morning TSST at ZT2 began between 08:00 and 10:00 and evening TSST at ZT10 between 17:30 and 20:00, placing mean wake-up (ZT0) around 07:00 (start_hour 7.0 assumed). Free-living meals during the day are not printed, so init norm_center with no meals is used (only salivary cortisol is entered).",
+      "duration_min": 841,
+      "start_hour": 7.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "diurnal_salivary_cortisol_curve",
+      "description": "Diurnal rhythm of salivary free cortisol across the waking day in 27 healthy young adults at ZT0 (waking), ZT2, ZT10, and ZT14 (mean ± SEM, Results 3.2)",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "diurnal_waking_day"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 10.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.8,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 7.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.7,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 600,
+          "value": 3.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 840,
+          "value": 1.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 27
+          }
+        }
+      ],
+      "location": {
+        "where": "Results 3.2, Diurnal rhythm of salivary cortisol",
+        "quote": "The salivary cortisol level showed a peak value at ZT0 (10.2 ± 0.8 nmol/L, mean ± SEM) and lowest value at ZT14 (1.0 ± 0.2 nmol/L) on average (Figure 2A). There was a significant difference in between ZT2 (7.0 ± 0.7 nmol/L) and ZT10 (3.1 ± 0.4 nmol/L)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Intermediate 2-hourly diurnal salivary cortisol samples at ZT4, ZT6, ZT8, ZT12 (Figure 2A only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Salivary cortisol and heart-rate responses to the morning (ZT2) and evening (ZT10) Trier Social Stress Test (Results 3.3, Figure 3): psychosocial stress is not an input, and the TSST ± spreads are unlabelled",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    }
+  ]
+}

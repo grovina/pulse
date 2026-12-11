@@ -919,16 +919,231 @@
         "where": "Table 3, row 'Glucose, mmol/L × 6 h', column Obese (n = 17) 1500 kcal; footnote: values are means ± SEMs",
         "quote": "Glucose, mmol/L × 6 h | 1.8 ± 1.0a,*"
       }
+    },
+    {
+      "id": "fasting_tg_nw",
+      "description": "Fasting plasma triglycerides, normal-weight men, baseline characteristics (mean and SD)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_nw"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, column 'Normal-weight (n = 19)'; footnote: values are means ± SDs",
+        "quote": "TGs (normal range: <2.3), mmol/L | 1.0 ± 0.5* | 1.5 ± 0.7*"
+      }
+    },
+    {
+      "id": "fasting_tg_ob",
+      "description": "Fasting plasma triglycerides, obese men, baseline characteristics (mean and SD)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_ob"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.7,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, column 'Obese (n = 17)'; footnote: values are means ± SDs",
+        "quote": "TGs (normal range: <2.3), mmol/L | 1.0 ± 0.5* | 1.5 ± 0.7*"
+      }
+    },
+    {
+      "id": "net_iauc_tg_500_nw",
+      "description": "Net incremental AUC of plasma triglycerides over 0-6 h after the 500-kcal high-fat meal, normal-weight men; trapezoid over the samples at 0, 1, 2, 4, 6 h, area below baseline subtracted (Methods); mean and SEM",
+      "marker": "triglycerides",
+      "statistic": "incremental_area",
+      "protocols": [
+        "meal_500_nw"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        240,
+        360
+      ],
+      "below_baseline": "subtracted",
+      "value": 1.9,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 3, row 'TGs, mmol/L × 6 h', column Normal-weight (n = 19) 500 kcal; footnote: values are means ± SEMs",
+        "quote": "TGs, mmol/L × 6 h | 1.9 ± 0.3b,#x2020 | 4.3 ± 0.5a,#x2020 | 4.8 ± 0.5a,#x2020 | 2.4 ± 0.4c,#x2020 | 5.0 ± 0.5b,#x2020 | 6.0 ± 0.5a,#x2020"
+      }
+    },
+    {
+      "id": "net_iauc_tg_1000_nw",
+      "description": "Net incremental AUC of plasma triglycerides over 0-6 h after the 1000-kcal high-fat meal, normal-weight men; trapezoid over the samples at 0, 1, 2, 4, 6 h, area below baseline subtracted (Methods); mean and SEM",
+      "marker": "triglycerides",
+      "statistic": "incremental_area",
+      "protocols": [
+        "meal_1000_nw"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        240,
+        360
+      ],
+      "below_baseline": "subtracted",
+      "value": 4.3,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 3, row 'TGs, mmol/L × 6 h', column Normal-weight (n = 19) 1000 kcal; footnote: values are means ± SEMs",
+        "quote": "TGs, mmol/L × 6 h | 1.9 ± 0.3b,#x2020 | 4.3 ± 0.5a,#x2020 | 4.8 ± 0.5a,#x2020 | 2.4 ± 0.4c,#x2020 | 5.0 ± 0.5b,#x2020 | 6.0 ± 0.5a,#x2020"
+      }
+    },
+    {
+      "id": "net_iauc_tg_1500_nw",
+      "description": "Net incremental AUC of plasma triglycerides over 0-6 h after the 1500-kcal high-fat meal, normal-weight men; trapezoid over the samples at 0, 1, 2, 4, 6 h, area below baseline subtracted (Methods); mean and SEM",
+      "marker": "triglycerides",
+      "statistic": "incremental_area",
+      "protocols": [
+        "meal_1500_nw"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        240,
+        360
+      ],
+      "below_baseline": "subtracted",
+      "value": 4.8,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 3, row 'TGs, mmol/L × 6 h', column Normal-weight (n = 19) 1500 kcal; footnote: values are means ± SEMs",
+        "quote": "TGs, mmol/L × 6 h | 1.9 ± 0.3b,#x2020 | 4.3 ± 0.5a,#x2020 | 4.8 ± 0.5a,#x2020 | 2.4 ± 0.4c,#x2020 | 5.0 ± 0.5b,#x2020 | 6.0 ± 0.5a,#x2020"
+      }
+    },
+    {
+      "id": "net_iauc_tg_500_ob",
+      "description": "Net incremental AUC of plasma triglycerides over 0-6 h after the 500-kcal high-fat meal, obese men; trapezoid over the samples at 0, 1, 2, 4, 6 h, area below baseline subtracted (Methods); mean and SEM",
+      "marker": "triglycerides",
+      "statistic": "incremental_area",
+      "protocols": [
+        "meal_500_ob"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        240,
+        360
+      ],
+      "below_baseline": "subtracted",
+      "value": 2.4,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 3, row 'TGs, mmol/L × 6 h', column Obese (n = 17) 500 kcal; footnote: values are means ± SEMs",
+        "quote": "TGs, mmol/L × 6 h | 1.9 ± 0.3b,#x2020 | 4.3 ± 0.5a,#x2020 | 4.8 ± 0.5a,#x2020 | 2.4 ± 0.4c,#x2020 | 5.0 ± 0.5b,#x2020 | 6.0 ± 0.5a,#x2020"
+      }
+    },
+    {
+      "id": "net_iauc_tg_1000_ob",
+      "description": "Net incremental AUC of plasma triglycerides over 0-6 h after the 1000-kcal high-fat meal, obese men; trapezoid over the samples at 0, 1, 2, 4, 6 h, area below baseline subtracted (Methods); mean and SEM",
+      "marker": "triglycerides",
+      "statistic": "incremental_area",
+      "protocols": [
+        "meal_1000_ob"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        240,
+        360
+      ],
+      "below_baseline": "subtracted",
+      "value": 5.0,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 3, row 'TGs, mmol/L × 6 h', column Obese (n = 17) 1000 kcal; footnote: values are means ± SEMs",
+        "quote": "TGs, mmol/L × 6 h | 1.9 ± 0.3b,#x2020 | 4.3 ± 0.5a,#x2020 | 4.8 ± 0.5a,#x2020 | 2.4 ± 0.4c,#x2020 | 5.0 ± 0.5b,#x2020 | 6.0 ± 0.5a,#x2020"
+      }
+    },
+    {
+      "id": "net_iauc_tg_1500_ob",
+      "description": "Net incremental AUC of plasma triglycerides over 0-6 h after the 1500-kcal high-fat meal, obese men; trapezoid over the samples at 0, 1, 2, 4, 6 h, area below baseline subtracted (Methods); mean and SEM",
+      "marker": "triglycerides",
+      "statistic": "incremental_area",
+      "protocols": [
+        "meal_1500_ob"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        240,
+        360
+      ],
+      "below_baseline": "subtracted",
+      "value": 6.0,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 3, row 'TGs, mmol/L × 6 h', column Obese (n = 17) 1500 kcal; footnote: values are means ± SEMs",
+        "quote": "TGs, mmol/L × 6 h | 1.9 ± 0.3b,#x2020 | 4.3 ± 0.5a,#x2020 | 4.8 ± 0.5a,#x2020 | 2.4 ± 0.4c,#x2020 | 5.0 ± 0.5b,#x2020 | 6.0 ± 0.5a,#x2020"
+      }
     }
   ],
   "left_out": [
-    {
-      "what": "Triglyceride net iAUC at the three doses in both groups (Table 3) and fasting TGs (Table 2); the series `triglycerides` exists now, so this is enterable and waits for a reader",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
-      }
-    },
     {
       "what": "Total cholesterol, HDL cholesterol and total:HDL ratio, fasting (Table 2) and net iAUC (Table 3)",
       "missing": {

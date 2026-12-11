@@ -16,12 +16,12 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 | Parameters | 986 at the default widths |
 | Published numbers | 133 in 40 tables, each learned from its published value |
 | Corrections | 2 |
-| Cohort specs | 2386 authored, 288 of them curves; 2781 training points and 636 held-out points |
+| Cohort specs | 2423 authored, 291 of them curves; 2825 training points and 636 held-out points |
 | Rules | 62 training, 0 held out |
 | Coupling priors | 32 |
-| Papers | 437, of which 84 are sealed |
+| Papers | 440, of which 84 are sealed |
 | Held-out items | 5 |
-| Corpus files | 409 papers as findings, 185 as refusals, 0 queued to be read |
+| Corpus files | 412 papers as findings, 182 as refusals, 0 queued to be read |
 | Queue | 23 (15 integrated, 7 blocked, 1 backlog, 0 ready) in the older Python queue |
 
 ## The model
@@ -29,6 +29,24 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 One network of nine modules over 46 states, stepped by explicit Euler at one
 minute for every state. A person is a 32-number embedding; the median person
 is the zero embedding.
+
+**Batch 2 backfill — postprandial C-peptide/triglycerides & salivary cortisol promotions (2026-12-11):**
+added 37 training findings (`+44` training points, `2781 → 2825`, `636` held-out
+unchanged; `409 → 412` findings, `185 → 182` refusals) across 4 already-vetted
+postprandial papers (`schwander-2014` 500/1000/1500 kcal fat-meal TG net iAUCs
+in NW & obese men; `wong-2025` 8 h sequential-meal TAG AUCs/iAUCs;
+`rahatrozenbloom-2017` 0–2 h & 2–4 h OGTT C-peptide iAUCs + fasting TG;
+`shahkhalili-2021` 0–3 h C-peptide & glucagon iAUCs) plus 3 promoted unsealed
+`salivary_cortisol` refusals (`yamanaka-2018` 4-point diurnal curve;
+`morssinkhof-2025` 2× 3-point baseline diurnal curves; `grillo-2024` 2×
+afternoon resting baselines). Zero-shot checks on `pulse-model.pt` immediately
+exposed two high-value mechanistic defects to fix before Pulse Iter 123:
+(1) postprandial `triglycerides` iAUC goes **negative** on large high-fat meals
+(`-0.098` vs `+0.80 to +1.00 mmol/L` on 1500 kcal / 101 g fat in `schwander-2014`,
+`-0.177` vs `+0.34 to +0.67` in `wong-2025`) because insulin-stimulated LPL
+clearance overwhelms chylomicron entry; and (2) `salivary_cortisol` sits 3×–5×
+too high (`median |z| = 8.27`, missing parotid 11β-HSD2 cortisol→cortisone
+conversion and/or plasma cortisol diurnal phase/level).
 
 **Batch 1 backfill of newly wired observables (2026-12-11):**
 added 34 training findings (`+36` training points, `2745 → 2781`, `636` held-out

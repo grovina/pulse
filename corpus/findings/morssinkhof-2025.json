@@ -1,0 +1,177 @@
+{
+  "paper": "morssinkhof-2025",
+  "citation": {
+    "authors": "Morssinkhof MW, Doyle DM, van der Werf YD, et al.",
+    "title": "Effects of gender-affirming hormones on diurnal cortisol concentrations: A prospective study",
+    "journal": "Neurobiology of Stress",
+    "year": 2025,
+    "doi": "10.1016/j.ynstr.2025.100741",
+    "pmid": "40672797",
+    "pmcid": "PMC12264607"
+  },
+  "population": {
+    "n": 18,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Eighteen transgender adults aged 18-50 y recruited prior to initiating gender-affirming hormone therapy (RESTED study, Amsterdam UMC; no sleep medication): 11 transmasculine (assigned female at birth, age 21.3 ± 2.5 y, Table 2) and 7 transfeminine (assigned male at birth, age 28.0 ± 5.6 y, Table 2). Baseline arms are untreated prior to hormone therapy; BMI is not printed and some participants used antidepressants/stimulants (Table 2), so status is unselected. Each arm overrides age and biological sex at baseline."
+  },
+  "protocols": [
+    {
+      "name": "tm_baseline_diurnal",
+      "description": "Untreated baseline diurnal saliva collection in the transmasculine group (n = 11, assigned female at birth, prior to testosterone). Saliva collected at fixed offsets after awakening: T1 (+0.5 h = 30 min), T2 (+5.5 h = 330 min), and T3 (+10.5 h = 630 min); wake-up clock hour is not printed, so 07:00 is assumed (start_hour 7.0). Free-living meals are not printed, so init norm_center with no meals is used.",
+      "duration_min": 631,
+      "start_hour": 7.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 21.3,
+          "sd": 2.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "tf_baseline_diurnal",
+      "description": "Untreated baseline diurnal saliva collection in the transfeminine group (n = 7, assigned male at birth, prior to estrogen/anti-androgen). Saliva collected at fixed offsets after awakening: T1 (+0.5 h = 30 min), T2 (+5.5 h = 330 min), and T3 (+10.5 h = 630 min); wake-up clock hour is not printed, so 07:00 is assumed (start_hour 7.0). Free-living meals are not printed, so init norm_center with no meals is used.",
+      "duration_min": 631,
+      "start_hour": 7.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 28.0,
+          "sd": 5.6,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "tm_baseline_salivary_cortisol_curve",
+      "description": "Untreated baseline diurnal salivary cortisol in the transmasculine cohort (n = 11) at +0.5 h, +5.5 h, and +10.5 h after awakening (mean, SD, Table 3)",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "tm_baseline_diurnal"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 11.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 6.9,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 330,
+          "value": 2.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.1,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 630,
+          "value": 1.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.2,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, Transmasculine group Baseline column, rows T1 (+0.5 h), T2 (+5.5 h), T3 (+10.5 h)",
+        "quote": "T1: + 0.5 h (nmol/L) | 11.2 (6.9) ; T2:+ 5.5 h (nmol/L) | 2.5 (1.1) ; T3:+ 10.5 h (nmol/L) | 1.5 (1.2)"
+      }
+    },
+    {
+      "id": "tf_baseline_salivary_cortisol_curve",
+      "description": "Untreated baseline diurnal salivary cortisol in the transfeminine cohort (n = 7) at +0.5 h, +5.5 h, and +10.5 h after awakening (mean, SD, Table 3)",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "tf_baseline_diurnal"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 6.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 3.2,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 330,
+          "value": 1.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.7,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 630,
+          "value": 2.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.4,
+            "n": 7
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, Transfeminine group Baseline column, rows T1 (+0.5 h), T2 (+5.5 h), T3 (+10.5 h)",
+        "quote": "T1: + 0.5 h (nmol/L) | 6.3 (3.2) ; T2:+ 5.5 h (nmol/L) | 1.7 (0.7) ; T3:+ 10.5 h (nmol/L) | 2.4 (2.4)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Bedtime salivary cortisol (T4, 0.5 h before bedtime), Daily Average Cortisol, daytime AUCg, and Wake-Bedtime slope at baseline (Table 3): bedtime clock hour / waking duration is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Salivary cortisol concentrations after 3 months of gender-affirming hormone therapy (Table 3, Three months of GAHT columns)",
+      "missing": {
+        "kind": "input",
+        "name": "drug"
+      }
+    },
+    {
+      "what": "Serum testosterone, estradiol, and SHBG (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "sex_hormones"
+      }
+    }
+  ]
+}

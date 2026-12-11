@@ -1,0 +1,146 @@
+{
+  "paper": "grillo-2024",
+  "citation": {
+    "authors": "Grillo AR, Starr LR, Vrshek-Schallhorn S",
+    "title": "Examining hypothalamic-pituitary-adrenal axis genetic variation on cortisol and alpha-amylase reactivity during an explicit negative-evaluative stress induction",
+    "journal": "Stress and Health",
+    "year": 2024,
+    "doi": "10.1002/smi.3484",
+    "pmid": "39365170",
+    "pmcid": "PMC11636444"
+  },
+  "population": {
+    "n": 144,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 19.5,
+      "sd": 1.94,
+      "min": 18.0,
+      "max": 29.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "144 emerging adults (58.1% female; age 19.5 ± 1.94 y, observed range 18-29 y; Methods 2.1) who denied chronic health conditions, hormonal birth control, nicotine, steroidal or psychotropic medication, and passed healthy blood pressure screening. Split into two quasi-randomized arms of n = 72 each (Control age 19.47 ± 1.78 y; Negative-evaluative age 19.40 ± 2.13 y; Table 1). BMI is not printed."
+  },
+  "protocols": [
+    {
+      "name": "control_afternoon_baseline",
+      "description": "Pre-task afternoon baseline salivary cortisol in the control arm (n = 72) after questionnaire acclimation to laboratory conditions (Methods 2.3). Sessions occurred between 13:00 and 16:00 (midpoint 14:30, start_hour 14.5 assumed); pre-session meals are not printed, so init norm_center with no meals is used.",
+      "duration_min": 15,
+      "start_hour": 14.5,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "init"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 19.47,
+          "sd": 1.78,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "stress_arm_afternoon_baseline",
+      "description": "Pre-task afternoon baseline salivary cortisol in the negative-evaluative arm (n = 72) prior to TSST instructions, after laboratory acclimation (Methods 2.3). Sessions occurred between 13:00 and 16:00 (midpoint 14:30, start_hour 14.5 assumed); pre-session meals are not printed, so init norm_center with no meals is used.",
+      "duration_min": 15,
+      "start_hour": 14.5,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "init"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 19.4,
+          "sd": 2.13,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_baseline_salivary_cortisol",
+      "description": "Afternoon resting baseline salivary cortisol before the control task (n = 72, mean and SD, Table 1)",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_afternoon_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 5.4,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.91,
+        "n": 72
+      },
+      "location": {
+        "where": "Table 1, row 'Baseline cortisol (nmol/L)', column Control (n = 72)",
+        "quote": "Baseline cortisol (nmol/L) | 5.40 (2.91) | 5.01 (2.74)"
+      }
+    },
+    {
+      "id": "stress_arm_baseline_salivary_cortisol",
+      "description": "Afternoon resting baseline salivary cortisol before the negative-evaluative TSST (n = 72, mean and SD, Table 1)",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "stress_arm_afternoon_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 5.01,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.74,
+        "n": 72
+      },
+      "location": {
+        "where": "Table 1, row 'Baseline cortisol (nmol/L)', column Negative-evaluative (n = 72)",
+        "quote": "Baseline cortisol (nmol/L) | 5.40 (2.91) | 5.01 (2.74)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol AUCi and post-TSST time course (+20, +45, +65 min) across control and negative-evaluative TSST conditions (Table 1, Figure 1): psychosocial stress is not an input, AUCi has no time unit printed, and Figure 1 error bars are unlabelled",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase baseline, AUCi, and time course (Table 1, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    },
+    {
+      "what": "HPA multilocus genetic profile score regressions and SNP interactions (Tables 4-7)",
+      "missing": {
+        "kind": "operator",
+        "name": "genetic_regression"
+      }
+    }
+  ]
+}
