@@ -407,10 +407,10 @@
       }
     },
     {
-      "what": "Plasma triacylglycerol fasting values (Table 3), iAUC (Figure 1C,D and Abstract) and time course (Figure 1A,B)",
+      "what": "Plasma triacylglycerol fasting values (Table 3), iAUC (Figure 1C,D and Abstract) and time course (Figure 1A,B); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triacylglycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

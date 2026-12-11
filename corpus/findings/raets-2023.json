@@ -216,10 +216,10 @@
       }
     },
     {
-      "what": "Total, HDL and LDL cholesterol and triglycerides at both visits (Tables 1 and 2)",
+      "what": "Total, HDL and LDL cholesterol and triglycerides at both visits (Tables 1 and 2); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triglycerides"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

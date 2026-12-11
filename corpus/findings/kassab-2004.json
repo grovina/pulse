@@ -98,10 +98,10 @@
       }
     },
     {
-      "what": "triglycerides at the four times (Table 2, mmol/L)",
+      "what": "triglycerides at the four times (Table 2, mmol/L); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triacylglycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

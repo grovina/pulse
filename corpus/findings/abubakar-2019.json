@@ -469,10 +469,10 @@
       }
     },
     {
-      "what": "Serum triacylglycerol at baseline (Table 2) and its AUC, IAUC, Cmax and Tmax over 0-240 and 0-120 and 121-240 min (Table 4)",
+      "what": "Serum triacylglycerol at baseline (Table 2) and its AUC, IAUC, Cmax and Tmax over 0-240 and 0-120 and 121-240 min (Table 4); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triacylglycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -169,10 +169,10 @@
       }
     },
     {
-      "what": "Minute ventilation (mL) and tidal volume (mL) per condition (Table 4), and end-tidal O2% and CO2% (Table 5)",
+      "what": "Minute ventilation (mL) and tidal volume (mL) per condition (Table 4), and end-tidal O2% and CO2% (Table 5); the series `minute_ventilation` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "minute_ventilation"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

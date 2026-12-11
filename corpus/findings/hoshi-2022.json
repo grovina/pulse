@@ -213,10 +213,10 @@
       }
     },
     {
-      "what": "tidal volume during inspiration and expiration, rest and stages, both days (Table 2, VTI and VTE)",
+      "what": "tidal volume during inspiration and expiration, rest and stages, both days (Table 2, VTI and VTE); the series `tidal_volume` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "tidal_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

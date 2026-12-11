@@ -756,10 +756,10 @@
       }
     },
     {
-      "what": "triacylglycerol at baseline, fasting and refeeding (Table 1, TAG)",
+      "what": "triacylglycerol at baseline, fasting and refeeding (Table 1, TAG); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triacylglycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

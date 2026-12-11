@@ -166,10 +166,10 @@
       }
     },
     {
-      "what": "Capillary triglyceride, baseline (Table 2) and diurnal comparison (Results)",
+      "what": "Capillary triglyceride, baseline (Table 2) and diurnal comparison (Results); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triglycerides"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

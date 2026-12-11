@@ -338,10 +338,10 @@
       }
     },
     {
-      "what": "Triglycerides at t=0 and as OGTT and MMTT areas (Table 2), and in the improvement subgroups (Table 4)",
+      "what": "Triglycerides at t=0 and as OGTT and MMTT areas (Table 2), and in the improvement subgroups (Table 4); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triglycerides"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

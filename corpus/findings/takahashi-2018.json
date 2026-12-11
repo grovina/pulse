@@ -122,10 +122,10 @@
       }
     },
     {
-      "what": "triglyceride, LDL-C and HDL-C by response-type subgroup (Table 3)",
+      "what": "triglyceride, LDL-C and HDL-C by response-type subgroup (Table 3); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triacylglycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -127,10 +127,10 @@
       }
     },
     {
-      "what": "Minute ventilation at rest and peak (Table 2)",
+      "what": "Minute ventilation at rest and peak (Table 2); the series `minute_ventilation` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "minute_ventilation"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

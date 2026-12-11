@@ -76,6 +76,7 @@ def normalise(unit: str) -> str:
 
 # Molecular weights (g/mol) behind the molar factors.
 _GLUCOSE_MW = 180.16
+_TG_MW = 885.43            # triolein, standard clinical triglyceride molar mass (1 mmol/L = 88.54 mg/dL)
 _MG_DL_PER_MMOL_L = _GLUCOSE_MW / 10.0          # 18.016
 _PMOL_PER_UU_ML = 6.0                           # insulin, SI
 _INSULIN_PMOL_L = 1.0 / _PMOL_PER_UU_ML
@@ -222,6 +223,15 @@ CONVERSIONS: dict[str, dict[str, tuple[float, float]]] = {
         "pg/ml": (_pmol_l_per_ng_l(_C_PEPTIDE_MW), 0.0),
         "ng/l": (_pmol_l_per_ng_l(_C_PEPTIDE_MW), 0.0),
     },
+    "chylomicron_tg": dict(_GRAMS),
+    "triglycerides": {  # triolein (_TG_MW = 885.43 g/mol); 1 mg/dL = 10/885.43 mmol/L
+        "mmol/l": (1.0, 0.0),
+        "mg/dl": (10.0 / _TG_MW, 0.0),
+        "mg/100ml": (10.0 / _TG_MW, 0.0),
+        "g/l": (1000.0 / _TG_MW, 0.0),
+        "umol/l": (0.001, 0.0),
+    },
+    "beta_rrp": dict(_FRACTION),
     # observables
     "glucose_infusion_rate": dict(_GLUCOSE_INFUSION),
     "glucose_disposal": dict(_GLUCOSE_INFUSION),
@@ -241,6 +251,8 @@ CONVERSIONS: dict[str, dict[str, tuple[float, float]]] = {
     "fat_oxidation_rate": dict(_SUBSTRATE_OXIDATION),
     "mean_arterial_pressure": dict(_PRESSURE),
     "pulse_pressure": dict(_PRESSURE),
+    "minute_ventilation": {"l/min": (1.0, 0.0), "ml/min": (0.001, 0.0), "l/s": (60.0, 0.0)},
+    "tidal_volume": {"l": (1.0, 0.0), "ml": (0.001, 0.0)},
     "urinary_glucose": {
         "mg/min": (1.0, 0.0), "mg/h": (1.0 / 60.0, 0.0), "g/h": (1000.0 / 60.0, 0.0),
         "g/day": (1000.0 / 1440.0, 0.0), "g/24h": (1000.0 / 1440.0, 0.0),
@@ -278,6 +290,8 @@ _OBSERVABLE_RANGE: dict[str, tuple[float, float]] = {
     "fat_oxidation_rate": (0.0, 3.0),
     "mean_arterial_pressure": (40.0, 180.0),
     "pulse_pressure": (10.0, 150.0),
+    "minute_ventilation": (2.0, 220.0),
+    "tidal_volume": (0.15, 5.0),
     "urinary_glucose": (0.0, 1000.0),
     "vo2": (50.0, 6000.0),
     "vco2": (50.0, 6000.0),

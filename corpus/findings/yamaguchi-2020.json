@@ -131,10 +131,10 @@
       }
     },
     {
-      "what": "minute ventilation per set (Table 1) and RPE and thermal sensation scores",
+      "what": "minute ventilation per set (Table 1) and RPE and thermal sensation scores; the series `minute_ventilation` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "minute_ventilation"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

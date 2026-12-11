@@ -10,11 +10,11 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 
 | Metric | Now |
 |---|---|
-| Modules | 9 (metabolic 14 states, appetite 5, stress 5, cardiovascular 5, hepatobiliary 4, gastric 3, respiratory 2, circadian 2, thermoreg 1) |
-| States | 41 |
-| Observables | 18 |
-| Parameters | 964 at the default widths |
-| Published numbers | 111 in 34 tables, each learned from its published value |
+| Modules | 9 (metabolic 17 states, appetite 5, stress 5, cardiovascular 5, hepatobiliary 4, gastric 3, respiratory 2, circadian 2, thermoreg 1) |
+| States | 44 |
+| Observables | 20 |
+| Parameters | 975 at the default widths |
+| Published numbers | 122 in 36 tables, each learned from its published value |
 | Corrections | 2 |
 | Cohort specs | 2352 authored, 286 of them curves; 2745 training points and 636 held-out points |
 | Rules | 62 training, 0 held out |
@@ -26,9 +26,28 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 
 ## The model
 
-One network of nine modules over 41 states, stepped by explicit Euler at one
+One network of nine modules over 44 states, stepped by explicit Euler at one
 minute for every state. A person is a 32-number embedding; the median person
 is the zero embedding.
+
+**First-phase β-cell RRP, postprandial triglycerides, and respiratory ventilation (2026-12-11):**
+added three metabolic states (`chylomicron_tg`, `triglycerides`, `beta_rrp`;
+`STATE_DIM` 41 → 44) and two respiratory observables (`minute_ventilation`,
+`tidal_volume`; `OBSERVABLE_DIM` 18 → 20), adding 11 learnable published
+constants (`TRIGLYCERIDES`, `BETA_RRP`, plus `paco2_mmhg`/`dead_space_l` in
+`RESPIRATORY_LAWS`; `975` parameters total, `122` published numbers in `36` tables).
+- `beta_rrp` (readily releasable insulin granule pool, normalized to `1.0` at
+  fasting) closes the 8 mM hyperglycaemic clamp seam gap with `soma`: a glucose
+  step now elicits a genuine 2–4 min first-phase ISR peak + dip (`early/late`
+  aligned with `soma` `human_8mM` `1.184` and Alcazar 2019 `1.20 ± 0.10`) with
+  zero change to fasting equilibrium.
+- `chylomicron_tg` → `triglycerides` couples bile-gated dietary fat absorption
+  through lymphatic chylomicron transit (`tau ~90 min`) into plasma TG (`mmol/L`)
+  with insulin-stimulated LPL clearance, unlocking 71 previously left-out
+  `triacylglycerol`/`triglycerides` entries.
+- `minute_ventilation` (`L/min`) and `tidal_volume` (`L`) derive directly from
+  metabolic `vco2` and respiratory rate via West's alveolar ventilation equation,
+  unlocking 21 previously left-out entries.
 
 **C-peptide and derived observables (2026-12-11):** added `c_peptide` (pmol/L,
 state 41, metabolic species 14) with 4 learnable published kinetic constants in

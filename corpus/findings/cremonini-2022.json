@@ -138,10 +138,10 @@
       }
     },
     {
-      "what": "Triglyceride, total, HDL and LDL cholesterol baselines and incremental AUCs (Table 2, Fig. 4)",
+      "what": "Triglyceride, total, HDL and LDL cholesterol baselines and incremental AUCs (Table 2, Fig. 4); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triglycerides"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

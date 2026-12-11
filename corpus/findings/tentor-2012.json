@@ -173,10 +173,10 @@
       }
     },
     {
-      "what": "Plasma triacylglycerol, total, LDL and HDL cholesterol, fasting and at TAG peak (Table 1, Figure 1)",
+      "what": "Plasma triacylglycerol, total, LDL and HDL cholesterol, fasting and at TAG peak (Table 1, Figure 1); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triacylglycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

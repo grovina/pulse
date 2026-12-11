@@ -371,17 +371,17 @@
       }
     },
     {
-      "what": "Ventilation (L/min) at rest (Table 2) and in each no-mask bout (Table 3)",
+      "what": "Ventilation (L/min) at rest (Table 2) and in each no-mask bout (Table 3); the series `minute_ventilation` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "minute_ventilation"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Tidal volume (L) at rest (Table 2) and in each no-mask bout (Table 3)",
+      "what": "Tidal volume (L) at rest (Table 2) and in each no-mask bout (Table 3); the series `tidal_volume` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "tidal_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

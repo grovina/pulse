@@ -303,8 +303,8 @@ This file is parsed by the test suite, so it cannot go stale. It is made up.
   ],
   "left_out": [
     {
-      "what": "serum triglycerides at each sampling time (Table 2)",
-      "missing": {"kind": "marker", "name": "triglycerides"}
+      "what": "serum total cholesterol at each sampling time (Table 2)",
+      "missing": {"kind": "marker", "name": "cholesterol"}
     },
     {
       "what": "glucagon time course (Figure 3 only)",
@@ -859,6 +859,9 @@ Insulin uses 6.0 pmol/L per uU/mL (SI).
 | `hr_slow` | Post-exercise heart-rate drive | activity | 0 to 2 | activity (x1) |
 | `gip` | GIP | pmol/L | 0 to 150 | pmol/l (x1), pg/ml (x0.200662), ng/l (x0.200662), ng/ml (x200.662), ug/l (x200.662), nmol/l (x1000) |
 | `c_peptide` | C-peptide | pmol/L | 0 to 5000 | pmol/l (x1), nmol/l (x1000), ng/ml (x331.093), ug/l (x331.093), ng/dl (x3.31093), pg/ml (x0.331093), ng/l (x0.331093) |
+| `chylomicron_tg` | Chylomicron triglyceride pool | g | 0 to 150 | g (x1) |
+| `triglycerides` | Triglycerides | mmol/L | 0 to 15 | mmol/l (x1), mg/dl (x0.011294), mg/100ml (x0.011294), g/l (x1.1294), umol/l (x0.001) |
+| `beta_rrp` | Beta-cell readily releasable pool | fraction | 0 to 2 | fraction (x1), % (x0.01) |
 | `glucose_infusion_rate` | Glucose infusion rate | mg/kg/min | 0 to 20 | mg/kg/min (x1), umol/kg/min (x0.18016), mmol/kg/min (x180.16) |
 | `glucose_disposal` | Glucose disposal | mg/kg/min | 0 to 30 | mg/kg/min (x1), umol/kg/min (x0.18016), mmol/kg/min (x180.16) |
 | `oral_glucose_appearance` | Oral glucose appearance | mg/kg/min | 0 to 20 | mg/kg/min (x1), umol/kg/min (x0.18016), mmol/kg/min (x180.16) |
@@ -869,6 +872,8 @@ Insulin uses 6.0 pmol/L per uU/mL (SI).
 | `fat_oxidation_rate` | Fat oxidation rate | g/min | 0 to 3 | g/min (x1), mg/min (x0.001), g/h (x0.0166667), g/day (x0.000694444), g/24h (x0.000694444) |
 | `mean_arterial_pressure` | Mean arterial pressure | mmHg | 40 to 180 | mmhg (x1), mm/hg (x1), kpa (x7.50062) |
 | `pulse_pressure` | Pulse pressure | mmHg | 10 to 150 | mmhg (x1), mm/hg (x1), kpa (x7.50062) |
+| `minute_ventilation` | Minute ventilation | L/min | 2 to 220 | l/min (x1), ml/min (x0.001), l/s (x60) |
+| `tidal_volume` | Tidal volume | L | 0.15 to 5 | l (x1), ml (x0.001) |
 | `urinary_glucose` | Urinary glucose | mg/min | 0 to 1000 | mg/min (x1), mg/h (x0.0166667), g/h (x16.6667), g/day (x0.694444), g/24h (x0.694444), mmol/min (x180.16), mmol/day (x0.125111), mmol/24h (x0.125111) |
 | `vo2` | Oxygen uptake | mL/min | 50 to 6000 | ml/min (x1), l/min (x1000) |
 | `vco2` | Carbon dioxide output | mL/min | 50 to 6000 | ml/min (x1), l/min (x1000) |

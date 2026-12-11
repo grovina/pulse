@@ -463,7 +463,7 @@ def test_a_rollout_is_finite_and_observing_does_not_alter_states() -> None:
 def test_the_checkpoint_layout_is_compact_and_mechanistic() -> None:
     """Zero legacy MLPs; every module has compact structural parameters."""
     model = _live_model(21)
-    assert sum(p.numel() for p in model.parameters()) == 964
+    assert sum(p.numel() for p in model.parameters()) == 975
     assert all(not hasattr(mod, "network") for mod in model._modules_by_name.values())
 
 

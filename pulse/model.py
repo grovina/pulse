@@ -196,9 +196,11 @@ def _etd_step_size(k: torch.Tensor, dt: float) -> torch.Tensor:
 
 
 def _ventilatory_drive(
-    name: str, rr_rise: Optional[torch.Tensor],
+    name: str,
+    rr_rise: Optional[torch.Tensor],
+    vco2: Optional[torch.Tensor] = None,
 ) -> Optional[dict[str, torch.Tensor]]:
-    """The breaths/min the gas ledger published this minute, for the lung only.
+    """The ventilatory quantities the gas ledger published this minute, for the lung only.
 
     Intestinal bile is an ODE marker, so the rise cannot be a protocol drive
     frozen over the window. The ledger recomputes it inside its step, and the
@@ -210,7 +212,10 @@ def _ventilatory_drive(
         raise RuntimeError(
             "the gas ledger publishes the ventilatory rise before the lung steps"
         )
-    return {"rr_rise": rr_rise}
+    out = {"rr_rise": rr_rise}
+    if vco2 is not None:
+        out["vco2"] = vco2
+    return out
 
 
 def _reports_decay(mod: nn.Module) -> bool:
@@ -798,16 +803,19 @@ class ModularPhysiologyNetwork(nn.Module):
         parts = []
         decays: list[Optional[torch.Tensor]] = []
         rr_rise: Optional[torch.Tensor] = None
+        vco2: Optional[torch.Tensor] = None
         for name in _MODULE_ORDER:
             mod = self._modules_by_name[name]
             own = norm_state[:, MODULE_MARKER_INDICES[name]]
             coupling = self.coupling_for(name, norm_state, gut_out_batch, duo)
             ext = torch.stack([external[n] for n in mod.external_inputs], dim=-1)
-            extra = _ventilatory_drive(name, rr_rise)
+            extra = _ventilatory_drive(name, rr_rise, vco2)
             rate, pubs = mod.forward_published(
                 own, coupling, ext, emb[name], time_feats, body, extra_drives=extra)
             if "rr_rise" in pubs:
                 rr_rise = pubs["rr_rise"]
+            if "vco2" in pubs:
+                vco2 = pubs["vco2"]
             parts.append(rate)
             if return_decay and _reports_decay(mod):
                 # The same composition as ``PhysiologyModule.forward``, so the decay is a
@@ -1010,18 +1018,21 @@ class _RolloutPlan:
         decays: list[Optional[torch.Tensor]] = []
         published: dict[str, torch.Tensor] = {}
         rr_rise: Optional[torch.Tensor] = None
+        vco2: Optional[torch.Tensor] = None
         for m in self.modules:
             drv = dict(m.fixed)
             for k in m.per_step:
                 drv[k] = next(drives_t)
             own = norm.index_select(-1, m.state_idx)
             coupling = xin.index_select(-1, m.coupling_idx)
-            extra = _ventilatory_drive(m.name, rr_rise)
+            extra = _ventilatory_drive(m.name, rr_rise, vco2)
             if extra:
                 drv.update(extra)
             rate, pubs = m.module.step_published(own, coupling, m.const, drv, {}, observe)
             if "rr_rise" in pubs:
                 rr_rise = pubs["rr_rise"]
+            if "vco2" in pubs:
+                vco2 = pubs["vco2"]
             published.update(pubs)
             parts.append(rate)
             if with_decay and m.reports_decay:

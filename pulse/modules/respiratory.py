@@ -18,6 +18,7 @@ from ..types import (
     MODULE_MARKER_INDICES,
     NORM_CENTER,
     NORM_SCALE,
+    OBSERVABLES,
 )
 
 _N_COUPLING = len(MODULE_COUPLING_CHANNELS["respiratory"])
@@ -43,11 +44,19 @@ RESPIRATORY_LAWS: dict[str, Published] = {
     "spo2_dip_act": Published(
         _SPO2_ACT_THRESH, "hand-set; identified by the activity level where SpO2 "
         "starts to fall below its resting value"),
+    "paco2_mmhg": Published(
+        40.0, "West Respiratory Physiology Ch. 2: arterial PCO2 setpoint (mmHg) linking "
+        "metabolic VCO2 to alveolar ventilation (VA = 0.863 * VCO2 / PaCO2); identified by "
+        "resting and exercise minute ventilation"),
+    "dead_space_l": Published(
+        0.15, "West Respiratory Physiology Ch. 2: anatomical dead space volume (L); "
+        "identified by minute ventilation and tidal volume across rest and exercise"),
 }
 
 
 class RespiratoryModule(PhysiologyModule):
     external_inputs = ("activity", "sleep_wake")
+    observables = tuple(o.id for o in OBSERVABLES if o.module == "respiratory")
 
     def __init__(self, embedding_dim: int, hidden_dim: int = 24):
         super().__init__()
@@ -130,3 +139,23 @@ class RespiratoryModule(PhysiologyModule):
             - drv["spo2_exercise"]
         )
         return torch.stack([rate_rr, rate_spo2], dim=-1)
+
+    def step_published(
+        self,
+        state: torch.Tensor,
+        coupling: torch.Tensor,
+        const: dict[str, torch.Tensor],
+        drv: dict[str, torch.Tensor],
+        raw: dict[object, torch.Tensor],
+        observe: bool = False,
+    ) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
+        rate = self.step(state, coupling, const, drv, raw)
+        if not observe:
+            return rate, {}
+        raw_s = self.rsp_center + self.rsp_scale * state
+        rr = raw_s[..., _RR].clamp(min=1.0)
+        # West Ch. 2: VA (L/min BTPS) = 0.863 * VCO2 (mL/min STPD) / PaCO2 (mmHg).
+        va = 0.863 * drv["vco2"] / const["paco2_mmhg"]
+        ve = va + const["dead_space_l"] * rr
+        vt = ve / rr
+        return rate, {"minute_ventilation": ve, "tidal_volume": vt}

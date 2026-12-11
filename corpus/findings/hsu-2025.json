@@ -359,10 +359,10 @@
       }
     },
     {
-      "what": "triacylglycerols, total cholesterol, ALT and AST time courses (Fig. 3)",
+      "what": "triacylglycerols, total cholesterol, ALT and AST time courses (Fig. 3); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triacylglycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

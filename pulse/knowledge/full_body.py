@@ -1691,6 +1691,9 @@ def simulate_full_body(
     _k_cp = 0.030
     _isr_per_ins = 6.0 * _ins_v / (1.0 - _hep_ext)
     Cpep = (_isr_per_ins * params.n * params.Ib) / (_cp_v * _k_cp)
+    Chylo = 0.0
+    TG = 1.1
+    RRP = 1.0
     ns = noise_scale
 
     # Iter 91: the `(1 + Ib/IC50_ghr)` factor was a COMPENSATION for the standing suppression
@@ -1767,13 +1770,22 @@ def simulate_full_body(
         # α2-adrenergic inhibition of glucose-stimulated secretion. The
         # restoring term is untouched, so fasting insulin stays put.
         alpha2 = 1.0 / (1.0 + INS_EPI_GAIN * _epi_drive(Epi))
+        rrp_sat = g_above / (1.0 + g_above / 100.0)
+        dRRP = 0.050 * (1.0 - RRP) - 0.012 * rrp_sat * RRP
+        ins_phase1 = 0.90 * params.gamma * rrp_sat * RRP * inc * alpha2
         ins_endo = (
             params.n * effective_Ib
             + params.gamma * ((1.0 - w2) * g_above + w2 * Pot) * inc * alpha2
+            + ins_phase1
             + amino_insulin_rate(d_protein)
         )
         dI = -params.n * I + ins_endo
         dCpep = (_isr_per_ins * max(ins_endo, 0.0)) / _cp_v - _k_cp * Cpep
+        absorbed_fat_g = d_fat * fat_bile_factor(INT)
+        chylo_out = 0.011 * Chylo
+        dChylo = absorbed_fat_g - chylo_out
+        tg_lpl = 0.080 * (1.0 + 0.25 * max(I / max(params.Ib, 1e-3) - 1.0, 0.0))
+        dTG = 0.080 * 1.1 + (1000.0 / 885.43) / (0.045 * params.body_mass_kg) * chylo_out - tg_lpl * TG
 
         glucagon_stim = params.alpha_gn * max(params.Gb - G, 0) / max(params.Gb, 1)
         # Iter 91: suppression responds to insulin ABOVE BASAL, not absolute insulin. With
@@ -2085,6 +2097,9 @@ def simulate_full_body(
         Mito = max(Mito + dMito, 0.2)
         Fat = max(Fat + dFat, 4.0)
         Cpep = max(Cpep + dCpep + rng.normal(0, ns * 15.0), 1.0)
+        Chylo = max(Chylo + dChylo, 0.0)
+        TG = max(TG + dTG + rng.normal(0, ns * 0.02), 0.1)
+        RRP = min(max(RRP + dRRP, 0.0), 2.0)
         offset, debt = step_clock(offset, debt, t_abs / 60.0, sleep_depth)
 
         trajectory[t] = [
@@ -2117,6 +2132,9 @@ def simulate_full_body(
             GIP,
             HRslow,
             Cpep,
+            Chylo,
+            TG,
+            RRP,
         ]
 
     return trajectory, absorption_profile

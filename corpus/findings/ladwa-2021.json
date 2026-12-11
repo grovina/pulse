@@ -336,10 +336,10 @@
       }
     },
     {
-      "what": "triglycerides at screening (Table 1, WE 1.10 (SD 0.56) mmol/L)",
+      "what": "triglycerides at screening (Table 1, WE 1.10 (SD 0.56) mmol/L); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triacylglycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

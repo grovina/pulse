@@ -221,10 +221,10 @@
       }
     },
     {
-      "what": "tidal volume, spontaneous breathing 0.6 +/- 0.2 L (Table 2, row 'V T (L)'; baseline 0.6 +/- 0.1 L, Table 1)",
+      "what": "tidal volume, spontaneous breathing 0.6 +/- 0.2 L (Table 2, row 'V T (L)'; baseline 0.6 +/- 0.1 L, Table 1); the series `tidal_volume` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "tidal_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

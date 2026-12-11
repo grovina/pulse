@@ -294,10 +294,10 @@
       }
     },
     {
-      "what": "serum triacylglycerol, both meals, 0-240 min (Table 3; labelled mmol/L, values are mg/dL per the Results text), and the 4-h TG iAUC and its 31.9% reduction against control (Results); screening TG (Table 2)",
+      "what": "serum triacylglycerol, both meals, 0-240 min (Table 3; labelled mmol/L, values are mg/dL per the Results text), and the 4-h TG iAUC and its 31.9% reduction against control (Results); screening TG (Table 2); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triacylglycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -357,6 +357,21 @@ MARKERS = [
         "c_peptide", "C-peptide", "pmol/L", System.METABOLIC, 500.0,
         "metabolic", 0, 5000, "#0284c7", "Syringe",
     ),
+    # Enterocyte / thoracic-duct chylomicron triglyceride transit pool (g of dietary fat).
+    MarkerDef(
+        "chylomicron_tg", "Chylomicron triglyceride pool", "g", System.METABOLIC, 0.0,
+        "internal", 0, 150, "#ca8a04", "Droplet",
+    ),
+    # Plasma total triglycerides (VLDL + chylomicrons), mmol/L (triolein MW 885.43 g/mol).
+    MarkerDef(
+        "triglycerides", "Triglycerides", "mmol/L", System.METABOLIC, 1.1,
+        "metabolic", 0, 15, "#eab308", "Droplets",
+    ),
+    # Beta-cell readily releasable insulin granule pool (fraction of basal pool; 1 at fasting).
+    MarkerDef(
+        "beta_rrp", "Beta-cell readily releasable pool", "fraction", System.METABOLIC, 1.0,
+        "internal", 0, 2, "#0ea5e9", "Sparkles",
+    ),
 ]
 
 STATE_DIM = len(MARKERS)
@@ -487,6 +502,9 @@ OBSERVABLES: tuple[ObservableDef, ...] = (
     # Derived arterial pressure summaries from SBP and DBP.
     ObservableDef("mean_arterial_pressure", "Mean arterial pressure", "mmHg", "cardiovascular"),
     ObservableDef("pulse_pressure", "Pulse pressure", "mmHg", "cardiovascular"),
+    # Alveolar + dead-space ventilation (West Ch. 2) from metabolic VCO2 and respiratory rate.
+    ObservableDef("minute_ventilation", "Minute ventilation", "L/min", "respiratory"),
+    ObservableDef("tidal_volume", "Tidal volume", "L", "respiratory"),
 )
 OBSERVABLE_IDS: tuple[str, ...] = tuple(o.id for o in OBSERVABLES)
 OBSERVABLE_DIM = len(OBSERVABLES)
@@ -564,6 +582,9 @@ NORM_SCALE = [
     15.0,   # gip: ±15 pmol/L, the same meal scale as GLP-1
     0.25,   # hr_slow: a bout at activity 0.5 for a tau leaves about 0.3
     500.0,  # c_peptide: ±500 pmol/L (fasting ~500, postprandial peak ~1500-2500)
+    20.0,   # chylomicron_tg: ±20 g dietary fat in lymphatic transit
+    0.6,    # triglycerides: ±0.6 mmol/L (fasting ~1.1, postprandial rise +0.5..+1.0)
+    0.5,    # beta_rrp: ±0.5 fraction of basal readily releasable granule pool
 ]
 
 # Diagnostic envelopes (lab display, sanity tests). NOT applied by the

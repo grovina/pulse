@@ -576,17 +576,17 @@
       }
     },
     {
-      "what": "total ventilation VE per 10-min interval, T10 to T60 (Table 2, VE [l·min−1])",
+      "what": "total ventilation VE per 10-min interval, T10 to T60 (Table 2, VE [l·min−1]); the series `minute_ventilation` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "minute_ventilation"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "tidal volume VT per 10-min interval, T10 to T60 (Table 2, VT [l])",
+      "what": "tidal volume VT per 10-min interval, T10 to T60 (Table 2, VT [l]); the series `tidal_volume` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "tidal_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

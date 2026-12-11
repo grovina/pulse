@@ -280,17 +280,17 @@
       }
     },
     {
-      "what": "Minute ventilation at seated rest (Table 2, V-dot E (L/min): 10 +/- 2 All, Male and Female) and during cycling (Results: 36 +/- 6 vs 21 +/- 4 L/min by intensity, pooled over positions)",
+      "what": "Minute ventilation at seated rest (Table 2, V-dot E (L/min): 10 +/- 2 All, Male and Female) and during cycling (Results: 36 +/- 6 vs 21 +/- 4 L/min by intensity, pooled over positions); the series `minute_ventilation` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "minute_ventilation"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Tidal volume at seated rest (Table 2, V_T (L): 0.66 +/- 0.17 All, 0.69 +/- 0.14 Male, 0.64 +/- 0.20 Female) and during cycling (Results: 0.88 +/- 0.21 vs 0.58 +/- 0.17 L, by intensity)",
+      "what": "Tidal volume at seated rest (Table 2, V_T (L): 0.66 +/- 0.17 All, 0.69 +/- 0.14 Male, 0.64 +/- 0.20 Female) and during cycling (Results: 0.88 +/- 0.21 vs 0.58 +/- 0.17 L, by intensity); the series `tidal_volume` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "tidal_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

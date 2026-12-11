@@ -561,10 +561,10 @@
       }
     },
     {
-      "what": "Fasting triacylglycerol (Table 1)",
+      "what": "Fasting triacylglycerol (Table 1); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triglycerides"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     }
   ]

@@ -177,17 +177,17 @@
       }
     },
     {
-      "what": "Gly16Gly minute ventilation, V̇E, rest, 40% and 75% (Table 2: 10 ± 4, 37 ± 8, 87 ± 27 L/min)",
+      "what": "Gly16Gly minute ventilation, V̇E, rest, 40% and 75% (Table 2: 10 ± 4, 37 ± 8, 87 ± 27 L/min); the series `minute_ventilation` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "minute_ventilation"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Gly16Gly tidal volume, V T, rest, 40% and 75% (Table 2: 0.72 ± 0.39, 1.60 ± 0.49, 2.38 ± 0.75 L)",
+      "what": "Gly16Gly tidal volume, V T, rest, 40% and 75% (Table 2: 0.72 ± 0.39, 1.60 ± 0.49, 2.38 ± 0.75 L); the series `tidal_volume` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "tidal_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

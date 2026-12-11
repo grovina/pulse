@@ -714,10 +714,10 @@
       }
     },
     {
-      "what": "Fasting and postprandial triglycerides and their AUC (Table 1, Figure 2A)",
+      "what": "Fasting and postprandial triglycerides and their AUC (Table 1, Figure 2A); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triglycerides"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

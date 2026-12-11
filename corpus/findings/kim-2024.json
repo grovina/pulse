@@ -324,10 +324,10 @@
       }
     },
     {
-      "what": "Triacylglycerol, placebo arm: 138.0 ± 18.5 mg/dL 'immediately after consumption' falling to 108.3 ± 12.2 mg/dL at 180 min (Results 3.3); the timing of the first value is not clear",
+      "what": "Triacylglycerol, placebo arm: 138.0 ± 18.5 mg/dL 'immediately after consumption' falling to 108.3 ± 12.2 mg/dL at 180 min (Results 3.3); the timing of the first value is not clear; the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triacylglycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

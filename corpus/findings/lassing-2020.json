@@ -228,17 +228,17 @@
       }
     },
     {
-      "what": "minute ventilation VE, control (Table 2: 82.42 ± 10.66 l/min) and its ratios VE/VO2 and VE/VCO2; resting VE in the Results",
+      "what": "minute ventilation VE, control (Table 2: 82.42 ± 10.66 l/min) and its ratios VE/VO2 and VE/VCO2; resting VE in the Results; the series `minute_ventilation` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "minute_ventilation"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "tidal volume VT, control (Table 2: 2.49 ± 0.35 l)",
+      "what": "tidal volume VT, control (Table 2: 2.49 ± 0.35 l); the series `tidal_volume` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "tidal_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

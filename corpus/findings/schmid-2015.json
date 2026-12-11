@@ -353,10 +353,10 @@
       }
     },
     {
-      "what": "Plasma TAG fasting levels and net iAUC (Tables 2, 3; Figure 1d)",
+      "what": "Plasma TAG fasting levels and net iAUC (Tables 2, 3; Figure 1d); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triglycerides"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

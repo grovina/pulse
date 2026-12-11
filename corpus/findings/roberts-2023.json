@@ -244,10 +244,10 @@
       }
     },
     {
-      "what": "Session minute ventilation (Table 4)",
+      "what": "Session minute ventilation (Table 4); the series `minute_ventilation` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "minute_ventilation"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

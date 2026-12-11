@@ -181,10 +181,10 @@
       }
     },
     {
-      "what": "Minute ventilation (V̇E, L/min) in the 28 C control after 60 min (Table 1)",
+      "what": "Minute ventilation (V̇E, L/min) in the 28 C control after 60 min (Table 1); the series `minute_ventilation` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "minute_ventilation"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

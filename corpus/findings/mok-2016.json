@@ -1288,10 +1288,10 @@
       }
     },
     {
-      "what": "Plasma triacylglycerol at 0-8.5 h and 8.5 h iAUC per diet (Table 3, TAG rows)",
+      "what": "Plasma triacylglycerol at 0-8.5 h and 8.5 h iAUC per diet (Table 3, TAG rows); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triacylglycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

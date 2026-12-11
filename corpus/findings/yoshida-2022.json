@@ -389,10 +389,10 @@
       }
     },
     {
-      "what": "triglyceride at the pre-load time, by group (Table 1)",
+      "what": "triglyceride at the pre-load time, by group (Table 1); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triacylglycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

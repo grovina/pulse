@@ -923,10 +923,10 @@
   ],
   "left_out": [
     {
-      "what": "Triglyceride net iAUC at the three doses in both groups (Table 3) and fasting TGs (Table 2)",
+      "what": "Triglyceride net iAUC at the three doses in both groups (Table 3) and fasting TGs (Table 2); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triacylglycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

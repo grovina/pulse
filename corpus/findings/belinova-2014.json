@@ -392,10 +392,10 @@
       }
     },
     {
-      "what": "Triglyceride curves (Figure 2D)",
+      "what": "Triglyceride curves (Figure 2D); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triglycerides"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

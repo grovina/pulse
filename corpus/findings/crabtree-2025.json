@@ -302,10 +302,10 @@
       }
     },
     {
-      "what": "Ventilation and tidal volume at rest and in each stage (Table 2)",
+      "what": "Ventilation and tidal volume at rest and in each stage (Table 2); the series `minute_ventilation` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "minute_ventilation"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

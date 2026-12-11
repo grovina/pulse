@@ -811,10 +811,10 @@
       }
     },
     {
-      "what": "TG, HDL-C and TG/HDL-C ratio by group (Table 1); TG also defines the groups",
+      "what": "TG, HDL-C and TG/HDL-C ratio by group (Table 1); TG also defines the groups; the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triglycerides"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     }
   ]

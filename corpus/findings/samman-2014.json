@@ -131,10 +131,10 @@
       }
     },
     {
-      "what": "Plasma triglycerides and zinc baselines and responses (Table 1, Figure 1C)",
+      "what": "Plasma triglycerides and zinc baselines and responses (Table 1, Figure 1C); the series `triglycerides` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "triglycerides"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

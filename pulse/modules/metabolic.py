@@ -350,14 +350,21 @@ def insulin_clamp_infusion_t(
 # 0: glucose, 1: insulin, 2: glucagon, 3: ffa, 4: bhb, 5: lactate,
 # 6: hepatic_output, 7: liver_glycogen, 8: muscle_glycogen,
 # 9: mitochondrial_capacity, 10: insulin_action, 11: fat_mass,
-# 12: insulin_potentiator, 13: c_peptide.
-_TYPICALS = [95.0, 10.0, 70.0, 0.5, 0.1, 1.0, 2.0, 100.0, 400.0, 1.0, 0.0, 18.0, 0.0, 500.0]
+# 12: insulin_potentiator, 13: c_peptide, 14: chylomicron_tg,
+# 15: triglycerides, 16: beta_rrp.
+_TYPICALS = [
+    95.0, 10.0, 70.0, 0.5, 0.1, 1.0, 2.0, 100.0, 400.0, 1.0, 0.0, 18.0,
+    0.0, 500.0, 0.0, 1.1, 1.0,
+]
 # NORM_SCALE per species, in the same order, so the module can rebuild the RAW
 # concentration for the mass-action consumption term (iter 95).
 _NORM_SCALES = [NORM_SCALE[i] for i in MODULE_MARKER_INDICES["metabolic"]]
 # cons_scale = 1/τ in the mass-action rate equation (glycogen and glucose no longer use
 # theirs — they have explicit flux forms — but the slots keep the protocol uniform).
-_CONS_SCALES = [0.02, 0.1, 0.03, 0.04, 0.03, 0.02, 0.04, 7e-4, 3.3e-5, 2.5e-5, 0.02, 0.0, 0.0, 0.03]
+_CONS_SCALES = [
+    0.02, 0.1, 0.03, 0.04, 0.03, 0.02, 0.04, 7e-4, 3.3e-5, 2.5e-5, 0.02,
+    0.0, 0.0, 0.03, 0.011, 0.08, 0.05,
+]
 
 _GLUCOSE_IDX = 0
 _INSULIN_IDX = 1
@@ -373,8 +380,12 @@ _INSULIN_ACTION_IDX = 10
 _FAT_MASS_IDX = 11
 _POT_IDX = 12
 _C_PEPTIDE_IDX = 13
-_N_SPECIES = 14
-_PMOL_PER_UU_ML = 6.0  # SI/IUPAC insulin conversion: 1 µU/mL = 6.0 pmol/L
+_CHYLO_IDX = 14
+_TG_IDX = 15
+_RRP_IDX = 16
+_N_SPECIES = 17
+_PMOL_PER_UU_ML = 6.0          # SI/IUPAC insulin conversion: 1 µU/mL = 6.0 pmol/L
+_MMOL_PER_G_TG = 1000.0 / 885.43  # triolein molar mass 885.43 g/mol -> mmol per gram
 # Teacher PatientParams.k_pot / ins_phase2_frac. Population constants: a learned
 # w without the 120-minute insulin anchor walks the first-phase gain instead.
 _K_POT = 0.025
@@ -911,10 +922,57 @@ C_PEPTIDE: dict[str, Published] = {
         "C-peptide (1/min, t1/2 ~23 min); identified by fasting C-peptide and postprandial "
         "decay"),
 }
+TRIGLYCERIDES: dict[str, Published] = {
+    "tg_b": Published(
+        1.1,
+        "Karpe 1999 / Lopez-Miranda 2011: healthy adult fasting plasma triacylglycerol "
+        "setpoint (mmol/L, ~97 mg/dL); identified by fasting plasma triglycerides"),
+    "k_chylo": Published(
+        0.011,
+        "Fielding 1996 / Karpe 1999: lymphatic chylomicron transit rate constant (1/min, "
+        "tau ~90 min) putting the postprandial triglyceride peak at 3-4 h after a fat meal; "
+        "identified by postprandial triglyceride time-to-peak"),
+    "k_tg": Published(
+        0.080,
+        "Harris 1997 / Karpe 1999: effective lipoprotein lipase (LPL) clearance rate of "
+        "circulating chylomicron/VLDL triglycerides (1/min); identified by postprandial "
+        "triglyceride amplitude and clearance tail"),
+    "tg_ins_lpl": Published(
+        0.25,
+        "Sadur & Eckel 1982: insulin stimulation gain on adipose LPL triglyceride clearance "
+        "above fasting insulin; identified by mixed-meal vs pure-fat postprandial triglycerides"),
+    "plasma_vol_l_per_kg": Published(
+        0.045,
+        "Guyton & Hall: adult plasma volume per kg body mass (L/kg, ~3.15 L at 70 kg); "
+        "identified by postprandial triglyceride excursion per gram of ingested fat"),
+}
+BETA_RRP: dict[str, Published] = {
+    "k_rrp_refill": Published(
+        0.050,
+        "Cerasi 1967 / Alcazar 2019: beta-cell readily releasable granule pool priming "
+        "rate (1/min, tau ~20 min); identified by recovery of first-phase insulin release "
+        "between repeated glucose stimuli"),
+    "k_rrp_release": Published(
+        0.012,
+        "Cerasi 1967 / Mari 2002: glucose-stimulated depletion rate of the readily "
+        "releasable granule pool (1/(mg/dL*min), tau ~2.5 min at 8 mM clamp); identified "
+        "by first-phase insulin peak timing during IVGTT and hyperglycaemic clamps"),
+    "rrp_km": Published(
+        100.0,
+        "Half-saturation glucose excess above Gb (mg/dL) for exocytotic granule release "
+        "from the readily releasable pool; bounds depletion smoothly during high-dose IVGTT "
+        "boluses"),
+    "rrp_gain": Published(
+        0.90,
+        "Alcazar 2019 / soma human_8mM (early/late ~1.20): dimensionless first-phase "
+        "granule release gain relative to gamma; identified by acute insulin response "
+        "(AIRg) and 8 mM clamp early-to-late ratio"),
+}
 _LAW_TABLES = (
     "ketogenesis", "rq_shift", "glucagon_drive", "amino_carbon", "glycogen_routing",
     "glycogen_store", "insulin_action", "fasting_insulin", "potentiator", "gng",
-    "lipid_appearance", "mitochondria", "setpoint", "c_peptide",
+    "lipid_appearance", "mitochondria", "setpoint", "c_peptide", "triglycerides",
+    "beta_rrp",
 )
 
 class MetabolicModule(PhysiologyModule):
@@ -1002,6 +1060,8 @@ class MetabolicModule(PhysiologyModule):
         self.mitochondria = PublishedNumbers(MITOCHONDRIA)
         self.setpoint = PublishedNumbers(INSULIN_SETPOINT)
         self.c_peptide = PublishedNumbers(C_PEPTIDE)
+        self.triglycerides = PublishedNumbers(TRIGLYCERIDES)
+        self.beta_rrp = PublishedNumbers(BETA_RRP)
 
         # Single linear per-person setpoint & sensitivity maps (zero-init => median person).
         def _zero_head() -> nn.Sequential:
@@ -1280,7 +1340,7 @@ class MetabolicModule(PhysiologyModule):
         deviations and the observables a study measures (``types.OBSERVABLES``). A
         rollout asks for them only when it is observing."""
         relu = torch.relu
-        (g, ins, gn, ffa, bhb, lac, hep, lgly, mgly, mito, xa, _fat, pot, cp) = (
+        (g, ins, gn, ffa, bhb, lac, hep, lgly, mgly, mito, xa, _fat, pot, cp, chylo, tg, rrp) = (
             self.raw_state(state).unbind(-1))
         cort = (_CORT_CENTER + _CORT_NORM_SCALE * coupling[..., _CORTISOL_COUPLING_IDX]).clamp(min=0.05)
         glp1 = (_GLP1_CENTER + _GLP1_SCALE * coupling[..., _GLP1_COUPLING_IDX]).clamp(min=0.1)
@@ -1355,6 +1415,11 @@ class MetabolicModule(PhysiologyModule):
         pot_rate = -c["k_pot"] * (pot - g_above)
         phase2_stim = (1.0 - c["phase2_frac"]) * g_above + c["phase2_frac"] * pot
         alpha2 = 1.0 / (1.0 + c["ins_epi_gain"] * epi_drive)
+        # First-phase release from the beta-cell readily releasable granule pool (RRP).
+        rrp_sat = g_above / (1.0 + g_above / c["rrp_km"])
+        rrp_release = c["k_rrp_release"] * rrp_sat * rrp
+        rrp_rate = c["k_rrp_refill"] * (1.0 - rrp) - rrp_release
+        ins_phase1 = c["rrp_gain"] * c["gamma"] * rrp_sat * rrp * incretin * alpha2
         ins_gsir = c["gamma"] * phase2_stim * incretin * alpha2
         ins_restoring = c["k_ins"] * (effective_ib * alpha2 - ins)
         ins_clamp = insulin_clamp_infusion_t(
@@ -1370,9 +1435,10 @@ class MetabolicModule(PhysiologyModule):
             ins_incretin_glu = c["gamma"] * drive * alpha2
         # Endogenous post-hepatic insulin appearance (µU/mL/min), excluding exogenous clamp.
         ins_endo = (
-            c["k_ins"] * effective_ib * alpha2 + ins_gsir + ins_nutrient + ins_incretin_glu
+            c["k_ins"] * effective_ib * alpha2
+            + ins_gsir + ins_phase1 + ins_nutrient + ins_incretin_glu
         ).clamp(min=0.0)
-        ins_rate = ins_restoring + ins_gsir + ins_nutrient + ins_clamp + ins_incretin_glu
+        ins_rate = ins_restoring + ins_gsir + ins_phase1 + ins_nutrient + ins_clamp + ins_incretin_glu
         # Pre-hepatic molar beta-cell secretion rate (pmol/kg/min), equimolar with C-peptide.
         isr = (
             _PMOL_PER_UU_ML * c["insulin_vol_l_per_kg"]
@@ -1408,6 +1474,13 @@ class MetabolicModule(PhysiologyModule):
         amino_g = d["amino_g"]
         absorbed_g = d["lipid_g"] * bile
         ffa_from_lipid = c["lipid_to_ffa"] * absorbed_g * _LIPID_UNITS_PER_G
+        # Chylomicron lymphatic transit (g) -> plasma triglyceride (mmol/L) with LPL clearance.
+        chylo_out_g = c["k_chylo"] * chylo
+        chylo_rate = absorbed_g - chylo_out_g
+        plasma_vol_l = (c["plasma_vol_l_per_kg"] * c["body_mass_kg"]).clamp(min=1.0)
+        tg_in_chylo = (_MMOL_PER_G_TG / plasma_vol_l) * chylo_out_g
+        tg_lpl = c["k_tg"] * (1.0 + c["tg_ins_lpl"] * relu(ins / ib - 1.0))
+        tg_rate = c["k_tg"] * c["tg_b"] + tg_in_chylo - tg_lpl * tg
         kcal_in = d["kcal_carb_in"] + KCAL_FAT * absorbed_g + KCAL_PROT * amino_g
         kcal_out, vo2, vco2, rq = meal_gas_t(
             d["work_vo2"], d["work_vco2"], d["app_g"], absorbed_g, amino_g, c)
@@ -1449,8 +1522,10 @@ class MetabolicModule(PhysiologyModule):
             "g_ins_glyco": g_ins_glyco, "g_ins_gng": g_ins_gng, "g_gn": g_gn,
             "g_cort": g_cort, "g_ffa": g_ffa, "g_g": g_g,
             "uptake_ii": uptake_ii, "uptake_id": uptake_id, "exercise_uptake": exercise_uptake,
-            "ins_gsir": ins_gsir, "ins_restoring": ins_restoring, "ins_rate": ins_rate,
+            "ins_gsir": ins_gsir, "ins_phase1": ins_phase1,
+            "ins_restoring": ins_restoring, "ins_rate": ins_rate,
             "isr": isr, "c_peptide_rate": cp_rate,
+            "chylo_rate": chylo_rate, "tg_rate": tg_rate, "rrp_rate": rrp_rate,
             "g_above": g_above, "pot": pot, "pot_rate": pot_rate, "phase2_stim": phase2_stim,
             "xa": xa, "xa_rate": xa_rate,
             "hep_target": hep_target, "hep_rate": hep_rate,
@@ -1508,9 +1583,10 @@ class MetabolicModule(PhysiologyModule):
             f["glucose_rate"], f["ins_rate"], f["gn_rate"], f["ffa_rate"], f["bhb_rate"],
             f["lactate_rate"], f["hep_rate"], f["liver_glycogen_rate"],
             f["muscle_glycogen_rate"], f["mito_rate"], f["xa_rate"], f["fat_rate"],
-            f["pot_rate"], f["c_peptide_rate"],
+            f["pot_rate"], f["c_peptide_rate"], f["chylo_rate"], f["tg_rate"],
+            f["rrp_rate"],
         ], dim=-1)
-        published = {"rr_rise": f["rr_rise"]}
+        published = {"rr_rise": f["rr_rise"], "vco2": f["vco2"]}
         if observe:
             published.update({k: f[k] for k in self.observables})
         return rate, published
