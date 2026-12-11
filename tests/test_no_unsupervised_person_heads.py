@@ -235,10 +235,15 @@ class TestHpaCascadeStillTrains(unittest.TestCase):
         n = 120
         traj = integrate(
             m, s0, torch.full((EMBEDDING_DIM,), 0.1), n, start_time_minutes=360.0, meals=[],
-            sleep_wake=torch.full((n,), 0.8), activity=torch.full((n,), 0.5))
-        cols = [MI["cortisol"], MI["acth"], MI["crh"], MI["sns_tone"], MI["epinephrine"]]
+            sleep_wake=torch.full((n,), 0.8), activity=torch.full((n,), 0.5), observe=True)
+        cols = [
+            MI["cortisol"], MI["acth"], MI["crh"], MI["sns_tone"],
+            MI["epinephrine"], MI["norepinephrine"],
+        ]
         scale = torch.tensor(NORM_SCALE)[cols]
-        (traj[..., cols] / scale).pow(2).sum().backward()
+        from pulse.types import SERIES_INDEX as SI
+        sal = traj[..., SI["salivary_cortisol"]] / 15.0
+        ((traj[..., cols] / scale).pow(2).sum() + sal.pow(2).sum()).backward()
 
     def test_every_remaining_stress_parameter_receives_gradient_from_a_rollout(self) -> None:
         m = _model(perturb=0.3)

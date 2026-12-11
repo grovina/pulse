@@ -107,8 +107,8 @@
     {
       "what": "Salivary cortisol and subjective stress VAS before and after TSST (Fig 3, Results)",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -167,8 +167,8 @@
     {
       "what": "Saliva free cortisol time course at baseline, pre, post, +10, +20, +30 and +60 min for both tests, the change from pre to peak, and responder counts (Abstract, Figure 2). It is not comparable with the model's blood cortisol, and the responses also need a stress input.",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

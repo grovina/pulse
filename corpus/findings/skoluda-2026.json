@@ -190,8 +190,8 @@
     {
       "what": "Salivary cortisol time course in both arms, including the placebo afternoon decline, and cortisol responder rates (Figure 1A, Results). Salivary cortisol is not the model's blood cortisol series.",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

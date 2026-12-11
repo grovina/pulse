@@ -292,8 +292,8 @@
     {
       "what": "Noradrenaline at 0:00 and through the day (Table 4)",
       "missing": {
-        "kind": "marker",
-        "name": "norepinephrine"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

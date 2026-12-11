@@ -254,15 +254,15 @@
     {
       "what": "Heart rate, cardiac output, stroke volume and MAP during cycling at 50 W and 100 W, per position (Results, Central haemodynamics: increases only, e.g. HR 40 +/- 12 vs 71 +/- 16 bpm; CO 8.9 +/- 3.3 vs 5.5 +/- 2.1 L/min); the per-cell values are in Figure 4",
       "missing": {
-        "kind": "marker",
-        "name": "cardiac_output"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
       "what": "Stroke volume during cycling (Results: 14 +/- 20 vs 29 +/- 19 mL, increases; Figure 4c)",
       "missing": {
-        "kind": "marker",
-        "name": "stroke_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

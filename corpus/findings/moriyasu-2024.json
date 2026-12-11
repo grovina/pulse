@@ -167,15 +167,15 @@
     {
       "what": "Saliva cortisol time course around the Trier Social Stress Test in both groups (Figure 3a) and its AUC (Figure 3b); saliva cortisol is not the plasma cortisol the model carries",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
       "what": "Saliva cortisol baseline and Cmax at Screening 2, both groups (Table 2)",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -258,15 +258,15 @@
     {
       "what": "stroke volume, peak-valley and mean values by breath phase, spontaneous and conditions (Table 5, Table B4)",
       "missing": {
-        "kind": "marker",
-        "name": "stroke_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
       "what": "cardiac output, peak-valley and mean values by breath phase (Table 5, Table B4)",
       "missing": {
-        "kind": "marker",
-        "name": "cardiac_output"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

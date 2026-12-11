@@ -211,8 +211,8 @@
     {
       "what": "24 h urinary norepinephrine and epinephrine in ug/day (Table 1)",
       "missing": {
-        "kind": "marker",
-        "name": "norepinephrine"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

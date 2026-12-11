@@ -107,8 +107,8 @@
     {
       "what": "Salivary cortisol at nine times (t0-t8) in each arm, including the evening decline in the control arms (Figure 1b, Table 2)",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

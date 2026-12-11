@@ -33,8 +33,8 @@
     }
   ],
   "missing": {
-    "kind": "marker",
-    "name": "salivary_cortisol"
+    "kind": "source",
+    "name": "not_yet_entered"
   },
   "detail": "All of the paper's cortisol numbers are salivary free cortisol in nmol/L, a different assay from the model's serum cortisol; converted, they fall below the marker's plausible range of 1 to 40 ug/dL. The TSST stressor is also not an input the protocol can express, the uncertainty of the TSST and iAUC values is not labelled as SD or SEM, and the heart-rate response is given only as a figure and as 'ca. 15 beats/min' with no uncertainty."
 }

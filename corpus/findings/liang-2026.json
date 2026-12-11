@@ -82,8 +82,8 @@
     {
       "what": "Salivary cortisol at baseline and at the samples after the TSST, peak and AUCi (Table 2, Fig. 1a); saliva levels are not the model's blood cortisol, and the post-stress samples also need a stress input",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     }
   ]

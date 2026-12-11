@@ -427,15 +427,15 @@
     {
       "what": "Stroke volume at rest, 40 W and 80 W by sex (Table 3, SV row, mL) and indexed to body surface area (Table A2, SVi row)",
       "missing": {
-        "kind": "marker",
-        "name": "stroke_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
       "what": "Cardiac output at rest, 40 W and 80 W by sex (Table 3, Q row, L/min) and indexed (Table A2, Qi row)",
       "missing": {
-        "kind": "marker",
-        "name": "cardiac_output"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -209,15 +209,15 @@
     {
       "what": "Table 3, pre-training NOR cardiac output (L/min), last 5 min of the steady state",
       "missing": {
-        "kind": "marker",
-        "name": "cardiac_output"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
       "what": "Table 3, pre-training NOR stroke volume (ml), last 5 min of the steady state",
       "missing": {
-        "kind": "marker",
-        "name": "stroke_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

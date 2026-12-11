@@ -307,8 +307,8 @@
     {
       "what": "Plasma norepinephrine at BL and EEx, NT columns (Table 2), in ng/mL",
       "missing": {
-        "kind": "marker",
-        "name": "norepinephrine"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

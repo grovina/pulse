@@ -164,8 +164,8 @@
     {
       "what": "Prebreakfast norepinephrine and growth hormone (Results, Prebreakfast period)",
       "missing": {
-        "kind": "marker",
-        "name": "norepinephrine"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -476,8 +476,8 @@
     {
       "what": "Plasma noradrenaline pre/post rest or exercise (Table 4)",
       "missing": {
-        "kind": "marker",
-        "name": "norepinephrine"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -174,8 +174,8 @@
     {
       "what": "Norepinephrine baseline and time course (Table 1, Figures 2 and 3)",
       "missing": {
-        "kind": "marker",
-        "name": "norepinephrine"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

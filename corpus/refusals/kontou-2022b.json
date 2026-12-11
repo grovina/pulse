@@ -40,8 +40,8 @@
     }
   ],
   "missing": {
-    "kind": "marker",
-    "name": "salivary_cortisol"
+    "kind": "source",
+    "name": "not_yet_entered"
   },
   "detail": "The only hormone measured is salivary free cortisol in nmol/L (about 6–18 nmol/L, or 0.2–0.65 ug/dL), a different matrix and scale from the model's serum/plasma cortisol (plausible range 1–40 ug/dL); every cortisol mean and SD is also plotted only in Figures 1–6 with no printed values in text or tables, Table 1 reports only polysomnographic total sleep time (not a model marker), and the daily laboratory meals are unquantified."
 }

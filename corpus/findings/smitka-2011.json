@@ -158,8 +158,8 @@
     {
       "what": "plasma glycerol, basal and during/after exercise (Table 2)",
       "missing": {
-        "kind": "marker",
-        "name": "glycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

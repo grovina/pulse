@@ -148,15 +148,15 @@
     {
       "what": "Stroke volume, horizontal 1 (Table 2: 93.1 +/- 13.9 mL)",
       "missing": {
-        "kind": "marker",
-        "name": "stroke_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
       "what": "Cardiac output, horizontal 1 (Table 2: 6.4 +/- 1.9 l/min)",
       "missing": {
-        "kind": "marker",
-        "name": "cardiac_output"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

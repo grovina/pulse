@@ -211,8 +211,8 @@
     {
       "what": "glycerol time course (Figure 3C)",
       "missing": {
-        "kind": "marker",
-        "name": "glycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

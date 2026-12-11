@@ -138,8 +138,8 @@
     {
       "what": "correlations of lipolytic rate with GH parameters (R = 0.556, 0.49, 0.25, 0.044; Figure 3 and text), pooled over the GHRHa and Control trials",
       "missing": {
-        "kind": "marker",
-        "name": "glycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     }
   ]

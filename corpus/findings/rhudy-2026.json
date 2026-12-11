@@ -259,8 +259,8 @@
     {
       "what": "Salivary cortisol levels, including the TSST-visit baseline, by sex (Figure 1D; plotted only on a log µg/L scale with the transform not fully specified)",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

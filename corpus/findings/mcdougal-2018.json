@@ -272,8 +272,8 @@
     {
       "what": "noradrenaline at 12 and 72 h (Table 2)",
       "missing": {
-        "kind": "marker",
-        "name": "norepinephrine"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

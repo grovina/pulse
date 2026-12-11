@@ -10,11 +10,11 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 
 | Metric | Now |
 |---|---|
-| Modules | 9 (metabolic 17 states, appetite 5, stress 5, cardiovascular 5, hepatobiliary 4, gastric 3, respiratory 2, circadian 2, thermoreg 1) |
-| States | 44 |
-| Observables | 20 |
-| Parameters | 975 at the default widths |
-| Published numbers | 122 in 36 tables, each learned from its published value |
+| Modules | 9 (metabolic 18 states, stress 6, appetite 5, cardiovascular 5, hepatobiliary 4, gastric 3, respiratory 2, circadian 2, thermoreg 1) |
+| States | 46 |
+| Observables | 23 |
+| Parameters | 986 at the default widths |
+| Published numbers | 133 in 40 tables, each learned from its published value |
 | Corrections | 2 |
 | Cohort specs | 2352 authored, 286 of them curves; 2745 training points and 636 held-out points |
 | Rules | 62 training, 0 held out |
@@ -26,9 +26,25 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 
 ## The model
 
-One network of nine modules over 44 states, stepped by explicit Euler at one
+One network of nine modules over 46 states, stepped by explicit Euler at one
 minute for every state. A person is a 32-number embedding; the median person
 is the zero embedding.
+
+**Glycerol, norepinephrine, salivary cortisol, cardiac output, and 86-sealed-paper baseline (2026-12-11):**
+added two ODE states (`glycerol` on metabolic, `norepinephrine` on stress;
+`STATE_DIM` 44 → 46) and three observables (`salivary_cortisol` via Coolens 1987
+CBG binding equilibrium on stress, `stroke_volume` and `cardiac_output` via
+Frank-Starling/Åstrand hemodynamics on cardiovascular; `OBSERVABLE_DIM` 20 → 23),
+adding 11 learnable published constants (`GLYCEROL`, `NOREPINEPHRINE`,
+`SALIVARY_CORTISOL`, `HEMODYNAMICS`; `986` parameters total, `133` published
+numbers in `40` tables, `0` legacy MLPs). All 5 additions are strictly
+behaviour-preserving on existing states.
+- **86-sealed-paper Mechanistic v2 baseline (`n = 633`, `n_draws = 4`, `seed = 0`):**
+  `median |z| = 0.951` (`90% CI [0.855, 1.047]`), `52.0% <= 1σ`, `80.3% <= 2σ`
+  (vs `0.951`, `52.3% <= 1σ`, `79.9% <= 2σ` with `rrp_gain = 1e-6`, confirming
+  `beta_rrp` closes the 8 mM clamp seam gap with zero regression on any family:
+  resting `0.761`, mixed_meal `0.888`, fasting `0.912`, oral_glucose `1.086`,
+  iv_glucose `1.136`, exercise `1.214`, clamp `1.595`).
 
 **First-phase β-cell RRP, postprandial triglycerides, and respiratory ventilation (2026-12-11):**
 added three metabolic states (`chylomicron_tg`, `triglycerides`, `beta_rrp`;

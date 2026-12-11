@@ -556,8 +556,8 @@
     {
       "what": "change from baseline during exercise of noradrenaline (Results, day 2 responses)",
       "missing": {
-        "kind": "marker",
-        "name": "norepinephrine"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -577,15 +577,15 @@
     {
       "what": "change from baseline during exercise of glycerol (Results, day 2 responses)",
       "missing": {
-        "kind": "marker",
-        "name": "glycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
       "what": "noradrenaline at baseline (Table 1)",
       "missing": {
-        "kind": "marker",
-        "name": "norepinephrine"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -605,8 +605,8 @@
     {
       "what": "glycerol at baseline (Table 1)",
       "missing": {
-        "kind": "marker",
-        "name": "glycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -75,8 +75,8 @@
     }
   ],
   "missing": {
-    "kind": "marker",
-    "name": "salivary_cortisol"
+    "kind": "source",
+    "name": "not_yet_entered"
   },
   "detail": "Every cortisol number here is salivary (essentially unbound) cortisol, which the model's serum cortisol series does not represent: the levels are not comparable, and ratios between times of day need not match either, because protein binding differs with concentration, so adding a salivary (free) cortisol series would let the untreated baseline diurnal profiles be entered, with wake time and bedtime marked as assumed."
 }

@@ -292,8 +292,8 @@
     {
       "what": "Basal plasma glycerol and whole-body lipolysis (Ra glycerol) (Tables 2 and 4)",
       "missing": {
-        "kind": "marker",
-        "name": "glycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

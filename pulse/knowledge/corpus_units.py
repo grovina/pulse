@@ -77,6 +77,9 @@ def normalise(unit: str) -> str:
 # Molecular weights (g/mol) behind the molar factors.
 _GLUCOSE_MW = 180.16
 _TG_MW = 885.43            # triolein, standard clinical triglyceride molar mass (1 mmol/L = 88.54 mg/dL)
+_GLYCEROL_MW = 92.09        # glycerol (C3H8O3) molar mass
+_NE_MW = 169.18             # norepinephrine (C8H11NO3) molar mass
+_NMOL_L_PER_UG_DL_CORT = 10000.0 / 362.46  # cortisol molar mass 362.46 g/mol -> nmol/L per ug/dL
 _MG_DL_PER_MMOL_L = _GLUCOSE_MW / 10.0          # 18.016
 _PMOL_PER_UU_ML = 6.0                           # insulin, SI
 _INSULIN_PMOL_L = 1.0 / _PMOL_PER_UU_ML
@@ -232,6 +235,16 @@ CONVERSIONS: dict[str, dict[str, tuple[float, float]]] = {
         "umol/l": (0.001, 0.0),
     },
     "beta_rrp": dict(_FRACTION),
+    "glycerol": {  # glycerol (_GLYCEROL_MW = 92.09 g/mol)
+        "mmol/l": (1.0, 0.0),
+        "umol/l": (0.001, 0.0),
+        "mg/dl": (10.0 / _GLYCEROL_MW, 0.0),
+        "mg/l": (1.0 / _GLYCEROL_MW, 0.0),
+    },
+    "norepinephrine": {  # norepinephrine (_NE_MW = 169.18 g/mol)
+        "pg/ml": (1.0, 0.0), "ng/l": (1.0, 0.0), "ng/ml": (1000.0, 0.0),
+        "pmol/l": (_pg_ml_per_pmol_l(_NE_MW), 0.0), "nmol/l": (_NE_MW, 0.0),
+    },
     # observables
     "glucose_infusion_rate": dict(_GLUCOSE_INFUSION),
     "glucose_disposal": dict(_GLUCOSE_INFUSION),
@@ -251,6 +264,16 @@ CONVERSIONS: dict[str, dict[str, tuple[float, float]]] = {
     "fat_oxidation_rate": dict(_SUBSTRATE_OXIDATION),
     "mean_arterial_pressure": dict(_PRESSURE),
     "pulse_pressure": dict(_PRESSURE),
+    "stroke_volume": {"ml": (1.0, 0.0), "l": (1000.0, 0.0)},
+    "cardiac_output": {"l/min": (1.0, 0.0), "ml/min": (0.001, 0.0)},
+    "salivary_cortisol": {  # free cortisol in saliva (nmol/L)
+        "nmol/l": (1.0, 0.0),
+        "ug/dl": (_NMOL_L_PER_UG_DL_CORT, 0.0),
+        "ng/ml": (_NMOL_L_PER_UG_DL_CORT / 10.0, 0.0),
+        "ug/l": (_NMOL_L_PER_UG_DL_CORT / 10.0, 0.0),
+        "ng/dl": (_NMOL_L_PER_UG_DL_CORT / 1000.0, 0.0),
+        "pg/ml": (_NMOL_L_PER_UG_DL_CORT / 10000.0, 0.0),
+    },
     "minute_ventilation": {"l/min": (1.0, 0.0), "ml/min": (0.001, 0.0), "l/s": (60.0, 0.0)},
     "tidal_volume": {"l": (1.0, 0.0), "ml": (0.001, 0.0)},
     "urinary_glucose": {
@@ -290,6 +313,9 @@ _OBSERVABLE_RANGE: dict[str, tuple[float, float]] = {
     "fat_oxidation_rate": (0.0, 3.0),
     "mean_arterial_pressure": (40.0, 180.0),
     "pulse_pressure": (10.0, 150.0),
+    "stroke_volume": (20.0, 220.0),
+    "cardiac_output": (1.5, 35.0),
+    "salivary_cortisol": (0.1, 150.0),
     "minute_ventilation": (2.0, 220.0),
     "tidal_volume": (0.15, 5.0),
     "urinary_glucose": (0.0, 1000.0),

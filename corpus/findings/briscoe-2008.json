@@ -316,8 +316,8 @@
     {
       "what": "Norepinephrine levels (nmol/L)",
       "missing": {
-        "kind": "marker",
-        "name": "norepinephrine"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

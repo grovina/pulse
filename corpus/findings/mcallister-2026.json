@@ -111,8 +111,8 @@
     {
       "what": "Salivary cortisol by group at four timepoints (Figure 4): a salivary level, not comparable with the model's blood cortisol",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

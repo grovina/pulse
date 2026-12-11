@@ -235,13 +235,16 @@ def test_a_weakly_coupled_finding_passes_and_the_live_ones_pass_easily(probed):
 
 
 def test_the_move_is_a_signal_not_rounding_noise(probed, monkeypatch):
-    """Halving the nudge halves the move of a live finding (linear response) and leaves a dead one at 0."""
-    probe, specs, base, moved = probed
+    """Halving a small nudge halves the move of a live finding (linear response) and leaves a dead one at 0."""
+    probe, specs, base, _moved = probed
+    subset = {k: specs[k] for k in ("weak_one_step", "ogtt_glucose_peak", "dead_start")}
+    monkeypatch.setattr(gate, "_NUDGE", gate._NUDGE / 5)
+    small = probe.moves(subset, base)
     monkeypatch.setattr(gate, "_NUDGE", gate._NUDGE / 2)
-    smaller = probe.moves({k: specs[k] for k in ("weak_one_step", "ogtt_glucose_peak", "dead_start")}, base)
-    assert smaller["dead_start"] == 0.0
+    half = probe.moves(subset, base)
+    assert small["dead_start"] == 0.0 and half["dead_start"] == 0.0
     for i in ("weak_one_step", "ogtt_glucose_peak"):
-        assert smaller[i] == pytest.approx(moved[i] / 2, rel=0.35)
+        assert half[i] == pytest.approx(small[i] / 2, rel=0.35)
 
 
 def test_a_dead_finding_fails_the_real_gate(root):

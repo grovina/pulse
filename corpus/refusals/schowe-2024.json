@@ -82,8 +82,8 @@
     }
   ],
   "missing": {
-    "kind": "marker",
-    "name": "salivary_cortisol"
+    "kind": "source",
+    "name": "not_yet_entered"
   },
   "detail": "Every outcome in the paper is salivary (free) cortisol in pregnant women, while the model's cortisol series is a circulating level in µg/dL with a different scale and, through protein binding, not necessarily the same diurnal ratios, so neither the levels nor ratios derived from them can be entered as that series without an unstated saliva-to-blood assumption."
 }

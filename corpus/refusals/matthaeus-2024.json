@@ -54,8 +54,8 @@
     }
   ],
   "missing": {
-    "kind": "marker",
-    "name": "salivary_cortisol"
+    "kind": "source",
+    "name": "not_yet_entered"
   },
   "detail": "Every cortisol result is salivary free cortisol, which the model has no series for (its cortisol is a blood level on a much higher scale); entering the stress-test response would also need a psychosocial-stress input and untransformed values, and food intake before the arrival baseline is not described."
 }

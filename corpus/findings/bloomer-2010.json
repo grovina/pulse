@@ -177,15 +177,15 @@
     {
       "what": "norepinephrine on the placebo arm at Pre, 2 h, 2.5 h and 4 h (Table 3, Norepinephrine (pg·mL -1) Placebo row)",
       "missing": {
-        "kind": "marker",
-        "name": "norepinephrine"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
       "what": "glycerol on the placebo arm at Pre, 2 h, 2.5 h and 4 h (Table 4, Glycerol (μg·mL -1) Placebo row)",
       "missing": {
-        "kind": "marker",
-        "name": "glycerol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

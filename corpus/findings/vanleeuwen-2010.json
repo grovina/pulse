@@ -274,8 +274,8 @@
     {
       "what": "clock time of the salivary cortisol peak, Table 1 and Results 3.1 (salivary cortisol, not the model's serum cortisol)",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

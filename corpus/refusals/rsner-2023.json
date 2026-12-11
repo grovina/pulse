@@ -47,8 +47,8 @@
     }
   ],
   "missing": {
-    "kind": "marker",
-    "name": "salivary_cortisol"
+    "kind": "source",
+    "name": "not_yet_entered"
   },
   "detail": "All of the paper's physiological measurements are salivary cortisol, which the model has no series for (its `cortisol` is blood cortisol, on a very different scale), and the stress responses would also need a psychosocial stress input (the Trier Social Stress Test) that the protocol cannot express."
 }

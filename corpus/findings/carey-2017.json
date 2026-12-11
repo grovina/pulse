@@ -249,8 +249,8 @@
     {
       "what": "Plasma norepinephrine at the 60 mg/dL step (control 258.6 ± 9.8 pg/mL)",
       "missing": {
-        "kind": "marker",
-        "name": "norepinephrine"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

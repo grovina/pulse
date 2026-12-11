@@ -154,8 +154,8 @@
     {
       "what": "Salivary cortisol at 08:00 and 20:00 over days 1 to 4: group means with minimum and maximum (Figure 6), each subject's values and trend R2 (Figures 1-5), and the baseline mean (Table 2). Salivary free cortisol is not the model's plasma total cortisol.",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -203,8 +203,8 @@
     {
       "what": "Correlation of salivary cortisol with perceived stress on day 3 (Figure 7), pooled over repeated measurements",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     }
   ]

@@ -354,7 +354,7 @@ def insulin_clamp_infusion_t(
 # 15: triglycerides, 16: beta_rrp.
 _TYPICALS = [
     95.0, 10.0, 70.0, 0.5, 0.1, 1.0, 2.0, 100.0, 400.0, 1.0, 0.0, 18.0,
-    0.0, 500.0, 0.0, 1.1, 1.0,
+    0.0, 500.0, 0.0, 1.1, 1.0, 0.07,
 ]
 # NORM_SCALE per species, in the same order, so the module can rebuild the RAW
 # concentration for the mass-action consumption term (iter 95).
@@ -363,7 +363,7 @@ _NORM_SCALES = [NORM_SCALE[i] for i in MODULE_MARKER_INDICES["metabolic"]]
 # theirs — they have explicit flux forms — but the slots keep the protocol uniform).
 _CONS_SCALES = [
     0.02, 0.1, 0.03, 0.04, 0.03, 0.02, 0.04, 7e-4, 3.3e-5, 2.5e-5, 0.02,
-    0.0, 0.0, 0.03, 0.011, 0.08, 0.05,
+    0.0, 0.0, 0.03, 0.011, 0.08, 0.05, 0.035,
 ]
 
 _GLUCOSE_IDX = 0
@@ -383,7 +383,8 @@ _C_PEPTIDE_IDX = 13
 _CHYLO_IDX = 14
 _TG_IDX = 15
 _RRP_IDX = 16
-_N_SPECIES = 17
+_GLYCEROL_IDX = 17
+_N_SPECIES = 18
 _PMOL_PER_UU_ML = 6.0          # SI/IUPAC insulin conversion: 1 µU/mL = 6.0 pmol/L
 _MMOL_PER_G_TG = 1000.0 / 885.43  # triolein molar mass 885.43 g/mol -> mmol per gram
 # Teacher PatientParams.k_pot / ins_phase2_frac. Population constants: a learned
@@ -968,11 +969,23 @@ BETA_RRP: dict[str, Published] = {
         "granule release gain relative to gamma; identified by acute insulin response "
         "(AIRg) and 8 mM clamp early-to-late ratio"),
 }
+GLYCEROL: dict[str, Published] = {
+    "k_glycerol": Published(
+        0.095,
+        "Bortz 1972 / Beylot 1987: plasma glycerol clearance rate (1/min, t1/2 ~7-8 min "
+        "from 8-10 mL/kg/min clearance over extracellular glycerol space); identified by "
+        "fasting and post-exercise glycerol decay"),
+    "glycerol_vol_scale": Published(
+        0.20,
+        "Coppack 1999 / Bortz 1972: V_plasma / V_ECF distribution-volume ratio (~45 / "
+        "225 mL/kg) scaling the 1:3 triglyceride lipolysis glycerol-to-FFA molar "
+        "stoichiometry into plasma glycerol concentration"),
+}
 _LAW_TABLES = (
     "ketogenesis", "rq_shift", "glucagon_drive", "amino_carbon", "glycogen_routing",
     "glycogen_store", "insulin_action", "fasting_insulin", "potentiator", "gng",
     "lipid_appearance", "mitochondria", "setpoint", "c_peptide", "triglycerides",
-    "beta_rrp",
+    "beta_rrp", "glycerol",
 )
 
 class MetabolicModule(PhysiologyModule):
@@ -1062,6 +1075,7 @@ class MetabolicModule(PhysiologyModule):
         self.c_peptide = PublishedNumbers(C_PEPTIDE)
         self.triglycerides = PublishedNumbers(TRIGLYCERIDES)
         self.beta_rrp = PublishedNumbers(BETA_RRP)
+        self.glycerol = PublishedNumbers(GLYCEROL)
 
         # Single linear per-person setpoint & sensitivity maps (zero-init => median person).
         def _zero_head() -> nn.Sequential:
@@ -1340,7 +1354,7 @@ class MetabolicModule(PhysiologyModule):
         deviations and the observables a study measures (``types.OBSERVABLES``). A
         rollout asks for them only when it is observing."""
         relu = torch.relu
-        (g, ins, gn, ffa, bhb, lac, hep, lgly, mgly, mito, xa, _fat, pot, cp, chylo, tg, rrp) = (
+        (g, ins, gn, ffa, bhb, lac, hep, lgly, mgly, mito, xa, _fat, pot, cp, chylo, tg, rrp, glyc) = (
             self.raw_state(state).unbind(-1))
         cort = (_CORT_CENTER + _CORT_NORM_SCALE * coupling[..., _CORTISOL_COUPLING_IDX]).clamp(min=0.05)
         glp1 = (_GLP1_CENTER + _GLP1_SCALE * coupling[..., _GLP1_COUPLING_IDX]).clamp(min=0.1)
@@ -1489,6 +1503,8 @@ class MetabolicModule(PhysiologyModule):
         rq = vco2 / vo2
         kcal_out = (WEIR_VO2 * vo2 + WEIR_VCO2 * vco2) / 1000.0
         ffa_rate = lipolysis - c["k_ffa"] * ffa + ffa_from_lipid
+        # Triglyceride hydrolysis yields 1 mol glycerol per 3 mol FFA.
+        glycerol_rate = (1.0 / 3.0) * c["glycerol_vol_scale"] * lipolysis - c["k_glycerol"] * glyc
 
         mito_rate = -c["k_mito"] * (mito - c["mito_sp"]) + d["mito_training"]
         lac_supra = relu(d["act"] - c["lac_thresh"])
@@ -1535,6 +1551,7 @@ class MetabolicModule(PhysiologyModule):
             "glucagon_stim": glucagon_stim, "glucagon_supp": glucagon_supp,
             "glucagon_restoring": glucagon_restoring, "gn_rate": gn_rate,
             "lipolysis": lipolysis, "ffa_from_lipid": ffa_from_lipid, "ffa_rate": ffa_rate,
+            "glycerol_rate": glycerol_rate,
             "kcal_in": kcal_in, "kcal_out": kcal_out, "rr_rise": rr_rise,
             "urinary": urinary,
             "fat_absorption": bile,
@@ -1584,7 +1601,7 @@ class MetabolicModule(PhysiologyModule):
             f["lactate_rate"], f["hep_rate"], f["liver_glycogen_rate"],
             f["muscle_glycogen_rate"], f["mito_rate"], f["xa_rate"], f["fat_rate"],
             f["pot_rate"], f["c_peptide_rate"], f["chylo_rate"], f["tg_rate"],
-            f["rrp_rate"],
+            f["rrp_rate"], f["glycerol_rate"],
         ], dim=-1)
         published = {"rr_rise": f["rr_rise"], "vco2": f["vco2"]}
         if observe:

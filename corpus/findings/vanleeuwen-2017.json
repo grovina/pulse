@@ -150,15 +150,15 @@
     {
       "what": "stroke volume, all columns (Table 1)",
       "missing": {
-        "kind": "marker",
-        "name": "stroke_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
       "what": "cardiac output, all columns (Table 1)",
       "missing": {
-        "kind": "marker",
-        "name": "cardiac_output"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -192,8 +192,8 @@
     {
       "what": "salivary cortisol, morning and afternoon values, Results and Fig. 3a (salivary, not the model's serum cortisol)",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

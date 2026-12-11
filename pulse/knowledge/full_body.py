@@ -1694,6 +1694,8 @@ def simulate_full_body(
     Chylo = 0.0
     TG = 1.1
     RRP = 1.0
+    Glyc = 0.07
+    NE = 250.0
     ns = noise_scale
 
     # Iter 91: the `(1 + Ib/IC50_ghr)` factor was a COMPENSATION for the standing suppression
@@ -1815,6 +1817,7 @@ def simulate_full_body(
                      * lipolysis_scale(I, params.Ib, params.IC50_lip, debt)
                      * (1.0 + LIP_EPI_GAIN * _epi_drive(Epi)))
         dFFA = lipolysis - params.k_ffa * FFA + 0.01 * Ra_fat
+        dGlyc = (1.0 / 3.0) * 0.20 * lipolysis - 0.095 * Glyc
 
         # glyco_depletion ∈ [0,1): 0 when the liver is full (fed calibration —
         # ketosis unchanged), rising as it empties to drive the fuel switch.
@@ -1966,6 +1969,8 @@ def simulate_full_body(
         sns_target = _sns_target(act, sleep_depth, G)
         dSns = -K_SNS * (Sns - sns_target)
         dEpi = -K_EPI * (Epi - _epi_target(Sns))
+        ne_target = max(250.0 + 1800.0 * (Sns - SNS_B) / SNS_ACT, 75.0)
+        dNE = -0.25 * (NE - ne_target)
         dCRH += act_crh * act
         dACTH = -params.k_acth * (ACTH - params.acth_per_crh * max(CRH, 0.0))
 
@@ -2100,6 +2105,8 @@ def simulate_full_body(
         Chylo = max(Chylo + dChylo, 0.0)
         TG = max(TG + dTG + rng.normal(0, ns * 0.02), 0.1)
         RRP = min(max(RRP + dRRP, 0.0), 2.0)
+        Glyc = max(Glyc + dGlyc + rng.normal(0, ns * 0.002), 0.005)
+        NE = max(NE + dNE + rng.normal(0, ns * 5.0), 10.0)
         offset, debt = step_clock(offset, debt, t_abs / 60.0, sleep_depth)
 
         trajectory[t] = [
@@ -2135,6 +2142,8 @@ def simulate_full_body(
             Chylo,
             TG,
             RRP,
+            Glyc,
+            NE,
         ]
 
     return trajectory, absorption_profile

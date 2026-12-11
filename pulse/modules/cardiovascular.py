@@ -123,6 +123,20 @@ HEART_RATE_LAWS: dict[str, Published] = {
         _HRV_HR_FLOOR, "hand-set, no study; identified by HRV against heart rate in athletes "
         "with a resting rate below 50"),
 }
+HEMODYNAMICS: dict[str, Published] = {
+    "sv_rest_ml": Published(
+        75.0,
+        "Guyton & Hall / Astrand 1964: resting adult stroke volume (mL, giving ~4.9 L/min "
+        "cardiac output at 65 bpm); identified by resting stroke volume and cardiac output"),
+    "sv_ex_gain": Published(
+        0.45,
+        "Astrand 1964 (J Appl Physiol 19:268): fractional stroke volume plateau rise during "
+        "aerobic exercise via Frank-Starling venous return and sympathetic inotropy"),
+    "sv_act_k": Published(
+        0.25,
+        "Astrand 1964: half-saturation activity level at which stroke volume reaches half "
+        "its exercise plateau (near-plateau by ~40-50% VO2max)"),
+}
 
 
 class CardiovascularModule(PhysiologyModule):
@@ -167,6 +181,7 @@ class CardiovascularModule(PhysiologyModule):
         self._act_pp_raw = nn.Parameter(torch.tensor(inv_softplus(_ACT_PP_GAIN)))
         self.act_dbp_gain = nn.Parameter(torch.tensor(_ACT_DBP_GAIN, dtype=torch.float32))
         self.heart_rate_laws = PublishedNumbers(HEART_RATE_LAWS)
+        self.hemodynamics = PublishedNumbers(HEMODYNAMICS)
 
         self.register_buffer("cvs_norm_center", torch.tensor(_CVS_NORM_CENTER, dtype=torch.float32))
         self.register_buffer("cvs_norm_scale", torch.tensor(_CVS_NORM_SCALE, dtype=torch.float32))
@@ -219,6 +234,7 @@ class CardiovascularModule(PhysiologyModule):
             "act_pp_gain": sp_fn(self._act_pp_raw),
             "act_dbp_gain": self.act_dbp_gain,
             **self.heart_rate_laws(),
+            **self.hemodynamics(),
         }
 
     def drives(
@@ -321,9 +337,16 @@ class CardiovascularModule(PhysiologyModule):
         if not observe:
             return rate, {}
         raw_s = self.cvs_norm_center + self.cvs_norm_scale * state[..., :_N_STATE]
-        sbp, dbp = raw_s[..., _SBP], raw_s[..., _DBP]
+        hr, sbp, dbp = raw_s[..., _HR], raw_s[..., _SBP], raw_s[..., _DBP]
         pp = sbp - dbp
+        act = drv["activity"].clamp(min=0.0)
+        sv = const["sv_rest_ml"] * (
+            1.0 + const["sv_ex_gain"] * act / (act + const["sv_act_k"])
+        )
+        co = hr * sv / 1000.0
         return rate, {
             "mean_arterial_pressure": dbp + pp / 3.0,
             "pulse_pressure": pp,
+            "stroke_volume": sv,
+            "cardiac_output": co,
         }

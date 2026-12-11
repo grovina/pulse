@@ -26,8 +26,8 @@
     }
   ],
   "missing": {
-    "kind": "marker",
-    "name": "salivary_cortisol"
+    "kind": "source",
+    "name": "not_yet_entered"
   },
   "detail": "The only physiology the model carries in this paper is cortisol, and it was measured in saliva (nmol/L), a different and much lower-reading assay than the model's serum cortisol, so the numbers cannot be entered; the other outcomes (fMRI, PET, VAS, reaction time) have no series in the model."
 }

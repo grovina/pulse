@@ -272,15 +272,15 @@
     {
       "what": "stroke volume, control (Table 2: 168.4 ± 30.87 mL)",
       "missing": {
-        "kind": "marker",
-        "name": "stroke_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
       "what": "cardiac output, control (Table 2: 25.93 ± 4.04 l/min)",
       "missing": {
-        "kind": "marker",
-        "name": "cardiac_output"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

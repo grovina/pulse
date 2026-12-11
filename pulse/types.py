@@ -372,6 +372,16 @@ MARKERS = [
         "beta_rrp", "Beta-cell readily releasable pool", "fraction", System.METABOLIC, 1.0,
         "internal", 0, 2, "#0ea5e9", "Sparkles",
     ),
+    # Plasma glycerol (mmol/L): 1:3 stoichiometry with triglyceride lipolysis FFA release.
+    MarkerDef(
+        "glycerol", "Glycerol", "mmol/L", System.METABOLIC, 0.07,
+        "metabolic", 0, 2, "#f59e0b", "Droplet",
+    ),
+    # Plasma norepinephrine (pg/mL): sympathetic nerve-terminal spillover driven by sns_tone.
+    MarkerDef(
+        "norepinephrine", "Norepinephrine", "pg/mL", System.STRESS, 250.0,
+        "stress", 0, 6000, "#dc2626", "Zap",
+    ),
 ]
 
 STATE_DIM = len(MARKERS)
@@ -499,9 +509,13 @@ OBSERVABLES: tuple[ObservableDef, ...] = (
     # Frayn (1983) non-protein indirect calorimetry stoichiometry from vo2/vco2.
     ObservableDef("carbohydrate_oxidation_rate", "Carbohydrate oxidation rate", "g/min", "metabolic"),
     ObservableDef("fat_oxidation_rate", "Fat oxidation rate", "g/min", "metabolic"),
-    # Derived arterial pressure summaries from SBP and DBP.
+    # Derived arterial pressure and cardiac hemodynamics from HR, SBP, DBP, and activity.
     ObservableDef("mean_arterial_pressure", "Mean arterial pressure", "mmHg", "cardiovascular"),
     ObservableDef("pulse_pressure", "Pulse pressure", "mmHg", "cardiovascular"),
+    ObservableDef("stroke_volume", "Stroke volume", "mL", "cardiovascular"),
+    ObservableDef("cardiac_output", "Cardiac output", "L/min", "cardiovascular"),
+    # Unbound free cortisol fraction in saliva via CBG binding equilibrium (Coolens 1987).
+    ObservableDef("salivary_cortisol", "Salivary cortisol", "nmol/L", "stress"),
     # Alveolar + dead-space ventilation (West Ch. 2) from metabolic VCO2 and respiratory rate.
     ObservableDef("minute_ventilation", "Minute ventilation", "L/min", "respiratory"),
     ObservableDef("tidal_volume", "Tidal volume", "L", "respiratory"),
@@ -585,6 +599,8 @@ NORM_SCALE = [
     20.0,   # chylomicron_tg: ±20 g dietary fat in lymphatic transit
     0.6,    # triglycerides: ±0.6 mmol/L (fasting ~1.1, postprandial rise +0.5..+1.0)
     0.5,    # beta_rrp: ±0.5 fraction of basal readily releasable granule pool
+    0.05,   # glycerol: ±0.05 mmol/L (fasting ~0.07, rises with lipolysis during fasting/exercise)
+    250.0,  # norepinephrine: ±250 pg/mL (rest ~250, rises 4-10x with exercise/sympathetic stress)
 ]
 
 # Diagnostic envelopes (lab display, sanity tests). NOT applied by the

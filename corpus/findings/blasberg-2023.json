@@ -73,8 +73,8 @@
     {
       "what": "Salivary cortisol before the stressor (-50 min, Figure 2A, ln nmol/L); salivary free cortisol is not the model's plasma cortisol",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

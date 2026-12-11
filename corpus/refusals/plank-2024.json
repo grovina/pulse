@@ -47,8 +47,8 @@
     }
   ],
   "missing": {
-    "kind": "marker",
-    "name": "salivary_cortisol"
+    "kind": "source",
+    "name": "not_yet_entered"
   },
   "detail": "The only cortisol measured is salivary, at a few nmol/L, which is not comparable with the model's blood cortisol. The other outcomes (alpha-amylase, IL-6) have no model series, and the stress-test responses would also need a psychosocial stress input."
 }

@@ -146,8 +146,8 @@
     {
       "what": "noradrenaline (norepinephrine) before the load and at minute 60, OGTT-alone control (Table 1)",
       "missing": {
-        "kind": "marker",
-        "name": "norepinephrine"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -68,8 +68,8 @@
     }
   ],
   "missing": {
-    "kind": "marker",
-    "name": "salivary_cortisol"
+    "kind": "source",
+    "name": "not_yet_entered"
   },
   "detail": "The physiological measurements are all salivary cortisol or salivary alpha-amylase, and the model has no series for either (its cortisol is the blood level, which salivary values cannot stand in for), so a salivary cortisol series is the piece that would let the Table 1 cortisol baselines be entered; the stress response would also need a psychosocial stress input."
 }

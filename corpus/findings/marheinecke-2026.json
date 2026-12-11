@@ -215,8 +215,8 @@
     {
       "what": "Salivary cortisol at nine time points including baseline, both groups (Figure 3), and cortisol responder rates",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

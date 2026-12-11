@@ -54,7 +54,7 @@ from ..published import Published, PublishedNumbers
 from ..sympathoadrenal import ADRENAL, K_EPI, K_SNS, SNS_ACT, SNS_B
 from ..types import (
     MARKER_INDEX, MARKERS, MODULE_COUPLING_CHANNELS, MODULE_MARKER_INDICES,
-    NORM_CENTER, NORM_SCALE,
+    NORM_CENTER, NORM_SCALE, OBSERVABLES,
 )
 
 _N_COUPLING = len(MODULE_COUPLING_CHANNELS["stress"])
@@ -65,14 +65,16 @@ _ACTH_IDX = 1
 _CRH_IDX = 2
 _SNS_IDX = 3
 _EPI_IDX = 4
+_NE_IDX = 5
 
 _STRESS_IDS = tuple(MARKERS[i].id for i in MODULE_MARKER_INDICES["stress"])
-if _STRESS_IDS != ("cortisol", "acth", "crh", "sns_tone", "epinephrine"):
+if _STRESS_IDS != ("cortisol", "acth", "crh", "sns_tone", "epinephrine", "norepinephrine"):
     raise RuntimeError(f"stress marker order changed: {_STRESS_IDS}")
 
 _TYPICALS = [NORM_CENTER[i] for i in MODULE_MARKER_INDICES["stress"]]
 _NORM_SCALES = [NORM_SCALE[i] for i in MODULE_MARKER_INDICES["stress"]]
-_CONS_SCALES = [0.02, 0.04, 0.08, K_SNS, K_EPI]
+_CONS_SCALES = [0.02, 0.04, 0.08, K_SNS, K_EPI, 0.25]
+_NMOL_L_PER_UG_DL_CORT = 10000.0 / 362.46  # cortisol molar mass 362.46 g/mol
 
 _CORT_B = float(_TYPICALS[_CORTISOL_IDX])
 _ACTH_B = float(_TYPICALS[_ACTH_IDX])
@@ -122,6 +124,34 @@ STRESS_FLOORS: dict[str, Published] = {
         _EPI_FLOOR_FRAC, "hand-set; identified by plasma epinephrine asleep as a share of "
         "its resting level", fraction=True),
 }
+NOREPINEPHRINE: dict[str, Published] = {
+    "ne_b": Published(
+        250.0,
+        "Cryer 1980 / Christensen 1983: resting supine/seated plasma norepinephrine "
+        "(pg/mL, ~1.5 nmol/L); identified by resting catecholamine cohorts"),
+    "ne_sns_span": Published(
+        1800.0,
+        "Christensen 1983 / Esler 1990: plasma norepinephrine spillover rise per unit "
+        "sympathetic tone excess (pg/mL); identified by exercise and orthostatic stress"),
+    "k_ne": Published(
+        0.25,
+        "Esler 1990: plasma norepinephrine clearance rate (1/min, t1/2 ~2.5-3 min); "
+        "identified by post-exercise and post-infusion norepinephrine decay"),
+}
+SALIVARY_CORTISOL: dict[str, Published] = {
+    "cbg_capacity_nmol_l": Published(
+        650.0,
+        "Coolens, Van Baelen & Heyns 1987 (J Steroid Biochem 26:197): corticosteroid-"
+        "binding globulin (CBG) binding capacity in plasma (nmol/L)"),
+    "cbg_kd_nmol_l": Published(
+        30.0,
+        "Coolens 1987: cortisol-CBG equilibrium dissociation constant (nmol/L); sets "
+        "the nonlinear free-cortisol surge when total cortisol exceeds CBG saturation"),
+    "saliva_cort_frac": Published(
+        0.65,
+        "Vining 1983 / Kirschbaum 1994: salivary-to-unbound-plasma cortisol ratio "
+        "(accounting for parotid 11beta-HSD2 conversion to cortisone)", fraction=True),
+}
 
 
 def _open_loop(
@@ -160,13 +190,30 @@ def _epi_target(sns: torch.Tensor, c: dict[str, torch.Tensor]) -> torch.Tensor:
     return torch.maximum(raw, c["epi_floor"])
 
 
+def _ne_target(sns: torch.Tensor, c: dict[str, torch.Tensor]) -> torch.Tensor:
+    raw = c["ne_b"] + c["ne_sns_span"] * (sns - SNS_B) / SNS_ACT
+    return torch.maximum(raw, 0.3 * c["ne_b"])
+
+
+def _salivary_cortisol_nmol_l(
+    cort_ug_dl: torch.Tensor, c: dict[str, torch.Tensor],
+) -> torch.Tensor:
+    """Coolens (1987) CBG mass-action equilibrium for unbound free cortisol in saliva."""
+    total = cort_ug_dl.clamp(min=0.0) * _NMOL_L_PER_UG_DL_CORT
+    kd = c["cbg_kd_nmol_l"]
+    b = c["cbg_capacity_nmol_l"] + kd - total
+    free = 0.5 * (-b + torch.sqrt((b * b + 4.0 * kd * total).clamp(min=1e-12)))
+    return c["saliva_cort_frac"] * free.clamp(min=0.0)
+
+
 class StressModule(PhysiologyModule):
     external_inputs = ("sleep_wake", "activity")
+    observables = tuple(o.id for o in OBSERVABLES if o.module == "stress")
 
     def __init__(self, embedding_dim: int, hidden_dim: int = 32):
         super().__init__()
-        self.n_state = 5
-        self.n_species = 5
+        self.n_state = 6
+        self.n_species = 6
         self.n_coupling = _N_COUPLING
         self.embedding_dim = embedding_dim
         self._register_species_scale(_TYPICALS, _NORM_SCALES)
@@ -180,6 +227,8 @@ class StressModule(PhysiologyModule):
         self.adrenal = PublishedNumbers(ADRENAL)
         self.hpa_rhythm = PublishedNumbers(HPA_RHYTHM)
         self.stress_floors = PublishedNumbers(STRESS_FLOORS)
+        self.norepinephrine = PublishedNumbers(NOREPINEPHRINE)
+        self.salivary_cortisol = PublishedNumbers(SALIVARY_CORTISOL)
         self.cort_baseline_net = nn.Sequential(nn.Linear(embedding_dim, 1))
         with torch.no_grad():
             self.cort_baseline_net[0].weight.zero_()
@@ -201,6 +250,8 @@ class StressModule(PhysiologyModule):
             **self.adrenal(),
             **self.hpa_rhythm(),
             **self.stress_floors(),
+            **self.norepinephrine(),
+            **self.salivary_cortisol(),
         }
         # The asymmetric HPA drive's rise length and the end of its decline.
         rise = torch.remainder(consts["hpa_peak_h"] - consts["hpa_rise_start_h"], 24.0)
@@ -248,6 +299,7 @@ class StressModule(PhysiologyModule):
         crh = raw_s[..., _CRH_IDX]
         sns = raw_s[..., _SNS_IDX]
         epi = raw_s[..., _EPI_IDX]
+        ne = raw_s[..., _NE_IDX]
         g = (_GLUCOSE_CENTER + _GLUCOSE_SCALE * coupling[..., 0]).clamp(min=1.0)
         offset = _PHASE_CENTER + _PHASE_SCALE * coupling[..., _PHASE_COUPLING]
         hour = torch.remainder(drv["hour"] - offset, 24.0)
@@ -264,4 +316,20 @@ class StressModule(PhysiologyModule):
         sns_target = _sns_target(drv["sns_drive"], g, const)
         d_sns = const["k_sns"] * (sns_target - sns)
         d_epi = const["k_epi"] * (_epi_target(sns, const) - epi)
-        return torch.stack([d_cort, d_acth, d_crh, d_sns, d_epi], dim=-1)
+        d_ne = const["k_ne"] * (_ne_target(sns, const) - ne)
+        return torch.stack([d_cort, d_acth, d_crh, d_sns, d_epi, d_ne], dim=-1)
+
+    def step_published(
+        self,
+        state: torch.Tensor,
+        coupling: torch.Tensor,
+        const: dict[str, torch.Tensor],
+        drv: dict[str, torch.Tensor],
+        raw: dict[object, torch.Tensor],
+        observe: bool = False,
+    ) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
+        rate = self.step(state, coupling, const, drv, raw)
+        if not observe:
+            return rate, {}
+        cort = self.raw_state(state)[..., _CORTISOL_IDX]
+        return rate, {"salivary_cortisol": _salivary_cortisol_nmol_l(cort, const)}

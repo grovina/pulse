@@ -26,8 +26,8 @@
     }
   ],
   "missing": {
-    "kind": "marker",
-    "name": "salivary_cortisol"
+    "kind": "source",
+    "name": "not_yet_entered"
   },
   "detail": "The paper measures only salivary cortisol, in nmol/L. The model's cortisol series is serum or plasma in µg/dL, and the converted salivary values (about 0.3 µg/dL) fall below its plausible range. The paper also prints geometric SDs with no CI, and the dexamethasone dose is an input the protocol cannot express."
 }

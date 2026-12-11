@@ -168,8 +168,8 @@
     {
       "what": "Salivary cortisol before and after the control task and at +15 and +30 min, resting group (Figures 2A and 3A), and its AUCI (Table 2). The model's cortisol is the blood level, not saliva",
       "missing": {
-        "kind": "marker",
-        "name": "salivary_cortisol"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

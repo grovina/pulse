@@ -128,15 +128,15 @@
     {
       "what": "stroke volume index of the healthy controls, supine, end-tilt and delta (Table 2, SVI rows)",
       "missing": {
-        "kind": "marker",
-        "name": "stroke_volume"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
       "what": "cardiac index of the healthy controls, supine, end-tilt and delta (Table 2, CI rows)",
       "missing": {
-        "kind": "marker",
-        "name": "cardiac_output"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
