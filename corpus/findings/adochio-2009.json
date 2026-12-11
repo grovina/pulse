@@ -114,11 +114,59 @@
         "where": "Table 2, row 'Leptin (ng/mL)', column EC",
         "quote": "Leptin (ng/mL) | 6.2 ± 1.6"
       }
+    },
+    {
+      "id": "fasting_triglycerides_eucaloric",
+      "description": "Fasting triglycerides after 5 days of eucaloric feeding",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_after_eucaloric"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 69.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.9,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 2, row 'Triglycerides (mg/dL)', column EC",
+        "quote": "Triglycerides (mg/dL) | 69.1 ± 5.9"
+      }
+    },
+    {
+      "id": "fasting_glycerol_eucaloric",
+      "description": "Fasting glycerol after 5 days of eucaloric feeding (printed as μM/L, i.e., umol/L)",
+      "marker": "glycerol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_after_eucaloric"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 72.1,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.8,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 2, row 'Glycerol (μM/L)', column EC",
+        "quote": "Glycerol (μM/L) | 72.1 ± 7.8"
+      }
     }
   ],
   "left_out": [
     {
-      "what": "Fasting glucose, FFA, leptin and insulin after 5 days of 40% high-carbohydrate or high-fat overfeeding (Table 2, columns HC and HF). Diet grams are printed only as an example for a 2000 kcal eucaloric person; the group's intake and meal times are not given.",
+      "what": "Fasting glucose, FFA, leptin, triglycerides, glycerol and insulin after 5 days of 40% high-carbohydrate or high-fat overfeeding (Table 2, columns HC and HF). Diet grams are printed only as an example for a 2000 kcal eucaloric person; the group's intake and meal times are not given.",
       "missing": {
         "kind": "source",
         "name": "input_not_printed"
@@ -143,20 +191,6 @@
       "missing": {
         "kind": "input",
         "name": "unit_per_fat_free_mass"
-      }
-    },
-    {
-      "what": "Fasting triglycerides (Table 2); the series `triglycerides` exists now, so this is enterable and waits for a reader",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
-      }
-    },
-    {
-      "what": "Fasting glycerol (Table 2)",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
       }
     },
     {

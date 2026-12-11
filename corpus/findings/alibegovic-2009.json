@@ -265,18 +265,210 @@
         "where": "Table 2, Respiration quotient (basal), FDR before bed rest",
         "quote": "Respiration quotient | 0.83 ± 0.02 | 0.82 ± 0.03 | 0.87 ± 0.04† | 0.86 ± 0.05†"
       }
+    },
+    {
+      "id": "con_basal_c_peptide",
+      "description": "Basal fasting plasma C-peptide, CON before bed rest",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "con_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 376.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 168.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma C-peptide, Basal, CON before bed rest",
+        "quote": "Basal | 522 ± 117 | 376 ± 168‡ | 678 ± 201† | 472 ± 187†§"
+      }
+    },
+    {
+      "id": "fdr_basal_c_peptide",
+      "description": "Basal fasting plasma C-peptide, FDR before bed rest",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fdr_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 522.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 117.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma C-peptide, Basal, FDR before bed rest",
+        "quote": "Basal | 522 ± 117 | 376 ± 168‡ | 678 ± 201† | 472 ± 187†§"
+      }
+    },
+    {
+      "id": "con_basal_glycerol",
+      "description": "Basal fasting plasma glycerol, CON before bed rest",
+      "marker": "glycerol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "con_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 89.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 35.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma glycerol, Basal, CON before bed rest",
+        "quote": "Basal | 65 ± 17 | 89 ± 35‡ | 67 ± 18 | 65 ± 28†"
+      }
+    },
+    {
+      "id": "fdr_basal_glycerol",
+      "description": "Basal fasting plasma glycerol, FDR before bed rest",
+      "marker": "glycerol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fdr_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 65.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 17.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma glycerol, Basal, FDR before bed rest",
+        "quote": "Basal | 65 ± 17 | 89 ± 35‡ | 67 ± 18 | 65 ± 28†"
+      }
+    },
+    {
+      "id": "con_basal_triglycerides",
+      "description": "Basal fasting plasma triglycerides, CON before bed rest",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "con_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 0.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, Triglycerides (mmol/l), CON before bed rest",
+        "quote": "Triglycerides (mmol/l) | 1.1 ± 0.4 | 0.9 ± 0.4 | 1.3 ± 0.5 | 1.0 ± 0.5§"
+      }
+    },
+    {
+      "id": "fdr_basal_triglycerides",
+      "description": "Basal fasting plasma triglycerides, FDR before bed rest",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fdr_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 1.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Triglycerides (mmol/l), FDR before bed rest",
+        "quote": "Triglycerides (mmol/l) | 1.1 ± 0.4 | 0.9 ± 0.4 | 1.3 ± 0.5 | 1.0 ± 0.5§"
+      }
+    },
+    {
+      "id": "con_basal_lactate",
+      "description": "Basal fasting plasma lactate, CON before bed rest",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "con_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 0.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma lactate, Basal, CON before bed rest",
+        "quote": "Basal | 0.6 ± 0.1 | 0.7 ± 0.3 | 0.8 ± 0.3† | 0.7 ± 0.2"
+      }
+    },
+    {
+      "id": "fdr_basal_lactate",
+      "description": "Basal fasting plasma lactate, FDR before bed rest",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fdr_basal_prebedrest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 150
+      },
+      "value": 0.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.1,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma lactate, Basal, FDR before bed rest",
+        "quote": "Basal | 0.6 ± 0.1 | 0.7 ± 0.3 | 0.8 ± 0.3† | 0.7 ± 0.2"
+      }
     }
   ],
   "left_out": [
     {
-      "what": "all after-bed-rest values (9 days of bed rest): glucose, insulin, FFA, RQ, M value, HIR, lipolysis (Tables 2-4)",
+      "what": "all after-bed-rest values (9 days of bed rest): glucose, insulin, C-peptide, glycerol, triglycerides, lactate, FFA, RQ, M value, HIR, lipolysis (Tables 1-4)",
       "missing": {
         "kind": "input",
         "name": "bed_rest"
       }
     },
     {
-      "what": "Hyperinsulinemic-euglycemic clamp at 80 mU/m2/min: measured insulin-stimulated plasma insulin and glucose, M value and glucose/fat oxidation (Table 2), expressible with a measured insulin plateau but not yet entered",
+      "what": "Hyperinsulinemic-euglycemic clamp at 80 mU/m2/min: measured insulin-stimulated plasma insulin, glucose, C-peptide, glycerol, lactate, M value and glucose/fat oxidation (Table 2), expressible with a measured insulin plateau but not yet entered",
       "missing": {
         "kind": "source",
         "name": "not_yet_entered"
@@ -290,28 +482,7 @@
       }
     },
     {
-      "what": "Basal plasma glycerol and whole-body lipolysis (Ra glycerol) (Tables 2 and 4)",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
-      }
-    },
-    {
-      "what": "Basal and insulin-stimulated plasma C-peptide (Table 2); the series `c_peptide` exists now, so this is enterable and waits for a reader",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
-      }
-    },
-    {
       "what": "IVGTT first-phase insulin response, AUC10min and PHI1 (Table 2); IVGTT sampling minutes are printed in the Methods (150-160 min) so these are not yet entered",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
-      }
-    },
-    {
-      "what": "Basal and insulin-stimulated plasma lactate (Table 2)",
       "missing": {
         "kind": "source",
         "name": "not_yet_entered"

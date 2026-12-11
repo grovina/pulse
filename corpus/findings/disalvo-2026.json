@@ -407,6 +407,294 @@
         "where": "Table 3, row 'V˙O2 (L/min)', Female column, 80 W (means ± SD per the table note; header n = 21, footnote V˙O2 n = 39 for the group, so n = 18 is the least per sex)",
         "quote": "V˙O2 (L/min) | 1.29 ± 0.16"
       }
+    },
+    {
+      "id": "male_rest_sv",
+      "description": "Stroke volume at semi-upright rest, males (last 30 s of the stage, read as minute 4 of the arm)",
+      "marker": "stroke_volume",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_cycling"
+      ],
+      "window": {
+        "start_min": 4,
+        "end_min": 5
+      },
+      "value": 73.0,
+      "unit": "mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 21.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'SV (mL)', Male column, semi-upright rest (means ± SD per the table note; header n = 21, footnote SV n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "SV (mL)+m,^ | 62 ± 18a , b | 75 ± 19c | 80 ± 21 | 73 ± 21 | 87 ± 19 | 94 ± 21 | 53 ± 8 | 64 ± 9 | 68 ± 11"
+      }
+    },
+    {
+      "id": "male_40_sv",
+      "description": "Stroke volume at 40 W, males (last 30 s of the stage, read as minute 9 of the arm)",
+      "marker": "stroke_volume",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_cycling"
+      ],
+      "window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 87.0,
+      "unit": "mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 19.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'SV (mL)', Male column, 40 W (means ± SD per the table note; header n = 21, footnote SV n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "SV (mL)+m,^ | 62 ± 18a , b | 75 ± 19c | 80 ± 21 | 73 ± 21 | 87 ± 19 | 94 ± 21 | 53 ± 8 | 64 ± 9 | 68 ± 11"
+      }
+    },
+    {
+      "id": "male_80_sv",
+      "description": "Stroke volume at 80 W, males (last 30 s of the stage, read as minute 14 of the arm)",
+      "marker": "stroke_volume",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_cycling"
+      ],
+      "window": {
+        "start_min": 14,
+        "end_min": 15
+      },
+      "value": 94.0,
+      "unit": "mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 21.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'SV (mL)', Male column, 80 W (means ± SD per the table note; header n = 21, footnote SV n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "SV (mL)+m,^ | 62 ± 18a , b | 75 ± 19c | 80 ± 21 | 73 ± 21 | 87 ± 19 | 94 ± 21 | 53 ± 8 | 64 ± 9 | 68 ± 11"
+      }
+    },
+    {
+      "id": "female_rest_sv",
+      "description": "Stroke volume at semi-upright rest, females (last 30 s of the stage, read as minute 4 of the arm)",
+      "marker": "stroke_volume",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_cycling"
+      ],
+      "window": {
+        "start_min": 4,
+        "end_min": 5
+      },
+      "value": 53.0,
+      "unit": "mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'SV (mL)', Female column, semi-upright rest (means ± SD per the table note; header n = 21, footnote SV n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "SV (mL)+m,^ | 62 ± 18a , b | 75 ± 19c | 80 ± 21 | 73 ± 21 | 87 ± 19 | 94 ± 21 | 53 ± 8 | 64 ± 9 | 68 ± 11"
+      }
+    },
+    {
+      "id": "female_40_sv",
+      "description": "Stroke volume at 40 W, females (last 30 s of the stage, read as minute 9 of the arm)",
+      "marker": "stroke_volume",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_cycling"
+      ],
+      "window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 64.0,
+      "unit": "mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'SV (mL)', Female column, 40 W (means ± SD per the table note; header n = 21, footnote SV n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "SV (mL)+m,^ | 62 ± 18a , b | 75 ± 19c | 80 ± 21 | 73 ± 21 | 87 ± 19 | 94 ± 21 | 53 ± 8 | 64 ± 9 | 68 ± 11"
+      }
+    },
+    {
+      "id": "female_80_sv",
+      "description": "Stroke volume at 80 W, females (last 30 s of the stage, read as minute 14 of the arm)",
+      "marker": "stroke_volume",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_cycling"
+      ],
+      "window": {
+        "start_min": 14,
+        "end_min": 15
+      },
+      "value": 68.0,
+      "unit": "mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'SV (mL)', Female column, 80 W (means ± SD per the table note; header n = 21, footnote SV n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "SV (mL)+m,^ | 62 ± 18a , b | 75 ± 19c | 80 ± 21 | 73 ± 21 | 87 ± 19 | 94 ± 21 | 53 ± 8 | 64 ± 9 | 68 ± 11"
+      }
+    },
+    {
+      "id": "male_rest_co",
+      "description": "Cardiac output at semi-upright rest, males (last 30 s of the stage, read as minute 4 of the arm)",
+      "marker": "cardiac_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_cycling"
+      ],
+      "window": {
+        "start_min": 4,
+        "end_min": 5
+      },
+      "value": 4.5,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.1,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'Q˙ (L/min)', Male column, semi-upright rest (means ± SD per the table note; header n = 21, footnote Q˙ n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "Q˙ (L/min)+m,^ | 4.1 ± 0.9a , b | 7.5 ± 1.3c | 9.9 ± 1.7 | 4.5 ± 1.1 | 7.9 ± 1.5 | 10.4 ± 1.9 | 3.8 ± 0.5 | 7.1 ± 0.9 | 9.3 ± 1.4"
+      }
+    },
+    {
+      "id": "male_40_co",
+      "description": "Cardiac output at 40 W, males (last 30 s of the stage, read as minute 9 of the arm)",
+      "marker": "cardiac_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_cycling"
+      ],
+      "window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 7.9,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.5,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'Q˙ (L/min)', Male column, 40 W (means ± SD per the table note; header n = 21, footnote Q˙ n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "Q˙ (L/min)+m,^ | 4.1 ± 0.9a , b | 7.5 ± 1.3c | 9.9 ± 1.7 | 4.5 ± 1.1 | 7.9 ± 1.5 | 10.4 ± 1.9 | 3.8 ± 0.5 | 7.1 ± 0.9 | 9.3 ± 1.4"
+      }
+    },
+    {
+      "id": "male_80_co",
+      "description": "Cardiac output at 80 W, males (last 30 s of the stage, read as minute 14 of the arm)",
+      "marker": "cardiac_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "male_cycling"
+      ],
+      "window": {
+        "start_min": 14,
+        "end_min": 15
+      },
+      "value": 10.4,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.9,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'Q˙ (L/min)', Male column, 80 W (means ± SD per the table note; header n = 21, footnote Q˙ n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "Q˙ (L/min)+m,^ | 4.1 ± 0.9a , b | 7.5 ± 1.3c | 9.9 ± 1.7 | 4.5 ± 1.1 | 7.9 ± 1.5 | 10.4 ± 1.9 | 3.8 ± 0.5 | 7.1 ± 0.9 | 9.3 ± 1.4"
+      }
+    },
+    {
+      "id": "female_rest_co",
+      "description": "Cardiac output at semi-upright rest, females (last 30 s of the stage, read as minute 4 of the arm)",
+      "marker": "cardiac_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_cycling"
+      ],
+      "window": {
+        "start_min": 4,
+        "end_min": 5
+      },
+      "value": 3.8,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'Q˙ (L/min)', Female column, semi-upright rest (means ± SD per the table note; header n = 21, footnote Q˙ n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "Q˙ (L/min)+m,^ | 4.1 ± 0.9a , b | 7.5 ± 1.3c | 9.9 ± 1.7 | 4.5 ± 1.1 | 7.9 ± 1.5 | 10.4 ± 1.9 | 3.8 ± 0.5 | 7.1 ± 0.9 | 9.3 ± 1.4"
+      }
+    },
+    {
+      "id": "female_40_co",
+      "description": "Cardiac output at 40 W, females (last 30 s of the stage, read as minute 9 of the arm)",
+      "marker": "cardiac_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_cycling"
+      ],
+      "window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 7.1,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.9,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'Q˙ (L/min)', Female column, 40 W (means ± SD per the table note; header n = 21, footnote Q˙ n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "Q˙ (L/min)+m,^ | 4.1 ± 0.9a , b | 7.5 ± 1.3c | 9.9 ± 1.7 | 4.5 ± 1.1 | 7.9 ± 1.5 | 10.4 ± 1.9 | 3.8 ± 0.5 | 7.1 ± 0.9 | 9.3 ± 1.4"
+      }
+    },
+    {
+      "id": "female_80_co",
+      "description": "Cardiac output at 80 W, females (last 30 s of the stage, read as minute 14 of the arm)",
+      "marker": "cardiac_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "female_cycling"
+      ],
+      "window": {
+        "start_min": 14,
+        "end_min": 15
+      },
+      "value": 9.3,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.4,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'Q˙ (L/min)', Female column, 80 W (means ± SD per the table note; header n = 21, footnote Q˙ n = 41 for the group, so n = 20 is the least per sex)",
+        "quote": "Q˙ (L/min)+m,^ | 4.1 ± 0.9a , b | 7.5 ± 1.3c | 9.9 ± 1.7 | 4.5 ± 1.1 | 7.9 ± 1.5 | 10.4 ± 1.9 | 3.8 ± 0.5 | 7.1 ± 0.9 | 9.3 ± 1.4"
+      }
     }
   ],
   "left_out": [
@@ -418,24 +706,17 @@
       }
     },
     {
-      "what": "Change from semi-upright rest in HR and VO2 by sex at 40 W and 80 W (Table 3, Delta block: ΔHR, ΔV˙O2) and relative intensity %V˙O2 peak by sex (Table 3): each is a difference or a ratio of values entered here (ΔV˙O2 is printed to one decimal only)",
+      "what": "Change from semi-upright rest in HR, SV, Q and VO2 by sex at 40 W and 80 W (Table 3, Delta block: ΔHR, ΔSV, ΔQ˙, ΔV˙O2) and relative intensity %V˙O2 peak by sex (Table 3): each is a difference or a ratio of values entered here (ΔV˙O2 is printed to one decimal only)",
       "missing": {
         "kind": "source",
         "name": "restates_entered_finding"
       }
     },
     {
-      "what": "Stroke volume at rest, 40 W and 80 W by sex (Table 3, SV row, mL) and indexed to body surface area (Table A2, SVi row)",
+      "what": "Stroke volume and cardiac output indexed to body surface area at rest, 40 W and 80 W by sex (Table A2, SVi and Qi rows)",
       "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
-      }
-    },
-    {
-      "what": "Cardiac output at rest, 40 W and 80 W by sex (Table 3, Q row, L/min) and indexed (Table A2, Qi row)",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
+        "kind": "input",
+        "name": "unit_per_body_surface_area"
       }
     },
     {

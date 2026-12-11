@@ -114,6 +114,54 @@
         "where": "Table 2, column 'Horizontal 1', row 'HR b/min' (Measuring Units header: 'M +/- SD')",
         "quote": "HR b/min | 67 ± 11.5"
       }
+    },
+    {
+      "id": "sv_supine_rest",
+      "description": "Stroke volume lying supine (horizontal 1), mean over minutes 6 to 10 of the 10-min rest, n=40, mean +/- SD",
+      "marker": "stroke_volume",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "supine_rest"
+      ],
+      "window": {
+        "start_min": 6,
+        "end_min": 11
+      },
+      "value": 93.1,
+      "unit": "mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.9,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 2, column 'Horizontal 1', row 'SV ml' (Measuring Units header: 'M +/- SD')",
+        "quote": "SV ml | 93.1 ± 13.9"
+      }
+    },
+    {
+      "id": "co_supine_rest",
+      "description": "Cardiac output lying supine (horizontal 1), mean over minutes 6 to 10 of the 10-min rest, n=40, mean +/- SD",
+      "marker": "cardiac_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "supine_rest"
+      ],
+      "window": {
+        "start_min": 6,
+        "end_min": 11
+      },
+      "value": 6.4,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.9,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 2, column 'Horizontal 1', row 'CO l/min' (Measuring Units header: 'M +/- SD')",
+        "quote": "CO l/min | 6.4 ± 1.9"
+      }
     }
   ],
   "left_out": [
@@ -143,20 +191,6 @@
       "missing": {
         "kind": "marker",
         "name": "saphenous_venous_pressure"
-      }
-    },
-    {
-      "what": "Stroke volume, horizontal 1 (Table 2: 93.1 +/- 13.9 mL)",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
-      }
-    },
-    {
-      "what": "Cardiac output, horizontal 1 (Table 2: 6.4 +/- 1.9 l/min)",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
       }
     },
     {

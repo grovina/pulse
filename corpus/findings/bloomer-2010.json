@@ -171,21 +171,89 @@
         "where": "Table 2, DBP (mmHg) Placebo row, Pre column; Methods: seated 30 min rest before the Pre measures",
         "quote": "DBP (mmHg) Placebo | 71 ± 10"
       }
+    },
+    {
+      "id": "placebo_norepinephrine_curve",
+      "description": "Plasma norepinephrine on the placebo day at the two pre-exercise samples: Pre (after the 30 min seated rest) and 2 h after the placebo capsule",
+      "marker": "norepinephrine",
+      "statistic": "curve",
+      "protocols": [
+        "placebo_fasted_rest"
+      ],
+      "unit": "pg/mL",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 242.03,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 157.63,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 326.84,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 185.89,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, Norepinephrine (pg·mL -1) Placebo row, Pre and 2 hr (pre-ex) columns",
+        "quote": "Norepinephrine (pg·mL-1)Placebo | 242.03 ± 157.63 | 326.84 ± 185.89**"
+      }
+    },
+    {
+      "id": "placebo_glycerol_curve",
+      "description": "Plasma glycerol on the placebo day at the two pre-exercise samples: Pre (after the 30 min seated rest) and 2 h after the placebo capsule",
+      "marker": "glycerol",
+      "statistic": "curve",
+      "protocols": [
+        "placebo_fasted_rest"
+      ],
+      "unit": "ug/mL",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 10.19,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.79,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 10.73,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.66,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 4, Glycerol (μg·mL -1) Placebo row, Pre and 2 hr (pre-ex) columns",
+        "quote": "Glycerol (μg·mL-1)Placebo | 10.19 ± 4.79 | 10.73 ± 4.66"
+      }
     }
   ],
   "left_out": [
     {
-      "what": "norepinephrine on the placebo arm at Pre, 2 h, 2.5 h and 4 h (Table 3, Norepinephrine (pg·mL -1) Placebo row)",
+      "what": "norepinephrine at 2.5 h (1 min after the 30 min treadmill bout) and 4 h (90 min after) on the placebo arm (Table 3, Norepinephrine (pg·mL -1) Placebo row), after the same bout set by heart-rate reserve",
       "missing": {
         "kind": "source",
-        "name": "not_yet_entered"
+        "name": "input_not_printed"
       }
     },
     {
-      "what": "glycerol on the placebo arm at Pre, 2 h, 2.5 h and 4 h (Table 4, Glycerol (μg·mL -1) Placebo row)",
+      "what": "glycerol at 2.5 h and 4 h on the placebo arm (Table 4, Glycerol (μg·mL -1) Placebo row), after the same bout set by heart-rate reserve",
       "missing": {
         "kind": "source",
-        "name": "not_yet_entered"
+        "name": "input_not_printed"
       }
     },
     {

@@ -16,7 +16,7 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 | Parameters | 986 at the default widths |
 | Published numbers | 133 in 40 tables, each learned from its published value |
 | Corrections | 2 |
-| Cohort specs | 2352 authored, 286 of them curves; 2745 training points and 636 held-out points |
+| Cohort specs | 2386 authored, 288 of them curves; 2781 training points and 636 held-out points |
 | Rules | 62 training, 0 held out |
 | Coupling priors | 32 |
 | Papers | 437, of which 84 are sealed |
@@ -29,6 +29,16 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 One network of nine modules over 46 states, stepped by explicit Euler at one
 minute for every state. A person is a 32-number embedding; the median person
 is the zero embedding.
+
+**Batch 1 backfill of newly wired observables (2026-12-11):**
+added 34 training findings (`+36` training points, `2745 → 2781`, `636` held-out
+unchanged) across 7 already-vetted unsealed papers (`bloomer-2010`,
+`alibegovic-2009`, `adochio-2009`, `disalvo-2026`, `bak-2018`,
+`dorogovtsev-2021`, `lassing-2020`), giving live training coverage across 8
+newly wired / sparse markers (`c_peptide`, `glycerol`, `triglycerides`,
+`norepinephrine`, `stroke_volume`, `cardiac_output`, `minute_ventilation`,
+`tidal_volume`, plus `lactate`). Also added `ug/ml` (= `mg/L`) to `glycerol`
+in `corpus_units.py`.
 
 **Glycerol, norepinephrine, salivary cortisol, cardiac output, and 86-sealed-paper baseline (2026-12-11):**
 added two ODE states (`glycerol` on metabolic, `norepinephrine` on stress;

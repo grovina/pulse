@@ -240,6 +240,7 @@ CONVERSIONS: dict[str, dict[str, tuple[float, float]]] = {
         "umol/l": (0.001, 0.0),
         "mg/dl": (10.0 / _GLYCEROL_MW, 0.0),
         "mg/l": (1.0 / _GLYCEROL_MW, 0.0),
+        "ug/ml": (1.0 / _GLYCEROL_MW, 0.0),
     },
     "norepinephrine": {  # norepinephrine (_NE_MW = 169.18 g/mol)
         "pg/ml": (1.0, 0.0), "ng/l": (1.0, 0.0), "ng/ml": (1000.0, 0.0),

@@ -182,6 +182,102 @@
         "where": "Table 2, column Co (30-min constant-load test without mask, n = 13)",
         "quote": "DBP (mmHg) | 74.6 ± 6.4"
       }
+    },
+    {
+      "id": "mlss_sv_mean",
+      "description": "Stroke volume averaged over the 30-min constant-load test at MLSS without a mask",
+      "marker": "stroke_volume",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mlss_no_mask"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 40
+      },
+      "value": 168.4,
+      "unit": "mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 30.87,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column Co (30-min constant-load test without mask, n = 13)",
+        "quote": "SV (ml) | 168.4 ± 30.87"
+      }
+    },
+    {
+      "id": "mlss_co_mean",
+      "description": "Cardiac output averaged over the 30-min constant-load test at MLSS without a mask",
+      "marker": "cardiac_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mlss_no_mask"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 40
+      },
+      "value": 25.93,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.04,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column Co (30-min constant-load test without mask, n = 13)",
+        "quote": "CO (l min−1) | 25.93 ± 4.04"
+      }
+    },
+    {
+      "id": "mlss_ve_mean",
+      "description": "Minute ventilation averaged over the 30-min constant-load test at MLSS without a mask",
+      "marker": "minute_ventilation",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mlss_no_mask"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 40
+      },
+      "value": 82.42,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.66,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column Co (30-min constant-load test without mask, n = 13)",
+        "quote": "VE (l min−1) | 82.42 ± 10.66"
+      }
+    },
+    {
+      "id": "mlss_vt_mean",
+      "description": "Tidal volume averaged over the 30-min constant-load test at MLSS without a mask",
+      "marker": "tidal_volume",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mlss_no_mask"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 40
+      },
+      "value": 2.49,
+      "unit": "L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.35,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, column Co (30-min constant-load test without mask, n = 13)",
+        "quote": "VT (l) | 2.49 ± 0.35"
+      }
     }
   ],
   "left_out": [
@@ -228,17 +324,10 @@
       }
     },
     {
-      "what": "minute ventilation VE, control (Table 2: 82.42 ± 10.66 l/min) and its ratios VE/VO2 and VE/VCO2; resting VE in the Results; the series `minute_ventilation` exists now, so this is enterable and waits for a reader",
+      "what": "ventilatory equivalents VE/VO2 (29.34 ± 4.41) and VE/VCO2 (30.80 ± 3.81), control (Table 2); resting VE in the Results",
       "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
-      }
-    },
-    {
-      "what": "tidal volume VT, control (Table 2: 2.49 ± 0.35 l); the series `tidal_volume` exists now, so this is enterable and waits for a reader",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
+        "kind": "marker",
+        "name": "ventilatory_equivalent"
       }
     },
     {
@@ -267,20 +356,6 @@
       "missing": {
         "kind": "source",
         "name": "unit_not_printed"
-      }
-    },
-    {
-      "what": "stroke volume, control (Table 2: 168.4 ± 30.87 mL)",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
-      }
-    },
-    {
-      "what": "cardiac output, control (Table 2: 25.93 ± 4.04 l/min)",
-      "missing": {
-        "kind": "source",
-        "name": "not_yet_entered"
       }
     },
     {
