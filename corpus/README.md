@@ -303,8 +303,8 @@ This file is parsed by the test suite, so it cannot go stale. It is made up.
   ],
   "left_out": [
     {
-      "what": "C-peptide at each sampling time (Table 2)",
-      "missing": {"kind": "marker", "name": "c_peptide"}
+      "what": "serum triglycerides at each sampling time (Table 2)",
+      "missing": {"kind": "marker", "name": "triglycerides"}
     },
     {
       "what": "glucagon time course (Figure 3 only)",
@@ -858,9 +858,17 @@ Insulin uses 6.0 pmol/L per uU/mL (SI).
 | `sleep_debt` | Sleep debt | h | -16 to 16 | h (x1), min (x0.0166667) |
 | `hr_slow` | Post-exercise heart-rate drive | activity | 0 to 2 | activity (x1) |
 | `gip` | GIP | pmol/L | 0 to 150 | pmol/l (x1), pg/ml (x0.200662), ng/l (x0.200662), ng/ml (x200.662), ug/l (x200.662), nmol/l (x1000) |
+| `c_peptide` | C-peptide | pmol/L | 0 to 5000 | pmol/l (x1), nmol/l (x1000), ng/ml (x331.093), ug/l (x331.093), ng/dl (x3.31093), pg/ml (x0.331093), ng/l (x0.331093) |
 | `glucose_infusion_rate` | Glucose infusion rate | mg/kg/min | 0 to 20 | mg/kg/min (x1), umol/kg/min (x0.18016), mmol/kg/min (x180.16) |
 | `glucose_disposal` | Glucose disposal | mg/kg/min | 0 to 30 | mg/kg/min (x1), umol/kg/min (x0.18016), mmol/kg/min (x180.16) |
 | `oral_glucose_appearance` | Oral glucose appearance | mg/kg/min | 0 to 20 | mg/kg/min (x1), umol/kg/min (x0.18016), mmol/kg/min (x180.16) |
+| `glucose_appearance` | Total glucose appearance | mg/kg/min | 0 to 30 | mg/kg/min (x1), umol/kg/min (x0.18016), mmol/kg/min (x180.16) |
+| `insulin_secretion_rate` | Insulin secretion rate | pmol/kg/min | 0 to 40 | pmol/kg/min (x1), nmol/kg/min (x1000) |
+| `insulin_clearance` | Insulin clearance | mL/kg/min | 1 to 50 | ml/kg/min (x1), l/kg/min (x1000), ml/h/kg (x0.0166667), l/h/kg (x16.6667) |
+| `carbohydrate_oxidation_rate` | Carbohydrate oxidation rate | g/min | 0 to 10 | g/min (x1), mg/min (x0.001), g/h (x0.0166667), g/day (x0.000694444), g/24h (x0.000694444) |
+| `fat_oxidation_rate` | Fat oxidation rate | g/min | 0 to 3 | g/min (x1), mg/min (x0.001), g/h (x0.0166667), g/day (x0.000694444), g/24h (x0.000694444) |
+| `mean_arterial_pressure` | Mean arterial pressure | mmHg | 40 to 180 | mmhg (x1), mm/hg (x1), kpa (x7.50062) |
+| `pulse_pressure` | Pulse pressure | mmHg | 10 to 150 | mmhg (x1), mm/hg (x1), kpa (x7.50062) |
 | `urinary_glucose` | Urinary glucose | mg/min | 0 to 1000 | mg/min (x1), mg/h (x0.0166667), g/h (x16.6667), g/day (x0.694444), g/24h (x0.694444), mmol/min (x180.16), mmol/day (x0.125111), mmol/24h (x0.125111) |
 | `vo2` | Oxygen uptake | mL/min | 50 to 6000 | ml/min (x1), l/min (x1000) |
 | `vco2` | Carbon dioxide output | mL/min | 50 to 6000 | ml/min (x1), l/min (x1000) |
@@ -1058,9 +1066,10 @@ used.
 * The clamp's glucose infusion rate is the marker `glucose_infusion_rate` (mg/kg/min).
 * A tracer study's **oral (exogenous, meal) glucose appearance**, RaO, is the series
   `oral_glucose_appearance` (mg/kg/min): the rate at which glucose from the meal reaches the
-  plasma, after the share the liver and muscle keep as glycogen. Read only the paper's
-  oral/exogenous/meal Ra. **Total Ra** (RaT, which includes endogenous production) is not it:
-  leave it out (`marker`, `glucose_appearance`; total Ra is not a series the model has).
+  plasma, after the share the liver and muscle keep as glycogen. **Total Ra** (RaT, which
+  includes endogenous production as well as oral appearance, excluding IV infusion) is the
+  series `glucose_appearance` (mg/kg/min). Do not conflate the two: enter RaO under
+  `oral_glucose_appearance` and RaT under `glucose_appearance`.
   A rate at a time is a `mean_in_window` or `curve_point`. A **cumulative amount** is the
   area of the rate: "RaO AUC 0-2 h, 723 mg/kg" is `area_under_curve` with `unit` `mg/kg/min`,
   `time_unit` `min` (or `h` with the number in mg/kg/min x h) and `times` the minutes the

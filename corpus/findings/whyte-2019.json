@@ -503,10 +503,10 @@
       }
     },
     {
-      "what": "total glucose Ra (Figure 4A), which is not a series the model has",
+      "what": "total glucose Ra (Figure 4A), which is not a series the model has; the series `glucose_appearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "glucose_appearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

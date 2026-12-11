@@ -427,10 +427,10 @@
       }
     },
     {
-      "what": "total glucose appearance (RaT) fasting, peak, time to peak and iAUC after the two diets (Table 5, RaT rows, mg/kg/min)",
+      "what": "total glucose appearance (RaT) fasting, peak, time to peak and iAUC after the two diets (Table 5, RaT rows, mg/kg/min); the series `glucose_appearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "glucose_appearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -455,10 +455,10 @@
       }
     },
     {
-      "what": "13CO2 in breath as % of the dose per hour after the two diets (Table 5, 13CO2 rows)",
+      "what": "13CO2 in breath as % of the dose per hour after the two diets (Table 5, 13CO2 rows); the series `carbohydrate_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "carbohydrate_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

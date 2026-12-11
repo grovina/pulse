@@ -512,17 +512,17 @@
       }
     },
     {
-      "what": "C-peptide iAUC 0-300 min and C-peptide incremental peak, water columns (Table 2)",
+      "what": "C-peptide iAUC 0-300 min and C-peptide incremental peak, water columns (Table 2); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Total glucose rate of appearance (Ra), peak and AUC 0-300 min, water columns (Table 2; absolute umol/min, no per-kg form)",
+      "what": "Total glucose rate of appearance (Ra), peak and AUC 0-300 min, water columns (Table 2; absolute umol/min, no per-kg form); the series `glucose_appearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "glucose_appearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

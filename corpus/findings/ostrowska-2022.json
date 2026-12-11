@@ -872,17 +872,17 @@
       }
     },
     {
-      "what": "glucose (carbohydrate) oxidation (mg/min) fasting and 60-240 min and AUC after both meals, both groups (Table 4)",
+      "what": "glucose (carbohydrate) oxidation (mg/min) fasting and 60-240 min and AUC after both meals, both groups (Table 4); the series `carbohydrate_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "carbohydrate_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "fat oxidation (mg/min) fasting and 60-240 min and AUC after both meals, both groups (Table 4)",
+      "what": "fat oxidation (mg/min) fasting and 60-240 min and AUC after both meals, both groups (Table 4); the series `fat_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "fat_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

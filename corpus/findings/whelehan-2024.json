@@ -215,10 +215,10 @@
       }
     },
     {
-      "what": "total glucose appearance (RaT) over 6 h, 90 (12) g CON and 95 (13) g MYC (Results, plasma glucose kinetics): this is the tracer-derived total rate of appearance, which includes endogenous glucose production (exogenous glucose was 62 and 60% of it), not the drink's glucose alone; the 0-120 min part, 46 and 51 g, is printed without uncertainty; the model has no total-appearance marker",
+      "what": "total glucose appearance (RaT) over 6 h, 90 (12) g CON and 95 (13) g MYC (Results, plasma glucose kinetics): this is the tracer-derived total rate of appearance, which includes endogenous glucose production (exogenous glucose was 62 and 60% of it), not the drink's glucose alone; the 0-120 min part, 46 and 51 g, is printed without uncertainty; the model has no total-appearance marker; the series `glucose_appearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "glucose_appearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -243,17 +243,17 @@
       }
     },
     {
-      "what": "carbohydrate oxidation over 6 h, 62 (21) g CON and 58 (20) g MYC (Results, substrate oxidation paragraph)",
+      "what": "carbohydrate oxidation over 6 h, 62 (21) g CON and 58 (20) g MYC (Results, substrate oxidation paragraph); the series `carbohydrate_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "carbohydrate_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "fat oxidation over 6 h, 24 (9) g CON and 24 (9) g MYC (Results, substrate oxidation paragraph)",
+      "what": "fat oxidation over 6 h, 24 (9) g CON and 24 (9) g MYC (Results, substrate oxidation paragraph); the series `fat_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "fat_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

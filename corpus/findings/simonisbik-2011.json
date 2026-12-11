@@ -523,10 +523,10 @@
       }
     },
     {
-      "what": "insulin secretion rate (ISR) integrals 0-30, 30-120 and 0-240 min, fasting ISR and ISR at 4.5 mmol/L glucose, by sex (Table 1)",
+      "what": "insulin secretion rate (ISR) integrals 0-30, 30-120 and 0-240 min, fasting ISR and ISR at 4.5 mmol/L glucose, by sex (Table 1); the series `insulin_secretion_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_secretion_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

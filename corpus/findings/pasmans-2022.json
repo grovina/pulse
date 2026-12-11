@@ -349,10 +349,10 @@
       }
     },
     {
-      "what": "Total glucose appearance rate (RaT) at t = 15, 30 and 150 min (Results text, umol/kg/min), cumulative Total RaT 0-1 h, 1-4 h and 0-4 h in g (Table 2), and RaT time course (Fig. 2(a))",
+      "what": "Total glucose appearance rate (RaT) at t = 15, 30 and 150 min (Results text, umol/kg/min), cumulative Total RaT 0-1 h, 1-4 h and 0-4 h in g (Table 2), and RaT time course (Fig. 2(a)); the series `glucose_appearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "glucose_appearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -377,17 +377,17 @@
       }
     },
     {
-      "what": "Carbohydrate oxidation rate at t = 50 min (Results) and 4-h time course (Fig. 4(a))",
+      "what": "Carbohydrate oxidation rate at t = 50 min (Results) and 4-h time course (Fig. 4(a)); the series `carbohydrate_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "carbohydrate_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Fat oxidation rate at t = 50 min (Results) and 4-h time course (Fig. 4(b))",
+      "what": "Fat oxidation rate at t = 50 min (Results) and 4-h time course (Fig. 4(b)); the series `fat_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "fat_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

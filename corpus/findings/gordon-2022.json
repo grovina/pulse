@@ -292,10 +292,10 @@
       }
     },
     {
-      "what": "C-peptide fasting values, preload values and iAUC (Table 3, Fig 5)",
+      "what": "C-peptide fasting values, preload values and iAUC (Table 3, Fig 5); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

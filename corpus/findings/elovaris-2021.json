@@ -464,10 +464,10 @@
   ],
   "left_out": [
     {
-      "what": "Plasma C-peptide AUCs (-31 to -1, -1 to 30, 15 to 120 min) and curves by treatment (Table 1, Figure 2B)",
+      "what": "Plasma C-peptide AUCs (-31 to -1, -1 to 30, 15 to 120 min) and curves by treatment (Table 1, Figure 2B); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

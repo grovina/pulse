@@ -1000,10 +1000,10 @@
       }
     },
     {
-      "what": "C-peptide fasting values, AUC and ΔAUC (Table 1) and model-derived insulin secretion (Table 2)",
+      "what": "C-peptide fasting values, AUC and ΔAUC (Table 1) and model-derived insulin secretion (Table 2); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

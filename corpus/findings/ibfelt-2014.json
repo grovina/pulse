@@ -164,10 +164,10 @@
       }
     },
     {
-      "what": "Glucose rate of appearance (endogenous production, tracer) during the basal period: text values 14.4 (11.8-17.1) falling to 10.9 (9.3-12.4) µmol/min/kg in placebo; total Ra is not a series in the model",
+      "what": "Glucose rate of appearance (endogenous production, tracer) during the basal period: text values 14.4 (11.8-17.1) falling to 10.9 (9.3-12.4) µmol/min/kg in placebo; total Ra is not a series in the model; the series `glucose_appearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "glucose_appearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

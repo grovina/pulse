@@ -246,17 +246,17 @@
       }
     },
     {
-      "what": "Fat oxidation over 240 min, five meals (Table 3, OXFAT g, the same block method)",
+      "what": "Fat oxidation over 240 min, five meals (Table 3, OXFAT g, the same block method); the series `fat_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "fat_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Carbohydrate oxidation over 240 min, five meals (Table 3, OXCHO g, the same block method)",
+      "what": "Carbohydrate oxidation over 240 min, five meals (Table 3, OXCHO g, the same block method); the series `carbohydrate_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "carbohydrate_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

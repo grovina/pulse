@@ -291,10 +291,10 @@
       }
     },
     {
-      "what": "Plasma C-peptide during the hyperglycemic clamp (Fig. 1D and Results) and OGTT (Fig. 2E)",
+      "what": "Plasma C-peptide during the hyperglycemic clamp (Fig. 1D and Results) and OGTT (Fig. 2E); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

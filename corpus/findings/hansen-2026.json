@@ -150,10 +150,10 @@
       }
     },
     {
-      "what": "C-peptide at baseline, peak and bsAUC, and the C-peptide:insulin molar ratio as an insulin clearance measure (Table 2, Figures 4 and 6)",
+      "what": "C-peptide at baseline, peak and bsAUC, and the C-peptide:insulin molar ratio as an insulin clearance measure (Table 2, Figures 4 and 6); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

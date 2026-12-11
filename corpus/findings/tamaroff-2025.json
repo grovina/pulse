@@ -363,17 +363,17 @@
       }
     },
     {
-      "what": "C-peptide at fasting and after the load, and its areas (Figure 5B, Table 3)",
+      "what": "C-peptide at fasting and after the load, and its areas (Figure 5B, Table 3); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Modelled insulin secretory rate areas (Table 3, Figure 8)",
+      "what": "Modelled insulin secretory rate areas (Table 3, Figure 8); the series `insulin_secretion_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_secretion_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

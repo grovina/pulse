@@ -354,11 +354,11 @@ def test_a_file_can_say_an_error_was_computed_over_more_tests_than_people():
 def test_a_finding_file_records_what_it_left_out_and_why():
     data = _data()
     data["left_out"] = [
-        {"what": "C-peptide at each time (Table 2)", "missing": {"kind": "marker", "name": "c_peptide"}},
+        {"what": "Triglycerides at each time (Table 2)", "missing": {"kind": "marker", "name": "triglycerides"}},
         {"what": "time courses (Figure 1)", "missing": {"kind": "source", "name": "figure_only"}},
     ]
     left = parse_finding(data).left_out
-    assert [(x.kind, x.name) for x in left] == [("marker", "c_peptide"), ("source", "figure_only")]
+    assert [(x.kind, x.name) for x in left] == [("marker", "triglycerides"), ("source", "figure_only")]
 
 
 @pytest.mark.parametrize("entry, fragment", [

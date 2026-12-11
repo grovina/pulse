@@ -10,11 +10,11 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 
 | Metric | Now |
 |---|---|
-| Modules | 9 (metabolic 13 states, appetite 5, stress 5, cardiovascular 5, hepatobiliary 4, gastric 3, respiratory 2, circadian 2, thermoreg 1) |
-| States | 40 |
-| Observables | 11 |
-| Parameters | 960 at the default widths |
-| Published numbers | 107 in 33 tables, each learned from its published value |
+| Modules | 9 (metabolic 14 states, appetite 5, stress 5, cardiovascular 5, hepatobiliary 4, gastric 3, respiratory 2, circadian 2, thermoreg 1) |
+| States | 41 |
+| Observables | 18 |
+| Parameters | 964 at the default widths |
+| Published numbers | 111 in 34 tables, each learned from its published value |
 | Corrections | 2 |
 | Cohort specs | 2352 authored, 286 of them curves; 2745 training points and 636 held-out points |
 | Rules | 62 training, 0 held out |
@@ -26,9 +26,22 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 
 ## The model
 
-One network of nine modules over 40 states, stepped by explicit Euler at one
+One network of nine modules over 41 states, stepped by explicit Euler at one
 minute for every state. A person is a 32-number embedding; the median person
 is the zero embedding.
+
+**C-peptide and derived observables (2026-12-11):** added `c_peptide` (pmol/L,
+state 41, metabolic species 14) with 4 learnable published kinetic constants in
+`C_PEPTIDE` (`insulin_vol_l_per_kg`, `hep_ins_extraction`, `c_peptide_vol_l_per_kg`,
+`k_c_peptide`; Van Cauter 1992 / Ferrannini & Cobelli 1987 / Meier 2005). Endogenous
+beta-cell secretion (`ins_endo`, excluding exogenous clamp insulin) converts 1:1
+equimolarly via first-pass hepatic extraction to pre-hepatic `insulin_secretion_rate`
+(pmol/kg/min) and integrates plasma `c_peptide` without altering any of the other 40
+states. Also added 7 derived observables (`OBSERVABLE_DIM` 11 → 18):
+`insulin_secretion_rate`, `insulin_clearance`, `glucose_appearance` (total RaT),
+`carbohydrate_oxidation_rate`, `fat_oxidation_rate` (Frayn 1983 stoichiometry),
+`mean_arterial_pressure`, and `pulse_pressure`, unlocking 128 previously left-out
+entries across the corpus.
 
 **Mechanistic v2 (2026-12-03, clean break):** all nine legacy hidden-layer MLPs
 (`CardiovascularModule`, `ThermoregModule`, `RespiratoryModule`, `AppetiteModule`

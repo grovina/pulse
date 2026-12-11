@@ -350,14 +350,14 @@ def insulin_clamp_infusion_t(
 # 0: glucose, 1: insulin, 2: glucagon, 3: ffa, 4: bhb, 5: lactate,
 # 6: hepatic_output, 7: liver_glycogen, 8: muscle_glycogen,
 # 9: mitochondrial_capacity, 10: insulin_action, 11: fat_mass,
-# 12: insulin_potentiator.
-_TYPICALS = [95.0, 10.0, 70.0, 0.5, 0.1, 1.0, 2.0, 100.0, 400.0, 1.0, 0.0, 18.0, 0.0]
+# 12: insulin_potentiator, 13: c_peptide.
+_TYPICALS = [95.0, 10.0, 70.0, 0.5, 0.1, 1.0, 2.0, 100.0, 400.0, 1.0, 0.0, 18.0, 0.0, 500.0]
 # NORM_SCALE per species, in the same order, so the module can rebuild the RAW
 # concentration for the mass-action consumption term (iter 95).
 _NORM_SCALES = [NORM_SCALE[i] for i in MODULE_MARKER_INDICES["metabolic"]]
 # cons_scale = 1/τ in the mass-action rate equation (glycogen and glucose no longer use
 # theirs — they have explicit flux forms — but the slots keep the protocol uniform).
-_CONS_SCALES = [0.02, 0.1, 0.03, 0.04, 0.03, 0.02, 0.04, 7e-4, 3.3e-5, 2.5e-5, 0.02, 0.0, 0.0]
+_CONS_SCALES = [0.02, 0.1, 0.03, 0.04, 0.03, 0.02, 0.04, 7e-4, 3.3e-5, 2.5e-5, 0.02, 0.0, 0.0, 0.03]
 
 _GLUCOSE_IDX = 0
 _INSULIN_IDX = 1
@@ -372,7 +372,9 @@ _MITO_IDX = 9
 _INSULIN_ACTION_IDX = 10
 _FAT_MASS_IDX = 11
 _POT_IDX = 12
-_N_SPECIES = 13
+_C_PEPTIDE_IDX = 13
+_N_SPECIES = 14
+_PMOL_PER_UU_ML = 6.0  # SI/IUPAC insulin conversion: 1 µU/mL = 6.0 pmol/L
 # Teacher PatientParams.k_pot / ins_phase2_frac. Population constants: a learned
 # w without the 120-minute insulin anchor walks the first-phase gain instead.
 _K_POT = 0.025
@@ -888,10 +890,31 @@ INSULIN_SETPOINT: dict[str, Published] = {
         "hand-set (pulse.incretin.INSULIN_SETPOINT_SCALE): basal insulin as a share of the "
         "normative centre; identified by fasting insulin"),
 }
+C_PEPTIDE: dict[str, Published] = {
+    "insulin_vol_l_per_kg": Published(
+        0.095,
+        "Ferrannini & Cobelli 1987 (Diabetes Metab Rev 3:335-363): effective single-compartment "
+        "distribution volume of systemic insulin (L/kg), giving fasting clearance k_ins*V_I "
+        "~13.3 mL/kg/min; identified by systemic insulin clearance and C-peptide/insulin ratio"),
+    "hep_ins_extraction": Published(
+        0.65,
+        "Polonsky 1988 / Meier 2005 (Diabetes 54:1649-1656): first-pass hepatic insulin "
+        "extraction fraction; identified by C-peptide to insulin molar ratio across meals and "
+        "clamps", fraction=True),
+    "c_peptide_vol_l_per_kg": Published(
+        0.100,
+        "Van Cauter 1992 (Diabetes 41:368-377): steady-state distribution volume of C-peptide "
+        "(L/kg); identified by C-peptide excursions during OGTT and hyperglycaemic clamps"),
+    "k_c_peptide": Published(
+        0.030,
+        "Van Cauter 1992 (Diabetes 41:368-377): effective renal clearance rate constant of "
+        "C-peptide (1/min, t1/2 ~23 min); identified by fasting C-peptide and postprandial "
+        "decay"),
+}
 _LAW_TABLES = (
     "ketogenesis", "rq_shift", "glucagon_drive", "amino_carbon", "glycogen_routing",
     "glycogen_store", "insulin_action", "fasting_insulin", "potentiator", "gng",
-    "lipid_appearance", "mitochondria", "setpoint",
+    "lipid_appearance", "mitochondria", "setpoint", "c_peptide",
 )
 
 class MetabolicModule(PhysiologyModule):
@@ -978,6 +1001,7 @@ class MetabolicModule(PhysiologyModule):
         self.lipid_appearance = PublishedNumbers(LIPID_APPEARANCE)
         self.mitochondria = PublishedNumbers(MITOCHONDRIA)
         self.setpoint = PublishedNumbers(INSULIN_SETPOINT)
+        self.c_peptide = PublishedNumbers(C_PEPTIDE)
 
         # Single linear per-person setpoint & sensitivity maps (zero-init => median person).
         def _zero_head() -> nn.Sequential:
@@ -1256,7 +1280,7 @@ class MetabolicModule(PhysiologyModule):
         deviations and the observables a study measures (``types.OBSERVABLES``). A
         rollout asks for them only when it is observing."""
         relu = torch.relu
-        (g, ins, gn, ffa, bhb, lac, hep, lgly, mgly, mito, xa, _fat, pot) = (
+        (g, ins, gn, ffa, bhb, lac, hep, lgly, mgly, mito, xa, _fat, pot, cp) = (
             self.raw_state(state).unbind(-1))
         cort = (_CORT_CENTER + _CORT_NORM_SCALE * coupling[..., _CORTISOL_COUPLING_IDX]).clamp(min=0.05)
         glp1 = (_GLP1_CENTER + _GLP1_SCALE * coupling[..., _GLP1_COUPLING_IDX]).clamp(min=0.1)
@@ -1336,14 +1360,26 @@ class MetabolicModule(PhysiologyModule):
         ins_clamp = insulin_clamp_infusion_t(
             d["insulin_clamp"], effective_ib, c["k_ins"], d["insulin_clamp_on"])
         ins_nutrient = nutrient_insulin_rate_t(d["amino_g"], d["lipid_g"], incretin, c)
-        ins_rate = ins_restoring + ins_gsir + ins_nutrient + ins_clamp
+        ins_incretin_glu = torch.zeros_like(g)
         if "glp1_fasted" in c:
             fasted = incretin_factor_t(
                 relu(c["glp1_fasted"] - _GLP1_CENTER), relu(c["gip_fasted"] - _GIP_CENTER), c)
             drive = incretin_at_glucose_t(
                 incretin, fasted, g, self.incretin_glu_gain,
                 self.log_incretin_glu_thr.exp(), self.log_incretin_glu_width.exp())
-            ins_rate = ins_rate + c["gamma"] * drive * alpha2
+            ins_incretin_glu = c["gamma"] * drive * alpha2
+        # Endogenous post-hepatic insulin appearance (µU/mL/min), excluding exogenous clamp.
+        ins_endo = (
+            c["k_ins"] * effective_ib * alpha2 + ins_gsir + ins_nutrient + ins_incretin_glu
+        ).clamp(min=0.0)
+        ins_rate = ins_restoring + ins_gsir + ins_nutrient + ins_clamp + ins_incretin_glu
+        # Pre-hepatic molar beta-cell secretion rate (pmol/kg/min), equimolar with C-peptide.
+        isr = (
+            _PMOL_PER_UU_ML * c["insulin_vol_l_per_kg"]
+            / (1.0 - c["hep_ins_extraction"]).clamp(min=0.05)
+            * ins_endo
+        )
+        cp_rate = isr / c["c_peptide_vol_l_per_kg"] - c["k_c_peptide"] * cp
         xa_rate = c["p2"] * (insulin_dev * d["ins_sens_act_gain"] * periph - xa)
 
         hep_target = (glycogenolysis_plasma + gng_released) * VG_DL_PER_KG
@@ -1414,6 +1450,7 @@ class MetabolicModule(PhysiologyModule):
             "g_cort": g_cort, "g_ffa": g_ffa, "g_g": g_g,
             "uptake_ii": uptake_ii, "uptake_id": uptake_id, "exercise_uptake": exercise_uptake,
             "ins_gsir": ins_gsir, "ins_restoring": ins_restoring, "ins_rate": ins_rate,
+            "isr": isr, "c_peptide_rate": cp_rate,
             "g_above": g_above, "pot": pot, "pot_rate": pot_rate, "phase2_stim": phase2_stim,
             "xa": xa, "xa_rate": xa_rate,
             "hep_target": hep_target, "hep_rate": hep_rate,
@@ -1443,9 +1480,17 @@ class MetabolicModule(PhysiologyModule):
                 # the urine is the mg a collection weighs, per minute.
                 "glucose_infusion_rate": infusion * VG_DL_PER_KG,
                 "oral_glucose_appearance": appearance_plasma * VG_DL_PER_KG,
+                "glucose_appearance": (
+                    appearance_plasma + glycogenolysis_plasma + gng_released + aa_glucose
+                ) * VG_DL_PER_KG,
                 "glucose_disposal": (uptake_ii + uptake_id + exercise_uptake) * VG_DL_PER_KG,
                 "gng_fraction": gng_released / (glycogenolysis_plasma + gng_released).clamp(min=1e-8),
                 "urinary_glucose": excretion_mg_per_min_t(g, d["rtg"], d["gfr"]),
+                "insulin_secretion_rate": isr,
+                "insulin_clearance": 1000.0 * c["k_ins"] * c["insulin_vol_l_per_kg"],
+                # Frayn (1983) non-protein indirect calorimetry stoichiometry (vo2, vco2 in mL/min).
+                "carbohydrate_oxidation_rate": relu(4.55 * vco2 - 3.21 * vo2) / 1000.0,
+                "fat_oxidation_rate": relu(1.67 * (vo2 - vco2)) / 1000.0,
             })
         return fluxes
 
@@ -1463,7 +1508,7 @@ class MetabolicModule(PhysiologyModule):
             f["glucose_rate"], f["ins_rate"], f["gn_rate"], f["ffa_rate"], f["bhb_rate"],
             f["lactate_rate"], f["hep_rate"], f["liver_glycogen_rate"],
             f["muscle_glycogen_rate"], f["mito_rate"], f["xa_rate"], f["fat_rate"],
-            f["pot_rate"],
+            f["pot_rate"], f["c_peptide_rate"],
         ], dim=-1)
         published = {"rr_rise": f["rr_rise"]}
         if observe:

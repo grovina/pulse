@@ -198,10 +198,10 @@
   ],
   "left_out": [
     {
-      "what": "C-peptide fasting values, AUCs and dynamic AUCs in OGTT and IVGTT (Table 1, Results)",
+      "what": "C-peptide fasting values, AUCs and dynamic AUCs in OGTT and IVGTT (Table 1, Results); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -231,10 +231,10 @@
       }
     },
     {
-      "what": "Plasma C-peptide concentration at baseline (t = 0) and during pancreatic clamp (Results; Fig. 2A, plotted as median with range)",
+      "what": "Plasma C-peptide concentration at baseline (t = 0) and during pancreatic clamp (Results; Fig. 2A, plotted as median with range); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

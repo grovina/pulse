@@ -242,10 +242,10 @@
       }
     },
     {
-      "what": "total glucose rate of appearance, basal and postprandial (Table 3, Results 3.2)",
+      "what": "total glucose rate of appearance, basal and postprandial (Table 3, Results 3.2); the series `glucose_appearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "glucose_appearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

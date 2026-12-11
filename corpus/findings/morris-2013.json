@@ -90,10 +90,10 @@
       }
     },
     {
-      "what": "C-peptide fasting and AUC of the OGTT by cluster (Tables 4 and 5)",
+      "what": "C-peptide fasting and AUC of the OGTT by cluster (Tables 4 and 5); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

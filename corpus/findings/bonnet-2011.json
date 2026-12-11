@@ -282,17 +282,17 @@
       }
     },
     {
-      "what": "Basal and total insulin secretion rates from C-peptide deconvolution (Table 1)",
+      "what": "Basal and total insulin secretion rates from C-peptide deconvolution (Table 1); the series `insulin_secretion_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_secretion_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Endogenous insulin clearance and hepatic insulin extraction during the OGTT (Table 1)",
+      "what": "Endogenous insulin clearance and hepatic insulin extraction during the OGTT (Table 1); the series `insulin_clearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_clearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

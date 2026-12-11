@@ -483,10 +483,10 @@
       }
     },
     {
-      "what": "Fasting C-peptide (ng/mL), all cohorts, Table 2 and text",
+      "what": "Fasting C-peptide (ng/mL), all cohorts, Table 2 and text; the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

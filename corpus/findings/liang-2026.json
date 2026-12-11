@@ -73,10 +73,10 @@
       }
     },
     {
-      "what": "Mean arterial pressure at baseline, during the TSST, at recovery, peak and AUCi (Table 2, Fig. 1b); systolic and diastolic pressures are not reported separately",
+      "what": "Mean arterial pressure at baseline, during the TSST, at recovery, peak and AUCi (Table 2, Fig. 1b); systolic and diastolic pressures are not reported separately; the series `mean_arterial_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "mean_arterial_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -350,6 +350,13 @@ MARKERS = [
         "hr_slow", "Post-exercise heart-rate drive", "activity", System.CARDIOVASCULAR, 0.0,
         "internal", 0, 2, "#be123c", "HeartPulse",
     ),
+    # C-peptide. Equimolar with pre-hepatic beta-cell insulin secretion, negligible
+    # hepatic extraction, renal clearance with t1/2 ~23 min (Van Cauter 1992).
+    # Appended so earlier indices stay put.
+    MarkerDef(
+        "c_peptide", "C-peptide", "pmol/L", System.METABOLIC, 500.0,
+        "metabolic", 0, 5000, "#0284c7", "Syringe",
+    ),
 ]
 
 STATE_DIM = len(MARKERS)
@@ -468,6 +475,18 @@ OBSERVABLES: tuple[ObservableDef, ...] = (
     # Tracer RaO: the rate at which ingested glucose reaches the plasma (the gut's glucose
     # appearance less the share the liver and muscle keep as glycogen on the way), per kg.
     ObservableDef("oral_glucose_appearance", "Oral glucose appearance", "mg/kg/min", "metabolic"),
+    # Pre-hepatic beta-cell insulin secretion rate (equimolar with C-peptide secretion).
+    ObservableDef("insulin_secretion_rate", "Insulin secretion rate", "pmol/kg/min", "metabolic"),
+    # Systemic metabolic clearance rate of insulin (k_ins * V_I).
+    ObservableDef("insulin_clearance", "Insulin clearance", "mL/kg/min", "metabolic"),
+    # Tracer RaT: total endogenous + oral glucose appearance into plasma (excluding IV infusion).
+    ObservableDef("glucose_appearance", "Total glucose appearance", "mg/kg/min", "metabolic"),
+    # Frayn (1983) non-protein indirect calorimetry stoichiometry from vo2/vco2.
+    ObservableDef("carbohydrate_oxidation_rate", "Carbohydrate oxidation rate", "g/min", "metabolic"),
+    ObservableDef("fat_oxidation_rate", "Fat oxidation rate", "g/min", "metabolic"),
+    # Derived arterial pressure summaries from SBP and DBP.
+    ObservableDef("mean_arterial_pressure", "Mean arterial pressure", "mmHg", "cardiovascular"),
+    ObservableDef("pulse_pressure", "Pulse pressure", "mmHg", "cardiovascular"),
 )
 OBSERVABLE_IDS: tuple[str, ...] = tuple(o.id for o in OBSERVABLES)
 OBSERVABLE_DIM = len(OBSERVABLES)
@@ -544,6 +563,7 @@ NORM_SCALE = [
     4.0,    # sleep_debt: one restricted night (Donga 2010) is 4 h
     15.0,   # gip: ±15 pmol/L, the same meal scale as GLP-1
     0.25,   # hr_slow: a bout at activity 0.5 for a tau leaves about 0.3
+    500.0,  # c_peptide: ±500 pmol/L (fasting ~500, postprandial peak ~1500-2500)
 ]
 
 # Diagnostic envelopes (lab display, sanity tests). NOT applied by the

@@ -219,10 +219,10 @@
       }
     },
     {
-      "what": "Mean arterial pressure at Pre, Exe3, Rec3, Rec6 (Table 2, both tests)",
+      "what": "Mean arterial pressure at Pre, Exe3, Rec3, Rec6 (Table 2, both tests); the series `mean_arterial_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "mean_arterial_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -35,6 +35,7 @@ from ..types import (
     MODULE_MARKER_INDICES,
     NORM_CENTER,
     NORM_SCALE,
+    OBSERVABLES,
 )
 
 _CVS_NORM_CENTER = [NORM_CENTER[i] for i in MODULE_MARKER_INDICES["cardiovascular"][:4]]
@@ -126,6 +127,7 @@ HEART_RATE_LAWS: dict[str, Published] = {
 
 class CardiovascularModule(PhysiologyModule):
     external_inputs = ("activity", "sleep_wake")
+    observables = tuple(o.id for o in OBSERVABLES if o.module == "cardiovascular")
 
     def __init__(self, embedding_dim: int, hidden_dim: int = 48):
         super().__init__()
@@ -305,3 +307,23 @@ class CardiovascularModule(PhysiologyModule):
         rate_sbp = rate_dbp + pp * dlog_pp
 
         return torch.stack([rate_hr, rate_hrv, rate_sbp, rate_dbp, rate_slow], dim=-1)
+
+    def step_published(
+        self,
+        state: torch.Tensor,
+        coupling: torch.Tensor,
+        const: dict[str, torch.Tensor],
+        drv: dict[str, torch.Tensor],
+        raw: dict[object, torch.Tensor],
+        observe: bool = False,
+    ) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
+        rate = self.step(state, coupling, const, drv, raw)
+        if not observe:
+            return rate, {}
+        raw_s = self.cvs_norm_center + self.cvs_norm_scale * state[..., :_N_STATE]
+        sbp, dbp = raw_s[..., _SBP], raw_s[..., _DBP]
+        pp = sbp - dbp
+        return rate, {
+            "mean_arterial_pressure": dbp + pp / 3.0,
+            "pulse_pressure": pp,
+        }

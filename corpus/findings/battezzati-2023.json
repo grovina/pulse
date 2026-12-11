@@ -512,17 +512,17 @@
   ],
   "left_out": [
     {
-      "what": "C-peptide at each sampling time (Table 2)",
+      "what": "C-peptide at each sampling time (Table 2); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "insulin secretion rate (Tables 2 and 3)",
+      "what": "insulin secretion rate (Tables 2 and 3); the series `insulin_secretion_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_secretion_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -547,10 +547,10 @@
       }
     },
     {
-      "what": "insulin clearance (Table 3)",
+      "what": "insulin clearance (Table 3); the series `insulin_clearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_clearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

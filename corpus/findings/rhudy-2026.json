@@ -271,10 +271,10 @@
       }
     },
     {
-      "what": "Mean arterial pressure at baseline, stress and recovery, by sex (Figure 1B)",
+      "what": "Mean arterial pressure at baseline, stress and recovery, by sex (Figure 1B); the series `mean_arterial_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "mean_arterial_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

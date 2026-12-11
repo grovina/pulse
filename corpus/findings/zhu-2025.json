@@ -101,10 +101,10 @@
       }
     },
     {
-      "what": "C-peptide at baseline and after injection, with its inhibition rate (Table 2, Figure 1B)",
+      "what": "C-peptide at baseline and after injection, with its inhibition rate (Table 2, Figure 1B); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     }
   ]

@@ -743,10 +743,10 @@
       }
     },
     {
-      "what": "C-peptide iAUC 0-2 h, iAUC 2-4 h, tAUC 4-6 h per drink (Table 3) and by BMI group (Table 4)",
+      "what": "C-peptide iAUC 0-2 h, iAUC 2-4 h, tAUC 4-6 h per drink (Table 3) and by BMI group (Table 4); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

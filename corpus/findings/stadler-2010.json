@@ -316,10 +316,10 @@
       }
     },
     {
-      "what": "C-peptide, fasting and AUC and dynamic AUC during the OGTT, controls (Table 1, OGTT section)",
+      "what": "C-peptide, fasting and AUC and dynamic AUC during the OGTT, controls (Table 1, OGTT section); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

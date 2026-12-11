@@ -83,6 +83,7 @@ _INSULIN_PMOL_L = 1.0 / _PMOL_PER_UU_ML
 # (UniProt P01308 insulin, P09681 GIP, P01275 proglucagon for GLP-1). Each is stated
 # here once; a mass concentration of the hormone converts through it and nothing else.
 _INSULIN_MW = 5808.0       # human insulin, A and B chains with their three disulfides
+_C_PEPTIDE_MW = 3020.3     # human C-peptide (UniProt P01308, residues 57-87)
 _GIP_MW = 4983.5           # GIP(1-42)
 _GLP1_MW = 3297.7          # GLP-1(7-36) amide; 3297.6 in some tables, the 0.003% is below any assay
 _KJ_PER_KCAL = 4.184
@@ -121,6 +122,14 @@ _GLUCOSE_INFUSION: dict[str, tuple[float, float]] = {
 _FRACTION: dict[str, tuple[float, float]] = {"fraction": (1.0, 0.0), "%": (0.01, 0.0)}
 _HOURS: dict[str, tuple[float, float]] = {"h": (1.0, 0.0), "min": (1.0 / 60.0, 0.0)}
 _GRAMS: dict[str, tuple[float, float]] = {"g": (1.0, 0.0)}
+_PRESSURE: dict[str, tuple[float, float]] = {"mmhg": (1.0, 0.0), "mm/hg": (1.0, 0.0), "kpa": (7.50062, 0.0)}
+_SUBSTRATE_OXIDATION: dict[str, tuple[float, float]] = {
+    "g/min": (1.0, 0.0),
+    "mg/min": (0.001, 0.0),
+    "g/h": (1.0 / 60.0, 0.0),
+    "g/day": (1.0 / 1440.0, 0.0),
+    "g/24h": (1.0 / 1440.0, 0.0),
+}
 
 # marker or observable id -> {normalised paper unit: (factor, offset)}
 CONVERSIONS: dict[str, dict[str, tuple[float, float]]] = {
@@ -204,10 +213,34 @@ CONVERSIONS: dict[str, dict[str, tuple[float, float]]] = {
         "ug/l": (_pmol_l_per_ng_l(_GIP_MW) * 1000.0, 0.0),
         "nmol/l": (1000.0, 0.0),  # how a paper prints an area of it (nmol/L x min)
     },
+    "c_peptide": {  # human C-peptide (_C_PEPTIDE_MW); 1 ng/mL = 331.09 pmol/L
+        "pmol/l": (1.0, 0.0),
+        "nmol/l": (1000.0, 0.0),
+        "ng/ml": (_pmol_l_per_ng_l(_C_PEPTIDE_MW) * 1000.0, 0.0),
+        "ug/l": (_pmol_l_per_ng_l(_C_PEPTIDE_MW) * 1000.0, 0.0),
+        "ng/dl": (_pmol_l_per_ng_l(_C_PEPTIDE_MW) * 10.0, 0.0),
+        "pg/ml": (_pmol_l_per_ng_l(_C_PEPTIDE_MW), 0.0),
+        "ng/l": (_pmol_l_per_ng_l(_C_PEPTIDE_MW), 0.0),
+    },
     # observables
     "glucose_infusion_rate": dict(_GLUCOSE_INFUSION),
     "glucose_disposal": dict(_GLUCOSE_INFUSION),
     "oral_glucose_appearance": dict(_GLUCOSE_INFUSION),
+    "glucose_appearance": dict(_GLUCOSE_INFUSION),
+    "insulin_secretion_rate": {
+        "pmol/kg/min": (1.0, 0.0),
+        "nmol/kg/min": (1000.0, 0.0),
+    },
+    "insulin_clearance": {
+        "ml/kg/min": (1.0, 0.0),
+        "l/kg/min": (1000.0, 0.0),
+        "ml/h/kg": (1.0 / 60.0, 0.0),
+        "l/h/kg": (1000.0 / 60.0, 0.0),
+    },
+    "carbohydrate_oxidation_rate": dict(_SUBSTRATE_OXIDATION),
+    "fat_oxidation_rate": dict(_SUBSTRATE_OXIDATION),
+    "mean_arterial_pressure": dict(_PRESSURE),
+    "pulse_pressure": dict(_PRESSURE),
     "urinary_glucose": {
         "mg/min": (1.0, 0.0), "mg/h": (1.0 / 60.0, 0.0), "g/h": (1000.0 / 60.0, 0.0),
         "g/day": (1000.0 / 1440.0, 0.0), "g/24h": (1000.0 / 1440.0, 0.0),
@@ -238,6 +271,13 @@ _OBSERVABLE_RANGE: dict[str, tuple[float, float]] = {
     "glucose_infusion_rate": (0.0, 20.0),
     "glucose_disposal": (0.0, 30.0),
     "oral_glucose_appearance": (0.0, 20.0),
+    "glucose_appearance": (0.0, 30.0),
+    "insulin_secretion_rate": (0.0, 40.0),
+    "insulin_clearance": (1.0, 50.0),
+    "carbohydrate_oxidation_rate": (0.0, 10.0),
+    "fat_oxidation_rate": (0.0, 3.0),
+    "mean_arterial_pressure": (40.0, 180.0),
+    "pulse_pressure": (10.0, 150.0),
     "urinary_glucose": (0.0, 1000.0),
     "vo2": (50.0, 6000.0),
     "vco2": (50.0, 6000.0),

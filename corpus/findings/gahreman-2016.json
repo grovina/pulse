@@ -148,10 +148,10 @@
       }
     },
     {
-      "what": "fat oxidation rate and carbohydrate oxidation (Figure 1 and text, percentage increases)",
+      "what": "fat oxidation rate and carbohydrate oxidation (Figure 1 and text, percentage increases); the series `fat_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "fat_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

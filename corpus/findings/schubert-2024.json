@@ -287,17 +287,17 @@
       }
     },
     {
-      "what": "Carbohydrate and fat oxidation, in g over the bout (Table 2) and in g/min fasting (Table 3)",
+      "what": "Carbohydrate and fat oxidation, in g over the bout (Table 2) and in g/min fasting (Table 3); the series `carbohydrate_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "carbohydrate_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Fat oxidation, in g over the bout (Table 2) and fasting g/min (Table 3)",
+      "what": "Fat oxidation, in g over the bout (Table 2) and fasting g/min (Table 3); the series `fat_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "fat_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -322,10 +322,10 @@
       }
     },
     {
-      "what": "Fasting mean arterial pressure (Table 3), derived from SBP and DBP",
+      "what": "Fasting mean arterial pressure (Table 3), derived from SBP and DBP; the series `mean_arterial_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "mean_arterial_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

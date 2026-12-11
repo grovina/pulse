@@ -182,10 +182,10 @@
       }
     },
     {
-      "what": "Serum C-peptide levels, AUCs, Cmax and the C-peptide-based index (Tables 2 and 4)",
+      "what": "Serum C-peptide levels, AUCs, Cmax and the C-peptide-based index (Tables 2 and 4); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

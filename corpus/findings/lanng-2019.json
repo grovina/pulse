@@ -172,10 +172,10 @@
       }
     },
     {
-      "what": "C-peptide, insulin secretion rate, insulin/glucose ratio and insulinogenic index (Table 2, Figures 2-3)",
+      "what": "C-peptide, insulin secretion rate, insulin/glucose ratio and insulinogenic index (Table 2, Figures 2-3); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -190,17 +190,17 @@
       }
     },
     {
-      "what": "Basal and dynamic C-peptide to insulin molar ratios (Tables 2 and 3)",
+      "what": "Basal and dynamic C-peptide to insulin molar ratios (Tables 2 and 3); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Insulin metabolic clearance rate during the clamp (Tables 2 and 3)",
+      "what": "Insulin metabolic clearance rate during the clamp (Tables 2 and 3); the series `insulin_clearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_clearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

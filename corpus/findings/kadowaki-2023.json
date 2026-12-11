@@ -424,10 +424,10 @@
       }
     },
     {
-      "what": "C-peptide: fasting, meal-test curve and AUC, clamp steady-state levels, and the C-peptide insulinogenic index (Tables 1-3, Figure 3c)",
+      "what": "C-peptide: fasting, meal-test curve and AUC, clamp steady-state levels, and the C-peptide insulinogenic index (Tables 1-3, Figure 3c); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

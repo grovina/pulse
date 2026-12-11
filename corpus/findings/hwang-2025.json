@@ -960,10 +960,10 @@
   ],
   "left_out": [
     {
-      "what": "Serum C-peptide changes at each time, iAUC, iCmax and Cmax, both products and their differences (Table 3, Fig. 1c)",
+      "what": "Serum C-peptide changes at each time, iAUC, iCmax and Cmax, both products and their differences (Table 3, Fig. 1c); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

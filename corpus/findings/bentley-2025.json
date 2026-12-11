@@ -266,10 +266,10 @@
       }
     },
     {
-      "what": "Mean arterial pressure at seated rest (Table 2, MAP (mmHg): 99 +/- 15 All, 104 +/- 15 Male, 95 +/- 14 Female) and during cycling (Results: 'data not shown' for the 50 and 100 W values)",
+      "what": "Mean arterial pressure at seated rest (Table 2, MAP (mmHg): 99 +/- 15 All, 104 +/- 15 Male, 95 +/- 14 Female) and during cycling (Results: 'data not shown' for the 50 and 100 W values); the series `mean_arterial_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "mean_arterial_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

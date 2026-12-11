@@ -1158,17 +1158,17 @@
       }
     },
     {
-      "what": "insulin:C-peptide clearance ratio R by load and group (Table 2)",
+      "what": "insulin:C-peptide clearance ratio R by load and group (Table 2); the series `insulin_clearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_clearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "C-peptide time courses (Fig 3); fasting C-peptide is only described as higher in obese, no number printed",
+      "what": "C-peptide time courses (Fig 3); fasting C-peptide is only described as higher in obese, no number printed; the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

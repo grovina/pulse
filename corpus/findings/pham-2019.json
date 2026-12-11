@@ -243,17 +243,17 @@
   ],
   "left_out": [
     {
-      "what": "MAP baseline 92 +/- 2.2 mmHg (control) and control AUC0-120 10,366 +/- 281 mmHg.min (Results, 'Mean arterial pressure'); the paper derives MAP as DBP + (SBP - DBP)/3",
+      "what": "MAP baseline 92 +/- 2.2 mmHg (control) and control AUC0-120 10,366 +/- 281 mmHg.min (Results, 'Mean arterial pressure'); the paper derives MAP as DBP + (SBP - DBP)/3; the series `mean_arterial_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "mean_arterial_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "maximum fall in MAP from baseline on the control day, -12.2 +/- 1.4 mmHg (Results, 'Mean arterial pressure'): MAP is not a marker, and it is a per-person maximum change, not a statistic the model has",
+      "what": "maximum fall in MAP from baseline on the control day, -12.2 +/- 1.4 mmHg (Results, 'Mean arterial pressure'): MAP is not a marker, and it is a per-person maximum change, not a statistic the model has; the series `mean_arterial_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "mean_arterial_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

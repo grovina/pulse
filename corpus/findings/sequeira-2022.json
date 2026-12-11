@@ -306,17 +306,17 @@
       }
     },
     {
-      "what": "First- and second-phase delta peak ISR (Results and Fig 4A) and first- and second-phase ISR iAUC by PPF group (Fig 4B-C)",
+      "what": "First- and second-phase delta peak ISR (Results and Fig 4A) and first- and second-phase ISR iAUC by PPF group (Fig 4B-C); the series `insulin_secretion_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_secretion_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Fasting and ivGTT plasma C-peptide and fasting C-peptide:glucose ratio (Fig 2C, Fig 2F, Fig 3C/G/K, Discussion)",
+      "what": "Fasting and ivGTT plasma C-peptide and fasting C-peptide:glucose ratio (Fig 2C, Fig 2F, Fig 3C/G/K, Discussion); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

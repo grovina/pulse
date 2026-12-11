@@ -1684,6 +1684,13 @@ def simulate_full_body(
     Epi = EPI_B
     Mito = params.mito_0
     Fat = params.Fat_b
+    # Equimolar C-peptide kinetics (Van Cauter 1992): basal steady state for this patient.
+    _ins_v = 0.095
+    _hep_ext = 0.65
+    _cp_v = 0.100
+    _k_cp = 0.030
+    _isr_per_ins = 6.0 * _ins_v / (1.0 - _hep_ext)
+    Cpep = (_isr_per_ins * params.n * params.Ib) / (_cp_v * _k_cp)
     ns = noise_scale
 
     # Iter 91: the `(1 + Ib/IC50_ghr)` factor was a COMPENSATION for the standing suppression
@@ -1760,9 +1767,13 @@ def simulate_full_body(
         # α2-adrenergic inhibition of glucose-stimulated secretion. The
         # restoring term is untouched, so fasting insulin stays put.
         alpha2 = 1.0 / (1.0 + INS_EPI_GAIN * _epi_drive(Epi))
-        dI = (-params.n * (I - effective_Ib)
-              + params.gamma * ((1.0 - w2) * g_above + w2 * Pot) * inc * alpha2
-              + amino_insulin_rate(d_protein))
+        ins_endo = (
+            params.n * effective_Ib
+            + params.gamma * ((1.0 - w2) * g_above + w2 * Pot) * inc * alpha2
+            + amino_insulin_rate(d_protein)
+        )
+        dI = -params.n * I + ins_endo
+        dCpep = (_isr_per_ins * max(ins_endo, 0.0)) / _cp_v - _k_cp * Cpep
 
         glucagon_stim = params.alpha_gn * max(params.Gb - G, 0) / max(params.Gb, 1)
         # Iter 91: suppression responds to insulin ABOVE BASAL, not absolute insulin. With
@@ -2073,6 +2084,7 @@ def simulate_full_body(
         Epi = max(Epi + dEpi, 1.0)
         Mito = max(Mito + dMito, 0.2)
         Fat = max(Fat + dFat, 4.0)
+        Cpep = max(Cpep + dCpep + rng.normal(0, ns * 15.0), 1.0)
         offset, debt = step_clock(offset, debt, t_abs / 60.0, sleep_depth)
 
         trajectory[t] = [
@@ -2104,6 +2116,7 @@ def simulate_full_body(
             debt,
             GIP,
             HRslow,
+            Cpep,
         ]
 
     return trajectory, absorption_profile

@@ -518,17 +518,17 @@
       }
     },
     {
-      "what": "C-peptide during the mixed meal test (Figure 3c)",
+      "what": "C-peptide during the mixed meal test (Figure 3c); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Insulin secretion rate, beta-cell glucose sensitivity, ISR@5.5, rate sensitivity, potentiation ratio and insulin clearance (Figure 3d-j)",
+      "what": "Insulin secretion rate, beta-cell glucose sensitivity, ISR@5.5, rate sensitivity, potentiation ratio and insulin clearance (Figure 3d-j); the series `insulin_secretion_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_secretion_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

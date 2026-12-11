@@ -148,10 +148,10 @@
       }
     },
     {
-      "what": "fasting C-peptide, CC group (Table 1, 635 ± 51 pmol/L)",
+      "what": "fasting C-peptide, CC group (Table 1, 635 ± 51 pmol/L); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -211,10 +211,10 @@
       }
     },
     {
-      "what": "OGTT total and incremental AUC of C-peptide, CC group (Table 3): same pooled 50/75 g loads",
+      "what": "OGTT total and incremental AUC of C-peptide, CC group (Table 3): same pooled 50/75 g loads; the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

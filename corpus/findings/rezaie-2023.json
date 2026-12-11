@@ -854,10 +854,10 @@
       }
     },
     {
-      "what": "plasma C-peptide and C-peptide/glucose ratio, fasting (Table 1) and AUCs (Table 2), control arms",
+      "what": "plasma C-peptide and C-peptide/glucose ratio, fasting (Table 1) and AUCs (Table 2), control arms; the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

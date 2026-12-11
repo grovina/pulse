@@ -148,10 +148,10 @@
   ],
   "left_out": [
     {
-      "what": "Serum C-peptide fasting, 1 h and 2 h, and its 0-2 h AUC (Table 2)",
+      "what": "Serum C-peptide fasting, 1 h and 2 h, and its 0-2 h AUC (Table 2); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

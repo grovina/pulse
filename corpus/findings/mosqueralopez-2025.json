@@ -309,10 +309,10 @@
       }
     },
     {
-      "what": "carbohydrate and fat oxidation in g/min (Table 1)",
+      "what": "carbohydrate and fat oxidation in g/min (Table 1); the series `carbohydrate_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "carbohydrate_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

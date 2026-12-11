@@ -334,10 +334,10 @@
       }
     },
     {
-      "what": "glucose, fatty acid, KIC and urea rates of appearance (tracer-derived), Figure 2; glucose Ra is total Ra",
+      "what": "glucose, fatty acid, KIC and urea rates of appearance (tracer-derived), Figure 2; glucose Ra is total Ra; the series `glucose_appearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "glucose_appearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

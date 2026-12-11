@@ -207,17 +207,17 @@
   ],
   "left_out": [
     {
-      "what": "Mean arterial pressure at baseline, pre-fish-oil, young 87 ± 1 and older 91 ± 2 (Table 1, row 'MAP (mmHg)')",
+      "what": "Mean arterial pressure at baseline, pre-fish-oil, young 87 ± 1 and older 91 ± 2 (Table 1, row 'MAP (mmHg)'); the series `mean_arterial_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "mean_arterial_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Pulse pressure at baseline, pre-fish-oil, young 52 ± 2 and older 53 ± 3 (Table 1, row 'PP (mmHg)')",
+      "what": "Pulse pressure at baseline, pre-fish-oil, young 52 ± 2 and older 53 ± 3 (Table 1, row 'PP (mmHg)'); the series `pulse_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "pulse_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

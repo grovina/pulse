@@ -419,10 +419,10 @@
       }
     },
     {
-      "what": "C-peptide incremental AUCs in OGTT and IVGTT (Results)",
+      "what": "C-peptide incremental AUCs in OGTT and IVGTT (Results); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -281,10 +281,10 @@
       }
     },
     {
-      "what": "Mean arterial pressure at rest and 50 W (Table 1) and the minimum MAP after exercise onset, 73 +/- 11 mmHg at 8.1 +/- 1.8 s (Results text)",
+      "what": "Mean arterial pressure at rest and 50 W (Table 1) and the minimum MAP after exercise onset, 73 +/- 11 mmHg at 8.1 +/- 1.8 s (Results text); the series `mean_arterial_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "mean_arterial_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

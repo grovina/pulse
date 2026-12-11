@@ -459,17 +459,17 @@
       }
     },
     {
-      "what": "carbohydrate and fat oxidation rates (kcal/day), Table 3",
+      "what": "carbohydrate and fat oxidation rates (kcal/day), Table 3; the series `carbohydrate_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "carbohydrate_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "fat oxidation rate (kcal/day), Table 3",
+      "what": "fat oxidation rate (kcal/day), Table 3; the series `fat_oxidation_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "fat_oxidation_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

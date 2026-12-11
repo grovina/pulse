@@ -155,10 +155,10 @@
       }
     },
     {
-      "what": "Fasting C-peptide (Figure 4); the model has no C-peptide series",
+      "what": "Fasting C-peptide (Figure 4); the model has no C-peptide series; the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

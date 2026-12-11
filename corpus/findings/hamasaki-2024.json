@@ -146,10 +146,10 @@
       }
     },
     {
-      "what": "AUC of C-peptide during the OGTT, NGT group (Table 2)",
+      "what": "AUC of C-peptide during the OGTT, NGT group (Table 2); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -181,10 +181,10 @@
       }
     },
     {
-      "what": "fasting C-peptide (fCPR, Table 1)",
+      "what": "fasting C-peptide (fCPR, Table 1); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

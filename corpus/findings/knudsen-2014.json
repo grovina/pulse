@@ -481,10 +481,10 @@
       }
     },
     {
-      "what": "Total glucose appearance (RaTotal) and glucose clearance Rd/G (Figures 1, 2)",
+      "what": "Total glucose appearance (RaTotal) and glucose clearance Rd/G (Figures 1, 2); the series `glucose_appearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "glucose_appearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

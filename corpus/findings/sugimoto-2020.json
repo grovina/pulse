@@ -455,10 +455,10 @@
   ],
   "left_out": [
     {
-      "what": "mean arterial pressure before and after both bouts (Table 1) and mean during exercise (text)",
+      "what": "mean arterial pressure before and after both bouts (Table 1) and mean during exercise (text); the series `mean_arterial_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "mean_arterial_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

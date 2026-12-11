@@ -252,10 +252,10 @@
       }
     },
     {
-      "what": "fasting C-peptide, WE 1.82 (1.48, 2.23) nmol/L (Table 2, log-transformed geometric mean with 95% CI): C-peptide is not a marker the model has; and iAUC glucose 0-180 min, WE 96.8 (63.1, 148.4) (incremental area, not a geometric area of the marker)",
+      "what": "fasting C-peptide, WE 1.82 (1.48, 2.23) nmol/L (Table 2, log-transformed geometric mean with 95% CI): C-peptide is not a marker the model has; and iAUC glucose 0-180 min, WE 96.8 (63.1, 148.4) (incremental area, not a geometric area of the marker); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -280,10 +280,10 @@
       }
     },
     {
-      "what": "AUC C-peptide 0-180 min, WE 271.2 (SD 175) nmol/L x 180 min (Table 2), and C-peptide at each sampling time",
+      "what": "AUC C-peptide 0-180 min, WE 271.2 (SD 175) nmol/L x 180 min (Table 2), and C-peptide at each sampling time; the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -308,10 +308,10 @@
       }
     },
     {
-      "what": "endogenous insulin clearance, WE 819 (SD 173) mL/m2 BSA/min (Table 2)",
+      "what": "endogenous insulin clearance, WE 819 (SD 173) mL/m2 BSA/min (Table 2); the series `insulin_clearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_clearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

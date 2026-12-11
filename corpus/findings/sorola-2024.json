@@ -108,10 +108,10 @@
       }
     },
     {
-      "what": "mean arterial pressure at supine rest, control column (Table 4, MAP row)",
+      "what": "mean arterial pressure at supine rest, control column (Table 4, MAP row); the series `mean_arterial_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "mean_arterial_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

@@ -83,10 +83,10 @@
       }
     },
     {
-      "what": "C-peptide and insulin secretion, basal and at the end of the clamp, and their slopes (Table 1, Figure 1)",
+      "what": "C-peptide and insulin secretion, basal and at the end of the clamp, and their slopes (Table 1, Figure 1); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

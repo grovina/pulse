@@ -228,10 +228,10 @@
       }
     },
     {
-      "what": "C-peptide AUC and iAUC (Table 6)",
+      "what": "C-peptide AUC and iAUC (Table 6); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

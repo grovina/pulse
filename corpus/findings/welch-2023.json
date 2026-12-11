@@ -101,24 +101,24 @@
       }
     },
     {
-      "what": "C-peptide, fasting and final hour of clamp, people without diabetes (Results, Figure 2C)",
+      "what": "C-peptide, fasting and final hour of clamp, people without diabetes (Results, Figure 2C); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Insulin secretion rate (Figure 4C, no saline-day number in text for people without diabetes)",
+      "what": "Insulin secretion rate (Figure 4C, no saline-day number in text for people without diabetes); the series `insulin_secretion_rate` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_secretion_rate"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "Hepatic insulin extraction, fasting (Results, Figure 4A)",
+      "what": "Hepatic insulin extraction, fasting (Results, Figure 4A); the series `insulin_clearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_clearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

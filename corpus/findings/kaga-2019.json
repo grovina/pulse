@@ -127,10 +127,10 @@
       }
     },
     {
-      "what": "C-peptide, fasting and during the clamp, and its correlations (Tables 1 to 3)",
+      "what": "C-peptide, fasting and during the clamp, and its correlations (Tables 1 to 3); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
@@ -162,10 +162,10 @@
       }
     },
     {
-      "what": "metabolic clearance rate of insulin and insulin clearance (Table 2)",
+      "what": "metabolic clearance rate of insulin and insulin clearance (Table 2); the series `insulin_clearance` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "insulin_clearance"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     }
   ]

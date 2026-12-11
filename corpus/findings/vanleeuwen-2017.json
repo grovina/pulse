@@ -134,17 +134,17 @@
       }
     },
     {
-      "what": "mean arterial pressure, all columns (Table 1)",
+      "what": "mean arterial pressure, all columns (Table 1); the series `mean_arterial_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "mean_arterial_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
-      "what": "pulse pressure, all columns (Table 1)",
+      "what": "pulse pressure, all columns (Table 1); the series `pulse_pressure` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "pulse_pressure"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {

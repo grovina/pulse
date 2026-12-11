@@ -385,10 +385,10 @@
       }
     },
     {
-      "what": "C-peptide curves (Figure 2C)",
+      "what": "C-peptide curves (Figure 2C); the series `c_peptide` exists now, so this is enterable and waits for a reader",
       "missing": {
-        "kind": "marker",
-        "name": "c_peptide"
+        "kind": "source",
+        "name": "not_yet_entered"
       }
     },
     {
