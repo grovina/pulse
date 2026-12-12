@@ -12,20 +12,10 @@
   "population": {
     "n": 36,
     "sex": "mixed",
-    "age_years": {
-      "mean": 62.5,
-      "sd": 5.0,
-      "min": null,
-      "max": null
-    },
-    "bmi": {
-      "mean": 26.0,
-      "sd": 3.3,
-      "min": null,
-      "max": null
-    },
+    "age_years": null,
+    "bmi": null,
     "status": "unselected",
-    "description": "Pooled cohort of 18 people with normal glucose tolerance (11 men, 7 women; age 62 ± 5 y, BMI 25 ± 2) and 18 untreated type 2 diabetes patients (13 men, 5 women; age 63 ± 5 y, BMI 27 ± 4). The paper gives age and BMI only per subgroup. The pooled mean is the average of the two subgroup means, and the pooled SD (age 5, BMI 3.3) was computed by me from the two subgroups' SDs. All findings use the pooled 36 (Table 1, mean ± SE, so uncertainty is entered as sem with n = 36). The NGT and type 2 diabetes subgroups are not reported separately.",
+    "description": "Two subgroups, one table over all 36 (Table 1: mean ± SE, entered as sem with n = 36); the paper prints age and BMI for each subgroup only, so none is entered for the pooled group. As printed (Methods 2.1, mean ± SD). Healthy participants (normal glucose tolerance), n = 18: 11 males and 7 females, age 62 ± 5 years, BMI 25 ± 2 kg/m2. Patients with type 2 diabetes, n = 18: 13 males and 5 females, age 63 ± 5 years, BMI 27 ± 4 kg/m2, diabetes duration 3 ± 2 years, not under any pharmacological glucose-lowering therapy. The two subgroups are not reported separately.",
     "traits": [
       {
         "name": "type_2_diabetes",
