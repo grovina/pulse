@@ -1,0 +1,790 @@
+{
+  "paper": "henninger-2015",
+  "citation": {
+    "authors": "Henninger J, Hammarstedt A, Rawshani A, et al.",
+    "title": "Metabolic predictors of impaired glucose tolerance and type 2 diabetes in a predisposed population – A prospective cohort study",
+    "journal": "BMC Endocrine Disorders",
+    "year": 2015,
+    "doi": "10.1186/s12902-015-0048-8",
+    "pmid": "26407933",
+    "pmcid": "PMC4583989"
+  },
+  "population": {
+    "n": 138,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 40.5,
+      "sd": 6.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.2,
+      "sd": 3.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "138 non-diabetic first-degree relatives of people with type 2 diabetes (57 % women), recruited by newspaper advertisement, in general good health and on no continuous medication. 117 had normal glucose tolerance (NGT) and 21 had impaired glucose tolerance (IGT) at baseline. Findings are entered separately for these two groups. The stated enrolment age of 18 to 40 years is a criterion, not an observed range.",
+    "traits": [
+      {
+        "name": "family_history_type_2_diabetes",
+        "what": "at least one first-degree relative with T2D",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "at least one first-degree relative with T2D"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ngt_fasted",
+      "description": "NGT relatives: fasting blood sample after a 12 h fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "population": {
+        "age_years": {
+          "mean": 40.2,
+          "sd": 6.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.0,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "igt_fasted",
+      "description": "IGT relatives: fasting blood sample after a 12 h fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "population": {
+        "age_years": {
+          "mean": 42.5,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.7,
+          "sd": 3.7,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "family_history_type_2_diabetes",
+            "what": "at least one first-degree relative with T2D",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "at least one first-degree relative with T2D"
+            }
+          },
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "IGT at baseline by WHO criteria",
+            "location": {
+              "where": "Results, Baseline and follow-up results",
+              "quote": "There were 138 individuals at baseline, whereof 21 exhibited IGT."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ngt_ogtt",
+      "description": "NGT relatives: 75 g oral glucose after a 12 h fast, sampled to 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "population": {
+        "age_years": {
+          "mean": 40.2,
+          "sd": 6.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.0,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      },
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "ngt_ivgtt",
+      "description": "NGT relatives: IVGTT after a 12 h fast, 0.3 g/kg glucose (printed as 300 mg/kg) given within 30 s, entered over 1 min at minute 5 after a run-in for the -5 min sample. The arm ends at the 60 min sample, when the clamp began.",
+      "duration_min": 66,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "glucose_bolus": {
+        "dose_g_per_kg": 0.3,
+        "start_min": 5,
+        "over_min": 1
+      },
+      "population": {
+        "age_years": {
+          "mean": 40.2,
+          "sd": 6.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.0,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      },
+      "assumed": [
+        "start_hour",
+        "glucose_bolus"
+      ]
+    },
+    {
+      "name": "igt_ivgtt",
+      "description": "IGT relatives: IVGTT after a 12 h fast, 0.3 g/kg glucose (printed as 300 mg/kg) given within 30 s, entered over 1 min at minute 5 after a run-in for the -5 min sample. The arm ends at the 60 min sample, when the clamp began.",
+      "duration_min": 66,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "glucose_bolus": {
+        "dose_g_per_kg": 0.3,
+        "start_min": 5,
+        "over_min": 1
+      },
+      "population": {
+        "age_years": {
+          "mean": 42.5,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.7,
+          "sd": 3.7,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "family_history_type_2_diabetes",
+            "what": "at least one first-degree relative with T2D",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "at least one first-degree relative with T2D"
+            }
+          },
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "IGT at baseline by WHO criteria",
+            "location": {
+              "where": "Results, Baseline and follow-up results",
+              "quote": "There were 138 individuals at baseline, whereof 21 exhibited IGT."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "glucose_bolus"
+      ]
+    },
+    {
+      "name": "ngt_rest",
+      "description": "NGT relatives: seated resting blood pressure at the first visit (time of day and fasting state not stated)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "age_years": {
+          "mean": 40.2,
+          "sd": 6.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.0,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "igt_rest",
+      "description": "IGT relatives: seated resting blood pressure at the first visit (time of day and fasting state not stated)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "age_years": {
+          "mean": 42.5,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.7,
+          "sd": 3.7,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "family_history_type_2_diabetes",
+            "what": "at least one first-degree relative with T2D",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "at least one first-degree relative with T2D"
+            }
+          },
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "IGT at baseline by WHO criteria",
+            "location": {
+              "where": "Results, Baseline and follow-up results",
+              "quote": "There were 138 individuals at baseline, whereof 21 exhibited IGT."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ngt_fasting_glucose",
+      "description": "Fasting plasma glucose, NGT relatives",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 2, column NGT",
+        "quote": "Fasting plasma glucose (mmol/L) | 4.8 ± 0.4 | 4.8 ± 0.4 | 5.1 ± 0.6"
+      }
+    },
+    {
+      "id": "igt_fasting_glucose",
+      "description": "Fasting plasma glucose, IGT relatives",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 2, column IGT",
+        "quote": "Fasting plasma glucose (mmol/L) | 4.8 ± 0.4 | 4.8 ± 0.4 | 5.1 ± 0.6"
+      }
+    },
+    {
+      "id": "ngt_fasting_insulin",
+      "description": "Fasting plasma insulin, NGT relatives",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 45.1,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 27.0,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 2, column NGT",
+        "quote": "Fasting plasma insulin (pmol/L) | 49.3 ± 31.9 | 45.1 ± 27.0 | 69.1 ± 44.4"
+      }
+    },
+    {
+      "id": "igt_fasting_insulin",
+      "description": "Fasting plasma insulin, IGT relatives",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 69.1,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 44.4,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 2, column IGT",
+        "quote": "Fasting plasma insulin (pmol/L) | 49.3 ± 31.9 | 45.1 ± 27.0 | 69.1 ± 44.4"
+      }
+    },
+    {
+      "id": "ngt_fasting_triglycerides",
+      "description": "Fasting serum triglycerides, NGT relatives",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 2, column NGT",
+        "quote": "Serum triglycerides (mmol/L) | 1.0 ± 0.5 | 1.0 ± 0.5 | 1.4 ± 0.7"
+      }
+    },
+    {
+      "id": "igt_fasting_triglycerides",
+      "description": "Fasting serum triglycerides, IGT relatives",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.7,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 2, column IGT",
+        "quote": "Serum triglycerides (mmol/L) | 1.0 ± 0.5 | 1.0 ± 0.5 | 1.4 ± 0.7"
+      }
+    },
+    {
+      "id": "ngt_ogtt_glucose_2h",
+      "description": "Plasma glucose 120 min after 75 g oral glucose, NGT relatives",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.1,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 2, column NGT",
+        "quote": "OGTT 2 h plasma glucose (mmol/L) | 6.0 ± 1.6 | 5.5 ± 1.1 | 8.7 ± 0.7"
+      }
+    },
+    {
+      "id": "ngt_ivgtt_insulin_air",
+      "description": "Acute insulin response: trapezoidal incremental insulin area 0-10 min after the IV glucose bolus, NGT relatives. Baseline taken as the 0 min sample; treatment of values under baseline not stated.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "ngt_ivgtt"
+      ],
+      "times": [
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "below_baseline": "unstated",
+      "value": 3291,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2092,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 2, column NGT",
+        "quote": "IVGTT AIR (pmol/L x min) | 3187 ± 2014 | 3291 ± 2092 | 2547 ± 1303"
+      }
+    },
+    {
+      "id": "igt_ivgtt_insulin_air",
+      "description": "Acute insulin response: trapezoidal incremental insulin area 0-10 min after the IV glucose bolus, IGT relatives. Baseline taken as the 0 min sample; treatment of values under baseline not stated.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "igt_ivgtt"
+      ],
+      "times": [
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "below_baseline": "unstated",
+      "value": 2547,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1303,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 2, column IGT",
+        "quote": "IVGTT AIR (pmol/L x min) | 3187 ± 2014 | 3291 ± 2092 | 2547 ± 1303"
+      }
+    },
+    {
+      "id": "ngt_ivgtt_insulin_lir",
+      "description": "Late insulin response: trapezoidal incremental insulin area 10-60 min, NGT relatives. The paper does not define the baseline; it is taken as the pre-bolus 0 min sample.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "ngt_ivgtt"
+      ],
+      "times": [
+        15,
+        25,
+        35,
+        45,
+        55,
+        65
+      ],
+      "baseline_window": {
+        "start_min": 5,
+        "end_min": 6
+      },
+      "below_baseline": "unstated",
+      "value": 7493,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4177,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 2, column NGT",
+        "quote": "IVGTT LIR (pmol/L x min) | 7760 ± 4354 | 7493 ± 4177 | 9427 ± 5150"
+      }
+    },
+    {
+      "id": "igt_ivgtt_insulin_lir",
+      "description": "Late insulin response: trapezoidal incremental insulin area 10-60 min, IGT relatives. The paper does not define the baseline; it is taken as the pre-bolus 0 min sample.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "igt_ivgtt"
+      ],
+      "times": [
+        15,
+        25,
+        35,
+        45,
+        55,
+        65
+      ],
+      "baseline_window": {
+        "start_min": 5,
+        "end_min": 6
+      },
+      "below_baseline": "unstated",
+      "value": 9427,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5150,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 2, column IGT",
+        "quote": "IVGTT LIR (pmol/L x min) | 7760 ± 4354 | 7493 ± 4177 | 9427 ± 5150"
+      }
+    },
+    {
+      "id": "ngt_resting_sbp",
+      "description": "Seated resting systolic blood pressure, NGT relatives",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 118,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 1, column NGT",
+        "quote": "Systolic blood pressure (mmHg) | 118 ± 11 | 118 ± 10 | 122 ± 14"
+      }
+    },
+    {
+      "id": "igt_resting_sbp",
+      "description": "Seated resting systolic blood pressure, IGT relatives",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 122,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, column IGT",
+        "quote": "Systolic blood pressure (mmHg) | 118 ± 11 | 118 ± 10 | 122 ± 14"
+      }
+    },
+    {
+      "id": "ngt_resting_dbp",
+      "description": "Seated resting diastolic blood pressure, NGT relatives",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 1, column NGT",
+        "quote": "Diastolic blood pressure (mmHg) | 75 ± 9 | 75 ± 9 | 79 ± 10"
+      }
+    },
+    {
+      "id": "igt_resting_dbp",
+      "description": "Seated resting diastolic blood pressure, IGT relatives",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 79,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, column IGT",
+        "quote": "Diastolic blood pressure (mmHg) | 75 ± 9 | 75 ± 9 | 79 ± 10"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "2 h OGTT plasma glucose of the IGT group, which was defined by this measurement (Table 2)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "OGTT plasma glucose and serum insulin at 0, 30 and 90 min: sampled, but only the 120 min glucose is tabulated",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Clamp M-value and M/I, per lean body mass with no mass unit for the glucose infusion rate (Tables 2, 3 and 5)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Hyperinsulinaemic euglycaemic clamp: only the insulin infusion rate is given, with no measured plasma insulin (Methods)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Baseline values of subgroups split by glucose tolerance at follow-up (Tables 3 and 5); they are the same people as the baseline NGT and IGT arms",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Changes in weight, BMI, fat percentage, glucose, HbA1c, lipids and IVGTT responses over about 5 to 7 years of follow-up (Table 4 and Results)",
+      "missing": {
+        "kind": "timescale",
+        "name": "years_of_follow_up"
+      }
+    },
+    {
+      "what": "HbA1c (Tables 2, 3 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Serum total, HDL and LDL cholesterol (Tables 2, 3 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Serum adiponectin and its correlations with IVGTT insulin responses (Tables 2, 3 and 5; Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Plasma IL-6 (Tables 2, 3 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "il6"
+      }
+    },
+    {
+      "what": "Adipocyte cell size and its correlations with IVGTT insulin responses (Tables 2, 3 and 5; Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipocyte_cell_size"
+      }
+    },
+    {
+      "what": "Body fat percentage by bioimpedance (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    },
+    {
+      "what": "HOMA-IR index (Tables 2, 3 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    }
+  ]
+}

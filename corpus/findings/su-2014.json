@@ -1,0 +1,235 @@
+{
+  "paper": "su-2014",
+  "citation": {
+    "authors": "Su X, Magkos F, Zhou D et al.",
+    "title": "Adipose tissue monomethyl branched chain fatty acids and insulin sensitivity: effects of obesity and weight loss",
+    "journal": "Obesity (Silver Spring, Md.)",
+    "year": 2014,
+    "doi": "10.1002/oby.20923",
+    "pmid": "25328153",
+    "pmcid": "PMC4310778"
+  },
+  "population": {
+    "n": 27,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 33.0,
+      "max": 61.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "27 subjects aged 33 to 61 years in two studies (Study 1: 9 lean and 9 obese; Study 2: 9 obese before and after RYGB). No subject had type 2 diabetes. The age range is printed for all 27 participants together and is used for every arm. BMI is given per arm as mean and SD, where SD = SEM x sqrt(9), computed by the reader; BMI after surgery is not printed."
+  },
+  "protocols": [
+    {
+      "name": "lean_basal_clamp_period",
+      "description": "Lean subjects (Study 1), 12 h overnight fast, 3.5 h basal tracer period; glucose Rd taken from the last 30 min of the basal period (minutes 180-210). The insulin clamp itself is not entered.",
+      "duration_min": 210,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 23.0,
+          "sd": 1.5,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "obese_basal_clamp_period",
+      "description": "Obese subjects (Study 1, BMI 45.6), 12 h overnight fast, 3.5 h basal tracer period; glucose Rd taken from the last 30 min of the basal period (minutes 180-210). The insulin clamp itself is not entered.",
+      "duration_min": 210,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 45.6,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "preryg_basal_clamp_period",
+      "description": "Extremely obese subjects (Study 2, BMI 48.3) before RYGB, 12 h overnight fast, 3.5 h basal tracer period; glucose Rd taken from the last 30 min of the basal period (minutes 180-210). The insulin clamp itself is not entered.",
+      "duration_min": 210,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 48.3,
+          "sd": 9.6,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "postryg_basal_clamp_period",
+      "description": "The Study 2 subjects 1 year after RYGB, weight stable, same procedure: 12 h overnight fast, 3.5 h basal tracer period; glucose Rd from the last 30 min (minutes 180-210). Body weight fell from 132 to 82 kg; BMI after surgery is not printed.",
+      "duration_min": 210,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "roux_en_y_gastric_bypass",
+            "what": "1 year after Roux-en-Y gastric bypass surgery",
+            "location": {
+              "where": "Methods, Hyperinsulinemic-euglycemic clamp procedure and adipose tissue biopsy",
+              "quote": "The HEC procedure and abdominal fat biopsy were repeated 1 year after RYGB surgery"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "lean_basal_glucose_rd",
+      "description": "Basal glucose rate of disappearance in lean subjects (tracer-derived, last 30 min of the basal period)",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_basal_clamp_period"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 210
+      },
+      "value": 11.7,
+      "unit": "μmol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Insulin sensitivity, Study 1",
+        "quote": "Glucose Rd increased from 11.7 ± 0.5 μmol/kg/min in the basal state"
+      }
+    },
+    {
+      "id": "obese_basal_glucose_rd",
+      "description": "Basal glucose rate of disappearance in obese subjects (Study 1)",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_basal_clamp_period"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 210
+      },
+      "value": 8.2,
+      "unit": "μmol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Insulin sensitivity, Study 1",
+        "quote": "from 8.2 ± 0.5 μmol/kg/min in the basal state"
+      }
+    },
+    {
+      "id": "preryg_basal_glucose_rd",
+      "description": "Basal glucose rate of disappearance in extremely obese subjects before RYGB (Study 2)",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "preryg_basal_clamp_period"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 210
+      },
+      "value": 7.9,
+      "unit": "μmol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Insulin sensitivity, Study 2",
+        "quote": "Glucose Rd increased from 7.9 ± 0.3 μmol/kg/min in the basal state"
+      }
+    },
+    {
+      "id": "postryg_basal_glucose_rd",
+      "description": "Basal glucose rate of disappearance 1 year after RYGB (Study 2)",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "postryg_basal_clamp_period"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 210
+      },
+      "value": 11.1,
+      "unit": "μmol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.7,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Insulin sensitivity, Study 2",
+        "quote": "and from 11.1 ± 1.7 in the basal state to 20.2 ± 2.3 μmol/kg/min during insulin infusion after weight loss"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose Rd during the 4 h hyperinsulinemic-euglycemic clamp (50 mU/m2/min) in lean, obese and pre/post-RYGB groups, and percent increases above basal (Results, Insulin sensitivity)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Adipose tissue mmBCFA content and individual mmBCFA species (Tables 1 and 2, Figures 1-2)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipose_mmbcfa"
+      }
+    },
+    {
+      "what": "Adipose tissue FAS gene expression (Figures 1C, 2B)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipose_fas_expression"
+      }
+    },
+    {
+      "what": "Correlations of adipose mmBCFA with insulin-stimulated glucose Rd, and of their changes after weight loss (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipose_mmbcfa"
+      }
+    }
+  ]
+}

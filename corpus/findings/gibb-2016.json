@@ -1,0 +1,439 @@
+{
+  "paper": "gibb-2016",
+  "citation": {
+    "authors": "Gibb FW, Homer NZM, Faqehi AMM et al.",
+    "title": "Aromatase Inhibition Reduces Insulin Sensitivity in Healthy Men",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2016,
+    "doi": "10.1210/jc.2015-4146",
+    "pmid": "26967690",
+    "pmcid": "PMC4870856"
+  },
+  "population": {
+    "n": 17,
+    "sex": "male",
+    "age_years": {
+      "mean": 27.7,
+      "sd": 10.3,
+      "min": 18.0,
+      "max": 50.0
+    },
+    "bmi": {
+      "mean": 25.7,
+      "sd": 4.5,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Seventeen healthy male volunteers. Age is 27.7 ± 2.5 (SEM) years, range 18-50, so the SD (10.3) is SEM x sqrt(17), computed here. BMI is the placebo-phase 25.7 ± 1.1 (SEM) kg/m2, so the SD (4.5) is also SEM x sqrt(17). Only the placebo arm of the crossover is entered."
+  },
+  "protocols": [
+    {
+      "name": "placebo_clamp",
+      "description": "Placebo phase (6 weeks), overnight fast, 270 min three-phase clamp with tracers. 0-90 min tracer only; 90-180 min low-dose insulin (10 mU/m2/min), plasma insulin 16.7 mU/L as measured; 180-270 min high-dose insulin (40 mU/m2/min), plasma insulin 53.6 mU/L; glucose clamped at the measured 6.5 mM and 5.8 mM. Steady-state samples are in the last 15 min of each phase.",
+      "duration_min": 270,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "unit": "mU/L",
+        "segments": [
+          {
+            "from_min": 90,
+            "to_min": 180,
+            "level": 16.7
+          },
+          {
+            "from_min": 180,
+            "to_min": 270,
+            "level": 53.6
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 90,
+            "to_min": 180,
+            "level": 6.5
+          },
+          {
+            "from_min": 180,
+            "to_min": 270,
+            "level": 5.8
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_m_value_low_insulin",
+      "description": "Glucose infusion rate (M value) at steady state, last 15 min of low-dose insulin, placebo phase",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp"
+      ],
+      "window": {
+        "start_min": 165,
+        "end_min": 180
+      },
+      "value": 14.15,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.55,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, During low-dose insulin infusion, Placebo column",
+        "quote": "M value, μmol/kg·min | 12.16 (1.33) | 14.15 (1.55) | .024"
+      }
+    },
+    {
+      "id": "placebo_m_value_high_insulin",
+      "description": "Glucose infusion rate (M value) at steady state, last 15 min of high-dose insulin, placebo phase",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp"
+      ],
+      "window": {
+        "start_min": 255,
+        "end_min": 270
+      },
+      "value": 43.13,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.16,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, During high dose insulin infusion, Placebo column",
+        "quote": "M value, μmol/kg·min | 41.80 (3.66) | 43.13 (4.16) | .599"
+      }
+    },
+    {
+      "id": "placebo_rd_glucose_low_insulin",
+      "description": "Glucose disposal Rd (tracer) at steady state, last 15 min of low-dose insulin, placebo phase",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp"
+      ],
+      "window": {
+        "start_min": 165,
+        "end_min": 180
+      },
+      "value": 16.46,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.5,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, During low-dose insulin infusion, Placebo column",
+        "quote": "Rd glucose, μmol/kg·min | 15.04 (1.13) | 16.46 (1.50) | .044a"
+      }
+    },
+    {
+      "id": "placebo_egp_basal",
+      "description": "Endogenous glucose production during tracer-only phase, last 15 min, placebo phase",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp"
+      ],
+      "window": {
+        "start_min": 75,
+        "end_min": 90
+      },
+      "value": 7.5,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.46,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, During tracer without insulin infusion, Placebo column",
+        "quote": "Endogenous glucose production, μmol/kg·min | 7.77 (0.46) | 7.50 (0.46) | .271"
+      }
+    },
+    {
+      "id": "placebo_egp_low_insulin",
+      "description": "Endogenous glucose production at steady state of low-dose insulin, placebo phase",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp"
+      ],
+      "window": {
+        "start_min": 165,
+        "end_min": 180
+      },
+      "value": 3.37,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, During low-dose insulin infusion, Placebo column",
+        "quote": "EGP, μmol/kg·min | 3.79 (1.01) | 3.37 (1.10) | .562"
+      }
+    },
+    {
+      "id": "placebo_nefa_tracer",
+      "description": "Plasma NEFAs during tracer infusion without insulin, steady-state samples in the last 15 min, placebo phase",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp"
+      ],
+      "window": {
+        "start_min": 75,
+        "end_min": 90
+      },
+      "value": 1051.4,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 104.3,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, During tracer infusion without insulin infusion, NEFAs, Placebo column",
+        "quote": "NEFAs, μM | 1084.0 (71.0) | 1051.4 (104.3) | .785"
+      }
+    },
+    {
+      "id": "placebo_nefa_low_insulin",
+      "description": "Plasma NEFAs at steady state of low-dose insulin, last 15 min, placebo phase",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp"
+      ],
+      "window": {
+        "start_min": 165,
+        "end_min": 180
+      },
+      "value": 294.6,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 35.4,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, During low-dose insulin infusion, NEFAs, Placebo column",
+        "quote": "NEFAs, μmol/L | 399.1 (43.3) | 294.6 (35.4) | .059"
+      }
+    },
+    {
+      "id": "placebo_nefa_high_insulin",
+      "description": "Plasma NEFAs at steady state of high-dose insulin, last 15 min, placebo phase",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp"
+      ],
+      "window": {
+        "start_min": 255,
+        "end_min": 270
+      },
+      "value": 153.7,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 24.8,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, During high-dose insulin infusion, NEFAs, Placebo column",
+        "quote": "NEFAs, μM | 173.8 (18.9) | 153.7 (24.8) | .437"
+      }
+    },
+    {
+      "id": "placebo_glucose_tracer",
+      "description": "Plasma glucose during tracer infusion without insulin, last 15 min of the tracer-only phase, placebo phase (printed in mM)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp"
+      ],
+      "window": {
+        "start_min": 75,
+        "end_min": 90
+      },
+      "value": 5.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, During tracer without insulin infusion, Placebo column",
+        "quote": "Glucose, mM | 5.7 (0.3) | 5.7 (0.2) | .870"
+      }
+    },
+    {
+      "id": "placebo_insulin_tracer",
+      "description": "Plasma insulin during tracer infusion without insulin, last 15 min of the tracer-only phase, placebo phase",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp"
+      ],
+      "window": {
+        "start_min": 75,
+        "end_min": 90
+      },
+      "value": 5.8,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, During tracer without insulin infusion, Placebo column",
+        "quote": "Insulin, mU/L | 5.8 (0.8) | 5.8 (1.0) | .988"
+      }
+    },
+    {
+      "id": "placebo_glycerol_tracer",
+      "description": "Plasma glycerol concentration during tracer infusion without insulin, last 15 min, placebo phase (printed in μM)",
+      "marker": "glycerol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp"
+      ],
+      "window": {
+        "start_min": 75,
+        "end_min": 90
+      },
+      "value": 66.4,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.7,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, During tracer infusion without insulin infusion, Glycerol, Placebo column",
+        "quote": "Glycerol, μM | 62.3 (5.1) | 66.4 (4.7) | .223"
+      }
+    },
+    {
+      "id": "placebo_glycerol_low_insulin",
+      "description": "Plasma glycerol concentration at steady state of low-dose insulin, last 15 min, placebo phase (printed in μM)",
+      "marker": "glycerol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp"
+      ],
+      "window": {
+        "start_min": 165,
+        "end_min": 180
+      },
+      "value": 38.1,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, During low-dose insulin infusion, Glycerol, Placebo column",
+        "quote": "Glycerol, μM | 35.5 (5.2) | 38.1 (4.0) | .388"
+      }
+    },
+    {
+      "id": "placebo_glycerol_high_insulin",
+      "description": "Plasma glycerol concentration at steady state of high-dose insulin, last 15 min, placebo phase (printed in μM)",
+      "marker": "glycerol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp"
+      ],
+      "window": {
+        "start_min": 255,
+        "end_min": 270
+      },
+      "value": 32.1,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.9,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, During high-dose insulin infusion, Glycerol, Placebo column",
+        "quote": "Glycerol, μM | 27.9 (5.0) | 32.1 (3.9) | .086"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Anastrozole arm (1 mg daily for 6 weeks) of all clamp, lipid and hormone results (Tables 1-3), including the anastrozole-minus-placebo differences in M value and Rd glucose",
+      "missing": {
+        "kind": "input",
+        "name": "anastrozole"
+      }
+    },
+    {
+      "what": "Sex steroid concentrations (testosterone, estradiol, estrone, androstenedione, SHBG, LH) in Table 3",
+      "missing": {
+        "kind": "marker",
+        "name": "sex_steroids"
+      }
+    },
+    {
+      "what": "Ra glycerol (lipolysis by glycerol tracer) and percent suppression of glycerol, Ra glycerol and NEFAs, Table 2",
+      "missing": {
+        "kind": "marker",
+        "name": "glycerol_rate_of_appearance"
+      }
+    },
+    {
+      "what": "Cholesterol (total, LDL, HDL), leptin and other adipocytokines (Table 2, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Fasting triglycerides and fasting NEFAs before infusion (Table 2), single readings at arrival that fall at minute 0 of the arm",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Blood pressure and heart rate by treatment phase, measured seated at the visit with no stated time in the protocol",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Glucose TTR time courses (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

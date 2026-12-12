@@ -1,0 +1,429 @@
+{
+  "paper": "lennartsson-2015",
+  "citation": {
+    "authors": "Lennartsson AK, Sjörs A, Währborg P, et al.",
+    "title": "Burnout and Hypocortisolism – A Matter of Severity? A Study on ACTH and Cortisol Responses to Acute Psychosocial Stress",
+    "journal": "Frontiers in Psychiatry",
+    "year": 2015,
+    "doi": "10.3389/fpsyt.2015.00008",
+    "pmid": "25698980",
+    "pmcid": "PMC4313581"
+  },
+  "population": {
+    "n": 56,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 39.0,
+      "sd": 5.3,
+      "min": 31.0,
+      "max": 50.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 18.5,
+      "max": 30.1
+    },
+    "status": "unselected",
+    "description": "19 patients with clinical burnout (stress-related exhaustion disorder; 9 men, 10 women) and 37 healthy controls (20 men, 17 women) in Sweden. Age is from Methods, Participants. The BMI limits are the lowest and highest values observed across the two groups in Table 1. Each arm carries its own group."
+  },
+  "protocols": [
+    {
+      "name": "controls_pre_tsst",
+      "description": "Healthy controls, seated rest in the afternoon before the Trier Social Stress Test. Minute 0 is catheter insertion (-30 time point); baseline samples are at minutes 20 and 30. A standardized lunch of unreported composition was eaten beforehand, so the arm starts from typical values and no meal is entered. The stress test is not entered.",
+      "duration_min": 31,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 37.5,
+          "sd": null,
+          "min": 31.0,
+          "max": 49.0
+        },
+        "bmi": {
+          "mean": 23.4,
+          "sd": null,
+          "min": 18.5,
+          "max": 30.1
+        },
+        "status": "healthy",
+        "traits": []
+      },
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "patients_pre_tsst",
+      "description": "Patients with clinical burnout, seated rest in the afternoon before the Trier Social Stress Test. Same timing as the controls; the standardized lunch is not described and the stress test is not entered.",
+      "duration_min": 31,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 40.6,
+          "sd": null,
+          "min": 31.0,
+          "max": 50.0
+        },
+        "bmi": {
+          "mean": 24.2,
+          "sd": null,
+          "min": 19.2,
+          "max": 30.0
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "clinical_burnout",
+            "what": "stress-related exhaustion disorder (clinical burnout)",
+            "location": {
+              "where": "Materials and Methods, Participants",
+              "quote": "All the patients fulfilled the diagnostic criteria for stress-related exhaustion disorder"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "controls_baseline_acth",
+      "description": "Healthy controls: pre-stress plasma ACTH, mean of the -10 and 0 min samples, afternoon",
+      "marker": "acth",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_pre_tsst"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 31
+      },
+      "value": 6.87,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "range",
+        "low": 1.85,
+        "high": 23.9,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 2, Controls, Baseline column",
+        "quote": "P-ACTH (pmol/L) | 6.87 (1.85−23.9)"
+      }
+    },
+    {
+      "id": "controls_baseline_cortisol",
+      "description": "Healthy controls: pre-stress serum cortisol, mean of the -10 and 0 min samples, afternoon (n = 36 from the paired test df of 35)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_pre_tsst"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 31
+      },
+      "value": 288,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "range",
+        "low": 185,
+        "high": 570,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 2, Controls, Baseline column",
+        "quote": "S-cortisol (nmol/L) | 288 (185−570)"
+      }
+    },
+    {
+      "id": "controls_baseline_salivary_cortisol",
+      "description": "Healthy controls: pre-stress salivary cortisol, mean of the -10 and 0 min samples, afternoon. The table row has no unit; nmol/L is the unit on the Figure 1 salivary cortisol axis.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_pre_tsst"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 31
+      },
+      "value": 5.57,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "range",
+        "low": 2.9,
+        "high": 13.4,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 2, Controls, Baseline column (unit from the Figure 1 axis)",
+        "quote": "Sal-cortisol | 5.57 (2.90−13.4)"
+      }
+    },
+    {
+      "id": "controls_baseline_hr",
+      "description": "Healthy controls: pre-stress heart rate, mean of the -10 and 0 min readings",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_pre_tsst"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 31
+      },
+      "value": 64,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "range",
+        "low": 47,
+        "high": 87,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 2, Controls, Baseline column",
+        "quote": "Heart rate (bpm) | 64 (47−87)"
+      }
+    },
+    {
+      "id": "controls_baseline_sbp",
+      "description": "Healthy controls: pre-stress systolic blood pressure, mean of the -10 and 0 min readings",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_pre_tsst"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 31
+      },
+      "value": 123,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "range",
+        "low": 106,
+        "high": 144,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 2, Controls, Baseline column",
+        "quote": "SBP (mmHg) | 123 (106−144)"
+      }
+    },
+    {
+      "id": "controls_baseline_dbp",
+      "description": "Healthy controls: pre-stress diastolic blood pressure, mean of the -10 and 0 min readings",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_pre_tsst"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 31
+      },
+      "value": 79,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "range",
+        "low": 62,
+        "high": 96,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 2, Controls, Baseline column",
+        "quote": "DBP (mmHg) | 79 (62−96)"
+      }
+    },
+    {
+      "id": "patients_baseline_acth",
+      "description": "Burnout patients: pre-stress plasma ACTH, mean of the -10 and 0 min samples, afternoon (n = 18 from df 17)",
+      "marker": "acth",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "patients_pre_tsst"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 31
+      },
+      "value": 5.98,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "range",
+        "low": 2.7,
+        "high": 16.5,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, Patients, Baseline column",
+        "quote": "P-ACTH (pmol/L) | 5.98 (2.70−16.5)"
+      }
+    },
+    {
+      "id": "patients_baseline_cortisol",
+      "description": "Burnout patients: pre-stress serum cortisol, mean of the -10 and 0 min samples, afternoon (n = 15 from df 14)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "patients_pre_tsst"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 31
+      },
+      "value": 307,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "range",
+        "low": 160,
+        "high": 660,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, Patients, Baseline column",
+        "quote": "S-cortisol (nmol/L) | 307 (160−660)"
+      }
+    },
+    {
+      "id": "patients_baseline_salivary_cortisol",
+      "description": "Burnout patients: pre-stress salivary cortisol, mean of the -10 and 0 min samples, afternoon (n = 18 from df 17). The unit nmol/L is from the Figure 1 axis.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "patients_pre_tsst"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 31
+      },
+      "value": 4.52,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "range",
+        "low": 1.35,
+        "high": 11.7,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, Patients, Baseline column (unit from the Figure 1 axis)",
+        "quote": "Sal-cortisol | 4.52 (1.35−11.7)"
+      }
+    },
+    {
+      "id": "patients_baseline_hr",
+      "description": "Burnout patients: pre-stress heart rate (n = 18 from df 17)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "patients_pre_tsst"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 31
+      },
+      "value": 64,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "range",
+        "low": 44,
+        "high": 88,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, Patients, Baseline column",
+        "quote": "Heart rate (bpm) | 64 (44−88)"
+      }
+    },
+    {
+      "id": "patients_baseline_sbp",
+      "description": "Burnout patients: pre-stress systolic blood pressure (n = 16 from df 15)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "patients_pre_tsst"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 31
+      },
+      "value": 127,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "range",
+        "low": 100,
+        "high": 159,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, Patients, Baseline column",
+        "quote": "SBP (mmHg) | 127 (100−159)"
+      }
+    },
+    {
+      "id": "patients_baseline_dbp",
+      "description": "Burnout patients: pre-stress diastolic blood pressure (n = 18 from df 17)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "patients_pre_tsst"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 31
+      },
+      "value": 82,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "range",
+        "low": 62,
+        "high": 101,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, Patients, Baseline column",
+        "quote": "DBP (mmHg) | 82 (62−101)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Peak ACTH, serum cortisol, salivary cortisol, heart rate, SBP and DBP after the Trier Social Stress Test, patients and controls (Table 2, Peak column)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Geometric mean (95% CI) time courses of heart rate, blood pressure, ACTH, serum and salivary cortisol during and after the stress test (Figure 1)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Area under the curve with respect to increase for ACTH, serum cortisol and salivary cortisol, by group and burnout-score subgroup (Results)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "ACTH and cortisol time courses of patients with higher and lower burnout scores (Figure 2); the subgroups differ only by symptom score, which the model cannot be told",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "paper": "keller-2016",
+  "citation": {
+    "authors": "Keller J, Kahlhöfer J, Peter A, et al.",
+    "title": "Effects of Low versus High Glycemic Index Sugar-Sweetened Beverages on Postprandial Vasodilatation and Inactivity-Induced Impairment of Glucose Metabolism in Healthy Men",
+    "journal": "Nutrients",
+    "year": 2016,
+    "doi": "10.3390/nu8120802",
+    "pmid": "27973411",
+    "pmcid": "PMC5188457"
+  },
+  "population": {
+    "n": 13,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.7,
+      "sd": 2.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.6,
+      "sd": 1.9,
+      "min": 20.8,
+      "max": 28.0
+    },
+    "status": "healthy",
+    "description": "Thirteen healthy young men analysed (16 recruited, 3 excluded), health assessed by medical history and physical examination, non-smokers, habitually very active. Age and BMI mean and SD are from the Abstract; Table 1 prints 24 ± 7 years and BMI 23.4 ± 2.3 for the same 13. BMI range is from Results; the same sentence also gives one participant as 28.1.",
+    "traits": [
+      {
+        "name": "physically_active",
+        "what": "active lifestyle with >10,000 steps/day and exercise workload at least 5 times per week",
+        "location": {
+          "where": "Materials and Methods, inclusion criteria",
+          "quote": "Inclusion criteria were: high level of physical activity (active lifestyle with >10,000 steps/day and exercise workload ≥ 5 times per week) and male sex."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "active_baseline_fasted",
+      "description": "Fasted morning at the end of the habitual-activity week that preceded the low-GI intervention (column 'Activity 1'; crossover, so not necessarily the first period). The paper states the overnight fast for blood sampling; the same fasted state is taken for resting blood pressure.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_triglycerides_active",
+      "description": "Fasting triglycerides at the active baseline paired with the low-GI period (Activity 1). The other active baseline (Activity 2) is the same men and is not entered.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "active_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 63.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 22.1,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'TG (mg/dL)', column 'Activity 1'",
+        "quote": "TG (mg/dL) | 63.2 ± 22.1"
+      }
+    },
+    {
+      "id": "resting_sbp_active",
+      "description": "Supine resting brachial systolic blood pressure at the active baseline paired with the low-GI period (Activity 1)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "active_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 126,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 3, row 'sBP (mmHg)', column 'Activity 1'",
+        "quote": "sBP (mmHg) | 126 ± 8"
+      }
+    },
+    {
+      "id": "resting_dbp_active",
+      "description": "Supine resting brachial diastolic blood pressure at the active baseline paired with the low-GI period (Activity 1)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "active_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 66,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 3, row 'dBP (mmHg)', column 'Activity 1'",
+        "quote": "dBP (mmHg) | 66 ± 5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting insulin at both active baselines and after both low-activity weeks, printed in mU/mL (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Triglycerides and blood pressure after one week of low activity with low-GI or high-GI drinks, and their changes from active baseline (Tables 1 and 3). Diet energy and grams and activity intensity are not printed in the paper's text.",
+      "missing": {
+        "kind": "input",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Triglycerides and blood pressure at the other active baseline, a repeat visit of the same men (Tables 1 and 3, column 'Activity 2')",
+      "missing": {
+        "kind": "operator",
+        "name": "repeat_visit_pooling"
+      }
+    },
+    {
+      "what": "Active GLP-1 (7-36) time course and total AUC in the low-GI and high-GI drink meal tests, including fasting levels (Figure 2A-B, Results 3.1)",
+      "missing": {
+        "kind": "marker",
+        "name": "active_glp1"
+      }
+    },
+    {
+      "what": "Augmentation index at rest and during the drink meal tests (Table 3, Figure 2C-D)",
+      "missing": {
+        "kind": "marker",
+        "name": "augmentation_index"
+      }
+    },
+    {
+      "what": "Carotid-femoral pulse wave velocity (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "pulse_wave_velocity"
+      }
+    },
+    {
+      "what": "Central blood pressure (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "central_blood_pressure"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol and cholesterol/HDL ratio (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "HOMA-IR and Matsuda insulin sensitivity index (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "24-h urinary C-peptide excretion (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "urinary_c_peptide"
+      }
+    },
+    {
+      "what": "Daytime sensor glucose incremental AUC and MAGE by activity phase and drink (Figure 3, Results 3.2)",
+      "missing": {
+        "kind": "marker",
+        "name": "interstitial_glucose"
+      }
+    },
+    {
+      "what": "Body weight (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_weight"
+      }
+    },
+    {
+      "what": "Percent fat mass (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition_percent"
+      }
+    },
+    {
+      "what": "Glucose and insulin during the OGTT and drink meal tests, described in Methods but with no values printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

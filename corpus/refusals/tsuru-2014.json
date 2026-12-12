@@ -1,0 +1,54 @@
+{
+  "paper": "tsuru-2014",
+  "citation": {
+    "authors": "Tsuru J, Tanaka Y, Ishitobi Y, et al.",
+    "title": "Association of BDNF Val66Met polymorphism with HPA and SAM axis reactivity to psychological and physical stress",
+    "journal": "Neuropsychiatric Disease and Treatment",
+    "year": 2014,
+    "doi": "10.2147/ndt.s68629",
+    "pmid": "25419135",
+    "pmcid": "PMC4234157"
+  },
+  "reported": [
+    {
+      "what": "Basal salivary cortisol before each stressor, by sex and BDNF genotype (Figures 2 and 4, plot only). The points and bars can be read, but neither caption says what the bars are. The Statistical analysis section says data are mean ± SD, but the bars are far narrower than a between-person SD of salivary cortisol would plausibly be and look like standard errors. They cannot safely be entered as either.",
+      "location": {
+        "where": "Materials and methods, Statistical analysis (the only statement about spread; the captions of Figures 2 and 4 give none)",
+        "quote": "The data were presented as mean ± standard deviation. We analyzed the data using the SPSS statistical package, version 19"
+      }
+    },
+    {
+      "what": "Salivary cortisol before, immediately after and 20 min after the Trier Social Stress Test, by sex and BDNF genotype (Figure 2). This is the main result. It also needs a psychological stress input that the protocol does not have.",
+      "location": {
+        "where": "Results, TSST",
+        "quote": "men in the Met/Met group had significantly stronger salivary cortisol responses than those in the Val/Met and Val/Val groups (F(2, 413)=3.19, P=0.04 [Figure 2B])."
+      }
+    },
+    {
+      "what": "Salivary cortisol before, immediately after and 20 min after electrical stimulation of the median nerve, by sex and BDNF genotype (Figure 4). The stimulation is an input the protocol does not have.",
+      "location": {
+        "where": "Results, Electrical stimulation",
+        "quote": "Likewise, no differences were observed in salivary cortisol responses between women (F(2377)=0.61; P=0.54 [Figure 4A]) and men"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase responses to both stressors, by sex and genotype (Figures 1 and 3). The model has no alpha-amylase series.",
+      "location": {
+        "where": "Materials and methods, Procedures",
+        "quote": "We measured saliva cortisol levels and sAA three times (immediately before, immediately after, and 20 minutes after the intervention)"
+      }
+    },
+    {
+      "what": "Heart rate variability (LF power, HF power and LF/HF ratio) immediately after each stressor, by genotype (Table 4). These are spectral measures, not RMSSD, and they follow inputs the protocol does not have.",
+      "location": {
+        "where": "Table 4, TSST, row 'Low-frequency power', columns Val/Val, Val/Met, Met/Met",
+        "quote": "Low-frequency power, ms2/Hz | 60.10±16.83 | 59.18±17.00 | 51.44±17.91"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The only values that need no missing stress input are the basal salivary cortisol points in Figures 2 and 4, whose error bars no caption labels and whose width conflicts with the Methods' general 'mean ± standard deviation' statement, while the per-genotype group sizes also disagree between Table 1, Table 4 and the stated total."
+}

@@ -1,0 +1,122 @@
+{
+  "paper": "lane-2017",
+  "citation": {
+    "authors": "Lane M, Herda T, Fry A et al.",
+    "title": "Endocrine responses and acute mTOR pathway phosphorylation to resistance exercise with leucine and whey",
+    "journal": "Biology of Sport",
+    "year": 2017,
+    "doi": "10.5114/biolsport.2017.65339",
+    "pmid": "28566814",
+    "pmcid": "PMC5424460"
+  },
+  "population": {
+    "n": 20,
+    "sex": "male",
+    "age_years": {
+      "mean": 27.8,
+      "sd": 2.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Twenty healthy, recreationally resistance-trained men (2-10 h/week) taking no nutritional supplements or prescription drugs; height 1.78 ± 0.07 m, weight 81.3 ± 11.0 kg (mean ± SD). BMI is not reported. The paper does not print n beside the blood variables; the 20 enrolled are used (the blood ANOVAs report F [2, 18]).",
+    "traits": [
+      {
+        "name": "resistance_trained",
+        "what": "recreationally resistance-trained (2-10 h per week)",
+        "location": {
+          "where": "Materials and Methods, Subjects",
+          "quote": "Twenty healthy, recreationally resistance-trained men"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasted",
+      "description": "Visit 1 baseline blood sample after a 12 h overnight fast, before the biopsy and strength test. Visits were held between 09:00 and 13:00; the midpoint, 11:00, is used.",
+      "duration_min": 30,
+      "start_hour": 11.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_insulin",
+      "description": "Fasting serum insulin at the baseline visit",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 15.4,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 17.3,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row Insulin, column Baseline (X±SD)",
+        "quote": "Insulin (μIU×ml-1) | 15.4±17.3"
+      }
+    },
+    {
+      "id": "baseline_cortisol",
+      "description": "Fasting serum cortisol at the baseline visit (drawn between 09:00 and 13:00)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 471.7,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 176.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row Cortisol, column Baseline (X±SD)",
+        "quote": "Cortisol (nmol×L-1) | 471.7±176.0"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Serum insulin and cortisol 30-45 min after ingestion, following 5x10 leg press and leg extension at 10RM, for whey plus leucine and for placebo (Table 1). No oxygen uptake, work rate or bout duration is given to describe the exercise.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Glucose at baseline, supplement and placebo (Table 1): the values printed in mg/dL are implausibly low for blood glucose",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Muscle phosphorylated-to-total protein ratios for AKT, mTOR, p70s6k, 4E-BP1 and rpS6 (Figures 1-5, Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_protein_phosphorylation"
+      }
+    }
+  ]
+}

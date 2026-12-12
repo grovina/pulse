@@ -1,0 +1,239 @@
+{
+  "paper": "lalia-2015",
+  "citation": {
+    "authors": "Lalia AZ, Johnson ML, Jensen MD et al.",
+    "title": "Effects of Dietary n-3 Fatty Acids on Hepatic and Peripheral Insulin Sensitivity in Insulin-Resistant Humans",
+    "journal": "Diabetes Care",
+    "year": 2015,
+    "doi": "10.2337/dc14-3101",
+    "pmid": "25852206",
+    "pmcid": "PMC4477338"
+  },
+  "population": {
+    "n": 11,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 32.6,
+      "sd": 8.29,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 35.2,
+      "sd": 4.64,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Placebo arm at baseline (11 completers, Table 1): overweight, insulin-resistant, nondiabetic adults. Screening used fasting HOMA-IR with a 2.6 threshold to exclude people with normal insulin sensitivity; the Methods print the exclusion as '>2.6', which contradicts that purpose. The whole trial randomized 8 men and 23 women, and sex is not given by arm. Age and BMI SDs were computed as SEM x sqrt(11) from Table 1 (32.6 +/- 2.5 years; 35.2 +/- 1.4 kg/m2).",
+    "traits": [
+      {
+        "name": "insulin_resistance",
+        "what": "insulin resistant but otherwise healthy",
+        "location": {
+          "where": "Conclusions",
+          "quote": "We recruited overweight men and women who were insulin resistant but otherwise healthy."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning_baseline",
+      "description": "Baseline fasting state before randomization: water only after 1900 h, calorimetry at 0600 h (about 11 h fast). The time of the Table 1 blood draw is not stated and is taken to be this fasted morning.",
+      "duration_min": 30,
+      "start_hour": 6.0,
+      "meals": [],
+      "prefast_hours": 11,
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose_placebo",
+      "description": "Fasting plasma glucose at baseline, placebo group (mean +/- SEM)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.6,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, Placebo baseline column",
+        "quote": "Glucose (mg/dL) | 89.9 ± 1.6"
+      }
+    },
+    {
+      "id": "baseline_fasting_triglycerides_placebo",
+      "description": "Fasting serum triglycerides at baseline, placebo group (mean +/- SEM)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 120,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 19,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, Placebo baseline column",
+        "quote": "Triglyceride (mg/dL) | 120 ± 19"
+      }
+    },
+    {
+      "id": "baseline_fasting_leptin_placebo",
+      "description": "Fasting leptin (radioimmunoassay) at baseline, placebo group (mean +/- SEM)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 41.7,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.6,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, Placebo baseline column",
+        "quote": "Leptin (ng/mL) | 41.7 ± 5.6"
+      }
+    },
+    {
+      "id": "baseline_fasting_rq_placebo",
+      "description": "Fasting respiratory quotient by indirect calorimetry at 0600 h at baseline, placebo group (mean +/- SEM)",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.87,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, Placebo baseline column",
+        "quote": "RQ (fasting) | 0.87 ± 0.01"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting insulin and HOMA-IR (Table 1): participants were screened on fasting HOMA-IR, so the values reflect who was enrolled",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Hyperinsulinemic-euglycemic two-stage pancreatic clamp (GIR, EGP during insulin, EGP suppression, steady-state insulin RQ; Figure 1 and Table 1); needs somatostatin, glucagon and growth hormone infusions",
+      "missing": {
+        "kind": "input",
+        "name": "somatostatin_glucagon_gh_infusion"
+      }
+    },
+    {
+      "what": "Basal fasting EGP and clamp GIR, given per kg fat-free mass and only in plots (Figure 1)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Mixed-meal test glucose, insulin and C-peptide curves and areas over 6 h (Figure 2, Supplementary Fig. 2); the meal is given only as percentages of energy and 35% of REE, with no energy unit printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Resting energy expenditure, fasting and during insulin (Table 1); the unit is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Follow-up values after 6 months of EPA+DHA or ethyl oleate placebo (Table 1 and Figures 1-3)",
+      "missing": {
+        "kind": "timescale",
+        "name": "months_of_supplementation"
+      }
+    },
+    {
+      "what": "n-3 group baseline fasting glucose, triglycerides, leptin and RQ (Table 1): separated from the placebo group only by randomized assignment, and no pooled baseline is printed",
+      "missing": {
+        "kind": "population",
+        "name": "randomized_arms_same_baseline"
+      }
+    },
+    {
+      "what": "Total, HDL, LDL and non-HDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Plasma EPA and DHA free fatty acids (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "epa_dha"
+      }
+    },
+    {
+      "what": "Adiponectin and interleukin-6 (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Muscle mitochondrial respiration (JO2, RCR, ADP:O) and 31P-MRS oxidative capacity (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "mitochondrial_respiration"
+      }
+    },
+    {
+      "what": "Abdominal fat and C-reactive protein (medians with IQR, Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    }
+  ]
+}

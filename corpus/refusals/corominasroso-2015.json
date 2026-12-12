@@ -1,0 +1,61 @@
+{
+  "paper": "corominasroso-2015",
+  "citation": {
+    "authors": "Corominas-Roso M, Palomar G, Ferrer R, et al.",
+    "title": "Cortisol Response to Stress in Adults with Attention Deficit Hyperactivity Disorder",
+    "journal": "International Journal of Neuropsychopharmacology",
+    "year": 2015,
+    "doi": "10.1093/ijnp/pyv027",
+    "pmid": "25782526",
+    "pmcid": "PMC4576517"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol (nmol/L, mean ± SD) of 25 healthy controls at 0, 15, 30, 45 and 60 minutes after the Trier Social Stress Test (CORT-2 to CORT-6). These values depend on a psychosocial stressor that no protocol input can express.",
+      "location": {
+        "where": "Table 3, row CORT-3, Control (15 minutes after TSST)",
+        "quote": "CORT-3 | Control | 9.97±7.29"
+      }
+    },
+    {
+      "what": "Salivary cortisol time course after the stress test in adults with inattentive (n=38) and combined (n=58) ADHD (Table 3, Figure 1). It needs the same stress input, with the ADHD subtype named as a trait.",
+      "location": {
+        "where": "Table 3, row CORT-3, Inattentive (15 minutes after TSST)",
+        "quote": "CORT-3 | Inattentive | 13.68±10.62"
+      }
+    },
+    {
+      "what": "Basal salivary cortisol before the stress task (CORT-1) in the control, inattentive and combined groups. It was drawn in the afternoon, shortly after a meal whose composition is not printed, so the state it was sampled in cannot be written and it is not a fasting sample.",
+      "location": {
+        "where": "Table 3, row CORT-1, Control (basal before stress task)",
+        "quote": "CORT-1 | Control | 9.12±4.91"
+      }
+    },
+    {
+      "what": "The meals before the laboratory session are named but not described (no amounts or macronutrients).",
+      "location": {
+        "where": "Materials and Methods, Experimental Protocol",
+        "quote": "participants were asked to have a standard breakfast and a frugal meal approximately 1 hour before arriving in the laboratory"
+      }
+    },
+    {
+      "what": "Area under the cortisol curve with respect to increase (AUCi), compared between groups with gender, age and BMI as covariates. Only test statistics are printed, not the areas.",
+      "location": {
+        "where": "Results, Salivary Cortisol Levels in Response to the TSST",
+        "quote": "A significantly larger AUCI was found in the inattentive compared with the combined subtype (t=2.835; P=.005)."
+      }
+    },
+    {
+      "what": "Correlations of the cortisol AUCi with subjective stress ratings (VAS) and the Perceived Stress Scale. These are stress-response quantities with questionnaire partners.",
+      "location": {
+        "where": "Results, Correlation between the AUCi and the Subjective Stress and Daily Functioning Scores",
+        "quote": "VAS-1 (r=0.226; P=.015), VAS-2 (r=0.216; P=.021), and VAS-3 (r=0.268; P=.004) and to the PSS score (r=0.233; P=.027)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress"
+  },
+  "detail": "The paper's results are the cortisol response to the Trier Social Stress Test, which no protocol input can express, and its pre-stress samples followed a meal the paper does not describe."
+}

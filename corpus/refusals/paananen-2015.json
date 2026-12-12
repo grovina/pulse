@@ -1,0 +1,47 @@
+{
+  "paper": "paananen-2015",
+  "citation": {
+    "authors": "Paananen M, O’Sullivan P, Straker L, et al.",
+    "title": "A low cortisol response to stress is associated with musculoskeletal pain combined with increased pain sensitivity in young adults: a longitudinal cohort study",
+    "journal": "Arthritis Research & Therapy",
+    "year": 2015,
+    "doi": "10.1186/s13075-015-0875-z",
+    "pmid": "26654189",
+    "pmcid": "PMC4674918"
+  },
+  "reported": [
+    {
+      "what": "Mean baseline, peak and minimum total plasma cortisol during the Trier Social Stress Test in three response clusters, by sex. The clusters were derived from these cortisol values, no spread is printed for any of them, and no pooled or per-sex value is given. The unit is printed as mmol/L, although the Methods describe conversion to nmol/L.",
+      "location": {
+        "where": "Results, 'Cortisol response groups', paragraph 2",
+        "quote": "The mean baseline, peak and minimum cortisol values over the study period were the highest in cluster 3 (764/947/584 mmol/L, respectively, in females; 577/760/373 mmol/L, respectively, in males), followed by cluster 2 (392/523/280 mmol/L, respectively; 344/485/233 mmol/L, respectively) and cluster 1 (227/295/152 mmol/L, respectively; 225/301/150 mmol/L, respectively)."
+      }
+    },
+    {
+      "what": "Rise in cortisol from baseline to peak during the stress test in each cluster, by sex, with no spread",
+      "location": {
+        "where": "Results, 'Cortisol response groups', paragraph 2",
+        "quote": "Cluster 1, including 34 % of females and 21 % of males, had only a slight change in cortisol, with small differences between baseline and peak (difference between baseline and peak 68 mmol/L in females, 76 mmol/L in males) (Figs. 1 and 2). Cluster 2, including 47 % of females and 54 % of males, showed an immediate cortisol response followed by a consistent return to baseline, and peak values differed clearly from baseline (128 mmol/L, 140 mmol/L). Cluster 3, including 18 % of females and 24 % of males, displayed a substantial response with a large variation in cortisol values between baseline and peak (178 mmol/L, 183 mmol/L)."
+      }
+    },
+    {
+      "what": "Cortisol time courses for the three clusters, in females (Figure 1) and in males (Figure 2), plotted without error bars",
+      "location": {
+        "where": "Methods, 'Trier Social Stress Test' (sampling minutes of the curves in Figures 1 and 2)",
+        "quote": "In total, eight blood samples were taken: just preceding the test (0 min); after completing the test (15 minutes); and at 25, 35, 45, 60, 75 and 105 min."
+      }
+    },
+    {
+      "what": "Odds of musculoskeletal pain at age 22, alone or combined with cold or pressure pain sensitivity, by cortisol response cluster and covariates (Tables 3 and 4)",
+      "location": {
+        "where": "Results, 'Association between cortisol response and MS pain'",
+        "quote": "The females in cluster 1 demonstrated a significant association with any MS pain (odds ratio 2.3, 95 % confidence interval 1.0–5.0) and with high pain problem severity index (2.8, 1.1–6.8) if CPT was above the median."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "population",
+    "name": "group_split_by_measurement"
+  },
+  "detail": "The only values of a model marker are cortisol means for clusters defined by those same cortisol trajectories, with no pooled group and no printed spread (and the time courses follow a psychosocial stress test that the protocol cannot express), while the pain outcomes are not model markers."
+}

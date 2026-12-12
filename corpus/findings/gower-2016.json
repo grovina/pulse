@@ -1,0 +1,221 @@
+{
+  "paper": "gower-2016",
+  "citation": {
+    "authors": "Gower BA, Bergman R, Stefanovski D, et al.",
+    "title": "Baseline insulin sensitivity affects response to high-amylose maize resistant starch in women: a randomized, controlled trial",
+    "journal": "Nutrition & Metabolism",
+    "year": 2016,
+    "doi": "10.1186/s12986-016-0062-5",
+    "pmid": "26766961",
+    "pmcid": "PMC4711008"
+  },
+  "population": {
+    "n": 9,
+    "sex": "female",
+    "age_years": {
+      "mean": 52.4,
+      "sd": 12.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.6,
+      "sd": 3.4,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "The insulin-sensitive (IS; SI >= 7.8) women who completed all three arms (n=9; 3 pre- and 6 post-menopausal), measured after the 4-week control-cookie arm. They are the healthy reference subgroup; the paper prints no pooled values for these measures. Healthy, sedentary, non-diabetic, with disorders of glucose or lipid metabolism and hypertension excluded. Age is the mean (SD) of all 23 completers, as none is printed for the IS subgroup. BMI is the IS subgroup at dose 0.",
+    "traits": [
+      {
+        "name": "ancestry_non_hispanic_white",
+        "what": "All IS women were Caucasian (the completers were non-Hispanic Caucasian or African-American)",
+        "location": {
+          "where": "Results, paragraph 1",
+          "quote": "All IS women were Caucasian, and all African-American women were in the IR group."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ivgtt_first_phase_control",
+      "description": "After an overnight fast and 4 weeks of control cookies: 20 min of basal sampling (minutes 0-20), then IV glucose 300 mg/kg over 2 min at minute 20, followed to 10 min after injection (minute 30). The insulin infusion given 20-25 min after glucose falls after the end of this arm and is not needed.",
+      "duration_min": 31,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "glucose_bolus": {
+        "dose_g_per_kg": 0.3,
+        "start_min": 20,
+        "over_min": 2
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_is_control",
+      "description": "Basal fasting glucose (mean of three samples over 20 min) in insulin-sensitive women after the control arm",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ivgtt_first_phase_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 20
+      },
+      "value": 87.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.5,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose (mg/dL)', column IS (n = 9), RS dose 0",
+        "quote": "Glucose (mg/dL)* | 100.0 (12.3) | 98.3 (9.4) | 98.2 (13.0) | 87.9 (4.5) | 86.9 (6.6) | 91.6 (8.5)"
+      }
+    },
+    {
+      "id": "fasting_insulin_is_control",
+      "description": "Basal fasting insulin (mean of three samples over 20 min) in insulin-sensitive women after the control arm",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ivgtt_first_phase_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 20
+      },
+      "value": 4.0,
+      "unit": "μIU/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.8,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin (μIU/ml)', column IS (n = 9), RS dose 0",
+        "quote": "Insulin (μIU/ml)** | 10.3 (4.6) | 9.8 (4.6) | 9.6 (6.9) | 4.0 (1.8) | 4.7 (2.0) | 4.6 (1.4)"
+      }
+    },
+    {
+      "id": "fasting_triglycerides_is_control",
+      "description": "Triglycerides in insulin-sensitive women after the control arm. The table does not say when the sample was drawn; it is taken as the fasting sample of the overnight-fasted test visit.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ivgtt_first_phase_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 20
+      },
+      "value": 83.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 19.6,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, row 'TG (mg/dL)', column IS (n = 9), RS dose 0",
+        "quote": "TG (mg/dL) | 111.7 (47.9) | 111.8 (50.8) | 118.2 (59.1) | 83.7 (19.6) | 79.1 (27.0) | 96.1 (31.1)"
+      }
+    },
+    {
+      "id": "airg_is_control",
+      "description": "Acute insulin response to IV glucose (AIRg): trapezoidal incremental insulin area 0-10 min after injection, over the basal mean, in insulin-sensitive women after the control arm. The printed unit 'μIU/mlx10 min' is read as an area in μIU/mL x min over the 10-minute interval. Sampling minutes are those listed in the Methods (2, 3, 4, 5, 6, 8, 10) plus the injection minute.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "ivgtt_first_phase_control"
+      ],
+      "times": [
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        28,
+        30
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 20
+      },
+      "below_baseline": "unstated",
+      "value": 380.0,
+      "unit": "μIU/ml",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 339.4,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, row 'AIRg (μIU/mlx10 min)', column IS (n = 9), RS dose 0",
+        "quote": "AIRg (μIU/mlx10 min) | 510.6 (378.9) | 438.1 (342.8) | 582.1 (524.4) | 380.0 (339.4) | 344.1 (257.3) | 403.3 (308.6)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucose, fasting insulin, triglycerides and AIRg of the insulin-resistant subgroup at dose 0 (Table 3); the group was defined by its measured insulin sensitivity",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Fasting glucose, fasting insulin, triglycerides and AIRg after 4 weeks of 15 and 30 g/day high-amylose maize resistant starch, in both subgroups (Table 3)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_dietary_supplementation"
+      }
+    },
+    {
+      "what": "Minimal-model insulin sensitivity index SI by dose and subgroup, including the mixed-model estimates (Tables 2 and 3, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Minimal-model glucose effectiveness SG by dose and subgroup (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_effectiveness"
+      }
+    },
+    {
+      "what": "Disposition index (SI x AIRg) by dose and subgroup (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "disposition_index"
+      }
+    },
+    {
+      "what": "Total cholesterol and HDL cholesterol by dose and subgroup (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Serum adiponectin by dose and subgroup (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    }
+  ]
+}

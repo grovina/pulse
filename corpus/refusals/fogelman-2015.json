@@ -1,0 +1,47 @@
+{
+  "paper": "fogelman-2015",
+  "citation": {
+    "authors": "Fogelman N, Canli T",
+    "title": "‘Purpose in Life’ as a psychosocial resource in healthy aging: an examination of cortisol baseline levels and response to the Trier Social Stress Test",
+    "journal": "NPJ Aging and Mechanisms of Disease",
+    "year": 2015,
+    "doi": "10.1038/npjamd.2015.6",
+    "pmid": "28721255",
+    "pmcid": "PMC5514985"
+  },
+  "reported": [
+    {
+      "what": "Baseline salivary cortisol of 44 older adults, plotted per person only as a log-transformed value against Purpose in Life score (Figure 1a). The axis gives no concentration unit, the paper gives no log base and no group mean, and sampling times of day were mixed.",
+      "location": {
+        "where": "Methods, data analysis (time-of-day groups); Figure 1a y-axis 'Baseline Cortisol (log transformed)'",
+        "quote": "controlling for age, gender and time of day (‘morning’: 0900–1100 h; ‘afternoon’: 1100–1500 h; or ‘evening’: 1500–1730 h)"
+      }
+    },
+    {
+      "what": "Salivary cortisol response to the Trier Social Stress Test, sampled from arrival to 105 min after the task. No concentration or time course is printed or plotted.",
+      "location": {
+        "where": "Methods, TSST paragraph",
+        "quote": "Saliva was collected using Salivettes (Sarstedt, Germany) at arrival, 2 min prior to the TSST, and at 2, 10, 20, 30, 45, 60, 90 and 105 min post stress task."
+      }
+    },
+    {
+      "what": "Cortisol reactivity (area under the curve with respect to increase, and peak minus baseline) and recovery (percentage change from peak to 45 min after the stressor). Area under the curve and recovery appear per person in Figure 1b and 1c against Purpose in Life, with no group summary; the reactivity axis has no unit.",
+      "location": {
+        "where": "Methods, data analysis; Figure 1b and 1c",
+        "quote": "Cortisol recovery was the percentage difference between values at peak and 45 min post stressor"
+      }
+    },
+    {
+      "what": "Regression coefficients of baseline, reactivity and recovery on time of day, age, gender and Purpose in Life (Table 1). These are betas of the authors' models, not levels or Pearson correlations.",
+      "location": {
+        "where": "Table 1, row 'Purpose'",
+        "quote": "Purpose | 0.142 | 0.252 | −0.083 | 0.574 | −0.015 | 0.920 | −0.386 | 0.008"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The paper prints no cortisol concentration, summary value or unit (its only pre-stress data are unitless log-transformed individual points with no stated log base), and its stress results would also need a psychosocial stress (Trier Social Stress Test) input that the protocol cannot express."
+}

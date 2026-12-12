@@ -1,0 +1,335 @@
+{
+  "paper": "baig-2016",
+  "citation": {
+    "authors": "Baig S, Parvaresh Rizi E, Shabeer M et al.",
+    "title": "Metabolic gene expression profile in circulating mononuclear cells reflects obesity-associated metabolic inflexibility",
+    "journal": "Nutrition & Metabolism",
+    "year": 2016,
+    "doi": "10.1186/s12986-016-0135-5",
+    "pmid": "27800008",
+    "pmcid": "PMC5081666"
+  },
+  "population": {
+    "n": 18,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "18 normoglycaemic (fasting glucose <5.6 mmol/l) Chinese men, enrolment age 21-40 years: 9 lean (enrolment BMI 18.5-23, HOMA-IR <1.2) and 9 obese (enrolment BMI >=27.5, HOMA-IR >=2.5); no first-degree relative with type 2 diabetes. Age and BMI are given per arm.",
+    "traits": [
+      {
+        "name": "ancestry_chinese",
+        "what": "Chinese men",
+        "location": {
+          "where": "Methods, Study approval and subjects",
+          "quote": "We recruited a total of 18 normoglycemic (fasting blood glucose <5.6 mmol/l, no history of diabetes) Chinese men aged 21–40 years."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "lean_fasted",
+      "description": "Lean insulin-sensitive men, fasting measurements after a 10-h overnight fast. SD of age and BMI computed as SEM x sqrt(9) from Table 1.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 23.2,
+          "sd": 0.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.0,
+          "sd": 0.6,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "obese_fasted",
+      "description": "Obese insulin-resistant men, fasting measurements after a 10-h overnight fast. SD of age and BMI computed as SEM x sqrt(9) from Table 1.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 28.6,
+          "sd": 4.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.2,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese men",
+            "location": {
+              "where": "Methods, Study approval and subjects",
+              "quote": "We recruited a total of 18 normoglycemic (fasting blood glucose <5.6 mmol/l, no history of diabetes) Chinese men aged 21–40 years."
+            }
+          },
+          {
+            "name": "insulin_resistant",
+            "what": "insulin-resistant obese men, HOMA-IR ≥ 2.5",
+            "location": {
+              "where": "Methods, Study approval and subjects",
+              "quote": "≥ 2.5 mmol/L.mU/L to identify insulin-resistant obese subjects."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "lean_fasting_glucose",
+      "description": "Fasting blood glucose, lean men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.33,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column 'Lean subjects'",
+        "quote": "Fasting Blood Glucose (mmol/l) | 4.33 ± 0.05"
+      }
+    },
+    {
+      "id": "obese_fasting_glucose",
+      "description": "Fasting blood glucose, obese men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.68,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.12,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column 'Obese subjects'",
+        "quote": "Fasting Blood Glucose (mmol/l) | 4.33 ± 0.05 | 4.68 ± 0.12"
+      }
+    },
+    {
+      "id": "lean_fasting_triglycerides",
+      "description": "Fasting triglycerides, lean men",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.62,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.07,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column 'Lean subjects'",
+        "quote": "Fasting Triglyceride (mmol/l) | 0.62 ± 0.07"
+      }
+    },
+    {
+      "id": "obese_fasting_triglycerides",
+      "description": "Fasting triglycerides, obese men",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.98,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.24,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column 'Obese subjects'",
+        "quote": "Fasting Triglyceride (mmol/l) | 0.62 ± 0.07 | 1.98 ± 0.24"
+      }
+    },
+    {
+      "id": "lean_fasting_nefa",
+      "description": "Fasting plasma NEFA, lean men",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.41,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.04,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column 'Lean subjects'",
+        "quote": "Fasting NEFA (mmol/l)a | 0.41 ± 0.04"
+      }
+    },
+    {
+      "id": "obese_fasting_nefa",
+      "description": "Fasting plasma NEFA, obese men",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.49,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.03,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column 'Obese subjects'",
+        "quote": "Fasting NEFA (mmol/l)a | 0.41 ± 0.04 | 0.49 ± 0.03"
+      }
+    },
+    {
+      "id": "lean_fasting_rq",
+      "description": "Fasting respiratory quotient (ventilated hood), lean men",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.79,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column 'Lean subjects'",
+        "quote": "Fasting RQ | 0.79 ± 0.01"
+      }
+    },
+    {
+      "id": "obese_fasting_rq",
+      "description": "Fasting respiratory quotient (ventilated hood), obese men",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.78,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column 'Obese subjects'",
+        "quote": "Fasting RQ | 0.79 ± 0.01 | 0.78 ± 0.01"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "RQ time course 0-360 min after the high-carbohydrate and high-fat liquid meals, lean and obese (Figure 1): readable with SEM, but the meal grams are only in Additional file 1: Table S1, not supplied",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Incremental areas 0-360 min for insulin, glucose, triglycerides and NEFA after both meals, lean and obese (Table 2): meal composition not fully given in the text (Additional file 1: Table S1)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Fasting serum insulin and HOMA-IR, lean and obese (Table 1): the groups were enrolled by HOMA-IR thresholds",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Fasting total, LDL and HDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Mononuclear-cell expression of glucose and fatty acid metabolism genes, fasting and after the meals (Figures 2, 3 and Additional file 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "gene_expression"
+      }
+    }
+  ]
+}

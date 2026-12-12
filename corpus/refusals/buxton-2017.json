@@ -1,0 +1,40 @@
+{
+  "paper": "buxton-2017",
+  "citation": {
+    "authors": "Buxton OM, Pavlova MK, O'Connor SP et al.",
+    "title": "Lack of change in glucose metabolism in eszopiclone-treated primary insomnia patients",
+    "journal": "Nature and Science of Sleep",
+    "year": 2017,
+    "doi": "10.2147/nss.s130505",
+    "pmid": "28790874",
+    "pmcid": "PMC5530064"
+  },
+  "reported": [
+    {
+      "what": "IVGTT glucose and insulin curves (0.3 g/kg bolus at 0 min, insulin 0.02 U/kg at 20 min), baseline and post-treatment, by arm. These appear only in Figure 2. The standard-error bars are too small to read, and the paper's text and tables give no per-timepoint numbers.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Mean glucose levels (±SE) during IVGTT at baseline (black lines) and following 2 months of at-home treatment"
+      }
+    },
+    {
+      "what": "Glucose tolerance Kg (slope of ln glucose, %/min) at baseline and after treatment, printed as mean ± an unlabelled spread. Kg is a slope, which is not among the statistics, and the ± is not labelled SD or SE.",
+      "location": {
+        "where": "Results, Primary outcomes",
+        "quote": "at baseline was 2.30%±0.34%/min in the eszopiclone group versus 1.94%±0.06%/min in the placebo group"
+      }
+    },
+    {
+      "what": "Minimal-model SI, AIRg and SG changes with eszopiclone versus placebo. These come from the authors' own model fits, and the ± is not labelled.",
+      "location": {
+        "where": "Results, Primary outcomes",
+        "quote": "Mean changes in SG were 0.001±0.004 min−1 with eszopiclone, and 0.001±0.009 min−1 with placebo (p=0.92)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "figure_only"
+  },
+  "detail": "The glucose and insulin responses in this trial are shown only as dense plotted curves with unreadable error bars, and the numbers printed in the text carry unlabelled uncertainty or are minimal-model slopes, so nothing can be entered honestly."
+}

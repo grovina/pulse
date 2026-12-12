@@ -1,0 +1,259 @@
+{
+  "paper": "lee-2017",
+  "citation": {
+    "authors": "Lee AP, Mulligan K, Schambelan M et al.",
+    "title": "Growth hormone receptor antagonism with pegvisomant in insulin resistant non-diabetic men: A phase II pilot study",
+    "journal": "F1000Research",
+    "year": 2017,
+    "doi": "10.12688/f1000research.11359.1",
+    "pmid": "28713554",
+    "pmcid": "PMC5499778"
+  },
+  "population": {
+    "n": 4,
+    "sex": "male",
+    "age_years": {
+      "mean": 54.5,
+      "sd": 2.1,
+      "min": 52.0,
+      "max": 57.0
+    },
+    "bmi": {
+      "mean": 31.2,
+      "sd": 3.3,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Four insulin resistant (HOMA-IR >2.77) non-diabetic men, baseline (pre-pegvisomant) values only. Age mean ± SD from Table 1, range 52-57 from Methods. Three had hyperlipidemia on statins and three had hypertension."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning_baseline",
+      "description": "Pre-treatment baseline: inpatient overnight fast after a controlled evening diet, fasting samples and indirect calorimetry 08:00-08:30 before the clamp (the clamp is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Fasting blood glucose before pegvisomant treatment",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 93.5,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.2,
+        "n": 4
+      },
+      "location": {
+        "where": "Table 1, Baseline column",
+        "quote": "Fasting glucose (mg/dL) | 93.5 ± 6.2"
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Fasting serum insulin before pegvisomant treatment",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 15.5,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.6,
+        "n": 4
+      },
+      "location": {
+        "where": "Table 1, Baseline column",
+        "quote": "Fasting insulin (μIU/mL) | 15.5 ± 5.6"
+      }
+    },
+    {
+      "id": "baseline_fasting_egp",
+      "description": "Fasting endogenous glucose production (tracer Ra glucose) before pegvisomant treatment, mean of the last 4 samples between 08:00 and 08:30",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.83,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.16,
+        "n": 4
+      },
+      "location": {
+        "where": "Table 1, Baseline column",
+        "quote": "Fasting Ra glucose (mg/kg • min) | 1.83 ± 0.16"
+      }
+    },
+    {
+      "id": "baseline_fasting_rq",
+      "description": "Fasting respiratory quotient by indirect calorimetry before pegvisomant treatment",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.85,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.02,
+        "n": 4
+      },
+      "location": {
+        "where": "Table 1, Baseline column",
+        "quote": "RQ fasting | 0.85 ± 0.02"
+      }
+    },
+    {
+      "id": "baseline_resting_energy_expenditure",
+      "description": "Fasting resting energy expenditure by indirect calorimetry before pegvisomant treatment",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2130.0,
+      "unit": "kcal/day",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 93.2,
+        "n": 4
+      },
+      "location": {
+        "where": "Table 1, Baseline column",
+        "quote": "Resting energy expenditure (kcal/day) | 2130 ± 93.2"
+      }
+    },
+    {
+      "id": "baseline_fasting_triglycerides",
+      "description": "Fasting plasma triglycerides before pegvisomant treatment",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 199.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 99.7,
+        "n": 4
+      },
+      "location": {
+        "where": "Table 1, Baseline column",
+        "quote": "TG (mg/dL) | 199.8 ± 99.7"
+      }
+    },
+    {
+      "id": "baseline_total_body_fat",
+      "description": "Total body fat mass by DXA before pegvisomant treatment",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 30.7,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.2,
+        "n": 4
+      },
+      "location": {
+        "where": "Table 1, Baseline column",
+        "quote": "Total body fat (kg) | 30.7 ± 4.2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All post-pegvisomant (4 weeks, 20 mg daily) values and the pre/post changes (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "pegvisomant"
+      }
+    },
+    {
+      "what": "Hyperinsulinemic euglycemic clamp (insulin 40 mU/m2/min for 180 min): M/I, hyperinsulinemic Ra glucose and Ra glycerol, % suppression, clamped RQ (Table 1). The clamp insulin level is plotted only in Figure 3 and the paper prints no number for it.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Glucose infusion rate, clamped insulin and EGP suppression time courses (Figures 2-4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Whole body lipolysis (Ra glycerol, fasting and clamped), Table 1",
+      "missing": {
+        "kind": "marker",
+        "name": "glycerol_rate_of_appearance"
+      }
+    },
+    {
+      "what": "IGF-1 and IGFBP-3 concentrations, and GH levels (Table 1, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "igf1"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol; lean body mass, truncal and appendicular fat, VAT (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}

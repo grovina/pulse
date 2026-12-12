@@ -1,0 +1,54 @@
+{
+  "paper": "duman-2015",
+  "citation": {
+    "authors": "Duman EA, Canli T",
+    "title": "Influence of life stress, 5-HTTLPR genotype, and SLC6A4 methylation on gene expression and stress response in healthy Caucasian males",
+    "journal": "Biology of Mood & Anxiety Disorders",
+    "year": 2015,
+    "doi": "10.1186/s13587-015-0017-x",
+    "pmid": "25995833",
+    "pmcid": "PMC4438516"
+  },
+  "reported": [
+    {
+      "what": "Pre-TSST baseline salivary cortisol (the -2 min point of Figure 2, TSST participants). The plot is readable with SE bars, but its axis is 'log-transformed nmol/L' and the paper never states the log base, so no concentration can be recovered. Participants had also only been told to refrain from eating for at least 1 h, and their earlier food is not described.",
+      "location": {
+        "where": "Methods, Statistical analysis",
+        "quote": "Due to violation of normality for samples at multiple time points (P < .05), log transformation was applied to all cortisol data."
+      }
+    },
+    {
+      "what": "Salivary cortisol time course after the Trier Social Stress Test, 2 to 105 min after the task (Figure 2, mean and SE, plotted only as log-transformed values). It also needs a psychosocial stressor input, which the protocol cannot express.",
+      "location": {
+        "where": "Methods, Assessment of cortisol levels and stress reactivity (values plotted in Figure 2)",
+        "quote": "Additional saliva samples were collected at 10, 20, 30, 45, 60, 90, and 105 min after the TSST."
+      }
+    },
+    {
+      "what": "Cortisol response to the TSST by 5-HTTLPR genotype, both the overall response and baseline levels (reported only as P values)",
+      "location": {
+        "where": "Results, Participant characteristics and response to the TSST",
+        "quote": "5-HTTLPR genotype was not associated with significant differences in the overall cortisol response (P = .758) or in baseline cortisol levels (P = .900)."
+      }
+    },
+    {
+      "what": "SLC6A4 and NR3C1 mRNA expression in PBMCs before and 105 min after the TSST, by genotype and early life stress (the model has no gene expression series)",
+      "location": {
+        "where": "Results, SLC6A4 and NR3C1 expression in response to the TSST",
+        "quote": "LL individuals had significantly higher SLC6A4 expression in response to the TSST than did S-group individuals (t(66) = 3.71, P < .001)"
+      }
+    },
+    {
+      "what": "LINE-1 and SLC6A4 CpG island DNA methylation, and their correlations with life stress, depressive symptoms and gene expression (the model has no methylation series)",
+      "location": {
+        "where": "Results, Global DNA and SLC6A4 methylation",
+        "quote": "Global methylation levels, as measured by LINE-1 methylation, ranged from 71% to 80% (M = 74.77, SD = 2.38)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_not_printed"
+  },
+  "detail": "The only values the paper gives on a series the model has are salivary cortisol points plotted as 'log-transformed nmol/L' with no log base stated (natural and base-10 logs give very different concentrations), so not even the pre-stressor baseline can be entered, and the post-TSST course would also need a psychosocial stress input."
+}

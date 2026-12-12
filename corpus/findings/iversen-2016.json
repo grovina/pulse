@@ -1,0 +1,303 @@
+{
+  "paper": "iversen-2016",
+  "citation": {
+    "authors": "Iversen DS, Støy J, Kampmann U et al.",
+    "title": "Parity and type 2 diabetes mellitus: a study of insulin resistance and β-cell function in women with multiple pregnancies",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2016,
+    "doi": "10.1136/bmjdrc-2016-000237",
+    "pmid": "27648289",
+    "pmcid": "PMC5013461"
+  },
+  "population": {
+    "n": 28,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "28 healthy Caucasian premenopausal women, 15 high parity (≥4 children) and 13 BMI- and age-matched low parity (1 or 2 children). Age is reported only as median and range, so it is not entered. BMI is reported per group as mean (95% CI) in Table 1: 22.8 (21.4 to 24.3) high parity, 21.7 (20.7 to 22.7) low parity; it is entered per arm, with SD computed by me from the CI half-width (t quantile, times sqrt n): about 1.35 and 1.65. Study day on days 1-14 of the menstrual cycle, no oral contraceptives.",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "healthy Caucasian premenopausal women",
+        "location": {
+          "where": "Participants",
+          "quote": "A total of 28 healthy Caucasian premenopausal women were recruited"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "high_parity_clamp",
+      "description": "High parity women: 30 min fasted run-in then euglycemic hyperinsulinemic clamp (glucose clamped at 5 mmol/L, plasma insulin 324.5 pmol/L measured at the end of the clamp) for 120 min. The preceding 60 min IVGTT of the Botnia clamp is not entered; the clamp is placed after an overnight fast.",
+      "duration_min": 150,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 150,
+            "level": 324.5
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 150,
+            "level": 5.0
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 22.8,
+          "sd": 1.35,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "healthy Caucasian premenopausal women",
+            "location": {
+              "where": "Participants",
+              "quote": "A total of 28 healthy Caucasian premenopausal women were recruited"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "low_parity_clamp",
+      "description": "Low parity women: 30 min fasted run-in then euglycemic hyperinsulinemic clamp (glucose clamped at 5 mmol/L, plasma insulin 331.7 pmol/L measured at the end of the clamp) for 120 min. The preceding 60 min IVGTT is not entered.",
+      "duration_min": 150,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 150,
+            "level": 331.7
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 150,
+            "level": 5.0
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 21.7,
+          "sd": 1.65,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "healthy Caucasian premenopausal women",
+            "location": {
+              "where": "Participants",
+              "quote": "A total of 28 healthy Caucasian premenopausal women were recruited"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "high_parity_m_value",
+      "description": "M-value, mean glucose infusion rate over the last 30 min of the clamp, high parity women (mean with 95% CI)",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_parity_clamp"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 150
+      },
+      "value": 8.66,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 7.7,
+        "high": 9.63,
+        "level": 95,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, Insulin sensitivity",
+        "quote": "was 8.66 (7.70; 9.63) mg/kg/min in the high parity group"
+      }
+    },
+    {
+      "id": "low_parity_m_value",
+      "description": "M-value, mean glucose infusion rate over the last 30 min of the clamp, low parity women (mean with 95% CI)",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_parity_clamp"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 150
+      },
+      "value": 8.41,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 7.43,
+        "high": 9.39,
+        "level": 95,
+        "n": 13
+      },
+      "location": {
+        "where": "Results, Insulin sensitivity",
+        "quote": "compared with 8.41 (7.43 to 9.39) mg/kg/min in the low parity group"
+      }
+    },
+    {
+      "id": "high_parity_fasting_insulin",
+      "description": "Fasting serum insulin before the IVGTT, high parity women (mean with 95% CI), entered over the fasted run-in",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_parity_clamp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 36.1,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 28.2,
+        "high": 44.1,
+        "level": 95,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, Insulin sensitivity",
+        "quote": "36.1 pmol/L (28.2 to 44.1) for high parity women"
+      }
+    },
+    {
+      "id": "low_parity_fasting_insulin",
+      "description": "Fasting serum insulin before the IVGTT, low parity women (mean with 95% CI), entered over the fasted run-in",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_parity_clamp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 30.5,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 27.0,
+        "high": 33.9,
+        "level": 95,
+        "n": 13
+      },
+      "location": {
+        "where": "Results, Insulin sensitivity",
+        "quote": "30.5 pmol/L (27.0 to 33.9) for low parity women in the fasting state"
+      }
+    },
+    {
+      "id": "low_parity_fasting_glucose",
+      "description": "Fasting plasma glucose, low parity women, Table 1 (mean, 95% CI)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_parity_clamp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.85,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.77,
+        "high": 4.94,
+        "level": 95,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Fasting blood samples, column Low parity",
+        "quote": "Glucose (mmol/L) | 4.80 (4.74 to 5.18) | 4.85 (4.77 to 4.94)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "60 min IVGTT (25 g glucose over 2 min): insulin curve, FPIR and SPIR AUC, glucose and C-peptide AUC; body weight is not printed so the dose per kg cannot be given, and the curves are plotted without readable error bars (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "GIR time course during the clamp, 60-180 min, as plotted without error bars (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Fasting glucose in high parity women: the printed mean 4.80 is not centred in its printed CI (4.74 to 5.18), so the table row is ambiguous and is not entered (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Fasting insulin, proinsulin, C-peptide, triglycerides, HOMA-B reported as median and range (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Proinsulin, glucagon, lipids, HbA1c, body composition, HOMA-IR and disposition index in Table 1",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

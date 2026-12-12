@@ -1,0 +1,296 @@
+{
+  "paper": "snijders-2017",
+  "citation": {
+    "authors": "Snijders T, Nederveen JP, Verdijk LB, et al.",
+    "title": "Muscle fiber capillarization as determining factor on indices of insulin sensitivity in humans",
+    "journal": "Physiological Reports",
+    "year": 2017,
+    "doi": "10.14814/phy2.13278",
+    "pmid": "28550074",
+    "pmcid": "PMC5449562"
+  },
+  "population": {
+    "n": 22,
+    "sex": "male",
+    "age_years": {
+      "mean": 70.0,
+      "sd": 6.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.3,
+      "sd": 2.6,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty-two healthy nondiabetic older men recruited around Maastricht, with no structured exercise training in the past 5 years; all had normal glucose tolerance on the study OGTT. Split at the median capillary-to-fiber perimeter exchange (CFPE) index into LOW and HIGH groups of 11. The paper says it is part of a larger study (Leenders et al. 2013)."
+  },
+  "protocols": [
+    {
+      "name": "fasted_low_capillarization",
+      "description": "Fasting state in the morning after an overnight fast, men with low muscle fiber capillarization (n=11)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 71.0,
+          "sd": 7.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.9,
+          "sd": 2.0,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "muscle_capillarization_class",
+            "what": "relative LOW CFPE index (below the group median), mean 5.2 ± 0.6 capillaries·1000 μm−1",
+            "location": {
+              "where": "Research Design and Methods, Statistics",
+              "quote": "participants were divided into two equal groups with relative LOW (mean: 5.2 ± 0.6 capillaries·1000 μm−1) or HIGH (mean: 7.0 ± 0.9 capillaries·1000 μm−1) CFPE index"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasted_high_capillarization",
+      "description": "Fasting state in the morning after an overnight fast, men with high muscle fiber capillarization (n=11)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 69.0,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.8,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "muscle_capillarization_class",
+            "what": "relative HIGH CFPE index (above the group median), mean 7.0 ± 0.9 capillaries·1000 μm−1",
+            "location": {
+              "where": "Research Design and Methods, Statistics",
+              "quote": "participants were divided into two equal groups with relative LOW (mean: 5.2 ± 0.6 capillaries·1000 μm−1) or HIGH (mean: 7.0 ± 0.9 capillaries·1000 μm−1) CFPE index"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_low_cap",
+      "description": "Fasting plasma glucose, low-capillarization group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_low_capillarization"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Oral glucose tolerance test (first value, LOW)",
+        "quote": "At baseline, no differences in fasting plasma glucose (5.8 ± 0.5 vs. 5.4 ± 0.5 mmol/L, respectively)"
+      }
+    },
+    {
+      "id": "fasting_glucose_high_cap",
+      "description": "Fasting plasma glucose, high-capillarization group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_high_capillarization"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Oral glucose tolerance test (second value, HIGH)",
+        "quote": "At baseline, no differences in fasting plasma glucose (5.8 ± 0.5 vs. 5.4 ± 0.5 mmol/L, respectively)"
+      }
+    },
+    {
+      "id": "fasting_insulin_low_cap",
+      "description": "Fasting plasma insulin, low-capillarization group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_low_capillarization"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 18.9,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.9,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Oral glucose tolerance test (first value, LOW)",
+        "quote": "insulin (18.9 ± 4.9 vs. 14.3 ± 4.3 mU/L, respectively) concentrations were found between the LOW and HIGH group"
+      }
+    },
+    {
+      "id": "fasting_insulin_high_cap",
+      "description": "Fasting plasma insulin, high-capillarization group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_high_capillarization"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 14.3,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.3,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Oral glucose tolerance test (second value, HIGH)",
+        "quote": "insulin (18.9 ± 4.9 vs. 14.3 ± 4.3 mU/L, respectively) concentrations were found between the LOW and HIGH group"
+      }
+    },
+    {
+      "id": "fat_mass_low_cap",
+      "description": "Whole-body fat mass by DXA, low-capillarization group",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_low_capillarization"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 23.1,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.8,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Subjects' characteristics (LOW)",
+        "quote": "whole‐body fat mass was significantly higher in the LOW (23.1 ± 4.8 kg) compared with the HIGH (17.2 ± 5.0 kg) group"
+      }
+    },
+    {
+      "id": "fat_mass_high_cap",
+      "description": "Whole-body fat mass by DXA, high-capillarization group",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_high_capillarization"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 17.2,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Subjects' characteristics (HIGH)",
+        "quote": "whole‐body fat mass was significantly higher in the LOW (23.1 ± 4.8 kg) compared with the HIGH (17.2 ± 5.0 kg) group"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose and insulin OGTT time courses at 30, 60, 90 and 120 min by group (Figure 1A, 1B, mean ± SEM, readable); the glucose load is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Glucose and insulin area under the curve over the 120 min OGTT by group (Figure 1C, 1D); the glucose load is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Insulin sensitivity indices OGIS and ISI by group (Results; Figure 1E, 1F)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Correlations of CFPE index and type I fiber proportion with OGIS, ISI and fat mass (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_capillarization"
+      }
+    },
+    {
+      "what": "HbA1c by group (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Whole-body and leg lean mass by group (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "lean_mass"
+      }
+    }
+  ]
+}

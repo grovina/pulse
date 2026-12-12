@@ -1,0 +1,562 @@
+{
+  "paper": "guess-2016",
+  "citation": {
+    "authors": "Guess N, Perreault L, Kerege A, et al.",
+    "title": "Dietary Fatty Acids Differentially Associate with Fasting Versus 2-Hour Glucose Homeostasis: Implications for The Management of Subtypes of Prediabetes",
+    "journal": "PLoS ONE",
+    "year": 2016,
+    "doi": "10.1371/journal.pone.0150148",
+    "pmid": "26999667",
+    "pmcid": "PMC4801380"
+  },
+  "population": {
+    "n": 73,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "73 adults in five groups (Table 1): endurance-trained athletes (14), lean sedentary controls (14), normoglycemic obese (22), prediabetes (12) and type 2 diabetes (11). No pooled age or BMI is printed; each arm carries its own, with SD computed as SEM x sqrt(n). The Abstract prints different group sizes (15, 14, 23, 10, 11); the Table 1 and Methods sizes are used."
+  },
+  "protocols": [
+    {
+      "name": "athlete_fasted",
+      "description": "Endurance-trained athletes, the morning after an overnight fast: baseline samples, then a basal glucose tracer period of 2 h before the clamp (the clamp is not entered)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "healthy",
+        "age_years": {
+          "mean": 42.8,
+          "sd": 5.24,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.1,
+          "sd": 2.24,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "endurance_trained",
+            "what": "normoglycemic endurance-trained athletes",
+            "location": {
+              "where": "Subjects & Methods, Subjects",
+              "quote": "normoglycemic endurance-trained athletes (n = 14)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "control_fasted",
+      "description": "Lean sedentary normoglycemic controls, the same fasted morning",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "healthy",
+        "age_years": {
+          "mean": 41.1,
+          "sd": 5.99,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.3,
+          "sd": 2.62,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "obese_fasted",
+      "description": "Obese normoglycemic controls, the same fasted morning. BMI range is the enrolment range of 30 to 40, because the printed SEM of BMI (4.2) is implausible for that range",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "healthy",
+        "age_years": {
+          "mean": 39.1,
+          "sd": 6.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 35.8,
+          "sd": null,
+          "min": 30.0,
+          "max": 40.0
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "prediabetes_fasted",
+      "description": "People with prediabetes, the same fasted morning",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "unselected",
+        "age_years": {
+          "mean": 47.0,
+          "sd": 7.97,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 36.0,
+          "sd": 5.2,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "prediabetes",
+            "what": "prediabetes confirmed by oral glucose tolerance testing (ADA definitions)",
+            "location": {
+              "where": "Subjects & Methods, Subjects",
+              "quote": "Normoglycemia, prediabetes and T2D were confirmed by oral glucose tolerance testing (OGTT)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "t2d_fasted",
+      "description": "People with type 2 diabetes, the same fasted morning, glucose-lowering medication suspended for two weeks",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "unselected",
+        "age_years": {
+          "mean": 46.9,
+          "sd": 6.63,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 34.9,
+          "sd": 5.97,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes, glucose-lowering medications suspended for two weeks",
+            "location": {
+              "where": "Subjects & Methods, Subjects",
+              "quote": "any glucose-lowering medications in the T2D group were suspended for two weeks prior to screening and throughout testing"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "athlete_fasting_glucose",
+      "description": "Fasting plasma glucose, athletes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "athlete_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.5,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, column Athlete (n = 14)",
+        "quote": "FPG (mg/dL) | 84.7 ±± 1.5d"
+      }
+    },
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose, lean controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 87.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.7,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, column Control (n = 14)",
+        "quote": "FPG (mg/dL) | 87.0 ±± 2.7d"
+      }
+    },
+    {
+      "id": "obese_fasting_glucose",
+      "description": "Fasting plasma glucose, obese normoglycemic",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 90.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.8,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, column Obese (n = 22)",
+        "quote": "FPG (mg/dL) | 90.1 ± 1.8d"
+      }
+    },
+    {
+      "id": "prediabetes_fasting_glucose",
+      "description": "Fasting plasma glucose, prediabetes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "prediabetes_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 103.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.4,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, column Prediabetes (n = 12)",
+        "quote": "FPG (mg/dL) | 103.2 ± 4.4e"
+      }
+    },
+    {
+      "id": "t2d_fasting_glucose",
+      "description": "Fasting plasma glucose, type 2 diabetes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 153.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10.9,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, column T2D (n = 11)",
+        "quote": "FPG (mg/dL) | 153.2 ± 10.9"
+      }
+    },
+    {
+      "id": "athlete_fasting_insulin",
+      "description": "Baseline plasma insulin, athletes (Table 1 does not say when drawn; taken as the fasting baseline)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "athlete_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.0,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.4,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, column Athlete (n = 14)",
+        "quote": "Insulin (μU/ml) | 7.0 ±± 2.4d"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Baseline plasma insulin, lean controls",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.9,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.3,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, column Control (n = 14)",
+        "quote": "Insulin (μU/ml) | 8.9 ±± 1.3d"
+      }
+    },
+    {
+      "id": "obese_fasting_insulin",
+      "description": "Baseline plasma insulin, obese normoglycemic (the SEM is large, entered as printed)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 18.7,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.6,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, column Obese (n = 22)",
+        "quote": "Insulin (μU/ml) | 18.7 ± 8.6"
+      }
+    },
+    {
+      "id": "prediabetes_fasting_insulin",
+      "description": "Baseline plasma insulin, prediabetes",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "prediabetes_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 19.5,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.7,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, column Prediabetes (n = 12)",
+        "quote": "Insulin (μU/ml) | 19.5 ± 3.7"
+      }
+    },
+    {
+      "id": "t2d_fasting_insulin",
+      "description": "Baseline plasma insulin, type 2 diabetes",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 21.2,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 9.8,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, column T2D (n = 11)",
+        "quote": "Insulin (μU/ml) | 21.2 ± 9.8"
+      }
+    },
+    {
+      "id": "control_basal_glucose_ra",
+      "description": "Basal glucose rate of appearance (6,6-2H2-glucose, fasted, before the clamp), lean controls",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 121
+      },
+      "value": 1.9,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, column Control (n = 14)",
+        "quote": "Basal Ra (mg/kg/min) | 1.9 ±± 0.1e"
+      }
+    },
+    {
+      "id": "obese_basal_glucose_ra",
+      "description": "Basal glucose rate of appearance, obese normoglycemic. n is 20: the cell carries the footnote that 2 obese subjects lack clamp data",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "obese_fasted"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 121
+      },
+      "value": 1.5,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, column Obese (n = 22)",
+        "quote": "Basal Ra (mg/kg/min) | 1.5 ± 0.1ef*"
+      }
+    },
+    {
+      "id": "prediabetes_basal_glucose_ra",
+      "description": "Basal glucose rate of appearance, prediabetes",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "prediabetes_fasted"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 121
+      },
+      "value": 1.8,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, column Prediabetes (n = 12)",
+        "quote": "Basal Ra (mg/kg/min) | 1.8 ± 0.1e"
+      }
+    },
+    {
+      "id": "t2d_basal_glucose_ra",
+      "description": "Basal glucose rate of appearance, type 2 diabetes",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 121
+      },
+      "value": 2.4,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, column T2D (n = 11)",
+        "quote": "Basal Ra (mg/kg/min) | 2.4 ± 0.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "2-hour post-OGTT plasma glucose in all five groups (Table 1); the glucose load is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Clamp Rd, clamp glucose infusion rate, NOGD and % suppression of glucose production in all groups (Table 1); only the insulin infusion rate is given, no clamp plasma insulin",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Basal glucose Ra in athletes (Table 1), printed with an SEM of zero",
+      "missing": {
+        "kind": "source",
+        "name": "zero_uncertainty"
+      }
+    },
+    {
+      "what": "Habitual dietary intake by group and its correlations and regression coefficients with fasting and 2-hour glucose, glucose production suppression, Rd and NOGD (Results, Tables 1 and 2, Figures 1-4)",
+      "missing": {
+        "kind": "input",
+        "name": "habitual_diet"
+      }
+    }
+  ]
+}

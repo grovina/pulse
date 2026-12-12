@@ -1,0 +1,260 @@
+{
+  "paper": "vanpelt-2014",
+  "citation": {
+    "authors": "Van Pelt DW, Newsom SA, Schenk S et al.",
+    "title": "Relatively low endogenous fatty acid mobilization and uptake helps preserve insulin sensitivity in obese women",
+    "journal": "International journal of obesity (2005)",
+    "year": 2014,
+    "doi": "10.1038/ijo.2014.70",
+    "pmid": "24785103",
+    "pmcid": "PMC4216778"
+  },
+  "population": {
+    "n": 21,
+    "sex": "female",
+    "age_years": {
+      "mean": 30.0,
+      "sd": 4.58,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 34.0,
+      "sd": 4.58,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 24.0,
+      "sd": 4.58,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty-one sedentary, weight-stable, non-smoking, premenopausal obese women (enrolment BMI 30-40 kg/m2, waist >100 cm). Type 2 diabetes, hypertension, coronary heart disease and high plasma triacylglycerol were excluded; glucose tolerance was not reported as tested. Some took contraceptives. Studied in the first 2 weeks of the menstrual cycle. Age, BMI and VO2peak are from Table 1, 'All Subjects'; each SD is computed as SE x sqrt(21) from the printed mean ± SE. VO2peak is from a progressive cycle ergometer test (Methods, Preliminary testing: 'measuring peak oxygen uptake (VO2 peak) during cycle ergometer exercise'; Table 1: 'VO2peak (ml/kg/min) | 24 ± 1').",
+    "traits": [
+      {
+        "name": "ancestry_white_african_american_asian_and_hispanic",
+        "what": "Caucasian, African American, Asian and Hispanic/Latino women (counts given by insulin sensitivity group)",
+        "location": {
+          "where": "Results, Insulin sensitivity index and cohort stratification",
+          "quote": "The racial profile within our groups were as follows: NORM-Si - 2 African American and 6 Caucasian women; LOW-Si –1 African American, 1 Asian, 1 Hispanic/Latino and 4 Caucasian women; Intermediate-Si – 2 African American and 4 Caucasian women."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning_all",
+      "description": "All 21 women on the fasted morning after a standardized meal at 20:00 in the research unit. Table 1 does not say when the fasting samples were drawn; 12 h is 20:00 to 08:00, the start of the tracer infusion.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasted_pre_ivgtt_norm_si",
+      "description": "NORM-Si women (top third of insulin sensitivity, n=8), fasted, at minute 0 of the IVGTT. The IVGTT followed the tracer measurements that began at 08:00, so about 09:00 and 13 h after the 20:00 meal. The IVGTT itself is not entered.",
+      "duration_min": 30,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 32.0,
+          "sd": 5.66,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 34.0,
+          "sd": 2.83,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 25.0,
+          "sd": 2.83,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_african_american_and_white",
+            "what": "2 African American and 6 Caucasian women",
+            "location": {
+              "where": "Results, Insulin sensitivity index and cohort stratification",
+              "quote": "NORM-Si - 2 African American and 6 Caucasian women"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_all",
+      "description": "Fasting plasma glucose in all 21 obese women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_all"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.8,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mM)', column 'All Subjects'",
+        "quote": "Fasting glucose (mM) | 4.8 ± 0.2"
+      }
+    },
+    {
+      "id": "fasting_insulin_all",
+      "description": "Fasting plasma insulin in all 21 obese women",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_all"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 14.2,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (μU/mL)', column 'All Subjects'",
+        "quote": "Fasting insulin (μU/mL) | 14.2 ± 0.9"
+      }
+    },
+    {
+      "id": "fat_mass_all",
+      "description": "Fat mass by DXA in all 21 obese women",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_all"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 44.0,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Fat Mass (kg)', column 'All Subjects'",
+        "quote": "Fat Mass (kg) | 44 ± 2"
+      }
+    },
+    {
+      "id": "fasting_ffa_norm_si",
+      "description": "Fasting plasma fatty acids at minute 0 of the IVGTT in the NORM-Si group, the paper's normal insulin sensitivity reference; value and SE read from the plot",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_pre_ivgtt_norm_si"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.35,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 8
+      },
+      "location": {
+        "where": "Figure 3, NORM-Si (black square) at time 0; mean and SE read from the plot (axis in mM), not printed in the text",
+        "quote": "Plasma fatty acid concentration during the 3h intravenous glucose tolerance test (IVGTT) in LOW-Si (white square □) and NORM-Si (black square ■). Values are mean ± SE."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma fatty acid time course during the 3 h IVGTT in NORM-Si (Figure 3) and its 0-180 min AUC (Results, Fat metabolism); the glucose dose and any insulin injection are not given",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "LOW-Si fasting fatty acids, IVGTT fatty acid curve and AUC, and other LOW-Si values (Table 1, Figure 3): the model cannot be told a group's insulin sensitivity",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Resting whole-body fatty acid oxidation per kg body mass in NORM-Si and LOW-Si (Results, Fat metabolism); not printed in g/min",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Fatty acid rate of disappearance from plasma by 13C-palmitate tracer, by group and individually (Figure 2, Figure 5A)",
+      "missing": {
+        "kind": "marker",
+        "name": "fatty_acid_rate_of_disappearance"
+      }
+    },
+    {
+      "what": "Minimal-model insulin sensitivity index, by group and its regressions on fatty acid uptake and muscle proteins (Figures 1 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Intramyocellular triacylglycerol concentration by group (Results, Fat metabolism)",
+      "missing": {
+        "kind": "marker",
+        "name": "intramyocellular_triglyceride"
+      }
+    },
+    {
+      "what": "Fasting plasma IL-6, TNF-alpha and MCP-1 by group (Results, Markers of inflammation)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_cytokines"
+      }
+    },
+    {
+      "what": "Skeletal muscle p-JNK, total JNK and IkB-alpha abundance (Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_inflammatory_signalling"
+      }
+    }
+  ]
+}

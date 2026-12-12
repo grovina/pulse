@@ -1,0 +1,443 @@
+{
+  "paper": "jayasinghe-2017",
+  "citation": {
+    "authors": "Jayasinghe SU, Torres SJ, Hussein M, et al.",
+    "title": "Fitter Women Did Not Have Attenuated Hemodynamic Responses to Psychological Stress Compared with Age-Matched Women with Lower Levels of Fitness",
+    "journal": "PLoS ONE",
+    "year": 2017,
+    "doi": "10.1371/journal.pone.0169746",
+    "pmid": "28081200",
+    "pmcid": "PMC5231401"
+  },
+  "population": {
+    "n": 34,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "34 healthy premenopausal women aged 30-50 (enrolment criterion), BMI 18-30 (enrolment criterion), unmedicated and not on steroidal contraception. A median split on VO2max gave lower-fit and higher-fit groups of 17. Age, BMI and VO2max are given per arm from Table 1 (mean and SEM; SD computed here as SEM x sqrt(17)). VO2max is from a graded maximal test (Methods, Day 1 testing: 'maximum oxygen consumption (VO2max) was determined')."
+  },
+  "protocols": [
+    {
+      "name": "fasted_lower_fit",
+      "description": "Lower-fit women, Day 1 resting measurements and blood sample after an overnight fast of at least 10 h, before the snack and the fitness test",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "age_years": {
+          "mean": 39.5,
+          "sd": 7.01,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.0,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 27.6,
+          "sd": 4.95,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasted_higher_fit",
+      "description": "Higher-fit women, Day 1 resting measurements and blood sample after an overnight fast of at least 10 h, before the snack and the fitness test",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "age_years": {
+          "mean": 37.3,
+          "sd": 5.77,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.3,
+          "sd": 2.06,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 41.5,
+          "sd": 7.01,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_lower_fit",
+      "description": "Fasting serum glucose, lower-fit women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_lower_fit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose (mmol/L)', column 'Lower fit'",
+        "quote": "Fasting glucose (mmol/L) | 5.3±0.1 | 5.0±0.1"
+      }
+    },
+    {
+      "id": "fasting_glucose_higher_fit",
+      "description": "Fasting serum glucose, higher-fit women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_higher_fit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose (mmol/L)', column 'Higher fit'",
+        "quote": "Fasting glucose (mmol/L) | 5.3±0.1 | 5.0±0.1"
+      }
+    },
+    {
+      "id": "fasting_insulin_lower_fit",
+      "description": "Fasting insulin, lower-fit women",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_lower_fit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.8,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.2,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Insulin (μU/mL)', column 'Lower fit'",
+        "quote": "Insulin (μU/mL) | 12.8±1.2 | 12.0±0.5"
+      }
+    },
+    {
+      "id": "fasting_insulin_higher_fit",
+      "description": "Fasting insulin, higher-fit women (n = 15, Table 2 footnote)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_higher_fit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.0,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, row 'Insulin (μU/mL)', column 'Higher fit'",
+        "quote": "Insulin (μU/mL) | 12.8±1.2 | 12.0±0.5"
+      }
+    },
+    {
+      "id": "fasting_triglycerides_lower_fit",
+      "description": "Fasting triglycerides, lower-fit women",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_lower_fit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Triglycerides (mmol/L)', column 'Lower fit'",
+        "quote": "Triglycerides (mmol/L) | 1.0±0.1 | 0.8±0.1"
+      }
+    },
+    {
+      "id": "fasting_triglycerides_higher_fit",
+      "description": "Fasting triglycerides, higher-fit women",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_higher_fit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Triglycerides (mmol/L)', column 'Higher fit'",
+        "quote": "Triglycerides (mmol/L) | 1.0±0.1 | 0.8±0.1"
+      }
+    },
+    {
+      "id": "resting_hr_lower_fit",
+      "description": "Resting heart rate, lower-fit women (Table 1; taken to be the Day 1 fasted visit)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_lower_fit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'Resting HR (bpm)', column 'Lower fit'",
+        "quote": "Resting HR (bpm) | 71±2 | 65±3"
+      }
+    },
+    {
+      "id": "resting_hr_higher_fit",
+      "description": "Resting heart rate, higher-fit women (Table 1; taken to be the Day 1 fasted visit)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_higher_fit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 65,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'Resting HR (bpm)', column 'Higher fit'",
+        "quote": "Resting HR (bpm) | 71±2 | 65±3"
+      }
+    },
+    {
+      "id": "resting_sbp_lower_fit",
+      "description": "Resting systolic blood pressure, lower-fit women",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_lower_fit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 116,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'Resting SBP (mmHg)', column 'Lower fit'",
+        "quote": "Resting SBP (mmHg) | 116±3 | 113±3"
+      }
+    },
+    {
+      "id": "resting_sbp_higher_fit",
+      "description": "Resting systolic blood pressure, higher-fit women",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_higher_fit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 113,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'Resting SBP (mmHg)', column 'Higher fit'",
+        "quote": "Resting SBP (mmHg) | 116±3 | 113±3"
+      }
+    },
+    {
+      "id": "resting_dbp_lower_fit",
+      "description": "Resting diastolic blood pressure, lower-fit women",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_lower_fit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 74,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'Resting DBP (mmHg)', column 'Lower fit'",
+        "quote": "Resting DBP (mmHg) | 74±2 | 65±2"
+      }
+    },
+    {
+      "id": "resting_dbp_higher_fit",
+      "description": "Resting diastolic blood pressure, higher-fit women",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_higher_fit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 65,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'Resting DBP (mmHg)', column 'Higher fit'",
+        "quote": "Resting DBP (mmHg) | 74±2 | 65±2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Trier Social Stress Test time courses of HR, SBP, DBP, MAP, stroke volume and cardiac output by fitness group (Figures 2-4), with peak, reactivity, area under the curve and recovery time (Table 3, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "Correlations of VO2max with stress reactivity and area under the curve, unadjusted and adjusted (Table 4)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "Day 2 pre-stress HR, SBP, DBP, MAP, stroke volume and cardiac output (Results, Table 3, Figures 2-4), measured after a standard lunch whose macronutrient percentages are printed but not its energy or grams",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Pulse interval, left ventricular ejection time and maximum slope (Table 3, Figures 2 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "left_ventricular_ejection_time"
+      }
+    },
+    {
+      "what": "Total peripheral resistance (Figure 4c, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "total_peripheral_resistance"
+      }
+    },
+    {
+      "what": "Total cholesterol and cholesterol/HDL ratio by group (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "C-reactive protein by group (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "crp"
+      }
+    },
+    {
+      "what": "Body fat percentage by group (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "fat_mass_in_percent"
+      }
+    },
+    {
+      "what": "Within-person variability (SD) of resting SBP and DBP (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "within_person_variability"
+      }
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "paper": "anderson-2015",
+  "citation": {
+    "authors": "Anderson AS, Haynie KR, McMillan RP et al.",
+    "title": "Early Skeletal Muscle Adaptations to Short-Term High-Fat Diet in Humans Prior to Changes in Insulin Sensitivity",
+    "journal": "Obesity (Silver Spring, Md.)",
+    "year": 2015,
+    "doi": "10.1002/oby.21031",
+    "pmid": "25820254",
+    "pmcid": "PMC4380231"
+  },
+  "population": {
+    "n": 12,
+    "sex": "male",
+    "age_years": {
+      "mean": 21.0,
+      "sd": 1.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.3,
+      "sd": 3.9,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twelve college-aged, nonobese, sedentary, non-smoking, weight-stable males, free from overt disease and on no medications, in two separate studies of 6 (Methods, Experimental design). Age and BMI are for all 12. The paper says its data are mean +/- SEM, but a BMI SEM of 3.9 in nonobese men is not credible, so the printed +/- values for age and BMI are entered as SDs without conversion."
+  },
+  "protocols": [
+    {
+      "name": "study2_fasted_pre_hfd",
+      "description": "Study 2 (n=6): post-absorptive sample before the high-fat diet, after the one-week isocaloric control lead-in (55% carbohydrate, 15% protein, 30% fat; energy not printed, so the diet is not entered) and a 10-12 h fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_pre_hfd_study2",
+      "description": "Fasting glucose before the high-fat diet, Study 2 (n=6)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "study2_fasted_pre_hfd"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.68,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.17,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/L)', column Study #2 (n=6) Pre",
+        "quote": "Glucose (mmol/L) | 5.04±0.01 | 4.69±0.26 | 4.68±0.17 | 4.82±0.06"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Study 1 pre-diet fasting glucose (Table 1): its printed SEM is far smaller than the other three cells of the row, implying almost no between-person variation in 6 men. It looks like a misprint, and entering it would give it unwarranted weight",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Fasting glucose after the 5-day isocaloric high-fat diet, Studies 1 and 2 (Table 1): the diet's energy and grams are not printed, so the preceding days cannot be written",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "HOMA-IR before and after the high-fat diet, Studies 1 and 2 (Table 1); fasting insulin itself is not printed",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "IVGTT insulin sensitivity index SI before and after the diet, Study 1 (Table 1); no IVGTT glucose or insulin time course is reported",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Body weight before and after the diet (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_weight"
+      }
+    },
+    {
+      "what": "Body fat percentage before and after the diet (Table 1); fat mass in kg is not printed",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    },
+    {
+      "what": "Fasting and postprandial serum endotoxin before and after the diet, including the response to the 880 kcal high-fat meal (Figure 1A-B)",
+      "missing": {
+        "kind": "marker",
+        "name": "endotoxin"
+      }
+    },
+    {
+      "what": "Glucose oxidation in skeletal muscle homogenates before and 4 h after the high-fat meal (Figure 1C); this is an ex vivo assay",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_homogenate_glucose_oxidation"
+      }
+    },
+    {
+      "what": "Muscle p38 phosphorylation and phospho-to-total p38 ratio, fasted and fed (Figure 1D-F)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_p38_phosphorylation"
+      }
+    },
+    {
+      "what": "Muscle PGC1-alpha, PGC-1beta, NADH dehydrogenase and PPAR-delta mRNA responses to the meal (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_gene_expression"
+      }
+    }
+  ]
+}

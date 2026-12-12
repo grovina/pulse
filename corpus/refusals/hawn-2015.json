@@ -1,0 +1,40 @@
+{
+  "paper": "hawn-2015",
+  "citation": {
+    "authors": "Hawn SE, Paul L, Thomas S, et al.",
+    "title": "Stress reactivity to an electronic version of the Trier Social Stress Test: a pilot study",
+    "journal": "Frontiers in Psychology",
+    "year": 2015,
+    "doi": "10.3389/fpsyg.2015.00724",
+    "pmid": "26074862",
+    "pmcid": "PMC4447999"
+  },
+  "reported": [
+    {
+      "what": "e-neutral arm (viewing a virtual aquarium): serum cortisol, heart rate and systolic BP at baseline, 5:15, 5:30, 5:45 and 6:15, plotted only, with error bars whose type is not stated",
+      "location": {
+        "where": "Methods, Challenge Session Procedures (the arm); values only in the e-TSST vs. e-Neutral plot, cited in the text as Figure 2",
+        "quote": "Participants in the e-neutral condition viewed a virtual aquarium on a television screen for 15 min."
+      }
+    },
+    {
+      "what": "e-TSST arm: cortisol, heart rate and systolic BP time courses around an electronic social stressor, plotted only, with error bars whose type is not stated; the stressor also has no protocol input",
+      "location": {
+        "where": "Results, e-TSST Condition vs. e-Neutral Condition; values only in the plot cited as Figure 2",
+        "quote": "Immediately post-stressor, there was a trend toward significance for the e-TSST group to have higher cortisol response than the e-neutral group, t(40) = –1.71, p = 0.095"
+      }
+    },
+    {
+      "what": "Traditional live TSST arm (archival, n = 19): cortisol, heart rate and systolic BP time courses, plotted only, with error bars whose type is not stated; the stressor also has no protocol input",
+      "location": {
+        "where": "Results, e-TSST Condition vs. Traditional TSST Condition; values only in the plot cited as Figure 3",
+        "quote": "Follow-up contrasts revealed that the traditional TSST produced higher cortisol reactions at all post-stressor assessments [5:15 t(39) = 2.09; 5:30 t(38) = 4.78; 5:45 t(38) = 5.70; 6:15 t(37) = 5.52, p’s < 0.05]."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "Cortisol, heart rate and systolic BP are given only as plotted points whose error bars are never identified as SD, SEM or CI, so not even the resting e-neutral arm can be entered; the TSST arms would additionally need a psychological-stressor input."
+}

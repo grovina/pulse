@@ -1,0 +1,300 @@
+{
+  "paper": "sesti-2014",
+  "citation": {
+    "authors": "Sesti G, Hribal ML, Fiorentino TV et al.",
+    "title": "Elevated 1 h postload plasma glucose levels identify adults with normal glucose tolerance but increased risk of non-alcoholic fatty liver disease",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2014,
+    "doi": "10.1136/bmjdrc-2014-000016",
+    "pmid": "25452862",
+    "pmcid": "PMC4212569"
+  },
+  "population": {
+    "n": 710,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 50.0,
+      "sd": 13.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.5,
+      "sd": 6.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Whole CATAMERI study group: 710 white adults (345 male, 365 female), each carrying at least one cardiometabolic risk factor (dysglycemia, overweight/obesity, hypertension, dyslipidemia). Known diabetes was excluded. By OGTT, 404 had normal glucose tolerance, 104 isolated impaired fasting glucose and 202 impaired glucose tolerance. Age and BMI are the whole-group mean and SD from Table 1.",
+    "traits": [
+      {
+        "name": "cardiometabolic_risk_factor",
+        "what": "at least one of dysglycemia, overweight/obesity, hypertension, dyslipidemia",
+        "location": {
+          "where": "Methods, Study participants",
+          "quote": "individuals carrying at least one risk factor including dysglycemia, overweight/obesity, hypertension and dyslipidemia"
+        }
+      },
+      {
+        "name": "ancestry_white",
+        "what": "white individuals",
+        "location": {
+          "where": "Methods, Study participants",
+          "quote": "The study group comprised 710 white individuals participating in the CATAnzaro MEtabolic RIsk factors (CATAMERI) Study"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "75 g oral glucose tolerance test after a 12 h fast; sampled at 0, 30, 60, 90 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "fasted",
+      "description": "Resting measurements and venous blood sample after a 12 h fast, before the OGTT",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Plasma glucose at 0, 60 and 120 min of the 75 g OGTT, whole study group (mean, SD)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 93.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 11.0,
+            "n": 710
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 153.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 44.0,
+            "n": 710
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 123.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 34.0,
+            "n": 710
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column 'Whole study group', rows Fasting glucose, 1 h glucose, 2 h glucose",
+        "quote": "Fasting glucose (mg/dL) | 93±11 (93 to 94) ; 1 h glucose (mg/dL) | 153±44 (150 to 157) ; 2 h glucose (mg/dL) | 123±34 (121 to 126)"
+      }
+    },
+    {
+      "id": "ogtt_insulin_curve",
+      "description": "Plasma insulin at 0, 60 and 120 min of the 75 g OGTT, whole study group. Entered as arithmetic mean and SD, as the table states ('Data are means±SD'). The footnote says insulin was log transformed for analysis and back transformed in the table; the whole-group values equal the n-weighted arithmetic means of the four subgroup values, so they are read as arithmetic means.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "μU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 13.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 710
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 110.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 76.0,
+            "n": 710
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 95.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 81.0,
+            "n": 710
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column 'Whole study group', rows Fasting insulin, 1 h insulin, 2 h insulin",
+        "quote": "Fasting insulin (μU/mL) | 13±8 (12 to 14) ; 1 h insulin (μU/mL) | 110±76 (103 to 116) ; 2 h insulin (μU/mL) | 95±81 (89 to 102)"
+      }
+    },
+    {
+      "id": "fasting_triglycerides",
+      "description": "Fasting triglycerides, whole study group. The printed SD is garbled ('132±6)'), so the printed interval of the mean is used, read as a 95% CI like the other columns of the table.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 132.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 127.0,
+        "high": 138.0,
+        "level": 95,
+        "n": 710
+      },
+      "location": {
+        "where": "Table 1, column 'Whole study group', row Triglycerides",
+        "quote": "Triglycerides (mg/dL) | 132±6) (127 to 138)"
+      }
+    },
+    {
+      "id": "resting_sbp",
+      "description": "Supine clinic systolic blood pressure after 5 min of quiet rest, fasted, whole study group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 131.0,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 17.0,
+        "n": 710
+      },
+      "location": {
+        "where": "Table 1, column 'Whole study group', row SBP",
+        "quote": "SBP (mm Hg) | 131±17 (130 to 133)"
+      }
+    },
+    {
+      "id": "resting_dbp",
+      "description": "Supine clinic diastolic blood pressure after 5 min of quiet rest, fasted, whole study group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 81.0,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.0,
+        "n": 710
+      },
+      "location": {
+        "where": "Table 1, column 'Whole study group', row DBP",
+        "quote": "DBP (mm Hg) | 81±11 (80 to 82)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose, insulin, triglycerides and blood pressure of the four glucose tolerance subgroups (NGT 1h-low, NGT 1h-high, isolated IFG, IGT; Table 1). The groups are defined by fasting, 1 h and 2 h glucose, and the pooled column already holds the same people.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Glucose and insulin at 30 and 90 min of the OGTT (sampled, not reported)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Fat mass as a percentage of body weight by bioimpedance (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percentage"
+      }
+    },
+    {
+      "what": "Waist circumference (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_circumference"
+      }
+    },
+    {
+      "what": "Total and HDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Serum IGF-1 (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "igf_1"
+      }
+    },
+    {
+      "what": "High sensitivity C reactive protein (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_reactive_protein"
+      }
+    },
+    {
+      "what": "Prevalence of ultrasound-diagnosed fatty liver and its odds ratios by glucose tolerance group (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "liver_fat"
+      }
+    }
+  ]
+}

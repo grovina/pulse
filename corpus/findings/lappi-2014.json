@@ -1,0 +1,254 @@
+{
+  "paper": "lappi-2014",
+  "citation": {
+    "authors": "Lappi J, Mykkänen H, Bach Knudsen KE, et al.",
+    "title": "Postprandial glucose metabolism and SCFA after consuming wholegrain rye bread and wheat bread enriched with bioprocessed rye bran in individuals with mild gastrointestinal symptoms",
+    "journal": "Nutrition Journal",
+    "year": 2014,
+    "doi": "10.1186/1475-2891-13-104",
+    "pmid": "25370913",
+    "pmcid": "PMC4230797"
+  },
+  "population": {
+    "n": 21,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 38.0,
+      "max": 65.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 19.0,
+      "max": 30.0
+    },
+    "status": "healthy",
+    "description": "21 completers (12 women) with self-reported gastrointestinal symptoms after grain products. The paper calls them healthy subjects; diabetes, inflammatory bowel disease, celiac disease and BMI >35 were excluded, and medicated hypertension and thyroid disease were allowed. Age and BMI ranges are the printed ranges of the subjects (Methods, Subjects).",
+    "traits": [
+      {
+        "name": "gastrointestinal_symptoms",
+        "what": "self-reported gastrointestinal symptoms after ingestion of grain products",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "Healthy men and women were recruited based on one or several of the following self-reported gastrointestinal symptoms after ingestion of grain products, especially rye bread"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "meal_after_ww_period",
+      "description": "Standardized mixed meal after an overnight fast, at the end of four weeks of white wheat bread; 30 min fasted run-in, then the meal at minute 30. Meal grams derived from the printed 550 kcal and 51/33/11 E%: carbohydrate 550 x 0.51 / 4 = 70.1 g, fat 550 x 0.33 / 9 = 20.2 g, protein 550 x 0.11 / 4 = 15.1 g. Fibre 3.7 g as printed.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 70.1,
+          "fat_g": 20.2,
+          "protein_g": 15.1,
+          "fibre_g": 3.7,
+          "fat_source": "milk-free margarine",
+          "form": "mixed",
+          "food": "white wheat bread, margarine, cheese, cucumber, diluted juice concentrate"
+        }
+      ],
+      "assumed": [
+        "meals",
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_ww",
+      "description": "Fasting plasma glucose at the end of the WW period, taken over the fasted run-in",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "meal_after_ww_period"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 5.1,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose (mmol/l)', column 'WW period'",
+        "quote": "Fasting glucose (mmol/l) | 5.1 ± 0.4"
+      }
+    },
+    {
+      "id": "meal_glucose_curve_ww",
+      "description": "Plasma glucose at 30, 60 and 120 min after the start of the standardized meal (protocol minutes 60, 90, 150), WW period, read by eye from Figure 3A with approximate SEM. The error bars of the three periods overlap at 30 min.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "meal_after_ww_period"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 7.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 4.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 21
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3A, squares (After WW period), read from the plot",
+        "quote": "Fasting and postprandial A) glucose and B) insulin responses to the meal test following the four-week periods with consumption of the different test breads (mean ± SEM, n = 21)."
+      }
+    },
+    {
+      "id": "meal_insulin_curve_ww",
+      "description": "Plasma insulin at 30, 60 and 120 min after the start of the standardized meal (protocol minutes 60, 90, 150), WW period, values and SEM read by eye from Figure 3B",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "meal_after_ww_period"
+      ],
+      "unit": "mU/l",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 46.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.5,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 61.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 12.0,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 40.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 17.0,
+            "n": 21
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3B, squares (After WW period), values and SEM bars read from the plot",
+        "quote": "Fasting and postprandial A) glucose and B) insulin responses to the meal test following the four-week periods with consumption of the different test breads (mean ± SEM, n = 21)."
+      }
+    },
+    {
+      "id": "fasting_triglycerides_ww",
+      "description": "Fasting serum triglycerides at the end of the WW period, taken over the fasted run-in",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "meal_after_ww_period"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 0.9,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 2, row 'Triglycerides (mmol/l)', column 'WW period'",
+        "quote": "Triglycerides (mmol/l) | 0.9 ± 0.4"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting plasma insulin at 0 min after the WW period (Figure 3B): the SEM bar is hidden inside the marker",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Glucose and insulin responses to the same test meal after the BRB + WW and WGR bread periods (Figure 3), including the lower 120 min insulin after WGR; these arms differ from WW only in the four-week background diet",
+      "missing": {
+        "kind": "input",
+        "name": "habitual_diet"
+      }
+    },
+    {
+      "what": "Fasting glucose and triglycerides after the BRB + WW and WGR periods (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "habitual_diet"
+      }
+    },
+    {
+      "what": "Disposition index in each bread period (Results, Glucose and insulin)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_insulin_index"
+      }
+    },
+    {
+      "what": "Glucose and insulin incremental AUC 0-120 min and first-phase insulin secretion (Results; data not shown)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Plasma acetate, propionate, butyrate and total SCFA, fasting and at 30 min (Results, Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "short_chain_fatty_acids"
+      }
+    },
+    {
+      "what": "Fasting serum total cholesterol by bread period (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}

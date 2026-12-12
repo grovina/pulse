@@ -1,0 +1,61 @@
+{
+  "paper": "kuras-2017",
+  "citation": {
+    "authors": "Kuras YI, Assaf N, Thoma MV et al.",
+    "title": "Blunted Diurnal Cortisol Activity in Healthy Adults with Childhood Adversity",
+    "journal": "Frontiers in Human Neuroscience",
+    "year": 2017,
+    "doi": "10.3389/fnhum.2017.00574",
+    "pmid": "29234280",
+    "pmcid": "PMC5712303"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol at wake-up and 0.5, 1, 4, 9 and 13 h later, averaged over two days, in the no-adversity and low-to-moderate adversity groups (Figure 2 main panel). Means and error bars appear only in the plot, and the figure, caption and methods do not say what the error bars are.",
+      "location": {
+        "where": "Results, Diurnal Cortisol; values plotted in Figure 2",
+        "quote": "Morning cortisol levels peaked at the expected CAR time point, 30 min after wake-up, and gradually declined until the last time point, 13 h post wake-up."
+      }
+    },
+    {
+      "what": "Sampling schedule behind the cortisol curves (saliva at home on two consecutive days, timed from waking)",
+      "location": {
+        "where": "Materials and Methods, Procedure",
+        "quote": "Samples were taken at wake-up time, wake-up + 30 min, wake-up + 1 h, wake-up + 4 h, wake-up + 9 h, and finally wake-up + 13 h, on two consecutive days."
+      }
+    },
+    {
+      "what": "Diurnal cortisol slope by adversity group. It is a slope statistic, and its bar chart (Figure 2 left insert) has error bars that are also unlabelled.",
+      "location": {
+        "where": "Results, Childhood Adversity and Diurnal Cortisol Slope; Figure 2 left insert",
+        "quote": "we found that those with a history of childhood adversity had a less negative slope (F(1,60) = 5.3, p = 0.025, η2 = 0.07)"
+      }
+    },
+    {
+      "what": "Individual wake-up cortisol and diurnal slope plotted against CTQ and subscale scores (Figure 1A-D). The paper prints regression statistics for these, with no group mean or spread of cortisol.",
+      "location": {
+        "where": "Results, Childhood Adversity and Cortisol at Wake-Up and Bedtime; Figure 1A",
+        "quote": "overall CTQ score was the strongest predictor of cortisol at wake-up (β = -0.34, p = 0.007, R2 = 0.21)"
+      }
+    },
+    {
+      "what": "Cortisol awakening response (area under the first three morning samples). Only regression and ANCOVA statistics are printed, with no values.",
+      "location": {
+        "where": "Results, Childhood Adversity and Cortisol Awakening Response",
+        "quote": "we found no significant relation between CAR and total CTQ score (β = 0.19, p = 0.14, R2 = 0.12)"
+      }
+    },
+    {
+      "what": "Body fat percentage of the whole sample. The model carries fat mass in kg, and no body weight is printed to relate the two.",
+      "location": {
+        "where": "Materials and Methods, Sample",
+        "quote": "a mean body fat of 25.3% (SD = 7.1), and a mean BMI of 25.3 kg/m2 (SD = 3.6)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The only cortisol levels are plotted in figures, and the Figure 2 error bars are never identified as SD, SEM or CI, so no curve point can be entered with a stated uncertainty; labelled error bars or a table of cortisol by time point would make both groups' diurnal curves enterable."
+}

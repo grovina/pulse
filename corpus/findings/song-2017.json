@@ -1,0 +1,332 @@
+{
+  "paper": "song-2017",
+  "citation": {
+    "authors": "Song DK, Hong YS, Sung YA, et al.",
+    "title": "Insulin resistance according to β-cell function in women with polycystic ovary syndrome and normal glucose tolerance",
+    "journal": "PLoS ONE",
+    "year": 2017,
+    "doi": "10.1371/journal.pone.0178120",
+    "pmid": "28542421",
+    "pmcid": "PMC5444780"
+  },
+  "population": {
+    "n": 200,
+    "sex": "female",
+    "age_years": {
+      "mean": 23.0,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.7,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "200 women living in Seoul: 100 with polycystic ovary syndrome (PCOS) and 100 age- and BMI-matched controls, all with normal fasting glucose and glucose tolerance. The top-level age and BMI are the control group's (Table 1, mean ± SD); each arm carries its own group's values.",
+    "traits": [
+      {
+        "name": "ancestry_korean",
+        "what": "residents of Seoul, Korea (the paper calls them Asian women)",
+        "location": {
+          "where": "Materials and methods, Subjects",
+          "quote": "women under 40 years of age who were residents of Seoul, Korea"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_control",
+      "description": "Control women: 30 min supine rest after an overnight fast, then a 75 g OGTT at minute 30, followed for 120 min",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.0,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.7,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "ogtt_pcos",
+      "description": "Women with PCOS: 30 min supine rest after an overnight fast, then a 75 g OGTT at minute 30, followed for 120 min",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.0,
+          "sd": 5.0,
+          "min": 16.0,
+          "max": 36.0
+        },
+        "bmi": {
+          "mean": 22.8,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_korean",
+            "what": "residents of Seoul, Korea (the paper calls them Asian women)",
+            "location": {
+              "where": "Materials and methods, Subjects",
+              "quote": "women under 40 years of age who were residents of Seoul, Korea"
+            }
+          },
+          {
+            "name": "polycystic_ovary_syndrome",
+            "what": "PCOS diagnosed by two or more of oligo- or anovulation, hyperandrogenism, or polycystic ovaries",
+            "location": {
+              "where": "Materials and methods, Subjects",
+              "quote": "PCOS was diagnosed when two or more of the following three criteria were met: oligo- or anovulation, hyperandrogenism, or polycystic ovaries."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose, control women (read over the 30 min rest before the glucose load)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column Control (n = 100)",
+        "quote": "Fasting glucose (mg/dL) | 84 ± 7 | 84 ± 7"
+      }
+    },
+    {
+      "id": "pcos_fasting_glucose",
+      "description": "Fasting plasma glucose, women with PCOS (read over the 30 min rest before the glucose load)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_pcos"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column PCOS (n = 100)",
+        "quote": "Fasting glucose (mg/dL) | 84 ± 7 | 84 ± 7"
+      }
+    },
+    {
+      "id": "control_ogtt_2h_glucose",
+      "description": "Plasma glucose 120 min after 75 g oral glucose, control women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 93,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 18,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'Post-load 2-h glucose', column Control (n = 100)",
+        "quote": "Post-load 2-h glucose (mg/dL) | 98 ± 16 | 93 ± 18"
+      }
+    },
+    {
+      "id": "pcos_ogtt_2h_glucose",
+      "description": "Plasma glucose 120 min after 75 g oral glucose, women with PCOS",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_pcos"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 98,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'Post-load 2-h glucose', column PCOS (n = 100)",
+        "quote": "Post-load 2-h glucose (mg/dL) | 98 ± 16 | 93 ± 18"
+      }
+    },
+    {
+      "id": "control_fat_mass",
+      "description": "Body fat mass by bioelectrical impedance, control women",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 21.2,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.8,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass', column Control (n = 100)",
+        "quote": "Fat mass (kg) | 20.5 ± 5.6 | 21.2 ± 5.8"
+      }
+    },
+    {
+      "id": "pcos_fat_mass",
+      "description": "Body fat mass by bioelectrical impedance, women with PCOS",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_pcos"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 20.5,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.6,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass', column PCOS (n = 100)",
+        "quote": "Fat mass (kg) | 20.5 ± 5.6 | 21.2 ± 5.8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting and 2-h post-load insulin, PCOS and control, all and lean subjects (Tables 1 and 2; median with interquartile range)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "HOMA-IR, HOMA-M120, Stumvoll index and HOMA-F (Tables 1 and 2; medians with interquartile ranges of derived indices)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Lean subgroup (Table 2) fasting glucose, 2-h glucose and fat mass, PCOS and control: these women are already counted in the pooled groups entered",
+      "missing": {
+        "kind": "population",
+        "name": "subgroup_of_entered_group"
+      }
+    },
+    {
+      "what": "Insulin resistance indices in women with increased beta-cell function, all and lean (Figures 1 and 2): subgroups chosen by HOMA-F, which is computed from fasting insulin and glucose",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Sex hormone-binding globulin, total and free testosterone and free androgen index (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "free_testosterone"
+      }
+    },
+    {
+      "what": "Percentage of body fat (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percentage"
+      }
+    },
+    {
+      "what": "Spearman correlations of insulin resistance indices with waist, lipids and androgens in PCOS (Table 4), and regressions of HOMA-F on the indices (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "spearman_correlation"
+      }
+    },
+    {
+      "what": "Glucose and insulin at the other OGTT sampling times (methods describe sampling; only fasting and 2-h values are reported)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

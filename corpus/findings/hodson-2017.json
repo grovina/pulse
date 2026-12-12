@@ -1,0 +1,286 @@
+{
+  "paper": "hodson-2017",
+  "citation": {
+    "authors": "Hodson L, Bhatia L, Scorletti E, et al.",
+    "title": "Docosahexaenoic acid enrichment in NAFLD is associated with improvements in hepatic metabolism and hepatic insulin sensitivity: a pilot study",
+    "journal": "European Journal of Clinical Nutrition",
+    "year": 2017,
+    "doi": "10.1038/ejcn.2017.9",
+    "pmid": "28294174",
+    "pmcid": "PMC5474320"
+  },
+  "population": {
+    "n": 9,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 45.7,
+      "sd": 13.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 33.3,
+      "sd": 3.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Non-diabetic adults with NAFLD (5 men, 4 women), measured at baseline, before the intervention. This is the group later classed as DHA enrichment of 2% or more (Table 1). Age and BMI SDs were computed as SEM x sqrt(9) from 45.7±4.4 years and 33.3±1.2 kg/m2. The other group (n=7) is not entered.",
+    "traits": [
+      {
+        "name": "nafld",
+        "what": "non-alcoholic fatty liver disease",
+        "location": {
+          "where": "Discussion, paragraph 1",
+          "quote": "individuals with NAFLD, who have an increase in erythrocyte DHA enrichment"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasted",
+      "description": "Baseline fasting measurements after a 12 h overnight fast, before the intervention",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Baseline fasting plasma glucose, NAFLD group with later DHA enrichment of 2% or more",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma concentrations, DHA ⩾2% (n=9), Baseline",
+        "quote": "Glucose (mmoll−1) | 5.6±0.2"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Baseline fasting plasma insulin, as printed in Table 2. The Adipose-IR row of Table 3 would imply a lower value if it used the same samples; the paper does not say which samples it used",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 35,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma concentrations, DHA ⩾2% (n=9), Baseline",
+        "quote": "Insulin (mUl−1) | 35±6"
+      }
+    },
+    {
+      "id": "fasting_triglycerides",
+      "description": "Baseline fasting plasma triglyceride",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma concentrations, DHA ⩾2% (n=9), Baseline",
+        "quote": "TG (mmoll−1) | 2.1±0.3"
+      }
+    },
+    {
+      "id": "fasting_nefa",
+      "description": "Baseline fasting plasma non-esterified fatty acids",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 550,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 55,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma concentrations, DHA ⩾2% (n=9), Baseline",
+        "quote": "NEFA (μmoll−1) | 550±55"
+      }
+    },
+    {
+      "id": "fasting_bhb",
+      "description": "Baseline fasting plasma 3-hydroxybutyrate",
+      "marker": "bhb",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 83,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 13,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, Fasting plasma concentrations, DHA ⩾2% (n=9), Baseline",
+        "quote": "3OHB (μmoll−1) | 83±13"
+      }
+    },
+    {
+      "id": "baseline_map",
+      "description": "Baseline mean arterial pressure from the participant characteristics table; the time of measurement is not stated",
+      "marker": "mean_arterial_pressure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 102.7,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.6,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, DHA ⩾2% (n=9), Baseline",
+        "quote": "MAP (mmHg) | 102.7±3.6"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Baseline fasting values and MAP of the DHA <2% group (n=7; Tables 1 and 2). The groups are split by later change in erythrocyte DHA, and no pooled values are printed",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "End-of-study values after 15-18 months of EPA+DHA or olive oil placebo, both groups, and correlations of the changes with erythrocyte DHA change (Tables 1-3, Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "omega_3_supplementation"
+      }
+    },
+    {
+      "what": "Time-averaged postprandial glucose, insulin, TG, NEFA, 3OHB, chylomicron-TG and VLDL-TG over 5 h after the test meal, whose composition is not printed (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Postprandial [13C] concentrations in chylomicron-TG, NEFA, VLDL-TG and 3OHB after [U13C]palmitate (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "dietary_fat_tracer"
+      }
+    },
+    {
+      "what": "Basal and low-dose insulin endogenous glucose production, high-dose glucose disposal and clearance, per kg fat-free mass (Table 3)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Two-step clamp M-value and percentage changes in EGP suppression and disposal by change in liver fat; infusion rates and clamp plasma insulin are not printed (Table 3, Results)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Hepatic insulin sensitivity index (median with quartiles) and Adipose-IR (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Fasting VLDL-TG, hepatic DNL percentage and DNL-derived VLDL-TG (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "vldl_triglyceride"
+      }
+    },
+    {
+      "what": "Liver fat content and visceral fat mass (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "liver_fat"
+      }
+    },
+    {
+      "what": "DEXA body fat percentage and waist circumference (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "HbA1c (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    }
+  ]
+}

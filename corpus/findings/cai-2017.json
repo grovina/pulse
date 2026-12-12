@@ -1,0 +1,229 @@
+{
+  "paper": "cai-2017",
+  "citation": {
+    "authors": "Cai X, Han X, Zhou X, et al.",
+    "title": "Associated Factors with Biochemical Hypoglycemia during an Oral Glucose Tolerance Test in a Chinese Population",
+    "journal": "Journal of Diabetes Research",
+    "year": 2017,
+    "doi": "10.1155/2017/3212814",
+    "pmid": "28913363",
+    "pmcid": "PMC5585643"
+  },
+  "population": {
+    "n": 26465,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 40.2,
+      "sd": 12.7,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.6,
+      "sd": 3.6,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Chinese adults with normal glucose tolerance on a 75 g OGTT, from the China National Diabetes and Metabolic Disorders Study (2007-2008); known diabetes, diabetes and impaired glucose regulation excluded. This is the reference group with 2-hour glucose above 3.0 mmol/l (39% male). The 141 people below that cut are not included. Age and BMI are mean (SD) from Table 1.",
+    "traits": [
+      {
+        "name": "ancestry_chinese",
+        "what": "Chinese population",
+        "location": {
+          "where": "Abstract, conclusion",
+          "quote": "higher levels of β-cell function in a Chinese population"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "Standard 75 g glucose solution after at least 10 hours of overnight fasting; blood at 0, 30 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted",
+      "description": "Fasted morning before the glucose load, for fasting triglycerides and the participants' resting blood pressure",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Plasma glucose at 0, 30 and 120 min of the 75 g OGTT in the normal glucose tolerance group",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "mmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.95,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.55,
+            "n": 26465
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 8.09,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.74,
+            "n": 26465
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.69,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.1,
+            "n": 26465
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column 'PPG > 3.0 mmol/l', rows FPG, Glu30, Glu120",
+        "quote": "FPG (mmol/l) | 4.95 ± 0.55 ; Glu30 (mmol/l) | 8.09 ± 1.74 ; Glu120 (mmol/l) | 5.69 ± 1.10"
+      }
+    },
+    {
+      "id": "fasting_triglycerides",
+      "description": "Fasting serum triglycerides in the normal glucose tolerance group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.36,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.94,
+        "n": 26465
+      },
+      "location": {
+        "where": "Table 1, row 'TG', column 'PPG > 3.0 mmol/l' (Methods 2.2: fasting serum levels)",
+        "quote": "TG (mmol/l) | 1.36 ± 0.94"
+      }
+    },
+    {
+      "id": "resting_sbp",
+      "description": "Systolic blood pressure of the normal glucose tolerance group (measurement time not stated in this paper)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 118.7,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.4,
+        "n": 26465
+      },
+      "location": {
+        "where": "Table 1, row 'SBP', column 'PPG > 3.0 mmol/l'",
+        "quote": "SBP (mmHg) | 118.7 ± 15.4"
+      }
+    },
+    {
+      "id": "resting_dbp",
+      "description": "Diastolic blood pressure of the normal glucose tolerance group (measurement time not stated in this paper)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 77.4,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.3,
+        "n": 26465
+      },
+      "location": {
+        "where": "Table 1, row 'DBP', column 'PPG > 3.0 mmol/l'",
+        "quote": "DBP (mmHg) | 77.4 ± 12.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Serum insulin at 0, 30 and 120 min in the normal glucose tolerance group, printed as median (25%-75%) (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Glucose, insulin, lipids, blood pressure and uric acid of the 141 participants with 2-hour glucose below 3.0 mmol/l, a group chosen by the OGTT result (Results 3.2, Tables 1 and 2)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Matsuda insulin sensitivity index and Stumvoll early and late indexes (Table 2, Figures 1 and 2), printed as median (25%-75%)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol in the normal glucose tolerance group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Serum uric acid in the normal glucose tolerance group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "uric_acid"
+      }
+    }
+  ]
+}

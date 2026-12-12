@@ -1,0 +1,54 @@
+{
+  "paper": "maeda-2017",
+  "citation": {
+    "authors": "Maeda S, Sato T, Shimada H, et al.",
+    "title": "Post-event Processing Predicts Impaired Cortisol Recovery Following Social Stressor: The Moderating Role of Social Anxiety",
+    "journal": "Frontiers in Psychology",
+    "year": 2017,
+    "doi": "10.3389/fpsyg.2017.01919",
+    "pmid": "29163296",
+    "pmcid": "PMC5671589"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol sampled at eight times around the Trier Social Stress Test (baseline to +50 min). No mean concentration at any sampling time, including the pre-stress baseline, is printed in the text or tables. The individual scatterplots are in a supplement that is not part of this packet.",
+      "location": {
+        "where": "Materials and methods, Procedure",
+        "quote": "These assessments largely corresponded to the following time periods with respect to TSST offset: −20, −10, 0, +10, +20, +30, +40, +50 min."
+      }
+    },
+    {
+      "what": "Cortisol trajectories before and after the peak, by social anxiety and post-event processing. These are the growth model's estimates at ±1 SD, plotted against minutes from each person's peak, with no error bars. They are not measured group means.",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "Estimated cortisol response trajectories before and after peak response to the TSST. Simple slopes are plotted at 1SD above and below means of PEP and social anxiety composite scores."
+      }
+    },
+    {
+      "what": "Model peak intercept of salivary cortisol, on the box-transformed scale and adjusted for covariates",
+      "location": {
+        "where": "Table 2, row 'Intercept (Peak)', columns b, SE, t, P",
+        "quote": "Intercept (Peak) | −1.424 | 0.038 | 37.569 | <0.001"
+      }
+    },
+    {
+      "what": "Activation and recovery slopes of the unconditional growth model, fitted to box-transformed cortisol",
+      "location": {
+        "where": "Results, Unconditional model of cortisol responses",
+        "quote": "Salivary cortisol levels significantly increased from baseline (Activation Slope; b = 0.010, p < 0.001) and declined significantly after reaching their peak (Recovery Slope; b = −0.009, p < 0.001)."
+      }
+    },
+    {
+      "what": "Share of participants classed as cortisol responders (a peak at least 15.5% above baseline)",
+      "location": {
+        "where": "Results, Sample characteristics",
+        "quote": "The overall cortisol response rate was 71.4%"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The paper prints no measured cortisol level or change with a spread (only fits on a transformed scale and model-estimated curves without error bars), so no arm, not even the pre-stress baseline, can be entered; the Trier Social Stress Test would also need a psychosocial stress input that the protocol does not have."
+}

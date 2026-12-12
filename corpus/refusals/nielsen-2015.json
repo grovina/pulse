@@ -1,0 +1,75 @@
+{
+  "paper": "nielsen-2015",
+  "citation": {
+    "authors": "Nielsen ST, Janum S, Krogh-Madsen R, et al.",
+    "title": "The incretin effect in critically ill patients: a case–control study",
+    "journal": "Critical Care",
+    "year": 2015,
+    "doi": "10.1186/s13054-015-1118-z",
+    "pmid": "26567860",
+    "pmcid": "PMC4645481"
+  },
+  "reported": [
+    {
+      "what": "Pretest IV glucose given to the healthy controls on both study days (25 g in total over 150 min, stopped 1 h before the OGTT or IVGI). It is printed only as an absolute amount, and no body weight is printed to turn it into the model's per-kg infusion rate. Every reported OGTT and IVGI sample of the controls follows it.",
+      "location": {
+        "where": "Material and methods, Healthy control subjects",
+        "quote": "This infusion was limited to a duration of 2½ h (total 25 g of glucose) for logistic reasons, but it was discontinued at 1 h before the OGTT or IVGI"
+      }
+    },
+    {
+      "what": "Healthy controls (n=8): 75 g OGTT and isoglycaemic IVGI, mean blood glucose over 0-180 min and its area under the curve (Figure 2a, 2b; read from the plot only). The area is labelled iAUC, but its plotted size suggests it includes the baseline.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Mean blood glucose (a) was measured every 5 minutes for the first 60 minutes and every 10 minutes for the next 120 minutes after glucose ingestion."
+      }
+    },
+    {
+      "what": "Serum insulin and C-peptide in controls and patients, OGTT and IVGI: geometric mean curves and geometric mean incremental areas with 95% CI (Figure 2c-f; figure only)",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Geometric mean insulin (c) and geometric mean serum C-peptide (e) [with 95 % confidence interval (CI)] were measured every 20 minutes for 180 minutes after glucose ingestion."
+      }
+    },
+    {
+      "what": "Total GLP-1, total GIP and glucagon in controls and patients, OGTT and IVGI: geometric mean curves and geometric mean incremental areas with 95% CI (Figure 3; figure only)",
+      "location": {
+        "where": "Figure 3 caption",
+        "quote": "Geometric mean plasma GLP-1 (a), geometric mean plasma GIP (c) and geometric mean plasma glucagon (e) measured 0, 20, 40, 60, 120 and 180 minutes after glucose ingestion, all with 95 % confidence intervals (CIs)."
+      }
+    },
+    {
+      "what": "Incretin effect on insulin, patients against controls, mean with 95% CI (a per-person ratio of incremental areas between the two arms)",
+      "location": {
+        "where": "Results, Incretin effect",
+        "quote": "The incretin effect was less in patients than in control subjects [23 % (3–43 %) vs. 57 % (45–70 %); p = 0.003] (Fig. 5)."
+      }
+    },
+    {
+      "what": "HOMA-IR on the OGTT day, patients against controls (also Matsuda index and HOMA-β); these are derived indices, and the fasting glucose and insulin behind them are not printed",
+      "location": {
+        "where": "Results, Insulin sensitivity and fasting insulin resistance",
+        "quote": "IR as evaluated by HOMA-IR on the OGTT day was higher in patients than in control subjects [2.73 (1.1–6.7) vs. 0.87 (0.53–1.44); p = 0.021]."
+      }
+    },
+    {
+      "what": "Critically ill patients (n=8): OGTT by nasogastric tube and IVGI after a 5 h glucose infusion, with insulin, glucocorticoids, norepinephrine and ventilation varying between patients",
+      "location": {
+        "where": "Material and methods, Critically ill patients",
+        "quote": "To avoid hypoglycaemia induced by fasting, the patients received a glucose infusion (total 25 g of glucose) for 5 h until 1 h before the OGTT and IVGI protocol was commenced."
+      }
+    },
+    {
+      "what": "Plasma TNF-α and IL-6 during OGTT and IVGI, geometric means and incremental areas (Figure 4)",
+      "location": {
+        "where": "Figure 4 caption",
+        "quote": "Geometric mean plasma TNF-α (a) and geometric mean plasma IL-6 (c) measured at baseline and hourly after glucose ingestion, both with 95 % confidence intervals (CI)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "unit_per_body_mass"
+  },
+  "detail": "Even the healthy controls were given 25 g of IV glucose ending 1 h before each test, which cannot be written as a per-kg infusion without a body weight; entering their OGTT or IVGI without it would present these samples as a plain overnight-fasted test, and the paper reports no values from before that infusion."
+}

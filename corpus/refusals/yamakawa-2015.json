@@ -1,0 +1,68 @@
+{
+  "paper": "yamakawa-2015",
+  "citation": {
+    "authors": "Yamakawa K, Matsunaga M, Isowa T, et al.",
+    "title": "Serotonin transporter gene polymorphism modulates inflammatory cytokine responses during acute stress",
+    "journal": "Scientific Reports",
+    "year": 2015,
+    "doi": "10.1038/srep13852",
+    "pmid": "26349674",
+    "pmcid": "PMC4563370"
+  },
+  "reported": [
+    {
+      "what": "Heart rate change from baseline during the three task periods and at 30, 60 and 90 min of rest after the Trier Social Stress Test, in 5HTTLPR SS and SL men (Figure 6; SEM bars, readable off the plot). No absolute baseline heart rate is printed. The task and recovery points all depend on the stressor, which the protocol cannot express.",
+      "location": {
+        "where": "Method, Biological measures (heart rate sampling periods); values plotted in Figure 6",
+        "quote": "HR and inter-beat-interval data were acquired during the baseline period, at three periods during the stress task (0–10, 10–15, and 15–20 min) and at each rest period."
+      }
+    },
+    {
+      "what": "Plasma cortisol at baseline, after the task and at 30, 60 and 90 min of rest, by genotype (Figure 5; SEM bars). The stress and recovery points need the stressor. The baseline points cannot be used either: the axis is labelled pg/ml, and read as printed the levels are implausibly low for plasma cortisol (source, unit_implausible); the assay's stated detection limit is in μg/ml. The unit has not been corrected.",
+      "location": {
+        "where": "Method, Biological measures (cortisol assay); values plotted in Figure 5, y-axis 'Concentration of cortisol (pg/ml)'",
+        "quote": "Limit of detection was 0.3 μg/ml."
+      }
+    },
+    {
+      "what": "Plasma IL-1β before and after the stress test, by genotype (Figure 2). The model has no series for it.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Interleukin-1β levels for each group.Error bars indicate the standard error of the mean."
+      }
+    },
+    {
+      "what": "Plasma IL-6 (Table 3) and the IL-6/IL-10 ratio (Figure 3) at baseline, task and rest, by genotype. The model has no series for either, including at baseline.",
+      "location": {
+        "where": "Table 3, row 'SS', Baseline and Task columns",
+        "quote": "SS | 2.51 (1.73) | 3.08 (1.81)"
+      }
+    },
+    {
+      "what": "High-frequency heart rate variability component and LF/HF ratio at baseline, task and rest, by genotype (Table 4). The model's heart rate variability series is RMSSD, which is not reported.",
+      "location": {
+        "where": "Table 4, LF/HF ratio, row 'SS'",
+        "quote": "SS | 1.05 (0.47) | 1.79 (0.69) | 3.28 (1.68)"
+      }
+    },
+    {
+      "what": "Percentage of CD16+CD56+ natural killer cells among lymphocytes before and after the stress test (Figure 4). The model has no series for it.",
+      "location": {
+        "where": "Results, paragraph on Figure 4",
+        "quote": "a significant main effect of Period for CD16 + CD56 + NK cells was observed [F (1.74, 27.78) = 55.39, p < 0.01, η2 = 0.77]"
+      }
+    },
+    {
+      "what": "Subjective stress intensity on a visual analogue scale at each time, by genotype (Table 2). This is a questionnaire score.",
+      "location": {
+        "where": "Table 2, row 'SS'",
+        "quote": "SS | 29.33 (5.94) | 57.22 (7.70) | 22.67 (6.42)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychological_stress"
+  },
+  "detail": "The experiment is a Trier Social Stress Test, which the protocol has no input for, and no baseline value can be entered on its own: heart rate is given only as change from baseline, the cortisol unit is implausible as printed, and the other measures have no matching model series."
+}

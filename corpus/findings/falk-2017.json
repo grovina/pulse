@@ -1,0 +1,138 @@
+{
+  "paper": "falk-2017",
+  "citation": {
+    "authors": "Falk R, Tretli S, Paulsen J et al.",
+    "title": "Response to Intravenous Glucose-Tolerance Test and Risk of Cancer: A Long-Term Prospective Cohort Study",
+    "journal": "EBioMedicine",
+    "year": 2017,
+    "doi": "10.1016/j.ebiom.2017.06.018",
+    "pmid": "28687499",
+    "pmcid": "PMC5514427"
+  },
+  "population": {
+    "n": 945,
+    "sex": "male",
+    "age_years": {
+      "mean": 49.8,
+      "sd": 5.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.6,
+      "sd": 2.7,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "945 men of the Oslo Ischemia Study, examined 1972-75, apparently healthy (no somatic disease and no need for drugs) on physical examination and record review; enrolment ages 40-59 years. Age and BMI are mean (SD) of the included men (Appendix Table 1A). 42.5% were present smokers."
+  },
+  "protocols": [
+    {
+      "name": "overnight_fast",
+      "description": "Fasting blood tests at inclusion, after at least 12 h of fasting and 8 h without smoking, before the IVGTT",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_triglycerides",
+      "description": "Fasting triglycerides at inclusion in the 945 included men",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fast"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 945
+      },
+      "location": {
+        "where": "Appendix Table 1A, row 'Triglycerides (mmol/L)', column 'Included n = 945'",
+        "quote": "Triglycerides (mmol/L) | 1.3 (0.6)"
+      }
+    },
+    {
+      "id": "fasting_triglycerides_spread",
+      "description": "Between-person SD of fasting triglycerides in the 945 included men (printed to one decimal)",
+      "marker": "triglycerides",
+      "statistic": "spread",
+      "protocols": [
+        "overnight_fast"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 945
+      },
+      "location": {
+        "where": "Appendix Table 1A, row 'Triglycerides (mmol/L)', column 'Included n = 945', the SD in parentheses",
+        "quote": "Triglycerides (mmol/L) | 1.3 (0.6)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting blood glucose mean (SD), printed only for the two groups split at the median 10-min IVGTT glucose, with no pooled value (Table 1)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "10-min IVGTT glucose means and ranges of the groups below and above the median 10-min glucose (Table 1 footnote, Results)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Glucose 0-60 min after 25 g IV glucose, as group medians with the curves of the men at the first and third quartiles of area under the curve, in groups split at the median 10-min glucose (Figure 1)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Whole-cohort median 10-min glucose and median (interquartile range) glucose disappearance rate KG (Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Total cholesterol at inclusion (Appendix Table 1A)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Triglycerides of the 1016 men sampled every 15 min and not included in the analyses (Appendix Table 1A); not entered because the findings are about the included cohort",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

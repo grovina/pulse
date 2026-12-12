@@ -1,0 +1,399 @@
+{
+  "paper": "nagamine-2017",
+  "citation": {
+    "authors": "Nagamine M, Noguchi H, Takahashi N, et al.",
+    "title": "Effect of cortisol diurnal rhythm on emotional memory in healthy young adults",
+    "journal": "Scientific Reports",
+    "year": 2017,
+    "doi": "10.1038/s41598-017-10002-z",
+    "pmid": "28860606",
+    "pmcid": "PMC5579256"
+  },
+  "population": {
+    "n": 67,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 20.6,
+      "sd": 1.4,
+      "min": 18.0,
+      "max": 24.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Sixty-seven healthy undergraduate students (44 men, 23 women), medication free, with no active medical illness or current Axis I disorder. Two men were social smokers.",
+    "traits": [
+      {
+        "name": "ancestry_japanese",
+        "what": "Japanese participants",
+        "location": {
+          "where": "Discussion, on the participants' lower ratings of the stimuli",
+          "quote": "Japanese may rate the same stimuli less emotionally than people in western countries"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "morning_group_day",
+      "description": "Experimental day of the morning group (slide-show session 08:50-10:00, not entered as an input; the authors report no cortisol rise). Saliva at 08:00, 11:00, 15:00 and 20:00. Minute 0 is 22:00 the evening before. Sleep is derived from the printed means: wake 6:50 (minute 530) minus sleep duration 6:09 (369 min) gives onset at minute 161. Free-living meals are not reported and none are entered.",
+      "duration_min": 1321,
+      "start_hour": 22.0,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 161,
+            "to_min": 530,
+            "level": 0
+          }
+        ]
+      },
+      "population": {
+        "age_years": {
+          "mean": 20.64,
+          "sd": 1.52,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "sleep_wake"
+      ]
+    },
+    {
+      "name": "afternoon_group_day",
+      "description": "Experimental day of the afternoon group (slide-show session 15:50-17:00, not entered as an input; the authors report no cortisol rise). Saliva at 08:00, 11:00, 15:00 and 20:00. Minute 0 is 22:00 the evening before. Sleep is derived from the printed means: wake 7:10 (minute 550) minus sleep duration 6:43 (403 min) gives onset at minute 147. Free-living meals are not reported and none are entered.",
+      "duration_min": 1321,
+      "start_hour": 22.0,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 147,
+            "to_min": 550,
+            "level": 0
+          }
+        ]
+      },
+      "population": {
+        "age_years": {
+          "mean": 20.56,
+          "sd": 1.37,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "sleep_wake"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "morning_group_salivary_cortisol_curve",
+      "description": "Salivary cortisol at 08:00, 11:00, 15:00 and 20:00, morning group",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "morning_group_day"
+      ],
+      "unit": "nmol/l",
+      "points": [
+        {
+          "t_min": 600,
+          "value": 15.16,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 10.9,
+            "n": 33
+          }
+        },
+        {
+          "t_min": 780,
+          "value": 5.79,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.07,
+            "n": 33
+          }
+        },
+        {
+          "t_min": 1020,
+          "value": 6.25,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.02,
+            "n": 33
+          }
+        },
+        {
+          "t_min": 1320,
+          "value": 4.35,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 3.6,
+            "n": 33
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Salivary cortisol rows, Morning (n = 33) Mean and SD columns",
+        "quote": "8:00 | 15.16 | 10.90 ; 11:00 | 5.79 | 4.07 ; 15:00 | 6.25 | 4.02 ; 20:00 | 4.35 | 3.60"
+      }
+    },
+    {
+      "id": "afternoon_group_salivary_cortisol_curve",
+      "description": "Salivary cortisol at 08:00, 11:00, 15:00 and 20:00, afternoon group",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "afternoon_group_day"
+      ],
+      "unit": "nmol/l",
+      "points": [
+        {
+          "t_min": 600,
+          "value": 15.89,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.88,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 780,
+          "value": 6.51,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.22,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 1020,
+          "value": 5.67,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.9,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 1320,
+          "value": 2.74,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.53,
+            "n": 34
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Salivary cortisol rows, Afternoon (n = 34) Mean and SD columns",
+        "quote": "8:00 | 15.89 | 8.88 ; 11:00 | 6.51 | 4.22 ; 15:00 | 5.67 | 2.90 ; 20:00 | 2.74 | 1.53"
+      }
+    },
+    {
+      "id": "morning_group_cortisol_spread_0800",
+      "description": "Between-person SD of salivary cortisol at 08:00, morning group",
+      "marker": "salivary_cortisol",
+      "statistic": "spread",
+      "protocols": [
+        "morning_group_day"
+      ],
+      "window": {
+        "start_min": 600,
+        "end_min": 601
+      },
+      "value": 10.9,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row 8:00, Morning SD column",
+        "quote": "8:00 | 15.16 | 10.90"
+      }
+    },
+    {
+      "id": "morning_group_cortisol_spread_1100",
+      "description": "Between-person SD of salivary cortisol at 11:00, morning group",
+      "marker": "salivary_cortisol",
+      "statistic": "spread",
+      "protocols": [
+        "morning_group_day"
+      ],
+      "window": {
+        "start_min": 780,
+        "end_min": 781
+      },
+      "value": 4.07,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row 11:00, Morning SD column",
+        "quote": "11:00 | 5.79 | 4.07"
+      }
+    },
+    {
+      "id": "morning_group_cortisol_spread_1500",
+      "description": "Between-person SD of salivary cortisol at 15:00, morning group",
+      "marker": "salivary_cortisol",
+      "statistic": "spread",
+      "protocols": [
+        "morning_group_day"
+      ],
+      "window": {
+        "start_min": 1020,
+        "end_min": 1021
+      },
+      "value": 4.02,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row 15:00, Morning SD column",
+        "quote": "15:00 | 6.25 | 4.02"
+      }
+    },
+    {
+      "id": "afternoon_group_cortisol_spread_0800",
+      "description": "Between-person SD of salivary cortisol at 08:00, afternoon group",
+      "marker": "salivary_cortisol",
+      "statistic": "spread",
+      "protocols": [
+        "afternoon_group_day"
+      ],
+      "window": {
+        "start_min": 600,
+        "end_min": 601
+      },
+      "value": 8.88,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 34
+      },
+      "location": {
+        "where": "Table 1, row 8:00, Afternoon SD column",
+        "quote": "8:00 | 15.16 | 10.90 | 15.89 | 8.88"
+      }
+    },
+    {
+      "id": "afternoon_group_cortisol_spread_1100",
+      "description": "Between-person SD of salivary cortisol at 11:00, afternoon group",
+      "marker": "salivary_cortisol",
+      "statistic": "spread",
+      "protocols": [
+        "afternoon_group_day"
+      ],
+      "window": {
+        "start_min": 780,
+        "end_min": 781
+      },
+      "value": 4.22,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 34
+      },
+      "location": {
+        "where": "Table 1, row 11:00, Afternoon SD column",
+        "quote": "11:00 | 5.79 | 4.07 | 6.51 | 4.22"
+      }
+    },
+    {
+      "id": "afternoon_group_cortisol_spread_1500",
+      "description": "Between-person SD of salivary cortisol at 15:00, afternoon group",
+      "marker": "salivary_cortisol",
+      "statistic": "spread",
+      "protocols": [
+        "afternoon_group_day"
+      ],
+      "window": {
+        "start_min": 1020,
+        "end_min": 1021
+      },
+      "value": 2.9,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 34
+      },
+      "location": {
+        "where": "Table 1, row 15:00, Afternoon SD column",
+        "quote": "15:00 | 6.25 | 4.02 | 5.67 | 2.90"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Between-person SD of salivary cortisol at 20:00, both groups (Table 1), as spread findings: the gate reports that the model's prediction does not move with its parameters; the printed SDs remain as the uncertainty of the 20:00 curve points",
+      "missing": {
+        "kind": "operator",
+        "name": "spread_not_movable"
+      }
+    },
+    {
+      "what": "Diurnal cortisol slope (regression on log cortisol) by group, and its correlations with sleep duration and wake-up time (Table 1, Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Cortisol AUC with respect to ground by group (Table 1); the area's units are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Heart rate before and during the neutral first phase of the slide show, by sex and group (Table 2); the number of people with ECG data in each cell is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Heart rate during the emotionally arousing second phase and the following third phase (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "emotional_stimulus"
+      }
+    },
+    {
+      "what": "LF/HF ratio and HF-HRV (%) at rest and by story phase, by sex and group (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hf_hrv"
+      }
+    },
+    {
+      "what": "Skin conductance responses by story phase (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "skin_conductance"
+      }
+    },
+    {
+      "what": "Correlations of heart rate and HRV with cortisol AUC and slope (Table 4), computed on log-transformed values or on quantities that are not window means",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_of_derived_quantities"
+      }
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "paper": "camfield-2013",
+  "citation": {
+    "authors": "Camfield DA, Wetherell MA, Scholey AB, et al.",
+    "title": "The Effects of Multivitamin Supplementation on Diurnal Cortisol Secretion and Perceived Stress",
+    "journal": "Nutrients",
+    "year": 2013,
+    "doi": "10.3390/nu5114429",
+    "pmid": "24284609",
+    "pmcid": "PMC3847740"
+  },
+  "population": {
+    "n": 138,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 30.79,
+      "sd": 6.99,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "138 healthy adults (78 female, 60 male), in at least part-time work or study, screened to exclude heart disease, diabetes, psychiatric or neurological conditions and depressive symptoms (BDI-II cut-off 20). Enrolment age range was 20 to 50 years. Age is for the whole sample; it is not printed by sex or treatment group. No prescription medication was permitted except the contraceptive pill (number of users not reported)."
+  },
+  "protocols": [
+    {
+      "name": "waking_men",
+      "description": "Men at baseline, before any treatment, at home the day before the study visit: a night's sleep, then saliva at waking, 15 min and 30 min after waking. The night (23:00 to 07:00) is assumed; the paper gives no clock times.",
+      "duration_min": 511,
+      "start_hour": 23.0,
+      "prefast_hours": 4,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 480,
+            "level": 0
+          }
+        ]
+      },
+      "population": {
+        "sex": "male"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "sleep_wake",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "waking_women",
+      "description": "Women at baseline, before any treatment, at home the day before the study visit: a night's sleep, then saliva at waking, 15 min and 30 min after waking. The night (23:00 to 07:00) is assumed; the paper gives no clock times.",
+      "duration_min": 511,
+      "start_hour": 23.0,
+      "prefast_hours": 4,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 480,
+            "level": 0
+          }
+        ]
+      },
+      "population": {
+        "sex": "female"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "sleep_wake",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "car_curve_men_placebo_group_baseline",
+      "description": "Salivary cortisol at waking, +15 and +30 min at the baseline visit, men later randomised to placebo",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "waking_men"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 480,
+          "value": 6.396,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.836,
+            "n": 29
+          }
+        },
+        {
+          "t_min": 495,
+          "value": 7.353,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.846,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 510,
+          "value": 10.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.604,
+            "n": 28
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Placebo, baseline rows Wake, 15 min, 30 min; Males columns",
+        "quote": "Wake | 67 | 6.908 ± 0.55 | 29 | 6.396 ± 0.836 | 38 | 7.299 ± 0.74 ; 15 min | 66 | 7.653 ± 0.56 | 28 | 7.353 ± 0.846 | 38 | 7.873 ± 0.76 ; 30 min | 65 | 9.388 ±0.816 | 28 | 10.20 ± 1.604 | 37 | 8.772 ± 0.77"
+      }
+    },
+    {
+      "id": "car_curve_women_placebo_group_baseline",
+      "description": "Salivary cortisol at waking, +15 and +30 min at the baseline visit, women later randomised to placebo",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "waking_women"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 480,
+          "value": 7.299,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.74,
+            "n": 38
+          }
+        },
+        {
+          "t_min": 495,
+          "value": 7.873,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.76,
+            "n": 38
+          }
+        },
+        {
+          "t_min": 510,
+          "value": 8.772,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.77,
+            "n": 37
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Placebo, baseline rows Wake, 15 min, 30 min; Females columns",
+        "quote": "Wake | 67 | 6.908 ± 0.55 | 29 | 6.396 ± 0.836 | 38 | 7.299 ± 0.74 ; 15 min | 66 | 7.653 ± 0.56 | 28 | 7.353 ± 0.846 | 38 | 7.873 ± 0.76 ; 30 min | 65 | 9.388 ±0.816 | 28 | 10.20 ± 1.604 | 37 | 8.772 ± 0.77"
+      }
+    },
+    {
+      "id": "car_curve_men_multivitamin_group_baseline",
+      "description": "Salivary cortisol at waking, +15 and +30 min at the baseline visit (before supplementation), men later randomised to multivitamin",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "waking_men"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 480,
+          "value": 6.788,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.789,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 495,
+          "value": 7.117,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.735,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 510,
+          "value": 8.694,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.024,
+            "n": 26
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Multivitamin, baseline rows Wake, 15 min, 30 min; Males columns",
+        "quote": "Wake | 61 | 7.696 ± 0.66 | 27 | 6.788 ± 0.789 | 34 | 8.418 ± 0.99 ; 15 min | 62 | 8.093 ± 0.60 | 28 | 7.117 ±0.735 | 34 | 8.897 ± 0.89 ; 30 min | 60 | 10.18 ± 0.80 | 26 | 8.694 ± 1.024 | 34 | 11.32 ± 1.16"
+      }
+    },
+    {
+      "id": "car_curve_women_multivitamin_group_baseline",
+      "description": "Salivary cortisol at waking, +15 and +30 min at the baseline visit (before supplementation), women later randomised to multivitamin",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "waking_women"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 480,
+          "value": 8.418,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.99,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 495,
+          "value": 8.897,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.89,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 510,
+          "value": 11.32,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.16,
+            "n": 34
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Multivitamin, baseline rows Wake, 15 min, 30 min; Females columns",
+        "quote": "Wake | 61 | 7.696 ± 0.66 | 27 | 6.788 ± 0.789 | 34 | 8.418 ± 0.99 ; 15 min | 62 | 8.093 ± 0.60 | 28 | 7.117 ±0.735 | 34 | 8.897 ± 0.89 ; 30 min | 60 | 10.18 ± 0.80 | 26 | 8.694 ± 1.024 | 34 | 11.32 ± 1.16"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Bedtime salivary cortisol at all visits, by group and sex (Table 1, Figure 2): the day's meals and the bedtime clock time are not reported",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Placebo group waking, 15 min and 30 min salivary cortisol at 8 and 16 weeks (Table 1): repeat visits of the people entered at baseline",
+      "missing": {
+        "kind": "population",
+        "name": "repeat_visit_same_people"
+      }
+    },
+    {
+      "what": "Multivitamin group salivary cortisol at 8 and 16 weeks (Table 1, Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "multivitamin_supplementation"
+      }
+    },
+    {
+      "what": "Cortisol awakening response, each person's maximum of the 15 and 30 min samples minus waking, by group, sex and visit (Figure 3a)",
+      "missing": {
+        "kind": "operator",
+        "name": "peak_minus_baseline_per_person"
+      }
+    },
+    {
+      "what": "Perceived Stress Scale scores by group, sex and visit (Table 2, Figure 3b), and their correlations with cortisol (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "perceived_stress"
+      }
+    },
+    {
+      "what": "Serum homocysteine, B6, B12 and red cell folate, and their correlations with cortisol (Tables 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "homocysteine"
+      }
+    }
+  ]
+}

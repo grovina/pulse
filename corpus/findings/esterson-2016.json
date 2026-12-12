@@ -1,0 +1,408 @@
+{
+  "paper": "esterson-2016",
+  "citation": {
+    "authors": "Esterson YB, Carey M, Boucai L et al.",
+    "title": "Central Regulation of Glucose Production May Be Impaired in Type 2 Diabetes",
+    "journal": "Diabetes",
+    "year": 2016,
+    "doi": "10.2337/db15-1465",
+    "pmid": "27207526",
+    "pmcid": "PMC5001178"
+  },
+  "population": {
+    "n": 15,
+    "sex": "male",
+    "age_years": {
+      "mean": 47.14,
+      "sd": 6.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.28,
+      "sd": 2.59,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eight men with type 2 diabetes and seven age- and BMI-matched men without diabetes (normal glucose tolerance confirmed by a 2-h OGTT). Top-level age and BMI are those of the control group (Table 1, mean and SE; SD computed as SE x sqrt(7)). The diabetic arm carries its own values (SD computed as SE x sqrt(8)). Only the placebo studies are entered; the diazoxide arms are left out."
+  },
+  "protocols": [
+    {
+      "name": "placebo_clamp_control",
+      "description": "Controls without diabetes, oral placebo at paper t=-180. Arm minute 0 is paper t=-120, the start of the basal insulin/somatostatin/glucagon/GH pancreatic clamp. Euglycemia at ~90 mg/dL from paper t=0 (arm minute 120). Insulin clamp level is the measured plasma insulin at t=180-240 min (Table 3, placebo, 17.4 uU/mL). Data window is paper t=180-240, which is arm minutes 300-360. Somatostatin, glucagon and GH infusions and the tracer cannot be expressed and are not entered.",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 361,
+            "level": 17.4
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 361,
+            "level": 90.0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "placebo_clamp_diabetes",
+      "description": "Men with type 2 diabetes, oral placebo at paper t=-180, after an overnight IV insulin infusion to lower glucose. Same clamp timing as the control arm: arm minute 0 is paper t=-120, euglycemia at ~90 mg/dL from paper t=0 (arm minute 120), and the data window is paper t=180-240 (arm minutes 300-360). Insulin clamp level is the measured plasma insulin at t=180-240 min (Table 2, placebo, 41.1 uU/mL). The overnight insulin run-in is not entered.",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 361,
+            "level": 41.1
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 361,
+            "level": 90.0
+          }
+        ]
+      },
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 49.75,
+          "sd": 3.93,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.04,
+          "sd": 1.53,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes diagnosed within the past 10 years, moderately to poorly controlled",
+            "location": {
+              "where": "Research Design and Methods, Human Studies",
+              "quote": "Eight subjects with moderately to poorly controlled type 2 diabetes were studied (Table 1)."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_placebo_egp",
+      "description": "Endogenous glucose production (tracer-derived Ra minus glucose infusion) in controls without diabetes during the placebo pancreatic clamp, final hour (paper t=180-240)",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp_control"
+      ],
+      "window": {
+        "start_min": 300,
+        "end_min": 360
+      },
+      "value": 1.61,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.14,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, Glucose Fluxes",
+        "quote": "1.14 ± 0.07 mg kg−1 min−1 with diazoxide vs. 1.61 ± 0.14 mg kg−1 min−1 with placebo"
+      }
+    },
+    {
+      "id": "diabetes_placebo_egp",
+      "description": "Endogenous glucose production in subjects with type 2 diabetes during the placebo pancreatic clamp, final hour (paper t=180-240)",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp_diabetes"
+      ],
+      "window": {
+        "start_min": 300,
+        "end_min": 360
+      },
+      "value": 1.59,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Glucose Fluxes",
+        "quote": "1.55 ± 0.08 mg kg−1 min−1 with diazoxide vs. 1.59 ± 0.08 mg kg−1 min−1 with placebo"
+      }
+    },
+    {
+      "id": "control_placebo_rd",
+      "description": "Glucose disappearance (Rd) in controls without diabetes during the placebo clamp, final hour",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp_control"
+      ],
+      "window": {
+        "start_min": 300,
+        "end_min": 360
+      },
+      "value": 2.29,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.29,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, Glucose Fluxes",
+        "quote": "2.24 ± 0.38 mg kg−1 min−1 with diazoxide vs. 2.29 ± 0.29 mg kg−1 min−1 with placebo"
+      }
+    },
+    {
+      "id": "diabetes_placebo_rd",
+      "description": "Glucose disappearance (Rd) in subjects with type 2 diabetes during the placebo clamp, final hour",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp_diabetes"
+      ],
+      "window": {
+        "start_min": 300,
+        "end_min": 360
+      },
+      "value": 1.96,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.17,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Glucose Fluxes",
+        "quote": "1.91 ± 0.14 mg kg−1 min−1 with diazoxide vs. 1.96 ± 0.17 mg kg−1 min−1 with placebo"
+      }
+    },
+    {
+      "id": "control_placebo_gir",
+      "description": "Glucose infusion rate needed to hold euglycemia in controls without diabetes, placebo clamp, final hour",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp_control"
+      ],
+      "window": {
+        "start_min": 300,
+        "end_min": 360
+      },
+      "value": 0.65,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, Glucose Fluxes",
+        "quote": "1.02 ± 0.36 mg kg−1 min−1 with diazoxide vs. 0.65 ± 0.20 mg kg−1 min−1 with placebo"
+      }
+    },
+    {
+      "id": "diabetes_placebo_gir",
+      "description": "Glucose infusion rate needed to hold euglycemia in subjects with type 2 diabetes, placebo clamp, final hour",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp_diabetes"
+      ],
+      "window": {
+        "start_min": 300,
+        "end_min": 360
+      },
+      "value": 0.41,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Glucose Fluxes",
+        "quote": "0.43 ± 0.17 mg kg−1 min−1 with diazoxide vs. 0.41 ± 0.08 mg kg−1 min−1 with placebo"
+      }
+    },
+    {
+      "id": "control_placebo_ffa",
+      "description": "Plasma free fatty acids in controls without diabetes, placebo clamp, paper t=180-240",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp_control"
+      ],
+      "window": {
+        "start_min": 300,
+        "end_min": 360
+      },
+      "value": 163.2,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 41.4,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 3, placebo column",
+        "quote": "Free fatty acid, μmol/L | 134.2 (29.7) | 163.2 (41.4) | 0.26"
+      }
+    },
+    {
+      "id": "diabetes_placebo_ffa",
+      "description": "Plasma free fatty acids in subjects with type 2 diabetes, placebo clamp, paper t=180-240",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp_diabetes"
+      ],
+      "window": {
+        "start_min": 300,
+        "end_min": 360
+      },
+      "value": 329.7,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 70.1,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, placebo column",
+        "quote": "Free fatty acid, μmol/L | 385.8 (64.7) | 329.7 (70.1) | 0.58"
+      }
+    },
+    {
+      "id": "control_placebo_cortisol",
+      "description": "Plasma cortisol in controls without diabetes, placebo clamp, paper t=180-240",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp_control"
+      ],
+      "window": {
+        "start_min": 300,
+        "end_min": 360
+      },
+      "value": 10.1,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.5,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 3, placebo column",
+        "quote": "Cortisol, μg/dL | 9.3 (0.7) | 10.1 (1.5) | 0.60"
+      }
+    },
+    {
+      "id": "diabetes_placebo_cortisol",
+      "description": "Plasma cortisol in subjects with type 2 diabetes, placebo clamp, paper t=180-240",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_clamp_diabetes"
+      ],
+      "window": {
+        "start_min": 300,
+        "end_min": 360
+      },
+      "value": 7.2,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, placebo column",
+        "quote": "Cortisol, μg/dL | 11.1 (1.9) | 7.2 (1.1) | 0.12"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All diazoxide arms in humans: EGP, Rd, GIR, hormones and substrates (Results, Tables 2 and 3, Figs 2-4), including the percent suppression of EGP",
+      "missing": {
+        "kind": "input",
+        "name": "diazoxide"
+      }
+    },
+    {
+      "what": "Somatostatin, glucagon and growth hormone replacement and the 6,6-D2 glucose tracer infusion of the pancreatic clamp, which the placebo protocols approximate with an insulin clamp and a glucose clamp only",
+      "missing": {
+        "kind": "input",
+        "name": "somatostatin_glucagon_gh_replacement"
+      }
+    },
+    {
+      "what": "Plasma glucagon in the placebo arms (Tables 2 and 3), which is set by the exogenous glucagon replacement infusion under somatostatin rather than by endogenous secretion",
+      "missing": {
+        "kind": "input",
+        "name": "somatostatin_glucagon_gh_replacement"
+      }
+    },
+    {
+      "what": "Time course of EGP during the clamp (Figure 3) and plasma glucose and insulin infusion rate curves (Figure 1B, C)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Lactate, glycerol and C-peptide in the placebo arms (Tables 2 and 3); insulin in the placebo arms is the clamp input and is not entered as a finding",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Zucker Diabetic Fatty rat clamp studies (EGP, PEPCK and G6Pase expression, CSF diazoxide)",
+      "missing": {
+        "kind": "population",
+        "name": "non_human_species"
+      }
+    }
+  ]
+}

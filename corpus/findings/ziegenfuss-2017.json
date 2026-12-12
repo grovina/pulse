@@ -1,0 +1,118 @@
+{
+  "paper": "ziegenfuss-2017",
+  "citation": {
+    "authors": "Ziegenfuss TN, Lopez HL, Kedia A, et al.",
+    "title": "Effects of an amylopectin and chromium complex on the anabolic response to a suboptimal dose of whey protein",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "year": 2017,
+    "doi": "10.1186/s12970-017-0163-1",
+    "pmid": "28194093",
+    "pmcid": "PMC5299635"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.6,
+      "sd": 3.7,
+      "min": 22.0,
+      "max": 34.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Ten healthy adults (6 men, 4 women), screened as normotensive and euglycemic with normal fasting insulin and HOMA-IR. Age is mean (SD); 22-34 years is the age span the Methods give for the ten participants. Height 175.5 +/- 10.9 cm and body mass 78.56 +/- 17.4 kg are printed, BMI is not."
+  },
+  "protocols": [
+    {
+      "name": "wp_predose_fasted",
+      "description": "Whey-only visit before the supplement: fasted morning rest during the tracer infusion, up to the 240 min sample. The trace d5-phenylalanine infusion and the muscle biopsies are not entered. The supplement and leg extensions come after 240 min and are not simulated.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_predose_wp",
+      "description": "Fasting plasma glucose 120 and 240 min after the start of the tracer infusion, before the supplement (whey-only visit). Table 2 prints a 120 min column, although the Methods list glucose sampling only from 240 min.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "wp_predose_fasted"
+      ],
+      "unit": "mM",
+      "points": [
+        {
+          "t_min": 120,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.21,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 5.07,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.45,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Glucose (mM), row WP, columns 120 min and 240 min",
+        "quote": "WP | 5.00 ± 0.21 | 5.07 ± 0.45"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "pre-supplement fasting glucose at 120 and 240 min on the whey plus amylopectin-chromium visit (Table 2): the same ten people in the same state, so only the whey-only visit is entered",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_repeat_visit"
+      }
+    },
+    {
+      "what": "plasma glucose 270 to 480 min after 6 g whey protein, taken after a leg-extension bout with no oxygen uptake or work rate (Table 2, WP)",
+      "missing": {
+        "kind": "input",
+        "name": "resistance_exercise"
+      }
+    },
+    {
+      "what": "plasma glucose 270 to 480 min after whey plus the amylopectin-chromium complex and leg extensions (Table 2, WPACr)",
+      "missing": {
+        "kind": "input",
+        "name": "chromium_supplementation"
+      }
+    },
+    {
+      "what": "plasma insulin at all sampling times in both visits (Table 2), printed in mIU/mL, which would be a thousandfold above physiological levels",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "plasma leucine, isoleucine, valine and total branched-chain amino acids at all sampling times in both visits (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "branched_chain_amino_acids"
+      }
+    },
+    {
+      "what": "mixed muscle protein fractional synthesis rate before and 4 h after each supplement with exercise (Results, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_protein_synthesis"
+      }
+    }
+  ]
+}

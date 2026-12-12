@@ -1,0 +1,68 @@
+{
+  "paper": "berhane-2015",
+  "citation": {
+    "authors": "Berhane F, Fite A, Daboul N et al.",
+    "title": "Plasma Lactate Levels Increase during Hyperinsulinemic Euglycemic Clamp and Oral Glucose Tolerance Test",
+    "journal": "Journal of Diabetes Research",
+    "year": 2015,
+    "doi": "10.1155/2015/102054",
+    "pmid": "25961050",
+    "pmcid": "PMC4417566"
+  },
+  "reported": [
+    {
+      "what": "Plasma lactate every 30 min (-30 to 120 min) around a 120 min hyperinsulinemic euglycemic clamp, n=22, shown only as a plot (about 2.75 to 4.1 mM) with error bars not labelled as SD or SEM in the caption, Methods or Results",
+      "location": {
+        "where": "Results 3.2 and Figure 2",
+        "quote": "It increased significantly and progressively over the entire duration of the clamp time (P < 0.001, Figure 2)."
+      }
+    },
+    {
+      "what": "The clamp is described by its insulin infusion rate, with no measured plasma insulin level printed",
+      "location": {
+        "where": "Methods 2.2",
+        "quote": "was started at a rate of 80 mU m−2 minute−1 and continued for 120 minutes."
+      }
+    },
+    {
+      "what": "Clamp M-value (glucose infusion rate, mg/kg/min) and fasting OGTT glucose, printed as mean ± an unlabelled spread; the same Results section labels only the age spread as SEM",
+      "location": {
+        "where": "Results 3.1",
+        "quote": "The mean fasting blood glucose during OGTT was 86.6 ± 1.6 mg/dL and the entire mean M-value during HIEC was 8.2 ± 1.0."
+      }
+    },
+    {
+      "what": "Lactate during a 75 g OGTT, reported only for subgroups (IGT against NGT; M-value ≤4 against >4) with unlabelled spreads; no pooled curve",
+      "location": {
+        "where": "Results 3.2",
+        "quote": "Likewise lactate was significantly higher among those with IGTT than those with NGTT (5.7 ± 2.0 mM versus 3.7 ± 1.7 mM, P < 0.001)"
+      }
+    },
+    {
+      "what": "Plasma glycerol before and during the clamp, shown only as a plot with unlabelled error bars on an axis of about 10 to 30 mM",
+      "location": {
+        "where": "Results 3.2 and Figure 3",
+        "quote": "Then it dropped precipitously and remained suppressed during the whole clamp period (Figure 3)."
+      }
+    },
+    {
+      "what": "Screening lipid profile (total, LDL and HDL cholesterol, triglycerides) as mean ± an unlabelled spread",
+      "location": {
+        "where": "Results 3.3",
+        "quote": "The mean total cholesterol, LDL cholesterol, HDL cholesterol, and triglyceride levels were 183.7 ± 10.9, 102.7 ± 10.3, 49.6 ± 3.2, and 131.7 ± 19.6 mg/dL."
+      }
+    },
+    {
+      "what": "Correlation of screening triglycerides with the clamp M-value",
+      "location": {
+        "where": "Results 3.3 and Figure 6",
+        "quote": "there was a strong negative correlation between triglycerides and M-values (r = −0.50, P = 0.01)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The paper's lactate, glycerol, glucose, lipid and M-value means carry error bars or ± values not labelled as SD or SEM (only the age is), the clamp prints no plasma insulin level, and OGTT lactate is given only for subgroups split by glucose tolerance or M-value, so no finding can be entered without guessing."
+}
