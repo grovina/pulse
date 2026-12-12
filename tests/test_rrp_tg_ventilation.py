@@ -145,3 +145,50 @@ def test_respiratory_ventilation_observables_scale_with_exercise() -> None:
     assert to_native("triglycerides", 88.543, "mg/dL") == pytest.approx(1.0, rel=1e-4)
     assert to_native("minute_ventilation", 7500.0, "mL/min") == pytest.approx(7.5)
     assert to_native("tidal_volume", 500.0, "mL") == pytest.approx(0.5)
+
+
+def test_postprandial_triglycerides_positive_monotone_across_high_fat_meal_doses() -> None:
+    model = ModularPhysiologyNetwork().eval()
+    init = torch.tensor(NORM_CENTER, dtype=torch.float32)
+    emb = torch.zeros(EMBEDDING_DIM)
+    tg_i = MARKER_INDEX["triglycerides"]
+
+    iaucs = []
+    with torch.no_grad():
+        for carbs, fats, proteins in ((26.3, 34.0, 22.7), (53.25, 67.22, 45.5), (79.9, 100.8, 68.2)):
+            traj = integrate(
+                model, init, emb, n_steps=361, start_time_minutes=510.0,
+                meals=[MealEvent(time=0.0, carbs=carbs, fats=fats, proteins=proteins)],
+                activity=torch.zeros(361), sleep_wake=torch.ones(361),
+            )
+            tg = traj[:, tg_i]
+            iaucs.append(float((tg - tg[0]).mean()))
+
+    assert iaucs[0] > 0.25
+    assert iaucs[0] < iaucs[1] < iaucs[2]
+    assert iaucs[2] < 1.5
+
+
+def test_respiratory_lactate_acidosis_compensation_drives_heavy_exercise_ve() -> None:
+    model = ModularPhysiologyNetwork()
+    init = torch.tensor(NORM_CENTER, dtype=torch.float32)
+    emb = torch.zeros(EMBEDDING_DIM)
+    n = 45
+    traj = integrate(
+        model, init, emb, n_steps=n, start_time_minutes=480.0,
+        meals=[], activity=torch.full((n,), 0.95), sleep_wake=torch.ones(n),
+        observe=True,
+    )
+    lac = float(traj[-1, MARKER_INDEX["lactate"]].detach())
+    vco2 = float(traj[-1, SERIES_INDEX["vco2"]].detach())
+    rr = float(traj[-1, SERIES_INDEX["rr"]].detach())
+    ve = float(traj[-1, SERIES_INDEX["minute_ventilation"]].detach())
+    ve_isocapnic = 0.863 * vco2 / 40.0 + 0.15 * rr
+
+    assert lac > 4.0
+    assert ve > ve_isocapnic * 1.25
+
+    traj[-1, SERIES_INDEX["minute_ventilation"]].backward()
+    for pname in ("log_lac_vent_thresh", "log_ve_lac_gain"):
+        p = getattr(model.respiratory.respiratory_laws, pname)
+        assert p.grad is not None and float(p.grad.abs()) > 0.0

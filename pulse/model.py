@@ -42,6 +42,9 @@ from .modules import (
 from .modules.base import PhysiologyModule, compute_time_features
 from .modules.food import MealReader, meal_feature_table
 from .modules.gut import MealEvent
+from .knowledge.cohort_types import factor_index
+
+_SEX_COL = factor_index("sex")
 
 
 # Iter 97: markers the integrator steps MULTIPLICATIVELY, `x·exp(rate·dt/x)`, so they
@@ -199,6 +202,7 @@ def _ventilatory_drive(
     name: str,
     rr_rise: Optional[torch.Tensor],
     vco2: Optional[torch.Tensor] = None,
+    lactate: Optional[torch.Tensor] = None,
 ) -> Optional[dict[str, torch.Tensor]]:
     """The ventilatory quantities the gas ledger published this minute, for the lung only.
 
@@ -215,6 +219,8 @@ def _ventilatory_drive(
     out = {"rr_rise": rr_rise}
     if vco2 is not None:
         out["vco2"] = vco2
+    if lactate is not None:
+        out["lactate"] = lactate
     return out
 
 
@@ -594,7 +600,7 @@ class ModularPhysiologyNetwork(nn.Module):
         batch = embedding.shape[0]
         glp1_fasted, gip_fasted = self.appetite.fasted_incretin_levels(
             self.embedding_projections["appetite"](embedding))
-        return {
+        out = {
             "glp1_fasted": glp1_fasted,
             "gip_fasted": gip_fasted,
             "ib": self.metabolic.insulin_setpoint_raw(met).clamp(min=1e-3),
@@ -602,6 +608,9 @@ class ModularPhysiologyNetwork(nn.Module):
             **{k: v.expand(batch) for k, v in self.metabolic.body_numbers().items()},
             "fitness_z": embedding[:, self.embedding_dim - 1],
         }
+        if self.embedding_dim > _SEX_COL:
+            out["sex_code"] = embedding[:, _SEX_COL]
+        return out
 
     @staticmethod
     def _exogenous_input(x: Optional[torch.Tensor], state: torch.Tensor, batch: int) -> torch.Tensor:
@@ -804,18 +813,21 @@ class ModularPhysiologyNetwork(nn.Module):
         decays: list[Optional[torch.Tensor]] = []
         rr_rise: Optional[torch.Tensor] = None
         vco2: Optional[torch.Tensor] = None
+        lactate: Optional[torch.Tensor] = None
         for name in _MODULE_ORDER:
             mod = self._modules_by_name[name]
             own = norm_state[:, MODULE_MARKER_INDICES[name]]
             coupling = self.coupling_for(name, norm_state, gut_out_batch, duo)
             ext = torch.stack([external[n] for n in mod.external_inputs], dim=-1)
-            extra = _ventilatory_drive(name, rr_rise, vco2)
+            extra = _ventilatory_drive(name, rr_rise, vco2, lactate)
             rate, pubs = mod.forward_published(
                 own, coupling, ext, emb[name], time_feats, body, extra_drives=extra)
             if "rr_rise" in pubs:
                 rr_rise = pubs["rr_rise"]
             if "vco2" in pubs:
                 vco2 = pubs["vco2"]
+            if "lactate" in pubs:
+                lactate = pubs["lactate"]
             parts.append(rate)
             if return_decay and _reports_decay(mod):
                 # The same composition as ``PhysiologyModule.forward``, so the decay is a
@@ -1019,13 +1031,14 @@ class _RolloutPlan:
         published: dict[str, torch.Tensor] = {}
         rr_rise: Optional[torch.Tensor] = None
         vco2: Optional[torch.Tensor] = None
+        lactate: Optional[torch.Tensor] = None
         for m in self.modules:
             drv = dict(m.fixed)
             for k in m.per_step:
                 drv[k] = next(drives_t)
             own = norm.index_select(-1, m.state_idx)
             coupling = xin.index_select(-1, m.coupling_idx)
-            extra = _ventilatory_drive(m.name, rr_rise, vco2)
+            extra = _ventilatory_drive(m.name, rr_rise, vco2, lactate)
             if extra:
                 drv.update(extra)
             rate, pubs = m.module.step_published(own, coupling, m.const, drv, {}, observe)
@@ -1033,6 +1046,8 @@ class _RolloutPlan:
                 rr_rise = pubs["rr_rise"]
             if "vco2" in pubs:
                 vco2 = pubs["vco2"]
+            if "lactate" in pubs:
+                lactate = pubs["lactate"]
             published.update(pubs)
             parts.append(rate)
             if with_decay and m.reports_decay:

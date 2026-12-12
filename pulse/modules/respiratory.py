@@ -51,6 +51,15 @@ RESPIRATORY_LAWS: dict[str, Published] = {
     "dead_space_l": Published(
         0.15, "West Respiratory Physiology Ch. 2: anatomical dead space volume (L); "
         "identified by minute ventilation and tidal volume across rest and exercise"),
+    "lac_vent_thresh": Published(
+        2.0, "Wasserman 1973 (J Appl Physiol 35:236): blood lactate threshold (mmol/L) "
+        "above which lactic acidosis drives carotid-body respiratory compensation "
+        "(PaCO2 drop); identified by exercise minute ventilation across the lactate threshold"),
+    "ve_lac_gain": Published(
+        0.085, "Wasserman 1973 / Whipp & Ward 1998: fractional respiratory compensation "
+        "ventilatory drive per mmol/L of blood lactate above threshold (lowering effective "
+        "PaCO2 from 40 to ~25-32 mmHg during heavy exercise); identified by MLSS and "
+        "maximal exercise minute ventilation"),
 }
 
 
@@ -154,8 +163,14 @@ class RespiratoryModule(PhysiologyModule):
             return rate, {}
         raw_s = self.rsp_center + self.rsp_scale * state
         rr = raw_s[..., _RR].clamp(min=1.0)
-        # West Ch. 2: VA (L/min BTPS) = 0.863 * VCO2 (mL/min STPD) / PaCO2 (mmHg).
-        va = 0.863 * drv["vco2"] / const["paco2_mmhg"]
+        # West Ch. 2 & Wasserman 1973: VA (L/min BTPS) = 0.863 * VCO2 / PaCO2_eff, with
+        # carotid-body respiratory compensation lowering PaCO2 above the lactate threshold.
+        lac = drv.get("lactate")
+        if lac is not None:
+            acidosis_mult = 1.0 + const["ve_lac_gain"] * torch.relu(lac - const["lac_vent_thresh"])
+        else:
+            acidosis_mult = 1.0
+        va = (0.863 * drv["vco2"] / const["paco2_mmhg"]) * acidosis_mult
         ve = va + const["dead_space_l"] * rr
         vt = ve / rr
         return rate, {"minute_ventilation": ve, "tidal_volume": vt}

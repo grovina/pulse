@@ -147,10 +147,15 @@ SALIVARY_CORTISOL: dict[str, Published] = {
         30.0,
         "Coolens 1987: cortisol-CBG equilibrium dissociation constant (nmol/L); sets "
         "the nonlinear free-cortisol surge when total cortisol exceeds CBG saturation"),
+    "cbg_alb_ratio": Published(
+        1.74,
+        "Coolens, Van Baelen & Heyns 1987 (J Steroid Biochem 26:197, Table 1): non-specific "
+        "albumin-bound to unbound plasma cortisol ratio N = K_alb * [Alb]"),
     "saliva_cort_frac": Published(
-        0.65,
-        "Vining 1983 / Kirschbaum 1994: salivary-to-unbound-plasma cortisol ratio "
-        "(accounting for parotid 11beta-HSD2 conversion to cortisone)", fraction=True),
+        0.30,
+        "Perogamvros 2010 (JCEM 95:4951) / Miller 2016: salivary-to-unbound-plasma cortisol "
+        "ratio after parotid 11beta-HSD2 oxidation of ~70% of free cortisol to cortisone",
+        fraction=True),
 }
 
 
@@ -198,11 +203,12 @@ def _ne_target(sns: torch.Tensor, c: dict[str, torch.Tensor]) -> torch.Tensor:
 def _salivary_cortisol_nmol_l(
     cort_ug_dl: torch.Tensor, c: dict[str, torch.Tensor],
 ) -> torch.Tensor:
-    """Coolens (1987) CBG mass-action equilibrium for unbound free cortisol in saliva."""
+    """Coolens (1987) CBG + albumin mass-action equilibrium for unbound free cortisol in saliva."""
     total = cort_ug_dl.clamp(min=0.0) * _NMOL_L_PER_UG_DL_CORT
     kd = c["cbg_kd_nmol_l"]
-    b = c["cbg_capacity_nmol_l"] + kd - total
-    free = 0.5 * (-b + torch.sqrt((b * b + 4.0 * kd * total).clamp(min=1e-12)))
+    a = 1.0 + c["cbg_alb_ratio"]
+    b = a * kd + c["cbg_capacity_nmol_l"] - total
+    free = (-b + torch.sqrt((b * b + 4.0 * a * kd * total).clamp(min=1e-12))) / (2.0 * a)
     return c["saliva_cort_frac"] * free.clamp(min=0.0)
 
 

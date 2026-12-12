@@ -118,8 +118,9 @@ class TestLearnableDebtGains(unittest.TestCase):
             p.numel() for mod in model.modules() if isinstance(mod, PublishedNumbers)
             for p in mod.parameters()
         )
-        # 122: 111 prior + 5 TRIGLYCERIDES + 4 BETA_RRP + 2 RESPIRATORY_LAWS (PaCO2, dead space).
-        self.assertEqual(published, 122)
+        # 139: 111 prior + 6 TRIGLYCERIDES + 4 BETA_RRP + 4 RESPIRATORY_LAWS
+        # + 2 GLYCEROL + 3 NOREPINEPHRINE + 4 SALIVARY_CORTISOL + 5 HEMODYNAMICS.
+        self.assertEqual(published, 139)
         self.assertEqual(sum(p.numel() for p in model.parameters()), 853 + published)
 
     def test_gradient_reaches_every_gain_under_sleep_debt(self) -> None:

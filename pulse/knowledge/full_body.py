@@ -1786,8 +1786,11 @@ def simulate_full_body(
         absorbed_fat_g = d_fat * fat_bile_factor(INT)
         chylo_out = 0.011 * Chylo
         dChylo = absorbed_fat_g - chylo_out
-        tg_lpl = 0.080 * (1.0 + 0.25 * max(I / max(params.Ib, 1e-3) - 1.0, 0.0))
-        dTG = 0.080 * 1.1 + (1000.0 / 885.43) / (0.045 * params.body_mass_kg) * chylo_out - tg_lpl * TG
+        _ins_ex_tg = max(I / max(params.Ib, 1e-3) - 1.0, 0.0)
+        _tg_lpl_ins = 1.0 + 0.15 * _ins_ex_tg / (1.0 + _ins_ex_tg)
+        _tg_v_prod = 0.080 * 1.1 / (1.0 + 1.1 / 3.0)
+        _tg_clear = 0.080 * _tg_lpl_ins * TG / (1.0 + TG / 3.0)
+        dTG = _tg_v_prod + (1000.0 / 885.43) / (0.045 * params.body_mass_kg) * chylo_out - _tg_clear
 
         glucagon_stim = params.alpha_gn * max(params.Gb - G, 0) / max(params.Gb, 1)
         # Iter 91: suppression responds to insulin ABOVE BASAL, not absolute insulin. With

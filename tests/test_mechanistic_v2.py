@@ -12,7 +12,7 @@ from pulse.types import EMBEDDING_DIM, MARKER_INDEX, NORM_CENTER
 def test_zero_legacy_mlps_and_compact_parameter_budget() -> None:
     model = ModularPhysiologyNetwork()
     total = sum(p.numel() for p in model.parameters())
-    assert total == 986
+    assert total == 992
     # Every embedding projection is a parameter-free _CodeMask.
     for name, proj in model.embedding_projections.items():
         assert sum(p.numel() for p in proj.parameters()) == 0, name

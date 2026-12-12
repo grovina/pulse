@@ -99,8 +99,8 @@ def test_salivary_cortisol_coolens_binding_nonlinearity_and_units() -> None:
         morning = _salivary_cortisol_nmol_l(torch.tensor(12.0), c)
         stress = _salivary_cortisol_nmol_l(torch.tensor(24.0), c)
 
-    assert 2.0 <= float(evening) <= 6.0
-    assert 12.0 <= float(morning) <= 25.0
+    assert 1.0 <= float(evening) <= 3.0
+    assert 5.0 <= float(morning) <= 12.0
     # CBG saturation makes salivary cortisol surge super-linearly (>2.5x for 2x total cortisol).
     assert float(stress) > 2.5 * float(morning)
 
@@ -111,11 +111,46 @@ def test_salivary_cortisol_coolens_binding_nonlinearity_and_units() -> None:
     assert abs(to_native("stroke_volume", 0.075, "l") - 75.0) < 1e-6
 
 
+def test_stroke_volume_scales_with_sex_and_fitness() -> None:
+    from pulse.knowledge.cohort_types import factor_index
+
+    model = ModularPhysiologyNetwork().eval()
+    init = torch.tensor(NORM_CENTER, dtype=torch.float32)
+    sex_i = factor_index("sex")
+
+    def sv_for(sex: float, fit: float) -> float:
+        emb = torch.zeros(EMBEDDING_DIM)
+        emb[sex_i] = sex
+        emb[-1] = fit
+        with torch.no_grad():
+            traj = integrate(
+                model, init, emb, n_steps=15, start_time_minutes=480.0,
+                meals=[], activity=torch.zeros(15), sleep_wake=torch.ones(15),
+                observe=True,
+            )
+        return float(traj[-1, SERIES_INDEX["stroke_volume"]])
+
+    sv_male = sv_for(+1.0, 0.0)
+    sv_female = sv_for(-1.0, 0.0)
+    sv_fit_male = sv_for(+1.0, +1.5)
+    assert 1.25 < sv_male / sv_female < 1.45
+    assert sv_fit_male > sv_male * 1.15
+
+
 def test_new_published_tables_receive_gradients() -> None:
+    from pulse.knowledge.cohort_types import factor_index
+
     model = ModularPhysiologyNetwork()
+    init = torch.tensor(NORM_CENTER, dtype=torch.float32)
+    emb = torch.zeros(EMBEDDING_DIM)
+    emb[factor_index("sex")] = 1.0
+    emb[-1] = 0.5
     act = torch.zeros(45)
     act[10:35] = 0.6
-    traj = _run(model, 45, activity=act)
+    traj = integrate(
+        model, init, emb, n_steps=45, start_time_minutes=480.0,
+        meals=[], activity=act, sleep_wake=torch.ones(45), observe=True,
+    )
 
     loss = (
         traj[:, MARKER_INDEX["glycerol"]].mean()

@@ -935,13 +935,20 @@ TRIGLYCERIDES: dict[str, Published] = {
         "identified by postprandial triglyceride time-to-peak"),
     "k_tg": Published(
         0.080,
-        "Harris 1997 / Karpe 1999: effective lipoprotein lipase (LPL) clearance rate of "
-        "circulating chylomicron/VLDL triglycerides (1/min); identified by postprandial "
-        "triglyceride amplitude and clearance tail"),
+        "Harris 1997 / Karpe 1999: low-concentration endothelial lipoprotein lipase (LPL) "
+        "clearance rate of circulating chylomicron/VLDL triglycerides (1/min); identified by "
+        "postprandial triglyceride amplitude and clearance tail"),
+    "tg_km": Published(
+        3.0,
+        "Brunzell 1973 (JCI 52:1578) / Karpe & Hultin 1995: Michaelis-Menten half-saturation "
+        "plasma triglyceride concentration (mmol/L) for endothelial LPL clearance where "
+        "chylomicrons and VLDL compete; identified by dose-response postprandial lipemia"),
     "tg_ins_lpl": Published(
-        0.25,
-        "Sadur & Eckel 1982: insulin stimulation gain on adipose LPL triglyceride clearance "
-        "above fasting insulin; identified by mixed-meal vs pure-fat postprandial triglycerides"),
+        0.15,
+        "Sadur & Eckel 1982 / Farese 1991: saturating net whole-body insulin modulation of "
+        "LPL triglyceride clearance above fasting insulin (adipose LPL upregulation partially "
+        "offset by skeletal-muscle LPL downregulation); identified by mixed-meal vs pure-fat "
+        "postprandial triglycerides"),
     "plasma_vol_l_per_kg": Published(
         0.045,
         "Guyton & Hall: adult plasma volume per kg body mass (L/kg, ~3.15 L at 70 kg); "
@@ -1488,13 +1495,16 @@ class MetabolicModule(PhysiologyModule):
         amino_g = d["amino_g"]
         absorbed_g = d["lipid_g"] * bile
         ffa_from_lipid = c["lipid_to_ffa"] * absorbed_g * _LIPID_UNITS_PER_G
-        # Chylomicron lymphatic transit (g) -> plasma triglyceride (mmol/L) with LPL clearance.
+        # Chylomicron lymphatic transit (g) -> plasma triglyceride (mmol/L) with saturable LPL clearance.
         chylo_out_g = c["k_chylo"] * chylo
         chylo_rate = absorbed_g - chylo_out_g
         plasma_vol_l = (c["plasma_vol_l_per_kg"] * c["body_mass_kg"]).clamp(min=1.0)
         tg_in_chylo = (_MMOL_PER_G_TG / plasma_vol_l) * chylo_out_g
-        tg_lpl = c["k_tg"] * (1.0 + c["tg_ins_lpl"] * relu(ins / ib - 1.0))
-        tg_rate = c["k_tg"] * c["tg_b"] + tg_in_chylo - tg_lpl * tg
+        tg_v_prod = c["k_tg"] * c["tg_b"] / (1.0 + c["tg_b"] / c["tg_km"])
+        ins_ex_tg = relu(ins / ib - 1.0)
+        tg_lpl_ins = 1.0 + c["tg_ins_lpl"] * ins_ex_tg / (1.0 + ins_ex_tg)
+        tg_clear = c["k_tg"] * tg_lpl_ins * tg / (1.0 + tg / c["tg_km"])
+        tg_rate = tg_v_prod + tg_in_chylo - tg_clear
         kcal_in = d["kcal_carb_in"] + KCAL_FAT * absorbed_g + KCAL_PROT * amino_g
         kcal_out, vo2, vco2, rq = meal_gas_t(
             d["work_vo2"], d["work_vco2"], d["app_g"], absorbed_g, amino_g, c)
@@ -1547,6 +1557,7 @@ class MetabolicModule(PhysiologyModule):
             "hep_target": hep_target, "hep_rate": hep_rate,
             "ketogenesis": ketogenesis, "glyco_depletion": glyco_depletion,
             "bhb_rate": bhb_rate, "mito_rate": mito_rate,
+            "lactate": lac,
             "lactate_from_glyco": lactate_from_glyco, "lactate_rate": lac_rate,
             "glucagon_stim": glucagon_stim, "glucagon_supp": glucagon_supp,
             "glucagon_restoring": glucagon_restoring, "gn_rate": gn_rate,
@@ -1603,7 +1614,7 @@ class MetabolicModule(PhysiologyModule):
             f["pot_rate"], f["c_peptide_rate"], f["chylo_rate"], f["tg_rate"],
             f["rrp_rate"], f["glycerol_rate"],
         ], dim=-1)
-        published = {"rr_rise": f["rr_rise"], "vco2": f["vco2"]}
+        published = {"rr_rise": f["rr_rise"], "vco2": f["vco2"], "lactate": f["lactate"]}
         if observe:
             published.update({k: f[k] for k in self.observables})
         return rate, published

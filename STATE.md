@@ -13,8 +13,8 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 | Modules | 9 (metabolic 18 states, stress 6, appetite 5, cardiovascular 5, hepatobiliary 4, gastric 3, respiratory 2, circadian 2, thermoreg 1) |
 | States | 46 |
 | Observables | 23 |
-| Parameters | 986 at the default widths |
-| Published numbers | 133 in 40 tables, each learned from its published value |
+| Parameters | 992 at the default widths |
+| Published numbers | 139 in 40 tables, each learned from its published value |
 | Corrections | 2 |
 | Cohort specs | 2423 authored, 291 of them curves; 2825 training points and 636 held-out points |
 | Rules | 62 training, 0 held out |
@@ -29,6 +29,35 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 One network of nine modules over 46 states, stepped by explicit Euler at one
 minute for every state. A person is a 32-number embedding; the median person
 is the zero embedding.
+
+**Four mechanistic law fixes ahead of Iter 123 (2026-12-11):** fixed all four
+structural defects exposed by Batch 1 & 2 zero-shot scoring (`+6` learnable
+published constants → `992` parameters, `139` published numbers in `40` tables,
+zero regression on all `84` sealed papers: `n = 636`, `n_draws = 4`, `seed = 0`,
+`median |z| = 0.9502`, `52.0% <= 1σ`, `80.3% <= 2σ`):
+- **Postprandial `triglycerides` (`TRIGLYCERIDES`):** added Brunzell (1973)
+  Michaelis-Menten endothelial LPL saturation (`tg_km = 3.0 mmol/L`) and
+  saturating net whole-body insulin LPL modulation (`tg_ins_lpl = 0.15`,
+  Sadur & Eckel 1982 / Farese 1991), mirrored in `full_body.py`; `triglycerides`
+  (`n = 20`) drops from `median |z| = 1.17` (negative high-fat iAUCs up to
+  `-3.20σ`) to **`0.32`** (`schwander-2014` 1000 kcal NW `+0.03σ`, `wong-2025`
+  AUC `-0.05σ..+0.08σ`).
+- **`salivary_cortisol` (`SALIVARY_CORTISOL`):** added Coolens (1987) non-specific
+  albumin binding ratio (`cbg_alb_ratio = 1.74`) and Perogamvros (2010) parotid
+  `11β-HSD2` survival fraction (`saliva_cort_frac = 0.30`); `salivary_cortisol`
+  (`n = 12`) drops from `median |z| = 8.27` to **`2.24`** (`grillo-2024`
+  afternoon `+0.42σ / +0.59σ`).
+- **`stroke_volume` (`HEMODYNAMICS` + `body_quantities`):** added log-scale sex
+  scaling (`sv_sex_log = 0.15`, Salton 2002 Framingham CMR), `(body_mass_kg/70)^0.75`
+  allometry, and aerobic fitness remodeling (`sv_fit_log = 0.12`, Levine 2008)
+  around `sv_rest_ml = 70.0 mL`; `stroke_volume` (`n = 8`) drops from
+  `median |z| = 2.16` to **`0.59`** (`disalvo-2026` female `+0.43..+0.49σ` vs
+  prior `+2.58..+2.96σ`).
+- **`minute_ventilation` (`RESPIRATORY_LAWS` + `_ventilatory_drive`):** forwarded
+  metabolic `lactate` to `RespiratoryModule.step_published` for Wasserman (1973)
+  carotid-body respiratory compensation above `lac_vent_thresh = 2.0 mmol/L`
+  (`ve_lac_gain = 0.085`), improving MLSS `minute_ventilation` (`-3.21 → -2.40σ`)
+  and `tidal_volume` (`-2.11 → -1.26σ`) with zero change to `MODULE_COUPLING_CHANNELS`.
 
 **Batch 2 backfill — postprandial C-peptide/triglycerides & salivary cortisol promotions (2026-12-11):**
 added 37 training findings (`+44` training points, `2781 → 2825`, `636` held-out

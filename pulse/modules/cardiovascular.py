@@ -125,9 +125,10 @@ HEART_RATE_LAWS: dict[str, Published] = {
 }
 HEMODYNAMICS: dict[str, Published] = {
     "sv_rest_ml": Published(
-        75.0,
-        "Guyton & Hall / Astrand 1964: resting adult stroke volume (mL, giving ~4.9 L/min "
-        "cardiac output at 65 bpm); identified by resting stroke volume and cardiac output"),
+        70.0,
+        "Guyton & Hall / Salton 2002 (Framingham CMR): sex-averaged resting adult stroke "
+        "volume at 70 kg (mL; ~81 mL male, ~60 mL female); identified by resting stroke "
+        "volume and cardiac output"),
     "sv_ex_gain": Published(
         0.45,
         "Astrand 1964 (J Appl Physiol 19:268): fractional stroke volume plateau rise during "
@@ -136,6 +137,16 @@ HEMODYNAMICS: dict[str, Published] = {
         0.25,
         "Astrand 1964: half-saturation activity level at which stroke volume reaches half "
         "its exercise plateau (near-plateau by ~40-50% VO2max)"),
+    "sv_sex_log": Published(
+        0.15,
+        "Salton 2002 (JACC 39:1055, Framingham Heart Study CMR): log-scale sex difference "
+        "in resting stroke volume (male +1, female -1 -> ~1.35x male/female SV ratio); "
+        "identified by sex-stratified stroke volume and cardiac output"),
+    "sv_fit_log": Published(
+        0.12,
+        "Levine 2008 (J Physiol 586:25) / Astrand 1964: log-scale stroke volume increase "
+        "per SD of aerobic fitness (VO2max) via eccentric ventricular remodeling; "
+        "identified by athlete and active-cohort stroke volume"),
 }
 
 
@@ -187,10 +198,11 @@ class CardiovascularModule(PhysiologyModule):
         self.register_buffer("cvs_norm_scale", torch.tensor(_CVS_NORM_SCALE, dtype=torch.float32))
 
     def bind_body(self, const, body):
-        """The person's fitness coordinate (in SD), held once for the body."""
-        if body is not None and "fitness_z" in body:
-            return {**const, "fitness_z": body["fitness_z"]}
-        return const
+        """Body-level coordinates held once for the person (fitness, sex, body mass)."""
+        if body is None:
+            return const
+        extra = {k: body[k] for k in ("fitness_z", "sex_code", "body_mass_kg") if k in body}
+        return {**const, **extra} if extra else const
 
     # ---- setpoints ------------------------------------------------------------
 
@@ -340,7 +352,14 @@ class CardiovascularModule(PhysiologyModule):
         hr, sbp, dbp = raw_s[..., _HR], raw_s[..., _SBP], raw_s[..., _DBP]
         pp = sbp - dbp
         act = drv["activity"].clamp(min=0.0)
-        sv = const["sv_rest_ml"] * (
+        sv_base = const["sv_rest_ml"]
+        if "sex_code" in const:
+            sv_base = sv_base * torch.exp(const["sv_sex_log"] * const["sex_code"].clamp(-1.0, 1.0))
+        if "body_mass_kg" in const:
+            sv_base = sv_base * (const["body_mass_kg"] / 70.0).clamp(min=0.4).pow(0.75)
+        if "fitness_z" in const:
+            sv_base = sv_base * torch.exp(const["sv_fit_log"] * const["fitness_z"].clamp(-2.5, 2.5))
+        sv = sv_base * (
             1.0 + const["sv_ex_gain"] * act / (act + const["sv_act_k"])
         )
         co = hr * sv / 1000.0
