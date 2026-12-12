@@ -1,14 +1,14 @@
 {
   "schemaVersion": "v1",
   "app": "pulse",
-  "iter": 122,
-  "hypothesis": "Train only the lactate clearance rate (k_lac) and the lactate production gain (lac_act_gain) from the iter 121 model, everything else frozen bit for bit. Iter 121 left exercise lactate at median |z| 4.05 because its lactate parameters barely moved: k_lac 0.0200 to 0.0209 (a 50 min clearance time constant), the largest move of any of its 190 parameter tensors being 0.105 raw in 5 epochs. The gradient reaches k_lac (the 24 exercise-lactate items put -127.6 on log_k_lac, and no non-lactate item touches it), lactate items are about 2.4% of the evidence pool so a step meets one about every 2.5 steps, and Adam moves a scalar about one lr per step (lr 0.002), so reaching a 17 min time constant (raw +1.1) needs more steps than iter 121 took. This run gives k_lac a 15x step size and about 7 epochs; the value it learns is whatever the evidence says, none is set by hand.",
-  "expectedEffect": "k_lac rises (clearance faster than 50 min) and exercise-lactate median |z| falls from 4.05; nothing else can move (frozen), so acceptance is exercise lactate below 2 on the 64-draw, 2-seed board and no other marker changed. Score model_last.pt, the last epoch (validation selection is off).",
+  "iter": 123,
+  "hypothesis": "Cold-start training of Mechanistic v2 on the expanded 46-state / 23-observable model (992 parameters, 139 published numbers in 40 tables, zero legacy MLPs) and expanded literature corpus (2,825 training points across 328 papers, +86% more items than iter 121, covering all 9 newly wired observables: c_peptide, triglycerides, glycerol, norepinephrine, salivary_cortisol, stroke_volume, cardiac_output, minute_ventilation, tidal_volume, plus beta_rrp). Untrained v2 already sits at median |z| = 0.9502 on all 84 sealed papers (n=636) after fixing the four postprandial-TG, salivary-cortisol, stroke-volume, and ventilation laws. Training for 20 epochs (400 steps) at lr=0.0025 with 10% paper-level validation selection (32 validation papers, 270 items, val_draws=16) gives sparse scalars (k_lac, salivary cortisol / HPA decay, ve_lac_gain, c_peptide, lipids, catecholamines) ~4x more reach than iter 121 while guarding against drift.",
+  "expectedEffect": "Cold start (no --init-from). Runs cleanly inside the 12 h Spot ceiling with 120 min reserved for final validation, board scoring, and GCS upload. Acceptance is sealed-paper median |z| below untrained v2's 0.9502 (n=636 across 84 sealed papers) with improved exercise lactate, salivary cortisol, and new-observable calibration and zero regression on existing families.",
   "sourceRef": "HEAD",
   "params": {
     "trainArgs": [
-      "--n-epochs=24",
-      "--phase1-epochs=24",
+      "--n-epochs=20",
+      "--phase1-epochs=20",
       "--phase2-epochs=0",
       "--phase3-epochs=0",
       "--teacher-tape-weight=0.0",
@@ -28,16 +28,15 @@
       "--evidence-huber=3.0",
       "--cohort-sample-patients=4",
       "--physiology-rules-sample-patients=2",
-      "--lr=0.002",
+      "--val-fraction=0.1",
+      "--val-every=2",
+      "--val-draws=16",
+      "--lr=0.0025",
       "--grad-clip=10.0",
       "--aux-signal-clip=5.0",
       "--population-prior-weight=1.0",
       "--seed=42",
-      "--init-from=gs://grovina-pulse-data/training/jobs/iter121-v2-fd745de/model.pt",
-      "--train-only=metabolic.log_k_lac,metabolic.log_lac_act_gain",
-      "--train-only-lr=metabolic.log_k_lac=15",
-      "--val-fraction=0.0",
-      "--final-reserve-min=100"
+      "--final-reserve-min=120"
     ]
   }
 }
