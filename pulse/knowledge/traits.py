@@ -21,13 +21,15 @@ RECORDED_PREFIXES: tuple[str, ...] = ("ancestry_",)
 
 # One name per descent. The reader takes an ancestry from the paper's own words, and papers word one group
 # several ways; these are the variants that name the same descent as the name on the right, which the gate
-# asks for instead. A name that describes a mix of groups (``ancestry_african_american_and_white``), or a
+# asks for instead. A mix of groups has one name too (``ancestry_african_american_and_white``); a different mix, or a
 # narrower group (``ancestry_non_hispanic_white``), is its own name and is not here.
 ANCESTRY_SYNONYMS: dict[str, str] = {
     "ancestry_caucasian": "ancestry_white",
     "ancestry_caucasian_american": "ancestry_white",
     "ancestry_european": "ancestry_white",
     "ancestry_european_american": "ancestry_white",
+    "ancestry_african_american_and_european_american": "ancestry_african_american_and_white",
+    "ancestry_black_and_white_american": "ancestry_african_american_and_white",
 }
 
 

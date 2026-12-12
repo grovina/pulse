@@ -28,7 +28,7 @@
     "description": "240 adults without diabetes (150 women, 90 men; 129 African American, 111 European American) from the POP-ABC study, with baseline data. Eligibility was age 18 to 65 years. All had a screening 75 g OGTT documenting normal fasting plasma glucose (<100 mg/dL) and/or normal glucose tolerance (2-h <140 mg/dL), and the paper calls them healthy and normoglycemic. Because of the 'and/or', some may have had one of the two values above its threshold. Part of the group had a biological parent with type 2 diabetes and part came from a cohort without a family history; the split is not printed, so family history is not named as a trait.",
     "traits": [
       {
-        "name": "ancestry_black_and_white_american",
+        "name": "ancestry_african_american_and_white",
         "what": "129 non-Hispanic Black (African American) and 111 non-Hispanic White (European American) adults",
         "location": {
           "where": "Results, Cohort description",

@@ -178,14 +178,18 @@ def _ancestry(name: str) -> dict:
             "location": {"where": "Methods", "quote": "healthy Caucasian men"}}
 
 
-@pytest.mark.parametrize("variant", ["ancestry_caucasian", "ancestry_caucasian_american", "ancestry_european",
-                                     "ancestry_european_american"])
-def test_a_synonym_of_a_descent_is_refused_with_the_name_to_use(variant):
+@pytest.mark.parametrize("variant, name", [
+    ("ancestry_caucasian", "ancestry_white"), ("ancestry_caucasian_american", "ancestry_white"),
+    ("ancestry_european", "ancestry_white"), ("ancestry_european_american", "ancestry_white"),
+    ("ancestry_african_american_and_european_american", "ancestry_african_american_and_white"),
+    ("ancestry_black_and_white_american", "ancestry_african_american_and_white"),
+])
+def test_a_synonym_of_a_descent_is_refused_with_the_name_to_use(variant, name):
     data = _data()
     data["population"]["traits"] = [_ancestry(variant)]
     with pytest.raises(CorpusError) as err:
         parse_finding(data)
-    assert variant in str(err.value) and "ancestry_white" in str(err.value)
+    assert variant in str(err.value) and name in str(err.value)
 
 
 def test_the_name_for_the_descent_is_recorded_and_trains_as_is():

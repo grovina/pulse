@@ -403,13 +403,15 @@ errors together. Do not add keys; do not state `sigma`, `n_arm`, `weight`,
   (diabetes, a birth weight) is not an ancestry: it waits, as above.
   **One name per descent.** Papers word one group several ways ("Caucasian", "white", "European American",
   "a European cohort"); the gate refuses the variants `ancestry_caucasian`, `ancestry_caucasian_american`,
-  `ancestry_european` and `ancestry_european_american` and asks for `ancestry_white`. Put the paper's own
+  `ancestry_european` and `ancestry_european_american` and asks for `ancestry_white`; likewise
+  `ancestry_african_american_and_european_american` and `ancestry_black_and_white_american` for
+  `ancestry_african_american_and_white`. Put the paper's own
   words in `what` and the quote, which stay as printed. Names in use, to reuse before making one:
   `ancestry_white`, `ancestry_non_hispanic_white` (a narrower group, its own name), `ancestry_african_american`,
   `ancestry_sub_saharan_african`, `ancestry_chinese`, `ancestry_japanese`, `ancestry_east_asian`, `ancestry_indian`,
-  `ancestry_native_american`, `ancestry_danish`, `ancestry_east_german`, `ancestry_swedish_twin_registry`,
+  `ancestry_african_american_and_white`, `ancestry_native_american`, `ancestry_danish`, `ancestry_east_german`, `ancestry_swedish_twin_registry`,
   `old_order_amish`. A group of two or more descents is named as the mix the paper states
-  (`ancestry_african_american_and_white`), and each is a name of its own; a paper that gives each group its own
+  (`ancestry_african_american_and_white`), and a different mix is a name of its own; a paper that gives each group its own
   arm names each arm's ancestry on that arm.
 * A protocol's `population` can carry its own `traits` for one arm (`type_2_diabetes` for the
   patients, `[]` for the controls); an arm that gives none has the population's. An arm's list **replaces**
