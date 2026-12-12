@@ -169,3 +169,52 @@ def test_the_traits_report_separates_recorded_from_waiting(tmp_path):
     recorded_part, waiting_part = out.split("waiting on a trait")
     assert "old_order_amish" in recorded_part and "recorded and training as-is" in recorded_part
     assert "type_2_diabetes" in waiting_part and "old_order_amish" not in waiting_part.split("\n", 1)[1]
+
+
+# --- one name per descent ------------------------------------------------------------------
+
+def _ancestry(name: str) -> dict:
+    return {"name": name, "what": "the group as the paper words it",
+            "location": {"where": "Methods", "quote": "healthy Caucasian men"}}
+
+
+@pytest.mark.parametrize("variant", ["ancestry_caucasian", "ancestry_caucasian_american", "ancestry_european",
+                                     "ancestry_european_american"])
+def test_a_synonym_of_a_descent_is_refused_with_the_name_to_use(variant):
+    data = _data()
+    data["population"]["traits"] = [_ancestry(variant)]
+    with pytest.raises(CorpusError) as err:
+        parse_finding(data)
+    assert variant in str(err.value) and "ancestry_white" in str(err.value)
+
+
+def test_the_name_for_the_descent_is_recorded_and_trains_as_is():
+    data = _data()
+    data["population"]["traits"] = [_ancestry("ancestry_white")]
+    f = parse_finding(data)
+    assert [t.name for t in f.traits] == ["ancestry_white"] and f.pending_traits == ()
+
+
+def test_a_name_that_describes_a_mix_or_a_new_group_is_still_allowed():
+    for name in ("ancestry_african_american_and_white", "ancestry_non_hispanic_white", "ancestry_a_new_group"):
+        data = _data()
+        data["population"]["traits"] = [_ancestry(name)]
+        assert [t.name for t in parse_finding(data).traits] == [name]
+
+
+def test_every_synonym_points_at_a_name_the_readme_lists():
+    readme = (Path(__file__).parent.parent / "corpus" / "README.md").read_text(encoding="utf-8")
+    for variant, name in traits_registry.ANCESTRY_SYNONYMS.items():
+        assert variant.startswith("ancestry_") and name.startswith("ancestry_") and variant != name
+        assert f"`{name}`" in readme and f"`{variant}`" in readme
+
+
+def test_no_filed_finding_uses_a_synonym():
+    root = Path(__file__).parent.parent / "corpus" / "findings"
+    used = {}
+    for path in sorted(root.glob("*.json")):
+        text = path.read_text(encoding="utf-8")
+        for variant in traits_registry.ANCESTRY_SYNONYMS:
+            if f'"{variant}"' in text:
+                used.setdefault(path.stem, []).append(variant)
+    assert not used, used

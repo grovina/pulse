@@ -19,6 +19,17 @@ READ_TRAITS: frozenset[str] = frozenset()
 RECORDED_TRAITS: frozenset[str] = frozenset({"old_order_amish"})
 RECORDED_PREFIXES: tuple[str, ...] = ("ancestry_",)
 
+# One name per descent. The reader takes an ancestry from the paper's own words, and papers word one group
+# several ways; these are the variants that name the same descent as the name on the right, which the gate
+# asks for instead. A name that describes a mix of groups (``ancestry_african_american_and_white``), or a
+# narrower group (``ancestry_non_hispanic_white``), is its own name and is not here.
+ANCESTRY_SYNONYMS: dict[str, str] = {
+    "ancestry_caucasian": "ancestry_white",
+    "ancestry_caucasian_american": "ancestry_white",
+    "ancestry_european": "ancestry_white",
+    "ancestry_european_american": "ancestry_white",
+}
+
 
 def is_recorded(trait_name: str) -> bool:
     """True for a trait that is kept on the finding and trains as-is."""

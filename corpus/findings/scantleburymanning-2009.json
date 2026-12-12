@@ -169,7 +169,7 @@
         "status": "unselected",
         "traits": [
           {
-            "name": "ancestry_caucasian_american",
+            "name": "ancestry_white",
             "what": "Caucasian American women",
             "location": {
               "where": "Methods, Subjects",
@@ -206,7 +206,7 @@
         "status": "unselected",
         "traits": [
           {
-            "name": "ancestry_caucasian_american",
+            "name": "ancestry_white",
             "what": "Caucasian American women",
             "location": {
               "where": "Methods, Subjects",
@@ -243,7 +243,7 @@
         "status": "unselected",
         "traits": [
           {
-            "name": "ancestry_caucasian_american",
+            "name": "ancestry_white",
             "what": "Caucasian American women",
             "location": {
               "where": "Methods, Subjects",

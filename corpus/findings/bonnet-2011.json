@@ -18,7 +18,7 @@
     "description": "Clinically healthy, nondiabetic European adults of the RISC study (586 men, 723 women), recruited at 30-60 years. Excluded: blood pressure >=140/90 mmHg, fasting glucose >=7.0 mmol/L, 2-h OGTT glucose >=11.0 mmol/L (so impaired glucose tolerance was not excluded), high lipids and ECG abnormalities. Age and BMI are printed by sex only and are given on each protocol (Table 1, mean (SD)).",
     "traits": [
       {
-        "name": "ancestry_european",
+        "name": "ancestry_white",
         "what": "European cohort, recruited from the local population of 19 centers in 14 European countries",
         "location": {
           "where": "Discussion, paragraph 3",

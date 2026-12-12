@@ -28,7 +28,7 @@
     "description": "Twelve healthy Caucasian men aged 20-50 y, BMI 19-25 kg/m2, fasting glucose <6 mmol/L, HbA1c <6%, weekly alcohol intake <14 units (Methods, Subjects). Age and BMI are mean ± SD from Table 1.",
     "traits": [
       {
-        "name": "ancestry_caucasian",
+        "name": "ancestry_white",
         "what": "healthy Caucasian men",
         "location": {
           "where": "Methods, Subjects",
