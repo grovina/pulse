@@ -1,0 +1,68 @@
+{
+  "paper": "maruyama-2012",
+  "citation": {
+    "authors": "Maruyama Y, Kawano A, Okamoto S, et al.",
+    "title": "Differences in Salivary Alpha-Amylase and Cortisol Responsiveness following Exposure to Electrical Stimulation versus the Trier Social Stress Tests",
+    "journal": "PLoS ONE",
+    "year": 2012,
+    "doi": "10.1371/journal.pone.0039375",
+    "pmid": "22859941",
+    "pmcid": "PMC3408464"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol before, immediately after and 20 min after the Trier Social Stress Test in 149 healthy volunteers (Figure 4B, circles; read from the plot as about 5.9, 7.3 and 7.9 nmol/L). The response needs a psychosocial stress input.",
+      "location": {
+        "where": "Materials and Methods, Procedures; values read from Figure 4B",
+        "quote": "we measured sAA and salivary cortisol levels three times (immediately before, immediately after, and 20 min after the intervention) in both experiments"
+      }
+    },
+    {
+      "what": "Salivary cortisol at the same three times around electrical stimulation of the median nerve (Figure 4B, squares; read from the plot as about 5.5, 5.4 and 5.7 nmol/L). The intervention needs a pain or electrical stimulation input.",
+      "location": {
+        "where": "Electrical stimulation section; values read from Figure 4B",
+        "quote": "The threshold stimulus for each subject was applied for 40 seconds."
+      }
+    },
+    {
+      "what": "Pre-intervention afternoon salivary cortisol in both arms (Figure 4B, 'Basal'). It was not entered because food before the session is not described and only a minimum interval since eating is given, so the subjects' fed state cannot be written.",
+      "location": {
+        "where": "Materials and Methods, Procedures",
+        "quote": "to refrain from brushing their teeth or eating for at least 60 min before the measurement session"
+      }
+    },
+    {
+      "what": "Error bars of Figure 4 are labelled standard deviation, but they are about a tenth of the between-person spread visible in the Figure 3 scatter plots. They look like standard errors, so the printed uncertainty cannot be used as labelled for any point of the curves.",
+      "location": {
+        "where": "Figure 4 caption, compared with the Figure 3 scatter plots",
+        "quote": "Values are presented as mean ± standard deviation. ** p<0.01."
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase at the three times in both arms (Figure 4A). The model has no salivary amylase series.",
+      "location": {
+        "where": "Results, paragraph 1; Figure 4A",
+        "quote": "There was no significant difference in sAA responsiveness between electric stimulation and TSST exposure (F(1, 297) = 0.44, p>0.05) (Figure 4A)."
+      }
+    },
+    {
+      "what": "Correlation of salivary cortisol AUCi with the strength of the applied current, in all subjects and by sex (Figures 5B and 6). The current is not a marker or person factor the model has.",
+      "location": {
+        "where": "Results, paragraph on AUCi and current strength",
+        "quote": "salivary cortisol AUCi was significantly correlated with the strength of electricity applied (r = 0.252, p<0.01)"
+      }
+    },
+    {
+      "what": "Between-person correlations of salivary cortisol in the TSST session with the electrical stimulation session, at each of the three times (Figure 3). A correlation of one marker between two arms cannot be expressed.",
+      "location": {
+        "where": "Results, paragraph on relationships between TSST and electrical stimulation",
+        "quote": "There was also a significant relationship between TSST exposure and electrical stimulation in terms of basal salivary cortisol levels (r = 0.581, p<0.01)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress"
+  },
+  "detail": "The main result is the cortisol response to a psychosocial stressor and to painful electrical stimulation, neither of which the protocol can express; the baseline samples follow food that is not described, and the Figure 4 error bars labelled SD are implausibly small for an SD, which would still block the curves after a stress input is added."
+}

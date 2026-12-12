@@ -1,0 +1,217 @@
+{
+  "paper": "cariou-2013",
+  "citation": {
+    "authors": "Cariou B, Langhi C, Le Bras M, et al.",
+    "title": "Plasma PCSK9 concentrations during an oral fat load and after short term high-fat, high-fat high-protein and high-fructose diets",
+    "journal": "Nutrition & Metabolism",
+    "year": 2013,
+    "doi": "10.1186/1743-7075-10-4",
+    "pmid": "23298392",
+    "pmcid": "PMC3548771"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 25.7,
+      "sd": 4.74,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "The post-prandial study group: ten healthy volunteers (5 women, 5 men). Age is printed as mean ± SEM 25.7 ± 1.5 years; the SD of 4.74 was computed as 1.5 x sqrt(10). The two PCSK9 loss-of-function carriers and the diet-trial participants are not part of this group."
+  },
+  "protocols": [
+    {
+      "name": "oral_fat_load",
+      "description": "Oral fat load at 08:00 after an overnight fast, followed for 480 min. 180 g emulsified blended meal of 890 kcal, 85% fat, 13% carbohydrate, 2% protein: fat 890 x 0.85 / 9 = 84.1 g, carbohydrate 890 x 0.13 / 4 = 28.9 g, protein 890 x 0.02 / 4 = 4.45 g. Ingredients: 3.5% dried skimmed milk, 19.25% butter, 23.75% peanut oil, 22% chocolate, 30.25% water.",
+      "duration_min": 481,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 28.9,
+          "fat_g": 84.1,
+          "protein_g": 4.45,
+          "fat_g_by_type": {
+            "saturated": 35.0,
+            "monounsaturated": 30.0,
+            "polyunsaturated": 15.0
+          },
+          "fat_source": "butter, peanut oil and chocolate",
+          "food": "emulsified blend of skimmed milk, butter, peanut oil, chocolate, water"
+        }
+      ],
+      "assumed": [
+        "meals",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fat_load_triglycerides_curve",
+      "description": "Plasma triglycerides over 480 min after the oral fat load in the ten healthy controls (mean ± SEM). Values and error bars were read from the plot, with a reading error of about 0.03 g/L. The Results text gives a peak at 120 min of +106% over baseline; the plotted means form a plateau from 120 to 240 min.",
+      "marker": "triglycerides",
+      "statistic": "curve",
+      "protocols": [
+        "oral_fat_load"
+      ],
+      "unit": "g/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.74,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 0.77,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 1.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.11,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 1.39,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.27,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 1.47,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.22,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 1.48,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.22,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 1.55,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.22,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 1.14,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.13,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 480,
+          "value": 0.81,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.11,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A, filled circles (Controls); values and SEM bars read from the plot",
+        "quote": "(A) Plasma TG and (B) plasma PCSK9 concentrations were determined at various time points after the oral fat load."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma PCSK9 through the oral fat load, in controls and in the loss-of-function carriers (Figure 1B)",
+      "missing": {
+        "kind": "marker",
+        "name": "pcsk9"
+      }
+    },
+    {
+      "what": "Fasting plasma PCSK9 after control, high-fat, high-fat/high-protein and high-fructose diets (Figure 2A-D, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "pcsk9"
+      }
+    },
+    {
+      "what": "Spearman correlations of PCSK9 with glucose, clamp glucose infusion rate and hepatic glucose production, FFA, liver and muscle lipid and plasma lipids (Table 1, Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "pcsk9"
+      }
+    },
+    {
+      "what": "LDL-C after control and high-fructose diets, and the percent changes in total, LDL and HDL cholesterol after the high-fat diets (Results, Figure 2B-D)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Serum lathosterol to cholesterol ratio after the high-fat and high-fructose diets (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "lathosterol"
+      }
+    },
+    {
+      "what": "Fasting plasma TG after the control diets in the three fructose-trial groups (Results, Figure 2B-D). The Results text calls the spread SD, while the Methods and the Figure 2 caption call it SEM. These lipid profiles were also previously published by the original trials.",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Fasting plasma TG after the 6- and 7-day high-fructose diets (Results, Figure 2B-D): the dose is per kg of body or fat-free mass with no group body weight printed, and the background diet is not given in grams",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "VLDL-triglyceride percent change after the 4-day high-fat diet (Results): the diet's grams are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Plasma TG curves through the fat load in the two individual PCSK9 R104C-V114A carriers (Figure 1A): single subjects with no spread",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    }
+  ]
+}

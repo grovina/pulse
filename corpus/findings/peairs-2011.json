@@ -1,0 +1,912 @@
+{
+  "paper": "peairs-2011",
+  "citation": {
+    "authors": "Peairs AD, Rankin JW, Lee YW",
+    "title": "Effects of acute ingestion of different fats on oxidative stress and inflammation in overweight and obese adults",
+    "journal": "Nutrition Journal",
+    "year": 2011,
+    "doi": "10.1186/1475-2891-10-122",
+    "pmid": "22059644",
+    "pmcid": "PMC3225315"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 31.3,
+      "sd": 10.4,
+      "min": 21.0,
+      "max": 47.0
+    },
+    "bmi": {
+      "mean": 34.6,
+      "sd": 6.3,
+      "min": 27.0,
+      "max": 45.0
+    },
+    "status": "unselected",
+    "description": "Ten overweight and obese (BMI > 27 kg/m2), non-smoking, sedentary, weight-stable adults (4 men, 6 women) without diagnosed cardiovascular disease, diabetes or inflammatory conditions; eleven were recruited and one was excluded for missing data. Age and BMI means and ranges are from Table 1. The SDs were computed from the printed SEMs (3.3 and 2.0) as SEM x sqrt(10). Mean body weight was 98.6 kg. Sedentary status is recorded here as a description of fitness; no VO2max is reported."
+  },
+  "protocols": [
+    {
+      "name": "o3fa_shake",
+      "description": "High-fat milkshake with refined olive oil plus fish oil (4 g n-3 fatty acids), 6 h observed. Base meal from 1267 kcal at 30% carbohydrate, 59% fat, 11% protein: 1267x0.30/4 = 95.0 g carbohydrate, 1267x0.59/9 = 83.1 g fat, 1267x0.11/4 = 34.8 g protein. The extra 36 kcal of the O3FA meal is taken as fat: 36/9 = 4.0 g, giving 87.1 g.",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 95.0,
+          "fat_g": 87.1,
+          "protein_g": 34.8,
+          "fat_source": "refined olive oil and fish oil supplement",
+          "protein_source": "dairy",
+          "form": "liquid",
+          "food": "strawberry high-fat milkshake"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "sfa_shake",
+      "description": "High-fat milkshake with refined palm oil, 6 h observed. From 1267 kcal at 30% carbohydrate, 59% fat, 11% protein: 1267x0.30/4 = 95.0 g carbohydrate, 1267x0.59/9 = 83.1 g fat, 1267x0.11/4 = 34.8 g protein.",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 95.0,
+          "fat_g": 83.1,
+          "protein_g": 34.8,
+          "fat_source": "refined palm oil",
+          "protein_source": "dairy",
+          "form": "liquid",
+          "food": "strawberry high-fat milkshake"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "mfa_shake",
+      "description": "High-fat milkshake with refined olive oil, 6 h observed. From 1267 kcal at 30% carbohydrate, 59% fat, 11% protein: 1267x0.30/4 = 95.0 g carbohydrate, 1267x0.59/9 = 83.1 g fat, 1267x0.11/4 = 34.8 g protein.",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 95.0,
+          "fat_g": 83.1,
+          "protein_g": 34.8,
+          "fat_source": "refined olive oil",
+          "protein_source": "dairy",
+          "form": "liquid",
+          "food": "strawberry high-fat milkshake"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "fasting",
+      "description": "Overnight-fasted morning sample before the test meal",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "o3fa_glucose_curve",
+      "description": "Plasma glucose after the olive oil plus fish oil milkshake",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "o3fa_shake"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 6.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 5.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Glucose (mmol/L), row O3FA, columns Baseline to 6 h PP",
+        "quote": "O3FA | 5.9 ± 0.3 | 6.7 ± 0.5 | 6.1 ± 0.5 | 5.7 ± 0.3 | 6.2 ± 0.5"
+      }
+    },
+    {
+      "id": "sfa_glucose_curve",
+      "description": "Plasma glucose after the palm oil milkshake",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "sfa_shake"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.7,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.6,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 5.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 5.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Glucose (mmol/L), row SFA, columns Baseline to 6 h PP",
+        "quote": "SFA | 6.2 ± 0.5 | 6.2 ± 0.7 | 6.4 ± 0.6 | 5.9 ± 0.5 | 5.9 ± 0.4"
+      }
+    },
+    {
+      "id": "mfa_glucose_curve",
+      "description": "Plasma glucose after the olive oil milkshake",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "mfa_shake"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 5.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 5.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Glucose (mmol/L), row MFA, columns Baseline to 6 h PP",
+        "quote": "MFA | 5.8 ± 0.2 | 6.2 ± 0.5 | 5.4 ± 0.3 | 5.7 ± 0.2 | 5.9 ± 0.2"
+      }
+    },
+    {
+      "id": "o3fa_insulin_curve",
+      "description": "Plasma insulin after the olive oil plus fish oil milkshake",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "o3fa_shake"
+      ],
+      "unit": "mU/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 12.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.8,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 54.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 14.8,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 43.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.9,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 16.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.2,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 11.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.9,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Insulin (mU/L), row O3FA, columns Baseline to 6 h PP",
+        "quote": "O3FA | 12.6 ± 3.8 | 54.8 ± 14.8 | 43.4 ± 10.9 | 16.4 ± 3.2 | 11.5 ± 1.9"
+      }
+    },
+    {
+      "id": "sfa_insulin_curve",
+      "description": "Plasma insulin after the palm oil milkshake",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "sfa_shake"
+      ],
+      "unit": "mU/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 8.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.2,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 46.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 11.9,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 29.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.2,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 10.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.0,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 9.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.3,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Insulin (mU/L), row SFA, columns Baseline to 6 h PP",
+        "quote": "SFA | 8.9 ± 1.2 | 46.9 ± 11.9 | 29.0 ± 6.2 | 10.7 ± 1.0 | 9.8 ± 2.3"
+      }
+    },
+    {
+      "id": "mfa_insulin_curve",
+      "description": "Plasma insulin after the olive oil milkshake",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "mfa_shake"
+      ],
+      "unit": "mU/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 11.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.2,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 40.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.5,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 33.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.3,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 18.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.4,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 14.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.3,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Insulin (mU/L), row MFA, columns Baseline to 6 h PP",
+        "quote": "MFA | 11.5 ± 2.2 | 40.2 ± 10.5 | 33.1 ± 8.3 | 18.6 ± 4.4 | 14.7 ± 4.3"
+      }
+    },
+    {
+      "id": "o3fa_triglycerides_curve",
+      "description": "Plasma triglycerides after the olive oil plus fish oil milkshake (arithmetic mean as printed)",
+      "marker": "triglycerides",
+      "statistic": "curve",
+      "protocols": [
+        "o3fa_shake"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 1.49,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.45,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 1.79,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.45,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 1.61,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 1.92,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.38,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 2.28,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.59,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Triglycerides (mmol/L), row O3FA, columns Baseline to 6 h PP",
+        "quote": "O3FA | 1.49 ± 0.45 | 1.79 ± 0.45 | 1.61 ± 0.40 | 1.92 ± 0.38 | 2.28 ± 0.59"
+      }
+    },
+    {
+      "id": "sfa_triglycerides_curve",
+      "description": "Plasma triglycerides after the palm oil milkshake (arithmetic mean as printed)",
+      "marker": "triglycerides",
+      "statistic": "curve",
+      "protocols": [
+        "sfa_shake"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 1.42,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.38,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 1.34,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.27,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 1.24,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.26,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 1.63,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 1.65,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Triglycerides (mmol/L), row SFA, columns Baseline to 6 h PP",
+        "quote": "SFA | 1.42 ± 0.38 | 1.34 ± 0.27 | 1.24 ± 0.26 | 1.63 ± 0.30 | 1.65 ± 0.30"
+      }
+    },
+    {
+      "id": "mfa_triglycerides_curve",
+      "description": "Plasma triglycerides after the olive oil milkshake (arithmetic mean as printed)",
+      "marker": "triglycerides",
+      "statistic": "curve",
+      "protocols": [
+        "mfa_shake"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 1.82,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.63,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 2.27,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.66,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 2.25,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.58,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 2.41,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.59,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 2.79,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.74,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Triglycerides (mmol/L), row MFA, columns Baseline to 6 h PP",
+        "quote": "MFA | 1.82 ± 0.63 | 2.27 ± 0.66 | 2.25 ± 0.58 | 2.41 ± 0.59 | 2.79 ± 0.74"
+      }
+    },
+    {
+      "id": "o3fa_ffa_curve",
+      "description": "Plasma non-esterified fatty acids after the olive oil plus fish oil milkshake",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "o3fa_shake"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.33,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.05,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.17,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.04,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.02,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 0.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.02,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 0.39,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.05,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Non-esterified fatty acids (mmol/L), row O3FA, columns Baseline to 6 h PP",
+        "quote": "O3FA | 0.33 ± 0.05 | 0.17 ± 0.04 | 0.10 ± 0.02 | 0.20 ± 0.02 | 0.39 ± 0.05"
+      }
+    },
+    {
+      "id": "sfa_ffa_curve",
+      "description": "Plasma non-esterified fatty acids after the palm oil milkshake",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "sfa_shake"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.37,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.02,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.08,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.02,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 0.21,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.03,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 0.39,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.05,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Non-esterified fatty acids (mmol/L), row SFA, columns Baseline to 6 h PP",
+        "quote": "SFA | 0.37 ± 0.06 | 0.10 ± 0.02 | 0.08 ± 0.02 | 0.21 ± 0.03 | 0.39 ± 0.05"
+      }
+    },
+    {
+      "id": "mfa_ffa_curve",
+      "description": "Plasma non-esterified fatty acids after the olive oil milkshake",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "mfa_shake"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.29,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.05,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.15,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.14,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.05,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 0.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.02,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 0.32,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.04,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, Non-esterified fatty acids (mmol/L), row MFA, columns Baseline to 6 h PP",
+        "quote": "MFA | 0.29 ± 0.05 | 0.15 ± 0.06 | 0.14 ± 0.05 | 0.20 ± 0.02 | 0.32 ± 0.04"
+      }
+    },
+    {
+      "id": "fasting_glucose_triglycerides_correlation",
+      "description": "Across-subject correlation of fasting glucose with fasting triglycerides, each the average of the three baseline visits",
+      "marker": "glucose",
+      "statistic": "correlation",
+      "partner": "triglycerides",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.93,
+      "unit": "r",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Fasting measurements",
+        "quote": "Fasted glucose and TG were strongly correlated (r = 0.930, p < 0.001)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Area under the curve for glucose, insulin, triglycerides and NEFA in each meal arm (Table 2, last column); the time unit of the areas is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Differences between fat types in postprandial triglycerides (SFA lower than MFA) and the insulin area trend (SFA against O3FA) (Results, Metabolic Variables); they rest on fat source, which the model does not read",
+      "missing": {
+        "kind": "input",
+        "name": "meal_details_not_read"
+      }
+    },
+    {
+      "what": "Plasma C-reactive protein, TNF-alpha, VCAM-1 and ICAM-1: fasting values (Table 1) and time courses by meal (Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_markers"
+      }
+    },
+    {
+      "what": "PBMC NF-kB activation and plasma 8-epi-prostaglandin-F2alpha: fasting values and responses by meal (Table 1, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "oxidative_stress_markers"
+      }
+    },
+    {
+      "what": "Correlations of waist circumference with fasting glucose and triglycerides (Results, Fasting measurements)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_circumference"
+      }
+    }
+  ]
+}

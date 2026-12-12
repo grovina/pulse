@@ -1,0 +1,407 @@
+{
+  "paper": "daniele-2014",
+  "citation": {
+    "authors": "Daniele G, Eldor R, Merovci A, et al.",
+    "title": "Chronic Reduction of Plasma Free Fatty Acid Improves Mitochondrial Function and Whole-Body Insulin Sensitivity in Obese and Type 2 Diabetic Individuals",
+    "journal": "Diabetes",
+    "year": 2014,
+    "doi": "10.2337/db13-1130",
+    "pmid": "24353180",
+    "pmcid": "PMC4113069"
+  },
+  "population": {
+    "n": 11,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 41.0,
+      "sd": 9.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 33.2,
+      "sd": 1.1,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Eleven obese individuals with normal glucose tolerance on a 75 g OGTT (3 men, 8 women). Age and BMI are from Table 1, whose footnote says means ± SEM unless otherwise indicated; the printed spreads are entered in the sd field because read as SEM they would be implausible (BMI inclusion range 30-37). The paper calls them insulin resistant, so they are entered as unselected, not healthy. The T2DM arm (n = 11) is overridden at the protocol level.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "clamp_obese_ngt",
+      "description": "Obese NGT, baseline (pre-acipimox) study. 10-h overnight fast, basal samples at -30 to 0 min before the clamp. Clamp time 0 is minute 180 of the arm. A 4-h hyperinsulinemic-euglycemic clamp at 60 mU/m2/min follows, with glucose held at 100 mg/dL and insulin entered at the steady-state level, 90.7 uU/mL. The last clamp hour is minutes 360-420 of the arm.",
+      "duration_min": 420,
+      "start_hour": 6.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 180,
+            "to_min": 420,
+            "level": 90.7
+          }
+        ],
+        "unit": "uU/mL"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 180,
+            "to_min": 420,
+            "level": 100.0
+          }
+        ],
+        "unit": "mg/dL"
+      },
+      "assumed": [
+        "duration_min"
+      ]
+    },
+    {
+      "name": "clamp_t2dm",
+      "description": "T2DM patients, baseline (pre-acipimox) study. Same 10-h fast and 4-h clamp, with the clamp starting at minute 180 of the arm. Glucose is held at 100 mg/dL and insulin is entered at the steady-state level, 91.0 uU/mL. The last clamp hour is minutes 360-420 of the arm.",
+      "duration_min": 420,
+      "start_hour": 6.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 180,
+            "to_min": 420,
+            "level": 91.0
+          }
+        ],
+        "unit": "uU/mL"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 180,
+            "to_min": 420,
+            "level": 100.0
+          }
+        ],
+        "unit": "mg/dL"
+      },
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 55.0,
+          "sd": 9.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.5,
+          "sd": 1.6,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "T2DM patients, 2 drug naive and 9 on metformin and/or sulfonylurea",
+            "location": {
+              "where": "Research Design and Methods, Subjects",
+              "quote": "Of the 11 T2DM patients, 2 were drug naïve"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ngt_fasting_ffa",
+      "description": "Fasting plasma FFA before the clamp (pre-acipimox), obese NGT. Drawn over the -30 to 0 min run-in, minutes 150-180 of the arm.",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_obese_ngt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 0.45,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.03,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma FFA (mmol/L)', Obese NGT column",
+        "quote": "Fasting plasma FFA (mmol/L) | 0.45 ± 0.03"
+      }
+    },
+    {
+      "id": "t2dm_fasting_ffa",
+      "description": "Fasting plasma FFA before the clamp (pre-acipimox), T2DM. Drawn over the -30 to 0 min run-in, minutes 150-180 of the arm.",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_t2dm"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 0.67,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma FFA (mmol/L)', T2DM column",
+        "quote": "Fasting plasma FFA (mmol/L) | 0.45 ± 0.03 | 0.67 ± 0.08"
+      }
+    },
+    {
+      "id": "ngt_clamp_ffa",
+      "description": "Plasma FFA during the clamp (pre-acipimox), obese NGT. The paper says only 'during the clamp'; the last clamp hour is assumed, as it is stated for T2DM.",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_obese_ngt"
+      ],
+      "window": {
+        "start_min": 360,
+        "end_min": 420
+      },
+      "value": 0.046,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.005,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Effect of Acipimox on Plasma FFA Concentration",
+        "quote": "suppressed to 0.046 ± 0.005 mmol/L during the clamp"
+      }
+    },
+    {
+      "id": "t2dm_clamp_ffa",
+      "description": "Plasma FFA during the last hour of the insulin clamp (pre-acipimox), T2DM",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_t2dm"
+      ],
+      "window": {
+        "start_min": 360,
+        "end_min": 420
+      },
+      "value": 0.13,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.054,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Effect of Acipimox on Plasma FFA Concentration",
+        "quote": "was suppressed to 0.13 ± 0.054 mmol/L during the last hour of the clamp"
+      }
+    },
+    {
+      "id": "ngt_basal_egp",
+      "description": "Basal endogenous glucose production before acipimox, obese NGT. Entered at the -30 to 0 min basal window, minutes 150-180 of the arm.",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_obese_ngt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 1.96,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.07,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Liver",
+        "quote": "1.96 ± 0.07"
+      }
+    },
+    {
+      "id": "t2dm_basal_egp",
+      "description": "Basal endogenous glucose production before acipimox, T2DM. Entered at the -30 to 0 min basal window, minutes 150-180 of the arm.",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_t2dm"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 1.94,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.12,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Liver",
+        "quote": "1.94 ± 0.12"
+      }
+    },
+    {
+      "id": "ngt_clamp_residual_egp",
+      "description": "Residual EGP during the last hour of the clamp (pre-acipimox), obese NGT",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_obese_ngt"
+      ],
+      "window": {
+        "start_min": 360,
+        "end_min": 420
+      },
+      "value": 0.243,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.09,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Liver",
+        "quote": "0.243 ± 0.09"
+      }
+    },
+    {
+      "id": "t2dm_clamp_residual_egp",
+      "description": "Residual EGP during the last hour of the clamp (pre-acipimox), T2DM. The paper prints the uncertainty as '0.0.09' (a typo); it is read as 0.09.",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_t2dm"
+      ],
+      "window": {
+        "start_min": 360,
+        "end_min": 420
+      },
+      "value": 0.255,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.09,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Liver",
+        "quote": "0.255 ± 0.0.09"
+      }
+    },
+    {
+      "id": "ngt_clamp_tgd",
+      "description": "Total body insulin-mediated glucose disposal during the clamp (pre-acipimox), obese NGT. The paper does not name the steady-state window; the last clamp hour is assumed.",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_obese_ngt"
+      ],
+      "window": {
+        "start_min": 360,
+        "end_min": 420
+      },
+      "value": 6.4,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Whole-Body Insulin Sensitivity",
+        "quote": "TGD = 6.4 ± 0.5 mg/kg/min"
+      }
+    },
+    {
+      "id": "t2dm_clamp_tgd",
+      "description": "Total body insulin-mediated glucose disposal during the clamp (pre-acipimox), T2DM. The paper does not name the steady-state window; the last clamp hour is assumed.",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_t2dm"
+      ],
+      "window": {
+        "start_min": 360,
+        "end_min": 420
+      },
+      "value": 4.1,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Whole-Body Insulin Sensitivity",
+        "quote": "TGD = 4.1 ± 0.4 mg/kg/min"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All post-acipimox (250 mg every 6 h for 12 days) measurements: FFA, EGP, glucose disposal, OGTT, and the correlations of the change in insulin sensitivity with the change in FFA",
+      "missing": {
+        "kind": "input",
+        "name": "acipimox"
+      }
+    },
+    {
+      "what": "Mitochondrial ATP synthesis rate and ROS production from muscle biopsies (Figures 3-5, Supplementary Fig. 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "mitochondrial_atp_synthesis"
+      }
+    },
+    {
+      "what": "Intramyocellular and extramyocellular lipid content by 1H-MRS (Figure 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_lipid_content"
+      }
+    },
+    {
+      "what": "Baseline OGTT glucose, FFA and insulin at 15-min intervals (Methods); only the Table 1 summary values (fasting and 2-h glucose, FPI) are printed, and the full curves are not",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Plasma FFA curves during the clamp (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Resting respiratory quotient, energy expenditure, lipid and glucose oxidation, nonoxidative glucose disposal by indirect calorimetry",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+{
+  "paper": "pyykknen-2012",
+  "citation": {
+    "authors": "Pyykkönen AJ, Isomaa B, Pesonen AK et al.",
+    "title": "Subjective Sleep Complaints Are Associated With Insulin Resistance in Individuals Without Diabetes",
+    "journal": "Diabetes Care",
+    "year": 2012,
+    "doi": "10.2337/dc12-0348",
+    "pmid": "22837368",
+    "pmcid": "PMC3476879"
+  },
+  "population": {
+    "n": 796,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 18.0,
+      "max": 75.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "796 Finnish adults (442 women, 354 men) without type 2 diabetes from the PPP-Botnia study, Vasa area. Impaired fasting glucose and impaired glucose tolerance were not excluded. The age limits are the sample's stated 18-75 years; no mean age or BMI is available in the text provided.",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "Caucasians (Finnish)",
+        "location": {
+          "where": "Conclusions, last paragraph",
+          "quote": "A further study limitation relates to the generalizability of our findings beyond Caucasians."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_no_complaints",
+      "description": "75 g OGTT after a 12 h overnight fast, sampled at 0, 30 and 120 min; group with no or minor sleep complaints",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "ogtt_one_complaint",
+      "description": "The same OGTT; group with one frequent or severe sleep complaint (sleep apnea, insomnia or daytime sleepiness)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "Caucasians (Finnish)",
+            "location": {
+              "where": "Conclusions, last paragraph",
+              "quote": "A further study limitation relates to the generalizability of our findings beyond Caucasians."
+            }
+          },
+          {
+            "name": "sleep_complaints",
+            "what": "one frequent/severe subjective sleep complaint",
+            "location": {
+              "where": "Methods, Sleep complaints",
+              "quote": "Answers to questions on sleep apnea, insomnia, and daytime sleepiness were summed, and the top quartile was used as a cutoff for identifying individuals with more frequent/severe complaints."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_two_three_complaints",
+      "description": "The same OGTT; group with two or three co-occurring frequent or severe sleep complaints",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "Caucasians (Finnish)",
+            "location": {
+              "where": "Conclusions, last paragraph",
+              "quote": "A further study limitation relates to the generalizability of our findings beyond Caucasians."
+            }
+          },
+          {
+            "name": "sleep_complaints",
+            "what": "two or three co-occurring frequent/severe subjective sleep complaints",
+            "location": {
+              "where": "Figure 1 caption",
+              "quote": "according to accumulation of co-occurring sleep complaints"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "insulin_auc_no_complaints",
+      "description": "Geometric mean insulin AUC over 0, 30 and 120 min (trapezoid), no or minor complaints. Read from the plot. The axis 'mU/L/120 min' is taken as mU/L x min over 120 min. The group n is not printed: 415 is 796 minus the 262 with one and 119 with two or three complaints. It is an upper bound, because some of the 75 sleeping-pill users may be outside the reference group.",
+      "marker": "insulin",
+      "statistic": "geometric_area",
+      "protocols": [
+        "ogtt_no_complaints"
+      ],
+      "times": [
+        0,
+        30,
+        120
+      ],
+      "value": 3820.0,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 3650.0,
+        "high": 4000.0,
+        "level": 95,
+        "n": 415
+      },
+      "location": {
+        "where": "Figure 1A, bar '0' (value and error bar read from the plot, reading error about ±50); quote is the figure caption",
+        "quote": "Geometric means of AUC of insulin (A) and glucose (B) and adjusted percentage of insulin-resistant individuals (percentage of individuals in the top quartile of HOMA-IR [C] and in the bottom quartile of ISI [D], adjusted for sex, age, alcohol consumption, current smoking status, regular exercise, occupational status, BMI, and family history of diabetes) and 95% CIs (error bars) according to accumulation of co-occurring sleep complaints."
+      }
+    },
+    {
+      "id": "insulin_auc_one_complaint",
+      "description": "Geometric mean insulin AUC, one complaint. Read from the plot. n = 104 + 81 + 77 = 262 from the Results counts of complaints occurring alone.",
+      "marker": "insulin",
+      "statistic": "geometric_area",
+      "protocols": [
+        "ogtt_one_complaint"
+      ],
+      "times": [
+        0,
+        30,
+        120
+      ],
+      "value": 4270.0,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4010.0,
+        "high": 4540.0,
+        "level": 95,
+        "n": 262
+      },
+      "location": {
+        "where": "Figure 1A, bar '1' (value and error bar read from the plot, reading error about ±50); quote is the figure caption",
+        "quote": "Geometric means of AUC of insulin (A) and glucose (B) and adjusted percentage of insulin-resistant individuals (percentage of individuals in the top quartile of HOMA-IR [C] and in the bottom quartile of ISI [D], adjusted for sex, age, alcohol consumption, current smoking status, regular exercise, occupational status, BMI, and family history of diabetes) and 95% CIs (error bars) according to accumulation of co-occurring sleep complaints."
+      }
+    },
+    {
+      "id": "insulin_auc_two_three_complaints",
+      "description": "Geometric mean insulin AUC, two or three complaints. Read from the plot. n = 38 + 33 + 21 + 27 = 119 from the Results counts of co-occurring complaints.",
+      "marker": "insulin",
+      "statistic": "geometric_area",
+      "protocols": [
+        "ogtt_two_three_complaints"
+      ],
+      "times": [
+        0,
+        30,
+        120
+      ],
+      "value": 4680.0,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4250.0,
+        "high": 5130.0,
+        "level": 95,
+        "n": 119
+      },
+      "location": {
+        "where": "Figure 1A, bar '2-3' (value and error bar read from the plot, reading error about ±60); quote is the figure caption",
+        "quote": "Geometric means of AUC of insulin (A) and glucose (B) and adjusted percentage of insulin-resistant individuals (percentage of individuals in the top quartile of HOMA-IR [C] and in the bottom quartile of ISI [D], adjusted for sex, age, alcohol consumption, current smoking status, regular exercise, occupational status, BMI, and family history of diabetes) and 95% CIs (error bars) according to accumulation of co-occurring sleep complaints."
+      }
+    },
+    {
+      "id": "glucose_auc_no_complaints",
+      "description": "Geometric mean glucose AUC over 0, 30 and 120 min (trapezoid), no or minor complaints. Read from the plot. The axis 'mmol/L/120 min' is taken as mmol/L x min over 120 min. n = 415 is derived as 796 - 262 - 119 and is an upper bound.",
+      "marker": "glucose",
+      "statistic": "geometric_area",
+      "protocols": [
+        "ogtt_no_complaints"
+      ],
+      "times": [
+        0,
+        30,
+        120
+      ],
+      "value": 815.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 804.0,
+        "high": 827.0,
+        "level": 95,
+        "n": 415
+      },
+      "location": {
+        "where": "Figure 1B, bar '0' (value and error bar read from the plot, reading error about ±4); quote is the figure caption",
+        "quote": "Geometric means of AUC of insulin (A) and glucose (B) and adjusted percentage of insulin-resistant individuals (percentage of individuals in the top quartile of HOMA-IR [C] and in the bottom quartile of ISI [D], adjusted for sex, age, alcohol consumption, current smoking status, regular exercise, occupational status, BMI, and family history of diabetes) and 95% CIs (error bars) according to accumulation of co-occurring sleep complaints."
+      }
+    },
+    {
+      "id": "glucose_auc_one_complaint",
+      "description": "Geometric mean glucose AUC, one complaint. Read from the plot. n = 104 + 81 + 77 = 262.",
+      "marker": "glucose",
+      "statistic": "geometric_area",
+      "protocols": [
+        "ogtt_one_complaint"
+      ],
+      "times": [
+        0,
+        30,
+        120
+      ],
+      "value": 829.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 814.0,
+        "high": 843.0,
+        "level": 95,
+        "n": 262
+      },
+      "location": {
+        "where": "Figure 1B, bar '1' (value and error bar read from the plot, reading error about ±4); quote is the figure caption",
+        "quote": "Geometric means of AUC of insulin (A) and glucose (B) and adjusted percentage of insulin-resistant individuals (percentage of individuals in the top quartile of HOMA-IR [C] and in the bottom quartile of ISI [D], adjusted for sex, age, alcohol consumption, current smoking status, regular exercise, occupational status, BMI, and family history of diabetes) and 95% CIs (error bars) according to accumulation of co-occurring sleep complaints."
+      }
+    },
+    {
+      "id": "glucose_auc_two_three_complaints",
+      "description": "Geometric mean glucose AUC, two or three complaints. Read from the plot. n = 38 + 33 + 21 + 27 = 119.",
+      "marker": "glucose",
+      "statistic": "geometric_area",
+      "protocols": [
+        "ogtt_two_three_complaints"
+      ],
+      "times": [
+        0,
+        30,
+        120
+      ],
+      "value": 851.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 828.0,
+        "high": 873.0,
+        "level": 95,
+        "n": 119
+      },
+      "location": {
+        "where": "Figure 1B, bar '2-3' (value and error bar read from the plot, reading error about ±5); quote is the figure caption",
+        "quote": "Geometric means of AUC of insulin (A) and glucose (B) and adjusted percentage of insulin-resistant individuals (percentage of individuals in the top quartile of HOMA-IR [C] and in the bottom quartile of ISI [D], adjusted for sex, age, alcohol consumption, current smoking status, regular exercise, occupational status, BMI, and family history of diabetes) and 95% CIs (error bars) according to accumulation of co-occurring sleep complaints."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Adjusted percentage of individuals in the top quartile of HOMA-IR and bottom quartile of ISI by number of complaints (Figure 1C, 1D)",
+      "missing": {
+        "kind": "operator",
+        "name": "proportion_above_threshold"
+      }
+    },
+    {
+      "what": "Fasting and 120-min glucose and insulin, AUCs and subject characteristics by individual complaint (Table 1; the table body is not in the text provided)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Regression coefficients and odds ratios for insulin, glucose, HOMA-IR, ISI, CIR and DI by complaint and by number of complaints (Tables 2 and 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "odds_ratio"
+      }
+    }
+  ]
+}

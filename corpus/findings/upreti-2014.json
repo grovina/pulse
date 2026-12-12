@@ -1,0 +1,298 @@
+{
+  "paper": "upreti-2014",
+  "citation": {
+    "authors": "Upreti R, Hughes KA, Livingstone DEW et al.",
+    "title": "5α-Reductase Type 1 Modulates Insulin Sensitivity in Men",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2014,
+    "doi": "10.1210/jc.2014-1395",
+    "pmid": "24823464",
+    "pmcid": "PMC4207930"
+  },
+  "population": {
+    "n": 46,
+    "sex": "male",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 20.0,
+      "max": 85.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "46 men (20-85 y) in the final analysis, studied before and after 3 months of dutasteride, finasteride or tamsulosin. Diabetes and impaired glucose tolerance were excluded, but no glucose-tolerance test result is reported as screening, so the group is entered as unselected. Only the pre-treatment baseline of each arm is entered; per-arm age and BMI come from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "baseline_dutasteride_group",
+      "description": "Pre-treatment overnight-fasted morning blood sample, dutasteride group (Table 1)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 35.3,
+          "sd": 14.6,
+          "min": 20.0,
+          "max": 64.0
+        },
+        "bmi": {
+          "mean": 25.3,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "baseline_finasteride_group",
+      "description": "Pre-treatment overnight-fasted morning blood sample, finasteride group (Table 1)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 40.3,
+          "sd": 19.2,
+          "min": 21.0,
+          "max": 85.0
+        },
+        "bmi": {
+          "mean": 26.8,
+          "sd": 3.8,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "baseline_tamsulosin_group",
+      "description": "Pre-treatment overnight-fasted morning blood sample, tamsulosin control group (Table 1)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 49.4,
+          "sd": 18.4,
+          "min": 21.0,
+          "max": 73.0
+        },
+        "bmi": {
+          "mean": 25.5,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "dut_baseline_fasting_glucose",
+      "description": "Baseline fasting plasma/serum glucose before treatment, dutasteride group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_dutasteride_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, dutasteride column",
+        "quote": "Glucose, mM | 5.0 (0.5)"
+      }
+    },
+    {
+      "id": "dut_baseline_fasting_insulin",
+      "description": "Baseline fasting plasma insulin before treatment, dutasteride group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_dutasteride_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 59.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 24.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, dutasteride column",
+        "quote": "Insulin, pM | 59 (24)"
+      }
+    },
+    {
+      "id": "fin_baseline_fasting_glucose",
+      "description": "Baseline fasting plasma/serum glucose before treatment, finasteride group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_finasteride_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, finasteride column",
+        "quote": "Glucose, mM | 5.0 (0.5)"
+      }
+    },
+    {
+      "id": "fin_baseline_fasting_insulin",
+      "description": "Baseline fasting plasma insulin before treatment, finasteride group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_finasteride_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 54.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 18.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, finasteride column",
+        "quote": "Insulin, pM | 54 (18)"
+      }
+    },
+    {
+      "id": "tam_baseline_fasting_glucose",
+      "description": "Baseline fasting plasma/serum glucose before treatment, tamsulosin control group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_tamsulosin_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, tamsulosin column",
+        "quote": "Glucose, mM | 5.1 (0.4)"
+      }
+    },
+    {
+      "id": "tam_baseline_fasting_insulin",
+      "description": "Baseline fasting plasma insulin before treatment, tamsulosin control group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_tamsulosin_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 63.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 33.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, tamsulosin column",
+        "quote": "Insulin, pM | 63 (33)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Effects of 3 months dutasteride, finasteride or tamsulosin on glucose disposal, EGP, NEFA, C-peptide, HOMA-IR, body fat and steroids (Tables 2-5)",
+      "missing": {
+        "kind": "input",
+        "name": "five_alpha_reductase_inhibitor"
+      }
+    },
+    {
+      "what": "Glucose disposal (Rd, M value) and EGP in the two-step clamp, in umol/kg FFM/min",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Plasma insulin and glucose during low- and high-dose clamp steps (Table 2) at baseline; the clamp is infused as insulin per body surface area and the pre-treatment arms are not entered",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Urinary steroids, DHT, testosterone, estradiol, SHBG, CBG (Table 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "androgens_and_urinary_steroid_metabolites"
+      }
+    },
+    {
+      "what": "Liver fat fraction by MRS, median (IQR)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Glucose infusion rate change over time (Figure 2A, mL/h)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

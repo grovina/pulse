@@ -1,0 +1,229 @@
+{
+  "paper": "pabst-2013",
+  "citation": {
+    "authors": "Pabst S, Brand M, Wolf OT",
+    "title": "Stress effects on framed decisions: there are differences for gains and losses",
+    "journal": "Frontiers in Behavioral Neuroscience",
+    "year": 2013,
+    "doi": "10.3389/fnbeh.2013.00142",
+    "pmid": "24130523",
+    "pmcid": "PMC3793125"
+  },
+  "population": {
+    "n": 80,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 24.29,
+      "sd": 3.54,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Eighty healthy students (40 female) in four groups of 20 (10 female each); enrolment age 18-35 years. Excluded: neurological or psychiatric disease, smoking, drug abuse, BMI over 30, shift work. Women used no hormonal contraceptives and were not tested during menses. BMI is printed only per group (Table 1: 22.06 to 22.82 kg/m2), so no pooled BMI is entered."
+  },
+  "protocols": [
+    {
+      "name": "placebo_tsst_male",
+      "description": "Men, late morning, resting: baseline saliva at minute 30 (1 min before the placebo-TSST), placebo-TSST taken as minutes 31 to 46 (15 min, the TSST's length), samples 1, 10 and 20 min after it. The placebo-TSST (speech alone and simple arithmetic) is entered as rest. No food for at least 1 h before testing, water only; participants were to get up 2 h before testing.",
+      "duration_min": 67,
+      "start_hour": 10.0,
+      "meals": [],
+      "prefast_hours": 1,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male"
+      }
+    },
+    {
+      "name": "placebo_tsst_female",
+      "description": "Women, late morning, resting: baseline saliva at minute 30 (1 min before the placebo-TSST), placebo-TSST taken as minutes 31 to 46 (15 min, the TSST's length), samples 1, 10 and 20 min after it. The placebo-TSST (speech alone and simple arithmetic) is entered as rest. No food for at least 1 h before testing, water only; participants were to get up 2 h before testing.",
+      "duration_min": 67,
+      "start_hour": 10.0,
+      "meals": [],
+      "prefast_hours": 1,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_male_salivary_cortisol_curve",
+      "description": "Salivary cortisol of control (placebo-TSST) men at baseline and 1, 10 and 20 min after the placebo-TSST. The paper prints no values: means and SEM are read from Figure 2 (reading precision about 0.3 nmol/L). n = 20: two control groups of 10 men each. The decision task fell between the 10 and 20 min samples.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "placebo_tsst_male"
+      ],
+      "unit": "nmol/l",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 15.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.4,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 47,
+          "value": 13.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.3,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 56,
+          "value": 12.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.2,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 66,
+          "value": 11.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.1,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2, dotted line with squares (control - male), values and SE bars read from the plot; the quote gives the sampling times (Materials and methods, Assessment of biological stress markers)",
+        "quote": "at four points in time (1 min before and 1, 10, and 20 min after the TSST or p-TSST)"
+      }
+    },
+    {
+      "id": "control_female_salivary_cortisol_curve",
+      "description": "Salivary cortisol of control (placebo-TSST) women at baseline and 1, 10 and 20 min after the placebo-TSST. The paper prints no values: means and SEM are read from Figure 2 (reading precision about 0.3 nmol/L). n = 20: two control groups of 10 women each. The decision task fell between the 10 and 20 min samples.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "placebo_tsst_female"
+      ],
+      "unit": "nmol/l",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 12.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.7,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 47,
+          "value": 10.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 56,
+          "value": 9.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 66,
+          "value": 8.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.3,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2, dotted line with circles (control - female), values and SE bars read from the plot; the quote gives the sampling times (Materials and methods, Assessment of biological stress markers)",
+        "quote": "at four points in time (1 min before and 1, 10, and 20 min after the TSST or p-TSST)"
+      }
+    },
+    {
+      "id": "pre_tsst_male_salivary_cortisol",
+      "description": "Salivary cortisol of the men in the stress groups 1 min before the TSST, before any treatment (the same state as the control arm at minute 30). Mean and SEM read from Figure 2; n = 20 men, different people from the controls.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_tsst_male"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 14.5,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.4,
+        "n": 20
+      },
+      "location": {
+        "where": "Figure 2, solid line with squares (stress - male), baseline point, read from the plot; the quote gives the sampling time (Materials and methods, Assessment of biological stress markers)",
+        "quote": "at four points in time (1 min before and 1, 10, and 20 min after the TSST or p-TSST)"
+      }
+    },
+    {
+      "id": "pre_tsst_female_salivary_cortisol",
+      "description": "Salivary cortisol of the women in the stress groups 1 min before the TSST, before any treatment (the same state as the control arm at minute 30). Mean and SEM read from Figure 2; n = 20 women, different people from the controls.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_tsst_female"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 9.7,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 20
+      },
+      "location": {
+        "where": "Figure 2, solid line with circles (stress - female), baseline point, read from the plot; the quote gives the sampling time (Materials and methods, Assessment of biological stress markers)",
+        "quote": "at four points in time (1 min before and 1, 10, and 20 min after the TSST or p-TSST)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol 1, 10 and 20 min after the TSST in stressed men and women, and the stress against control differences (Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase at four time points, stress and control groups (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    }
+  ]
+}

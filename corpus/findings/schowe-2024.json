@@ -1,0 +1,788 @@
+{
+  "paper": "schowe-2024",
+  "citation": {
+    "authors": "Schowe AM, Czamara D, Lahti-Pulkkinen M, et al.",
+    "title": "Serial Diurnal Salivary Cortisol Profiles in 667 Pregnant Women—Association With Cardiometabolic Complications",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2024,
+    "doi": "10.1210/clinem/dgae202",
+    "pmid": "38551148",
+    "pmcid": "PMC11403324"
+  },
+  "population": {
+    "n": 667,
+    "sex": "female",
+    "age_years": {
+      "mean": 34.63,
+      "sd": 4.82,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.82,
+      "sd": 3.93,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "667 pregnant women of the Finnish ITU study with singleton pregnancies (Table 1). Age is maternal age at delivery and BMI is prepregnancy BMI. 5.2% had hypertensive pregnancy disorders and 20.8% had gestational diabetes. Women under corticosteroid treatment were excluded. The stages contribute 402 (early), 530 (mid) and 486 (late) women.",
+    "traits": [
+      {
+        "name": "pregnancy",
+        "what": "pregnant; sampled in early, mid and late pregnancy",
+        "location": {
+          "where": "Results / Methods, Diurnal Salivary Cortisol",
+          "quote": "in early (<22 weeks, median = 19.3, IQR = 1.85), mid- (22-35 weeks, median = 25.7, IQR = 1.56), and late pregnancy (≥36 weeks, median 38.1, IQR = 1.28)"
+        }
+      },
+      {
+        "name": "ancestry_finnish",
+        "what": "recruited in the Helsinki and Uusimaa area of Finland, a Nordic population",
+        "location": {
+          "where": "Discussion, Strength and Limitations",
+          "quote": "participants in our sample were recruited from the Helsinki and Uusimaa Hospital District area in Finland, representing a Nordic, high-income population"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "early_pregnancy_day",
+      "description": "Free-living day in early pregnancy (median gestational week 19.3). The arm starts at 23:00 the night before and is asleep until the mean S1 time (7.13 h). Samples are placed at the mean clock times of Table 2. Meals are not reported and none are entered.",
+      "duration_min": 1440,
+      "start_hour": 23.0,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 488,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "sleep_wake"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "pregnancy",
+            "what": "early pregnancy, median gestational week 19.3",
+            "location": {
+              "where": "Methods, Diurnal Salivary Cortisol",
+              "quote": "in early (<22 weeks, median = 19.3, IQR = 1.85)"
+            }
+          },
+          {
+            "name": "ancestry_finnish",
+            "what": "recruited in the Helsinki and Uusimaa area of Finland, a Nordic population",
+            "location": {
+              "where": "Discussion, Strength and Limitations",
+              "quote": "participants in our sample were recruited from the Helsinki and Uusimaa Hospital District area in Finland, representing a Nordic, high-income population"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "mid_pregnancy_day",
+      "description": "Free-living day in mid pregnancy (median gestational week 25.7). The arm starts at 23:00 the night before and is asleep until the mean S1 time (7.16 h). Samples are placed at the mean clock times of Table 2. Meals are not reported and none are entered.",
+      "duration_min": 1442,
+      "start_hour": 23.0,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 490,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "sleep_wake"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "pregnancy",
+            "what": "mid pregnancy, median gestational week 25.7",
+            "location": {
+              "where": "Methods, Diurnal Salivary Cortisol",
+              "quote": "mid- (22-35 weeks, median = 25.7, IQR = 1.56)"
+            }
+          },
+          {
+            "name": "ancestry_finnish",
+            "what": "recruited in the Helsinki and Uusimaa area of Finland, a Nordic population",
+            "location": {
+              "where": "Discussion, Strength and Limitations",
+              "quote": "participants in our sample were recruited from the Helsinki and Uusimaa Hospital District area in Finland, representing a Nordic, high-income population"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "late_pregnancy_day",
+      "description": "Free-living day in late pregnancy (median gestational week 38.1). The arm starts at 23:00 the night before and is asleep until the mean S1 time (7.58 h). Samples are placed at the mean clock times of Table 2. Meals are not reported and none are entered.",
+      "duration_min": 1460,
+      "start_hour": 23.0,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 515,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "sleep_wake"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "pregnancy",
+            "what": "late pregnancy, median gestational week 38.1",
+            "location": {
+              "where": "Methods, Diurnal Salivary Cortisol",
+              "quote": "late pregnancy (≥36 weeks, median 38.1, IQR = 1.28)"
+            }
+          },
+          {
+            "name": "ancestry_finnish",
+            "what": "recruited in the Helsinki and Uusimaa area of Finland, a Nordic population",
+            "location": {
+              "where": "Discussion, Strength and Limitations",
+              "quote": "participants in our sample were recruited from the Helsinki and Uusimaa Hospital District area in Finland, representing a Nordic, high-income population"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "early_cortisol_s1",
+      "description": "Salivary cortisol at S1 (awakening), early pregnancy; raw arithmetic mean and SD, n is the stage total",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "early_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 488,
+        "end_min": 489
+      },
+      "value": 3.44,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.56,
+        "n": 402
+      },
+      "location": {
+        "where": "Table 2, row 'S1', column 'Early pregnancy'",
+        "quote": "S1, μg/L | 3.44 (2.56) | 7.13 (1.15) | 3.59 (2.47) | 7.16 (1.11) | 3.02 (1.84) | 7.58 (1.17) | 0.25c"
+      }
+    },
+    {
+      "id": "early_cortisol_s2",
+      "description": "Salivary cortisol at S2 (awakening + 15 min), early pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "early_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 504,
+        "end_min": 505
+      },
+      "value": 2.71,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.77,
+        "n": 402
+      },
+      "location": {
+        "where": "Table 2, row 'S2', column 'Early pregnancy'",
+        "quote": "S2, μg/L | 2.71 (2.77) | 7.40 (1.14) | 2.96 (2.37) | 7.41 (1.10) | 2.65 (2.08) | 7.83 (1.16) | 0.21c"
+      }
+    },
+    {
+      "id": "early_cortisol_s3",
+      "description": "Salivary cortisol at S3 (awakening + 30 min), early pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "early_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 518,
+        "end_min": 519
+      },
+      "value": 2.7,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.37,
+        "n": 402
+      },
+      "location": {
+        "where": "Table 2, row 'S3', column 'Early pregnancy'",
+        "quote": "S3, μg/L | 2.70 (2.37) | 7.63 (1.13) | 2.85 (2.32) | 7.68 (1.11) | 2.78 (2.27) | 8.09 (1.15) | 0.28c"
+      }
+    },
+    {
+      "id": "early_cortisol_s4",
+      "description": "Salivary cortisol at S4 (mid-morning), early pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "early_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 694,
+        "end_min": 695
+      },
+      "value": 1.02,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.98,
+        "n": 402
+      },
+      "location": {
+        "where": "Table 2, row 'S4', column 'Early pregnancy'",
+        "quote": "S4, μg/L | 1.02 (0.98) | 10.57 (0.36) | 1.28 (1.79) | 10.63 (0.59) | 1.94 (1.78) | 10.61 (0.44) | 0.07e"
+      }
+    },
+    {
+      "id": "early_cortisol_s5",
+      "description": "Salivary cortisol at S5 (noon), early pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "early_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 789,
+        "end_min": 790
+      },
+      "value": 0.86,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.89,
+        "n": 402
+      },
+      "location": {
+        "where": "Table 2, row 'S5', column 'Early pregnancy'",
+        "quote": "S5, μg/L | 0.86 (0.89) | 12.15 (0.47) | 0.99 (0.85) | 12.30 (0.77) | 1.60 (1.36) | 12.19 (0.58) | 0.19c"
+      }
+    },
+    {
+      "id": "early_cortisol_s6",
+      "description": "Salivary cortisol at S6 (late afternoon), early pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "early_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 1094,
+        "end_min": 1095
+      },
+      "value": 0.53,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.65,
+        "n": 402
+      },
+      "location": {
+        "where": "Table 2, row 'S6', column 'Early pregnancy'",
+        "quote": "S6, μg/L | 0.53 (0.65) | 17.23 (0.58) | 0.69 (0.87) | 17.23 (0.65) | 1.10 (1.23) | 17.20 (0.72) | 0.05"
+      }
+    },
+    {
+      "id": "early_cortisol_s7",
+      "description": "Salivary cortisol at S7 (bedtime), early pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "early_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 1439,
+        "end_min": 1440
+      },
+      "value": 0.49,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.15,
+        "n": 402
+      },
+      "location": {
+        "where": "Table 2, row 'S7', column 'Early pregnancy'",
+        "quote": "S7, μg/L | 0.49 (1.15) | 22.99 (1.10) | 0.58 (0.96) | 23.02 (1.05) | 0.84 (1.07) | 23.31 (1.13) | 0.13d"
+      }
+    },
+    {
+      "id": "mid_cortisol_s1",
+      "description": "Salivary cortisol at S1 (awakening), mid pregnancy; raw arithmetic mean and SD, n is the stage total",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mid_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 490,
+        "end_min": 491
+      },
+      "value": 3.59,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.47,
+        "n": 530
+      },
+      "location": {
+        "where": "Table 2, row 'S1', column 'Mid pregnancy'",
+        "quote": "S1, μg/L | 3.44 (2.56) | 7.13 (1.15) | 3.59 (2.47) | 7.16 (1.11) | 3.02 (1.84) | 7.58 (1.17) | 0.25c"
+      }
+    },
+    {
+      "id": "mid_cortisol_s2",
+      "description": "Salivary cortisol at S2 (awakening + 15 min), mid pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mid_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 505,
+        "end_min": 506
+      },
+      "value": 2.96,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.37,
+        "n": 530
+      },
+      "location": {
+        "where": "Table 2, row 'S2', column 'Mid pregnancy'",
+        "quote": "S2, μg/L | 2.71 (2.77) | 7.40 (1.14) | 2.96 (2.37) | 7.41 (1.10) | 2.65 (2.08) | 7.83 (1.16) | 0.21c"
+      }
+    },
+    {
+      "id": "mid_cortisol_s3",
+      "description": "Salivary cortisol at S3 (awakening + 30 min), mid pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mid_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 521,
+        "end_min": 522
+      },
+      "value": 2.85,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.32,
+        "n": 530
+      },
+      "location": {
+        "where": "Table 2, row 'S3', column 'Mid pregnancy'",
+        "quote": "S3, μg/L | 2.70 (2.37) | 7.63 (1.13) | 2.85 (2.32) | 7.68 (1.11) | 2.78 (2.27) | 8.09 (1.15) | 0.28c"
+      }
+    },
+    {
+      "id": "mid_cortisol_s4",
+      "description": "Salivary cortisol at S4 (mid-morning), mid pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mid_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 698,
+        "end_min": 699
+      },
+      "value": 1.28,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.79,
+        "n": 530
+      },
+      "location": {
+        "where": "Table 2, row 'S4', column 'Mid pregnancy'",
+        "quote": "S4, μg/L | 1.02 (0.98) | 10.57 (0.36) | 1.28 (1.79) | 10.63 (0.59) | 1.94 (1.78) | 10.61 (0.44) | 0.07e"
+      }
+    },
+    {
+      "id": "mid_cortisol_s5",
+      "description": "Salivary cortisol at S5 (noon), mid pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mid_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 798,
+        "end_min": 799
+      },
+      "value": 0.99,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.85,
+        "n": 530
+      },
+      "location": {
+        "where": "Table 2, row 'S5', column 'Mid pregnancy'",
+        "quote": "S5, μg/L | 0.86 (0.89) | 12.15 (0.47) | 0.99 (0.85) | 12.30 (0.77) | 1.60 (1.36) | 12.19 (0.58) | 0.19c"
+      }
+    },
+    {
+      "id": "mid_cortisol_s6",
+      "description": "Salivary cortisol at S6 (late afternoon), mid pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mid_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 1094,
+        "end_min": 1095
+      },
+      "value": 0.69,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.87,
+        "n": 530
+      },
+      "location": {
+        "where": "Table 2, row 'S6', column 'Mid pregnancy'",
+        "quote": "S6, μg/L | 0.53 (0.65) | 17.23 (0.58) | 0.69 (0.87) | 17.23 (0.65) | 1.10 (1.23) | 17.20 (0.72) | 0.05"
+      }
+    },
+    {
+      "id": "mid_cortisol_s7",
+      "description": "Salivary cortisol at S7 (bedtime), mid pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mid_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 1441,
+        "end_min": 1442
+      },
+      "value": 0.58,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.96,
+        "n": 530
+      },
+      "location": {
+        "where": "Table 2, row 'S7', column 'Mid pregnancy'",
+        "quote": "S7, μg/L | 0.49 (1.15) | 22.99 (1.10) | 0.58 (0.96) | 23.02 (1.05) | 0.84 (1.07) | 23.31 (1.13) | 0.13d"
+      }
+    },
+    {
+      "id": "late_cortisol_s1",
+      "description": "Salivary cortisol at S1 (awakening), late pregnancy; raw arithmetic mean and SD, n is the stage total",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "late_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 515,
+        "end_min": 516
+      },
+      "value": 3.02,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.84,
+        "n": 486
+      },
+      "location": {
+        "where": "Table 2, row 'S1', column 'Late pregnancy'",
+        "quote": "S1, μg/L | 3.44 (2.56) | 7.13 (1.15) | 3.59 (2.47) | 7.16 (1.11) | 3.02 (1.84) | 7.58 (1.17) | 0.25c"
+      }
+    },
+    {
+      "id": "late_cortisol_s2",
+      "description": "Salivary cortisol at S2 (awakening + 15 min), late pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "late_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 530,
+        "end_min": 531
+      },
+      "value": 2.65,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.08,
+        "n": 486
+      },
+      "location": {
+        "where": "Table 2, row 'S2', column 'Late pregnancy'",
+        "quote": "S2, μg/L | 2.71 (2.77) | 7.40 (1.14) | 2.96 (2.37) | 7.41 (1.10) | 2.65 (2.08) | 7.83 (1.16) | 0.21c"
+      }
+    },
+    {
+      "id": "late_cortisol_s3",
+      "description": "Salivary cortisol at S3 (awakening + 30 min), late pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "late_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 545,
+        "end_min": 546
+      },
+      "value": 2.78,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.27,
+        "n": 486
+      },
+      "location": {
+        "where": "Table 2, row 'S3', column 'Late pregnancy'",
+        "quote": "S3, μg/L | 2.70 (2.37) | 7.63 (1.13) | 2.85 (2.32) | 7.68 (1.11) | 2.78 (2.27) | 8.09 (1.15) | 0.28c"
+      }
+    },
+    {
+      "id": "late_cortisol_s4",
+      "description": "Salivary cortisol at S4 (mid-morning), late pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "late_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 697,
+        "end_min": 698
+      },
+      "value": 1.94,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.78,
+        "n": 486
+      },
+      "location": {
+        "where": "Table 2, row 'S4', column 'Late pregnancy'",
+        "quote": "S4, μg/L | 1.02 (0.98) | 10.57 (0.36) | 1.28 (1.79) | 10.63 (0.59) | 1.94 (1.78) | 10.61 (0.44) | 0.07e"
+      }
+    },
+    {
+      "id": "late_cortisol_s5",
+      "description": "Salivary cortisol at S5 (noon), late pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "late_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 791,
+        "end_min": 792
+      },
+      "value": 1.6,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.36,
+        "n": 486
+      },
+      "location": {
+        "where": "Table 2, row 'S5', column 'Late pregnancy'",
+        "quote": "S5, μg/L | 0.86 (0.89) | 12.15 (0.47) | 0.99 (0.85) | 12.30 (0.77) | 1.60 (1.36) | 12.19 (0.58) | 0.19c"
+      }
+    },
+    {
+      "id": "late_cortisol_s6",
+      "description": "Salivary cortisol at S6 (late afternoon), late pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "late_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 1092,
+        "end_min": 1093
+      },
+      "value": 1.1,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.23,
+        "n": 486
+      },
+      "location": {
+        "where": "Table 2, row 'S6', column 'Late pregnancy'",
+        "quote": "S6, μg/L | 0.53 (0.65) | 17.23 (0.58) | 0.69 (0.87) | 17.23 (0.65) | 1.10 (1.23) | 17.20 (0.72) | 0.05"
+      }
+    },
+    {
+      "id": "late_cortisol_s7",
+      "description": "Salivary cortisol at S7 (bedtime), late pregnancy",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "late_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 1459,
+        "end_min": 1460
+      },
+      "value": 0.84,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.07,
+        "n": 486
+      },
+      "location": {
+        "where": "Table 2, row 'S7', column 'Late pregnancy'",
+        "quote": "S7, μg/L | 0.49 (1.15) | 22.99 (1.10) | 0.58 (0.96) | 23.02 (1.05) | 0.84 (1.07) | 23.31 (1.13) | 0.13d"
+      }
+    },
+    {
+      "id": "early_morning_peak",
+      "description": "Morning peak in early pregnancy: each woman's maximum of S1, S2 and S3, over the window spanning the mean S1 to S3 times",
+      "marker": "salivary_cortisol",
+      "statistic": "peak_value",
+      "protocols": [
+        "early_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 488,
+        "end_min": 519
+      },
+      "value": 4.18,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.09,
+        "n": 402
+      },
+      "location": {
+        "where": "Table 2, row 'Morning peak', column 'Early pregnancy'",
+        "quote": "Morning peak, μg/L | 4.18 (3.09) | 7.32 (1.14) | 4.38 (2.78) | 7.36 (1.12) | 3.77 (0.12) | 7.79 (1.18) | 0.30c"
+      }
+    },
+    {
+      "id": "mid_morning_peak",
+      "description": "Morning peak in mid pregnancy: each woman's maximum of S1, S2 and S3, over the window spanning the mean S1 to S3 times",
+      "marker": "salivary_cortisol",
+      "statistic": "peak_value",
+      "protocols": [
+        "mid_pregnancy_day"
+      ],
+      "window": {
+        "start_min": 490,
+        "end_min": 522
+      },
+      "value": 4.38,
+      "unit": "μg/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.78,
+        "n": 530
+      },
+      "location": {
+        "where": "Table 2, row 'Morning peak', column 'Mid pregnancy'",
+        "quote": "Morning peak, μg/L | 4.18 (3.09) | 7.32 (1.14) | 4.38 (2.78) | 7.36 (1.12) | 3.77 (0.12) | 7.79 (1.18) | 0.30c"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Late-pregnancy morning peak (Table 2): its printed SD is far out of line with every other SD in the row and table and looks like a misprint",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "AUCi and AUCg of ln(µg/L + 1) by pregnancy stage (Table 3): areas of a log(x+1)-transformed concentration, with no time unit printed",
+      "missing": {
+        "kind": "operator",
+        "name": "area_of_log_transformed_values"
+      }
+    },
+    {
+      "what": "Percentage of women with an absent cortisol awakening response by stage (Table 3, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "threshold_crossing"
+      }
+    },
+    {
+      "what": "Morning and diurnal cortisol by prepregnancy BMI of 25 or more against below 25 (Figures 4 and 5): plotted only as means of ln(µg/L + 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "mean_of_log_transformed_values"
+      }
+    },
+    {
+      "what": "Log-transformed mean cortisol by sampling time and stage (Figures 2 and 3), a transformed view of the Table 2 samples",
+      "missing": {
+        "kind": "operator",
+        "name": "mean_of_log_transformed_values"
+      }
+    },
+    {
+      "what": "Mixed-model coefficients for stage, time and the associations with BMI, hypertensive disorders and gestational diabetes (Tables 4-7)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Within-person intraclass correlations of cortisol samples and summary indices (Tables 2-5)",
+      "missing": {
+        "kind": "operator",
+        "name": "intraclass_correlation"
+      }
+    },
+    {
+      "what": "Awakening response in the comparison cohorts (446 non-pregnant women and 112 pregnant women, Exploratory Post Hoc Analyses): means and SDs printed without units",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    }
+  ]
+}

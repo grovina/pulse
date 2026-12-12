@@ -1,0 +1,173 @@
+{
+  "paper": "macfarlane-2014",
+  "citation": {
+    "authors": "Macfarlane DP, Raubenheimer PJ, Preston T et al.",
+    "title": "Effects of acute glucocorticoid blockade on metabolic dysfunction in patients with Type 2 diabetes with and without fatty liver",
+    "journal": "American Journal of Physiology - Gastrointestinal and Liver Physiology",
+    "year": 2014,
+    "doi": "10.1152/ajpgi.00030.2014",
+    "pmid": "25104497",
+    "pmcid": "PMC4187063"
+  },
+  "population": {
+    "n": 14,
+    "sex": "male",
+    "age_years": {
+      "mean": 58.6,
+      "sd": 6.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 31.9,
+      "sd": 4.5,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Fourteen men with Type 2 diabetes on metformin and a statin (Table 1, all patients). Age and BMI are mean ± SE in the paper (58.6 ± 1.7 yr; 31.9 ± 1.2 kg/m2). The SD is SE x sqrt(14), computed by the reader. The enrolment criteria were age 20-70 yr and BMI <40, and these are not entered as min/max.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "Fourteen patients with Type 2 diabetes on metformin",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "Fourteen patients with Type 2 diabetes were recruited from our hospital diabetes clinic."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "placebo_fasting",
+      "description": "Placebo visit of the crossover, morning after an overnight fast. Only the fasting sampling period (-30 to 0 min in the paper) is entered, as a short fasted arm. The tracer infusions and the later clamp are not entered.",
+      "duration_min": 31,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_fasting_glucose",
+      "description": "Fasting plasma glucose on the placebo visit (mean of -30 to 0 min samples), all 14 patients",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 2, Plasma glucose, Fasting, Placebo column",
+        "quote": "Fasting | 5.8 ± 0.2 | 7.1 ± 0.3 | <0.0001"
+      }
+    },
+    {
+      "id": "placebo_fasting_insulin",
+      "description": "Fasting plasma insulin on the placebo visit (mean of -30 to 0 min samples), all 14 patients",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 102.6,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 17.7,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 2, Plasma insulin, Fasting, Placebo column",
+        "quote": "Fasting | 78.6 ± 16.8 | 102.6 ± 17.7 | <0.05b"
+      }
+    },
+    {
+      "id": "placebo_fasting_glycerol",
+      "description": "Fasting plasma glycerol concentration on the placebo visit (-30 to 0 min samples per the Table 4 footnote), all 14 patients",
+      "marker": "glycerol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 48,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 4, Plasma glycerol, Fasting, Placebo column",
+        "quote": "Fasting | 53 ± 8 | 48 ± 7 | 0.21"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucocorticoid blockade arm (mifepristone plus metyrapone): glucose, insulin, glycerol, FFA, EGP and other results (Tables 2-5)",
+      "missing": {
+        "kind": "input",
+        "name": "glucocorticoid_blockade"
+      }
+    },
+    {
+      "what": "Low-dose hyperinsulinemic-euglycemic clamp (10 mU/m2/min) results on placebo: glucose, insulin, EGP, M value, glycerol and FFA Ra and suppression (Tables 2 and 4). The clamp start time is not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "High versus low liver fat subgroups (Tables 3 and 5). The groups were chosen by MRS liver fat, which the model cannot be told.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Rates of appearance of glycerol and FFA (per kg FFM), FFA oxidation and reesterification, and the isotope tracer series (Tables 4-5)",
+      "missing": {
+        "kind": "marker",
+        "name": "ra_glycerol_ffa"
+      }
+    },
+    {
+      "what": "Plasma FFA concentrations (Table 4), printed in 'mmol/l' as 561 etc., which is implausible and probably µmol/L misprinted",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "ACTH and cortisol time courses (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

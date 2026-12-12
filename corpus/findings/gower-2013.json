@@ -1,0 +1,245 @@
+{
+  "paper": "gower-2013",
+  "citation": {
+    "authors": "Gower BA, Alvarez JA, Bush NC, et al.",
+    "title": "Insulin sensitivity affects propensity to obesity in an ethnic-specific manner: results from two controlled weight loss intervention studies",
+    "journal": "Nutrition & Metabolism",
+    "year": 2013,
+    "doi": "10.1186/1743-7075-10-3",
+    "pmid": "23298367",
+    "pmcid": "PMC3571978"
+  },
+  "population": {
+    "n": 103,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Study 2 of the paper: 103 healthy, premenopausal European-American (n = 46) and African-American (n = 57) women, studied after diet-induced weight loss (with or without exercise) to BMI < 25 kg/m2 and then 4 weeks on a weight-maintenance diet. All had a family history of overweight. Nonsmokers, with no medication affecting body composition or metabolism. Age and BMI are given per arm from Table 2A. Each SD is computed here as SEM x sqrt(n).",
+    "traits": [
+      {
+        "name": "weight_reduced",
+        "what": "studied after weight loss from BMI 25-29.9 to BMI <25 kg/m2",
+        "location": {
+          "where": "Methods, Study 2: Participants and study design",
+          "quote": "“baseline” was taken as post weight loss, at which time all participants had a BMI of <25 kg/m2"
+        }
+      },
+      {
+        "name": "family_history_of_overweight",
+        "what": "family history of overweight in at least one first-degree relative",
+        "location": {
+          "where": "Methods, Study 2: Participants and study design",
+          "quote": "pre-menopausal women with a family history of overweight in at least one first-degree relative"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting_ea",
+      "description": "European-American women, post weight loss: three basal samples over 20 min after an overnight fast, as inpatients, before the IVGTT (the IVGTT is not entered)",
+      "duration_min": 21,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 34.7,
+          "sd": 6.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.7,
+          "sd": 1.36,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "weight_reduced",
+            "what": "studied after weight loss from BMI 25-29.9 to BMI <25 kg/m2",
+            "location": {
+              "where": "Methods, Study 2: Participants and study design",
+              "quote": "“baseline” was taken as post weight loss, at which time all participants had a BMI of <25 kg/m2"
+            }
+          },
+          {
+            "name": "family_history_of_overweight",
+            "what": "family history of overweight in at least one first-degree relative",
+            "location": {
+              "where": "Methods, Study 2: Participants and study design",
+              "quote": "pre-menopausal women with a family history of overweight in at least one first-degree relative"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "European-American",
+            "location": {
+              "where": "Results, paragraph on Table 2A",
+              "quote": "Ethnic/race composition of the participants was 44% European-American and 56% African-American."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasting_aa",
+      "description": "African-American women, post weight loss: three basal samples over 20 min after an overnight fast, as inpatients, before the IVGTT (the IVGTT is not entered)",
+      "duration_min": 21,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 34.5,
+          "sd": 6.04,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.9,
+          "sd": 0.755,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "weight_reduced",
+            "what": "studied after weight loss from BMI 25-29.9 to BMI <25 kg/m2",
+            "location": {
+              "where": "Methods, Study 2: Participants and study design",
+              "quote": "“baseline” was taken as post weight loss, at which time all participants had a BMI of <25 kg/m2"
+            }
+          },
+          {
+            "name": "family_history_of_overweight",
+            "what": "family history of overweight in at least one first-degree relative",
+            "location": {
+              "where": "Methods, Study 2: Participants and study design",
+              "quote": "pre-menopausal women with a family history of overweight in at least one first-degree relative"
+            }
+          },
+          {
+            "name": "ancestry_african_american",
+            "what": "African-American",
+            "location": {
+              "where": "Results, paragraph on Table 2A",
+              "quote": "Ethnic/race composition of the participants was 44% European-American and 56% African-American."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_ea",
+      "description": "Fasting glucose in weight-reduced European-American women (mean of three basal samples over 20 min)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ea"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 21
+      },
+      "value": 87,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1,
+        "n": 46
+      },
+      "location": {
+        "where": "Table 2A, row 'Fasting glucose', column EA (n = 46)",
+        "quote": "Fasting glucose (mg/dL) | 87 ± 1"
+      }
+    },
+    {
+      "id": "fasting_glucose_aa",
+      "description": "Fasting glucose in weight-reduced African-American women (mean of three basal samples over 20 min)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_aa"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 21
+      },
+      "value": 83,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1,
+        "n": 57
+      },
+      "location": {
+        "where": "Table 2A, row 'Fasting glucose', column AA (n = 57)",
+        "quote": "Fasting glucose (mg/dL) | 87 ± 1 | 83 ± 1**"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Study 2 fasting insulin by ethnic group (Table 2A). The row is printed as 8 ± 3 under a mean ± SEM header in both groups. At these group sizes that implies a between-person SD far out of keeping with the Study 1 insulin SEMs, so the kind of spread is doubtful.",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Study 1 fasting insulin, formerly overweight and never overweight, EA and AA (Table 1). The number of women in each of the four cells is not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Acute insulin response to glucose, 0-10 min (Tables 1 and 2A). The IVGTT glucose dose is given per m2 of body surface area, which is not printed.",
+      "missing": {
+        "kind": "input",
+        "name": "glucose_dose_per_body_surface_area"
+      }
+    },
+    {
+      "what": "Insulin sensitivity index SI from the tolbutamide- or insulin-modified IVGTT, by group (Tables 1 and 2A, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Body fat percentage by group (Tables 1 and 2A)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    },
+    {
+      "what": "Change in percent body fat and lean mass over the 1-year follow-up, also by median SI, glycemic load and AIRg (Table 2B, Figures 3 and 4)",
+      "missing": {
+        "kind": "timescale",
+        "name": "months_of_follow_up"
+      }
+    },
+    {
+      "what": "Correlations of free-living dietary glycemic load with fasting insulin and AIRg within each ethnic group (Results)",
+      "missing": {
+        "kind": "input",
+        "name": "free_living_diet"
+      }
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "paper": "marin-2012",
+  "citation": {
+    "authors": "Marin MF, Morin-Major JK, Schramek TE, et al.",
+    "title": "There Is No News Like Bad News: Women Are More Remembering and Stress Reactive after Reading Real Negative News than Men",
+    "journal": "PLoS ONE",
+    "year": 2012,
+    "doi": "10.1371/journal.pone.0047189",
+    "pmid": "23071755",
+    "pmcid": "PMC3468453"
+  },
+  "population": {
+    "n": 56,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 18.0,
+      "max": 35.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "56 analysed healthy francophone adults (14 men and 14 women per news condition), non-smokers on no medication, screened by phone for psychological and physical illness. The age limits 18 to 35 are the stated ages of participation; no mean or SD is printed. Four participants with baseline cortisol more than 2 SD above the mean were excluded by the authors. 14 of the 28 women used oral contraceptives (11 of 14 in the neutral condition, 3 of 14 in the negative condition)."
+  },
+  "protocols": [
+    {
+      "name": "men_seated_afternoon",
+      "description": "Men: 15 min rest after arrival, saliva sample 1 at minute 15, 10 min of silent on-screen news reading, samples 2 and 3 at minutes 25 and 35. Reading is treated as quiet rest. Sample minutes are 15, 15 + 10 and 15 + 10 + 10.",
+      "duration_min": 36,
+      "start_hour": 14.0,
+      "meals": [],
+      "prefast_hours": 2,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male"
+      }
+    },
+    {
+      "name": "women_seated_afternoon",
+      "description": "Women: 15 min rest after arrival, saliva sample 1 at minute 15, 10 min of silent on-screen news reading, samples 2 and 3 at minutes 25 and 35. Reading is treated as quiet rest. Sample minutes are 15, 15 + 10 and 15 + 10 + 10.",
+      "duration_min": 36,
+      "start_hour": 14.0,
+      "meals": [],
+      "prefast_hours": 2,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "men_neutral_salivary_cortisol_curve",
+      "description": "Salivary cortisol in men before and after reading neutral news (samples 1 to 3). Means are adjusted for emotionality and concern ratings. Values and SEM read from the plot, to about 0.003 ug/dL.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "men_seated_afternoon"
+      ],
+      "unit": "ug/dL",
+      "points": [
+        {
+          "t_min": 15,
+          "value": 0.143,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.018,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 25,
+          "value": 0.15,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.02,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 35,
+          "value": 0.152,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.02,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A, neutral (open circles), times 1 to 3; values and error bars read from the plot",
+        "quote": "Mean salivary cortisol levels in response to the newspaper task as a function of Time (1– baseline, 2– immediately following the newspaper task, 3– ten minutes after the end of the newspaper task) and Condition (neutral, negative) for men (panel A) and women (panel B)."
+      }
+    },
+    {
+      "id": "women_neutral_salivary_cortisol_curve",
+      "description": "Salivary cortisol in women before and after reading neutral news (samples 1 to 3); 11 of these 14 women used oral contraceptives. Adjusted means; values and SEM read from the plot, to about 0.003 ug/dL.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "women_seated_afternoon"
+      ],
+      "unit": "ug/dL",
+      "points": [
+        {
+          "t_min": 15,
+          "value": 0.13,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.02,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 25,
+          "value": 0.115,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.023,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 35,
+          "value": 0.122,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.023,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B, neutral (open circles), times 1 to 3; values and error bars read from the plot",
+        "quote": "Mean salivary cortisol levels in response to the newspaper task as a function of Time (1– baseline, 2– immediately following the newspaper task, 3– ten minutes after the end of the newspaper task) and Condition (neutral, negative) for men (panel A) and women (panel B)."
+      }
+    },
+    {
+      "id": "men_negative_group_baseline_salivary_cortisol",
+      "description": "Baseline salivary cortisol, before any news, in the 14 men later assigned to negative news (different people from the neutral group). Adjusted mean; value and SEM read from the plot.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_seated_afternoon"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 16
+      },
+      "value": 0.202,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.019,
+        "n": 14
+      },
+      "location": {
+        "where": "Figure 1A, negative (filled squares), time 1; value and error bar read from the plot",
+        "quote": "Mean salivary cortisol levels in response to the newspaper task as a function of Time (1– baseline, 2– immediately following the newspaper task, 3– ten minutes after the end of the newspaper task) and Condition (neutral, negative) for men (panel A) and women (panel B)."
+      }
+    },
+    {
+      "id": "women_negative_group_baseline_salivary_cortisol",
+      "description": "Baseline salivary cortisol, before any news, in the 14 women later assigned to negative news (different people from the neutral group). Adjusted mean; value and SEM read from the plot.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_seated_afternoon"
+      ],
+      "window": {
+        "start_min": 15,
+        "end_min": 16
+      },
+      "value": 0.116,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.018,
+        "n": 14
+      },
+      "location": {
+        "where": "Figure 1B, negative (filled squares), time 1; value and error bar read from the plot",
+        "quote": "Mean salivary cortisol levels in response to the newspaper task as a function of Time (1– baseline, 2– immediately following the newspaper task, 3– ten minutes after the end of the newspaper task) and Condition (neutral, negative) for men (panel A) and women (panel B)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol after reading negative news, samples 2 and 3, men and women (Figure 1)",
+      "missing": {
+        "kind": "input",
+        "name": "negative_news_exposure"
+      }
+    },
+    {
+      "what": "Salivary cortisol response to the Trier Social Stress Test, samples 4 to 8, by sex and news condition, including the women's negative-versus-neutral difference (Figures 2A and 2B)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Raw salivary cortisol around the Trier Social Stress Test in neutral-condition women and in a comparison group from another study (Figure 2C)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Delayed free recall of the news excerpts by sex and condition (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "memory_recall"
+      }
+    }
+  ]
+}

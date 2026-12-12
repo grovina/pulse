@@ -1,0 +1,332 @@
+{
+  "paper": "thompson-2014",
+  "citation": {
+    "authors": "Thompson DS, Boyne MS, Osmond C, et al.",
+    "title": "Limitations of fasting indices in the measurement of insulin sensitivity in Afro-Caribbean adults",
+    "journal": "BMC Research Notes",
+    "year": 2014,
+    "doi": "10.1186/1756-0500-7-98",
+    "pmid": "24555815",
+    "pmcid": "PMC3936907"
+  },
+  "population": {
+    "n": 110,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "110 non-diabetic Afro-Caribbean (Jamaican) adults from two observational studies: 60 from the Jamaican Birth Cohort studied by FSIVGTT and 50 studied by hyperinsulinemic euglycemic clamp (40 survivors of childhood malnutrition and 10 matched community controls). Diabetes was excluded by history, fasting glucose and OGTT. The paper does not call them healthy, so the status is unselected. Age and BMI are given per arm and sex (mean ± SD, Table 1).",
+    "traits": [
+      {
+        "name": "ancestry_afro_caribbean",
+        "what": "Afro-Caribbean adults",
+        "location": {
+          "where": "Findings, Background",
+          "quote": "we compared a simple surrogate measure of insulin resistance/sensitivity, HOMA-IR to measures derived from HEC and FSIVGTT in 110 non-diabetic Afro-Caribbean adults."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fsivgtt_men_fasting",
+      "description": "Men of the FSIVGTT study, fasting state in the morning after a 10 hour fast, before the glucose bolus (the test itself is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 23.1,
+          "sd": 0.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.4,
+          "sd": 3.4,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fsivgtt_women_fasting",
+      "description": "Women of the FSIVGTT study, fasting state in the morning after a 10 hour fast, before the glucose bolus (the test itself is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 23.1,
+          "sd": 0.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.6,
+          "sd": 8.4,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "hec_men_fasting",
+      "description": "Men of the clamp study, fasting state in the morning after a 10 hour overnight fast, before the clamp (the clamp itself is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 27.6,
+          "sd": 9.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.3,
+          "sd": 3.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_afro_caribbean",
+            "what": "Afro-Caribbean adults",
+            "location": {
+              "where": "Findings, Background",
+              "quote": "we compared a simple surrogate measure of insulin resistance/sensitivity, HOMA-IR to measures derived from HEC and FSIVGTT in 110 non-diabetic Afro-Caribbean adults."
+            }
+          },
+          {
+            "name": "childhood_malnutrition_survivor",
+            "what": "40 of the 50 clamp participants were survivors of childhood malnutrition",
+            "location": {
+              "where": "Methods, Data collection",
+              "quote": "This included 40 survivors of childhood malnutrition and 10 age, sex and BMI-matched community controls who were never exposed to malnutrition."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "hec_women_fasting",
+      "description": "Women of the clamp study, fasting state in the morning after a 10 hour overnight fast, before the clamp (the clamp itself is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 27.0,
+          "sd": 7.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.8,
+          "sd": 5.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_afro_caribbean",
+            "what": "Afro-Caribbean adults",
+            "location": {
+              "where": "Findings, Background",
+              "quote": "we compared a simple surrogate measure of insulin resistance/sensitivity, HOMA-IR to measures derived from HEC and FSIVGTT in 110 non-diabetic Afro-Caribbean adults."
+            }
+          },
+          {
+            "name": "childhood_malnutrition_survivor",
+            "what": "40 of the 50 clamp participants were survivors of childhood malnutrition",
+            "location": {
+              "where": "Methods, Data collection",
+              "quote": "This included 40 survivors of childhood malnutrition and 10 age, sex and BMI-matched community controls who were never exposed to malnutrition."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fsivgtt_men_fasting_glucose",
+      "description": "Fasting plasma glucose, men of the FSIVGTT study (mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fsivgtt_men_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, FSIVGTT Male (n = 33)",
+        "quote": "Fasting glucose (mmol/l) l/L | 5.1 ± 0.3"
+      }
+    },
+    {
+      "id": "fsivgtt_women_fasting_glucose",
+      "description": "Fasting plasma glucose, women of the FSIVGTT study (mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fsivgtt_women_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, FSIVGTT Female (n = 27)",
+        "quote": "Fasting glucose (mmol/l) l/L | 4.9 ± 0.4"
+      }
+    },
+    {
+      "id": "hec_men_fasting_glucose",
+      "description": "Fasting plasma glucose, men of the clamp study (mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hec_men_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.7,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, HEC Male (n = 22)",
+        "quote": "Fasting glucose (mmol/l) l/L | 4.1 ± 0.7"
+      }
+    },
+    {
+      "id": "hec_women_fasting_glucose",
+      "description": "Fasting plasma glucose, women of the clamp study (mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hec_women_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 1, HEC Female (n = 28)",
+        "quote": "Fasting glucose (mmol/l) l/L | 4.3 ± 0.5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting insulin by sex and study, median with interquartile range (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "HOMA-IR by sex and study, median with interquartile range (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Clamp glucose disposal rate M by sex, median with interquartile range (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "The clamp as an intervention: insulin infused at 1 mIU/kg/min with glucose held at 5 mmol/L, but no clamp plasma insulin level is printed (Methods)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "FSIVGTT insulin sensitivity index SI by sex, a minimal-model fit given as median with interquartile range (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "FSIVGTT as an intervention: 0.3 g/kg glucose bolus with an intravenous insulin injection at 20 min; no glucose or insulin time course is reported (Methods)",
+      "missing": {
+        "kind": "input",
+        "name": "intravenous_insulin_bolus"
+      }
+    },
+    {
+      "what": "Age- and sex-adjusted partial correlations of HOMA-IR, SI and M with anthropometry, fasting glucose, fasting insulin and each other, including the pre-diabetes subgroup (Table 2, Figures 1-2, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "partial_correlation"
+      }
+    },
+    {
+      "what": "Percent body fat by sex and study (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    }
+  ]
+}

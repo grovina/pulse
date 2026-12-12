@@ -1,0 +1,266 @@
+{
+  "paper": "ryan-2013",
+  "citation": {
+    "authors": "Ryan AS, Li G, Blumenthal J, et al.",
+    "title": "Aerobic Exercise+Weight Loss Decreases Skeletal Muscle Myostatin Expression and Improves Insulin Sensitivity in Older Adults",
+    "journal": "Obesity (Silver Spring, Md.)",
+    "year": 2013,
+    "doi": "10.1002/oby.20216",
+    "pmid": "23687104",
+    "pmcid": "PMC3742694"
+  },
+  "population": {
+    "n": 33,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 61.0,
+      "sd": 5.7,
+      "min": 54.0,
+      "max": 77.0
+    },
+    "bmi": {
+      "mean": 31.2,
+      "sd": 4.0,
+      "min": 25.0,
+      "max": 46.0
+    },
+    "vo2max": {
+      "mean": 21.9,
+      "sd": 5.7,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Thirty-three overweight and obese, sedentary older adults (16 men, 17 postmenopausal women) at baseline. Glucose tolerance was mixed (19 normal, 11 impaired, 3 unconfirmed diabetes). Age (61 ± 1), BMI (31.2 ± 0.7, Table 1) and VO2max are mean ± SEM; the SDs here are computed as SEM x sqrt(33). Age and BMI ranges are from Methods: 'body mass index, BMI >25 kg/m2; range of 25–46 kg/m2) aged 54–77 years'. VO2max is from the baseline continuous treadmill test: 'VO2max:21.9 ± 1.0 ml/kg/min' (Abstract).",
+    "traits": [
+      {
+        "name": "mixed_glucose_tolerance",
+        "what": "19 normal glucose tolerance, 11 impaired glucose tolerance, 3 unconfirmed diabetes",
+        "location": {
+          "where": "Results, paragraph 2",
+          "quote": "At baseline, 19 subjects had normal glucose tolerance, 11 had impaired glucose tolerance, and 3 had unconfirmed diabetes"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting",
+      "description": "Baseline morning fasting state after a 12 h overnight fast, before the aerobic exercise and weight loss programme",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ogtt",
+      "description": "Baseline 75 g oral glucose tolerance test after a 12 h overnight fast, sampled at 0, 30, 60, 90 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Fasting plasma glucose before the intervention",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose', column Before",
+        "quote": "Fasting plasma glucose (mmol/l) | 5.4 ± 0.1"
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Fasting plasma insulin before the intervention",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 87,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma insulin', column Before",
+        "quote": "Fasting plasma insulin (pmol/l) | 87 ± 7"
+      }
+    },
+    {
+      "id": "baseline_fat_mass",
+      "description": "DXA total fat mass before the intervention",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 35.5,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.9,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass', column Before",
+        "quote": "Fat mass (kg) | 35.5 ± 1.9"
+      }
+    },
+    {
+      "id": "baseline_ogtt_glucose_auc",
+      "description": "Total trapezoidal glucose area over the baseline OGTT, 0 to 120 min. The table prints the unit as 'mmol/l/min'; it is read as mmol/L x min because the Methods define a trapezoidal total area.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 1271,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 51,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose AUC', column Before",
+        "quote": "Glucose AUC (mmol/l/min) | 1271 ± 51"
+      }
+    },
+    {
+      "id": "baseline_ogtt_insulin_auc",
+      "description": "Total trapezoidal insulin area over the baseline OGTT, 0 to 120 min. The table prints the unit as 'pmol/l/min'; it is read as pmol/L x min because the Methods define a trapezoidal total area.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 68607,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5499,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin AUC', column Before",
+        "quote": "Insulin AUC (pmol/l/min) | 68,607 ± 5499"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All values after 6 months of aerobic exercise training plus weight loss: fasting glucose and insulin, OGTT glucose and insulin AUC, fat mass, M and VO2max (Table 1, column After; Results)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Clamp glucose utilization M before the intervention, expressed per kg fat-free mass (Table 1); the clamp ran at measured plasma glucose and insulin levels",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Skeletal muscle myostatin mRNA and protein, basal and insulin-stimulated, and their correlations with M (Results, Figures 1-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "myostatin"
+      }
+    },
+    {
+      "what": "Serum myostatin, pooled and by sex (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "myostatin"
+      }
+    },
+    {
+      "what": "Skeletal muscle MyoD and myogenin mRNA, basal and insulin-stimulated (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_gene_expression"
+      }
+    },
+    {
+      "what": "Fat-free mass (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "fat_free_mass"
+      }
+    },
+    {
+      "what": "Percent body fat (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    },
+    {
+      "what": "CT visceral and subcutaneous abdominal fat areas, mid-thigh muscle and fat areas, and muscle attenuation (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "ct_tissue_area"
+      }
+    }
+  ]
+}

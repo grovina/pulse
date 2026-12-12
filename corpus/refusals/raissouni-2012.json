@@ -1,0 +1,68 @@
+{
+  "paper": "raissouni-2012",
+  "citation": {
+    "authors": "Raissouni N, Kolesnikov A, Purushothaman R, et al.",
+    "title": "Altered glucose disposition and insulin sensitivity in peri-pubertal first-degree relatives of women with polycystic ovary syndrome",
+    "journal": "International Journal of Pediatric Endocrinology",
+    "year": 2012,
+    "doi": "10.1186/1687-9856-2012-14",
+    "pmid": "22643321",
+    "pmcid": "PMC3477027"
+  },
+  "reported": [
+    {
+      "what": "Acute insulin response after an IV glucose bolus (25% dextrose, 2 mL/kg, max 25 g, over 1 min) in 21 healthy control girls and 18 first-degree relatives of women with PCOS, mean (SD). No unit is printed for AIRg in the table, its footnote or its definition.",
+      "location": {
+        "where": "Table 2, row 'AIRg', columns FDR-PCOS Group (n = 18) and Cd Group (n = 21)",
+        "quote": "AIRg | 80 (54) | 97 (43)"
+      }
+    },
+    {
+      "what": "The IVGTT protocol and the definition of AIRg (mean incremental insulin rise at 3 and 5 min). The serum glucose and insulin values sampled at 2, 3, 4 and 5 min are not reported.",
+      "location": {
+        "where": "Subjects and methods, Calculations",
+        "quote": "The acute insulin response (AIRg) was calculated as mean incremental rise in plasma insulin at 3 and 5 min after IV glucose."
+      }
+    },
+    {
+      "what": "HOMA-IR in both groups. It is a derived index, and the fasting glucose and insulin behind it are not printed.",
+      "location": {
+        "where": "Table 2, row 'HOMA-IR'",
+        "quote": "HOMA-IR | 3.45 (1.7)* | 2.04 (1.6)"
+      }
+    },
+    {
+      "what": "QUICKI in both groups, a derived index of fasting glucose and insulin.",
+      "location": {
+        "where": "Table 2, row 'QUICKI'",
+        "quote": "QUICKI | 0.32 (0.03) * | 0.35(0.02)"
+      }
+    },
+    {
+      "what": "Glucose disposal index, log10(AIRg x fasting glucose / fasting insulin), in both groups. It is a derived index.",
+      "location": {
+        "where": "Table 2, row 'GDI'",
+        "quote": "GDI | 2.6 (0.46) * | 2.98 (0.27)"
+      }
+    },
+    {
+      "what": "DHEA-S in both groups. The model has no series for it, and the table prints no unit.",
+      "location": {
+        "where": "Table 2, row 'DHEA-S'",
+        "quote": "DHEA-S | 63 (65) | 99.5 (71)"
+      }
+    },
+    {
+      "what": "Body fat percentage by bioelectrical impedance in both groups. The model's fat mass is in kg, and body weight is not printed.",
+      "location": {
+        "where": "Table 1, row 'Body Fat %'",
+        "quote": "Body Fat % | 25 ± 2.5 | 25.76 ± 3.2"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_not_printed"
+  },
+  "detail": "The one result the model could hold, the IVGTT acute insulin response (the healthy control arm included), has no printed unit: μU/ml appears only for fasting insulin in the HOMA-IR and QUICKI formulas, and the other results are derived indices, an unmodelled hormone or a body fat percentage, so printing the AIRg unit would allow a finding file."
+}

@@ -1,0 +1,217 @@
+{
+  "paper": "hill-2013",
+  "citation": {
+    "authors": "Hill KM, Stathis CG, Grinfeld E, et al.",
+    "title": "Co-ingestion of carbohydrate and whey protein isolates enhance PGC-1α mRNA expression: a randomised, single blind, cross over study",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "year": 2013,
+    "doi": "10.1186/1550-2783-10-8",
+    "pmid": "23402493",
+    "pmcid": "PMC3577454"
+  },
+  "population": {
+    "n": 6,
+    "sex": "male",
+    "age_years": {
+      "mean": 29.0,
+      "sd": 9.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "vo2max": {
+      "mean": 63.0,
+      "sd": 7.35,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Six healthy endurance-trained male cyclists and triathletes (Abstract: 'Six endurance trained male cyclists and triathletes'), weight 74 kg, height 183 cm. The paper gives mean ± SEM; the SDs for age (4 x sqrt(6)) and VO2max (3 x sqrt(6)) are computed. VO2max is from a maximal incremental cycle ergometer test (Methods, Preliminary measurements: 'Participants reported to the laboratory for a VO2 max cycling test on a cycle ergometer')."
+  },
+  "protocols": [
+    {
+      "name": "cho_exercise_trial",
+      "description": "CHO (control) trial after an overnight fast. 30 min rest run-in, then 60 min cycling at 70% VO2max (minutes 30-90), a 2 min break, then 90% VO2max to fatigue (minutes 92-103; printed mean 11:14 min, entered as 11 min). Intensity: 0.70 x 63 = 44.1 mL/kg/min, level (44.1-3.7)/31.7 = 1.27; 0.90 x 63 = 56.7 mL/kg/min, level (56.7-3.7)/31.7 = 1.67. Both are above 1.0, so the model is extrapolating. No intake during exercise is reported, and none is entered. The preceding 16-day diet with 2-day carbohydrate loading is not represented.",
+      "duration_min": 104,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "activity": {
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 90,
+            "level": 1.27
+          },
+          {
+            "from_min": 92,
+            "to_min": 103,
+            "level": 1.67
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "meals",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "cho_exercise_glucose_curve",
+      "description": "Plasma glucose, CHO trial: rest, 20, 40 and 60 min of cycling at 70% VO2max, and on completion of the 90% VO2max effort. Values and SEM are read by eye from Figure 1 (reading error about ±0.2 mmol/L).",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "cho_exercise_trial"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 29,
+          "value": 4.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 50,
+          "value": 5.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 70,
+          "value": 5.25,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 5.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 103,
+          "value": 7.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.55,
+            "n": 6
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1, CHO (solid line, circles), points REST, 20, 40, 60 and 0; values and error bars read from the plot",
+        "quote": "The exercise trial day consisted of 60 min cycling at 70% VO2 max, with blood samples taken at rest and every 20 min (rest, 20, 40, 60). This was followed by time to fatigue at 90% VO2 max and blood was taken on completion of this effort (0)."
+      }
+    },
+    {
+      "id": "cho_exercise_insulin_curve",
+      "description": "Plasma insulin, CHO trial: at rest and on completion of the 90% VO2max effort. Values and SEM are read by eye from Figure 2 (reading error about ±5 pmol/L). The samples at 20, 40 and 60 min of cycling are not entered because their error bars are hidden within the markers.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "cho_exercise_trial"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 29,
+          "value": 30.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.0,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 103,
+          "value": 48.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 11.0,
+            "n": 6
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2, CHO (solid line, circles), points REST and 0; values and error bars read from the plot",
+        "quote": "The exercise trial day consisted of 60 min cycling at 70% VO2 max, with blood samples taken at rest and every 20 min (rest, 20, 40, 60). This was followed by time to fatigue at 90% VO2 max and blood was taken on completion of this effort (0)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "CHO trial plasma insulin at 20, 40 and 60 min of cycling (Figure 2): error bars hidden within the markers, so no uncertainty can be read",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "CHO + WPI arm glucose and insulin at rest and during exercise (Figures 1 and 2): the same people, differing from the CHO arm by the preceding 16-day diet",
+      "missing": {
+        "kind": "input",
+        "name": "multi_day_diet"
+      }
+    },
+    {
+      "what": "Plasma glucose and insulin through the 6 h recovery in both arms, including the CHO + WPI insulin difference at 180 min (Figures 1 and 2): amounts per kg are given, but the timing of intake is not (only that CHO + WPI intake fell in the first 3 h)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Vastus lateralis glycogen at rest, after 70% and 90% VO2max and after 6 h recovery, both arms (Figure 3): a local concentration per dry weight, not the whole-body muscle glycogen pool in grams",
+      "missing": {
+        "kind": "input",
+        "name": "muscle_glycogen_per_dry_weight"
+      }
+    },
+    {
+      "what": "PGC-1α mRNA expression (Figure 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "pgc1a_mrna"
+      }
+    },
+    {
+      "what": "AMPK-α2 mRNA expression (Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "ampk_alpha2_mrna"
+      }
+    },
+    {
+      "what": "Glycogen synthase mRNA expression (Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "glycogen_synthase_mrna"
+      }
+    },
+    {
+      "what": "Time to fatigue at 90% VO2max in both arms (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "time_to_exhaustion"
+      }
+    }
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "paper": "kim-2014",
+  "citation": {
+    "authors": "Kim IY, Williams RH, Schutzler SE, et al.",
+    "title": "Acute lysine supplementation does not improve hepatic or peripheral insulin sensitivity in older, overweight individuals",
+    "journal": "Nutrition & Metabolism",
+    "year": 2014,
+    "doi": "10.1186/1743-7075-11-49",
+    "pmid": "25324894",
+    "pmcid": "PMC4198625"
+  },
+  "population": {
+    "n": 7,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 66.0,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 32.0,
+      "sd": 2.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Seven overweight or obese older Caucasian adults (4 men, 3 women; 175 cm, 98.3 kg; mean ± SD), weight stable, ranging from normal to impaired glucose tolerance, not on medicines or supplements affecting metabolism. Age and BMI are from Methods, Subjects. The abstract prints 66 ± 1 years and BMI 28 ± 2; the Methods BMI of 32 agrees with the printed height and weight and is used.",
+    "traits": [
+      {
+        "name": "impaired_glucose_tolerance",
+        "what": "ranged between normal glucose tolerance and impaired glucose tolerance",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "ranged between normal glucose tolerance (NGT) and impaired glucose tolerance (IGT)"
+        }
+      },
+      {
+        "name": "ancestry_white",
+        "what": "older Caucasian subjects",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "Seven overweight/obese older Caucasian subjects"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_control",
+      "description": "Control visit: 75 g oral glucose (Figure 1) after an overnight or post-absorptive fast, with no lysine, followed for 120 min. The drink also carried a 1-[13C] glucose tracer (40 mg/kg), and a 6,6-[2H2] glucose tracer was infused from -120 min. Neither tracer is entered as a separate input.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Plasma glucose during the control OGTT, mean and SEM. The 0 min point is printed in the text. Later points are read from Figure 2 (circles), with a reading error of about 2 mg/dL in both mean and SEM.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 112,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 169,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 11,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 169,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 14,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 167,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 21,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 70,
+          "value": 170,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 24,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 80,
+          "value": 169,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 22,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 168,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 20,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 105,
+          "value": 163,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 21,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 156,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 19,
+            "n": 7
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Glucose (0 min); Figure 2, upper panel, Control, read from the plot (30 to 120 min)",
+        "quote": "Fasting plasma glucose (112 ± 5, 111 ± 5 and 112 ± 5 mg/dl for the conditions of the control, 2 L and 5 L, respectively)"
+      }
+    },
+    {
+      "id": "ogtt_insulin_curve",
+      "description": "Plasma insulin during the control OGTT, mean and SEM. The 0 min point is printed in the text. Later points are read from Figure 2 (circles), with a reading error of about 3 uU/mL. Overlapping error bars make the 30 min SEM the least certain.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 10.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 87,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 30,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 92,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 22,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 78,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 16,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 72,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 15,
+            "n": 7
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Plasma Insulin (0 min); Figure 2, lower panel, Control, read from the plot (30 to 120 min)",
+        "quote": "Fasting plasma insulin was 10.6 ± 1.5, 12.0 ± 1.7 and 11.3 ± 1.0 uU/ml in the control, 2 L and 5 L conditions, respectively"
+      }
+    },
+    {
+      "id": "ogtt_glucose_auc",
+      "description": "Total trapezoidal glucose area, 0 to 120 min, control. The paper prints the unit as 'mg/dl●120 min'; the size matches the trapezoid of the plotted curve in mg/dL x min. The spread is taken as SEM, as in the figures.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "times": [
+        0,
+        30,
+        45,
+        60,
+        70,
+        80,
+        90,
+        105,
+        120
+      ],
+      "value": 19247,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1794,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, Glucose",
+        "quote": "Glucose AUC was similar (P = 0.86) at 19247 ± 1794, 17617 ± 1088 and 17193 ± 1175 mg/dl●120 min"
+      }
+    },
+    {
+      "id": "ogtt_insulin_auc",
+      "description": "Total trapezoidal insulin area, 0 to 120 min, control. The paper prints the unit as 'uU/ml ≅ 120 min'; the size matches the trapezoid of the plotted curve in uU/mL x min. The spread is taken as SEM, as in the figures.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 8979,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2020,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, Plasma Insulin",
+        "quote": "Insulin AUC was similar (P = 0.72) at 8979 ± 2020, 11730 ± 2864, and 10573 ± 2226 uU/ml"
+      }
+    },
+    {
+      "id": "ogtt_endogenous_ra_curve",
+      "description": "Endogenous glucose Ra during the control OGTT (dual tracer, Steele equation, 40 mL/kg). Each point is a sampling interval placed at its midpoint, rounded down to a whole minute. The first and last values are printed; the others are read from Figure 4, with a reading error of about 0.05 mg/kg/min and SEM about 0.1.",
+      "marker": "hepatic_output",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "unit": "mg/kg/min",
+      "points": [
+        {
+          "t_min": 37,
+          "value": 1.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 52,
+          "value": 1.47,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 65,
+          "value": 1.26,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 1.11,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 85,
+          "value": 0.97,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 97,
+          "value": 0.85,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 112,
+          "value": 0.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 7
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Glucose Kinetics (first and last intervals); Figure 4, Endogenous Glucose Ra, Control, read from the plot (other intervals)",
+        "quote": "Endogenous glucose Ra decreased (P < 0.0001) in the control (1.7 ± 0.1 to 0.8 ± 0.1 mg•kg-1•min-1)"
+      }
+    },
+    {
+      "id": "ogtt_glucose_rd_curve",
+      "description": "Glucose Rd during the control OGTT (Steele equation, 40 mL/kg). Each point is a sampling interval placed at its midpoint, rounded down to a whole minute. The first and last values are printed; the others are read from Figure 4, with a reading error of about 0.1 mg/kg/min and SEM about 0.2.",
+      "marker": "glucose_disposal",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "unit": "mg/kg/min",
+      "points": [
+        {
+          "t_min": 37,
+          "value": 3.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 52,
+          "value": 3.96,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 65,
+          "value": 4.08,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 4.17,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 85,
+          "value": 4.27,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 97,
+          "value": 4.37,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 112,
+          "value": 4.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 7
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Glucose Kinetics (first and last intervals); Figure 4, Glucose Rd, Control, read from the plot (other intervals)",
+        "quote": "Glucose Rd increased (P < 0.0001) in a similar fashion (P = 0.69) in the control (3.8 ± 0.3 to 4.4 ± 0.2 mg•kg-1•min-1)"
+      }
+    },
+    {
+      "id": "ogtt_total_ra_curve",
+      "description": "Total glucose Ra (oral plus endogenous, excluding the tracer infusion) during the control OGTT, mean and SEM, read from Figure 4 with a reading error of about 0.1 mg/kg/min. The series overlap; the control series was identified by its agreement with control Rd and the flat control glucose curve. Points are interval midpoints.",
+      "marker": "glucose_appearance",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "unit": "mg/kg/min",
+      "points": [
+        {
+          "t_min": 37,
+          "value": 3.75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 52,
+          "value": 3.97,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 65,
+          "value": 4.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 4.18,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 85,
+          "value": 4.23,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 97,
+          "value": 4.27,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 112,
+          "value": 4.22,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 7
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 4, Total Glucose Ra panel, Control, read from the plot",
+        "quote": "Glucose kinetics during the OGTT-DT in the control, 2 grams lysine, and 5 grams of lysine. Data are mean ± SEM."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "2 g and 5 g L-lysine co-ingestion arms: glucose and insulin curves and areas, endogenous and total Ra, Rd (Results, Figures 2 and 4)",
+      "missing": {
+        "kind": "input",
+        "name": "amino_acid_composition"
+      }
+    },
+    {
+      "what": "Glucose metabolic clearance rate over the OGTT (Results, Figure 4); the text and the figure axis also disagree on its scale",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_clearance"
+      }
+    },
+    {
+      "what": "HOMA-IR, Matsuda index, insulinogenic index and disposition index (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Exogenous (oral) glucose Ra during the OGTT, described in Results but with no values printed or plotted",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

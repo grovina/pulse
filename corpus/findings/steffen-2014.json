@@ -1,0 +1,287 @@
+{
+  "paper": "steffen-2014",
+  "citation": {
+    "authors": "Steffen PR, Fidalgo L, Schmuck D, et al.",
+    "title": "Psychotherapy participants show increased physiological responsiveness to a lab stressor relative to matched controls",
+    "journal": "Frontiers in Psychology",
+    "year": 2014,
+    "doi": "10.3389/fpsyg.2014.00795",
+    "pmid": "25120511",
+    "pmcid": "PMC4112910"
+  },
+  "population": {
+    "n": 90,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 23.0,
+      "sd": 4.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.4,
+      "sd": 3.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "College students: 42 outpatient psychotherapy patients at a university counseling center and 48 matched controls not receiving psychotherapy, about 57% female. Pooled age and BMI are as the text prints them ('approximately 23 (SD = 4.1) and the mean BMI was 23.4 (SD = 3.4)'). The printed pooled BMI equals the psychotherapy column of Table 1, while the control column is 24.3 (5.2), so each arm carries its own Table 1 values."
+  },
+  "protocols": [
+    {
+      "name": "rest_control",
+      "description": "Control students (56% female) sitting quietly watching a relaxing video for 15 min before the Trier Social Stress Test; BP and HR at minutes 11, 13 and 15",
+      "duration_min": 16,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.0,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.3,
+          "sd": 5.2,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "rest_psychotherapy",
+      "description": "Outpatient psychotherapy patients (57% female) sitting quietly watching a relaxing video for 15 min before the Trier Social Stress Test; BP and HR at minutes 11, 13 and 15",
+      "duration_min": 16,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 22.9,
+          "sd": 4.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.4,
+          "sd": 3.4,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "outpatient_psychotherapy",
+            "what": "psychotherapy patients of a university counseling center who had received one to two sessions",
+            "location": {
+              "where": "Materials and Methods, Participants",
+              "quote": "Psychotherapy patients entering the study had just begun psychotherapy and had received one to two sessions only."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "rest_sbp_control",
+      "description": "Resting systolic blood pressure at the end of the 15 min baseline, control group. The spread is read as SD: the text labels the same parenthesised age and BMI values as SD.",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_control"
+      ],
+      "window": {
+        "start_min": 11,
+        "end_min": 16
+      },
+      "value": 109,
+      "unit": "mm/Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 1, Baseline physiology, Control group (n = 48)",
+        "quote": "Systolic blood pressure (mm/Hg) | 108 (10) | 109 (11)"
+      }
+    },
+    {
+      "id": "rest_dbp_control",
+      "description": "Resting diastolic blood pressure at the end of the 15 min baseline, control group (parentheses read as SD)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_control"
+      ],
+      "window": {
+        "start_min": 11,
+        "end_min": 16
+      },
+      "value": 64,
+      "unit": "mm/Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 1, Baseline physiology, Control group (n = 48)",
+        "quote": "Diastolic blood pressure (mm/Hg) | 65 (7) | 64 (7)"
+      }
+    },
+    {
+      "id": "rest_hr_control",
+      "description": "Resting heart rate at the end of the 15 min baseline, control group (parentheses read as SD)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_control"
+      ],
+      "window": {
+        "start_min": 11,
+        "end_min": 16
+      },
+      "value": 73,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 1, Baseline physiology, Control group (n = 48)",
+        "quote": "Heart rate (bpm) | 69 (11) | 73 (11)"
+      }
+    },
+    {
+      "id": "rest_sbp_psychotherapy",
+      "description": "Resting systolic blood pressure at the end of the 15 min baseline, psychotherapy group (parentheses read as SD)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_psychotherapy"
+      ],
+      "window": {
+        "start_min": 11,
+        "end_min": 16
+      },
+      "value": 108,
+      "unit": "mm/Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10,
+        "n": 42
+      },
+      "location": {
+        "where": "Table 1, Baseline physiology, Psychotherapy group (n = 42)",
+        "quote": "Systolic blood pressure (mm/Hg) | 108 (10) | 109 (11)"
+      }
+    },
+    {
+      "id": "rest_dbp_psychotherapy",
+      "description": "Resting diastolic blood pressure at the end of the 15 min baseline, psychotherapy group (parentheses read as SD)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_psychotherapy"
+      ],
+      "window": {
+        "start_min": 11,
+        "end_min": 16
+      },
+      "value": 65,
+      "unit": "mm/Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7,
+        "n": 42
+      },
+      "location": {
+        "where": "Table 1, Baseline physiology, Psychotherapy group (n = 42)",
+        "quote": "Diastolic blood pressure (mm/Hg) | 65 (7) | 64 (7)"
+      }
+    },
+    {
+      "id": "rest_hr_psychotherapy",
+      "description": "Resting heart rate at the end of the 15 min baseline, psychotherapy group (parentheses read as SD)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_psychotherapy"
+      ],
+      "window": {
+        "start_min": 11,
+        "end_min": 16
+      },
+      "value": 69,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11,
+        "n": 42
+      },
+      "location": {
+        "where": "Table 1, Baseline physiology, Psychotherapy group (n = 42)",
+        "quote": "Heart rate (bpm) | 69 (11) | 73 (11)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Baseline salivary cortisol in both groups and in the text's baseline comparison (Table 1): sampled at minute 15, but the clock time of the session is not printed and the level depends strongly on it",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Recovery-period SBP, DBP, HR and salivary cortisol by group, including the higher cortisol and HR in the psychotherapy group (Table 1): they follow the Trier Social Stress Test",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "Cortisol reactivity, rising in the psychotherapy group and trending down in controls after the stressor (Results; no change values printed)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "Average across all tasks and math-task SBP, DBP and HR for high and low distress psychotherapy patients (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "SBP time course from baseline through speech, math and recovery by distress level (Figure 1): no error bars, and the stressor cannot be entered",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "Baseline SBP, DBP and HR for the high and low distress subgroups (Table 2): subsets of the psychotherapy arm already entered, so entering them would count the same people twice",
+      "missing": {
+        "kind": "population",
+        "name": "subgroup_of_entered_arm"
+      }
+    }
+  ]
+}

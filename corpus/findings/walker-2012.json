@@ -1,0 +1,126 @@
+{
+  "paper": "walker-2012",
+  "citation": {
+    "authors": "Walker CG, Loos RJF, Mander AP et al.",
+    "title": "Genetic predisposition to type 2 diabetes is associated with impaired insulin secretion but does not modify insulin resistance or secretion in response to an intervention to lower dietary saturated fat",
+    "journal": "Genes & Nutrition",
+    "year": 2012,
+    "doi": "10.1007/s12263-012-0284-8",
+    "pmid": "22350825",
+    "pmcid": "PMC3448035"
+  },
+  "population": {
+    "n": 377,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 53.2,
+      "sd": 9.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 28.8,
+      "sd": 4.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "377 white European participants of the RISCK trial with baseline IVGTT data, 58% female (Table 1), recruited at increased cardiometabolic risk by a study-specific score, with no diagnosis of type 2 diabetes. Enrolment age was 30 to 70 years. Age and BMI are mean (SD) from Table 1, whose footnote gives the characteristics as measured at entry into the study.",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "white European ancestry, self-reported",
+        "location": {
+          "where": "Methods, Study cohort",
+          "quote": "412 individuals of white European ancestry, based on self-reported ethnicity, were included in the analysis."
+        }
+      },
+      {
+        "name": "increased_cardiometabolic_risk",
+        "what": "at increased cardiometabolic risk according to a study-specific scoring system",
+        "location": {
+          "where": "Methods, Original RISCK trial study design",
+          "quote": "at increased cardiometabolic risk (according to a study-specific scoring system) but with no diagnosis of T2D"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "entry_fasting",
+      "description": "Fasting blood sample at entry into the study (Table 1 footnote), in the participants later analysed at baseline",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "entry_fasting_glucose",
+      "description": "Fasting glucose at study entry in the 377 participants analysed at baseline. The table prints no unit; the text gives fasting glucose in mM.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "entry_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 377
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column 'Participants analysed at baseline' (footnote: characteristics at entry into the study)",
+        "quote": "Fasting glucose | 5.5 (0.6)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Acute insulin response (AIRg, insulin area to 19 min of the IVGTT) at baseline by genetic score stratum, geometric mean and 95% CI (Fig. 1b); the glucose dose and protocol of the short IVGTT are not printed, only cited",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Insulin sensitivity index Si from the minimal model, by genetic score stratum (Fig. 1a)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Disposition index (Si x AIRg) by genetic score stratum (Fig. 1c)",
+      "missing": {
+        "kind": "marker",
+        "name": "disposition_index"
+      }
+    },
+    {
+      "what": "Per-allele effects of the type 2 diabetes genetic score and of single SNPs on Si, AIRg and DI at baseline (Results, Table 2, Fig. 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Per-allele effects of the genetic score on the change in Si, AIRg and DI after 24 weeks on each of five diets (Table 3)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_diet"
+      }
+    }
+  ]
+}

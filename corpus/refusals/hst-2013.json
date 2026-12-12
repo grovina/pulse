@@ -1,0 +1,33 @@
+{
+  "paper": "hst-2013",
+  "citation": {
+    "authors": "Høst C, Gormsen LC, Christensen B et al.",
+    "title": "Independent Effects of Testosterone on Lipid Oxidation and VLDL-TG Production",
+    "journal": "Diabetes",
+    "year": 2013,
+    "doi": "10.2337/db12-0440",
+    "pmid": "23193189",
+    "pmcid": "PMC3636625"
+  },
+  "reported": [
+    {
+      "what": "Respiratory quotient, lipid oxidation and glucose disposal by arm (eugonadal control, GnRH-agonist placebo, T50, T150), basal and clamp. The values are only in the Fig. 4 bar plots, and the text gives P values but no means.",
+      "location": {
+        "where": "Results, REE",
+        "quote": "The respiratory quotient (RQ) during clamp was significantly greater in all hypogonadal arms as compared with control (four-arm model, P = 0.03; two-arm model, P = 0.002) (Fig. 4A)"
+      }
+    },
+    {
+      "what": "VLDL-TG secretion and clearance by arm and period (Fig. 2C-D). The text gives only the percent suppression during the clamp, and the model has no VLDL-TG marker.",
+      "location": {
+        "where": "Results, VLDL-TG secretion and clearance",
+        "quote": "Δcontrol = 20.2% vs. Δplacebo = 22.2% vs. ΔT50 = 23.6% vs. ΔT150 = 31.5%"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "figure_only"
+  },
+  "detail": "The paper's trial-day numbers appear only in bar plots, and the text prints no value for the eugonadal basal period that a quote could carry. The hypogonadal arms and VLDL-TG kinetics also need inputs and markers the model lacks."
+}

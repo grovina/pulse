@@ -1,0 +1,770 @@
+{
+  "paper": "bozkurt-2012",
+  "citation": {
+    "authors": "Bozkurt L, Göbl CS, Tura A et al.",
+    "title": "Fatty Liver Index Predicts Further Metabolic Deteriorations in Women with Previous Gestational Diabetes",
+    "journal": "PLoS ONE",
+    "year": 2012,
+    "doi": "10.1371/journal.pone.0032710",
+    "pmid": "22393439",
+    "pmcid": "PMC3290578"
+  },
+  "population": {
+    "n": 97,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "68 women with previous gestational diabetes (pGDM) and 29 age-comparable controls with normal glucose tolerance in pregnancy (NGT), studied 3-6 months after delivery in Vienna. No age or BMI is printed for all 97 together, so each arm carries its group's mean and SD (Tables 1 and 2). pGDM arms are the three Fatty Liver Index (FLI) groups.",
+    "traits": [
+      {
+        "name": "postpartum",
+        "what": "3–6 months after delivery",
+        "location": {
+          "where": "Abstract",
+          "quote": "68 pGDM and 29 healthy controls were included 3–6 months after delivery"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ngt_fasting",
+      "description": "NGT controls, fasting sample after a 10-12 h overnight fast (11 h entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 11,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "healthy",
+        "age_years": {
+          "mean": 30.5,
+          "sd": 5.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.4,
+          "sd": 6.4,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "postpartum",
+            "what": "3–6 months after delivery",
+            "location": {
+              "where": "Abstract",
+              "quote": "68 pGDM and 29 healthy controls were included 3–6 months after delivery"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "g1_fasting",
+      "description": "pGDM with FLI≤20, fasting sample after a 10-12 h overnight fast (11 h entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 11,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 32.0,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.0,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "previous_gestational_diabetes",
+            "what": "women with previous gestational diabetes",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "women with pGDM (n = 68) were prospectively recruited 3–6 months after delivery"
+            }
+          },
+          {
+            "name": "postpartum",
+            "what": "3–6 months after delivery",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "women with pGDM (n = 68) were prospectively recruited 3–6 months after delivery"
+            }
+          },
+          {
+            "name": "fatty_liver_index_class",
+            "what": "FLI≤20",
+            "location": {
+              "where": "Methods, Fatty liver Index",
+              "quote": "G1 with FLI≤20, who have a very low risk for fatty liver"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "g2_fasting",
+      "description": "pGDM with 20<FLI<60, fasting sample after a 10-12 h overnight fast (11 h entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 11,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 32.6,
+          "sd": 4.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.9,
+          "sd": 2.2,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "previous_gestational_diabetes",
+            "what": "women with previous gestational diabetes",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "women with pGDM (n = 68) were prospectively recruited 3–6 months after delivery"
+            }
+          },
+          {
+            "name": "postpartum",
+            "what": "3–6 months after delivery",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "women with pGDM (n = 68) were prospectively recruited 3–6 months after delivery"
+            }
+          },
+          {
+            "name": "fatty_liver_index_class",
+            "what": "20<FLI<60",
+            "location": {
+              "where": "Methods, Fatty liver Index",
+              "quote": "G2 with 20<FLI<60, an intermediate group"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "g3_fasting",
+      "description": "pGDM with FLI≥60, fasting sample after a 10-12 h overnight fast (11 h entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 11,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 34.5,
+          "sd": 6.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 35.5,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "previous_gestational_diabetes",
+            "what": "women with previous gestational diabetes",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "women with pGDM (n = 68) were prospectively recruited 3–6 months after delivery"
+            }
+          },
+          {
+            "name": "postpartum",
+            "what": "3–6 months after delivery",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "women with pGDM (n = 68) were prospectively recruited 3–6 months after delivery"
+            }
+          },
+          {
+            "name": "fatty_liver_index_class",
+            "what": "FLI≥60",
+            "location": {
+              "where": "Methods, Fatty liver Index",
+              "quote": "the high risk group G3 with FLI≥60"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "g1_ogtt",
+      "description": "pGDM with FLI≤20, 75 g OGTT after a 10-12 h overnight fast (11 h entered)",
+      "duration_min": 61,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 11,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 32.0,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.0,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "previous_gestational_diabetes",
+            "what": "women with previous gestational diabetes",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "women with pGDM (n = 68) were prospectively recruited 3–6 months after delivery"
+            }
+          },
+          {
+            "name": "postpartum",
+            "what": "3–6 months after delivery",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "women with pGDM (n = 68) were prospectively recruited 3–6 months after delivery"
+            }
+          },
+          {
+            "name": "fatty_liver_index_class",
+            "what": "FLI≤20",
+            "location": {
+              "where": "Methods, Fatty liver Index",
+              "quote": "G1 with FLI≤20, who have a very low risk for fatty liver"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "g2_ogtt",
+      "description": "pGDM with 20<FLI<60, 75 g OGTT after a 10-12 h overnight fast (11 h entered)",
+      "duration_min": 61,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 11,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 32.6,
+          "sd": 4.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.9,
+          "sd": 2.2,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "previous_gestational_diabetes",
+            "what": "women with previous gestational diabetes",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "women with pGDM (n = 68) were prospectively recruited 3–6 months after delivery"
+            }
+          },
+          {
+            "name": "postpartum",
+            "what": "3–6 months after delivery",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "women with pGDM (n = 68) were prospectively recruited 3–6 months after delivery"
+            }
+          },
+          {
+            "name": "fatty_liver_index_class",
+            "what": "20<FLI<60",
+            "location": {
+              "where": "Methods, Fatty liver Index",
+              "quote": "G2 with 20<FLI<60, an intermediate group"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "g3_ogtt",
+      "description": "pGDM with FLI≥60, 75 g OGTT after a 10-12 h overnight fast (11 h entered)",
+      "duration_min": 61,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 11,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 34.5,
+          "sd": 6.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 35.5,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "previous_gestational_diabetes",
+            "what": "women with previous gestational diabetes",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "women with pGDM (n = 68) were prospectively recruited 3–6 months after delivery"
+            }
+          },
+          {
+            "name": "postpartum",
+            "what": "3–6 months after delivery",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "women with pGDM (n = 68) were prospectively recruited 3–6 months after delivery"
+            }
+          },
+          {
+            "name": "fatty_liver_index_class",
+            "what": "FLI≥60",
+            "location": {
+              "where": "Methods, Fatty liver Index",
+              "quote": "the high risk group G3 with FLI≥60"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "g1_ogtt_ffa",
+      "description": "Plasma FFA at fasting and 60 min of the 75 g OGTT, pGDM with FLI≤20. Table 2 heads these rows µmol/ml, which would be 1000-fold implausible; the unit entered, µmol/l, is the one the paper prints on the Figure 3 axis for the same data.",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "g1_ogtt"
+      ],
+      "unit": "umol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 540.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 212.8,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 94.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 42.2,
+            "n": 30
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, rows 'FFA at fasting' and 'FFA at 60 min', column G1; unit from the Figure 3 y-axis, 'FFA (µmol/l)'",
+        "quote": "FFA at fasting (µmol/ml) | 30 | 540.8±212.8 ; FFA at 60 min (µmol/ml) | 30 | 94.1±42.2†"
+      }
+    },
+    {
+      "id": "g2_ogtt_ffa",
+      "description": "Plasma FFA at fasting and 60 min of the 75 g OGTT, pGDM with 20<FLI<60. Unit taken from the Figure 3 axis (µmol/l); Table 2 prints µmol/ml.",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "g2_ogtt"
+      ],
+      "unit": "umol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 617.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 120.6,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 142.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 68.2,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, rows 'FFA at fasting' and 'FFA at 60 min', column G2; unit from the Figure 3 y-axis, 'FFA (µmol/l)'",
+        "quote": "FFA at fasting (µmol/ml) | 30 | 540.8±212.8 | 10 | 617.5±120.6 ; FFA at 60 min (µmol/ml) | 30 | 94.1±42.2† | 10 | 142.5±68.2§"
+      }
+    },
+    {
+      "id": "g3_ogtt_ffa",
+      "description": "Plasma FFA at fasting and 60 min of the 75 g OGTT, pGDM with FLI≥60. Unit taken from the Figure 3 axis (µmol/l); Table 2 prints µmol/ml.",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "g3_ogtt"
+      ],
+      "unit": "umol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 607.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 182.6,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 304.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 176.1,
+            "n": 13
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, rows 'FFA at fasting' and 'FFA at 60 min', column G3; unit from the Figure 3 y-axis, 'FFA (µmol/l)'",
+        "quote": "FFA at fasting (µmol/ml) | 30 | 540.8±212.8 | 10 | 617.5±120.6 | 13 | 607.4±182.6 | 0.414 ; FFA at 60 min (µmol/ml) | 30 | 94.1±42.2† | 10 | 142.5±68.2§ | 13 | 304.4±176.1"
+      }
+    },
+    {
+      "id": "ngt_fasting_glucose",
+      "description": "Fasting glucose, NGT controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 83.8,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.3,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column NGT",
+        "quote": "Fasting glucose(mg/dl) | 29 | 83.8±8.3†"
+      }
+    },
+    {
+      "id": "ngt_fasting_triglycerides",
+      "description": "Triglycerides, NGT controls (arithmetic mean; entered as a fasting value, as the table does not state the sampling time)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.7,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 44.8,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row 'TG', column NGT",
+        "quote": "TG (mg/dl) | 29 | 89.7±44.8"
+      }
+    },
+    {
+      "id": "g1_fasting_glucose",
+      "description": "Fasting glucose, pGDM with FLI≤20",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "g1_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 85.9,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.7,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose', column G1",
+        "quote": "Fasting glucose (mg/dl) | 33 | 85.9±10.7* †"
+      }
+    },
+    {
+      "id": "g2_fasting_glucose",
+      "description": "Fasting glucose, pGDM with 20<FLI<60",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "g2_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 95.0,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose', column G2",
+        "quote": "Fasting glucose (mg/dl) | 33 | 85.9±10.7* † | 20 | 95.0±15.0§"
+      }
+    },
+    {
+      "id": "g3_fasting_glucose",
+      "description": "Fasting glucose, pGDM with FLI≥60",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "g3_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 105.6,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 17.8,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose', column G3",
+        "quote": "Fasting glucose (mg/dl) | 33 | 85.9±10.7* † | 20 | 95.0±15.0§ | 15 | 105.6±17.8"
+      }
+    },
+    {
+      "id": "g1_leptin",
+      "description": "Total leptin, pGDM with FLI≤20 (entered as a fasting value; sampling time not stated for leptin)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "g1_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 10.6,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.8,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 2, row 'Leptin', column G1",
+        "quote": "Leptin (ng/ml) | 31 | 10.6±5.8* †"
+      }
+    },
+    {
+      "id": "g2_leptin",
+      "description": "Total leptin, pGDM with 20<FLI<60 (entered as a fasting value)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "g2_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 16.7,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.2,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, row 'Leptin', column G2",
+        "quote": "Leptin (ng/ml) | 31 | 10.6±5.8* † | 18 | 16.7±6.2§"
+      }
+    },
+    {
+      "id": "g3_leptin",
+      "description": "Total leptin, pGDM with FLI≥60 (entered as a fasting value)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "g3_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 25.6,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.2,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'Leptin', column G3",
+        "quote": "Leptin (ng/ml) | 31 | 10.6±5.8* † | 18 | 16.7±6.2§ | 12 | 25.6±10.2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "FFA at 10, 20, 30, 90 and 120 min of the OGTT by FLI group and in the total sample (Figure 3): individual dots and an unlabelled line, with no printed spread or error bars",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Fasting glucose and triglycerides of the insulin-sensitive and insulin-resistant pGDM subgroups (Table 1), split by the IVGTT insulin sensitivity index",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Glucose, insulin and C-peptide of the insulin-modified IVGTT and the OGTT (Methods); no concentrations are reported",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "HbA1c by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Oral glucose insulin sensitivity index, OGIS (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "ogis"
+      }
+    },
+    {
+      "what": "Adiponectin by FLI group (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "TNF-α, IL-6, usCRP, PAI-1, t-PA and fibrinogen by FLI group (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_and_coagulation_markers"
+      }
+    },
+    {
+      "what": "Correlation of FLI with hepatocellular lipid content by MRS (Results, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hepatic_lipid_content"
+      }
+    },
+    {
+      "what": "Incidence and hazard ratios of diabetes over 10 years by FLI group (Results)",
+      "missing": {
+        "kind": "timescale",
+        "name": "years_of_follow_up"
+      }
+    }
+  ]
+}

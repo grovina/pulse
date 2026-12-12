@@ -1,0 +1,150 @@
+{
+  "paper": "hogenkamp-2013",
+  "citation": {
+    "authors": "Hogenkamp P, Nilsson E, Chapman C, et al.",
+    "title": "Sweet taste perception not altered after acute sleep deprivation in healthy young men",
+    "journal": "Somnologie",
+    "year": 2013,
+    "doi": "10.1007/s11818-013-0606-0",
+    "pmid": "23807868",
+    "pmcid": "PMC3685700"
+  },
+  "population": {
+    "n": 16,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.0,
+      "sd": 3.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.6,
+      "sd": 2.4,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Sixteen healthy normal-weight non-smoking men with a self-reported regular sleep-wake rhythm, not on any medication, studied in a randomized balanced crossover. The paper prints age 23 +/- 0.9 years and BMI 23.6 +/- 0.6 kg/m2 and states that data are means (+/- SEM) unless otherwise indicated; the SDs here are computed as SEM x sqrt(16)."
+  },
+  "protocols": [
+    {
+      "name": "sleep_night",
+      "description": "Night with sleep permitted 22:30-06:30, fasting blood sample at 07:30. The preceding standardized day (three meals, one snack, two 30-min walks; amounts not reported) is not entered. The caloric preload comes after the sample and is not entered.",
+      "duration_min": 541,
+      "start_hour": 22.5,
+      "meals": [],
+      "prefast_hours": 3,
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 480,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "total_sleep_deprivation",
+      "description": "The same night spent awake with lights on (movies, games, books, bottled water), fasting blood sample at 07:30. The preceding standardized day is not entered.",
+      "duration_min": 541,
+      "start_hour": 22.5,
+      "meals": [],
+      "prefast_hours": 3,
+      "assumed": [
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "morning_glucose_after_sleep",
+      "description": "Plasma glucose at 07:30 after a night of sleep. The error is taken as SEM, following the Data analysis statement that data are means (+/- SEM) unless otherwise indicated; it is large for a fasting glucose with 16 subjects and is entered as printed.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sleep_night"
+      ],
+      "window": {
+        "start_min": 540,
+        "end_min": 541
+      },
+      "value": 5.3,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, Glucose and hormonal measurements (second value, Sleep); error type from Methods, Data analysis",
+        "quote": "Plasma glucose measurements did not differ between the TSD and sleep conditions (TSD vs Sleep, 5.4 ± 0.5 vs. 5.3 ± 0.4 mmol/l)."
+      }
+    },
+    {
+      "id": "morning_glucose_after_sleep_deprivation",
+      "description": "Plasma glucose at 07:30 after a night of total sleep deprivation. The error is taken as SEM, following the Data analysis statement that data are means (+/- SEM) unless otherwise indicated; it is large for a fasting glucose with 16 subjects and is entered as printed.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "total_sleep_deprivation"
+      ],
+      "window": {
+        "start_min": 540,
+        "end_min": 541
+      },
+      "value": 5.4,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, Glucose and hormonal measurements (first value, TSD); error type from Methods, Data analysis",
+        "quote": "Plasma glucose measurements did not differ between the TSD and sleep conditions (TSD vs Sleep, 5.4 ± 0.5 vs. 5.3 ± 0.4 mmol/l)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Absolute plasma total ghrelin at 07:30 after sleep and after total sleep deprivation (Results, Glucose and hormonal measurements)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Ratio of plasma total ghrelin, total sleep deprivation over sleep: only the two arm means, their SEMs and a one-tailed paired p value are printed, with no uncertainty for the within-subject ratio",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Hunger VAS ratings at 07:00, 08:00 and 08:30 and the change across the preload, in both conditions (Results, Appetite sensations)",
+      "missing": {
+        "kind": "marker",
+        "name": "hunger_rating"
+      }
+    },
+    {
+      "what": "Sweet taste intensity and pleasantness ratings of six sucrose concentrations, absolute and normalized (Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "sweet_taste_rating"
+      }
+    },
+    {
+      "what": "Polysomnographic sleep-onset latency, total sleep time, wake, sleep stages and sleep efficiency in the sleep condition (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "sleep_architecture"
+      }
+    }
+  ]
+}

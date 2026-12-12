@@ -1,0 +1,106 @@
+{
+  "paper": "petersons-2013",
+  "citation": {
+    "authors": "Petersons CJ, Mangelsdorf BL, Jenkins AB et al.",
+    "title": "Effects of Low-Dose Prednisolone on Hepatic and Peripheral Insulin Sensitivity, Insulin Secretion, and Abdominal Adiposity in Patients With Inflammatory Rheumatologic Disease",
+    "journal": "Diabetes Care",
+    "year": 2013,
+    "doi": "10.2337/dc12-2617",
+    "pmid": "23670996",
+    "pmcid": "PMC3747874"
+  },
+  "population": {
+    "n": 9,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 59.0,
+      "sd": 11.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Nine adults aged 40 years or older with inflammatory rheumatologic disease (mostly rheumatoid or seronegative arthritis), no diabetes, and no oral glucocorticoid for at least 6 months (non-GC users), studied at baseline before the prednisolone course. Age is mean (SD) from the Abstract. Sex and BMI are in Table 1, which is empty in the supplied text, so sex is entered as mixed on that basis.",
+    "traits": [
+      {
+        "name": "inflammatory_rheumatologic_disease",
+        "what": "inflammatory rheumatologic disease",
+        "location": {
+          "where": "Research Design and Methods, Subjects and study design",
+          "quote": "Subjects aged 40 years or older with inflammatory rheumatologic disease were recruited"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "basal_egp_fasted",
+      "description": "Overnight-fasted baseline (before prednisolone): 6,6-2H2 glucose infusion for 120 min with steady state at 90 to 120 min, used to estimate basal EGP. The tracer is not entered.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "nongc_basal_egp_baseline",
+      "description": "Basal endogenous glucose production in non-GC users before prednisolone, steady-state window 90 to 120 min of the tracer infusion",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_egp_fasted"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 120
+      },
+      "value": 2.44,
+      "unit": "mg/min/kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.46,
+        "n": 9
+      },
+      "location": {
+        "where": "Abstract",
+        "quote": "Prednisolone acutely increased basal EGP (2.44 ± 0.46 to 2.65 ± 0.35 mg/min/kg; P = 0.05)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Basal EGP after 7-10 days of prednisolone 6 mg daily, and in long-term prednisolone users (Abstract, Figure 1)",
+      "missing": {
+        "kind": "input",
+        "name": "prednisolone"
+      }
+    },
+    {
+      "what": "Insulin suppression of EGP during the low-dose clamp, and peripheral glucose disposal (Rd), M/I and nonoxidative disposal during the high-dose clamp (Results, Figures 1 and 2). Clamp insulin is given as an infusion rate (15 and 80 mU/m2/min), and plasma insulin is only in the Supplement.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "First- and second-phase insulin secretion from the IVGTT, measured as the insulin AUC to glucose AUC ratio in mU/mmol (Results, Figure 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "insulin_to_glucose_auc_ratio"
+      }
+    },
+    {
+      "what": "CT hepatic fat (Hounsfield units) and subcutaneous and visceral adipose tissue areas",
+      "missing": {
+        "kind": "marker",
+        "name": "visceral_adipose_tissue_area"
+      }
+    }
+  ]
+}

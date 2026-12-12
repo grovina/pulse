@@ -1,0 +1,808 @@
+{
+  "paper": "juvonen-2012",
+  "citation": {
+    "authors": "Juvonen KR, Lille ME, Laaksonen DE et al.",
+    "title": "Crosslinking with transglutaminase does not change metabolic effects of sodium caseinate in model beverage in healthy young individuals",
+    "journal": "Nutrition Journal",
+    "year": 2012,
+    "doi": "10.1186/1475-2891-11-35",
+    "pmid": "22657838",
+    "pmcid": "PMC3412744"
+  },
+  "population": {
+    "n": 13,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 23.3,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.7,
+      "sd": 1.4,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Thirteen healthy normal-weight young adults (11 female, 2 male) with normal glucose tolerance by 75 g OGTT, non-smokers, no medication except oral contraceptives. Table 1 prints mean and SEM (age 23.3, SEM 1.1; BMI 21.7, SEM 0.4); SD computed here as SEM x sqrt(13)."
+  },
+  "protocols": [
+    {
+      "name": "cas_drink",
+      "description": "500 g sodium caseinate and glucose beverage with 100 ml water after an overnight (10-12 h) fast, seated, sampled 0-240 min (Table 3: protein 28.6 g, carbohydrate 41.0 g, fat 0.3 g)",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "prefast_hours": 11,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 41.0,
+          "fat_g": 0.3,
+          "protein_g": 28.6,
+          "protein_source": "casein",
+          "form": "liquid",
+          "food": "sodium caseinate and glucose orange beverage"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "cas_tg_drink",
+      "description": "500 g transglutaminase-crosslinked sodium caseinate and glucose beverage with 100 ml water after an overnight fast (Table 3: protein 28.6 g, carbohydrate 39.7 g, fat 0.3 g)",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "prefast_hours": 11,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 39.7,
+          "fat_g": 0.3,
+          "protein_g": 28.6,
+          "protein_source": "casein",
+          "form": "liquid",
+          "food": "crosslinked sodium caseinate and glucose orange beverage"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "whey_drink",
+      "description": "500 g whey protein isolate and glucose beverage with 100 ml water after an overnight fast (Table 3: protein 30.0 g, carbohydrate 38.2 g, fat 0.1 g)",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "prefast_hours": 11,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 38.2,
+          "fat_g": 0.1,
+          "protein_g": 30.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein isolate and glucose orange beverage"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt",
+      "description": "Screening 75 g oral glucose tolerance test (glucose in 300 ml water) after an overnight fast",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 11,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose in 300 ml water"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "resting_morning",
+      "description": "Resting fasted morning for the participant-characteristics blood pressure (time and conditions of measurement not stated)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 11,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "cas_glucose_curve",
+      "description": "Plasma glucose after the caseinate beverage (open circles), read from the plot to about 0.1 mmol/L",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "cas_drink"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 6.25,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 5.55,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.27,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 3.85,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 3.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 3.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 4.05,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 13
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, caseinate series (values and SEM bars read from the plot)",
+        "quote": "Values are means ± SEM, n = 13."
+      }
+    },
+    {
+      "id": "cas_tg_glucose_curve",
+      "description": "Plasma glucose after the crosslinked caseinate beverage (filled circles), read from the plot to about 0.1 mmol/L",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "cas_tg_drink"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 5.85,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 3.85,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 3.65,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 3.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 4.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.65,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 4.95,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 13
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, transglutaminase-treated caseinate series (values and SEM bars read from the plot)",
+        "quote": "Values are means ± SEM, n = 13."
+      }
+    },
+    {
+      "id": "whey_glucose_curve",
+      "description": "Plasma glucose after the whey beverage (triangles), read from the plot to about 0.1 mmol/L",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "whey_drink"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.15,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 6.25,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 6.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 4.25,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 3.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 3.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 4.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 13
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, whey protein series (values and SEM bars read from the plot)",
+        "quote": "Values are means ± SEM, n = 13."
+      }
+    },
+    {
+      "id": "cas_insulin_curve",
+      "description": "Plasma insulin after the caseinate beverage, read from the plot to about 10 pmol/L",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "cas_drink"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 35,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 213,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 40,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 515,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 75,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 363,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 52,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 268,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 33,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 165,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 22,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 108,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 20,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 32,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 22,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5,
+            "n": 13
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2B, caseinate series (values and SEM bars read from the plot)",
+        "quote": "Values are means ± SEM, n = 13."
+      }
+    },
+    {
+      "id": "cas_tg_insulin_curve",
+      "description": "Plasma insulin after the crosslinked caseinate beverage, read from the plot to about 10 pmol/L",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "cas_tg_drink"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 35,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 230,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 42,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 540,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 70,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 432,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 55,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 296,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 37,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 202,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 26,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 102,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 22,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 30,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 23,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5,
+            "n": 13
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2B, transglutaminase-treated caseinate series (values and SEM bars read from the plot)",
+        "quote": "Values are means ± SEM, n = 13."
+      }
+    },
+    {
+      "id": "whey_insulin_curve",
+      "description": "Plasma insulin after the whey beverage, read from the plot to about 10 pmol/L. The 30, 45 and 60 min points are hidden behind other markers and are omitted.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "whey_drink"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 35,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 193,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 32,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 172,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 22,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 140,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 22,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 37,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 22,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5,
+            "n": 13
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2B, whey protein series (values and SEM bars read from the plot)",
+        "quote": "Values are means ± SEM, n = 13."
+      }
+    },
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Fasting and 2-h plasma glucose in the screening 75 g OGTT",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 13
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, rows 'Plasma glucose, 0 min' and 'Plasma glucose, 120 min' (columns Value and SEM)",
+        "quote": "Plasma glucose, 0 min (mmol/l) | 5.3 | 0.1 ; Plasma glucose, 120 min (mmol/l) | 5.2 | 0.3"
+      }
+    },
+    {
+      "id": "resting_sbp",
+      "description": "Systolic blood pressure from the participant characteristics",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "resting_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 116.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.9,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure' (columns Value and SEM)",
+        "quote": "Systolic blood pressure (mm Hg) | 116.0 | 2.9"
+      }
+    },
+    {
+      "id": "resting_dbp",
+      "description": "Diastolic blood pressure from the participant characteristics",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "resting_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 72.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.9,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure' (columns Value and SEM)",
+        "quote": "Diastolic blood pressure (mm Hg) | 72.2 | 1.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "plasma insulin at 30, 45 and 60 min after the whey beverage (Figure 2B), where the whey marker is hidden behind the other series",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "individual plasma amino acids, BCAA, essential and total amino acids by beverage, n = 10 (Figures 3 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "gastric half-emptying time, lag time and emptying coefficient from the 13C-acetate breath test (Results, 'Gastric emptying'); no values are printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "visual analogue scale ratings of hunger, satiety, desire to eat, fullness and thirst (Results; data not shown)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite"
+      }
+    },
+    {
+      "what": "protein intake from food diaries for the rest of the study day, crosslinked against native caseinate (Results, 'Food consumption')",
+      "missing": {
+        "kind": "marker",
+        "name": "food_intake"
+      }
+    }
+  ]
+}

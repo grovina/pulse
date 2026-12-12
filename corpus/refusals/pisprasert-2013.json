@@ -1,0 +1,61 @@
+{
+  "paper": "pisprasert-2013",
+  "citation": {
+    "authors": "Pisprasert V, Ingram KH, Lopez-Davila MF, et al.",
+    "title": "Limitations in the Use of Indices Using Glucose and Insulin Levels to Predict Insulin Sensitivity",
+    "journal": "Diabetes Care",
+    "year": 2013,
+    "doi": "10.2337/dc12-0840",
+    "pmid": "23223406",
+    "pmcid": "PMC3609485"
+  },
+  "reported": [
+    {
+      "what": "Fasting plasma glucose and fasting serum insulin in European American and African American nondiabetic adults. The BMI-adjusted means are printed on the bars of Figure 1B and 1C, but the error bars are not labelled as SD, SEM or CI in the figure, caption or methods.",
+      "location": {
+        "where": "Research Design and Methods, Protocol (the values and unlabelled error bars are in Figure 1, panels B and C)",
+        "quote": "All procedures were conducted in the morning after a 10-h fast."
+      }
+    },
+    {
+      "what": "Clamp glucose disposal rate per kg of lean body mass in the two groups (Figure 1A), during a 200 mU/m2/min clamp held at 90 mg/dL. The error bars are unlabelled. The rate is per kg of lean mass, and no lean mass is available in the supplied text to convert it.",
+      "location": {
+        "where": "Research Design and Methods, Clamps (the values and unlabelled error bars are in Figure 1, panel A)",
+        "quote": "Plasma glucose was clamped at 90 mg/dL for at least 3 h."
+      }
+    },
+    {
+      "what": "Steady-state serum insulin during the clamp, mean and SD, for each group. This is the level the clamp imposes, so it would be a protocol input and not a finding.",
+      "location": {
+        "where": "Research Design and Methods, Clamps",
+        "quote": "The mean of clamp-induced steady insulin level in EAs and AAs was 579 (SD, 183) and 645 (SD, 178) µU/mL (P = not significant), respectively."
+      }
+    },
+    {
+      "what": "75 g OGTT sampled for glucose and insulin over three hours. No glucose or insulin values from the test are reported, only insulin sensitivity indices derived from them.",
+      "location": {
+        "where": "Research Design and Methods, Protocol",
+        "quote": "Participants received standard 75-g OGTT. Plasma glucose and insulin levels were obtained at 0, 30, 60, 90, 120, and 180 min."
+      }
+    },
+    {
+      "what": "BMI-adjusted correlations of clamp glucose disposal with fasting insulin, HOMA-IR and the other indices, overall and by race and sex (Table 2). The table body is not in the supplied text, and only the overall range of the correlations is printed in prose.",
+      "location": {
+        "where": "Results, paragraph on Table 2",
+        "quote": "with absolute r values ranging between 0.381 and 0.513 in overall cohort controlling for BMI"
+      }
+    },
+    {
+      "what": "Baseline characteristics of the study subjects by race and sex (Table 1). Only the table title is in the supplied text, so none of its values could be read.",
+      "location": {
+        "where": "Research Design and Methods, Study subjects",
+        "quote": "Study subjects included 240 nondiabetic participants: 141 EAs and 99 AAs. Baseline characteristics are shown in Table 1."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The only readable marker values are the group bars of Figure 1, whose error bars are not identified as SD, SEM or CI, and the Table 1 body is absent from the supplied text, so re-reading with Table 1 could turn this into a finding if it prints fasting values with a stated spread."
+}

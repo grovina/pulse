@@ -1,0 +1,382 @@
+{
+  "paper": "pamidi-2012",
+  "citation": {
+    "authors": "Pamidi S, Wroblewski K, Broussard J, et al.",
+    "title": "Obstructive Sleep Apnea in Young Lean Men",
+    "journal": "Diabetes Care",
+    "year": 2012,
+    "doi": "10.2337/dc12-0841",
+    "pmid": "22912423",
+    "pmcid": "PMC3476882"
+  },
+  "population": {
+    "n": 32,
+    "sex": "male",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 18.0,
+      "max": 30.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 18.0,
+      "max": 25.0
+    },
+    "status": "healthy",
+    "description": "Young lean men recruited as healthy volunteers: 20 controls without obstructive sleep apnea and 12 with it, frequency-matched from 52. The age (18-30 years) and BMI (18-25 kg/m2) ranges are the recruitment criteria, used because the group values in Table 1 are not in the text available (the Conclusions give only 'mean age <24 years; mean BMI <23 kg/m2'). The ancestry mix is that of the whole cohort of 52.",
+    "traits": [
+      {
+        "name": "ancestry_white_african_american_hispanic_and_asian",
+        "what": "36 (69%) Caucasians, 8 (15%) African Americans, 6 (12%) Hispanics, and 2 (4%) Asians (entire cohort, n = 52)",
+        "location": {
+          "where": "Results, paragraph 1",
+          "quote": "36 (69%) Caucasians, 8 (15%) African Americans, 6 (12%) Hispanics, and 2 (4%) Asians"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_control",
+      "description": "Men without obstructive sleep apnea: 75 g oral glucose in the morning after an overnight fast and an overnight laboratory polysomnogram, sampled to 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt_osa",
+      "description": "Men with mostly mild obstructive sleep apnea (AHI of 5 or more), otherwise screened as healthy: the same 75 g OGTT after an overnight fast and polysomnogram",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "obstructive_sleep_apnea",
+            "what": "AHI ≥5 events per hour; mild (AHI <15) in all but two men",
+            "location": {
+              "where": "Research Design and Methods, Polysomnography",
+              "quote": "OSA was defined as an AHI ≥5 events per hour."
+            }
+          },
+          {
+            "name": "ancestry_white_african_american_hispanic_and_asian",
+            "what": "36 (69%) Caucasians, 8 (15%) African Americans, 6 (12%) Hispanics, and 2 (4%) Asians (entire cohort, n = 52)",
+            "location": {
+              "where": "Results, paragraph 1",
+              "quote": "36 (69%) Caucasians, 8 (15%) African Americans, 6 (12%) Hispanics, and 2 (4%) Asians"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_ogtt_glucose_curve",
+      "description": "Plasma glucose at 30-120 min of the OGTT in men without OSA (mean, SEM). Read from the plot, to about ±3 mg/dL for both the means and the error bars.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 143.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 137.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 119.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 105.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1, upper panel, dashed line (values read from the plot; the quote gives the sampling times); error bars taken as SEM per Statistical analysis",
+        "quote": "At time 0 min, 75 g glucose was ingested, and blood samples were collected for the measurement of glucose and insulin concentrations at 30, 60, 90, and 120 min."
+      }
+    },
+    {
+      "id": "osa_ogtt_glucose_curve",
+      "description": "Plasma glucose at 30-120 min of the OGTT in men with OSA (mean, SEM). Read from the plot, to about ±3 mg/dL for both the means and the error bars.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_osa"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 153.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 9.0,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 154.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 12.0,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 128.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.0,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 110.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 12
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1, upper panel, solid line (values read from the plot; the quote gives the sampling times); error bars taken as SEM per Statistical analysis",
+        "quote": "At time 0 min, 75 g glucose was ingested, and blood samples were collected for the measurement of glucose and insulin concentrations at 30, 60, 90, and 120 min."
+      }
+    },
+    {
+      "id": "control_ogtt_insulin_curve",
+      "description": "Serum insulin at 30-120 min of the OGTT in men without OSA (mean, SEM). Read from the plot, to about ±10 pmol/L for both the means and the error bars.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 237.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 20.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 318.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 25.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 275.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 28.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 205.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 18.0,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1, lower panel, dashed line (values read from the plot; the quote gives the sampling times); error bars taken as SEM per Statistical analysis",
+        "quote": "At time 0 min, 75 g glucose was ingested, and blood samples were collected for the measurement of glucose and insulin concentrations at 30, 60, 90, and 120 min."
+      }
+    },
+    {
+      "id": "osa_ogtt_insulin_curve",
+      "description": "Serum insulin at 30-120 min of the OGTT in men with OSA (mean, SEM). Read from the plot, to about ±10 pmol/L for both the means and the error bars.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_osa"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 318.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 37.0,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 395.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 37.0,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 408.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 53.0,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 330.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 55.0,
+            "n": 12
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1, lower panel, solid line (values read from the plot; the quote gives the sampling times); error bars taken as SEM per Statistical analysis",
+        "quote": "At time 0 min, 75 g glucose was ingested, and blood samples were collected for the measurement of glucose and insulin concentrations at 30, 60, 90, and 120 min."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting (minute 0) glucose and insulin in both groups (Figure 1): the error bars at 0 min are too small to read",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting and 2-h glucose and insulin, incAUC glucose and incAUC insulin by group (Table 2, whose contents are not in the text available)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Blood pressure, fasting triglycerides and oxygen saturation by group (Table 1, whose contents are not in the text available)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "A1C by group (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Total, LDL and HDL cholesterol by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Sleep duration, efficiency and stages, arousal index and oxygen desaturation index by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "sleep_architecture"
+      }
+    },
+    {
+      "what": "Insulinogenic index and incAUC insulin / incAUC glucose ratio (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "ratio_of_increments_between_markers"
+      }
+    },
+    {
+      "what": "Men with OSA had 37% higher incremental insulin area than controls (Abstract, Results): a relative difference with no uncertainty in the text",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Matsuda index (27% lower with OSA) and HOMA-IR (Results, Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "matsuda_index"
+      }
+    },
+    {
+      "what": "Partial correlations of AHI and arousal index with the Matsuda index in all 52 men (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "matsuda_index"
+      }
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+{
+  "paper": "schfer-2007",
+  "citation": {
+    "authors": "Schäfer SA, Tschritter O, Machicao F et al.",
+    "title": "Impaired glucagon-like peptide-1-induced insulin secretion in carriers of transcription factor 7-like 2 (TCF7L2) gene polymorphisms",
+    "journal": "Diabetologia",
+    "year": 2007,
+    "doi": "10.1007/s00125-007-0753-6",
+    "pmid": "17661009",
+    "pmcid": "PMC2063563"
+  },
+  "population": {
+    "n": 1110,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "1,110 non-diabetic German participants (NGT and IGT) given a 75 g OGTT; GLP-1 was measured in a subgroup of 155. Each arm below is one rs7903146 genotype group with its own age and BMI. Arm SDs were computed as SEM x sqrt(n)."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_cc",
+      "description": "75 g OGTT at 08:00 after a 12 h overnight fast, rs7903146 C/C carriers. A 30 min run-in precedes the load so that the fasting mean can be taken over the run-in, so the clock start is 07:30 and the load is at minute 30. Samples 0, 30, 60, 90, 120 min after the load (GLP-1 at 0, 30, 120).",
+      "duration_min": 151,
+      "start_hour": 7.5,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 39.0,
+          "sd": 23.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.5,
+          "sd": 9.3,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "tcf7l2_rs7903146_genotype",
+            "what": "rs7903146 C/C (non-risk) genotype",
+            "location": {
+              "where": "Table 1 header",
+              "quote": "rs7903146"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_ct",
+      "description": "75 g OGTT at 08:00 after a 12 h overnight fast, rs7903146 C/T carriers. A 30 min run-in precedes the load, so the clock start is 07:30 and the load is at minute 30.",
+      "duration_min": 151,
+      "start_hour": 7.5,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 40.0,
+          "sd": 21.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.9,
+          "sd": 8.7,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "tcf7l2_rs7903146_genotype",
+            "what": "rs7903146 C/T (heterozygous risk allele) genotype",
+            "location": {
+              "where": "Table 1 header",
+              "quote": "rs7903146"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "cc_fasting_glucose",
+      "description": "Fasting plasma glucose, rs7903146 C/C, OGTT cohort of 1,110 (entered over the run-in)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_cc"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 546
+      },
+      "location": {
+        "where": "Table 1, plasma glucose, Fasting, C/C column",
+        "quote": "Fasting | 5.1 ± 0.02 | 5.1 ± 0.02 | 5.2 ± 0.07"
+      }
+    },
+    {
+      "id": "cc_2h_glucose",
+      "description": "2 h plasma glucose after 75 g OGTT, rs7903146 C/C",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_cc"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 6.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.07,
+        "n": 546
+      },
+      "location": {
+        "where": "Table 1, plasma glucose, 2 h, C/C column",
+        "quote": "2 h | 6.1 ± 0.07 | 6.2 ± 0.07 | 6.7 ± 0.2"
+      }
+    },
+    {
+      "id": "cc_fasting_insulin",
+      "description": "Fasting plasma insulin, rs7903146 C/C (entered over the run-in)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_cc"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 62.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.1,
+        "n": 546
+      },
+      "location": {
+        "where": "Table 1, plasma insulin, Fasting, C/C column",
+        "quote": "Fasting | 62.0 ± 2.1 | 53.4 ± 1.7 | 49.8 ± 3.1"
+      }
+    },
+    {
+      "id": "cc_2h_insulin",
+      "description": "2 h plasma insulin after 75 g OGTT, rs7903146 C/C",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_cc"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 442.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 19.0,
+        "n": 546
+      },
+      "location": {
+        "where": "Table 1, plasma insulin, 2 h, C/C column",
+        "quote": "2 h | 442 ± 19 | 356 ± 17 | 372 ± 34"
+      }
+    },
+    {
+      "id": "ct_fasting_glucose",
+      "description": "Fasting plasma glucose, rs7903146 C/T (entered over the run-in)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ct"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 474
+      },
+      "location": {
+        "where": "Table 1, plasma glucose, Fasting, C/T column",
+        "quote": "Fasting | 5.1 ± 0.02 | 5.1 ± 0.02 | 5.2 ± 0.07"
+      }
+    },
+    {
+      "id": "ct_2h_glucose",
+      "description": "2 h plasma glucose after 75 g OGTT, rs7903146 C/T",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ct"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 6.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.07,
+        "n": 474
+      },
+      "location": {
+        "where": "Table 1, plasma glucose, 2 h, C/T column",
+        "quote": "2 h | 6.1 ± 0.07 | 6.2 ± 0.07 | 6.7 ± 0.2"
+      }
+    },
+    {
+      "id": "ct_fasting_insulin",
+      "description": "Fasting plasma insulin, rs7903146 C/T (entered over the run-in)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ct"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 53.4,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.7,
+        "n": 474
+      },
+      "location": {
+        "where": "Table 1, plasma insulin, Fasting, C/T column",
+        "quote": "Fasting | 62.0 ± 2.1 | 53.4 ± 1.7 | 49.8 ± 3.1"
+      }
+    },
+    {
+      "id": "ct_2h_insulin",
+      "description": "2 h plasma insulin after 75 g OGTT, rs7903146 C/T",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ct"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 356.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 17.0,
+        "n": 474
+      },
+      "location": {
+        "where": "Table 1, plasma insulin, 2 h, C/T column",
+        "quote": "2 h | 442 ± 19 | 356 ± 17 | 372 ± 34"
+      }
+    },
+    {
+      "id": "cc_glp1_30min_ratio",
+      "description": "Total GLP-1 (RIA of GLP-1 plus its 9-36 metabolite) 30 min after 75 g glucose over fasting, rs7903146 C/C, GLP-1 subgroup (n=73). Computed as 34.1/16.1 = 2.118; SE = r*sqrt((2.1/34.1)^2+(0.9/16.1)^2) = 0.176, treating the two as independent (this overstates the error of a paired design). The paper's own fold increase (2.5 ± 0.2) is a different statistic.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "ogtt_cc"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.118,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.176,
+        "n": 73
+      },
+      "location": {
+        "where": "Table 2, GLP-1 (pmol/l), 0 min and 30 min rows, C/C column",
+        "quote": "0 min | 16.1 ± 0.9 | 17.3 ± 1.3 | 17.3 ± 2.0 ; 30 min | 34.1 ± 2.1 | 38.8 ± 4.0 | 38.1 ± 3.5"
+      }
+    },
+    {
+      "id": "ct_glp1_30min_ratio",
+      "description": "Total GLP-1 30 min after 75 g glucose over fasting, rs7903146 C/T, GLP-1 subgroup (n=67). Computed as 38.8/17.3 = 2.243; SE = 0.286 by propagation, treating the two as independent.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "ogtt_ct"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.243,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.286,
+        "n": 67
+      },
+      "location": {
+        "where": "Table 2, GLP-1 (pmol/l), 0 min and 30 min rows, C/T column",
+        "quote": "0 min | 16.1 ± 0.9 | 17.3 ± 1.3 | 17.3 ± 2.0 ; 30 min | 34.1 ± 2.1 | 38.8 ± 4.0 | 38.1 ± 3.5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "GLP-1 infusion (0.6 pmol/kg bolus then 1.5 pmol/kg/min) during a 10 mmol/L hyperglycaemic clamp, with first- and second-phase GLP-1-induced insulin secretion by genotype (Table 4, Fig. 1)",
+      "missing": {
+        "kind": "input",
+        "name": "glp1_infusion"
+      }
+    },
+    {
+      "what": "Arginine bolus (5 g) acute insulin response during the combined clamp (Table 4)",
+      "missing": {
+        "kind": "input",
+        "name": "arginine_bolus"
+      }
+    },
+    {
+      "what": "Hyperglycaemic clamp first- and second-phase insulin secretion indices (Table 4), expressed as insulin sums and means adjusted for covariates",
+      "missing": {
+        "kind": "operator",
+        "name": "adjusted_secretion_index"
+      }
+    },
+    {
+      "what": "IVGTT plus hyperinsulinaemic-euglycaemic clamp C-peptide and insulin secretion indices (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "adjusted_secretion_index"
+      }
+    },
+    {
+      "what": "OGTT insulin secretion (AUC C-peptide / AUC glucose), insulin/glucose ratio and Matsuda index by genotype (Tables 1 and 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "adjusted_secretion_index"
+      }
+    },
+    {
+      "what": "T/T genotype group values (n=90 OGTT; n=15 GLP-1 subgroup) and the other four SNPs",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "GLP-1 absolute levels at 0, 30 and 120 min (Table 2); only the ratio over fasting is entered",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    }
+  ]
+}

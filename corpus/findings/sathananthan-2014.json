@@ -1,0 +1,342 @@
+{
+  "paper": "sathananthan-2014",
+  "citation": {
+    "authors": "Sathananthan M, Ikramuddin S, Swain JM et al.",
+    "title": "The effect of vagal nerve blockade using electrical impulses on glucose metabolism in nondiabetic subjects",
+    "journal": "Diabetes, Metabolic Syndrome and Obesity: Targets and Therapy",
+    "year": 2014,
+    "doi": "10.2147/dmso.s65733",
+    "pmid": "25050073",
+    "pmcid": "PMC4103924"
+  },
+  "population": {
+    "n": 7,
+    "sex": "female",
+    "age_years": {
+      "mean": 53.1,
+      "sd": 4.76,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 37.3,
+      "sd": 3.18,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Seven obese, weight-stable women with impaired fasting glucose and chronic vagal nerve blockade (VNB) implants. Age 53.1 and BMI 37.3 are mean ± SEM from Results; SDs are SEM x sqrt(7), computed here. The 'VNB off' arm (device inactive for the preceding 2 weeks) is entered.",
+    "traits": [
+      {
+        "name": "vagal_blockade_implant",
+        "what": "implanted electrical vagal nerve blockade device, used daily for >12 months",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "At the time of recruitment, all participants were actively using their VNB devices on a daily basis for >12 months."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "vnb_off_mixed_meal",
+      "description": "Triple-tracer mixed meal at 09:00 (t=180 min of the arm) after an overnight fast, with the arm starting 3 h earlier at 06:00 (-180 min). VNB inactive for the preceding 2 weeks. Meal 510 kcal (61% carbohydrate, 19% protein, 21% fat), so carbs 510x0.61/4=77.8 g, protein 510x0.19/4=24.2 g, fat 510x0.21/9=11.9 g. Observed 6 h after the meal.",
+      "duration_min": 541,
+      "start_hour": 6.0,
+      "meals": [
+        {
+          "t_min": 180,
+          "carbs_g": 77.8,
+          "fat_g": 11.9,
+          "protein_g": 24.2,
+          "form": "solid",
+          "food": "scrambled eggs, Canadian bacon, Jell-O with 70 g glucose"
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "meals",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "off_fasting_glucose",
+      "description": "Fasting plasma glucose just before the meal, VNB off (basal -30 to 0 min)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "vnb_off_mixed_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 6.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, plasma glucose paragraph (second value = VNB off)",
+        "quote": "Fasting glucose (6.3±0.6 versus [vs] 6.1±0.6 mmol/L, P=0.11)"
+      }
+    },
+    {
+      "id": "off_glucose_peak",
+      "description": "Postmeal peak plasma glucose, VNB off",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "vnb_off_mixed_meal"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 541
+      },
+      "value": 10.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.2,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, plasma glucose paragraph (second value = VNB off)",
+        "quote": "Postmeal peak (10.7±1.2 vs 10.9±1.2 mmol/L, P=0.55)"
+      }
+    },
+    {
+      "id": "off_fasting_insulin",
+      "description": "Fasting plasma insulin, VNB off",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "vnb_off_mixed_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 66.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, insulin paragraph (second value = VNB off)",
+        "quote": "Fasting (74±12 vs 66±10 pmol/L, P=0.16)"
+      }
+    },
+    {
+      "id": "off_insulin_peak",
+      "description": "Postmeal peak plasma insulin, VNB off",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "vnb_off_mixed_meal"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 541
+      },
+      "value": 426.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 53.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, insulin paragraph (second value = VNB off)",
+        "quote": "postmeal peak insulin concentrations (412±69 vs 426±53 pmol/L, P=0.69)"
+      }
+    },
+    {
+      "id": "off_fasting_cpeptide",
+      "description": "Fasting C-peptide, VNB off",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "vnb_off_mixed_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 1.3,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, C-peptide text (second value = VNB off; Figure 1C axis labelled pmol/L, text nmol/L)",
+        "quote": "Fasting (1.3±0.1 vs 1.3±0.2 nmol/L, P=0.85)"
+      }
+    },
+    {
+      "id": "off_fasting_glucagon",
+      "description": "Fasting plasma glucagon, VNB off",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "vnb_off_mixed_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 62.0,
+      "unit": "ng/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, glucagon text (second value = VNB off)",
+        "quote": "fasting (66±8 vs 62±6 ng/L, P=0.25)"
+      }
+    },
+    {
+      "id": "off_glucagon_peak",
+      "description": "Postprandial peak plasma glucagon, VNB off",
+      "marker": "glucagon",
+      "statistic": "peak_value",
+      "protocols": [
+        "vnb_off_mixed_meal"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 541
+      },
+      "value": 76.0,
+      "unit": "ng/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, glucagon text (second value = VNB off)",
+        "quote": "peak (82±9 vs 76±7 ng/L, P=0.22)"
+      }
+    },
+    {
+      "id": "off_fasting_egp",
+      "description": "Fasting endogenous glucose production (tracer-derived), VNB off (basal -30 to 0 min)",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "vnb_off_mixed_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 15.2,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, EGP paragraph (second value = VNB off)",
+        "quote": "Fasting glucose production (Figure 2A) was unchanged by vagal blockade (15.4±0.9 vs 15.2±1.1 μmol/kg/min, P=0.48)"
+      }
+    },
+    {
+      "id": "off_meal_appearance_peak",
+      "description": "Peak rate of appearance of ingested glucose (RaO), VNB off",
+      "marker": "oral_glucose_appearance",
+      "statistic": "peak_value",
+      "protocols": [
+        "vnb_off_mixed_meal"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 541
+      },
+      "value": 55.0,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, meal appearance paragraph (second value = VNB off)",
+        "quote": "peak rate of appearance (46±3 vs 55±8 μmol/kg/min, P=0.35)"
+      }
+    },
+    {
+      "id": "off_glucose_disposal_peak",
+      "description": "Postprandial peak rate of glucose disposal, VNB off",
+      "marker": "glucose_disposal",
+      "statistic": "peak_value",
+      "protocols": [
+        "vnb_off_mixed_meal"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 541
+      },
+      "value": 60.0,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, glucose disposal paragraph (second value = VNB off)",
+        "quote": "Postprandial peak rate of glucose disposal (Figure 2C) (50±3 vs 60±8 μmol/kg/min, P=0.24)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "The same measures with VNB active (first value of each pair). The model has no input for the blockade, so the two arms are one protocol and only the VNB-off arm is entered to avoid double counting (Results)",
+      "missing": {
+        "kind": "input",
+        "name": "vagal_nerve_blockade"
+      }
+    },
+    {
+      "what": "Gastric emptying (t50 160 min, fraction emptied curve, Figure 4) and colonic transit geometric centre",
+      "missing": {
+        "kind": "marker",
+        "name": "gastric_emptying"
+      }
+    },
+    {
+      "what": "Oral minimal model indices: insulin action SI, beta-cell responsivity phi-total, disposition index, hepatic insulin extraction (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "minimal_model_indices"
+      }
+    },
+    {
+      "what": "Time to peak of meal appearance (31 vs 28 min), postprandial EGP suppression nadir, integrated 6 h glucose, insulin and Ra areas, postprandial C-peptide, glucagon nadir",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Full time courses of glucose, insulin, C-peptide, glucagon, EGP, Ra and disposal (Figures 1-2); error bars are small and only approximately readable",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

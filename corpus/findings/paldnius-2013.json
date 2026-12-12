@@ -1,0 +1,654 @@
+{
+  "paper": "paldnius-2013",
+  "citation": {
+    "authors": "Paldánius PM, Ivaska KK, Hovi P, et al.",
+    "title": "Total and Carboxylated Osteocalcin Associate with Insulin Levels in Young Adults Born with Normal or Very Low Birth Weight",
+    "journal": "PLoS ONE",
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0063036",
+    "pmid": "23658795",
+    "pmcid": "PMC3643916"
+  },
+  "population": {
+    "n": 332,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 18.0,
+      "max": 27.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "332 non-diabetic Finnish adults aged 18 to 27, all considered normoglycemic on a 75 g OGTT: 163 born preterm with very low birth weight (VLBW) and 169 born at term. Age (not split by sex) and BMI by sex are given on the arms (Table 1). Sex-specific rows of Table 2 are entered instead of the pooled rows, which are the same people. Arm n values come from Table 1; Table 2 analyses 331 people (138 men). Table 2 prints geometric means (SD); the SDs are read as multiplicative (geometric) SDs, which the paper does not say in those words, and entered as sd_log = ln(SD). Reference 18 (Hovi et al.) previously reported glucose regulation in this cohort.",
+    "traits": [
+      {
+        "name": "ancestry_finnish",
+        "what": "young Finnish adults",
+        "location": {
+          "where": "Results, paragraph 1",
+          "quote": "The cohort comprised 332 young Finnish adults born either with VLBW (n = 163; 92 females, 71 males) or at term (n = 169; 101 females, 68 males)."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_term_men",
+      "description": "75 g OGTT after an overnight fast of at least 10 h, men born at term; 30 min fasted run-in, load at minute 30, last sample at minute 150",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 22.5,
+          "sd": 2.2,
+          "min": 18.0,
+          "max": 27.0
+        },
+        "bmi": {
+          "mean": 23.3,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "ogtt_term_women",
+      "description": "75 g OGTT after an overnight fast of at least 10 h, women born at term; 30 min fasted run-in, load at minute 30, last sample at minute 150",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 22.5,
+          "sd": 2.2,
+          "min": 18.0,
+          "max": 27.0
+        },
+        "bmi": {
+          "mean": 22.7,
+          "sd": 3.7,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "ogtt_vlbw_men",
+      "description": "75 g OGTT after an overnight fast of at least 10 h, men born preterm with very low birth weight; 30 min fasted run-in, load at minute 30, last sample at minute 150",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 22.4,
+          "sd": 2.1,
+          "min": 18.0,
+          "max": 27.0
+        },
+        "bmi": {
+          "mean": 22.0,
+          "sd": 3.6,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_finnish",
+            "what": "young Finnish adults",
+            "location": {
+              "where": "Results, paragraph 1",
+              "quote": "The cohort comprised 332 young Finnish adults born either with VLBW (n = 163; 92 females, 71 males) or at term (n = 169; 101 females, 68 males)."
+            }
+          },
+          {
+            "name": "birth_weight_class",
+            "what": "very low birth weight, 600 to 1500 g, born preterm",
+            "location": {
+              "where": "Materials and Methods, Subjects",
+              "quote": "Birth weight ranged from 600 to 1500 g in the VLBW group"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_vlbw_women",
+      "description": "75 g OGTT after an overnight fast of at least 10 h, women born preterm with very low birth weight; 30 min fasted run-in, load at minute 30, last sample at minute 150",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 22.4,
+          "sd": 2.1,
+          "min": 18.0,
+          "max": 27.0
+        },
+        "bmi": {
+          "mean": 22.3,
+          "sd": 3.9,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_finnish",
+            "what": "young Finnish adults",
+            "location": {
+              "where": "Results, paragraph 1",
+              "quote": "The cohort comprised 332 young Finnish adults born either with VLBW (n = 163; 92 females, 71 males) or at term (n = 169; 101 females, 68 males)."
+            }
+          },
+          {
+            "name": "birth_weight_class",
+            "what": "very low birth weight, 600 to 1500 g, born preterm",
+            "location": {
+              "where": "Materials and Methods, Subjects",
+              "quote": "Birth weight ranged from 600 to 1500 g in the VLBW group"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "term_men_glucose_fasting",
+      "description": "Fasting plasma glucose, term-born men; geometric mean. sd_log is ln of the printed SD 1.1, read as multiplicative",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_term_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.09531,
+        "n": 68
+      },
+      "location": {
+        "where": "Table 2, Glucose (mmol/L), Fasting, row M, column Term",
+        "quote": "M | 4.9 (1.1) | 4.9 (1.1) | 0.874"
+      }
+    },
+    {
+      "id": "term_men_glucose_120",
+      "description": "Plasma glucose 120 min after the load, term-born men; geometric mean. sd_log is ln of the printed SD 1.3, read as multiplicative",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_term_men"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.26236,
+        "n": 68
+      },
+      "location": {
+        "where": "Table 2, Glucose (mmol/L), 120 min, row M, column Term",
+        "quote": "M | 4.9 (1.3) | 5.2 (1.2) | 0.167"
+      }
+    },
+    {
+      "id": "term_men_insulin_fasting",
+      "description": "Fasting serum insulin, term-born men; geometric mean. sd_log is ln of the printed SD 1.8, read as multiplicative",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_term_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.58779,
+        "n": 68
+      },
+      "location": {
+        "where": "Table 2, Insulin (mU/L), Fasting, row M, column Term",
+        "quote": "M | 5.2 (1.8) | 5.4 (1.6) | 0.671"
+      }
+    },
+    {
+      "id": "term_men_insulin_120",
+      "description": "Serum insulin 120 min after the load, term-born men; geometric mean. sd_log is ln of the printed SD 2.6, read as multiplicative",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_term_men"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 20.2,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.95551,
+        "n": 68
+      },
+      "location": {
+        "where": "Table 2, Insulin (mU/L), 120 min, row M, column Term",
+        "quote": "M | 20.2 (2.6) | 26.8 (1.8) | 0.032"
+      }
+    },
+    {
+      "id": "term_women_glucose_fasting",
+      "description": "Fasting plasma glucose, term-born women; geometric mean. sd_log is ln of the printed SD 1.1, read as multiplicative",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_term_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.09531,
+        "n": 101
+      },
+      "location": {
+        "where": "Table 2, Glucose (mmol/L), Fasting, row F, column Term",
+        "quote": "F | 4.5 (1.1) | 4.6 (1.1) | 0.233"
+      }
+    },
+    {
+      "id": "term_women_glucose_120",
+      "description": "Plasma glucose 120 min after the load, term-born women; geometric mean. sd_log is ln of the printed SD 1.3, read as multiplicative",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_term_women"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 5.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.26236,
+        "n": 101
+      },
+      "location": {
+        "where": "Table 2, Glucose (mmol/L), 120 min, row F, column Term",
+        "quote": "F | 5.2 (1.3) | 5.5 (1,3) | 0.097"
+      }
+    },
+    {
+      "id": "term_women_insulin_fasting",
+      "description": "Fasting serum insulin, term-born women; geometric mean. sd_log is ln of the printed SD 1.7, read as multiplicative",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_term_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.53063,
+        "n": 101
+      },
+      "location": {
+        "where": "Table 2, Insulin (mU/L), Fasting, row F, column Term",
+        "quote": "F | 5.0 (1.7) | 5.8 (1.7) | 0.045"
+      }
+    },
+    {
+      "id": "term_women_insulin_120",
+      "description": "Serum insulin 120 min after the load, term-born women; geometric mean. sd_log is ln of the printed SD 1.9, read as multiplicative",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_term_women"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 31.2,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.64185,
+        "n": 101
+      },
+      "location": {
+        "where": "Table 2, Insulin (mU/L), 120 min, row F, column Term",
+        "quote": "F | 31.2 (1.9) | 41.1 (1.9) | 0.003"
+      }
+    },
+    {
+      "id": "vlbw_men_glucose_fasting",
+      "description": "Fasting plasma glucose, VLBW men; geometric mean. sd_log is ln of the printed SD 1.1, read as multiplicative",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_vlbw_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.09531,
+        "n": 71
+      },
+      "location": {
+        "where": "Table 2, Glucose (mmol/L), Fasting, row M, column VLBW",
+        "quote": "M | 4.9 (1.1) | 4.9 (1.1) | 0.874"
+      }
+    },
+    {
+      "id": "vlbw_men_glucose_120",
+      "description": "Plasma glucose 120 min after the load, VLBW men; geometric mean. sd_log is ln of the printed SD 1.2, read as multiplicative",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_vlbw_men"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 5.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.18232,
+        "n": 71
+      },
+      "location": {
+        "where": "Table 2, Glucose (mmol/L), 120 min, row M, column VLBW",
+        "quote": "M | 4.9 (1.3) | 5.2 (1.2) | 0.167"
+      }
+    },
+    {
+      "id": "vlbw_men_insulin_fasting",
+      "description": "Fasting serum insulin, VLBW men; geometric mean. sd_log is ln of the printed SD 1.6, read as multiplicative",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_vlbw_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.47,
+        "n": 71
+      },
+      "location": {
+        "where": "Table 2, Insulin (mU/L), Fasting, row M, column VLBW",
+        "quote": "M | 5.2 (1.8) | 5.4 (1.6) | 0.671"
+      }
+    },
+    {
+      "id": "vlbw_men_insulin_120",
+      "description": "Serum insulin 120 min after the load, VLBW men; geometric mean. sd_log is ln of the printed SD 1.8, read as multiplicative",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_vlbw_men"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 26.8,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.58779,
+        "n": 71
+      },
+      "location": {
+        "where": "Table 2, Insulin (mU/L), 120 min, row M, column VLBW",
+        "quote": "M | 20.2 (2.6) | 26.8 (1.8) | 0.032"
+      }
+    },
+    {
+      "id": "vlbw_women_glucose_fasting",
+      "description": "Fasting plasma glucose, VLBW women; geometric mean. sd_log is ln of the printed SD 1.1, read as multiplicative",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_vlbw_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.09531,
+        "n": 92
+      },
+      "location": {
+        "where": "Table 2, Glucose (mmol/L), Fasting, row F, column VLBW",
+        "quote": "F | 4.5 (1.1) | 4.6 (1.1) | 0.233"
+      }
+    },
+    {
+      "id": "vlbw_women_glucose_120",
+      "description": "Plasma glucose 120 min after the load, VLBW women; geometric mean. The SD is printed '1,3', read as 1.3; sd_log is its ln, read as multiplicative",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_vlbw_women"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.26236,
+        "n": 92
+      },
+      "location": {
+        "where": "Table 2, Glucose (mmol/L), 120 min, row F, column VLBW",
+        "quote": "F | 5.2 (1.3) | 5.5 (1,3) | 0.097"
+      }
+    },
+    {
+      "id": "vlbw_women_insulin_fasting",
+      "description": "Fasting serum insulin, VLBW women; geometric mean. sd_log is ln of the printed SD 1.7, read as multiplicative",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_vlbw_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.8,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.53063,
+        "n": 92
+      },
+      "location": {
+        "where": "Table 2, Insulin (mU/L), Fasting, row F, column VLBW",
+        "quote": "F | 5.0 (1.7) | 5.8 (1.7) | 0.045"
+      }
+    },
+    {
+      "id": "vlbw_women_insulin_120",
+      "description": "Serum insulin 120 min after the load, VLBW women; geometric mean. sd_log is ln of the printed SD 1.9, read as multiplicative",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_vlbw_women"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 41.1,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.64185,
+        "n": 92
+      },
+      "location": {
+        "where": "Table 2, Insulin (mU/L), 120 min, row F, column VLBW",
+        "quote": "F | 31.2 (1.9) | 41.1 (1.9) | 0.003"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Total, carboxylated and calculated uncarboxylated osteocalcin, fasting and 120 min, and their OGTT-induced decreases (Table 2, Results, Figure 1C-D)",
+      "missing": {
+        "kind": "marker",
+        "name": "osteocalcin"
+      }
+    },
+    {
+      "what": "Regressions and correlations of osteocalcin with insulin, glucose, HOMA-IR and BMD (Tables 3 and 4, Figure 2, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "osteocalcin"
+      }
+    },
+    {
+      "what": "HOMA-IR geometric means by group and sex (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "Correlation across people of the 0 to 120 min change in glucose with the change in insulin (Table 4, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_of_changes"
+      }
+    },
+    {
+      "what": "Percent change of glucose and insulin from 0 to 120 min by group, printed without spread (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Glucose and insulin medians with 10th, 25th, 75th and 90th percentiles by group (Figure 1A-B)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Lumbar spine bone mineral density Z-score by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "bone_mineral_density"
+      }
+    }
+  ]
+}

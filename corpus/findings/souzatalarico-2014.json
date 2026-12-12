@@ -1,0 +1,230 @@
+{
+  "paper": "souzatalarico-2014",
+  "citation": {
+    "authors": "Souza-Talarico JN, Plusquellec P, Lupien SJ et al.",
+    "title": "Cross-Country Differences in Basal and Stress-Induced Cortisol Secretion in Older Adults",
+    "journal": "PLoS ONE",
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0105968",
+    "pmid": "25153322",
+    "pmcid": "PMC4143307"
+  },
+  "population": {
+    "n": 260,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 61.9,
+      "sd": 7.4,
+      "min": 47.0,
+      "max": 82.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "260 healthy older adults (52 men, 208 postmenopausal women not on hormone replacement) from Montreal, Canada (n = 131) and São Paulo, Brazil (n = 129). People with neurological or psychiatric disorder, a history of alcohol, smoking or drug abuse in the last 10 years, or use of antidepressants, benzodiazepines, glucocorticoids or steroids were excluded. The cortisol curves come from 125 Canadians and 126 Brazilians (figure captions). Each arm's age is its country's mean and SD from Table 2."
+  },
+  "protocols": [
+    {
+      "name": "canada_waking",
+      "description": "Canadians at home: end of the night, waking at minute 60, saliva at awakening and 30 min after. The clock time of waking is not printed (07:00 used).",
+      "duration_min": 91,
+      "start_hour": 6.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 0
+          }
+        ]
+      },
+      "population": {
+        "age_years": {
+          "mean": 58.1,
+          "sd": 3.9,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_canadian",
+            "what": "country-native older adults recruited from Montreal, Canada",
+            "location": {
+              "where": "Methods, Participants and recruitment",
+              "quote": "were recruited from Montreal, Canada (n = 131) and from São Paulo, Brazil (n = 129)"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "sleep_wake",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "brazil_waking",
+      "description": "Brazilians at home: end of the night, waking at minute 60, saliva at awakening and 30 min after. The clock time of waking is not printed (07:00 used).",
+      "duration_min": 91,
+      "start_hour": 6.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 0
+          }
+        ]
+      },
+      "population": {
+        "age_years": {
+          "mean": 65.7,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_brazilian",
+            "what": "country-native older adults recruited from São Paulo, Brazil",
+            "location": {
+              "where": "Methods, Participants and recruitment",
+              "quote": "were recruited from Montreal, Canada (n = 131) and from São Paulo, Brazil (n = 129)"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "sleep_wake",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "canada_cortisol_awakening_curve",
+      "description": "Salivary cortisol at awakening and 30 min after, Canadians, collected on two working days. Mean and SEM read from the plot (reading precision about 0.005 µg/dL).",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "canada_waking"
+      ],
+      "unit": "µg/dL",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 0.22,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.019,
+            "n": 125
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 0.29,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.027,
+            "n": 125
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1, Canada (open circles), 'awake' and '30'awake', values and error bars read from the plot",
+        "quote": "Brazilians (n = 126) showed higher diurnal cortisol concentration throughout the day than Canadians (n = 125). * p<0.001. Data is presented as mean ± s.e.m."
+      }
+    },
+    {
+      "id": "brazil_cortisol_awakening_curve",
+      "description": "Salivary cortisol at awakening and 30 min after, Brazilians, collected on two working days. Mean and SEM read from the plot (reading precision about 0.005 µg/dL).",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "brazil_waking"
+      ],
+      "unit": "µg/dL",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 0.36,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.034,
+            "n": 126
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 0.46,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.04,
+            "n": 126
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1, Brazil (filled triangles), 'awake' and '30'awake', values and error bars read from the plot",
+        "quote": "Brazilians (n = 126) showed higher diurnal cortisol concentration throughout the day than Canadians (n = 125). * p<0.001. Data is presented as mean ± s.e.m."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol at 14:00, 16:00 and bedtime in both countries (Figure 1); these follow a day of home meals that the paper does not describe, and bedtime has no clock time",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Salivary cortisol response to the Trier Social Stress Test, six samples in both countries (Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Pre-stress afternoon salivary cortisol at -20 min in both countries (Figure 2); clock time only given as a 14:00 to 16:00 window and prior food not described",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "TSST reactivity and recovery cortisol values in both countries (Results, text)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Cortisol awakening response values in both countries (Results, text); the ± is not labelled SD or SEM",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Blood glucose in both countries (Table 2); the glucose row does not say what its ± is",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Blood cholesterol in both countries (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}

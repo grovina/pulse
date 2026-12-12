@@ -1,0 +1,262 @@
+{
+  "paper": "klumpers-2015",
+  "citation": {
+    "authors": "Klumpers UMH, Veltman DJ, van Tol MJ et al.",
+    "title": "Neurophysiological Effects of Sleep Deprivation in Healthy Adults, a Pilot Study",
+    "journal": "PLoS ONE",
+    "year": 2015,
+    "doi": "10.1371/journal.pone.0116906",
+    "pmid": "25608023",
+    "pmcid": "PMC4301911"
+  },
+  "population": {
+    "n": 12,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 28.85,
+      "sd": 8.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.0,
+      "sd": 1.4,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twelve healthy good sleepers (6 female, mean age 29.2 ± 10.2 y; 6 male, 28.5 ± 4.8 y), screened for psychiatric and somatic disease. I computed the pooled age mean (28.85, the average of the two sex means) and the pooled SD (about 8.0, from the two sex-specific variances plus the between-sex term). BMI is 21.0 ± 1.4 kg/m2. 2 were smokers."
+  },
+  "protocols": [
+    {
+      "name": "day1_baseline",
+      "description": "Day 1 after a regular night of sleep: saliva cortisol at awakening (T1), +30, +60, +90 min, 14:00, 17:00 and 23:00. Awakening is assumed to be 07:00, so the samples fall at minutes 0, 30, 60, 90, 420, 600 and 960. No meals are entered because the paper gives no grams.",
+      "duration_min": 961,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "day2_tsd",
+      "description": "Night of total sleep deprivation from 22:00 (awake throughout), then day 2 saliva cortisol at the same clock times as day 1. T8 is assumed to be at 07:00, which is minute 540 from 22:00. T9 and T10 are at minutes 570 and 600, 14:00 is minute 960, 17:00 is 1140 and 23:00 is 1500. The light 06:00 meal is not entered because no grams are given. The subjects' state at 22:00 (after a normal day) is not a clean fast, so init is norm_center.",
+      "duration_min": 1501,
+      "start_hour": 22.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "init",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "day1_cortisol_aucg_t1_7_per_hr",
+      "description": "Saliva cortisol AUC to ground, T1-T7, printed per hour (divided by its 16 h span), baseline day. The sampling minutes are derived from the stated clock times with 07:00 awakening assumed.",
+      "marker": "salivary_cortisol",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "day1_baseline"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        420,
+        600,
+        960
+      ],
+      "per_span": true,
+      "value": 6.55,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.22,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'AUCG T1–7 / hr', day 1",
+        "quote": "AUCG T1–7 / hr | 6.55 ± 2.22"
+      }
+    },
+    {
+      "id": "day2_cortisol_aucg_t8_14_per_hr",
+      "description": "Saliva cortisol AUC to ground, T8-T14, printed per hour (divided by its 16 h span), after total sleep deprivation. The sampling minutes are derived from the stated clock times with 07:00 as the first sample.",
+      "marker": "salivary_cortisol",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "day2_tsd"
+      ],
+      "times": [
+        540,
+        570,
+        600,
+        630,
+        960,
+        1140,
+        1500
+      ],
+      "per_span": true,
+      "value": 4.5,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.82,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'AUCG T8–14 / hr', day 2",
+        "quote": "AUCG T8–14 / hr | 4.50 ± 0.82"
+      }
+    },
+    {
+      "id": "day1_car_aucg_per_hr",
+      "description": "Cortisol awakening response AUC to ground over the first hour (T1-T3), printed per hour, baseline day",
+      "marker": "salivary_cortisol",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "day1_baseline"
+      ],
+      "times": [
+        0,
+        30,
+        60
+      ],
+      "per_span": true,
+      "value": 14.78,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.87,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'CAR AUCG/ hr', day 1",
+        "quote": "CAR AUCG/ hr | 14.78 ± 7.87"
+      }
+    },
+    {
+      "id": "day2_car_aucg_per_hr",
+      "description": "Cortisol awakening response AUC to ground over the first hour (T8-T10), printed per hour, after total sleep deprivation",
+      "marker": "salivary_cortisol",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "day2_tsd"
+      ],
+      "times": [
+        540,
+        570,
+        600
+      ],
+      "per_span": true,
+      "value": 8.53,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.48,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'CAR AUCG/ hr', day 2",
+        "quote": "CAR AUCG/ hr | 8.53 ± 3.48"
+      }
+    },
+    {
+      "id": "day1_car_auci_per_hr",
+      "description": "Cortisol awakening response AUC with respect to increase over T1, first hour, printed per hour, baseline day. Read as a net area: the paper prints negative group means and individual minima for AUCI, which only a net area can have.",
+      "marker": "salivary_cortisol",
+      "statistic": "incremental_area",
+      "protocols": [
+        "day1_baseline"
+      ],
+      "times": [
+        0,
+        30,
+        60
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": 4.87,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.39,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'CAR AUCI/ hr', day 1",
+        "quote": "CAR AUCI/ hr | 4.87 ± 7.39"
+      }
+    },
+    {
+      "id": "day2_car_auci_per_hr",
+      "description": "Cortisol awakening response AUC with respect to increase over T8, first hour, printed per hour, after total sleep deprivation. Read as a net area: the printed mean is negative (-0.68), which only a net area can have.",
+      "marker": "salivary_cortisol",
+      "statistic": "incremental_area",
+      "protocols": [
+        "day2_tsd"
+      ],
+      "times": [
+        540,
+        570,
+        600
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": -0.68,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.76,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row 'CAR AUCI/ hr', day 2",
+        "quote": "CAR AUCI/ hr | -0.68 ± 1.76"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Individual saliva cortisol values at T1-T14 (Figure 1 only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "[11C]raclopride BPND and R1 changes in caudate after TSD (Table 4, Figure 2C)",
+      "missing": {
+        "kind": "marker",
+        "name": "dopamine_d2_binding_potential"
+      }
+    },
+    {
+      "what": "fMRI BOLD activation and task reaction times and accuracy (Tables 3 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "fmri_bold_activation"
+      }
+    },
+    {
+      "what": "VAS mood, energy and concentration, BDI and STAI scores",
+      "missing": {
+        "kind": "marker",
+        "name": "psychometric_scores"
+      }
+    },
+    {
+      "what": "MnInc CAR (mean of T2 and T3 minus T1)",
+      "missing": {
+        "kind": "operator",
+        "name": "mean_of_two_samples_minus_first"
+      }
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "paper": "luiking-2014",
+  "citation": {
+    "authors": "Luiking YC, Deutz NE, Memelink RG et al.",
+    "title": "Postprandial muscle protein synthesis is higher after a high whey protein, leucine-enriched supplement than after a dairy-like product in healthy older people: a randomized controlled trial",
+    "journal": "Nutrition Journal",
+    "year": 2014,
+    "doi": "10.1186/1475-2891-13-9",
+    "pmid": "24450500",
+    "pmcid": "PMC3909458"
+  },
+  "population": {
+    "n": 19,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 69.1,
+      "sd": 5.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.58,
+      "sd": 2.27,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Healthy older adults (9 men, 10 women), per-protocol population; age and BMI are mean (SD) from Table 2. Enrolment criteria were age 60 y or older and BMI 21-30; diagnosed and treated diabetes was excluded. One of 20 enrolled was excluded from analysis for high baseline plasma glucose."
+  },
+  "protocols": [
+    {
+      "name": "fasted_exp_group",
+      "description": "EXP group (n=9, 4 men and 5 women), overnight fast from 22:00, at rest before the exercise bout and the study drink",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 66.9,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.08,
+          "sd": 1.88,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasted_control_group",
+      "description": "Control group (n=10, 5 men and 5 women), overnight fast from 22:00, at rest before the exercise bout and the study drink",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 71.1,
+          "sd": 6.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.14,
+          "sd": 2.59,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_exp",
+      "description": "Fasting plasma glucose at T = -45 min, before exercise, EXP group. Mean and SEM read from the plot (reading error about 0.1 mmol/L).",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_exp_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.21,
+        "n": 9
+      },
+      "location": {
+        "where": "Figure 4, glucose panel, EXP at -45 min (read from the plot)",
+        "quote": "Plasma concentrations (means ± SEM) of glucose and insulin before and after ingestion (at T = 0) of the study products EXP (n = 9) and Control (n = 10)."
+      }
+    },
+    {
+      "id": "fasting_glucose_control",
+      "description": "Fasting plasma glucose at T = -45 min, before exercise, Control group. Mean and SEM read from the plot (reading error about 0.1 mmol/L).",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.23,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 4, glucose panel, Control at -45 min (read from the plot)",
+        "quote": "Plasma concentrations (means ± SEM) of glucose and insulin before and after ingestion (at T = 0) of the study products EXP (n = 9) and Control (n = 10)."
+      }
+    },
+    {
+      "id": "fasting_insulin_exp",
+      "description": "Fasting serum insulin at T = -45 min, before exercise, EXP group. Mean and SEM read from the plot; the small error bar is read generously.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_exp_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.2,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 9
+      },
+      "location": {
+        "where": "Figure 4, insulin panel, EXP at -45 min (read from the plot)",
+        "quote": "Plasma concentrations (means ± SEM) of glucose and insulin before and after ingestion (at T = 0) of the study products EXP (n = 9) and Control (n = 10)."
+      }
+    },
+    {
+      "id": "fasting_insulin_control",
+      "description": "Fasting serum insulin at T = -45 min, before exercise, Control group. Mean and SEM read from the plot; the small error bar is read generously.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 4, insulin panel, Control at -45 min (read from the plot)",
+        "quote": "Plasma concentrations (means ± SEM) of glucose and insulin before and after ingestion (at T = 0) of the study products EXP (n = 9) and Control (n = 10)."
+      }
+    },
+    {
+      "id": "fat_mass_exp",
+      "description": "DEXA whole-body fat mass at enrolment, EXP group",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_exp_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 25.88,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.62,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, row 'Fat mass, kg', column EXP",
+        "quote": "Fat mass, kg | 25.88 ± 4.62"
+      }
+    },
+    {
+      "id": "fat_mass_control",
+      "description": "DEXA whole-body fat mass at enrolment, Control group",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 25.72,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.21,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row 'Fat mass, kg', column Control",
+        "quote": "25.72 ± 8.21"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose and insulin curves from 0 to 240 min after the EXP (whey, leucine) and Control (milk protein) drinks, both arms (Figure 4); taken after a unilateral leg extension bout with no oxygen uptake reported",
+      "missing": {
+        "kind": "input",
+        "name": "resistance_exercise"
+      }
+    },
+    {
+      "what": "Peak and incremental area of glucose after each drink, and peak and incremental area of insulin (Results, Plasma amino acids, glucose and insulin); they follow the same exercise bout",
+      "missing": {
+        "kind": "input",
+        "name": "resistance_exercise"
+      }
+    },
+    {
+      "what": "Glucose and insulin in the sample taken immediately after the exercise bout, T = 0 (Figure 4)",
+      "missing": {
+        "kind": "input",
+        "name": "resistance_exercise"
+      }
+    },
+    {
+      "what": "Plasma leucine, EAA, total AA, isoleucine, valine and phenylalanine concentrations, peaks and incremental areas (Results, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "Mixed muscle protein fractional synthesis rate, resting and exercising leg, and its correlations (Results, Figures 6 and 7)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_protein_synthesis"
+      }
+    },
+    {
+      "what": "Plasma and muscle 13C6-phenylalanine enrichments (Results, Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "phenylalanine_enrichment"
+      }
+    },
+    {
+      "what": "Lean body mass and leg lean mass (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "lean_mass"
+      }
+    }
+  ]
+}

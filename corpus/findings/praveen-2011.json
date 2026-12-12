@@ -1,0 +1,189 @@
+{
+  "paper": "praveen-2011",
+  "citation": {
+    "authors": "Praveen EP, Sahoo JP, Kulshreshtha B, et al.",
+    "title": "Morning cortisol is lower in obese individuals with normal glucose tolerance",
+    "journal": "Diabetes, Metabolic Syndrome and Obesity: Targets and Therapy",
+    "year": 2011,
+    "doi": "10.2147/dmso.s23915",
+    "pmid": "21969806",
+    "pmcid": "PMC3180524"
+  },
+  "population": {
+    "n": 495,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "495 participants of Indian origin (305 male, 190 female), aged 10 years or more, without T2DM; offspring and grandchildren of people with T2DM, plus people without a family history of it. 441 had normal glucose tolerance, 20 impaired fasting glucose and 34 impaired glucose tolerance. No pooled age or BMI is printed. The two arms used here are the normal-glucose-tolerance subjects split by weight class, each mixing people with and without a family history of T2DM.",
+    "traits": [
+      {
+        "name": "ancestry_indian",
+        "what": "of Indian origin",
+        "location": {
+          "where": "Subjects and methods",
+          "quote": "The participants were of Indian origin with age ranging from 5 to 55 years."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting_normal_weight",
+      "description": "Fasting morning sample before the OGTT, normal-weight subjects with normal glucose tolerance. Sampling between 8.45 and 9.30 am after a 10-12 h fast; 11 h is taken as the fast. Age and BMI are not printed for this group; they are the Table 1 cell for normal-weight subjects with fasting glucose 80.1-90 mg/dL (the largest, n = 176).",
+      "duration_min": 45,
+      "start_hour": 8.75,
+      "meals": [],
+      "prefast_hours": 11,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "healthy",
+        "age_years": {
+          "mean": 24.9,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 20.6,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasting_overweight",
+      "description": "Fasting morning sample before the OGTT, overweight subjects (read as overweight/obese, as in Table 1) with normal glucose tolerance. Sampling between 8.45 and 9.30 am after a 10-12 h fast; 11 h is taken as the fast. Age and BMI are not printed for this group; they are the Table 1 cell for overweight/obese subjects with fasting glucose 80.1-90 mg/dL (the largest, n = 55).",
+      "duration_min": 45,
+      "start_hour": 8.75,
+      "meals": [],
+      "prefast_hours": 11,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "healthy",
+        "age_years": {
+          "mean": 31.7,
+          "sd": 11.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.7,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_acth_normal_weight_ngt",
+      "description": "Morning fasting plasma ACTH, normal-weight subjects with normal glucose tolerance (mean, SD). The group's n is not printed. The n of 304 is a lower bound: 358 normal-weight subjects less the 54 with impaired fasting glucose or impaired glucose tolerance (20 + 34).",
+      "marker": "acth",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_normal_weight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 45
+      },
+      "value": 26,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 21,
+        "n": 304
+      },
+      "location": {
+        "where": "Results, paragraph on NGT subjects (first value of each pair is normal weight)",
+        "quote": "Among NGT subjects, cortisol and ACTH levels were significantly higher in normal-weight subjects than in subjects who were overweight (for cortisol 11.4 ± 4.7 vs 10.4 ± 4.4, P = 0.05, and for ACTH, 26 ± 21 vs 20 ± 18 pg/mL, P = 0.002)."
+      }
+    },
+    {
+      "id": "fasting_acth_overweight_ngt",
+      "description": "Morning fasting plasma ACTH, overweight subjects with normal glucose tolerance (mean, SD). The group's n is not printed. The n of 83 is a lower bound: 137 overweight or obese subjects (93 + 44) less the 54 with impaired fasting glucose or impaired glucose tolerance.",
+      "marker": "acth",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_overweight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 45
+      },
+      "value": 20,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 18,
+        "n": 83
+      },
+      "location": {
+        "where": "Results, paragraph on NGT subjects (second value of each pair is overweight)",
+        "quote": "Among NGT subjects, cortisol and ACTH levels were significantly higher in normal-weight subjects than in subjects who were overweight (for cortisol 11.4 ± 4.7 vs 10.4 ± 4.4, P = 0.05, and for ACTH, 26 ± 21 vs 20 ± 18 pg/mL, P = 0.002)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All morning cortisol levels (Results text: NGT by weight class, IFG against NGT, MS subgroups; Tables 1 and 2). They are printed in ng/mL, which converts to about 1 ug/dL, implausibly low for a 9 am sample. The unit looks misprinted and is not corrected here.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "ACTH and cortisol by fasting glucose category, within normal-weight, overweight/obese and overall groups (Table 1), and the IFG against NGT comparison",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "ACTH and cortisol, adjusted for age and gender, by metabolic syndrome and family history of T2DM (Table 2, MS subgroups in the Results text). The groups are split by traits measured in the same people already entered above.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Partial correlations, adjusted for age or for age and BMI, of cortisol (Table 3) and ACTH (Results) with metabolic syndrome risk factors, by sex",
+      "missing": {
+        "kind": "operator",
+        "name": "partial_correlation"
+      }
+    },
+    {
+      "what": "Correlation of morning cortisol with age across the whole sample (Results). The age distribution of that sample is not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Correlations of cortisol and ACTH with sex across the whole sample (Results). The paper does not print how sex was coded, and the pooled age and BMI of the sample are not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Glucose, insulin and C-peptide during the 75 g OGTT, and lipids and blood pressure levels: measured, but no values are printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

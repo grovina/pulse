@@ -1,0 +1,221 @@
+{
+  "paper": "vandervalk-2014",
+  "citation": {
+    "authors": "van der Valk F, Hassing C, Visser M et al.",
+    "title": "The Effect of a Diiodothyronine Mimetic on Insulin Sensitivity in Male Cardiometabolic Patients: A Double-Blind Randomized Controlled Trial",
+    "journal": "PLoS ONE",
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0086890",
+    "pmid": "24586256",
+    "pmcid": "PMC3931609"
+  },
+  "population": {
+    "n": 20,
+    "sex": "male",
+    "age_years": {
+      "mean": 50.0,
+      "sd": 10.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 33.6,
+      "sd": 4.9,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Placebo arm (n=20) of obese men aged 30 to 65 years with metabolic syndrome and increased cardiometabolic risk, recruited in India and the Netherlands. Age and BMI are mean (SD) from Table 1. The paper reports no min or max.",
+    "traits": [
+      {
+        "name": "metabolic_syndrome",
+        "what": "men characterized by metabolic syndrome with increased cardiometabolic risk",
+        "location": {
+          "where": "Methods, Patient Selection",
+          "quote": "characterized by a metabolic syndrome when meeting all of the following criteria"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning_placebo",
+      "description": "Baseline fasted morning measurement in the placebo arm, before the clamp. Values are taken from the Table 1 and Table 2 baseline columns.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_baseline_ffa",
+      "description": "Fasting plasma free fatty acids, placebo arm at baseline",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_placebo"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.52,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.19,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, Placebo column",
+        "quote": "Fasting free fatty acids, mmol/L | 0.51±0.10 | 0.52±0.19"
+      }
+    },
+    {
+      "id": "placebo_baseline_tg",
+      "description": "Fasting triglycerides, placebo arm at baseline",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_placebo"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.67,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.72,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, Placebo column",
+        "quote": "TG | 1.60±1.06 | 1.67±0.72"
+      }
+    },
+    {
+      "id": "placebo_baseline_sbp",
+      "description": "Systolic blood pressure, placebo arm at baseline",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_placebo"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 137.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, Placebo column",
+        "quote": "Systolic blood pressure, mm Hg | 140±8 | 137±10"
+      }
+    },
+    {
+      "id": "placebo_baseline_dbp",
+      "description": "Diastolic blood pressure, placebo arm at baseline",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_placebo"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 87.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, Placebo column",
+        "quote": "Diastolic blood pressure, mm Hg | 88±4 | 87±7"
+      }
+    },
+    {
+      "id": "placebo_baseline_temp",
+      "description": "Body temperature, placebo arm at baseline",
+      "marker": "temp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_placebo"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 36.6,
+      "unit": "°C",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 2, Placebo Baseline column",
+        "quote": "Body temperature, °C | 36.6±0.5 | 36.4±0.5 | 36.6±0.4 | 36.4±0.4"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Effects of TRC150094 50 mg/day for 4 weeks, a thyroid hormone mimetic, on EGP suppression, Rd, FFA, lipolysis suppression, IHTG and lipids (Results, Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "trc150094_drug"
+      }
+    },
+    {
+      "what": "Two-step hyperinsulinemic euglycemic clamp results, including the placebo baseline EGP suppression and Rd printed in Table 1. The plasma insulin levels reached in the low and high dose steps are not printed, so the clamp cannot be entered.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Fasting glucose, insulin and HOMA-IR (Table 1). Eligibility required fasting insulin of at least 10 mU/mL and glucose above 5.5 mmol/L, so the group was selected on these measures.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Intrahepatic triglyceride content by 1H-MRS (about 10.6%)",
+      "missing": {
+        "kind": "marker",
+        "name": "intrahepatic_triglyceride"
+      }
+    },
+    {
+      "what": "Pulse, placebo baseline 87±7 against 75±7 at week 4 (Table 2). The baseline equals the placebo diastolic pressure and looks like a table slip, so it was not entered.",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "FT3, FT4, TSH, ALT, AST, GGT, cholesterol, HDLc and LDLc (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "thyroid_and_liver_labs"
+      }
+    }
+  ]
+}

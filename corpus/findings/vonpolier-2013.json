@@ -1,0 +1,209 @@
+{
+  "paper": "vonpolier-2013",
+  "citation": {
+    "authors": "von Polier GG, Herpertz-Dahlmann B, Konrad K et al.",
+    "title": "Reduced Cortisol in Boys with Early-Onset Conduct Disorder and Callous-Unemotional Traits",
+    "journal": "BioMed Research International",
+    "year": 2013,
+    "doi": "10.1155/2013/349530",
+    "pmid": "23841064",
+    "pmcid": "PMC3693123"
+  },
+  "population": {
+    "n": 75,
+    "sex": "male",
+    "age_years": {
+      "mean": 12.2,
+      "sd": 2.5,
+      "min": 7.0,
+      "max": 16.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "75 boys aged 7 to 16 years: 37 with early-onset conduct disorder (EO-CD) and 38 healthy controls, with 36 per group analysed. The pooled group includes patients; the healthy control arm sets its own status."
+  },
+  "protocols": [
+    {
+      "name": "hc_awakening",
+      "description": "Healthy controls: sleep from the average bedtime (21:55) to the mean awakening time (07:39), then saliva at awakening, +30 and +60 min without eating",
+      "duration_min": 645,
+      "start_hour": 21.9167,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 584,
+            "level": 0
+          }
+        ]
+      },
+      "prefast_hours": 3,
+      "assumed": [
+        "sleep_wake",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 12.5,
+          "sd": 2.7,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "eocd_awakening",
+      "description": "Boys with early-onset conduct disorder: sleep from the average bedtime (21:20) to the mean awakening time (07:22), then saliva at awakening, +30 and +60 min without eating; methylphenidate, where used, was stopped 48 h before",
+      "duration_min": 663,
+      "start_hour": 21.3333,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 602,
+            "level": 0
+          }
+        ]
+      },
+      "prefast_hours": 3,
+      "assumed": [
+        "sleep_wake",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 11.9,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "early_onset_conduct_disorder",
+            "what": "early-onset conduct disorder (DSM-IV-TR), 67% with comorbid ADHD",
+            "location": {
+              "where": "Methods, 2.1 Participants",
+              "quote": "Of these, 37 subjects fulfilled the diagnostic criteria for EO-CD"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "hc_salivary_cortisol_awakening_curve",
+      "description": "Salivary cortisol at awakening, +30 and +60 min in healthy controls. Means and SEM were read from Figure 1 (values are not printed in the text), with a reading error of about 0.2 nmol/L. Minutes are counted from the average bedtime, using the group's mean awakening time.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "hc_awakening"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 584,
+          "value": 9.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.9,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 614,
+          "value": 11.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.7,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 644,
+          "value": 7.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.85,
+            "n": 36
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1, HC (triangles), first three points, values and standard error bars read from the plot; caption gives the sampling times",
+        "quote": "Saliva cortisal measures were performed at awakening, +30 min, +60 min, at 12:00, 15:20, 15:40 (mean value of 15:20 and 15:40 depicted), and at 19:30."
+      }
+    },
+    {
+      "id": "eocd_salivary_cortisol_awakening_curve",
+      "description": "Salivary cortisol at awakening, +30 and +60 min in boys with early-onset conduct disorder. Means and SEM were read from Figure 1 (values are not printed in the text), with a reading error of about 0.2 nmol/L. Minutes are counted from the average bedtime, using the group's mean awakening time.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "eocd_awakening"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 602,
+          "value": 9.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.85,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 632,
+          "value": 9.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.95,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 662,
+          "value": 6.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.8,
+            "n": 36
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1, EO-CD (circles), first three points, values and standard error bars read from the plot; caption gives the sampling times",
+        "quote": "Saliva cortisal measures were performed at awakening, +30 min, +60 min, at 12:00, 15:20, 15:40 (mean value of 15:20 and 15:40 depicted), and at 19:30."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol at 12:00, 15:20/15:40 and 19:30 in both groups (Figure 1), including the group difference at noon and the awakening-to-noon decline; the day's meals are not described",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Awakening and diurnal cortisol areas (AUCa, AUCd) in both groups (Table 1) and in the CU+ subgroup (Results 3.2.1); they are printed in nmol/L*h, but their size does not fit the plotted concentrations over 1 h and 12 h",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Multiple regression of AUCa and AUCd on callous-unemotional traits, impulsivity, hyperactivity and externalizing behaviour within EO-CD (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    }
+  ]
+}

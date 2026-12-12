@@ -1,0 +1,158 @@
+{
+  "paper": "pasiakos-2011",
+  "citation": {
+    "authors": "Pasiakos SM, Martin WF, Sharma CS et al.",
+    "title": "Level of dietary protein intake affects glucose turnover in endurance-trained men",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "year": 2011,
+    "doi": "10.1186/1550-2783-8-20",
+    "pmid": "22087604",
+    "pmcid": "PMC3229558"
+  },
+  "population": {
+    "n": 5,
+    "sex": "male",
+    "age_years": {
+      "mean": 21.3,
+      "sd": 0.67,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "vo2max": {
+      "mean": 70.6,
+      "sd": 0.22,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Five endurance-trained men in a crossover study (the paper speaks of healthy, physically active adults). Methods: '21.3 ± 0.3 y, 179.1 ± 1.6 cm, 70.6 ± 0.1 kg, 8.7 ± 0.4% fat, VO2peak 70.6 ± 0.1 mL kg-1 min-1'. The paper states its data are means ± SEM, so each SD here is computed as SEM x sqrt(5). The printed VO2peak and its error are identical to those printed for body mass, which may be a misprint in the paper; it is entered as printed."
+  },
+  "protocols": [
+    {
+      "name": "mp_diet_fasted",
+      "description": "Resting, overnight-fasted tracer study from 07:00 after 3 weeks of the moderate-protein diet (1.8 g/kg/d protein, 60% carbohydrate, 26% fat, 14% protein); exercise restricted for the previous 24 h. The [6,6-2H2] glucose tracer infusion is not entered as an input, and the habitual diet is not simulated.",
+      "duration_min": 121,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "mp_fasted_glucose_ra",
+      "description": "Resting fasted glucose rate of appearance (tracer, Steele equation) on the moderate-protein diet, samples from 60 to 120 min",
+      "marker": "glucose_appearance",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mp_diet_fasted"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 121
+      },
+      "value": 2.8,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 5
+      },
+      "location": {
+        "where": "Results, paragraph 1 (also Figure 1)",
+        "quote": "Ra (mg kg-1 min-1) was greater for MP (2.8 ± 0.1) compared to HP (2.4 ± 0.1, P < 0.05) and LP (2.3 ± 0.1, P < 0.01) diets"
+      }
+    },
+    {
+      "id": "mp_fasted_glucose_rd",
+      "description": "Resting fasted glucose rate of disappearance (tracer, Steele equation) on the moderate-protein diet, samples from 60 to 120 min",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mp_diet_fasted"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 121
+      },
+      "value": 2.7,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 5
+      },
+      "location": {
+        "where": "Results, paragraph 1 (also Figure 1)",
+        "quote": "Rd (mg kg-1 min-1) was also greater for MP (2.7 ± 0.1) than for HP (2.3 ± 0.2, P < 0.05) and LP (2.2 ± 0.1, P < 0.01) diets"
+      }
+    },
+    {
+      "id": "mp_fasted_insulin",
+      "description": "Mean fasting plasma insulin over the sampling period on the moderate-protein diet",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mp_diet_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 22.8,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.7,
+        "n": 5
+      },
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "mean insulin concentrations (pmol/L) were greater (P < 0.01) for LP (49.4 ± 6.4) compared to MP (22.8 ± 2.7) and HP (16.2 ± 0.6) diets"
+      }
+    },
+    {
+      "id": "mp_fasted_glucose",
+      "description": "Mean fasting plasma glucose over the sampling period on the moderate-protein diet",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mp_diet_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 4.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 5
+      },
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "were not different between the LP (4.6 ± 0.1), MP (4.8 ± 0.1), and HP (4.7 ± 0.1) diets"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose Ra, Rd, plasma insulin and plasma glucose on the low-protein and high-protein diets (Results, Figure 1). The protocol cannot say what was eaten over the preceding 3 weeks, so these arms would be the same simulation as the moderate-protein arm.",
+      "missing": {
+        "kind": "input",
+        "name": "habitual_diet"
+      }
+    },
+    {
+      "what": "Between-diet differences in glucose Ra, Rd and insulin after 3 weeks of each diet (Results, Figure 1)",
+      "missing": {
+        "kind": "input",
+        "name": "habitual_diet"
+      }
+    }
+  ]
+}
