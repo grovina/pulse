@@ -29,9 +29,9 @@ def _users(data: dict, protocol: str) -> set[str]:
 
 def test_a_trait_quote_needs_no_number():
     data = _data()
-    data["population"]["traits"] = [{"name": "type_2_diabetes", "what": "type 2 diabetes",
+    data["population"]["traits"] = [{"name": "gestational_diabetes", "what": "gestational diabetes",
                                      "location": {"where": "Methods", "quote": "people with diabetes"}}]
-    assert parse_finding(data).pending_traits == ("type_2_diabetes",)
+    assert parse_finding(data).pending_traits == ("gestational_diabetes",)
 
 
 def test_a_finding_without_traits_is_unchanged():
@@ -76,12 +76,12 @@ def test_a_trait_name_is_used_once_and_traits_is_a_list():
 
 def test_an_arm_trait_holds_back_only_the_items_on_that_arm():
     data = _data()
-    data["protocols"][1]["population"] = {"traits": [T2D]}  # fasting: the patients
+    data["protocols"][1]["population"] = {"traits": [VLBW]}  # fasting: the patients
     f = parse_finding(data)
     held = {i.id for i in f.items if f.pending_traits_of(i)}
     assert held and held == {i.id for i in f.items if "fasting" in i.protocols}
     assert "ogtt_glucose_peak" not in held
-    assert f.pending_traits == ("type_2_diabetes",)
+    assert f.pending_traits == ("birth_weight_class",)
 
 
 def test_an_arm_can_state_no_trait_over_the_populations():
@@ -119,15 +119,16 @@ def test_a_registry_line_switches_the_finding_on_without_rereading(tmp_path, mon
     assert count_pending_traits(on) == {}
 
 
-def test_the_registry_is_empty_today():
-    assert traits_registry.READ_TRAITS == frozenset()
+def test_type_2_diabetes_is_read():
+    assert "type_2_diabetes" in traits_registry.READ_TRAITS
+    assert not traits_registry.is_pending("type_2_diabetes")
 
 
 def test_the_traits_report_lists_what_waits(tmp_path):
     data = _data()
     data["population"]["traits"] = [VLBW]
     out = format_traits(_corpus_with(tmp_path, data))
-    assert "none yet" in out and "birth_weight_class" in out
+    assert "type_2_diabetes" in out and "birth_weight_class" in out
 
 
 # --- ancestry: recorded, trains as-is -----------------------------------------------------
@@ -141,7 +142,7 @@ def test_a_recorded_trait_never_holds_an_item(tmp_path):
 
     assert is_recorded("old_order_amish") and not is_pending("old_order_amish")
     assert is_recorded("ancestry_japanese_national_cohort") and not is_pending("ancestry_japanese_national_cohort")
-    assert is_pending("type_2_diabetes") and not is_recorded("type_2_diabetes")
+    assert is_pending("birth_weight_class") and not is_recorded("birth_weight_class")
     data = _data()
     data["population"]["traits"] = [AMISH]
     f = parse_finding(data)
@@ -152,9 +153,9 @@ def test_a_recorded_trait_never_holds_an_item(tmp_path):
 
 def test_a_waiting_trait_next_to_a_recorded_one_still_waits(tmp_path):
     data = _data()
-    data["population"]["traits"] = [AMISH, T2D]
+    data["population"]["traits"] = [AMISH, VLBW]
     f = parse_finding(data)
-    assert f.pending_traits == ("type_2_diabetes",)
+    assert f.pending_traits == ("birth_weight_class",)
     corpus = load_corpus(_corpus_with(tmp_path, data))
     assert corpus.specs == () and corpus.pending_specs
 
@@ -163,12 +164,12 @@ def test_the_traits_report_separates_recorded_from_waiting(tmp_path):
     from pulse.admit import format_traits
 
     data = _data()
-    data["protocols"][1]["population"] = {"traits": [T2D]}
+    data["protocols"][1]["population"] = {"traits": [VLBW]}
     data["population"]["traits"] = [AMISH]
     out = format_traits(_corpus_with(tmp_path, data))
     recorded_part, waiting_part = out.split("waiting on a trait")
     assert "old_order_amish" in recorded_part and "recorded and training as-is" in recorded_part
-    assert "type_2_diabetes" in waiting_part and "old_order_amish" not in waiting_part.split("\n", 1)[1]
+    assert "birth_weight_class" in waiting_part and "old_order_amish" not in waiting_part.split("\n", 1)[1]
 
 
 # --- one name per descent ------------------------------------------------------------------
@@ -222,3 +223,88 @@ def test_no_filed_finding_uses_a_synonym():
             if f'"{variant}"' in text:
                 used.setdefault(path.stem, []).append(variant)
     assert not used, used
+
+
+# --- composite populations & learnable T2D trait shift ------------------------------------
+
+def test_composite_population_subgroups_and_stratified_sampling():
+    import numpy as np
+    import torch
+
+    from pulse.knowledge.cohort_types import T2D_COL, factor_index
+    from pulse.training.factors import draw_factor_codes
+
+    gbl = Path(__file__).resolve().parents[1] / "corpus" / "findings" / "gbl-2022.json"
+    f = parse_finding(json.loads(gbl.read_text(encoding="utf-8")))
+    assert f.pending_traits == ()
+    pop = f.protocols["mixed_meal"].population
+    assert pop is not None and len(pop.components) == 2
+    weights = [w for w, _ in pop.components]
+    assert weights == pytest.approx([0.5, 0.5])
+    assert pop.components[0][1].healthy and pop.components[0][1].traits == ()
+    assert not pop.components[1][1].healthy and pop.components[1][1].traits == ("type_2_diabetes",)
+
+    codes = draw_factor_codes(8, np.random.default_rng(0), "cpu", pop)
+    assert tuple(codes.shape) == (8, 32)
+    # Exact 4 NGT (T2D_COL=0, IR<=0, beta>=0) + 4 T2D (T2D_COL=1)
+    assert torch.equal(codes[:4, T2D_COL], torch.zeros(4))
+    assert torch.equal(codes[4:, T2D_COL], torch.ones(4))
+    assert bool((codes[:4, factor_index("insulin_resistance")] <= 0).all())
+    assert bool((codes[:4, factor_index("beta_cell")] >= 0).all())
+
+
+def test_composite_subgroup_pending_trait_holds_finding():
+    data = _data()
+    data["population"]["n"] = 20
+    data["population"]["subgroups"] = [
+        {"n": 10, "sex": "mixed", "age_years": {"mean": 40, "sd": 5, "min": None, "max": None},
+         "bmi": {"mean": 24, "sd": 2, "min": None, "max": None}, "status": "healthy", "description": "control", "traits": []},
+        {"n": 10, "sex": "mixed", "age_years": {"mean": 40, "sd": 5, "min": None, "max": None},
+         "bmi": {"mean": 26, "sd": 3, "min": None, "max": None}, "status": "unselected", "description": "case", "traits": [VLBW]},
+    ]
+    f = parse_finding(data)
+    assert f.pending_traits == ("birth_weight_class",)
+
+
+def test_t2d_shift_is_masked_idempotent_and_receives_gradients():
+    import torch
+
+    from pulse.knowledge.cohort_types import T2D_COL, factor_index
+    from pulse.model import ModularPhysiologyNetwork, integrate
+    from pulse.types import EMBEDDING_DIM, NORM_CENTER
+
+    m = ModularPhysiologyNetwork()
+    # Non-zero metabolic IR/beta weights so d(loss)/d(trait_shifts) is active
+    with torch.no_grad():
+        m.metabolic.glucose_baseline_net[0].weight[0, factor_index("insulin_resistance")] = 0.25
+        m.metabolic.beta_cell_gain_net[0].weight[0, factor_index("beta_cell")] = 0.25
+
+    # Non-T2D embedding is untouched by resolve_traits
+    plain = torch.zeros(2, EMBEDDING_DIM)
+    assert m.resolve_traits(plain) is plain
+
+    # T2D embedding shifts IR (+), beta (-), consumes T2D_COL, and is idempotent
+    t2d_emb = torch.zeros(2, EMBEDDING_DIM)
+    t2d_emb[1, T2D_COL] = 1.0
+    resolved = m.resolve_traits(t2d_emb)
+    assert float(resolved[0, factor_index("insulin_resistance")].detach()) == 0.0
+    assert float(resolved[1, factor_index("insulin_resistance")].detach()) == pytest.approx(2.0, abs=1e-5)
+    assert float(resolved[1, factor_index("beta_cell")].detach()) == pytest.approx(-2.0, abs=1e-5)
+    assert float(resolved[1, T2D_COL].detach()) == 0.0
+    assert torch.equal(m.resolve_traits(resolved), resolved)
+
+    # _CodeMask hides T2D_COL from all organ projections
+    for proj in m.embedding_projections.values():
+        assert float(proj(t2d_emb)[1, T2D_COL]) == 0.0
+
+    # End-to-end postprandial rollout flows gradients into both learned T2D shift parameters
+    from pulse.modules.gut import MealEvent
+
+    init = torch.tensor(NORM_CENTER, dtype=torch.float32).unsqueeze(0).expand(2, -1)
+    traj = integrate(
+        m, init, t2d_emb, n_steps=45, start_time_minutes=480.0,
+        meals=[MealEvent(time=0.0, carbs=75.0, fats=0.0, proteins=0.0)],
+    )
+    traj.sum().backward()
+    for pname, param in m.trait_shifts.named_parameters():
+        assert param.grad is not None and float(param.grad.abs()) > 0.0, pname

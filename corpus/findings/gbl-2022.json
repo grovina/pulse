@@ -16,14 +16,53 @@
     "bmi": null,
     "status": "unselected",
     "description": "Two subgroups, one table over all 36 (Table 1: mean ± SE, entered as sem with n = 36); the paper prints age and BMI for each subgroup only, so none is entered for the pooled group. As printed (Methods 2.1, mean ± SD). Healthy participants (normal glucose tolerance), n = 18: 11 males and 7 females, age 62 ± 5 years, BMI 25 ± 2 kg/m2. Patients with type 2 diabetes, n = 18: 13 males and 5 females, age 63 ± 5 years, BMI 27 ± 4 kg/m2, diabetes duration 3 ± 2 years, not under any pharmacological glucose-lowering therapy. The two subgroups are not reported separately.",
-    "traits": [
+    "subgroups": [
       {
-        "name": "type_2_diabetes",
-        "what": "half of the cohort (18 of 36) had type 2 diabetes, untreated by glucose-lowering drugs",
-        "location": {
-          "where": "Methods 2.1 Participants",
-          "quote": "we analyzed 18 participants with normal glucose tolerance (NGT) and 18 patients with type 2 diabetes"
-        }
+        "n": 18,
+        "sex": "mixed",
+        "age_years": {
+          "mean": 62,
+          "sd": 5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25,
+          "sd": 2,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "description": "Healthy participants with normal glucose tolerance (NGT), n = 18: 11 males and 7 females, age 62 ± 5 years, BMI 25 ± 2 kg/m2.",
+        "traits": []
+      },
+      {
+        "n": 18,
+        "sex": "mixed",
+        "age_years": {
+          "mean": 63,
+          "sd": 5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27,
+          "sd": 4,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "description": "Patients with type 2 diabetes, n = 18: 13 males and 5 females, age 63 ± 5 years, BMI 27 ± 4 kg/m2, diabetes duration 3 ± 2 years, not under any pharmacological glucose-lowering therapy.",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "patients with type 2 diabetes, untreated by glucose-lowering drugs",
+            "location": {
+              "where": "Methods 2.1 Participants",
+              "quote": "we analyzed 18 participants with normal glucose tolerance (NGT) and 18 patients with type 2 diabetes"
+            }
+          }
+        ]
       }
     ]
   },

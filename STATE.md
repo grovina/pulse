@@ -13,13 +13,13 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 | Modules | 9 (metabolic 18 states, stress 6, appetite 5, cardiovascular 5, hepatobiliary 4, gastric 3, respiratory 2, circadian 2, thermoreg 1) |
 | States | 46 |
 | Observables | 23 |
-| Parameters | 992 at the default widths |
-| Published numbers | 139 in 40 tables, each learned from its published value |
+| Parameters | 994 at the default widths |
+| Published numbers | 141 in 41 tables, each learned from its published value |
 | Corrections | 2 |
-| Cohort specs | 2605 authored, 330 of them curves; 3130 training points and 657 held-out points |
+| Cohort specs | 2689 authored, 337 of them curves; 3240 training points and 670 held-out points |
 | Rules | 62 training, 0 held out |
 | Coupling priors | 32 |
-| Papers | 481, of which 88 are sealed |
+| Papers | 485, of which 89 are sealed |
 | Held-out items | 5 |
 | Corpus files | 473 papers as findings, 196 as refusals, 0 queued to be read |
 | Queue | 23 (15 integrated, 7 blocked, 1 backlog, 0 ready) in the older Python queue |
@@ -29,6 +29,23 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 One network of nine modules over 46 states, stepped by explicit Euler at one
 minute for every state. A person is a 32-number embedding; the median person
 is the zero embedding.
+
+**Composite populations + learnable `type_2_diabetes` trait representation (2026-12-12):**
+- Added `Population.components` (stratified mixture sampling in `draw_factor_codes`)
+  and optional `"subgroups"` schema in `corpus.py`; updated `corpus/findings/gbl-2022.json`
+  to model its 18 NGT healthy + 18 untreated T2D participants as a 50/50 composite.
+- Added `"type_2_diabetes"` to `READ_TRAITS`, encoded as an isolated indicator slot
+  (`T2D_COL`, masked by `_CodeMask` alongside `HR_FITNESS_COL`) that
+  `ModularPhysiologyNetwork.resolve_traits` translates into two learnable
+  `PublishedNumbers` shifts (`t2d_ir_shift = 2.0`, `t2d_beta_shift = 2.0` on
+  `insulin_resistance` and `beta_cell`, `+2` params → `994` total, `141` published
+  numbers in `41` tables). Widened `_GB_LOG_MAX` from `0.45` (`[60.6, 148.9]`) to
+  `0.85` (`[40.6, 222.3] mg/dL`) so untreated T2D fasting hyperglycemia sits inside
+  the unsaturated region of `tanh` with zero-code median unchanged at `95.0 mg/dL`.
+- Unlocks 9 untreated-T2D papers (`+65` authored specs, `+93` training points,
+  `+11` sealed points across `neeland-2025` & `salinari-2009`), while papers carrying
+  unread drug/surgery traits (`camastra-2013`, `meex-2010`, `thomas-2024`, `tric-2023`)
+  remain held at weight 0 automatically.
 
 **Four mechanistic law fixes ahead of Iter 123 (2026-12-11):** fixed all four
 structural defects exposed by Batch 1 & 2 zero-shot scoring (`+6` learnable

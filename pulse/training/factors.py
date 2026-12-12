@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 import torch
 
-from ..knowledge.cohort_types import FACTORS, HR_FITNESS_COL, Population, factor_index
+from ..knowledge.cohort_types import FACTORS, HR_FITNESS_COL, T2D_COL, Population, factor_index
 from ..types import EMBEDDING_DIM
 
 # Code units. Zero is the reference median.
@@ -131,6 +131,21 @@ def _sex_code(rng: np.random.Generator, n: int, population: Population | None) -
     return rng.choice(np.array([-1.0, 1.0]), size=n)
 
 
+def _stratified_counts(n: int, weights: list[float], rng: np.random.Generator) -> list[int]:
+    """Integer component counts summing to ``n``, unbiased and exact on divisibles."""
+    total = sum(weights)
+    expected = [n * (w / total) for w in weights]
+    counts = [int(np.floor(e)) for e in expected]
+    rem = n - sum(counts)
+    if rem > 0:
+        fracs = np.array([e - c for e, c in zip(expected, counts)], dtype=np.float64)
+        # Break ties with a small RNG jitter so E[count_i] == n * w_i/total exactly.
+        order = np.argsort(-(fracs + rng.uniform(0.0, 1e-12, size=len(fracs))))
+        for idx in order[:rem]:
+            counts[int(idx)] += 1
+    return counts
+
+
 def draw_factor_codes(
     n: int,
     rng: np.random.Generator,
@@ -141,9 +156,20 @@ def draw_factor_codes(
 
     The reference prior (``population is None``) is centred on the zero code.
     A restricted population shifts the axes it names and leaves the rest.
+    A composite population (``population.components``) draws stratified counts
+    proportional to each component's weight.
     """
     if n <= 0:
         return torch.zeros(0, EMBEDDING_DIM, device=device)
+    if population is not None and population.components:
+        weights = [float(w) for w, _ in population.components]
+        counts = _stratified_counts(n, weights, rng)
+        parts = [
+            draw_factor_codes(c, rng, device, subpop)
+            for c, (_w, subpop) in zip(counts, population.components)
+            if c > 0
+        ]
+        return torch.cat(parts, dim=0)
     codes = np.zeros((n, EMBEDDING_DIM), dtype=np.float64)
     latent = rng.normal(0.0, 1.0, size=(n, len(FACTORS)))
     if population is not None and population.healthy:
@@ -161,6 +187,8 @@ def draw_factor_codes(
     codes[:, factor_index("age")] = (_years(rng, n, population) - AGE_CENTER_YEARS) / AGE_SCALE_YEARS
     codes[:, factor_index("adiposity")] = (_bmi(rng, n, population) - BMI_CENTER) / BMI_SCALE
     codes[:, factor_index("sex")] = _sex_code(rng, n, population)
+    if population is not None and "type_2_diabetes" in population.traits:
+        codes[:, T2D_COL] = 1.0
     codes[:, HR_FITNESS_COL] = codes[:, factor_index("fitness")]
     if population is not None and population.vo2max is not None:
         lo, hi = population.vo2max

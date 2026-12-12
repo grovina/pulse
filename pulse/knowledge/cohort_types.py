@@ -119,11 +119,16 @@ FACTORS: tuple[str, ...] = (
 )
 
 
-# The last coordinate of the person code is not a factor the heads see: it carries the
-# fitness (in SD) that only the heart-rate path reads (``body_quantities["fitness_z"]``).
-# The model drops it from every embedding projection, so a code that sets it is the same
-# person to every head, and a fitness set from a printed VO2max cannot move glucose, insulin
-# or any other marker except through ``hr_fit_gain``.
+# Dedicated person-code slots that are NOT read directly by organ linear heads
+# (``_CodeMask`` zeroes both before handing the code to any module):
+# - ``T2D_COL`` carries the binary type 2 diabetes trait indicator (1 for T2D, 0
+#   otherwise); ``ModularPhysiologyNetwork.resolve_traits`` translates it into
+#   learned shifts on ``insulin_resistance`` and ``beta_cell`` so T2D people live
+#   in the same unified factor space with zero free authority on other organs.
+# - ``HR_FITNESS_COL`` carries the fitness (in SD) that only the heart-rate path
+#   reads (``body_quantities["fitness_z"]``), so a printed VO2max cannot move
+#   glucose, insulin or any other marker except through ``hr_fit_gain``.
+T2D_COL = EMBEDDING_DIM - 2
 HR_FITNESS_COL = EMBEDDING_DIM - 1
 
 
@@ -218,6 +223,8 @@ class Population:
     bmi: tuple[float, float] | None = None
     healthy: bool = False
     vo2max: tuple[float, float] | None = None
+    traits: tuple[str, ...] = ()
+    components: tuple[tuple[float, "Population"], ...] = ()
 
     def __post_init__(self) -> None:
         if self.sex not in (None, "female", "male"):
@@ -227,6 +234,13 @@ class Population:
                 continue
             if len(span) != 2 or float(span[0]) > float(span[1]):
                 raise ValueError(f"{self.name}: {label} range {span} is not lo <= hi")
+        for weight, subpop in self.components:
+            if not math.isfinite(weight) or weight <= 0:
+                raise ValueError(f"{self.name}: component weight {weight} must be finite and > 0")
+            if not isinstance(subpop, Population):
+                raise ValueError(f"{self.name}: component {subpop!r} is not a Population")
+            if subpop.components:
+                raise ValueError(f"{self.name}: nested composite populations are not supported")
 
 
 # What a meal can say beyond its three grams (``corpus/README.md``, "What a meal says").

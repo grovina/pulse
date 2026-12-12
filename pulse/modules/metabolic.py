@@ -434,15 +434,11 @@ _P2_INIT = 0.02  # teacher full_body.py PatientParams.p2
 # (`95 + 30·2.2·tanh`) has E[Gb] = 95 for a zero-mean code, i.e. the mean of a
 # right-skewed population equal to its median — it cannot be right at both, and
 # zero is defined to be the MEDIAN person (PLAN §2). `95·exp(L·tanh)` makes
-# both true by Jensen with no loss term. L = 0.45 spans Gb ∈ [60.6, 148.9]
-# mg/dL (z ∈ [−1.15, +1.80]), which covers the teacher's clipped [70, 130] with
-# 9.4 mg/dL of margin below and 19.0 above. The old ±2.2 z reached [29, 161]:
-# half of that span was glucose no living patient defends, and iter 96 had
-# already had to clip the TEACHER at 70 for exactly that reason. The floor is
-# 0.6 mg/dL above the 60 the benchmark's observed fasting glucose reaches, which
-# is not a gap — Gb is the setpoint and a drawn-down liver settles BELOW it, at
-# the absolute `gng/k_ii` floor that is the same for every Gb.
-_GB_LOG_MAX = 0.45
+# both true by Jensen with no loss term. L = 0.85 spans Gb ∈ [40.6, 222.3]
+# mg/dL, keeping the healthy range [70, 130] well inside the linear core of
+# tanh while giving untreated type 2 diabetes cohorts (fasting glucose up to
+# ~210 mg/dL, e.g. scantleburymanning-2009 / meex-2010) unsaturated headroom.
+_GB_LOG_MAX = 0.85
 # Iter 97: per-patient basal insulin in LOG space so it is positive by construction:
 # Ib = 10·exp(±0.9·tanh) ∈ [4.1, 24.6] µU/mL — the teacher varies Ib with σ = 0.4
 # lognormal loaded on insulin resistance, i.e. roughly this span at ±2σ.
@@ -1112,7 +1108,7 @@ class MetabolicModule(PhysiologyModule):
     # ---- per-patient setpoints -------------------------------------------------------
 
     def glucose_setpoint_raw(self, embedding: torch.Tensor) -> torch.Tensor:
-        """Gb in mg/dL, decoded in LOG space: ``95·exp(0.45·tanh(head))`` ∈ [60.6, 148.9].
+        """Gb in mg/dL, decoded in LOG space: ``95·exp(0.85·tanh(head))`` ∈ [40.6, 222.3].
 
         A1: the teacher draws Gb lognormally, so this decoder's family is the
         generative family (PLAN §1) and E[Gb] > Gb(0) by Jensen — the zero code is

@@ -505,6 +505,18 @@ class _Who:
     healthy: bool
     vo2max: tuple[float, float] | None = None
     traits: tuple[Trait, ...] = ()
+    subgroups: tuple["_Who", ...] = ()
+
+
+def _all_traits(who: _Who) -> tuple[Trait, ...]:
+    """Deduplicated traits of a population and any subgroups it contains."""
+    seen: dict[str, Trait] = {}
+    for t in who.traits:
+        seen.setdefault(t.name, t)
+    for sg in who.subgroups:
+        for t in sg.traits:
+            seen.setdefault(t.name, t)
+    return tuple(seen.values())
 
 
 _TRAIT_NAME = re.compile(r"[a-z][a-z0-9_]*")
@@ -559,23 +571,42 @@ def _summary(r: _Reader, data: Any, where: str) -> _Summary | None:
     return _Summary(mean, sd, lo, hi)
 
 
-def _population(r: _Reader, data: Any) -> _Who | None:
+def _population(
+    r: _Reader, data: Any, where: str = "population", allow_subgroups: bool = True,
+) -> _Who | None:
+    optional = {"vo2max", "traits"} | ({"subgroups"} if allow_subgroups else set())
     d = r.obj(
-        data, "population", {"n", "sex", "age_years", "bmi", "status", "description"},
-        {"vo2max", "traits"}, check="parse",
+        data, where, {"n", "sex", "age_years", "bmi", "status", "description"},
+        optional, check="parse",
     )
     if d is None:
         return None
-    n = r.integer(d, "n", "population", minimum=1)
-    traits = _traits(r, d["traits"], "population", "parse") if "traits" in d else ()
-    sex = r.choice(d, "sex", "population", ("female", "male", "mixed"))
-    status = r.choice(d, "status", "population", ("healthy", "unselected"))
-    r.string(d, "description", "population")
-    age = _summary(r, d.get("age_years"), "population age_years") if "age_years" in d else None
-    bmi = _summary(r, d.get("bmi"), "population bmi") if "bmi" in d else None
-    vo2 = _summary(r, d.get("vo2max"), "population vo2max") if "vo2max" in d else None
+    n = r.integer(d, "n", where, minimum=1)
+    traits = _traits(r, d["traits"], where, "parse") if "traits" in d else ()
+    sex = r.choice(d, "sex", where, ("female", "male", "mixed"))
+    status = r.choice(d, "status", where, ("healthy", "unselected"))
+    r.string(d, "description", where)
+    age = _summary(r, d.get("age_years"), f"{where} age_years") if "age_years" in d else None
+    bmi = _summary(r, d.get("bmi"), f"{where} bmi") if "bmi" in d else None
+    vo2 = _summary(r, d.get("vo2max"), f"{where} vo2max") if "vo2max" in d else None
     if vo2 is not None and vo2.mean is not None and not 10.0 <= vo2.mean <= 90.0:
-        r.add("parse", f"population vo2max mean {vo2.mean:g} is not mL/kg/min (10 to 90)")
+        r.add("parse", f"{where} vo2max mean {vo2.mean:g} is not mL/kg/min (10 to 90)")
+    subgroups: tuple[_Who, ...] = ()
+    if "subgroups" in d:
+        raw_sg = d["subgroups"]
+        if not isinstance(raw_sg, list) or len(raw_sg) < 2:
+            r.add("parse", f"{where} subgroups must be a list of at least 2 subgroups")
+            return None
+        parsed: list[_Who] = []
+        for i, item in enumerate(raw_sg):
+            sg = _population(r, item, where=f"{where} subgroup {i + 1}", allow_subgroups=False)
+            if sg is not None:
+                parsed.append(sg)
+        if len(parsed) != len(raw_sg):
+            return None
+        if n is not None and sum(sg.n for sg in parsed) != n:
+            r.add("parse", f"{where} subgroups n sum ({sum(sg.n for sg in parsed)}) != population n ({n})")
+        subgroups = tuple(parsed)
     if (None in (n, sex, status) or age is None and "age_years" in d or bmi is None and "bmi" in d
             or vo2 is None and "vo2max" in d or traits is None):
         return None
@@ -583,19 +614,22 @@ def _population(r: _Reader, data: Any) -> _Who | None:
     return _Who(
         n, None if sex == "mixed" else sex,
         age.span() if age else None, bmi.span() if bmi else None, status == "healthy",
-        vo2.span() if vo2 else None, traits,
+        vo2.span() if vo2 else None, traits, subgroups,
     )
 
 
-def _arm_population(who: _Who, override: dict | None) -> Population | None:
-    sex, age, bmi, healthy, vo2 = who.sex, who.age, who.bmi, who.healthy, who.vo2max
-    if override:
-        sex = override["sex"] if "sex" in override else sex
-        age = override["age"] if "age" in override else age
-        bmi = override["bmi"] if "bmi" in override else bmi
-        vo2 = override["vo2max"] if "vo2max" in override else vo2
-        healthy = override["healthy"] if "healthy" in override else healthy
-    if sex is None and age is None and bmi is None and vo2 is None and not healthy:
+def _leaf_population(
+    sex: str | None,
+    age: tuple[float, float] | None,
+    bmi: tuple[float, float] | None,
+    healthy: bool,
+    vo2: tuple[float, float] | None,
+    traits: tuple[Trait, ...],
+) -> Population | None:
+    from .traits import READ_TRAITS
+
+    read_traits = tuple(sorted({t.name for t in traits if t.name in READ_TRAITS}))
+    if sex is None and age is None and bmi is None and vo2 is None and not healthy and not read_traits:
         return None
 
     def span(s: tuple[float, float] | None) -> str:
@@ -604,7 +638,31 @@ def _arm_population(who: _Who, override: dict | None) -> Population | None:
     name = f"{sex or 'mixed'}_age{span(age)}_bmi{span(bmi)}_{'healthy' if healthy else 'unselected'}"
     if vo2 is not None:
         name += f"_vo2{span(vo2)}"
-    return Population(name=name, sex=sex, age=age, bmi=bmi, healthy=healthy, vo2max=vo2)
+    if read_traits:
+        name += "_" + "_".join(read_traits)
+    return Population(name=name, sex=sex, age=age, bmi=bmi, healthy=healthy, vo2max=vo2, traits=read_traits)
+
+
+def _arm_population(who: _Who, override: dict | None) -> Population | None:
+    if who.subgroups and not override:
+        total_n = float(sum(sg.n for sg in who.subgroups))
+        comps: list[tuple[float, Population]] = []
+        for sg in who.subgroups:
+            sg_traits = tuple({t.name: t for t in (*who.traits, *sg.traits)}.values())
+            leaf = _leaf_population(sg.sex, sg.age, sg.bmi, sg.healthy, sg.vo2max, sg_traits)
+            comps.append((sg.n / total_n, leaf if leaf is not None else Population()))
+        name = "+".join(f"{w:.3g}*{p.name}" for w, p in comps)
+        return Population(name=name, components=tuple(comps))
+    sex, age, bmi, healthy, vo2 = who.sex, who.age, who.bmi, who.healthy, who.vo2max
+    traits = who.traits
+    if override:
+        sex = override["sex"] if "sex" in override else sex
+        age = override["age"] if "age" in override else age
+        bmi = override["bmi"] if "bmi" in override else bmi
+        vo2 = override["vo2max"] if "vo2max" in override else vo2
+        healthy = override["healthy"] if "healthy" in override else healthy
+        traits = override["traits"] if "traits" in override else traits
+    return _leaf_population(sex, age, bmi, healthy, vo2, traits)
 
 
 # --------------------------------------------------------------------------------
@@ -892,7 +950,7 @@ def _protocol(
         bile_fistula=series.get("bile_fistula"), prefast_hours=prefast,
         population=_arm_population(who, override), meal_details=meal_details,
     )
-    arm_traits = override.get("traits", who.traits) if override else who.traits
+    arm_traits = override.get("traits", _all_traits(who)) if override else _all_traits(who)
     return name, arm, init, assumed, arm_traits
 
 
@@ -1535,7 +1593,7 @@ def parse_finding(data: Any, *, path: Path | None = None) -> Finding:
     if r.problems:
         raise CorpusError(r.problems, paper)
     assert citation is not None and who is not None
-    return Finding(paper, citation, who.n, protocols, tuple(items), path, assumed, left_out, who.traits, arm_traits)
+    return Finding(paper, citation, who.n, protocols, tuple(items), path, assumed, left_out, _all_traits(who), arm_traits)
 
 
 def parse_refusal(data: Any, *, path: Path | None = None) -> Refusal:
