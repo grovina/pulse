@@ -25,17 +25,8 @@
       "max": null
     },
     "status": "unselected",
-    "description": "55 adults from the San Francisco Bay Area with no known diagnosis of diabetes (27 female, 24 male, 4 unknown). By HbA1c, 27 were euglycemic, 26 had prediabetes, 1 had type 2 diabetes and 1 was unknown. Enrolment criteria were age over 18 and under 75 years and BMI below 40 kg/m2. Age and BMI are mean and SD from Table 1.",
-    "traits": [
-      {
-        "name": "ancestry_mixed",
-        "what": "37 European, 13 Asian, 4 Hispanic and 1 mixed Asian and European",
-        "location": {
-          "where": "Results, Clinical and demographic profile of the cohort",
-          "quote": "The racial and ethnic distribution was 37 European, 13 Asian, 4 Hispanic and 1 mixed Asian and European individuals."
-        }
-      }
-    ]
+    "description": "55 adults from the San Francisco Bay Area with no known diagnosis of diabetes (27 female, 24 male, 4 unknown). By HbA1c, 27 were euglycemic, 26 had prediabetes, 1 had type 2 diabetes and 1 was unknown. Enrolment criteria were age over 18 and under 75 years and BMI below 40 kg/m2. Age and BMI are mean and SD from Table 1. Racial and ethnic distribution as printed (Results, Clinical and demographic profile of the cohort): 37 European, 13 Asian, 4 Hispanic and 1 mixed Asian and European individuals.",
+    "traits": []
   },
   "protocols": [
     {
