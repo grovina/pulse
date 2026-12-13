@@ -874,7 +874,7 @@ Insulin uses 6.0 pmol/L per uU/mL (SI).
 | `chylomicron_tg` | Chylomicron triglyceride pool | g | 0 to 150 | g (x1) |
 | `triglycerides` | Triglycerides | mmol/L | 0 to 15 | mmol/l (x1), mg/dl (x0.011294), mg/100ml (x0.011294), g/l (x1.1294), umol/l (x0.001) |
 | `beta_rrp` | Beta-cell readily releasable pool | fraction | 0 to 2 | fraction (x1), % (x0.01) |
-| `glycerol` | Glycerol | mmol/L | 0 to 2 | mmol/l (x1), umol/l (x0.001), mg/dl (x0.108589), mg/l (x0.0108589) |
+| `glycerol` | Glycerol | mmol/L | 0 to 2 | mmol/l (x1), umol/l (x0.001), mg/dl (x0.108589), mg/l (x0.0108589), ug/ml (x0.0108589) |
 | `norepinephrine` | Norepinephrine | pg/mL | 0 to 6000 | pg/ml (x1), ng/l (x1), ng/ml (x1000), pmol/l (x0.16918), nmol/l (x169.18) |
 | `glucose_infusion_rate` | Glucose infusion rate | mg/kg/min | 0 to 20 | mg/kg/min (x1), umol/kg/min (x0.18016), mmol/kg/min (x180.16) |
 | `glucose_disposal` | Glucose disposal | mg/kg/min | 0 to 30 | mg/kg/min (x1), umol/kg/min (x0.18016), mmol/kg/min (x180.16) |

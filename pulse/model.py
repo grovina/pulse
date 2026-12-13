@@ -265,16 +265,19 @@ def euler_step(
 
 
 class _CodeMask(nn.Module):
-    """Parameter-free person-code view that masks out ``T2D_COL`` and
+    """Parameter-free person-code view that translates dedicated trait slots
+    (``T2D_COL``) into unified factor shifts and masks out ``T2D_COL`` and
     ``HR_FITNESS_COL`` (the last two coordinates), so organ heads read only
-    unified person factors (after ``resolve_traits``) and never raw trait or
-    VO2max slots."""
+    unified person factors and never raw trait or VO2max slots."""
 
-    def __init__(self, code_dim: int) -> None:
+    def __init__(self, code_dim: int, resolve_traits_fn=None) -> None:
         super().__init__()
         self.code_dim = code_dim
+        self._resolve_traits = resolve_traits_fn
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        if self._resolve_traits is not None:
+            x = self._resolve_traits(x)
         mask = torch.ones(x.shape[-1], dtype=x.dtype, device=x.device)
         mask[self.code_dim - 1] = 0.0
         if self.code_dim >= 2:
@@ -317,22 +320,9 @@ class ModularPhysiologyNetwork(nn.Module):
         super().__init__()
         self.embedding_dim = embedding_dim
 
-        # Parameter-free masked views of the person code: each organ's own linear
-        # setpoint heads map directly from the masked person code with zero
-        # redundant projection matrices.
-        self._emb_dims = {
-            name: embedding_dim
-            for name in ("gut", "metabolic", "appetite", "stress",
-                         "cardiovascular", "thermoreg", "respiratory")
-        }
-        self.embedding_projections = nn.ModuleDict({
-            name: _CodeMask(embedding_dim)
-            for name in self._emb_dims
-        })
-
         # Learnable population trait shifts in unified factor coordinates.
         # Kept strictly positive in log-space (PublishedNumbers); signs are
-        # applied in ``resolve_traits`` (+IR, -beta_cell for T2D).
+        # applied inside ``_CodeMask`` / ``resolve_traits`` (+IR, -beta_cell for T2D).
         self.trait_shifts = PublishedNumbers({
             "t2d_ir_shift": Published(
                 2.0,
@@ -342,6 +332,21 @@ class ModularPhysiologyNetwork(nn.Module):
                 2.0,
                 "Kahn 2003; Ferrannini 2005: beta_cell reduction (SD) of type 2 diabetes",
             ),
+        })
+
+        # Parameter-free masked views of the person code: each organ's own linear
+        # setpoint heads map directly from the masked person code with zero
+        # redundant projection matrices. Passing a closure avoids registering
+        # ``trait_shifts`` as a child of each ``_CodeMask``.
+        self._emb_dims = {
+            name: embedding_dim
+            for name in ("gut", "metabolic", "appetite", "stress",
+                         "cardiovascular", "thermoreg", "respiratory")
+        }
+        resolve_traits = lambda x: self.resolve_traits(x)
+        self.embedding_projections = nn.ModuleDict({
+            name: _CodeMask(embedding_dim, resolve_traits)
+            for name in self._emb_dims
         })
 
         # Modules
@@ -639,7 +644,6 @@ class ModularPhysiologyNetwork(nn.Module):
             raise ValueError(
                 f"body_quantities expects the person code [B, E], got {tuple(embedding.shape)}"
             )
-        embedding = self.resolve_traits(embedding)
         met = self.embedding_projections["metabolic"](embedding)
         batch = embedding.shape[0]
         glp1_fasted, gip_fasted = self.appetite.fasted_incretin_levels(
@@ -653,7 +657,7 @@ class ModularPhysiologyNetwork(nn.Module):
             "fitness_z": embedding[:, self.embedding_dim - 1],
         }
         if self.embedding_dim > _SEX_COL:
-            out["sex_code"] = embedding[:, _SEX_COL]
+            out["sex_code"] = met[:, _SEX_COL]
         return out
 
     @staticmethod
@@ -757,7 +761,6 @@ class ModularPhysiologyNetwork(nn.Module):
 
         # Project embeddings per module. A module with no projection (the stomach)
         # reads none.
-        embedding = self.resolve_traits(embedding)
         emb = {name: proj(embedding) for name, proj in self.embedding_projections.items()}
         for name in _MODULE_ORDER:
             emb.setdefault(name, embedding.new_zeros(batch, 0))
@@ -998,7 +1001,6 @@ class _RolloutPlan:
         def exogenous(x: Optional[torch.Tensor]) -> torch.Tensor:
             return sw.new_zeros(sw.shape) if x is None else torch.nan_to_num(x.expand(sw.shape), nan=0.0)
 
-        embedding = model.resolve_traits(embedding)
         emb = {name: proj(embedding) for name, proj in model.embedding_projections.items()}
         for name in _MODULE_ORDER:
             emb.setdefault(name, embedding.new_zeros(B, 0))
@@ -1265,7 +1267,7 @@ def _meal_outputs(
             model.gut._zero_output.expand(B, T, -1).clone(),
             torch.zeros(swallow.shape[0], T, DUODENAL_DIM, dtype=torch.float32, device=swallow.device),
         )
-    emb_gut = model.embedding_projections["gut"](model.resolve_traits(embedding))
+    emb_gut = model.embedding_projections["gut"](embedding)
     # With the solid lag off (or no solid meal) this is ``simulate(swallow, rate)``.
     if meal_lists is None:
         left, filled = simulate(swallow, model.gastric.empty_kcal())
@@ -1652,7 +1654,7 @@ def precompute_gut_outputs(
     # for the circadian clock used elsewhere in the forward pass) but is not
     # part of the absorption timebase.
     times = torch.arange(n_steps, dtype=torch.float32, device=device) * dt
-    emb_gut = model.embedding_projections["gut"](model.resolve_traits(embedding))
+    emb_gut = model.embedding_projections["gut"](embedding)
     if meals and dt == 1.0:
         # A meal reader steps the stomach meal by meal (``_stomach_by_meal``); without
         # one, or with no meal it reads, this is the shared stomach below, unchanged.

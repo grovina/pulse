@@ -295,7 +295,7 @@ def test_t2d_shift_is_masked_idempotent_and_receives_gradients():
 
     # _CodeMask hides T2D_COL from all organ projections
     for proj in m.embedding_projections.values():
-        assert float(proj(t2d_emb)[1, T2D_COL]) == 0.0
+        assert float(proj(t2d_emb)[1, T2D_COL].detach()) == 0.0
 
     # End-to-end postprandial rollout flows gradients into both learned T2D shift parameters
     from pulse.modules.gut import MealEvent
