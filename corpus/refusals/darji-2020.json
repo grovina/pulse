@@ -1,0 +1,39 @@
+{
+  "paper": "darji-2020",
+  "citation": {
+    "authors": "Darji M, Pannain S, Sam S et al.",
+    "title": "MON-174 Circadian Misalignment of the 24-H Profiles of Melatonin and Cortisol in Adrenal Insufficiency",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2020,
+    "doi": "10.1210/jendso/bvaa046.1852",
+    "pmcid": "PMC7208889"
+  },
+  "reported": [
+    {
+      "what": "24-h serum cortisol profile in 13 matched control subjects, described only in words (quiescent period, mid-sleep rise, morning peak, decline over the day), with no concentration, spread or peak time estimate",
+      "location": {
+        "where": "Abstract",
+        "quote": "As expected, control subjects had a quiescent period of cortisol release from early evening to mid-sleep (18:00 to 02:00) and a mid-sleep rise in serum cortisol that peaks in the morning and subsequently dissipates across the day."
+      }
+    },
+    {
+      "what": "24-h cortisol profile in adrenal insufficiency patients on hydrocortisone or prednisone replacement, described only in words (multiple dose-dependent peaks or very little detectable cortisol, low levels during sleep, delayed sharp morning rise); no concentrations are printed, and the individual replacement doses and dose times are not given",
+      "location": {
+        "where": "Abstract",
+        "quote": "10 of the AI patients were on hydrocortisone treatment (total dose range: 20 to 40mg/day, number of doses: 1-5 doses/day) and 3 of the AI patients were on prednisone treatment."
+      }
+    },
+    {
+      "what": "24-h melatonin profile in patients and controls (daytime elevation in some patients, earlier nocturnal elevation), with no concentrations or timing values; the model also has no melatonin marker",
+      "location": {
+        "where": "Abstract",
+        "quote": "Indeed, a significant daytime phase of elevated melatonin levels was detected in 7 of the 13 AI patients. The nocturnal elevation in the patients was similar to that observed in controls albeit advanced."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "This is a conference abstract with no tables or figures in the supplied text, and it prints no cortisol or melatonin concentration, spread or estimated peak time for either group, so not even the control arm's cortisol profile can be entered."
+}

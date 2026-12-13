@@ -1,0 +1,468 @@
+{
+  "paper": "muniyappa-2013",
+  "citation": {
+    "authors": "Muniyappa R, Sable S, Ouwerkerk R, et al.",
+    "title": "Metabolic Effects of Chronic Cannabis Smoking",
+    "journal": "Diabetes Care",
+    "year": 2013,
+    "doi": "10.2337/dc12-2303",
+    "pmid": "23530011",
+    "pmcid": "PMC3714514"
+  },
+  "population": {
+    "n": 60,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 27.0,
+      "sd": 8.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.0,
+      "sd": 6.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "30 chronic cannabis smokers (12 women, 18 men) and 30 controls matched for sex, ethnicity, age and BMI. The paper calls them healthy individuals; history of diabetes was excluded. Age 27 +/- 8 years and BMI 27 +/- 6 are printed in the Abstract beside the smokers and the matched controls, and are used for every arm. The text does not label its +/- values. They are read as SD because those for body fat, visceral fat and hepatic fat, divided by the square root of 30, match the error bars of Figure 1B, which the caption labels SE.",
+    "traits": [
+      {
+        "name": "ancestry_majority_african_american",
+        "what": "majority African American (73% of the smokers; controls matched on ethnicity)",
+        "location": {
+          "where": "Results, Clinical characteristics",
+          "quote": "The majority of cannabis smokers in our cohort were African American (73%) and men (60%)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "control_all",
+      "description": "Resting measurement in the 30 control subjects, entered as a fasted morning; the timing of the blood pressure reading is not stated",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "cannabis_all",
+      "description": "Resting measurement in the 30 chronic cannabis smokers, entered as a fasted morning; the timing of the blood pressure reading is not stated",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "chronic_cannabis_smoking",
+            "what": "smoked cannabis at least 4 days per week for the last 6 months, history of at least 1 year",
+            "location": {
+              "where": "Research Design and Methods, Study design and study subjects",
+              "quote": "Adults who smoked cannabis at least 4 days per week for the last 6 months, with a self-reported history of cannabis smoking for at least 1 year"
+            }
+          },
+          {
+            "name": "ancestry_majority_african_american",
+            "what": "73% African American",
+            "location": {
+              "where": "Results, Clinical characteristics",
+              "quote": "The majority of cannabis smokers in our cohort were African American (73%) and men (60%)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "control_women",
+      "description": "Circulating level in the control women, entered as a fasted morning sample",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female"
+      }
+    },
+    {
+      "name": "control_men",
+      "description": "Circulating level in the control men, entered as a fasted morning sample",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "male"
+      }
+    },
+    {
+      "name": "cannabis_women",
+      "description": "Circulating level in the women who smoked cannabis, entered as a fasted morning sample",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "traits": [
+          {
+            "name": "chronic_cannabis_smoking",
+            "what": "smoked cannabis at least 4 days per week for the last 6 months, history of at least 1 year",
+            "location": {
+              "where": "Research Design and Methods, Study design and study subjects",
+              "quote": "Adults who smoked cannabis at least 4 days per week for the last 6 months, with a self-reported history of cannabis smoking for at least 1 year"
+            }
+          },
+          {
+            "name": "ancestry_majority_african_american",
+            "what": "73% African American",
+            "location": {
+              "where": "Results, Clinical characteristics",
+              "quote": "The majority of cannabis smokers in our cohort were African American (73%) and men (60%)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "cannabis_men",
+      "description": "Circulating level in the men who smoked cannabis, entered as a fasted morning sample",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "male",
+        "traits": [
+          {
+            "name": "chronic_cannabis_smoking",
+            "what": "smoked cannabis at least 4 days per week for the last 6 months, history of at least 1 year",
+            "location": {
+              "where": "Research Design and Methods, Study design and study subjects",
+              "quote": "Adults who smoked cannabis at least 4 days per week for the last 6 months, with a self-reported history of cannabis smoking for at least 1 year"
+            }
+          },
+          {
+            "name": "ancestry_majority_african_american",
+            "what": "73% African American",
+            "location": {
+              "where": "Results, Clinical characteristics",
+              "quote": "The majority of cannabis smokers in our cohort were African American (73%) and men (60%)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_sbp",
+      "description": "Systolic blood pressure, control subjects (+/- read as SD)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_all"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 120,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12,
+        "n": 30
+      },
+      "location": {
+        "where": "Results, Clinical characteristics (second value of the pair, control participants)",
+        "quote": "systolic blood pressure, 128 ± 13 vs. 120 ± 12 mm Hg"
+      }
+    },
+    {
+      "id": "cannabis_sbp",
+      "description": "Systolic blood pressure, chronic cannabis smokers (+/- read as SD)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "cannabis_all"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 128,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13,
+        "n": 30
+      },
+      "location": {
+        "where": "Results, Clinical characteristics (first value of the pair, cannabis users)",
+        "quote": "systolic blood pressure, 128 ± 13 vs. 120 ± 12 mm Hg"
+      }
+    },
+    {
+      "id": "control_dbp",
+      "description": "Diastolic blood pressure, control subjects (+/- read as SD)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_all"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8,
+        "n": 30
+      },
+      "location": {
+        "where": "Results, Clinical characteristics (second value of the pair, control participants)",
+        "quote": "diastolic blood pressure, 76 ± 10 vs. 71 ± 8 mm Hg"
+      }
+    },
+    {
+      "id": "cannabis_dbp",
+      "description": "Diastolic blood pressure, chronic cannabis smokers (+/- read as SD)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "cannabis_all"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 76,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10,
+        "n": 30
+      },
+      "location": {
+        "where": "Results, Clinical characteristics (first value of the pair, cannabis users)",
+        "quote": "diastolic blood pressure, 76 ± 10 vs. 71 ± 8 mm Hg"
+      }
+    },
+    {
+      "id": "control_women_leptin",
+      "description": "Circulating leptin, control women (n = 12 from sex matching; +/- read as SD)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 28.2,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 18.4,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, metabolic parameters paragraph (control subjects, women)",
+        "quote": "control subjects: women, 28.2 ± 18.4 and men, 5.1 ± 5.4 ng/mL"
+      }
+    },
+    {
+      "id": "control_men_leptin",
+      "description": "Circulating leptin, control men (n = 18 from sex matching; +/- read as SD)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.4,
+        "n": 18
+      },
+      "location": {
+        "where": "Results, metabolic parameters paragraph (control subjects, men)",
+        "quote": "control subjects: women, 28.2 ± 18.4 and men, 5.1 ± 5.4 ng/mL"
+      }
+    },
+    {
+      "id": "cannabis_women_leptin",
+      "description": "Circulating leptin, women who smoked cannabis (+/- read as SD)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "cannabis_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 29.5,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 20.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, metabolic parameters paragraph (cannabis, women)",
+        "quote": "cannabis: women, 29.5 ± 20.0 and men, 5.9 ± 8.4 ng/mL"
+      }
+    },
+    {
+      "id": "cannabis_men_leptin",
+      "description": "Circulating leptin, men who smoked cannabis (+/- read as SD)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "cannabis_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.9,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.4,
+        "n": 18
+      },
+      "location": {
+        "where": "Results, metabolic parameters paragraph (cannabis, men)",
+        "quote": "cannabis: women, 29.5 ± 20.0 and men, 5.9 ± 8.4 ng/mL"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucose, insulin, triglycerides and FFA by group (Table 2; the table body was not in the text read)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "OGTT-derived insulin secretion rates, insulin sensitivity indices and FFA suppression by group (Table 3; the table body was not in the text read)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "HDL, LDL and total cholesterol (Table 2, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Total body fat as percent of body mass (Results, Figure 1B); the model's fat mass is in kg",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    },
+    {
+      "what": "Abdominal total, subcutaneous and visceral fat areas and percent visceral fat (Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "visceral_fat"
+      }
+    },
+    {
+      "what": "Hepatic fat content by spectroscopy and its correlations with age and body fat (Results, Figure 1B)",
+      "missing": {
+        "kind": "marker",
+        "name": "hepatic_fat"
+      }
+    },
+    {
+      "what": "Fasting acyl and desacyl ghrelin (Results, incretin paragraph)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Fasting active GLP-1 (Results, incretin paragraph)",
+      "missing": {
+        "kind": "marker",
+        "name": "active_glp1"
+      }
+    },
+    {
+      "what": "Fasting total PYY (Results, incretin paragraph)",
+      "missing": {
+        "kind": "marker",
+        "name": "pyy"
+      }
+    },
+    {
+      "what": "High-sensitivity C-reactive protein by sex and group (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "crp"
+      }
+    },
+    {
+      "what": "Adiponectin by group (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Post-OGTT ghrelin and active GLP-1 (data not shown)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

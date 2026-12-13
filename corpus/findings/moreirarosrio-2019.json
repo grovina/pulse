@@ -1,0 +1,419 @@
+{
+  "paper": "moreirarosrio-2019",
+  "citation": {
+    "authors": "Moreira-Rosário A, Pinheiro H, Marques C et al.",
+    "title": "Does intake of bread supplemented with wheat germ have a preventive role on cardiovascular disease risk markers in healthy volunteers? A randomised, controlled, crossover trial",
+    "journal": "BMJ Open",
+    "year": 2019,
+    "doi": "10.1136/bmjopen-2018-023662",
+    "pmid": "30659039",
+    "pmcid": "PMC6340436"
+  },
+  "population": {
+    "n": 52,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 33.67,
+      "sd": 11.69,
+      "min": 18.0,
+      "max": 59.0
+    },
+    "bmi": {
+      "mean": 23.98,
+      "sd": 3.98,
+      "min": 19.0,
+      "max": 38.0
+    },
+    "status": "healthy",
+    "description": "52 healthy non-diabetic, non-smoking adults (16 male, 36 female) recruited around Porto; all had normal fasting glucose and normal glucose tolerance. 34 were normal weight, 14 overweight and 4 obese. Age and BMI are mean (SD) from Table 1, with observed ranges from Results, Baseline characteristics."
+  },
+  "protocols": [
+    {
+      "name": "fasting",
+      "description": "Venous blood sample after a 12 h overnight fast (run-in baseline, Table 1)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "control_bread",
+      "description": "100 g refined wheat bread without germ after a 12 h overnight fast; capillary glucose at 0, 30, 60 and 120 min (composition per 100 g from Table 2)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 47.0,
+          "fat_g": 5.5,
+          "protein_g": 8.8,
+          "fibre_g": 4.0,
+          "sugars_g": 3.4,
+          "protein_source": "plant",
+          "form": "solid",
+          "food": "refined wheat bread"
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "germ_bread",
+      "description": "100 g refined wheat bread enriched with 6 g raw wheat germ after a 12 h overnight fast; capillary glucose at 0, 30, 60 and 120 min (composition per 100 g from Table 2)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 44.4,
+          "fat_g": 5.4,
+          "protein_g": 9.7,
+          "fibre_g": 4.3,
+          "sugars_g": 3.4,
+          "protein_source": "plant",
+          "form": "solid",
+          "food": "wheat germ-enriched refined wheat bread"
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting serum glucose at baseline",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 83.87,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.44,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose, mg/dL'",
+        "quote": "Glucose, mg/dL | 52 | 83.87±6.44"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting serum insulin at baseline",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.15,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.56,
+        "n": 50
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin, µU/mL'",
+        "quote": "Insulin, µU/mL | 50 | 7.15±3.56"
+      }
+    },
+    {
+      "id": "fasting_triglycerides",
+      "description": "Fasting serum triglycerides at baseline",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 56.42,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides, mg/dL'",
+        "quote": "Triglycerides, mg/dL | 52 | 84.40±56.42"
+      }
+    },
+    {
+      "id": "fasting_glucose_spread",
+      "description": "Between-person SD of fasting serum glucose at baseline",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.44,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose, mg/dL' (mean±SD)",
+        "quote": "Glucose, mg/dL | 52 | 83.87±6.44"
+      }
+    },
+    {
+      "id": "fasting_insulin_spread",
+      "description": "Between-person SD of fasting serum insulin at baseline",
+      "marker": "insulin",
+      "statistic": "spread",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 3.56,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 50
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin, µU/mL' (mean±SD)",
+        "quote": "Insulin, µU/mL | 50 | 7.15±3.56"
+      }
+    },
+    {
+      "id": "fasting_triglycerides_spread",
+      "description": "Between-person SD of fasting serum triglycerides at baseline",
+      "marker": "triglycerides",
+      "statistic": "spread",
+      "protocols": [
+        "fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 56.42,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides, mg/dL' (mean±SD)",
+        "quote": "Triglycerides, mg/dL | 52 | 84.40±56.42"
+      }
+    },
+    {
+      "id": "control_bread_glucose_curve",
+      "description": "Capillary glucose (glucose meter) after 100 g control bread at baseline; means and SEM read from the plot (about ±1 mg/dL reading error); n taken from the baseline IAUC row of Table 3",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "control_bread"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 134.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.3,
+            "n": 46
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 125.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.1,
+            "n": 46
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 105.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.3,
+            "n": 46
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, control (grey triangles), values read from the plot",
+        "quote": "Mean±SEM postprandial glucose concentrations in response to a 100 g wheat germ-enriched bread or control bread, at baseline (A), and after 4 week intervention (B)."
+      }
+    },
+    {
+      "id": "germ_bread_glucose_curve",
+      "description": "Capillary glucose (glucose meter) after 100 g wheat germ-enriched bread at baseline; means and SEM read from the plot (about ±1 mg/dL reading error); n taken from the baseline IAUC row of Table 3",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "germ_bread"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 139.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.4,
+            "n": 51
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 123.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.1,
+            "n": 51
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 103.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.3,
+            "n": 51
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A, wheat germ (black circles), values read from the plot",
+        "quote": "Mean±SEM postprandial glucose concentrations in response to a 100 g wheat germ-enriched bread or control bread, at baseline (A), and after 4 week intervention (B)."
+      }
+    },
+    {
+      "id": "control_bread_glucose_iauc",
+      "description": "Incremental area under capillary glucose, 0 to 120 min, after control bread at baseline; area below fasting ignored",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "control_bread"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        120
+      ],
+      "below_baseline": "ignored",
+      "value": 3379.91,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2149.45,
+        "n": 46
+      },
+      "location": {
+        "where": "Table 3, row 'IAUC glucose', Control bread, Baseline",
+        "quote": "IAUC glucose to mg.min/dL | 51 | 3399.58±2095.88 | 48 | 3017.74±1959.09 | 0.166 | 46 | 3379.91±2149.45"
+      }
+    },
+    {
+      "id": "germ_bread_glucose_iauc",
+      "description": "Incremental area under capillary glucose, 0 to 120 min, after wheat germ-enriched bread at baseline; area below fasting ignored",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "germ_bread"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        120
+      ],
+      "below_baseline": "ignored",
+      "value": 3399.58,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2095.88,
+        "n": 51
+      },
+      "location": {
+        "where": "Table 3, row 'IAUC glucose', Wheat germ-enriched bread, Baseline",
+        "quote": "IAUC glucose to mg.min/dL | 51 | 3399.58±2095.88"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting (0 min) capillary glucose in both bread arms (Figure 2A); its SEM bar is hidden by the markers",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Post-intervention values and effects of 4 weeks of daily germ or control bread: glucose curves (Figure 2B), 30-min peak changes (Results), fasting glucose, insulin, triglycerides and IAUC (Table 3)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_dietary_intervention"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol (Tables 1 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "C reactive protein (Tables 1 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_reactive_protein"
+      }
+    },
+    {
+      "what": "HbA1c (Tables 1 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "HOMA-IR (Tables 1 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    }
+  ]
+}

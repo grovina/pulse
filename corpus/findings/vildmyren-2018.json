@@ -1,0 +1,633 @@
+{
+  "paper": "vildmyren-2018",
+  "citation": {
+    "authors": "Vildmyren I, Cao HJV, Haug LB et al.",
+    "title": "Daily Intake of Protein from Cod Residual Material Lowers Serum Concentrations of Nonesterified Fatty Acids in Overweight Healthy Adults: A Randomized Double-Blind Pilot Study",
+    "journal": "Marine Drugs",
+    "year": 2018,
+    "doi": "10.3390/md16060197",
+    "pmid": "29874805",
+    "pmcid": "PMC6025256"
+  },
+  "population": {
+    "n": 42,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "42 overweight or obese adults in Bergen who completed the study (BMI >28 kg/m2 and age 20 to 65 years were eligibility criteria; fasting blood glucose <7.0 mmol/L). The paper prints age and BMI by randomised group only (Table 1), so they are given on each arm."
+  },
+  "protocols": [
+    {
+      "name": "breakfast_codpc_baseline",
+      "description": "Cod-PC group at the baseline visit, before any supplement: 30 min fasted run-in, then the standardized breakfast (739 kcal; 13 g protein, 37 g fat, 87 g carbohydrate, 3 g fibre) at minute 30, followed for 120 min",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 87.0,
+          "fat_g": 37.0,
+          "protein_g": 13.0,
+          "fibre_g": 3.0,
+          "form": "mixed",
+          "food": "crisp bread, crackers, margarine, cheese, fruit and glucose drink"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 40.1,
+          "sd": 12.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.3,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "breakfast_codpcw_baseline",
+      "description": "Cod-PCW group at the baseline visit, before any supplement: 30 min fasted run-in, then the same standardized breakfast at minute 30, followed for 120 min",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 87.0,
+          "fat_g": 37.0,
+          "protein_g": 13.0,
+          "fibre_g": 3.0,
+          "form": "mixed",
+          "food": "crisp bread, crackers, margarine, cheese, fruit and glucose drink"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 45.0,
+          "sd": 12.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 34.2,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "breakfast_control_baseline",
+      "description": "Control group at the baseline visit, before any tablet: 30 min fasted run-in, then the same standardized breakfast at minute 30, followed for 120 min",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 87.0,
+          "fat_g": 37.0,
+          "protein_g": 13.0,
+          "fibre_g": 3.0,
+          "form": "mixed",
+          "food": "crisp bread, crackers, margarine, cheese, fruit and glucose drink"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 41.1,
+          "sd": 11.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 35.0,
+          "sd": 4.7,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "codpc_nefa_curve",
+      "description": "Serum NEFA fasting and 30, 60 and 90 min after breakfast, Cod-PC group at baseline; means and SDs read from the plot, so approximate",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "breakfast_codpc_baseline"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 0.63,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.2,
+            "n": 16
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.29,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.11,
+            "n": 16
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 0.12,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.055,
+            "n": 16
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.09,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.045,
+            "n": 16
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2a, baseline (dotted line), values and error bars (SD) read from the plot; n from the Figure 2 caption",
+        "quote": "Postprandial NEFA concentrations are presented for 16 participants in the Cod-PC group, 12 participants in the Cod-PCW group, and 12 participants in the control group."
+      }
+    },
+    {
+      "id": "codpcw_nefa_curve",
+      "description": "Serum NEFA fasting and 30, 60 and 90 min after breakfast, Cod-PCW group at baseline; means and SDs read from the plot, so approximate",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "breakfast_codpcw_baseline"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 0.53,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.13,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.23,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.085,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 0.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.06,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.08,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.045,
+            "n": 12
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2b, baseline (dotted line), values and error bars (SD) read from the plot; n from the Figure 2 caption",
+        "quote": "Postprandial NEFA concentrations are presented for 16 participants in the Cod-PC group, 12 participants in the Cod-PCW group, and 12 participants in the control group."
+      }
+    },
+    {
+      "id": "control_nefa_curve",
+      "description": "Serum NEFA fasting and 30, 60 and 90 min after breakfast, control group at baseline; read from the plot, where the two visits' lines and bars overlap, so approximate",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "breakfast_control_baseline"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 0.53,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.14,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.28,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.13,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 0.14,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.095,
+            "n": 12
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.11,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.065,
+            "n": 12
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2c, baseline (dotted line), values and error bars (SD) read from the plot; n from the Figure 2 caption",
+        "quote": "Postprandial NEFA concentrations are presented for 16 participants in the Cod-PC group, 12 participants in the Cod-PCW group, and 12 participants in the control group."
+      }
+    },
+    {
+      "id": "codpc_fasting_glucose",
+      "description": "Fasting serum glucose, Cod-PC group at baseline",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "breakfast_codpc_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 3, Glucose (mmol/L), row Cod-PC, Baseline Mean and SD",
+        "quote": "Cod-PC | 5.4 | 0.5 | 5.4 | 0.5 | 0.48"
+      }
+    },
+    {
+      "id": "codpcw_fasting_glucose",
+      "description": "Fasting serum glucose, Cod-PCW group at baseline",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "breakfast_codpcw_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 5.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 3, Glucose (mmol/L), row Cod-PCW, Baseline Mean and SD",
+        "quote": "Cod-PCW | 5.2 | 0.4 | 5.3 | 0.4 | 0.55"
+      }
+    },
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting serum glucose, control group at baseline",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "breakfast_control_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 5.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.7,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, Glucose (mmol/L), row Control, Baseline Mean and SD",
+        "quote": "Control | 5.7 | 0.7 | 5.6 | 0.7 | 0.42"
+      }
+    },
+    {
+      "id": "codpc_glucose_120min",
+      "description": "Serum glucose 120 min after breakfast, Cod-PC group at baseline",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "breakfast_codpc_baseline"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 3, Glucose 120 min (mmol/L), row Cod-PC, Baseline Mean and SD",
+        "quote": "Cod-PC | 5.1 | 1.0 | 4.7 | 1.1 | 0.022"
+      }
+    },
+    {
+      "id": "codpcw_glucose_120min",
+      "description": "Serum glucose 120 min after breakfast, Cod-PCW group at baseline; n taken as the 12 with postprandial samples",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "breakfast_codpcw_baseline"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 4.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.7,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, Glucose 120 min (mmol/L), row Cod-PCW, Baseline Mean and SD",
+        "quote": "Cod-PCW | 4.8 | 0.7 | 4.8 | 0.7 | 0.90"
+      }
+    },
+    {
+      "id": "control_glucose_120min",
+      "description": "Serum glucose 120 min after breakfast, control group at baseline",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "breakfast_control_baseline"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.8,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, Glucose 120 min (mmol/L), row Control, Baseline Mean and SD",
+        "quote": "Control | 5.5 | 0.8 | 5.4 | 0.9 | 0.66"
+      }
+    },
+    {
+      "id": "codpc_fasting_insulin",
+      "description": "Fasting serum insulin, Cod-PC group at baseline (arithmetic mean as printed)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "breakfast_codpc_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 85.8,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 35.6,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 3, Insulin (pmol/L), row Cod-PC, Baseline Mean and SD",
+        "quote": "Cod-PC | 85.8 | 35.6 | 97.0 | 36.8 | 0.014"
+      }
+    },
+    {
+      "id": "codpcw_fasting_insulin",
+      "description": "Fasting serum insulin, Cod-PCW group at baseline (arithmetic mean as printed)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "breakfast_codpcw_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 92.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 37.7,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 3, Insulin (pmol/L), row Cod-PCW, Baseline Mean and SD",
+        "quote": "Cod-PCW | 92.0 | 37.7 | 92.0 | 37.7 | 0.99"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting serum insulin, control group at baseline (arithmetic mean as printed)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "breakfast_control_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 111.8,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 54.9,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, Insulin (pmol/L), row Control, Baseline Mean and SD",
+        "quote": "Control | 111.8 | 54.9 | 109.6 | 61.0 | 0.49"
+      }
+    },
+    {
+      "id": "codpc_insulin_120min",
+      "description": "Serum insulin 120 min after breakfast, Cod-PC group at baseline",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "breakfast_codpc_baseline"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 315.8,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 159.5,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 3, Insulin 120 min (pmol/L), row Cod-PC, Baseline Mean and SD",
+        "quote": "Cod-PC | 315.8 | 159.5 | 311.3 | 180.2 | 0.88"
+      }
+    },
+    {
+      "id": "codpcw_insulin_120min",
+      "description": "Serum insulin 120 min after breakfast, Cod-PCW group at baseline; n taken as the 12 with postprandial samples",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "breakfast_codpcw_baseline"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 270.8,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 144.7,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, Insulin 120 min (pmol/L), row Cod-PCW, Baseline Mean and SD",
+        "quote": "Cod-PCW | 270.8 | 144.7 | 278.9 | 136.1 | 0.83"
+      }
+    },
+    {
+      "id": "control_insulin_120min",
+      "description": "Serum insulin 120 min after breakfast, control group at baseline",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "breakfast_control_baseline"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 417.7,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 264.1,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, Insulin 120 min (pmol/L), row Control, Baseline Mean and SD",
+        "quote": "Control | 417.7 | 264.1 | 409.3 | 229.9 | 0.86"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Week-8 glucose, NEFA and insulin in the Cod-PC and Cod-PCW groups, and their changes from baseline (Table 3, Figure 2a, 2b, 2d)",
+      "missing": {
+        "kind": "input",
+        "name": "cod_protein_supplement"
+      }
+    },
+    {
+      "what": "Week-8 glucose, NEFA and insulin in the placebo control group (Table 3, Figure 2c): a repeat visit of the people entered at baseline",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_repeat_visit"
+      }
+    },
+    {
+      "what": "AUC-NEFA by group and visit (Figure 2d): the area's time unit and the minutes it spans are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Fasting plasma active GLP-1 by group and visit (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "active_glp1"
+      }
+    },
+    {
+      "what": "Postprandial glucose (30, 60, 90 min), insulin (30 to 90 min), GLP-1 (30, 60 min), AUC-glucose and AUC-insulin (Results 2.3, data not shown)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "DGAT1, DGAT2, LPL and CD36 mRNA expression in subcutaneous adipose tissue (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipose_gene_expression"
+      }
+    },
+    {
+      "what": "Body fat percentage by group at baseline (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percentage"
+      }
+    }
+  ]
+}

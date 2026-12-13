@@ -1,0 +1,185 @@
+{
+  "paper": "kakoulidis-2020",
+  "citation": {
+    "authors": "Kakoulidis I, Ilias I, Linardi A, et al.",
+    "title": "Glycemia after Betamethasone in Pregnant Women without Diabetes—Impact of Marginal Values in the 75-g OGTT",
+    "journal": "Healthcare",
+    "year": 2020,
+    "doi": "10.3390/healthcare8010040",
+    "pmid": "32079162",
+    "pmcid": "PMC7151230"
+  },
+  "population": {
+    "n": 60,
+    "sex": "female",
+    "age_years": {
+      "mean": 32.0,
+      "sd": 4.7,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Greek women with singleton pregnancy and no diabetes, later hospitalised for at-risk pregnancy and given betamethasone. The findings are from the pre-betamethasone 75 g OGTT at 24-28 weeks of gestation. n = 60 is the number the Results give for the OGTT values; the Methods say 66/83 had done the OGTT. Age is mean (SD) for all 83 women, not the OGTT subgroup. Thyroid disease was present in 45 of the 83. The women were selected as having a normal OGTT for pregnancy, and those with diabetes, gestational diabetes, impaired fasting glucose, impaired glucose tolerance or metabolic syndrome were excluded.",
+    "traits": [
+      {
+        "name": "pregnancy",
+        "what": "singleton pregnancy; OGTT performed at 24-28 weeks of gestation",
+        "location": {
+          "where": "Materials and Methods",
+          "quote": "performed at 24–28 weeks of gestation"
+        }
+      },
+      {
+        "name": "ancestry_white",
+        "what": "Greek (Caucasian) women",
+        "location": {
+          "where": "Materials and Methods",
+          "quote": "83 Greek (Caucasian) women, with singleton pregnancy"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_75g",
+      "description": "75 g oral glucose tolerance test at 24-28 weeks of gestation, sampled at 0, 60 and 120 min, before any betamethasone",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Glucose at 0, 60 and 120 min of the 75 g OGTT in pregnant women without gestational diabetes. The sentence does not label the ± term. It is read as SD, the form the paper labels elsewhere (age, insulin dose), and it matches the scatter of individual values in Figure 2.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 79.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.9,
+            "n": 60
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 126.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 23.5,
+            "n": 60
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 102.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 21.0,
+            "n": 60
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, OGTT paragraph",
+        "quote": "In 60/83 women with OGTT, mean glycemia was 79.6 ± 5.9 mg/dL, 126.0 ± 23.5 mg/dL, and 102.0 ± 21.0 mg/dL at 0, 60, and 120 min of the OGTT, respectively."
+      }
+    },
+    {
+      "id": "ogtt_glucose_spread_60",
+      "description": "Between-woman SD of glucose at 60 min of the OGTT (the ± term, read as SD)",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 23.5,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 60
+      },
+      "location": {
+        "where": "Results, OGTT paragraph",
+        "quote": "mean glycemia was 79.6 ± 5.9 mg/dL, 126.0 ± 23.5 mg/dL, and 102.0 ± 21.0 mg/dL at 0, 60, and 120 min of the OGTT"
+      }
+    },
+    {
+      "id": "ogtt_glucose_spread_120",
+      "description": "Between-woman SD of glucose at 120 min of the OGTT (the ± term, read as SD)",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 21.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 60
+      },
+      "location": {
+        "where": "Results, OGTT paragraph",
+        "quote": "mean glycemia was 79.6 ± 5.9 mg/dL, 126.0 ± 23.5 mg/dL, and 102.0 ± 21.0 mg/dL at 0, 60, and 120 min of the OGTT"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Maximum fasting, premeal and one-hour postprandial capillary glucose after betamethasone, in all 83 women and in the 66 given insulin (Results, paragraphs 1-2)",
+      "missing": {
+        "kind": "input",
+        "name": "betamethasone"
+      }
+    },
+    {
+      "what": "Duration of hyperglycemia, proportion needing insulin and daily insulin dose after betamethasone (Results)",
+      "missing": {
+        "kind": "input",
+        "name": "betamethasone"
+      }
+    },
+    {
+      "what": "Association of insulin need with betamethasone dose and with marginal OGTT values at 0, 60 and 120 min (Results)",
+      "missing": {
+        "kind": "input",
+        "name": "betamethasone"
+      }
+    },
+    {
+      "what": "Number of OGTTs with marginal values (HAPO category 3 and higher) at 0, 60 and 120 min (Results, Figure 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "threshold_crossing"
+      }
+    }
+  ]
+}

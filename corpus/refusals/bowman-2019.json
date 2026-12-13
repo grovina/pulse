@@ -1,0 +1,47 @@
+{
+  "paper": "bowman-2019",
+  "citation": {
+    "authors": "Bowman P, McDonald TJ, Knight BA et al.",
+    "title": "Patterns of postmeal insulin secretion in individuals with sulfonylurea-treated KCNJ11 neonatal diabetes show predominance of non-KATP-channel pathways",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2019,
+    "doi": "10.1136/bmjdrc-2019-000721",
+    "pmid": "31908791",
+    "pmcid": "PMC6936449"
+  },
+  "reported": [
+    {
+      "what": "Control (no diabetes) 4-hour total insulin AUC after the high-carbohydrate meal and after the high-protein/fat meal, given as median (range)",
+      "location": {
+        "where": "Results, Different glycemic responses to meals were explained by different patterns of insulin secretion",
+        "quote": "insulin tAUC0-4h 727 (409–1302) vs 335 (241–722) pmol/L, p=0.04"
+      }
+    },
+    {
+      "what": "Control 4-hour total glucose AUC after the carbohydrate and protein/fat meals, given as median (range)",
+      "location": {
+        "where": "Results, Different glucose levels after protein/fat and carbohydrate",
+        "quote": "glucose tAUC after carbohydrate 21.4 (19.3–25.7) mmol/L and after protein/fat 19.7 (17.7–21.2) mmol/L, p=0.08"
+      }
+    },
+    {
+      "what": "Control 4-hour glucagon total AUC after the protein/fat and carbohydrate meals, given as median (range)",
+      "location": {
+        "where": "Results, Glucagon secretion",
+        "quote": "glucagon tAUC0-4h in controls 32.5 (13.8–37.9) vs 7.2 (5.6–11.2) pmol/L"
+      }
+    },
+    {
+      "what": "Fasting glucose of the non-diabetic controls, given as median (range)",
+      "location": {
+        "where": "Table 1, column Non-diabetic controls",
+        "quote": "Fasting glucose (mmol/mol) | 10.1 (8.6–11.9) | 5.3 (4.8–5.5) | 0.009"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every number in the paper is a median with a range from 5 people per group. The statistics table has no median and no uncertainty for a median. A median written as a mean would be a different number, and the gap is the same one that median_with_iqr already names. The sulfonylurea-treated KCNJ11 arm also needs a drug input the model lacks."
+}

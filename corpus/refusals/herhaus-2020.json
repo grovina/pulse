@@ -1,0 +1,75 @@
+{
+  "paper": "herhaus-2020",
+  "citation": {
+    "authors": "Herhaus B, Ullmann E, Chrousos G, et al.",
+    "title": "High/low cortisol reactivity and food intake in people with obesity and healthy weight",
+    "journal": "Translational Psychiatry",
+    "year": 2020,
+    "doi": "10.1038/s41398-020-0729-6",
+    "pmid": "32066711",
+    "pmcid": "PMC7026436"
+  },
+  "reported": [
+    {
+      "what": "Baseline salivary cortisol before the resting condition, in low and high cortisol reactors, for people with obesity and healthy weight controls (n = 18 per group, mean (SD)). The table prints no concentration unit, and the groups are a median split on cortisol reactivity with no pooled value.",
+      "location": {
+        "where": "Table 2, row 'Baseline cortisol level', Resting-C.",
+        "quote": "Baseline cortisol level | Resting-C. | 2.29 (1.02) | 6.36 (3.68) | −4.527 | ≤0.001*** (d = −1.51) | 7.18 (3.91) | 7.80 (4.43)"
+      }
+    },
+    {
+      "what": "Baseline salivary cortisol before the stress condition, in the same four reactivity-split groups. No concentration unit is printed.",
+      "location": {
+        "where": "Table 2, row 'Baseline cortisol level', Stress-C.",
+        "quote": "Baseline cortisol level | Stress-C. | 2.70 (1.84) | 5.56 (3.25) | −3.328 | ≤0.001*** (d = −1.08) | 8.94 (4.23) | 7.99 (4.26)"
+      }
+    },
+    {
+      "what": "Salivary cortisol area under the curve with respect to increase under the resting condition, by weight group and reactivity group. The groups are split on the same quantity under stress.",
+      "location": {
+        "where": "Table 2, row 'AUCI', Resting-C.",
+        "quote": "AUCI | Resting-C. | 1.56 (53.66) | 22.69 (113.07) | −0.716 | 0.48 | 3.24 (114.73) | 17.98 (138.84)"
+      }
+    },
+    {
+      "what": "Salivary cortisol area under the curve with respect to increase under the stress condition (Trier Social Stress Test), by weight group and reactivity group. This is the variable that defines the groups.",
+      "location": {
+        "where": "Table 2, row 'AUCI', Stress-C.",
+        "quote": "AUCI | Stress-C. | 118.12 (100.34) | 761.64 (336.28) | −7.780 | ≤0.001*** (d = −2.59) | 67.71 (88.50) | 762.21 (443.28)"
+      }
+    },
+    {
+      "what": "The median-split cut-offs on cortisol reactivity that assign people to low or high cortisol reactors, printed separately for each weight group (the obesity group's sentence is quoted).",
+      "location": {
+        "where": "Material and methods, Statistical analysis",
+        "quote": "The 36 people with obesity were categorized into high (AUCI > 4.211 nmol/l*min, n = 18) and low (AUCI < 4.211 nmol/l*min, n = 18) reactor groups."
+      }
+    },
+    {
+      "what": "Total food intake (kcal) at a laboratory meal after the stress condition, by weight group and reactivity group. Food intake is the outcome here, and the model has no series for it.",
+      "location": {
+        "where": "Table 2, row 'Total food intake in kcal', Stress-C.",
+        "quote": "Total food intake in kcal | Stress-C. | 586.40 (424.08) | 854.38 (359.03) | −2.046 | 0.05* (d = −0.68) | 836.04 (350.52) | 707.73 (324.10)"
+      }
+    },
+    {
+      "what": "Total food intake (kcal) at the laboratory meal after the resting condition, by weight group and reactivity group.",
+      "location": {
+        "where": "Table 2, row 'Total food intake in kcal', Resting-C.",
+        "quote": "Total food intake in kcal | Resting-C. | 656.95 (389.34) | 833.17 (300.73) | −1.520 | 0.14 | 813.60 (511.70) | 779.62 (365.25)"
+      }
+    },
+    {
+      "what": "Appetite ratings after the stress condition compared with rest (general appetite and several food groups). Only test statistics are printed in the text.",
+      "location": {
+        "where": "Results, Stress induction and appetite appraisal",
+        "quote": "there was significantly less general appetite after the stress condition, before the eating phase, than during the resting period (z = −2.610, p = 0.009)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "population",
+    "name": "group_split_by_measurement"
+  },
+  "detail": "The only values for a marker the model carries are salivary cortisol (baseline level and AUCI) in groups split at the median of cortisol reactivity, with no pooled value and no concentration unit printed for the baseline levels, while the other outcomes (food intake, appetite, ratings) have no model series, so no arm can be entered."
+}

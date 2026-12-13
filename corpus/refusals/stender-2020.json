@@ -1,0 +1,68 @@
+{
+  "paper": "stender-2020",
+  "citation": {
+    "authors": "Stender S, Zaha VG, Malloy CR, et al.",
+    "title": "Assessment of Rapid Hepatic Glycogen Synthesis in Humans Using Dynamic 13C Magnetic Resonance Spectroscopy",
+    "journal": "Hepatology Communications",
+    "year": 2020,
+    "doi": "10.1002/hep4.1458",
+    "pmid": "32140658",
+    "pmcid": "PMC7049683"
+  },
+  "reported": [
+    {
+      "what": "Time to peak of the hepatic [1-13C]-glycogen signal after 98 g oral glucose (20% [1-13C]) in 3 fasted volunteers, mean ± SD, 1-minute resolution. This is newly labelled glycogen in arbitrary signal units, not total liver glycogen, so it cannot be entered as the time to peak of liver_glycogen.",
+      "location": {
+        "where": "Results, MRS of Hepatic Glycogen Synthesis After Oral Intake of [1‐13C]‐Labeled Glucose",
+        "quote": "[1‐13C]‐glycogen peaked at 23.7 ± 1.2 minutes after [1‐13C]‐glucose ingestion"
+      }
+    },
+    {
+      "what": "Time to peak of the [1-13C]-glucose signal measured by the liver coils, mean ± SD (the separate imaging scan places this glucose signal mainly in the stomach area)",
+      "location": {
+        "where": "Results, MRS of Hepatic Glycogen Synthesis After Oral Intake of [1‐13C]‐Labeled Glucose",
+        "quote": "the [1‐13C]‐glucose signals peaked at 5.3 ± 1.5 minutes"
+      }
+    },
+    {
+      "what": "Approximate times of the plasma glucose and insulin peaks in the 3 participants, with no spread and no concentrations",
+      "location": {
+        "where": "Results, Plasma Levels of Glucose, Lactate, and Insulin",
+        "quote": "Plasma levels of glucose and insulin rose in the 3 participants, reaching peaks at approximately 60 and 90 minutes after intake, respectively"
+      }
+    },
+    {
+      "what": "Plasma glucose and insulin time courses after the glucose drink, plotted for participant 1 only: one person, no error bars and no between-person spread",
+      "location": {
+        "where": "Figure 4 caption (bottom panels)",
+        "quote": "overall plasma levels of glucose and insulin after oral ingestion of [1‐13C]‐glucose in participant 1"
+      }
+    },
+    {
+      "what": "Plasma 13C enrichment of glucose and lactate at 2 hours, approximate values from participant 1",
+      "location": {
+        "where": "Results, Plasma Levels of Glucose, Lactate, and Insulin",
+        "quote": "At 2 hours after ingestion, approximately 20% of all plasma glucose and 5% of plasma lactate were 13C labeled"
+      }
+    },
+    {
+      "what": "Fasting glucose, printed for each of the 3 participants separately, with no group mean or spread",
+      "location": {
+        "where": "Table 1, row 'Glucose (mg/dL)', participants 1 to 3",
+        "quote": "Glucose (mg/dL) | 92 | 85 | 74"
+      }
+    },
+    {
+      "what": "Fasting triglycerides, printed for each of the 3 participants separately, with no group mean or spread",
+      "location": {
+        "where": "Table 1, row 'Triglycerides (mg/dL)', participants 1 to 3",
+        "quote": "Triglycerides (mg/dL) | 90 | 113 | 81"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "hepatic_13c_glycogen"
+  },
+  "detail": "The only group result printed with a spread is the timing of 13C-labelled signals, for which the model has no series (labelled glycogen is not total liver glycogen); the plasma curves are from a single participant without error bars, and the fasting values are printed only per person, with no group statistic."
+}

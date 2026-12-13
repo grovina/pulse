@@ -1,0 +1,40 @@
+{
+  "paper": "degroot-2020",
+  "citation": {
+    "authors": "de Groot P, Scheithauer T, Bakker GJ et al.",
+    "title": "Donor metabolic characteristics drive effects of faecal microbiota transplantation on recipient insulin sensitivity, energy expenditure and intestinal transit time",
+    "journal": "Gut",
+    "year": 2020,
+    "doi": "10.1136/gutjnl-2019-318320",
+    "pmid": "31147381",
+    "pmcid": "PMC7034343"
+  },
+  "reported": [
+    {
+      "what": "Baseline fasting plasma glucose in the METS-R and RYGB-R recipient groups (group means only, with no SD, SEM or CI)",
+      "location": {
+        "where": "Table 1, columns METS-R and RYGB-R",
+        "quote": "Fasting plasma glucose (mmol/L) | 5.48 | 5.03"
+      }
+    },
+    {
+      "what": "Baseline fasting insulin in the recipient groups (group means only, with no SD, SEM or CI)",
+      "location": {
+        "where": "Table 1, columns METS-R and RYGB-R",
+        "quote": "Fasting insulin (pmol/L) | 99.4 | 95.1"
+      }
+    },
+    {
+      "what": "Rd (rate of glucose disappearance) before and after FMT, given as medians without IQR in the text. The clamp's plasma insulin level is not printed in the main text, and the Figure 1 mean±SEM values were not read.",
+      "location": {
+        "where": "Results, Glucose metabolism: primary outcomes",
+        "quote": "median Rd from 40.6 to 34.0 µmol/kg/min, p<0.01"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The paper's baseline values are group means with no spread. Its clamp outcomes are medians, and the clamp plasma insulin level is only in the supplement. The mean±SD transit-time counts use a marker the model does not carry. So no finding can be entered with a stated uncertainty."
+}

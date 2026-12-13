@@ -1,0 +1,54 @@
+{
+  "paper": "maki-2018",
+  "citation": {
+    "authors": "Maki KC, Hasse W, Dicklin MR et al.",
+    "title": "Corn Oil Lowers Plasma Cholesterol Compared with Coconut Oil in Adults with Above-Desirable Levels of Cholesterol in a Randomized Crossover Trial",
+    "journal": "The Journal of Nutrition",
+    "year": 2018,
+    "doi": "10.1093/jn/nxy156",
+    "pmid": "30204921",
+    "pmcid": "PMC6168703"
+  },
+  "reported": [
+    {
+      "what": "Fasting plasma triglycerides at baseline, median (IQR), n = 23 (Table 2)",
+      "location": {
+        "where": "Table 2, row 'TG, mg/dL', column 'Baseline'",
+        "quote": "TG, mg/dL | 92.5 (76.5, 136)"
+      }
+    },
+    {
+      "what": "Percent change in fasting triglycerides from baseline after 4 wk of coconut oil or corn oil, median (IQR) (Table 2). The cholesterol fractions and hs-CRP in the same table are also medians (IQR), and the model has no series for them",
+      "location": {
+        "where": "Table 2, row 'TG, mg/dL', columns 'Coconut oil' and 'Corn oil'",
+        "quote": "TG, mg/dL | 92.5 (76.5, 136) | 6.0 (−3.0, 13.2) | −2.1 (−9.7, 20.6)"
+      }
+    },
+    {
+      "what": "IVGTT acute insulin response to glucose at baseline and its change after each oil, median (IQR), n = 22 (Table 3). Insulin sensitivity index, disposition index, Kg, HOMA%S and HOMA%B are reported the same way. Glucose and insulin concentrations are not printed",
+      "location": {
+        "where": "Table 3, row 'AIRg, μU/mL × min'",
+        "quote": "AIRg, μU/mL × min | 368 (227, 851) | −48.1 (−178, 46.5) | −12.9 (−218, 146)"
+      }
+    },
+    {
+      "what": "Rise in mean resting heart rate from baseline after 4 wk of coconut oil, given with a P value and no standard error, SD or interval in the article text (Supplemental Table 2 is not in the text supplied)",
+      "location": {
+        "where": "Results, paragraph on body weight and vital signs",
+        "quote": "After the coconut oil condition, subjects also had a significant increase from baseline in mean heart rate (2.8 bpm; P = 0.032)."
+      }
+    },
+    {
+      "what": "Mean body weight gain after each 4-wk oil condition, given with P values and no spread; body weight is not a model series",
+      "location": {
+        "where": "Results, paragraph on body weight and vital signs",
+        "quote": "After the corn oil condition mean body weight increased 0.6 kg (P = 0.007) and after the coconut oil condition mean body weight increased 0.2 kg (P = 0.42)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "All lipid and IVGTT results, including the baseline fasting triglycerides that could otherwise be entered in a fasted arm, are printed only as medians with interquartile ranges, which no statistic covers. The other physiological changes in the article text (heart rate, body weight) have no printed spread."
+}

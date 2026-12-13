@@ -1,0 +1,381 @@
+{
+  "paper": "debetue-2012",
+  "citation": {
+    "authors": "de Betue CT, Verbruggen SC, Schierbeek H et al.",
+    "title": "Does a reduced glucose intake prevent hyperglycemia in children early after cardiac surgery? a randomized controlled crossover study",
+    "journal": "Critical Care",
+    "year": 2012,
+    "doi": "10.1186/cc11658",
+    "pmid": "23031354",
+    "pmcid": "PMC3682276"
+  },
+  "population": {
+    "n": 11,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Eleven children (8 males, 3 females), age median 5.1 months (IQR 20.2), median body weight 6.8 kg, studied 9.5 +/- 1.9 h after cardiac surgery with cardiopulmonary bypass for congenital heart disease. Age and BMI are not entered because the paper gives only medians with IQR. Glucose kinetics are from 9 of the 11 children and the leucine and calorimetry data from 8 of the 11; the other findings use all 11.",
+    "traits": [
+      {
+        "name": "post_cardiac_surgery_cpb",
+        "what": "children after cardiac surgery for congenital heart disease with cardiopulmonary bypass",
+        "location": {
+          "where": "Materials and methods, Patients and setting",
+          "quote": "after cardiac surgery for congenital heart disease between June 2010 and October 2010 were consecutively enrolled"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "low_glucose",
+      "description": "Low glucose intake: IV glucose 2.6 mg/kg/min (2.5 target; 2.6 measured including tracers) for 4 h, with the last 40 min used for kinetics. Children are early after cardiac surgery. The surgery, the preceding standard-care infusion and the tracers are not entered; the crossover order is not modelled.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "glucose_infusion": {
+        "unit": "mg/kg/min",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 241,
+            "level": 2.6
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "standard_glucose",
+      "description": "Standard glucose intake: IV glucose 5.0 mg/kg/min for 4 h, with the last 40 min used for kinetics. Children are early after cardiac surgery. The surgery, the preceding standard-care infusion and the tracers are not entered; the crossover order is not modelled.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "glucose_infusion": {
+        "unit": "mg/kg/min",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 241,
+            "level": 5.0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "lg_blood_glucose_end",
+      "description": "Blood glucose at the end of the 4 h low glucose infusion (t=240)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_glucose"
+      ],
+      "window": {
+        "start_min": 239,
+        "end_min": 240
+      },
+      "value": 7.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.7,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, column 'Low glucose intake (2.5 mg/kg per minute)'",
+        "quote": "Blood glucose, mmol/L | 9.5 ± 2.0 | 7.3 ± 0.7 | 9.3 ± 1.8"
+      }
+    },
+    {
+      "id": "sg_blood_glucose_end",
+      "description": "Blood glucose at the end of the 4 h standard glucose infusion (t=240)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "standard_glucose"
+      ],
+      "window": {
+        "start_min": 239,
+        "end_min": 240
+      },
+      "value": 9.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.8,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, column 'Standard glucose intake (5.0 mg/kg per minute)'",
+        "quote": "Blood glucose, mmol/L | 9.5 ± 2.0 | 7.3 ± 0.7 | 9.3 ± 1.8"
+      }
+    },
+    {
+      "id": "lg_egp",
+      "description": "Endogenous glucose production (Ra minus glucose infusion rate) over the last 40 min of the low glucose infusion",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_glucose"
+      ],
+      "window": {
+        "start_min": 200,
+        "end_min": 240
+      },
+      "value": 2.9,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.8,
+        "n": 9
+      },
+      "location": {
+        "where": "Abstract",
+        "quote": "Endogenous glucose production was higher during LG than SG (LG 2.9 ± 0.8 vs. SG 1.5 ± 1.1 mg/kg per minute"
+      }
+    },
+    {
+      "id": "sg_egp",
+      "description": "Endogenous glucose production (Ra minus glucose infusion rate) over the last 40 min of the standard glucose infusion",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "standard_glucose"
+      ],
+      "window": {
+        "start_min": 200,
+        "end_min": 240
+      },
+      "value": 1.5,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.1,
+        "n": 9
+      },
+      "location": {
+        "where": "Abstract",
+        "quote": "Endogenous glucose production was higher during LG than SG (LG 2.9 ± 0.8 vs. SG 1.5 ± 1.1 mg/kg per minute"
+      }
+    },
+    {
+      "id": "lg_glucose_disposal",
+      "description": "Glucose rate of disappearance (equal to Ra at steady state; Steele equation) over the last 40 min of the low glucose infusion",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_glucose"
+      ],
+      "window": {
+        "start_min": 200,
+        "end_min": 240
+      },
+      "value": 5.6,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.9,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, column 'Low glucose intake (2.5 mg/kg per minute)'",
+        "quote": "Glucose Ra, mg/kg per minute | 5.6 ± 0.9 | 6.6 ± 1.1"
+      }
+    },
+    {
+      "id": "sg_glucose_disposal",
+      "description": "Glucose rate of disappearance (equal to Ra at steady state; Steele equation) over the last 40 min of the standard glucose infusion",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "standard_glucose"
+      ],
+      "window": {
+        "start_min": 200,
+        "end_min": 240
+      },
+      "value": 6.6,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.1,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, column 'Standard glucose intake (5.0 mg/kg per minute)'",
+        "quote": "Glucose Ra, mg/kg per minute | 5.6 ± 0.9 | 6.6 ± 1.1"
+      }
+    },
+    {
+      "id": "lg_ffa_end",
+      "description": "Plasma free fatty acids at the end of the low glucose infusion",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_glucose"
+      ],
+      "window": {
+        "start_min": 239,
+        "end_min": 240
+      },
+      "value": 0.66,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.13,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, column 'Low glucose intake (2.5 mg/kg per minute)'",
+        "quote": "Free fatty acids, mmol/L | 0.71 ± 0.23 | 0.66 ± 0.13 | 0.53 ± 0.12"
+      }
+    },
+    {
+      "id": "sg_ffa_end",
+      "description": "Plasma free fatty acids at the end of the standard glucose infusion",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "standard_glucose"
+      ],
+      "window": {
+        "start_min": 239,
+        "end_min": 240
+      },
+      "value": 0.53,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.12,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, column 'Standard glucose intake (5.0 mg/kg per minute)'",
+        "quote": "Free fatty acids, mmol/L | 0.71 ± 0.23 | 0.66 ± 0.13 | 0.53 ± 0.12"
+      }
+    },
+    {
+      "id": "lg_cortisol_end",
+      "description": "Plasma cortisol at the end of the low glucose infusion",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_glucose"
+      ],
+      "window": {
+        "start_min": 239,
+        "end_min": 240
+      },
+      "value": 229.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 100.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, column 'Low glucose intake (2.5 mg/kg per minute)'",
+        "quote": "Cortisol, nmol/L | 535 ± 193 | 229 ± 100 | 208 ± 42"
+      }
+    },
+    {
+      "id": "sg_cortisol_end",
+      "description": "Plasma cortisol at the end of the standard glucose infusion",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "standard_glucose"
+      ],
+      "window": {
+        "start_min": 239,
+        "end_min": 240
+      },
+      "value": 208.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 42.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, column 'Standard glucose intake (5.0 mg/kg per minute)'",
+        "quote": "Cortisol, nmol/L | 535 ± 193 | 229 ± 100 | 208 ± 42"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glycogenolysis (LG 1.0 ± 0.6 vs SG 0.0 ± 1.0 mg/kg/min) and gluconeogenesis rates (Abstract, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "glycogenolysis_rate"
+      }
+    },
+    {
+      "what": "Fractional gluconeogenesis as a percentage of total Ra (Table 3). It is a share of total Ra including the infused glucose, not of glucose production, so it does not match the model's gng_fraction.",
+      "missing": {
+        "kind": "marker",
+        "name": "gng_fraction_of_total_ra"
+      }
+    },
+    {
+      "what": "Total glucose Ra including the infused glucose (Table 3). It does not match the model's glucose_appearance, which excludes IV infusion.",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_ra_including_infusion"
+      }
+    },
+    {
+      "what": "Glucose clearance rate in mL/kg/min (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_clearance"
+      }
+    },
+    {
+      "what": "Insulin and insulin/glucose ratio reported as median (IQR) (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Respiratory quotient, pre-albumin, triglycerides and absolute albumin synthesis reported as median (IQR) (Tables 2 and 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "VO2, VCO2 in mL/kg/min and energy expenditure in kcal/kg/day (Table 2). The units are per kg and not in the unit table.",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Leucine kinetics, whole-body protein turnover, albumin synthesis, C-reactive protein, albumin",
+      "missing": {
+        "kind": "marker",
+        "name": "leucine_kinetics"
+      }
+    },
+    {
+      "what": "Cardiac surgery with CPB, hypothermia and methylprednisolone before the study, and the stable isotope tracer infusions, are not expressible as inputs",
+      "missing": {
+        "kind": "input",
+        "name": "cardiac_surgery_cpb"
+      }
+    }
+  ]
+}

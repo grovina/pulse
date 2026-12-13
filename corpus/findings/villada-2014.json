@@ -1,0 +1,225 @@
+{
+  "paper": "villada-2014",
+  "citation": {
+    "authors": "Villada C, Hidalgo V, Almela M et al.",
+    "title": "Coping with an Acute Psychosocial Challenge: Behavioral and Physiological Responses in Young Women",
+    "journal": "PLoS ONE",
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0114640",
+    "pmid": "25489730",
+    "pmcid": "PMC4260883"
+  },
+  "population": {
+    "n": 34,
+    "sex": "female",
+    "age_years": {
+      "mean": 21.29,
+      "sd": 3.18,
+      "min": 18.0,
+      "max": 29.0
+    },
+    "bmi": {
+      "mean": 21.7,
+      "sd": 2.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "34 screened nulliparous young women: 17 free-cycling, tested in the early follicular phase (days 2-5), and 17 users of monophasic oral contraceptives for at least 6 months. Age and BMI SDs are computed from the SEMs in Table 1 (SEM x sqrt(n)).",
+    "traits": [
+      {
+        "name": "oral_contraceptive_use",
+        "what": "17 of 34 women taking monophasic oral contraceptives for at least 6 months",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "The other half of the women had been taking oral contraceptives (monophasic formulas) for at least 6 months."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "control_follicular",
+      "description": "Control session in early follicular women: seated habituation, then preparation (reading a neutral book) and a 10 min reading-aloud and counting task without audience. Minute 28 is task onset (15 min habituation, 3 min introduction, 10 min preparation); the paper's sample times are taken as relative to task onset. The task itself is not entered as an input. No food for 2 h before the session.",
+      "duration_min": 69,
+      "start_hour": 17.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "init"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 22.59,
+          "sd": 2.97,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 21.85,
+          "sd": 2.84,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "control_oc_users",
+      "description": "The same control session in oral contraceptive users. Minute 28 is task onset; the paper's sample times are taken as relative to task onset. The task itself is not entered as an input. No food for 2 h before the session.",
+      "duration_min": 69,
+      "start_hour": 17.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "init"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 20.0,
+          "sd": 2.92,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 21.54,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "oral_contraceptive_use",
+            "what": "monophasic oral contraceptives for at least 6 months",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "The other half of the women had been taking oral contraceptives (monophasic formulas) for at least 6 months."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_cortisol_follicular",
+      "description": "Salivary cortisol in the control session, early follicular women, at -5, +15 and +40 min from task onset. Values and SEMs are read from the plot (about ±0.2 nmol/L reading error).",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "control_follicular"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 23,
+          "value": 5.55,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.55,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 43,
+          "value": 3.95,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 68,
+          "value": 3.45,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.32,
+            "n": 17
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1, 'Follicular Control' dashed line with squares (values and error bars read from the plot; the quote is the figure caption and prints none of them)",
+        "quote": "Mean values ±SEM salivary cortisol response (nmol/L) during the stress and control conditions by group (*p<0.05)."
+      }
+    },
+    {
+      "id": "control_cortisol_oc_users",
+      "description": "Salivary cortisol in the control session, oral contraceptive users, at -5, +15 and +40 min from task onset. Values and SEMs are read from the plot (about ±0.2 nmol/L reading error).",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "control_oc_users"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 23,
+          "value": 4.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.45,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 43,
+          "value": 4.08,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 17
+          }
+        },
+        {
+          "t_min": 68,
+          "value": 3.73,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.32,
+            "n": 17
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1, 'OC user Control' dashed line with triangles (values and error bars read from the plot; the quote is the figure caption and prints none of them)",
+        "quote": "Mean values ±SEM salivary cortisol response (nmol/L) during the stress and control conditions by group (*p<0.05)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol in the TSST session for both groups, including the -5 min sample taken after the stress instructions (Figure 1)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Heart rate during preparation and speech in the TSST session, and after it at recovery (Results, Heart Rate)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Heart rate in the control session at baseline, preparation, speech and recovery, and at the pre-instruction baseline of the stress session, pooled over groups; no unit is printed (Results, Heart Rate)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Correlations of behavioural categories with basal and area-under-curve cortisol and heart rate (Results, Tables 3 and 4)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    }
+  ]
+}

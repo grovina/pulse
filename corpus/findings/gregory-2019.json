@@ -1,0 +1,363 @@
+{
+  "paper": "gregory-2019",
+  "citation": {
+    "authors": "Gregory JM, Smith TJ, Slaughter JC et al.",
+    "title": "Iatrogenic Hyperinsulinemia, Not Hyperglycemia, Drives Insulin Resistance in Type 1 Diabetes as Revealed by Comparison With GCK-MODY (MODY2)",
+    "journal": "Diabetes",
+    "year": 2019,
+    "doi": "10.2337/db19-0324",
+    "pmid": "31092478",
+    "pmcid": "PMC6692813"
+  },
+  "population": {
+    "n": 30,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Three groups of 10 nonobese participants (enrolment age 13 to 51 years): healthy controls (7 women), GCK-MODY (9 women) and type 1 diabetes (6 women, disease duration 9.4 +/- 5.1 years). Age and BMI are shown only in Figure 2 plots, so they are left null."
+  },
+  "protocols": [
+    {
+      "name": "clamp_control",
+      "description": "Two-step hyperinsulinemic-euglycemic clamp in healthy controls. Overnight fast, start 07:30, 90 min equilibration, 60 min basal sampling (90-150 min), period 1 (150-300 min, plasma insulin 21.1 uU/mL) and period 2 (300-450 min, plasma insulin 80.5 uU/mL). Glucose clamped at 95-100 mg/dL (97.5 entered). Somatostatin and glucagon infusions are not entered.",
+      "duration_min": 451,
+      "start_hour": 7.5,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 150,
+            "to_min": 300,
+            "level": 21.1
+          },
+          {
+            "from_min": 300,
+            "to_min": 451,
+            "level": 80.5
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 150,
+            "to_min": 451,
+            "level": 97.5
+          }
+        ]
+      },
+      "population": {
+        "status": "healthy",
+        "traits": []
+      },
+      "assumed": [
+        "prefast_hours",
+        "glucose_clamp",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "clamp_gck_mody",
+      "description": "The same two-step clamp in GCK-MODY. Plasma insulin is 20.5 uU/mL in period 1 and 74.2 uU/mL in period 2. No overnight insulin was given.",
+      "duration_min": 451,
+      "start_hour": 7.5,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 150,
+            "to_min": 300,
+            "level": 20.5
+          },
+          {
+            "from_min": 300,
+            "to_min": 451,
+            "level": 74.2
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 150,
+            "to_min": 451,
+            "level": 97.5
+          }
+        ]
+      },
+      "population": {
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "gck_mody",
+            "what": "glucokinase mutations causing GCK-MODY (MODY2)",
+            "location": {
+              "where": "Introduction",
+              "quote": "individuals with glucokinase mutations causing glucokinase–maturity-onset diabetes of the young (GCK-MODY, also known as MODY2)"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "prefast_hours",
+        "glucose_clamp",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "clamp_t1d",
+      "description": "The same two-step clamp in type 1 diabetes, after overnight intravenous insulin (not entered). Plasma insulin is 28.1 uU/mL in period 1 and 79.0 uU/mL in period 2.",
+      "duration_min": 451,
+      "start_hour": 7.5,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 150,
+            "to_min": 300,
+            "level": 28.1
+          },
+          {
+            "from_min": 300,
+            "to_min": 451,
+            "level": 79.0
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 150,
+            "to_min": 451,
+            "level": 97.5
+          }
+        ]
+      },
+      "population": {
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_1_diabetes",
+            "what": "type 1 diabetes, mean duration 9.4 years",
+            "location": {
+              "where": "Results, Participant Characteristics",
+              "quote": "Subjects with type 1 diabetes had a mean disease duration of 9.4 ± 5.1 years."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "prefast_hours",
+        "glucose_clamp",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_basal_insulin",
+      "description": "Basal plasma insulin in controls, basal sampling period (90-150 min of the arm)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_control"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 150
+      },
+      "value": 8.7,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.9,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Hormone and Glucose Concentrations",
+        "quote": "(8.7 ± 2.9 vs. 8.5 ± 4.6 µU/mL)"
+      }
+    },
+    {
+      "id": "gck_mody_basal_insulin",
+      "description": "Basal plasma insulin in GCK-MODY, basal sampling period",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_gck_mody"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 150
+      },
+      "value": 8.5,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.6,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Hormone and Glucose Concentrations",
+        "quote": "(8.7 ± 2.9 vs. 8.5 ± 4.6 µU/mL)"
+      }
+    },
+    {
+      "id": "t1d_basal_insulin",
+      "description": "Basal plasma insulin in type 1 diabetes, basal sampling period",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_t1d"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 150
+      },
+      "value": 21.2,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Hormone and Glucose Concentrations",
+        "quote": "2.5-fold higher in the cohort with type 1 diabetes (21.2 ± 10.5 µU/mL)"
+      }
+    },
+    {
+      "id": "control_basal_glucose",
+      "description": "Basal plasma glucose immediately before the clamp in controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_control"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 150
+      },
+      "value": 89.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.7,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Hormone and Glucose Concentrations",
+        "quote": "89.7 ± 7.7, 119.7 ± 8.0, and 112.4 ± 12.4 mg/dL"
+      }
+    },
+    {
+      "id": "gck_mody_basal_glucose",
+      "description": "Basal plasma glucose immediately before the clamp in GCK-MODY",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_gck_mody"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 150
+      },
+      "value": 119.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Hormone and Glucose Concentrations",
+        "quote": "89.7 ± 7.7, 119.7 ± 8.0, and 112.4 ± 12.4 mg/dL"
+      }
+    },
+    {
+      "id": "t1d_basal_glucose",
+      "description": "Basal plasma glucose immediately before the clamp in type 1 diabetes, after the overnight insulin infusion",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_t1d"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 150
+      },
+      "value": 112.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Hormone and Glucose Concentrations",
+        "quote": "89.7 ± 7.7, 119.7 ± 8.0, and 112.4 ± 12.4 mg/dL"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose disposal (Rd) in period 2 and EGP suppression, printed in mg/kg FFM/min with 95% CI (Results, Glucose Turnover, Figure 5)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Overnight intravenous insulin infusion in the type 1 diabetes group before the clamp (Methods)",
+      "missing": {
+        "kind": "input",
+        "name": "overnight_iv_insulin_infusion"
+      }
+    },
+    {
+      "what": "Somatostatin and glucagon infusions during the clamp periods (Methods)",
+      "missing": {
+        "kind": "input",
+        "name": "somatostatin_glucagon_infusion"
+      }
+    },
+    {
+      "what": "NEFA and glycerol time courses and period 1 suppression (Figure 4C-F, 95% CI error bars)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Lactate, alanine, C-peptide, glucagon, cortisol, epinephrine and norepinephrine curves (Figures 3 and 4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Regression R2 of Rd on HbA1c and basal insulin (Figure 5E-G)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    },
+    {
+      "what": "Age, BMI, VO2max and other participant characteristics (Figure 2 plots only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

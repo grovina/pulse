@@ -1,0 +1,123 @@
+{
+  "paper": "hjelholt-2019",
+  "citation": {
+    "authors": "Hjelholt AJ, Lee KY, Arlien-Søborg MC et al.",
+    "title": "Temporal patterns of lipolytic regulators in adipose tissue after acute growth hormone exposure in human subjects: A randomized controlled crossover trial",
+    "journal": "Molecular Metabolism",
+    "year": 2019,
+    "doi": "10.1016/j.molmet.2019.08.013",
+    "pmid": "31668393",
+    "pmcid": "PMC6731350"
+  },
+  "population": {
+    "n": 9,
+    "sex": "male",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 21.0,
+      "max": 48.0
+    },
+    "bmi": {
+      "mean": 31.8,
+      "sd": 6.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Nine obese but otherwise healthy men (GH bolus study; BMI 30 to 40 kg/m2 inclusion). Age range 21-48 years as printed. BMI is mean 31.8 with SEM 2.2, so the SD of 6.6 was computed as SEM x sqrt(9).",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "fasted_baseline_gh_day",
+      "description": "Baseline blood sample after an overnight fast, supine, before the IV GH bolus on the GH study day (the bolus is not entered). Short fasted arm.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_epinephrine_gh_day",
+      "description": "Plasma adrenaline at baseline on the GH day, before the GH bolus, after an overnight fast. The paper states blood data are mean ± SEM of raw data.",
+      "marker": "epinephrine",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline_gh_day"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 30.5,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 16.4,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, first section (text)",
+        "quote": "Plasma adrenaline levels (pg/ml) at baseline were higher on the GH day (30.5 ± 16.4 vs. 14.8 ± 4.7, p = 0.006)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Serum FFA, glycerol, glucose, insulin, glucagon, noradrenaline and lactate after the IV GH bolus (0.6 mg) versus the pegvisomant day (Figure 1)",
+      "missing": {
+        "kind": "input",
+        "name": "growth_hormone_infusion"
+      }
+    },
+    {
+      "what": "Pegvisomant-day arm (30 mg SC pegvisomant 38 h earlier), including its baseline adrenaline",
+      "missing": {
+        "kind": "input",
+        "name": "pegvisomant"
+      }
+    },
+    {
+      "what": "Lipid and glucose oxidation, protein oxidation and resting energy expenditure over the GH bolus day (Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "growth_hormone_infusion"
+      }
+    },
+    {
+      "what": "Adipose tissue STAT5 phosphorylation, CISH, IGF-1, G0S2, FSP27, PTEN mRNA and protein (Figures 3 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipose_tissue_gene_expression"
+      }
+    },
+    {
+      "what": "GH infusion and 36 h fasting 2x2 study: G0S2 expression in adipose tissue (Figure 4C, D)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipose_tissue_gene_expression"
+      }
+    },
+    {
+      "what": "Mouse and 3T3-L1 and 293T cell experiments (Figure 5)",
+      "missing": {
+        "kind": "population",
+        "name": "non_human_experiments"
+      }
+    },
+    {
+      "what": "Time courses of serum FFA, glucose, insulin and other markers plotted in Figures 1 and 2 only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

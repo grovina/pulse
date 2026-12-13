@@ -1,0 +1,60 @@
+{
+  "paper": "harris-2020",
+  "citation": {
+    "authors": "Harris CD, Kilberg MJ, Sheikh S et al.",
+    "title": "MON-660 Hypoglycemia Following OGTT Is More Frequent and Pronounced in CF Compared with Controls",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2020,
+    "doi": "10.1210/jendso/bvaa046.458",
+    "pmcid": "PMC7208859"
+  },
+  "reported": [
+    {
+      "what": "1-hour OGTT glucose in the participants with hypoglycemia, cystic fibrosis against controls. The glucose load is not printed, the groups were selected on their own glucose values, and the ± is not labelled.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Hypo(+) CF(+) had higher mean 1-hour glucose (197±49mg/dL vs 134±66mg/dL, p=0.035)"
+      }
+    },
+    {
+      "what": "Glucose nadir in the participants with hypoglycemia, cystic fibrosis against controls. The groups are defined by this measurement (plasma glucose below 65 mg/dL), the load is not printed, and the ± is not labelled.",
+      "location": {
+        "where": "Abstract",
+        "quote": "lower mean glucose nadir (48±7mg/dL vs 61±4mg/dL, p<0.01)"
+      }
+    },
+    {
+      "what": "Early-phase insulin area, 0 to 30 min, in the participants with hypoglycemia, cystic fibrosis against controls. The load is not printed, the ± is not labelled, the area is printed in µU/mL with no time unit, and the groups were selected on their glucose values.",
+      "location": {
+        "where": "Abstract",
+        "quote": "lower early-phase insulin secretion (Ins-AUC0-30: 263±168 versus 650±275 µU/mL, p<0.01) than hypo(+) CF(-)"
+      }
+    },
+    {
+      "what": "Early glucose area, 0 to 30 min, in the participants with hypoglycemia: reported only as not different between groups, with no values",
+      "location": {
+        "where": "Abstract",
+        "quote": "There was no difference in Glc-AUC0-30 for hypo(+) CF(+) vs CF(-)."
+      }
+    },
+    {
+      "what": "Proportion of each group with hypoglycemia by 180 min of the OGTT",
+      "location": {
+        "where": "Abstract",
+        "quote": "Hypoglycemia occurred by 180 minutes [hypo(+)] in 15/23 (65%) CF(+) and 5/15 (33.3%) CF(-) subjects (p=0.028)."
+      }
+    },
+    {
+      "what": "Time of the glucose nadir in the participants with hypoglycemia, given as an average with no spread",
+      "location": {
+        "where": "Abstract",
+        "quote": "For hypo(+), nadir glucose occurred on average at 180 minutes for both CF(+) and (-)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "This conference abstract never states the OGTT glucose load, so no arm can be written, and it gives no fasting or other pre-load values that could be entered without it."
+}

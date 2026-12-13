@@ -1,0 +1,54 @@
+{
+  "paper": "shalev-2020",
+  "citation": {
+    "authors": "Shalev I, Hastings WJ, Etzel L, et al.",
+    "title": "Investigating the impact of early-life adversity on physiological, immune, and gene expression responses to acute stress: A pilot feasibility study",
+    "journal": "PLoS ONE",
+    "year": 2020,
+    "doi": "10.1371/journal.pone.0221310",
+    "pmid": "32243432",
+    "pmcid": "PMC7122782"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol at 7 time points in the TSST and no-stress sessions, for 12 men (6 with early-life adversity, 6 controls). No concentration is printed or plotted in the text, tables or main figures; only test statistics and standardized AUCi change scores are given.",
+      "location": {
+        "where": "Materials and methods, Primary endpoints: Physiological reactivity",
+        "quote": "Salivary cortisol was repeatedly assessed from 7 saliva samples at the following time-points: 30 minutes after arrival (30 minutes prior to testing), 1 minute prior to testing, immediately after testing (15 minutes after last sample in the control condition), and 15, 30, 60 and 90 minutes post-test."
+      }
+    },
+    {
+      "what": "Systolic, diastolic and mean arterial pressure in both sessions. No value in mmHg is printed or plotted in the text, tables or main figures.",
+      "location": {
+        "where": "Materials and methods, Data reduction and final measures",
+        "quote": "Blood pressure values were reduced to 4 measures, from 30 minutes prior to testing to 15 minutes after (samples 1–4) to evaluate the fast sympathetic response."
+      }
+    },
+    {
+      "what": "Cortisol, MAP, NR3C1 and cytokine factor responses, TSST minus no-stress, plotted in Figure 2 only as standardized (z-score) changes of summary AUCi. These cannot be converted back to physical units.",
+      "location": {
+        "where": "Results, Primary endpoints: Physiological",
+        "quote": "Compared with controls, the ELA group exhibited significantly higher mean arterial pressure response to the TSST (Time x Status, F = 8.59, p<0.001, η2 = 0.46), and a non-significant trend towards a higher cortisol response in the TSST relative to no-stress (ΔAUCi: F = 3.58, p = 0.088) (Fig 2)."
+      }
+    },
+    {
+      "what": "Plasma IL-1β, IL-6, IL-8 and TNF-α by time, session and group. The values are in S1 Table, which was not part of the text read here, and the model has no series for these cytokines.",
+      "location": {
+        "where": "Materials and methods, Secondary endpoint: Pro-inflammatory cytokines",
+        "quote": "Summary information for inflammatory cytokines (pg/mL) by time, session, and group status is presented in S1 Table."
+      }
+    },
+    {
+      "what": "PBMC NR3C1 gene expression as fold change from each session's baseline, by group, in both sessions (Figure 3, plotted with standard error bars). The model has no series for gene expression.",
+      "location": {
+        "where": "Figure 3 caption",
+        "quote": "Fold change in NR3C1 for ELA (dashed lines) and control groups (solid lines) in response to the TSST (left) and during the no-stress sessions (right)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The text, tables and main figures give no absolute cortisol or blood pressure value for any arm, including the no-stress control and the baseline samples, so none of the markers the model carries can be entered."
+}

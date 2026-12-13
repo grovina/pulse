@@ -1,0 +1,46 @@
+{
+  "paper": "urakowski-2006",
+  "citation": {
+    "authors": "Żurakowski A, Zahorska-Markiewicz B, Olszanecka-Glinianowicz M et al.",
+    "title": "Effect of Meal Volume on Hunger and Satiety in Obese Subjects",
+    "journal": "EJIFCC",
+    "year": 2006,
+    "pmid": "29736164",
+    "pmcid": "PMC5891779"
+  },
+  "reported": [
+    {
+      "what": "Fasting serum glucose and insulin in 22 obese subjects on the 500 ml and 250 ml test days. Only the means are printed, with no SE, SD, CI or range.",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "The mean fasting serum glucose and insulin concentrations didn’t differ significantly between test days with big and small volume meals (glucose: 92.4 mg/dl vs 94.4 mg/dl, insulin: 16.5 vs. 13.8 UI/l)."
+      }
+    },
+    {
+      "what": "Maximal glucose and insulin concentrations, 30 min after the large and small volume test meals. Only the means are printed, with no spread. The meal is also given only as 310 kcal of milk pudding, with no grams or energy percentages of carbohydrate, fat or protein.",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "We observed maximal concentrations of serum glucose and insulin 30 min after consumption of both large and small volume of test meal: glucose 116.2 vs. 124.5 mg/dl, insulin 86.7 vs. 91.4 UI/L, respectively."
+      }
+    },
+    {
+      "what": "Serum glucose time course over 180 min for both volumes, plotted without visible error bars. The image is the first figure file, although the text cites glucose as Fig.2.",
+      "location": {
+        "where": "Results, paragraph 2 (glucose plot)",
+        "quote": "There was no significant difference in plasma glucose (Fig.2) and insulin concentration during whole period of observation."
+      }
+    },
+    {
+      "what": "Visual analogue scale ratings of hunger, fullness and prospective consumption over 180 min. The model has no series for appetite ratings.",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "At the end of observation after 180 min after consumption of test meal there was no significant difference in prospective consumption assessed on VAS for both meals."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The paper says data are shown as mean + SE but prints no spread for any glucose or insulin value and shows no readable error bars, so no fasting, peak or curve entry can be made; the test meal's macronutrient grams are also not printed."
+}

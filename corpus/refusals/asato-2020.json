@@ -1,0 +1,39 @@
+{
+  "paper": "asato-2020",
+  "citation": {
+    "authors": "Asato MT, Azuaga CC, Scalissi N, et al.",
+    "title": "MON-LB111 Evaluation of Mixed Meal Test on the Diagnosis of Hyperinsulinemic Hypoglycemia After Bariatric Surgery",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2020,
+    "doi": "10.1210/jendso/bvaa046.2170",
+    "pmcid": "PMC7209378"
+  },
+  "reported": [
+    {
+      "what": "Protocol of the only test: a 494 kcal mixed meal after an 8 h fast in adults after gastric bypass, with glucose, insulin and C-peptide sampled before the meal and every 30 min for 5 h. No concentration of any of the three is printed for either group at any time.",
+      "location": {
+        "where": "Abstract, Material and Methods",
+        "quote": "All subjects performed the MMT composed by a typical Brazilian breakfast with the following composition: 494 Kcal with 63.4% carb, 27.5% fat and 9.1% protein, in the morning after 8h fasting and blood samples (glucose, insulin, C peptide) were collected before the meal and every 30 minutes for 5 h after it."
+      }
+    },
+    {
+      "what": "Number of patients in the symptomatic group who developed laboratory hyperinsulinemic hypoglycemia and who met Whipple's triad (counts of threshold crossings)",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "15 of the 24 patients with predominantly neuroglycopenic symptoms (Group 1) developed laboratory HH, but only 9 (37.5%) presented the Whipple’s Triad. Only one subject of the control group presented HH."
+      }
+    },
+    {
+      "what": "Distribution of the times of hypoglycemia during the mixed meal test, among those with hyperinsulinemic hypoglycemia",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "From those with HH, 43% presented hypoglycemia at 90’, 50% at 120’ and 6.2% at 150’ during MMT."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The paper text is a conference abstract that prints no glucose, insulin or C-peptide level, curve or spread for any group or time, only counts and percentages of patients crossing a hypoglycemia threshold, so there is no number to enter even with the post-gastric-bypass state named as a trait."
+}

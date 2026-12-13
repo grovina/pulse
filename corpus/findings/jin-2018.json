@@ -1,0 +1,458 @@
+{
+  "paper": "jin-2018",
+  "citation": {
+    "authors": "Jin ES, Browning JD, Murphy RE et al.",
+    "title": "Fatty liver disrupts glycerol metabolism in gluconeogenic and lipogenic pathways in humans",
+    "journal": "Journal of Lipid Research",
+    "year": 2018,
+    "doi": "10.1194/jlr.m086405",
+    "pmid": "30054343",
+    "pmcid": "PMC6121920"
+  },
+  "population": {
+    "n": 16,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 22.0,
+      "max": 59.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 27.0,
+      "max": 44.0
+    },
+    "status": "unselected",
+    "description": "Sixteen obese, otherwise healthy volunteers (2 men, 14 women; 11 Caucasians, 2 African Americans, 3 mixed) without chronic illness or regular medication, split by intrahepatic triglyceride (IHTG) into low (<= 5.0%, n = 8) and high (> 5.0%, n = 8). Ten women were premenopausal in the follicular phase and four postmenopausal. Per-arm age and BMI SDs are computed as SE x sqrt(8) from Table 1.",
+    "traits": [
+      {
+        "name": "ancestry_white_african_american_and_mixed",
+        "what": "11 Caucasians, 2 African Americans, and 3 mixed",
+        "location": {
+          "where": "Materials and Methods, Research design",
+          "quote": "11 Caucasians, 2 African Americans, and 3 mixed"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "low_ihtg_fasted",
+      "description": "Low-IHTG group, baseline blood at t = -10 min (9:20 AM) after dinner at 6:30 PM and fasting from 7:00 PM. The arm starts at 8:50 AM, 30 min before the sample (19:00 to 08:50 = 13.83 h fasted). The oral glycerol load is not entered.",
+      "duration_min": 31,
+      "start_hour": 8.8333,
+      "prefast_hours": 13.8333,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 40.0,
+          "sd": 11.31,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.7,
+          "sd": 5.09,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_white_african_american_and_mixed",
+            "what": "11 Caucasians, 2 African Americans, and 3 mixed",
+            "location": {
+              "where": "Materials and Methods, Research design",
+              "quote": "11 Caucasians, 2 African Americans, and 3 mixed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "high_ihtg_fasted",
+      "description": "High-IHTG (simple hepatic steatosis) group, baseline blood at t = -10 min (9:20 AM) after dinner at 6:30 PM and fasting from 7:00 PM. The arm starts at 8:50 AM, 30 min before the sample (19:00 to 08:50 = 13.83 h fasted). The oral glycerol load is not entered.",
+      "duration_min": 31,
+      "start_hour": 8.8333,
+      "prefast_hours": 13.8333,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 46.0,
+          "sd": 11.31,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 34.4,
+          "sd": 3.96,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_white_african_american_and_mixed",
+            "what": "11 Caucasians, 2 African Americans, and 3 mixed",
+            "location": {
+              "where": "Materials and Methods, Research design",
+              "quote": "11 Caucasians, 2 African Americans, and 3 mixed"
+            }
+          },
+          {
+            "name": "hepatic_steatosis",
+            "what": "intrahepatic triglyceride >5.0% (11.1 ± 2.0%)",
+            "location": {
+              "where": "Introduction, last paragraph",
+              "quote": "low (≤ 5.0%) versus high (>5.0%) IHTG"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "low_ihtg_fasting_insulin",
+      "description": "Overnight-fasted insulin, low-IHTG group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 17.3,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.3,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin', column Low IHTG",
+        "quote": "Insulin (μU/ml) | 17.3 ± 7.3"
+      }
+    },
+    {
+      "id": "high_ihtg_fasting_insulin",
+      "description": "Overnight-fasted insulin, high-IHTG group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 9.14,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.8,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin', column High IHTG",
+        "quote": "Insulin (μU/ml) | 9.14 ± 3.8"
+      }
+    },
+    {
+      "id": "low_ihtg_fasting_glucose",
+      "description": "Baseline plasma glucose, low-IHTG group. Read from the plot; the error bar is hidden in the marker, so the SEM is a generous bound.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 4.87,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.17,
+        "n": 8
+      },
+      "location": {
+        "where": "Figure 3B, open circle at -10 min (read from the plot)",
+        "quote": "Plasma glucose is slightly higher in the high compared with the low-IHTG group after [U-13C3]glycerol administration."
+      }
+    },
+    {
+      "id": "high_ihtg_fasting_glucose",
+      "description": "Baseline plasma glucose, high-IHTG group. Read from the plot with a generous SEM.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 5.24,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 8
+      },
+      "location": {
+        "where": "Figure 3B, filled circle at -10 min (read from the plot)",
+        "quote": "Plasma glucose is slightly higher in the high compared with the low-IHTG group after [U-13C3]glycerol administration."
+      }
+    },
+    {
+      "id": "low_ihtg_fasting_ffa",
+      "description": "Baseline plasma FFA, low-IHTG group. Read from the plot.",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 0.57,
+      "unit": "mEq/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 6
+      },
+      "location": {
+        "where": "Figure 1B, open circle at -10 min (read from the plot; the quoted caption text gives n)",
+        "quote": "n = 6–8 at each time point"
+      }
+    },
+    {
+      "id": "high_ihtg_fasting_ffa",
+      "description": "Baseline plasma FFA, high-IHTG group. Read from the plot.",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 0.58,
+      "unit": "mEq/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 6
+      },
+      "location": {
+        "where": "Figure 1B, filled circle at -10 min (read from the plot; the quoted caption text gives n)",
+        "quote": "n = 6–8 at each time point"
+      }
+    },
+    {
+      "id": "low_ihtg_fasting_glycerol",
+      "description": "Baseline plasma glycerol, low-IHTG group. Read from the plot.",
+      "marker": "glycerol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 0.127,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 6
+      },
+      "location": {
+        "where": "Figure 1C, open circle at -10 min (read from the plot; the quoted caption text gives n)",
+        "quote": "n = 6–8 at each time point"
+      }
+    },
+    {
+      "id": "high_ihtg_fasting_glycerol",
+      "description": "Baseline plasma glycerol, high-IHTG group. Read from the plot.",
+      "marker": "glycerol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 0.139,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 6
+      },
+      "location": {
+        "where": "Figure 1C, filled circle at -10 min (read from the plot; the quoted caption text gives n)",
+        "quote": "n = 6–8 at each time point"
+      }
+    },
+    {
+      "id": "low_ihtg_fasting_triglycerides",
+      "description": "Baseline plasma triglycerides, low-IHTG group. Read from the plot.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 0.73,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 6
+      },
+      "location": {
+        "where": "Figure 1D, open circle at -10 min (read from the plot; the quoted caption text gives n)",
+        "quote": "n = 6–8 at each time point"
+      }
+    },
+    {
+      "id": "high_ihtg_fasting_triglycerides",
+      "description": "Baseline plasma triglycerides, high-IHTG group. Read from the plot.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 0.91,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.11,
+        "n": 6
+      },
+      "location": {
+        "where": "Figure 1D, filled circle at -10 min (read from the plot; the quoted caption text gives n)",
+        "quote": "n = 6–8 at each time point"
+      }
+    },
+    {
+      "id": "low_ihtg_fasting_gng_fraction",
+      "description": "Baseline gluconeogenic fraction of plasma glucose (2H2O), low-IHTG group: 100% minus the glycogen contribution of about 45% read from the plot (equal to TCA plus glycerol contributions).",
+      "marker": "gng_fraction",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 55.0,
+      "unit": "%",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.5,
+        "n": 7
+      },
+      "location": {
+        "where": "Figure 6B, glycogen contribution at -10 min (read from the plot, taken from 100%; caption gives n = 7 or 8)",
+        "quote": "41–48% from the TCA cycle, 35–45% from glycogen, and 13–23% from glycerol"
+      }
+    },
+    {
+      "id": "high_ihtg_fasting_gng_fraction",
+      "description": "Baseline gluconeogenic fraction of plasma glucose (2H2O), high-IHTG group: 100% minus the glycogen contribution of about 44% read from the plot (TCA plus glycerol contributions).",
+      "marker": "gng_fraction",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_ihtg_fasted"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 56.0,
+      "unit": "%",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.5,
+        "n": 7
+      },
+      "location": {
+        "where": "Figure 6C, glycogen contribution at -10 min (read from the plot, taken from 100%; caption gives n = 7 or 8)",
+        "quote": "both groups had similar contributions from each source; 41–48% from the TCA cycle, 35–45% from glycogen, and 13–23% from glycerol"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose, FFA, glycerol and triglyceride time courses from 30 to 240 min after oral [U-13C3]glycerol, 50 mg/kg, both groups (Figures 1B-D, 3B)",
+      "missing": {
+        "kind": "input",
+        "name": "oral_glycerol"
+      }
+    },
+    {
+      "what": "Glycogen, glycerol and TCA cycle contributions to glucose after the glycerol load, both groups (Figures 6B, 6C)",
+      "missing": {
+        "kind": "input",
+        "name": "oral_glycerol"
+      }
+    },
+    {
+      "what": "13C enrichments and concentrations of labelled TG-glycerol and glucose, indirect TCA contribution, time to peak and pentose phosphate pathway measures (Figures 1E-F, 2-5)",
+      "missing": {
+        "kind": "input",
+        "name": "oral_glycerol"
+      }
+    },
+    {
+      "what": "Intrahepatic triglyceride content (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "intrahepatic_triglyceride"
+      }
+    },
+    {
+      "what": "HbA1c (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}

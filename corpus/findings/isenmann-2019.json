@@ -1,0 +1,148 @@
+{
+  "paper": "isenmann-2019",
+  "citation": {
+    "authors": "Isenmann E, Blume F, Bizjak DA et al.",
+    "title": "Comparison of Pro-Regenerative Effects of Carbohydrates and Protein Administrated by Shake and Non-Macro-Nutrient Matched Food Items on the Skeletal Muscle after Acute Endurance Exercise",
+    "journal": "Nutrients",
+    "year": 2019,
+    "doi": "10.3390/nu11040744",
+    "pmid": "30935010",
+    "pmcid": "PMC6521324"
+  },
+  "population": {
+    "n": 35,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.2,
+      "sd": 2.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "35 healthy, injury-free male sports students, physically active but not specifically endurance trained (Methods, Participants). Height and weight are printed; BMI is not."
+  },
+  "protocols": [
+    {
+      "name": "overnight_fast_control_day",
+      "description": "Morning t0 blood sample of the control visit after an overnight fast, before the strength test, breakfast and run. A standardized dinner was eaten 12 h before exercise.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_t0",
+      "description": "Fasting serum glucose at t0, control visit. The value is not printed as a number and was read from the plot: the mean is about 100 mg/dL and the SD bar about 9 mg/dL. The three arms overlap at t0.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fast_control_day"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 100,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9,
+        "n": 35
+      },
+      "location": {
+        "where": "Figure 2, left panel, control series at t0 (mean and SD read from the plot, not printed); quote is from Results 4.1, which introduces the panel",
+        "quote": "In Figure 2A, showing mean serum glucose concentrations of all participants (n = 35), a significant increase of serum glucose compared to t0 is detectable in the control and the shake condition at t1.1 (+20 min)."
+      }
+    },
+    {
+      "id": "fasting_insulin_t0",
+      "description": "Fasting serum insulin at t0, control visit. The value is not printed as a number and was read from the plot: the mean is about 5 uU/mL, with a generous SD of about 2.5 uU/mL because the three arms overlap.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fast_control_day"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.5,
+        "n": 35
+      },
+      "location": {
+        "where": "Figure 2, right panel, control series at t0 (mean and SD read from the plot, not printed); quote is from Results 4.1, which describes the panel",
+        "quote": "A significant increase of serum insulin compared to t0 is detectable in the food and the shake condition at t1.1 (+20 min), t1.2 (+40 min), t2 (+60 min) and t3 (+120 min)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Serum glucose and insulin from t1 to t4 in the control arm (Figure 2). They follow a 10 km run at 80% of individual anaerobic threshold, with no oxygen uptake, speed or duration printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Serum glucose and insulin from t1 to t4 after the post-run shake (glucose and whey) or food (white bread and sour milk cheese) (Figure 2, Table 2). The meals are printed, but the run before them cannot be written.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Serum cortisol from t1 to t5 in all three arms (Figure 3), which follows the same unspecified run",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Fasting serum cortisol at t0 (Figure 3). The error bars, labelled SD, are implausibly narrow for a between-person SD in this group and may be standard errors.",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_implausible"
+      }
+    },
+    {
+      "what": "Fasting t0 glucose and insulin of the shake and food visits (Figure 2). These are the same people in the same pre-intervention state as the control value entered.",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    },
+    {
+      "what": "Serum creatine kinase and myoglobin at t0 and t5 (Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "creatine_kinase"
+      }
+    },
+    {
+      "what": "Serum IL-6, IL-10 and MIF (Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "interleukin_6"
+      }
+    },
+    {
+      "what": "3-repetition maximum back squat at t0 and t5 (Figure 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_strength"
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "paper": "wiegand-2018",
+  "citation": {
+    "authors": "Wiegand C, Heusser P, Klinger C, et al.",
+    "title": "Stress-associated changes in salivary microRNAs can be detected in response to the Trier Social Stress Test: An exploratory study",
+    "journal": "Scientific Reports",
+    "year": 2018,
+    "doi": "10.1038/s41598-018-25554-x",
+    "pmid": "29740073",
+    "pmcid": "PMC5940676"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol at T1 (quiet waiting period before the stress test, sessions between 3 and 5 p.m.), T5, T8 and T9, as median and IQR only",
+      "location": {
+        "where": "Table 3, row 'Cortisol (μg/dl)', columns T1, T5, T8, T9",
+        "quote": "Cortisol (μg/dl)** | 0.19 0.11–0.22 | 0.23 0.13–0.48 T1 | 0.24 0.12–0.41 | 0.18 0.11–0.29 T5, T8"
+      }
+    },
+    {
+      "what": "RR interval (the inverse of heart rate) at nine times before, during and after the stress test, as median and IQR only",
+      "location": {
+        "where": "Table 2, row 'RR intervall (ms)', columns T1 to T9",
+        "quote": "RR intervall (ms)* | 855 720–930 | 813 724–887 | 750 699–793 T1,T2 | 616 573–682 T1,T2"
+      }
+    },
+    {
+      "what": "RMSSD at nine times before, during and after the stress test, as median and IQR only",
+      "location": {
+        "where": "Table 2, row 'RMSSD (ms)', columns T1 to T9",
+        "quote": "RMSSD (ms)* | 37 30–49 | 35 29–48 | 33 27–49 | 21 16–28 T1,T2"
+      }
+    },
+    {
+      "what": "SDNN at nine times, as median and IQR only; the model also has no SDNN series",
+      "location": {
+        "where": "Table 2, row 'SDNN (ms)', columns T1 to T9",
+        "quote": "SDNN (ms)* | 66 52–95 | 76 68–89 | 72 51–94 | 61 48–75 T1,T2,T3"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase at T1, T5, T8 and T9, as median and IQR only; the model also has no alpha-amylase series",
+      "location": {
+        "where": "Table 3, row 'α-Amylase (U/ml)', columns T1, T5, T8, T9",
+        "quote": "α-Amylase (U/ml)*** | 69 39–130 | 178 94–233 T1, T8, T9 | 93 40–127 | 80 35–105"
+      }
+    },
+    {
+      "what": "Perceived stress on a visual analogue scale at nine times, as median and IQR only; the model has no perceived-stress series",
+      "location": {
+        "where": "Table 2, row 'VAS', columns T1 to T9",
+        "quote": "VAS# | 5 1–10 | 6 2–12 T1 | 39 20–52 T1, T2 | 36 22–57 T1, T2, T3 | 59 30–78 T1, T2, T4"
+      }
+    },
+    {
+      "what": "Spearman rank correlations among perceived stress, RR interval, alpha-amylase and cortisol, which are not the Pearson across-people correlation the model takes",
+      "location": {
+        "where": "Results, Correlations among parameters",
+        "quote": "Alpha-amylase and cortisol concentration were moderately interrelated (r = 0.42, p < 0.001)."
+      }
+    },
+    {
+      "what": "Six salivary exosomal microRNAs (ΔCT) at four times and their correlations; the model has no microRNA series",
+      "location": {
+        "where": "Table 3, miRNA rows; Figures 2, 4 and 5",
+        "quote": "miRNA21 (ΔCT)** | −0.82 −1.77–0.74 | −0.39 −1.45–0.36 | 0.57 −0.55–1.08 T1, T5 | 0.67 −1.04–1.64 T1, T5"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every level the model has a series for (salivary cortisol, RMSSD, RR interval as heart rate), including the pre-stress resting values, is printed or plotted only as a median with IQR or whiskers, which no statistic can hold; the arms during and after the Trier Social Stress Test would also need a psychosocial stress input that the protocol cannot express."
+}

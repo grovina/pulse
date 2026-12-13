@@ -1,0 +1,228 @@
+{
+  "paper": "carey-2020",
+  "citation": {
+    "authors": "Carey M, Lontchi-Yimagou E, Mitchell W et al.",
+    "title": "Central KATP Channels Modulate Glucose Effectiveness in Humans and Rodents",
+    "journal": "Diabetes",
+    "year": 2020,
+    "doi": "10.2337/db19-1256",
+    "pmid": "32217610",
+    "pmcid": "PMC7243288"
+  },
+  "population": {
+    "n": 9,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 37.4,
+      "sd": 15.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.9,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Nine healthy adults who did not have diabetes (four men, five women), with no family or personal history of diabetes and no medications (Methods, Study Design). Age 37.4 ± 15.0 years; BMI printed as 'mean ± SEM 25.9 ± 4.5 kg/m2', so only the mean is entered. Findings use the placebo visit only."
+  },
+  "protocols": [
+    {
+      "name": "placebo_pancreatic_clamp",
+      "description": "Placebo visit. Minute 0 is t = -180 min of the paper. 3 h euglycemic clamp (glucose about 90 mg/dL; Table 1 gives 91.3 at t = 0), then 4 h hyperglycemic clamp at about 180 mg/dL from paper t = 0 (model minute 180). Basal insulin is entered as the measured plasma level, about 22.8 uU/mL (Table 1, placebo, 120-180 min). Somatostatin, glucagon and growth hormone replacement are not entered.",
+      "duration_min": 421,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 180,
+            "level": 90.0
+          },
+          {
+            "from_min": 180,
+            "to_min": 421,
+            "level": 182.0
+          }
+        ],
+        "unit": "mg/dL"
+      },
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 421,
+            "level": 22.8
+          }
+        ],
+        "unit": "uU/mL"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_egp_hyperglycemic_final_hour",
+      "description": "EGP (tracer Ra minus glucose infusion) in the final hour of the hyperglycemic clamp, placebo visit",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_pancreatic_clamp"
+      ],
+      "window": {
+        "start_min": 360,
+        "end_min": 420
+      },
+      "value": 0.98,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.17,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, first section",
+        "quote": "Hyperglycemia suppressed EGP by 59% by the final hour of the placebo studies (EGP, 0.98 ± 0.17 mg/kg/min)"
+      }
+    },
+    {
+      "id": "placebo_egp_euglycemic",
+      "description": "EGP at the euglycemic baseline (paper t = -30 to 0 min, per Figure 1D caption), placebo visit",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_pancreatic_clamp"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 180
+      },
+      "value": 2.38,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.23,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, first section",
+        "quote": "with baseline euglycemia EGP was 2.38 ± 0.23 mg/kg/min"
+      }
+    },
+    {
+      "id": "placebo_rd_hyperglycemic_final_hour",
+      "description": "Glucose disposal (Rd) in the final hour of the hyperglycemic clamp, placebo visit",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_pancreatic_clamp"
+      ],
+      "window": {
+        "start_min": 360,
+        "end_min": 420
+      },
+      "value": 4.05,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.39,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Extrapancreatic KATP Channels Do Not Impact Glucose Uptake in Humans",
+        "quote": "with placebo, 4.05 ± 0.39 mg/kg/min"
+      }
+    },
+    {
+      "id": "placebo_gir_hyperglycemic_120_180",
+      "description": "Glucose infusion rate needed to hold hyperglycemia, placebo visit, mean over paper t = 120-180 min (model minutes 300-360)",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_pancreatic_clamp"
+      ],
+      "window": {
+        "start_min": 300,
+        "end_min": 360
+      },
+      "value": 2.91,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.15,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, GIR (mg/kg/min), placebo row, column 120-180",
+        "quote": "Placebo | 0.20 ± 0.17 | 2.91 ± 0.15 | 3.03 ± 0.50"
+      }
+    },
+    {
+      "id": "placebo_gir_hyperglycemic_180_240",
+      "description": "Glucose infusion rate needed to hold hyperglycemia, placebo visit, mean over paper t = 180-240 min (model minutes 360-420)",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_pancreatic_clamp"
+      ],
+      "window": {
+        "start_min": 360,
+        "end_min": 420
+      },
+      "value": 3.03,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, GIR (mg/kg/min), placebo row, column 180-240",
+        "quote": "Placebo | 0.20 ± 0.17 | 2.91 ± 0.15 | 3.03 ± 0.50"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glyburide (10 mg) visit in humans: EGP 1.56 ± 0.29 mg/kg/min, Rd, GIR, and the difference from placebo (Results, Fig 1D-F, Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "glyburide"
+      }
+    },
+    {
+      "what": "Somatostatin, glucagon and growth hormone replacement of the pancreatic clamp, not enterable as inputs",
+      "missing": {
+        "kind": "input",
+        "name": "somatostatin_pancreatic_clamp"
+      }
+    },
+    {
+      "what": "Rat studies: EGP, Rd, hormones and glucose with saline, glyburide and ICV diazoxide; hepatic Pepck and G6pase expression (Fig 2, Table 2)",
+      "missing": {
+        "kind": "population",
+        "name": "rodent_subjects"
+      }
+    },
+    {
+      "what": "Hormone and substrate concentrations in humans (C-peptide, FFA, cortisol, glucagon, lactate; Table 1). Insulin and glucose are entered as clamp inputs.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "EGP time course through the hyperglycemic clamp (Fig 1D), read only from the plot",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "paper": "nguo-2019",
+  "citation": {
+    "authors": "Nguo K, Bonham MP, Truby H et al.",
+    "title": "Effect of Macronutrient Composition on Appetite Hormone Responses in Adolescents with Obesity",
+    "journal": "Nutrients",
+    "year": 2019,
+    "doi": "10.3390/nu11020340",
+    "pmid": "30764560",
+    "pmcid": "PMC6412761"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 11.0,
+      "max": 19.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Twenty adolescents in the final analysis: 8 with obesity (BMI at or above the 95th CDC percentile) and 12 of healthy weight (5th to 85th percentile). Each arm carries its own sex, age and BMI from Table 1. The overall age limits are the observed ranges printed there."
+  },
+  "protocols": [
+    {
+      "name": "fasted_obese",
+      "description": "Adolescents with obesity (4 male, 4 female), baseline after an overnight 12 h fast and 24 h without strenuous activity, before the test breakfast (the breakfast is not entered). SDs of age and BMI are computed from the printed SEM times sqrt(8).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 16.1,
+          "sd": 1.13,
+          "min": 11.0,
+          "max": 17.5
+        },
+        "bmi": {
+          "mean": 34.4,
+          "sd": 7.35,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasted_healthy_weight",
+      "description": "Adolescents of healthy weight (4 male, 8 female), baseline after an overnight 12 h fast and 24 h without strenuous activity, before the test breakfast (the breakfast is not entered). SDs of age and BMI are computed from the printed SEM times sqrt(12).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 16.0,
+          "sd": 2.08,
+          "min": 11.0,
+          "max": 19.0
+        },
+        "bmi": {
+          "mean": 20.5,
+          "sd": 2.77,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_obese",
+      "description": "Fasting plasma glucose, adolescents with obesity (mean, SEM)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/L)', column OB (n = 8)",
+        "quote": "Glucose (mmol/L) | 4.7 ± 0.1"
+      }
+    },
+    {
+      "id": "fasting_glucose_healthy_weight",
+      "description": "Fasting plasma glucose, adolescents of healthy weight (mean, SEM)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_healthy_weight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/L)', column HW (n = 12)",
+        "quote": "Glucose (mmol/L) | 4.7 ± 0.1 | 4.6 ± 0.1"
+      }
+    },
+    {
+      "id": "fat_mass_obese",
+      "description": "Fat mass by bioelectrical impedance, adolescents with obesity (mean, SEM)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 37.3,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.7,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass (kg)', column OB (n = 8)",
+        "quote": "Fat mass (kg) | 37.3 ± 7.7"
+      }
+    },
+    {
+      "id": "fat_mass_healthy_weight",
+      "description": "Fat mass by bioelectrical impedance, adolescents of healthy weight (mean, SEM)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_healthy_weight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13.9,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.8,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass (kg)', column HW (n = 12)",
+        "quote": "Fat mass (kg) | 37.3 ± 7.7 | 13.9 ± 1.8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Postprandial glucose and insulin time courses (0-240 min) after the high-protein and high-carbohydrate liquid breakfasts in both weight groups (Figure 4). The meals were 25% of each participant's estimated energy requirement, and neither that energy nor the grams are printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Incremental AUC of glucose and insulin after each breakfast, by weight group (Table 2). The meal amounts are not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Postprandial ghrelin curves, percent change from baseline and iAUC (Figure 2, Table 2). The meal amounts are not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Postprandial GLP-1 curves and iAUC (Figure 3a, Table 2). The meal amounts are not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Fasting total GLP-1 level in each weight group (Table 1), with no enterable change from it",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Fasting total ghrelin level in each weight group (Table 1, Figure 2a)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Fasting insulin in each weight group, printed in Table 1 as median (interquartile range)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Fasting insulin mean and SEM for each group and meal visit (Figure 4b, minute 0). The error bars cannot be read on the 0-400 axis because the markers cover them.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting leptin in each weight group (Table 1), printed in pg/mL at magnitudes that are implausible for that unit",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "PYY fasting level, postprandial curves and iAUC (Tables 1 and 2, Figure 3b)",
+      "missing": {
+        "kind": "marker",
+        "name": "pyy"
+      }
+    },
+    {
+      "what": "HOMA index in each weight group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "Visual analogue scale hunger and fullness over time (Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_rating"
+      }
+    },
+    {
+      "what": "Energy intake at the ad libitum lunch and over the remaining 24 h (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "energy_intake"
+      }
+    }
+  ]
+}

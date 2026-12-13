@@ -1,0 +1,68 @@
+{
+  "paper": "duszka-2020",
+  "citation": {
+    "authors": "Duszka K, Gregor A, Reichel MW, et al.",
+    "title": "Visual stimulation with food pictures in the regulation of hunger hormones and nutrient deposition, a potential contributor to the obesity crisis",
+    "journal": "PLoS ONE",
+    "year": 2020,
+    "doi": "10.1371/journal.pone.0232099",
+    "pmid": "32330183",
+    "pmcid": "PMC7182185"
+  },
+  "reported": [
+    {
+      "what": "The breakfast eaten before every plotted blood value, on both days of both studies, is given only as foods and approximate energy, with no grams or percentages of carbohydrate, fat or protein",
+      "location": {
+        "where": "Materials and methods, Study I (Study II follows the same design)",
+        "quote": "breakfast was provided (two slices of cheese, tomato, jam, two slices of bread and tea; approximately 650 kcal)"
+      }
+    },
+    {
+      "what": "The pre-breakfast blood sample, the only one whose state could have been written as fasted, has no values in the text or main figures: the plotted blood series all start after breakfast",
+      "location": {
+        "where": "Materials and methods, Study I",
+        "quote": "At 8:00–8:30 am on the day of the study, a peripheral venous catheter was installed by specialized staff and blood samples were withdrawn."
+      }
+    },
+    {
+      "what": "Study I, neutral-picture (control) and food-picture days: glucose from 10:50 to 12:30, insulin and GIP at 11:15, 11:30 and 11:45 (mean and SEM, plotted), and individual total ghrelin values, all after the breakfast (Fig 2C-G)",
+      "location": {
+        "where": "Materials and methods, Study I",
+        "quote": "Afterwards, blood samples were drawn at 11:15, 11:30, 11:45 am, 12:00, 12:15 and 12:30 pm with the aim of measuring levels of glucose, triglycerides and hunger-related hormones."
+      }
+    },
+    {
+      "what": "Study II, neutral-picture (control) and food-picture days: glucose before and after the milkshake, and GLP-1 and GIP from 11:45 to 12:30 (mean and SEM, plotted, Fig 3C-E), all after the breakfast",
+      "location": {
+        "where": "Materials and methods, Study II",
+        "quote": "Blood samples were drawn at time points 15min (11:45), 30min (12:00), 45 min (12:15), 60 min (12:30), 90 min (13:00), 120 min (13:30), 150 min (14:00), 180 min (14:30) after consumption of the milkshake."
+      }
+    },
+    {
+      "what": "The milkshake is described, but it was drunk 3 hours after the undescribed breakfast, so the state in which its response was measured cannot be written",
+      "location": {
+        "where": "Materials and methods, Study II",
+        "quote": "Its nutritional value was approximately 765 kcal with 25 g of fat, 120 g of carbohydrates and 15 g of protein."
+      }
+    },
+    {
+      "what": "Study II active ghrelin before and after the milkshake (Fig 3I)",
+      "location": {
+        "where": "Results, second study",
+        "quote": "Milkshake consumption was followed by a decrease in blood concentrations of active ghrelin on both days of the study (significant effect of time (F(1;16) = 9.65, p = 0.007); Fig 3I)"
+      }
+    },
+    {
+      "what": "Effects of viewing food pictures against neutral pictures on hunger, glucose, insulin and GIP; the model also has no input for a visual food cue",
+      "location": {
+        "where": "Results, first study",
+        "quote": "Food stimuli compared to the non-food objects resulted in statistically non-significant trends indicating increase in blood insulin (p = 0.05; d = 0.9; 95% CI: 4, 430; Fig 2D and S4 Table)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "Every plotted blood value, control days included, was measured after a breakfast whose macronutrient grams the paper does not print, so no arm can be written without inventing or omitting that meal."
+}

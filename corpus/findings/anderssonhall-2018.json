@@ -1,0 +1,887 @@
+{
+  "paper": "anderssonhall-2018",
+  "citation": {
+    "authors": "Andersson-Hall U, Gustavsson C, Pedersen A, et al.",
+    "title": "Higher Concentrations of BCAAs and 3-HIB Are Associated with Insulin Resistance in the Transition from Gestational Diabetes to Type 2 Diabetes",
+    "journal": "Journal of Diabetes Research",
+    "year": 2018,
+    "doi": "10.1155/2018/4207067",
+    "pmid": "29967793",
+    "pmcid": "PMC6008749"
+  },
+  "population": {
+    "n": 237,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "237 women followed up 5.6 ± 0.5 years after a pregnancy with gestational diabetes (Gothenburg), grouped at follow-up as NGT (n=139), IGT including impaired fasting glucose (n=46), T2DM (n=44) and T1DM (n=8, not entered). Age at follow-up is not printed (Figure 1 gives age at partus only). BMI at follow-up is given per group (Table 1) and set on each arm.",
+    "traits": [
+      {
+        "name": "prior_gestational_diabetes",
+        "what": "diagnosed with gestational diabetes mellitus 2005 to 2009, studied about 6 years after that pregnancy",
+        "location": {
+          "where": "Methods, 2.1 Subjects",
+          "quote": "Data were collected retrospectively from women in the Gothenburg area who were diagnosed with GDM from 2005 to 2009"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting_ngt",
+      "description": "Follow-up visit, fasting sample and resting measurements, NGT group",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "healthy",
+        "bmi": {
+          "mean": 26.1,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "ogtt_ngt",
+      "description": "2 h 75 g oral glucose tolerance test after the fasting sample, NGT group",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "healthy",
+        "bmi": {
+          "mean": 26.1,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasting_igt",
+      "description": "Follow-up visit, fasting sample and resting measurements, IGT group (includes impaired fasting glucose)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "unselected",
+        "bmi": {
+          "mean": 29.4,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "prior_gestational_diabetes",
+            "what": "diagnosed with gestational diabetes mellitus 2005 to 2009",
+            "location": {
+              "where": "Methods, 2.1 Subjects",
+              "quote": "women in the Gothenburg area who were diagnosed with GDM from 2005 to 2009"
+            }
+          },
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "IGT, including impaired fasting glucose or impaired glucose tolerance",
+            "location": {
+              "where": "Methods, 2.3 Glucose Tolerance Groups",
+              "quote": "IGT (including impaired fasting glucose or impaired glucose tolerance)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_igt",
+      "description": "2 h 75 g oral glucose tolerance test after the fasting sample, IGT group",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "unselected",
+        "bmi": {
+          "mean": 29.4,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "prior_gestational_diabetes",
+            "what": "diagnosed with gestational diabetes mellitus 2005 to 2009",
+            "location": {
+              "where": "Methods, 2.1 Subjects",
+              "quote": "women in the Gothenburg area who were diagnosed with GDM from 2005 to 2009"
+            }
+          },
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "IGT, including impaired fasting glucose or impaired glucose tolerance",
+            "location": {
+              "where": "Methods, 2.3 Glucose Tolerance Groups",
+              "quote": "IGT (including impaired fasting glucose or impaired glucose tolerance)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasting_t2dm",
+      "description": "Follow-up visit, fasting sample and resting measurements, T2DM group (includes previously diagnosed; treatment at follow-up not reported)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "unselected",
+        "bmi": {
+          "mean": 29.1,
+          "sd": 5.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "prior_gestational_diabetes",
+            "what": "diagnosed with gestational diabetes mellitus 2005 to 2009",
+            "location": {
+              "where": "Methods, 2.1 Subjects",
+              "quote": "women in the Gothenburg area who were diagnosed with GDM from 2005 to 2009"
+            }
+          },
+          {
+            "name": "type_2_diabetes",
+            "what": "T2DM, including previously diagnosed",
+            "location": {
+              "where": "Methods, 2.3 Glucose Tolerance Groups",
+              "quote": "T2DM (including subjects with previously diagnosed T2DM)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_t2dm",
+      "description": "2 h 75 g oral glucose tolerance test, the T2DM women who underwent it (not previously diagnosed and without a diagnostic fasting glucose)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "unselected",
+        "bmi": {
+          "mean": 29.1,
+          "sd": 5.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "prior_gestational_diabetes",
+            "what": "diagnosed with gestational diabetes mellitus 2005 to 2009",
+            "location": {
+              "where": "Methods, 2.1 Subjects",
+              "quote": "women in the Gothenburg area who were diagnosed with GDM from 2005 to 2009"
+            }
+          },
+          {
+            "name": "type_2_diabetes",
+            "what": "T2DM diagnosed at the follow-up OGTT",
+            "location": {
+              "where": "Methods, 2.2 Protocol",
+              "quote": "those who had not previously been diagnosed with diabetes or who did not have a diagnostic fasting plasma glucose value underwent a 2 h 75 g OGTT"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ngt_fasting_glucose",
+      "description": "Fasting venous plasma glucose, NGT",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 138
+      },
+      "location": {
+        "where": "Table 1, row 'p-glucose fasting (mM)', NGT columns",
+        "quote": "p-glucose fasting (mM) | 138 | 5.4 | 0.4"
+      }
+    },
+    {
+      "id": "ngt_fasting_insulin",
+      "description": "Fasting serum insulin, NGT",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.2,
+        "n": 134
+      },
+      "location": {
+        "where": "Table 1, row 's-insulin fasting (mU/L)', NGT columns",
+        "quote": "s-insulin fasting (mU/L) | 134 | 8.0 | 4.2"
+      }
+    },
+    {
+      "id": "ngt_fasting_ffa",
+      "description": "Fasting plasma free fatty acids, NGT",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.43,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.18,
+        "n": 138
+      },
+      "location": {
+        "where": "Table 1, row 'p-free fatty acids (mM)', NGT columns",
+        "quote": "p-free fatty acids (mM) | 138 | 0.43 | 0.18"
+      }
+    },
+    {
+      "id": "ngt_fasting_triglycerides",
+      "description": "Fasting serum triglycerides, NGT",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.9,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 137
+      },
+      "location": {
+        "where": "Table 1, row 's-triglycerides (mM)', NGT columns",
+        "quote": "s-triglycerides (mM) | 137 | 0.9 | 0.5"
+      }
+    },
+    {
+      "id": "ngt_sbp",
+      "description": "Resting systolic blood pressure, NGT",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 113.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.8,
+        "n": 138
+      },
+      "location": {
+        "where": "Table 1, row 'BP systolic (mmHg)', NGT columns",
+        "quote": "BP systolic (mmHg) | 138 | 113.9 | 12.8"
+      }
+    },
+    {
+      "id": "ngt_dbp",
+      "description": "Resting diastolic blood pressure, NGT",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 74.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.6,
+        "n": 138
+      },
+      "location": {
+        "where": "Table 1, row 'BP diastolic (mmHg)', NGT columns",
+        "quote": "BP diastolic (mmHg) | 138 | 74.9 | 9.6"
+      }
+    },
+    {
+      "id": "ngt_fat_mass",
+      "description": "Fat mass by air displacement plethysmography at a second visit, NGT subgroup",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 23.4,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.5,
+        "n": 59
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass (kg)', NGT columns",
+        "quote": "Fat mass (kg) | 59 | 23.4 | 9.5"
+      }
+    },
+    {
+      "id": "ngt_2h_glucose",
+      "description": "Plasma glucose 2 h after 75 g oral glucose, NGT",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ngt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 5.5,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.1,
+        "n": 128
+      },
+      "location": {
+        "where": "Table 1, row 'p-glucose 2 h (mM)', NGT columns",
+        "quote": "p-glucose 2 h (mM) | 128 | 5.5 | 1.1"
+      }
+    },
+    {
+      "id": "ngt_2h_insulin",
+      "description": "Serum insulin 2 h after 75 g oral glucose, NGT",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ngt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 44.7,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 37.7,
+        "n": 121
+      },
+      "location": {
+        "where": "Table 1, row 's-insulin 2 h (mU/L)', NGT columns",
+        "quote": "s-insulin 2 h (mU/L) | 121 | 44.7 | 37.7"
+      }
+    },
+    {
+      "id": "igt_fasting_insulin",
+      "description": "Fasting serum insulin, IGT",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 14.4,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.5,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 1, row 's-insulin fasting (mU/L)', IGT columns",
+        "quote": "s-insulin fasting (mU/L) | 43 | 14.4 | 9.5"
+      }
+    },
+    {
+      "id": "igt_fasting_ffa",
+      "description": "Fasting plasma free fatty acids, IGT",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.56,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 41
+      },
+      "location": {
+        "where": "Table 1, row 'p-free fatty acids (mM)', IGT columns",
+        "quote": "p-free fatty acids (mM) | 41 | 0.56 | 0.20"
+      }
+    },
+    {
+      "id": "igt_fasting_triglycerides",
+      "description": "Fasting serum triglycerides, IGT",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.2,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 45
+      },
+      "location": {
+        "where": "Table 1, row 's-triglycerides (mM)', IGT columns",
+        "quote": "s-triglycerides (mM) | 45 | 1.2 | 0.5"
+      }
+    },
+    {
+      "id": "igt_sbp",
+      "description": "Resting systolic blood pressure, IGT",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 122.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.0,
+        "n": 46
+      },
+      "location": {
+        "where": "Table 1, row 'BP systolic (mmHg)', IGT columns",
+        "quote": "BP systolic (mmHg) | 46 | 122.9 | 14.0"
+      }
+    },
+    {
+      "id": "igt_dbp",
+      "description": "Resting diastolic blood pressure, IGT",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 78.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.8,
+        "n": 46
+      },
+      "location": {
+        "where": "Table 1, row 'BP diastolic (mmHg)', IGT columns",
+        "quote": "BP diastolic (mmHg) | 46 | 78.6 | 9.8"
+      }
+    },
+    {
+      "id": "igt_fat_mass",
+      "description": "Fat mass by air displacement plethysmography at a second visit, IGT subgroup",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 32.3,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.7,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass (kg)', IGT columns",
+        "quote": "Fat mass (kg) | 16 | 32.3 | 10.7"
+      }
+    },
+    {
+      "id": "igt_2h_insulin",
+      "description": "Serum insulin 2 h after 75 g oral glucose, IGT",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_igt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 87.1,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 57.1,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row 's-insulin 2 h (mU/L)', IGT columns",
+        "quote": "s-insulin 2 h (mU/L) | 40 | 87.1 | 57.1"
+      }
+    },
+    {
+      "id": "t2dm_fasting_insulin",
+      "description": "Fasting serum insulin, T2DM (treatment not reported)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_t2dm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.8,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.4,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 1, row 's-insulin fasting (mU/L)', T2DM columns",
+        "quote": "s-insulin fasting (mU/L) | 44 | 12.8 | 7.4"
+      }
+    },
+    {
+      "id": "t2dm_fasting_ffa",
+      "description": "Fasting plasma free fatty acids, T2DM",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_t2dm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.59,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.22,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 1, row 'p-free fatty acids (mM)', T2DM columns",
+        "quote": "p-free fatty acids (mM) | 44 | 0.59 | 0.22"
+      }
+    },
+    {
+      "id": "t2dm_fasting_triglycerides",
+      "description": "Fasting serum triglycerides, T2DM",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_t2dm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.4,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.4,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 1, row 's-triglycerides (mM)', T2DM columns",
+        "quote": "s-triglycerides (mM) | 44 | 1.4 | 1.4"
+      }
+    },
+    {
+      "id": "t2dm_sbp",
+      "description": "Resting systolic blood pressure, T2DM",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_t2dm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 119.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.2,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 1, row 'BP systolic (mmHg)', T2DM columns",
+        "quote": "BP systolic (mmHg) | 44 | 119.2 | 14.2"
+      }
+    },
+    {
+      "id": "t2dm_dbp",
+      "description": "Resting diastolic blood pressure, T2DM",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_t2dm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 78.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.6,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 1, row 'BP diastolic (mmHg)', T2DM columns",
+        "quote": "BP diastolic (mmHg) | 44 | 78.1 | 10.6"
+      }
+    },
+    {
+      "id": "t2dm_fat_mass",
+      "description": "Fat mass by air displacement plethysmography at a second visit, T2DM subgroup",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_t2dm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 31.8,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.8,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass (kg)', T2DM columns",
+        "quote": "Fat mass (kg) | 12 | 31.8 | 15.8"
+      }
+    },
+    {
+      "id": "t2dm_2h_insulin",
+      "description": "Serum insulin 2 h after 75 g oral glucose, T2DM women who underwent the OGTT",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_t2dm"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 85.3,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 58.4,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 's-insulin 2 h (mU/L)', T2DM columns",
+        "quote": "s-insulin 2 h (mU/L) | 12 | 85.3 | 58.4"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting and 2 h glucose of the IGT and T2DM groups (Table 1), and NMR glucose by group (Table 2): the groups were defined by these glucose values",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Serum leptin by group (Table 1), printed in mg/L although the assay description implies another unit",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Serum adiponectin and leptin:adiponectin ratio by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "HbA1c by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Serum C-reactive protein by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_reactive_protein"
+      }
+    },
+    {
+      "what": "NMR glycerol by group, printed only as percent of the NGT group (Table 2, Figure 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "percent_of_reference_group"
+      }
+    },
+    {
+      "what": "NMR valine, leucine, isoleucine, 3-HIB, phenylalanine, tyrosine, glycine by group as percent of NGT (Table 2, Figures 2 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "branched_chain_amino_acids"
+      }
+    },
+    {
+      "what": "NMR acetoacetate, acetate, pyruvate, citrate and mannose as percent of NGT, including the T1DM group (Table 2, Figures 2 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "acetoacetate"
+      }
+    },
+    {
+      "what": "Partial correlations (BMI controlled) among metabolites, physical activity and clinical measures, and the HOMA-IR regression model (Results, Figure 3, Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "partial_correlation"
+      }
+    },
+    {
+      "what": "Fasting glucose at GDM diagnosis, gestational age at diagnosis and insulin requirement during pregnancy (Figure 1)",
+      "missing": {
+        "kind": "input",
+        "name": "pregnancy"
+      }
+    }
+  ]
+}

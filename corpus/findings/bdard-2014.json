@@ -1,0 +1,803 @@
+{
+  "paper": "bdard-2014",
+  "citation": {
+    "authors": "Bédard A, Corneau L, Lamarche B, et al.",
+    "title": "Sex-Related Differences in the Effects of the Mediterranean Diet on Glucose and Insulin Homeostasis",
+    "journal": "Journal of Nutrition and Metabolism",
+    "year": 2014,
+    "doi": "10.1155/2014/424130",
+    "pmid": "25371817",
+    "pmcid": "PMC4209833"
+  },
+  "population": {
+    "n": 69,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 24.0,
+      "max": 53.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "37 men and 32 premenopausal women analysed (38 men recruited, one excluded), with slightly elevated LDL cholesterol or total/HDL cholesterol ratio of at least 5 plus at least one other cardiovascular risk factor; no prior diabetes diagnosis, no relevant medication, non-smokers. Glucose tolerance was mixed. The age range 24 to 53 y is the one printed for recruitment. Values entered were measured after a 4-week run-in on Canada's Food Guide. Women were tested in the early follicular phase.",
+    "traits": [
+      {
+        "name": "dyslipidemia",
+        "what": "slightly elevated LDL cholesterol (3.4-4.9 mmol/L) or total/HDL cholesterol ratio >=5.0, with at least one other cardiovascular risk factor",
+        "location": {
+          "where": "Subjects and Methods, 2.1 Subjects",
+          "quote": "In addition to having slightly elevated plasma low-density lipoprotein- (LDL-) cholesterol concentration (between 3.4 and 4.9 mmol/L)"
+        }
+      },
+      {
+        "name": "mixed_glucose_tolerance",
+        "what": "41 normal glucose tolerance, 10 isolated IFG, 9 isolated IGT, 4 both; 5 met diabetes criteria",
+        "location": {
+          "where": "Results, 3.1",
+          "quote": "Forty-one participants had a normal glucose tolerance (20 men and 21 women), 10 had an isolated impaired fasting glucose"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_men",
+      "description": "Men after the run-in diet: samples at -15 and 0 min (minutes 0 and 15 here), then 75 g oral glucose in solution at minute 15, followed to 120 min after the load",
+      "duration_min": 136,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 15,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 42.6,
+          "sd": 7.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.2,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "ogtt_women",
+      "description": "Premenopausal women after the run-in diet: samples at -15 and 0 min (minutes 0 and 15 here), then 75 g oral glucose in solution at minute 15, followed to 120 min after the load",
+      "duration_min": 136,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 15,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 41.2,
+          "sd": 7.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.6,
+          "sd": 5.4,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "rest_men",
+      "description": "Men, fasted resting morning after the run-in diet (lipid profile and blood pressure)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 42.6,
+          "sd": 7.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.2,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "rest_women",
+      "description": "Women, fasted resting morning after the run-in diet (lipid profile and blood pressure)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 41.2,
+          "sd": 7.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.6,
+          "sd": 5.4,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "men_fasting_glucose",
+      "description": "Men, fasting glucose (mean of -15 and 0 min)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 5.89,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.37,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Men Mean and SD",
+        "quote": "Fasting glucose (mmol/L)a,b | 5.89 | 0.37 | 5.68 | 0.63 | 0.04"
+      }
+    },
+    {
+      "id": "women_fasting_glucose",
+      "description": "Women, fasting glucose (mean of -15 and 0 min)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 5.68,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.63,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, Women Mean and SD",
+        "quote": "Fasting glucose (mmol/L)a,b | 5.89 | 0.37 | 5.68 | 0.63 | 0.04"
+      }
+    },
+    {
+      "id": "men_glucose_120",
+      "description": "Men, glucose 120 min after 75 g glucose",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "window": {
+        "start_min": 135,
+        "end_min": 136
+      },
+      "value": 6.36,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.81,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Men Mean and SD",
+        "quote": "Glucose 120 min postload (mmol/L)a | 6.36 | 1.81 | 7.02 | 2.48 | 0.21"
+      }
+    },
+    {
+      "id": "women_glucose_120",
+      "description": "Women, glucose 120 min after 75 g glucose",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "window": {
+        "start_min": 135,
+        "end_min": 136
+      },
+      "value": 7.02,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.48,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, Women Mean and SD",
+        "quote": "Glucose 120 min postload (mmol/L)a | 6.36 | 1.81 | 7.02 | 2.48 | 0.21"
+      }
+    },
+    {
+      "id": "men_fasting_insulin",
+      "description": "Men, fasting insulin (mean of -15 and 0 min)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 96.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 57.6,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Men Mean and SD",
+        "quote": "Fasting insulin (pmol/L)a,b | 96.0 | 57.6 | 86.2 | 79.3 | 0.19"
+      }
+    },
+    {
+      "id": "women_fasting_insulin",
+      "description": "Women, fasting insulin (mean of -15 and 0 min)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 86.2,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 79.3,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, Women Mean and SD",
+        "quote": "Fasting insulin (pmol/L)a,b | 96.0 | 57.6 | 86.2 | 79.3 | 0.19"
+      }
+    },
+    {
+      "id": "men_insulin_120",
+      "description": "Men, insulin 120 min after 75 g glucose",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "window": {
+        "start_min": 135,
+        "end_min": 136
+      },
+      "value": 493.8,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 443.0,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Men Mean and SD",
+        "quote": "Insulin 120 min postload (pmol/L)a,b | 493.8 | 443.0 | 520.9 | 588.7 | 0.84"
+      }
+    },
+    {
+      "id": "women_insulin_120",
+      "description": "Women, insulin 120 min after 75 g glucose",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "window": {
+        "start_min": 135,
+        "end_min": 136
+      },
+      "value": 520.9,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 588.7,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, Women Mean and SD",
+        "quote": "Insulin 120 min postload (pmol/L)a,b | 493.8 | 443.0 | 520.9 | 588.7 | 0.84"
+      }
+    },
+    {
+      "id": "men_fasting_c_peptide",
+      "description": "Men, fasting C-peptide",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 1.04,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.37,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Men Mean and SD",
+        "quote": "Fasting C-peptide (nmol/L)b | 1.04 | 0.37 | 0.94 | 0.53 | 0.21"
+      }
+    },
+    {
+      "id": "women_fasting_c_peptide",
+      "description": "Women, fasting C-peptide",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 0.94,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.53,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, Women Mean and SD",
+        "quote": "Fasting C-peptide (nmol/L)b | 1.04 | 0.37 | 0.94 | 0.53 | 0.21"
+      }
+    },
+    {
+      "id": "men_fasting_nefa",
+      "description": "Men, fasting nonesterified fatty acids",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 497.8,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 180.8,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Men Mean and SD",
+        "quote": "Fasting NEFA (umol/L)b | 497.8 | 180.8 | 563.8 | 199.7 | 0.15"
+      }
+    },
+    {
+      "id": "women_fasting_nefa",
+      "description": "Women, fasting nonesterified fatty acids",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 563.8,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 199.7,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, Women Mean and SD",
+        "quote": "Fasting NEFA (umol/L)b | 497.8 | 180.8 | 563.8 | 199.7 | 0.15"
+      }
+    },
+    {
+      "id": "men_fasting_glucose_spread",
+      "description": "Men, between-person SD of fasting glucose",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 0.37,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Men SD",
+        "quote": "Fasting glucose (mmol/L)a,b | 5.89 | 0.37 | 5.68 | 0.63 | 0.04"
+      }
+    },
+    {
+      "id": "women_fasting_glucose_spread",
+      "description": "Women, between-person SD of fasting glucose",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 0.63,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, Women SD",
+        "quote": "Fasting glucose (mmol/L)a,b | 5.89 | 0.37 | 5.68 | 0.63 | 0.04"
+      }
+    },
+    {
+      "id": "men_glucose_120_spread",
+      "description": "Men, between-person SD of 120-min glucose",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "window": {
+        "start_min": 135,
+        "end_min": 136
+      },
+      "value": 1.81,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Men SD",
+        "quote": "Glucose 120 min postload (mmol/L)a | 6.36 | 1.81 | 7.02 | 2.48 | 0.21"
+      }
+    },
+    {
+      "id": "women_glucose_120_spread",
+      "description": "Women, between-person SD of 120-min glucose",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "window": {
+        "start_min": 135,
+        "end_min": 136
+      },
+      "value": 2.48,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, Women SD",
+        "quote": "Glucose 120 min postload (mmol/L)a | 6.36 | 1.81 | 7.02 | 2.48 | 0.21"
+      }
+    },
+    {
+      "id": "men_fasting_insulin_spread",
+      "description": "Men, between-person SD of fasting insulin",
+      "marker": "insulin",
+      "statistic": "spread",
+      "protocols": [
+        "ogtt_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 57.6,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Men SD",
+        "quote": "Fasting insulin (pmol/L)a,b | 96.0 | 57.6 | 86.2 | 79.3 | 0.19"
+      }
+    },
+    {
+      "id": "women_fasting_insulin_spread",
+      "description": "Women, between-person SD of fasting insulin",
+      "marker": "insulin",
+      "statistic": "spread",
+      "protocols": [
+        "ogtt_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 79.3,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, Women SD",
+        "quote": "Fasting insulin (pmol/L)a,b | 96.0 | 57.6 | 86.2 | 79.3 | 0.19"
+      }
+    },
+    {
+      "id": "men_triglycerides",
+      "description": "Men, fasting serum triacylglycerol after the run-in",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.86,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.17,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Men Mean and SD",
+        "quote": "TAG (mmol/L)a,b | 1.86 | 1.17 | 1.36 | 0.63 | 0.03"
+      }
+    },
+    {
+      "id": "women_triglycerides",
+      "description": "Women, fasting serum triacylglycerol after the run-in",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.36,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.63,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, Women Mean and SD",
+        "quote": "TAG (mmol/L)a,b | 1.86 | 1.17 | 1.36 | 0.63 | 0.03"
+      }
+    },
+    {
+      "id": "men_sbp",
+      "description": "Men, resting systolic blood pressure after the run-in",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 117.1,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.6,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Men Mean and SD",
+        "quote": "Systolic blood pressure (mm Hg)a | 117.1 | 12.6 | 108.6 | 10.4 | 0.004"
+      }
+    },
+    {
+      "id": "women_sbp",
+      "description": "Women, resting systolic blood pressure after the run-in",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 108.6,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.4,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, Women Mean and SD",
+        "quote": "Systolic blood pressure (mm Hg)a | 117.1 | 12.6 | 108.6 | 10.4 | 0.004"
+      }
+    },
+    {
+      "id": "men_dbp",
+      "description": "Men, resting diastolic blood pressure after the run-in",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 80.3,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, Men Mean and SD",
+        "quote": "Diastolic blood pressure (mm Hg)a | 80.3 | 9.0 | 73.5 | 9.0 | 0.003"
+      }
+    },
+    {
+      "id": "women_dbp",
+      "description": "Women, resting diastolic blood pressure after the run-in",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 73.5,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, Women Mean and SD",
+        "quote": "Diastolic blood pressure (mm Hg)a | 80.3 | 9.0 | 73.5 | 9.0 | 0.003"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "glucose, insulin, C-peptide and NEFA curves over 0-180 min before the diet, by sex (Figure 1); the error bars are not labelled as SD or SEM in caption or methods",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "glucose, insulin and C-peptide incremental areas and NEFA area under the curve, by sex (Figure 1 bar insets); error bars not labelled",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "all measurements after the 4-week controlled Mediterranean diet, and the before-after changes (Figure 1, Table 2, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "mediterranean_diet"
+      }
+    },
+    {
+      "what": "incremental peaks of glucose, insulin and C-peptide above fasting, by sex (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "incremental_peak"
+      }
+    },
+    {
+      "what": "NEFA suppression rate to each person's lowest value during the OGTT (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "percent_suppression_to_nadir"
+      }
+    },
+    {
+      "what": "HOMA-IS and Cederholm insulin sensitivity indices (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "correlations between diet-induced changes in NEFA and changes in glucose, insulin and C-peptide measures (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_of_changes"
+      }
+    },
+    {
+      "what": "total, LDL and HDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}

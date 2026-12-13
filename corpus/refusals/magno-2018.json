@@ -1,0 +1,75 @@
+{
+  "paper": "magno-2018",
+  "citation": {
+    "authors": "Magno FCCM, Guaraná HC, Fonseca ACP, et al.",
+    "title": "Influence of FTO rs9939609 polymorphism on appetite, ghrelin, leptin, IL6, TNFα levels, and food intake of women with morbid obesity",
+    "journal": "Diabetes, Metabolic Syndrome and Obesity: Targets and Therapy",
+    "year": 2018,
+    "doi": "10.2147/dmso.s154978",
+    "pmid": "29785132",
+    "pmcid": "PMC5957059"
+  },
+  "reported": [
+    {
+      "what": "Fasting glucose in 70 women with morbid obesity (BMI 40 to 60), pooled and by FTO rs9939609 genotype, as median (interquartile range)",
+      "location": {
+        "where": "Table 1, row 'Glucose (mg/dL)', column Total (70)",
+        "quote": "Glucose (mg/dL) | 104.3 (91.5; 108.0)"
+      }
+    },
+    {
+      "what": "Fasting insulin, pooled and by genotype, as median (interquartile range)",
+      "location": {
+        "where": "Table 1, row 'Insulin (mcU/mL)', column Total (70)",
+        "quote": "Insulin (mcU/mL) | 20.9 (14.8; 27.9)"
+      }
+    },
+    {
+      "what": "Fasting triglycerides, pooled and by genotype, as median (interquartile range)",
+      "location": {
+        "where": "Table 1, row 'TG (mg/dL)', column Total (70)",
+        "quote": "TG (mg/dL) | 109.5 (75.0; 129.3)"
+      }
+    },
+    {
+      "what": "Fasting and postprandial leptin, pooled and by genotype, as median (interquartile range). The postprandial TT cell is misprinted, and the meal's energy and grams are not given",
+      "location": {
+        "where": "Table 2, row 'Fasting, leptin (pg/mL)', column Total (70)",
+        "quote": "Fasting, leptin (pg/mL) | 35,898 (26,567; 47,512)"
+      }
+    },
+    {
+      "what": "Fasting and postprandial ghrelin, pooled and by genotype, as median (interquartile range). The assay form (active or total) is not stated",
+      "location": {
+        "where": "Table 2, row 'Fasting, ghrelin (pg/mL)', column Total (70)",
+        "quote": "Fasting, ghrelin (pg/mL) | 42.9 (27.4; 68.3)"
+      }
+    },
+    {
+      "what": "Fasting and postprandial IL6 and TNFα, pooled and by genotype, as median (interquartile range). The model has no series for either",
+      "location": {
+        "where": "Table 2, row 'Fasting, IL6 (pg/mL)', column Total (70)",
+        "quote": "Fasting, IL6 (pg/mL) | 4.2 (2.8; 6.3)"
+      }
+    },
+    {
+      "what": "Habitual energy and nutrient intake from dietary records, pooled and by genotype, as median (interquartile range)",
+      "location": {
+        "where": "Table 3, row 'Calories', column Total (70)",
+        "quote": "Calories | 2,229 (1,758; 2,672)"
+      }
+    },
+    {
+      "what": "Visual analog scale curves of appetite, satiety and food preferences before and after the meal, by genotype (Figures 1 and 2). The model has no series for these sensations",
+      "location": {
+        "where": "Materials and methods, Assessment of binge eating and behaviors of sensations of appetite and food preferences",
+        "quote": "These sensations were assessed using a 10 cm VAS and were applied at intervals of 30 minutes during the study."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every physiological value the model has a series for (glucose, insulin, triglycerides, leptin and ghrelin, in Tables 1 and 2) is printed only as a median with an interquartile range, which no statistic covers; the postprandial values also come from a test meal given without energy or grams."
+}

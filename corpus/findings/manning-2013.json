@@ -1,0 +1,562 @@
+{
+  "paper": "manning-2013",
+  "citation": {
+    "authors": "Manning PJ, Sutherland WHF, de Jong SA, et al.",
+    "title": "Postprandial response of plasma IL-6 to isoenergetic meals rich in casein or potato singly and combined in obese women",
+    "journal": "Journal of Nutritional Science",
+    "year": 2013,
+    "doi": "10.1017/jns.2013.25",
+    "pmid": "25191580",
+    "pmcid": "PMC4153329"
+  },
+  "population": {
+    "n": 25,
+    "sex": "female",
+    "age_years": {
+      "mean": 54.0,
+      "sd": 9.0,
+      "min": 38.0,
+      "max": 68.0
+    },
+    "bmi": {
+      "mean": 35.9,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty-five obese women (BMI >= 30 kg/m2 was the entry criterion) aged 38-68 years. Eleven had no serious illness and took no medication. Fourteen were on prescribed medication for hypertension (n 8) and depression (n 8). This is not named as a group trait because it holds for only part of the group; the authors report no interaction of medication status with meal type in the AUC data."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting venous sample at about 08:00 after an overnight fast, before the meal (Table 2, first visit)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "potato_meal",
+      "description": "POT meal: 20 g dried potato flakes reconstituted as mashed potato with 80 ml hot water (Table 1); samples at 0, 1 and 4 h",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 18.0,
+          "fat_g": 0.1,
+          "protein_g": 1.3,
+          "protein_source": "plant",
+          "form": "solid",
+          "food": "mashed potato from dried flakes"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "casein_meal",
+      "description": "CA meal: 19.5 g sodium caseinate, 2.5 g cocoa powder and saccharin in 150 ml water (Table 1); samples at 0, 1 and 4 h",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.05,
+          "fat_g": 0.15,
+          "protein_g": 18.0,
+          "protein_source": "casein",
+          "form": "liquid",
+          "food": "sodium caseinate and cocoa drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "potato_casein_meal",
+      "description": "POT + CA meal: the potato meal and the casein drink consumed at the same time (Table 1); samples at 0, 1 and 4 h",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 18.0,
+          "fat_g": 0.25,
+          "protein_g": 19.0,
+          "protein_source": "casein",
+          "form": "mixed",
+          "food": "mashed potato with sodium caseinate drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose at the first visit",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row 'Glucose (mmol/l)', columns Mean and sd",
+        "quote": "Glucose (mmol/l) | 5·5 | 0·4"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting serum insulin at the first visit",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 77,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 60,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row 'Insulin (pmol/l)', columns Mean and sd",
+        "quote": "Insulin (pmol/l) | 77 | 60"
+      }
+    },
+    {
+      "id": "fasting_nefa",
+      "description": "Fasting circulating NEFA at the first visit",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.45,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.17,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row 'NEFA (mmol/l)', columns Mean and sd",
+        "quote": "NEFA (mmol/l) | 0·45 | 0·17"
+      }
+    },
+    {
+      "id": "potato_insulin_curve",
+      "description": "Serum insulin 1 and 4 h after the potato meal, read from the plot",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "potato_meal"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 87,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 13,
+            "n": 25
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 55,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10,
+            "n": 25
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1(c), POT (open square) at 1 and 4 h; values and standard errors read from the plot",
+        "quote": "in obese women (n 25). Values are means, with standard errors represented by vertical bars."
+      }
+    },
+    {
+      "id": "casein_insulin_1h",
+      "description": "Serum insulin 1 h after the casein meal, read from the plot",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "casein_meal"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 117,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 25,
+        "n": 25
+      },
+      "location": {
+        "where": "Figure 1(c), CAS (open diamond) at 1 h; value and standard error read from the plot",
+        "quote": "in obese women (n 25). Values are means, with standard errors represented by vertical bars."
+      }
+    },
+    {
+      "id": "potato_casein_insulin_curve",
+      "description": "Serum insulin 1 and 4 h after the combined meal, read from the plot",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "potato_casein_meal"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 211,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 79,
+            "n": 25
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 62,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 17,
+            "n": 25
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1(c), POT + CA (filled circle) at 1 and 4 h; values and standard errors read from the plot",
+        "quote": "in obese women (n 25). Values are means, with standard errors represented by vertical bars."
+      }
+    },
+    {
+      "id": "potato_nefa_4h",
+      "description": "Circulating NEFA 4 h after the potato meal, read from the plot",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "potato_meal"
+      ],
+      "window": {
+        "start_min": 240,
+        "end_min": 241
+      },
+      "value": 0.74,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 25
+      },
+      "location": {
+        "where": "Figure 1(e), POT (open square) at 4 h; value and standard error read from the plot",
+        "quote": "in obese women (n 25). Values are means, with standard errors represented by vertical bars."
+      }
+    },
+    {
+      "id": "casein_nefa_curve",
+      "description": "Circulating NEFA 1 and 4 h after the casein meal, read from the plot",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "casein_meal"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 0.29,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.04,
+            "n": 25
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 0.85,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.06,
+            "n": 25
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1(e), CAS (open diamond) at 1 and 4 h; values and standard errors read from the plot",
+        "quote": "in obese women (n 25). Values are means, with standard errors represented by vertical bars."
+      }
+    },
+    {
+      "id": "potato_casein_nefa_4h",
+      "description": "Circulating NEFA 4 h after the combined meal, read from the plot",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "potato_casein_meal"
+      ],
+      "window": {
+        "start_min": 240,
+        "end_min": 241
+      },
+      "value": 0.84,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 25
+      },
+      "location": {
+        "where": "Figure 1(e), POT + CA (filled circle) at 4 h; value and standard error read from the plot",
+        "quote": "in obese women (n 25). Values are means, with standard errors represented by vertical bars."
+      }
+    },
+    {
+      "id": "potato_insulin_auc",
+      "description": "Serum insulin area under the curve, 0-4 h, potato meal (trapezium rule, total area)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "potato_meal"
+      ],
+      "times": [
+        0,
+        60,
+        240
+      ],
+      "value": 295,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 41,
+        "n": 25
+      },
+      "location": {
+        "where": "Figure 1(d), POT bar; value and standard error read from the plot (pmol/l x h)",
+        "quote": "in obese women (n 25). Values are means, with standard errors represented by vertical bars."
+      }
+    },
+    {
+      "id": "casein_insulin_auc",
+      "description": "Serum insulin area under the curve, 0-4 h, casein meal (trapezium rule, total area)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "casein_meal"
+      ],
+      "times": [
+        0,
+        60,
+        240
+      ],
+      "value": 358,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 68,
+        "n": 25
+      },
+      "location": {
+        "where": "Figure 1(d), CA bar; value and standard error read from the plot (pmol/l x h)",
+        "quote": "in obese women (n 25). Values are means, with standard errors represented by vertical bars."
+      }
+    },
+    {
+      "id": "potato_casein_insulin_auc",
+      "description": "Serum insulin area under the curve, 0-4 h, combined meal (trapezium rule, total area)",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "potato_casein_meal"
+      ],
+      "times": [
+        0,
+        60,
+        240
+      ],
+      "value": 553,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 184,
+        "n": 25
+      },
+      "location": {
+        "where": "Figure 1(d), POT+CA bar; value and standard error read from the plot (pmol/l x h)",
+        "quote": "in obese women (n 25). Values are means, with standard errors represented by vertical bars."
+      }
+    },
+    {
+      "id": "potato_nefa_auc",
+      "description": "NEFA area under the curve, 0-4 h, potato meal (trapezium rule, total area)",
+      "marker": "ffa",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "potato_meal"
+      ],
+      "times": [
+        0,
+        60,
+        240
+      ],
+      "value": 1.68,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 25
+      },
+      "location": {
+        "where": "Figure 1(f), POT bar; value and standard error read from the plot (mmol/l x h)",
+        "quote": "in obese women (n 25). Values are means, with standard errors represented by vertical bars."
+      }
+    },
+    {
+      "id": "casein_nefa_auc",
+      "description": "NEFA area under the curve, 0-4 h, casein meal (trapezium rule, total area)",
+      "marker": "ffa",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "casein_meal"
+      ],
+      "times": [
+        0,
+        60,
+        240
+      ],
+      "value": 2.07,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.13,
+        "n": 25
+      },
+      "location": {
+        "where": "Figure 1(f), CA bar; value and standard error read from the plot (mmol/l x h)",
+        "quote": "in obese women (n 25). Values are means, with standard errors represented by vertical bars."
+      }
+    },
+    {
+      "id": "potato_casein_nefa_auc",
+      "description": "NEFA area under the curve, 0-4 h, combined meal (trapezium rule, total area)",
+      "marker": "ffa",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "potato_casein_meal"
+      ],
+      "times": [
+        0,
+        60,
+        240
+      ],
+      "value": 1.85,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 25
+      },
+      "location": {
+        "where": "Figure 1(f), POT+CA bar; value and standard error read from the plot (mmol/l x h)",
+        "quote": "in obese women (n 25). Values are means, with standard errors represented by vertical bars."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose at 0, 1 and 4 h and glucose AUC for all three meals (Figure 1a, 1b): no standard error bars can be read on the plot",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Serum insulin at 0 h in each meal arm (Figure 1c): error bars are not visible; the first-visit fasting value from Table 2 is entered",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "NEFA at 0 h in each meal arm (Figure 1e): error bars are not separable; the first-visit fasting value from Table 2 is entered",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Serum insulin 4 h after the casein meal (Figure 1c): its error bar is hidden behind the other series",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "NEFA 1 h after the potato and combined meals (Figure 1e): the error bar cannot be securely attributed or read for either arm",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Plasma IL-6 at baseline (Table 2), its time course and its AUC for each meal (Figure 1g, 1h)",
+      "missing": {
+        "kind": "marker",
+        "name": "il6"
+      }
+    },
+    {
+      "what": "Fasting IL-6, glucose, insulin and NEFA of fourteen lean women, quoted in the Results from a previous study of the same laboratory",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    }
+  ]
+}

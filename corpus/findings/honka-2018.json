@@ -1,0 +1,343 @@
+{
+  "paper": "honka-2018",
+  "citation": {
+    "authors": "Honka MJ, Latva-Rasku A, Bucci M, Virtanen KA, Hannukainen JC, Kalliokoski KK, Nuutila P",
+    "title": "Insulin-stimulated glucose uptake in skeletal muscle, adipose tissue and liver: a positron emission tomography study",
+    "journal": "European Journal of Endocrinology",
+    "year": 2018,
+    "doi": "10.1530/eje-17-0882",
+    "pmid": "29535167",
+    "pmcid": "PMC5920018"
+  },
+  "population": {
+    "n": 326,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 44.6,
+      "sd": 17.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.4,
+      "sd": 6.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "326 volunteers without diabetes (ADA criteria) from earlier Turku PET Centre studies (216 men, 110 women). Age and BMI are mean (SD) from Table 1.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "clamp_men",
+      "description": "Euglycemic-hyperinsulinemic clamp in men after an overnight fast. Insulin infusion 40 mU/m2/min with plasma insulin entered at the pooled median 65 mU/L and glucose at 5.1 mmol/L. M value is the mean of three 20-min intervals after euglycemia (median 60 min), taken as minutes 60-120.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 121,
+            "level": 65.0
+          }
+        ],
+        "unit": "mU/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 121,
+            "level": 5.1
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 40.2,
+          "sd": 15.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.8,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "insulin_clamp",
+        "glucose_clamp"
+      ]
+    },
+    {
+      "name": "clamp_women",
+      "description": "Euglycemic-hyperinsulinemic clamp in women after an overnight fast. Same clamp as the men's arm (insulin 65 mU/L and glucose 5.1 mmol/L are pooled medians). M value taken as minutes 60-120.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 121,
+            "level": 65.0
+          }
+        ],
+        "unit": "mU/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 121,
+            "level": 5.1
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 53.4,
+          "sd": 16.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.7,
+          "sd": 7.4,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "insulin_clamp",
+        "glucose_clamp"
+      ]
+    },
+    {
+      "name": "fasted",
+      "description": "Fasting sample after an overnight fast, all 326 subjects",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "men_clamp_whole_body_gu",
+      "description": "Whole-body glucose uptake (M value) during the clamp, men",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_men"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 120
+      },
+      "value": 28.7,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.4,
+        "n": 216
+      },
+      "location": {
+        "where": "Table 1, column Men",
+        "quote": "Whole body GU (µmol/kg body weight/min) | 28.7 ± 15.4"
+      }
+    },
+    {
+      "id": "women_clamp_whole_body_gu",
+      "description": "Whole-body glucose uptake (M value) during the clamp, women",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_women"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 120
+      },
+      "value": 26.0,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.0,
+        "n": 110
+      },
+      "location": {
+        "where": "Table 1, column Women",
+        "quote": "Whole body GU (µmol/kg body weight/min) | 26.0 ± 13.0"
+      }
+    },
+    {
+      "id": "men_clamp_egp",
+      "description": "Endogenous glucose production during the clamp, men",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_men"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 120
+      },
+      "value": 7.0,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.3,
+        "n": 216
+      },
+      "location": {
+        "where": "Table 1, column Men",
+        "quote": "Endogenous glucose production (µmol/kg body weight/min) | 7.0 ± 6.3"
+      }
+    },
+    {
+      "id": "women_clamp_egp",
+      "description": "Endogenous glucose production during the clamp, women",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_women"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 120
+      },
+      "value": 3.1,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.6,
+        "n": 110
+      },
+      "location": {
+        "where": "Table 1, column Women",
+        "quote": "Endogenous glucose production (µmol/kg body weight/min) | 3.1 ± 4.6"
+      }
+    },
+    {
+      "id": "fasting_glucose_all",
+      "description": "Fasting plasma glucose, all subjects",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 326
+      },
+      "location": {
+        "where": "Table 1, column All",
+        "quote": "Fasting plasma glucose (mmol/L) | 5.6 ± 0.5"
+      }
+    },
+    {
+      "id": "fasting_insulin_all",
+      "description": "Fasting serum insulin, all subjects",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.8,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.3,
+        "n": 326
+      },
+      "location": {
+        "where": "Table 1, column All",
+        "quote": "Fasting serum insulin (μU/mL) | 8.8 ± 6.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Insulin-stimulated glucose uptake in femoral skeletal muscle, liver, subcutaneous and intraperitoneal adipose tissue (Table 1, PET FDG)",
+      "missing": {
+        "kind": "marker",
+        "name": "tissue_glucose_uptake"
+      }
+    },
+    {
+      "what": "ROC cutoffs for muscle GU (33), adipose GU (11.5) and EGP (3) separating insulin-resistant from sensitive subjects",
+      "missing": {
+        "kind": "operator",
+        "name": "threshold_crossing"
+      }
+    },
+    {
+      "what": "Principal component loadings (Tables 2 and 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "principal_component_loading"
+      }
+    },
+    {
+      "what": "Correlations among tissue GU rates, with BMI, and with FFA during the clamp (Figures 1-2, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "tissue_glucose_uptake"
+      }
+    },
+    {
+      "what": "Correlation of clamp EGP with the M value in men and women (Results, Figure 2); the paper log10-transforms GU values for correlation testing, so it is not a Pearson r of the raw window means",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_on_log_transformed_values"
+      }
+    },
+    {
+      "what": "Clamp FFA (median and IQR, men vs women) and clamp insulin and glucose medians",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Whole-body GU and EGP in the pooled All column, and fasting glucose and insulin by sex (Table 1); duplicates or pooled versions of entered rows",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

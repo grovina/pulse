@@ -1,0 +1,205 @@
+{
+  "paper": "sartorius-2019",
+  "citation": {
+    "authors": "Sartorius T, Weidner A, Dharsono T, et al.",
+    "title": "Postprandial Effects of a Proprietary Milk Protein Hydrolysate Containing Bioactive Peptides in Prediabetic Subjects",
+    "journal": "Nutrients",
+    "year": 2019,
+    "doi": "10.3390/nu11071700",
+    "pmid": "31340611",
+    "pmcid": "PMC6683050"
+  },
+  "population": {
+    "n": 21,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 62.4,
+      "sd": 5.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 28.1,
+      "sd": 4.1,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "21 non-smoking prediabetic adults (13 women, 8 men). The paper gives mean and 95% CI for age (62.4, 60.0-64.9) and BMI (28.1, 26.3-30.0). The SDs here were computed as CI half-width / 2.086 (t, 20 df) x sqrt(21). Enrolment criteria were age 30-70 years and BMI 19-35 kg/m2.",
+    "traits": [
+      {
+        "name": "prediabetes",
+        "what": "HbA1c 5.7% to 6.4% and/or fasting glucose 100 to <125 mg/dL",
+        "location": {
+          "where": "2.1. Study Subjects",
+          "quote": "The main inclusion criteria were prediabetic HbA1c values between 5.7% to 6.4% and/or fasting glucose ≥5.6 mmol/L (≥100 mg/dL) and <7.0 mmol/L (<125 mg/dL)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasted morning sample before the challenge meal on the placebo day, and resting screening values. The placebo capsules (maltodextrin), taken 15 min before the meal, are not entered. The meal is not entered.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_placebo_day",
+      "description": "Fasting plasma glucose before the challenge meal on the single-dose placebo day (samples 10 and 5 min before the meal). The group was screened at prediabetes diagnostic thresholds. Table 1 also gives a screening fasting glucose for the same subjects, not entered a second time.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 108.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 103.6,
+        "high": 112.4,
+        "level": 95,
+        "n": 21
+      },
+      "location": {
+        "where": "3.4. Six Week Intervention with Low Dose Milk Peptides (baseline = single-dose placebo day)",
+        "quote": "108.0 mg/dL (95% CI: 103.6–112.4) vs. 106.8 mg/dL (95% CI: 102.4–111.1) for glucose (p = 0.5165)"
+      }
+    },
+    {
+      "id": "fasting_insulin_placebo_day",
+      "description": "Fasting serum insulin before the challenge meal on the single-dose placebo day. The text prints 'mg/dL' after this value, a misprint. The unit entered is the µU/mL printed for the other side of the same comparison and on the Figure 4 insulin axis.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.01,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 8.68,
+        "high": 13.34,
+        "level": 95,
+        "n": 21
+      },
+      "location": {
+        "where": "3.4. Six Week Intervention with Low Dose Milk Peptides (baseline = single-dose placebo day)",
+        "quote": "11.01 mg/dL (95% CI: 8.68–13.34) vs. 10.67 µU/mL (95% CI: 8.22–13.12) for insulin (p = 0.3352)"
+      }
+    },
+    {
+      "id": "screening_sbp",
+      "description": "Systolic blood pressure at screening",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 134.7,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 127.3,
+        "high": 142.1,
+        "level": 95,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic BP (mmHg)', columns Mean and 95% CI",
+        "quote": "Systolic BP (mmHg) | 134.7 | (127.3–142.1)"
+      }
+    },
+    {
+      "id": "screening_dbp",
+      "description": "Diastolic blood pressure at screening",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 83.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 79.6,
+        "high": 88.2,
+        "level": 95,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic BP (mmHg)', columns Mean and 95% CI",
+        "quote": "Diastolic BP (mmHg) | 83.9 | (79.6–88.2)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Placebo-arm glucose and insulin time courses 0-180 min after the white bread, jam and butter challenge (Figures 3 and 4); the meal's fat and protein grams are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Placebo-arm glucose and insulin iAUC, total AUC, Cmax and delta Cmax after the challenge meal (Table 2, Results 3.2-3.4); same unprinted meal composition",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Glucose and insulin curves, areas and peaks after a single low (1400 mg) or high (2800 mg) dose of the alpha-glucosidase-inhibiting milk protein hydrolysate (Figures 3 and 4, Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "alpha_glucosidase_inhibitor"
+      }
+    },
+    {
+      "what": "Fasting and postprandial glucose and insulin after six weeks of daily hydrolysate (Results 3.4, Figure 6)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_supplementation"
+      }
+    },
+    {
+      "what": "HbA1c at screening, baseline and after six weeks (Table 1, Figure 5b)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "HOMA-IR on each study day and Matsuda index before and after six weeks (Figures 2 and 5a, Results 3.1 and 3.4)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    }
+  ]
+}

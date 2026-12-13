@@ -1,0 +1,61 @@
+{
+  "paper": "duesenberg-2019",
+  "citation": {
+    "authors": "Duesenberg M, Wolf OT, Metz S, et al.",
+    "title": "Psychophysiological stress response and memory in borderline personality disorder",
+    "journal": "European Journal of Psychotraumatology",
+    "year": 2019,
+    "doi": "10.1080/20008198.2019.1568134",
+    "pmid": "30788063",
+    "pmcid": "PMC6374976"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol at -15, 0, +20, +30, +45 and +80 min in the control condition (P-TSST), in healthy women and women with borderline personality disorder, tested between 16:00 and 20:00. The curves are readable, but the error bars are not identified as SD or SEM in the figure, caption or methods.",
+      "location": {
+        "where": "Figure 2(a) caption",
+        "quote": "Salivary cortisol concentration 15 minutes, immediately prior to (0) and 20 minutes, 30 minutes, 45 minutes and 80 minutes after TSST and P-TSST, respectively."
+      }
+    },
+    {
+      "what": "Systolic blood pressure at the same six times in the P-TSST control condition, both groups. Plotted only, with unlabelled error bars.",
+      "location": {
+        "where": "Figure 3(a) caption",
+        "quote": "Systolic blood pressure 15 minutes, immediately prior to (0) and 20 minutes, 30 minutes, 45 minutes and 80 minutes after TSST and P-TSST, respectively."
+      }
+    },
+    {
+      "what": "Diastolic blood pressure at the same six times in the P-TSST control condition, both groups. Plotted only, with unlabelled error bars.",
+      "location": {
+        "where": "Figure 3(b) caption",
+        "quote": "Diastolic blood pressure 15 minutes, immediately prior to (0) and 20 minutes, 30 minutes, 45 minutes and 80 minutes after TSST and P-TSST, respectively."
+      }
+    },
+    {
+      "what": "Salivary cortisol and blood pressure responses to the Trier Social Stress Test (Figures 2(a) and 3). These also need a psychosocial stress input, which the protocol does not have.",
+      "location": {
+        "where": "Results, Physiological data, Cortisol",
+        "quote": "cortisol (BPD and HC) release was higher at +30 min, +45 and +80 minutes after onset of TSST compared to the P-TSST"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase at the same six times under TSST and P-TSST. The model has no series for it, and the error bars are unlabelled.",
+      "location": {
+        "where": "Figure 2(b) caption",
+        "quote": "Salivary α-Amylase concentration 15 minutes, immediately prior to (0) and 20 minutes, 30 minutes, 45 minutes and 80 minutes after TSST and P-TSST, respectively."
+      }
+    },
+    {
+      "what": "Delayed word recall, autobiographical memory and word suppression test scores under TSST and P-TSST (Figures 4 and 5). The model has no memory outcomes.",
+      "location": {
+        "where": "Figure 4(a) caption",
+        "quote": "Percentage of correct remembered words in a 24 hours delayed recall. Displayed for BPD patients and healthy controls (HC). Error bars indicate standard error of the mean (SEM)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "Cortisol and blood pressure, including the control-condition arms, appear only in Figures 2 and 3, whose error bars are not identified as SD or SEM (only the memory figures say SEM), and no table or text prints their values, so no physiological finding can be entered."
+}

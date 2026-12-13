@@ -1,0 +1,461 @@
+{
+  "paper": "wu-2018",
+  "citation": {
+    "authors": "Wu B, Huang J, Fukuo K et al.",
+    "title": "Different Associations of Trunk and Lower-Body Fat Mass Distribution with Cardiometabolic Risk Factors between Healthy Middle-Aged Men and Women",
+    "journal": "International Journal of Endocrinology",
+    "year": 2018,
+    "doi": "10.1155/2018/1289485",
+    "pmid": "29531527",
+    "pmcid": "PMC5817354"
+  },
+  "population": {
+    "n": 207,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 38.0,
+      "max": 64.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "207 healthy middle-aged Japanese (148 women, 59 men) living in Hyogo prefecture. People with diagnosed disease, hormonal contraception, or regular smoking or drinking were excluded, and none had metabolic syndrome. The age limits are the youngest man and the oldest man; women ranged from 39 to 60 years. Age and BMI for each sex are given on the arms.",
+    "traits": [
+      {
+        "name": "ancestry_japanese",
+        "what": "Japanese residing in Hyogo prefecture",
+        "location": {
+          "where": "Methods 2.1, Subjects",
+          "quote": "All participants were Japanese residing in Hyogo prefecture."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "women_fasted",
+      "description": "Women, resting morning measurements and blood sample after a 12-hour overnight fast, before the OGTT",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 49.8,
+          "sd": 3.6,
+          "min": 39.0,
+          "max": 60.0
+        },
+        "bmi": {
+          "mean": 22.0,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "men_fasted",
+      "description": "Men, resting morning measurements and blood sample after a 12-hour overnight fast, before the OGTT",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 51.8,
+          "sd": 4.8,
+          "min": 38.0,
+          "max": 64.0
+        },
+        "bmi": {
+          "mean": 24.1,
+          "sd": 5.3,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "women_fasting_triglycerides",
+      "description": "Fasting serum triglycerides in women",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.92,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 148
+      },
+      "location": {
+        "where": "Table 1, column Women (n = 148)",
+        "quote": "Triglyceride (mmol/L) | 0.92 ± 0.40"
+      }
+    },
+    {
+      "id": "men_fasting_triglycerides",
+      "description": "Fasting serum triglycerides in men",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.65,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.73,
+        "n": 59
+      },
+      "location": {
+        "where": "Table 1, column Men (n = 59)",
+        "quote": "Triglyceride (mmol/L) | 0.92 ± 0.40 | 1.65 ± 1.73"
+      }
+    },
+    {
+      "id": "women_fasting_ffa",
+      "description": "Fasting serum free fatty acids in women",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 600,
+      "unit": "μEq/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 228,
+        "n": 148
+      },
+      "location": {
+        "where": "Table 1, column Women (n = 148)",
+        "quote": "FFA (μEq/L) | 600 ± 228"
+      }
+    },
+    {
+      "id": "men_fasting_ffa",
+      "description": "Fasting serum free fatty acids in men",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 550,
+      "unit": "μEq/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 231,
+        "n": 59
+      },
+      "location": {
+        "where": "Table 1, column Men (n = 59)",
+        "quote": "FFA (μEq/L) | 600 ± 228 | 550 ± 231"
+      }
+    },
+    {
+      "id": "women_fasting_leptin",
+      "description": "Fasting leptin in women (radioimmunoassay)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.6,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.9,
+        "n": 148
+      },
+      "location": {
+        "where": "Table 1, column Women (n = 148)",
+        "quote": "Leptin (ng/mL) | 7.6 ± 4.9"
+      }
+    },
+    {
+      "id": "men_fasting_leptin",
+      "description": "Fasting leptin in men (radioimmunoassay)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 3.6,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.3,
+        "n": 59
+      },
+      "location": {
+        "where": "Table 1, column Men (n = 59)",
+        "quote": "Leptin (ng/mL) | 7.6 ± 4.9 | 3.6 ± 2.3"
+      }
+    },
+    {
+      "id": "women_resting_sbp",
+      "description": "Systolic blood pressure in women, measured by standard methods (time of measurement not stated)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 121,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16,
+        "n": 148
+      },
+      "location": {
+        "where": "Table 1, column Women (n = 148)",
+        "quote": "SBP (mmHg) | 121 ± 16"
+      }
+    },
+    {
+      "id": "men_resting_sbp",
+      "description": "Systolic blood pressure in men, measured by standard methods (time of measurement not stated)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 134,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 20,
+        "n": 59
+      },
+      "location": {
+        "where": "Table 1, column Men (n = 59)",
+        "quote": "SBP (mmHg) | 121 ± 16 | 134 ± 20"
+      }
+    },
+    {
+      "id": "women_resting_dbp",
+      "description": "Diastolic blood pressure in women, measured by standard methods (time of measurement not stated)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 74,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11,
+        "n": 148
+      },
+      "location": {
+        "where": "Table 1, column Women (n = 148)",
+        "quote": "DBP (mmHg) | 74 ± 11"
+      }
+    },
+    {
+      "id": "men_resting_dbp",
+      "description": "Diastolic blood pressure in men, measured by standard methods (time of measurement not stated)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 85,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12,
+        "n": 59
+      },
+      "location": {
+        "where": "Table 1, column Men (n = 59)",
+        "quote": "DBP (mmHg) | 74 ± 11 | 85 ± 12"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose and serum insulin at 0, 30, 60 and 120 min of the 75 g OGTT, by sex (Methods 2.3; no concentrations are reported)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "HOMA-IR by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "Matsuda insulin sensitivity index by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "matsuda_index"
+      }
+    },
+    {
+      "what": "Total body fat as a percentage of body weight, by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percentage"
+      }
+    },
+    {
+      "what": "Trunk, lower-body and arm fat as percentages of total fat mass, by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "regional_fat_distribution"
+      }
+    },
+    {
+      "what": "Waist circumference by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_circumference"
+      }
+    },
+    {
+      "what": "HDL, LDL and small dense LDL cholesterol and remnant-like particle cholesterol, by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Apolipoprotein A-1 and B, by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "apolipoprotein"
+      }
+    },
+    {
+      "what": "Preheparin serum lipoprotein lipase mass, by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "lipoprotein_lipase_mass"
+      }
+    },
+    {
+      "what": "Adiponectin, by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "PAI-1, by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "pai_1"
+      }
+    },
+    {
+      "what": "Log-transformed C-reactive protein, by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "crp"
+      }
+    },
+    {
+      "what": "TNF-alpha, by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "tnf_alpha"
+      }
+    },
+    {
+      "what": "Urinary 8-epi-PGF2alpha per creatinine, by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "urinary_8_epi_pgf2a"
+      }
+    },
+    {
+      "what": "Cardio-ankle vascular index, by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cavi"
+      }
+    },
+    {
+      "what": "Average and maximum carotid intima-media thickness, by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "carotid_intima_media_thickness"
+      }
+    },
+    {
+      "what": "Correlations of trunk and lower-body fat percentage with Matsuda index, triglycerides and adiponectin, by sex (Table 3, Figures 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "regional_fat_distribution"
+      }
+    },
+    {
+      "what": "Standardized regression coefficients of cardiometabolic factors on trunk and lower-body fat percentage (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    }
+  ]
+}

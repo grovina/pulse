@@ -1,0 +1,481 @@
+{
+  "paper": "althani-2019",
+  "citation": {
+    "authors": "Al Thani M, Sadoun E, Sofroniou A, et al.",
+    "title": "The effect of vitamin D supplementation on the glycemic control of pre-diabetic Qatari patients in a randomized control trial",
+    "journal": "BMC Nutrition",
+    "year": 2019,
+    "doi": "10.1186/s40795-019-0311-x",
+    "pmid": "32153959",
+    "pmcid": "PMC7050821"
+  },
+  "population": {
+    "n": 132,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 44.89,
+      "sd": 8.88,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 32.0,
+      "sd": 5.9,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "132 completers in Qatar with pre-diabetes (screening HbA1c 5.6-6.4%, fasting glucose below 7.0 mmol/L) and 25(OH)D below 30 ng/ml: 75 placebo and 57 vitamin D, mostly men, of Arab or Asian ethnicity. No pooled age or BMI is printed, so the top level carries the placebo group's values and each arm gives its own. Only pre-randomisation baseline values are entered.",
+    "traits": [
+      {
+        "name": "prediabetes",
+        "what": "HbA1c 5.6-6.4% indicating pre-diabetes",
+        "location": {
+          "where": "Methods, Participants and study design",
+          "quote": "eligibility was based on a finger prick HbA1c result (5.6-6.4%) indicating pre-diabetes"
+        }
+      },
+      {
+        "name": "vitamin_d_deficiency",
+        "what": "All participants vitamin D deficient (25(OH)D < 30 ng/ml)",
+        "location": {
+          "where": "Results, paragraph 2",
+          "quote": "All participants were vitamin D deficient (< 30 ng/ml)"
+        }
+      },
+      {
+        "name": "ancestry_arab_and_asian",
+        "what": "participants of Arab or Asian ethnicity",
+        "location": {
+          "where": "Discussion, strengths and limitations",
+          "quote": "The study population included participants of Arab or Asian ethnicity"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_placebo_baseline",
+      "description": "Placebo group at baseline, before supplements: 30 min fasted run-in, then 75 g oral glucose after an overnight fast, observed for 120 min",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "population": {
+        "age_years": {
+          "mean": 44.89,
+          "sd": 8.88,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.0,
+          "sd": 5.9,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ogtt_vitd_baseline",
+      "description": "Vitamin D group at baseline, before supplements: 30 min fasted run-in, then 75 g oral glucose after an overnight fast, observed for 120 min",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "population": {
+        "age_years": {
+          "mean": 45.51,
+          "sd": 8.96,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.0,
+          "sd": 6.2,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_fasting_glucose",
+      "description": "Baseline fasting plasma glucose, placebo group (n is the group's initial size; the paper notes some variables have missing values)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_placebo_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.73,
+        "n": 75
+      },
+      "location": {
+        "where": "Table 2, row 'Mean FPG', Placebo baseline",
+        "quote": "Mean FPG (mmol/L) | 6.3 ± 0.73"
+      }
+    },
+    {
+      "id": "placebo_2h_glucose",
+      "description": "Baseline plasma glucose 120 min after 75 g oral glucose, placebo group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_placebo_baseline"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 9.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.9,
+        "n": 75
+      },
+      "location": {
+        "where": "Table 2, row '2 h PCG', Placebo baseline",
+        "quote": "2 h PCG (mmol/L) | 9.3 ± 2.9"
+      }
+    },
+    {
+      "id": "placebo_fasting_insulin",
+      "description": "Baseline fasting plasma insulin, placebo group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_placebo_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.8,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.1,
+        "n": 75
+      },
+      "location": {
+        "where": "Table 2, row 'Mean FPI', Placebo baseline",
+        "quote": "Mean FPI (μU/ml) | 9.8 ± 6.1"
+      }
+    },
+    {
+      "id": "placebo_sbp",
+      "description": "Baseline systolic blood pressure, placebo group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_placebo_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 129.3,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.5,
+        "n": 75
+      },
+      "location": {
+        "where": "Table 2, row 'SBP', Placebo baseline",
+        "quote": "SBP (mmHg) | 129.3 ± 15.5"
+      }
+    },
+    {
+      "id": "placebo_dbp",
+      "description": "Baseline diastolic blood pressure, placebo group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_placebo_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 76.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.0,
+        "n": 75
+      },
+      "location": {
+        "where": "Table 2, row 'DBP', Placebo baseline",
+        "quote": "DBP (mmHg) | 76.6 ± 12.0"
+      }
+    },
+    {
+      "id": "placebo_triglycerides",
+      "description": "Baseline triglycerides, placebo group, taken as fasting",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_placebo_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.74,
+        "n": 75
+      },
+      "location": {
+        "where": "Table 2, row 'Triglyceride', Placebo baseline",
+        "quote": "Triglyceride (mmol/L) | 1.5 ± 0.74"
+      }
+    },
+    {
+      "id": "vitd_fasting_glucose",
+      "description": "Baseline fasting plasma glucose, vitamin D group before supplementation",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_vitd_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.63,
+        "n": 57
+      },
+      "location": {
+        "where": "Table 2, row 'Mean FPG', Vitamin D baseline",
+        "quote": "Mean FPG (mmol/L) | 6.3 ± 0.73 | 0.13 (−0.08, 0.35) | 0.22 | 6.1 ± 0.63"
+      }
+    },
+    {
+      "id": "vitd_2h_glucose",
+      "description": "Baseline plasma glucose 120 min after 75 g oral glucose, vitamin D group before supplementation",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_vitd_baseline"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 9.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.4,
+        "n": 57
+      },
+      "location": {
+        "where": "Table 2, row '2 h PCG', Vitamin D baseline",
+        "quote": "2 h PCG (mmol/L) | 9.3 ± 2.9 | 1.09 (0.44, 1.7) | 0.001 | 9.2 ± 2.4"
+      }
+    },
+    {
+      "id": "vitd_fasting_insulin",
+      "description": "Baseline fasting plasma insulin, vitamin D group before supplementation",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_vitd_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.8,
+      "unit": "μU/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.0,
+        "n": 57
+      },
+      "location": {
+        "where": "Table 2, row 'Mean FPI', Vitamin D baseline",
+        "quote": "Mean FPI (μU/ml) | 9.8 ± 6.1 | 0.64 (−1.4, 2.7) | 0.54 | 9.8 ± 5.0"
+      }
+    },
+    {
+      "id": "vitd_sbp",
+      "description": "Baseline systolic blood pressure, vitamin D group before supplementation",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_vitd_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 127.4,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.8,
+        "n": 57
+      },
+      "location": {
+        "where": "Table 2, row 'SBP', Vitamin D baseline",
+        "quote": "SBP (mmHg) | 129.3 ± 15.5 | − 5.04 (− 8.27, − 1.81) | 0.003 | 127.4 ± 12.8"
+      }
+    },
+    {
+      "id": "vitd_dbp",
+      "description": "Baseline diastolic blood pressure, vitamin D group before supplementation",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_vitd_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.9,
+        "n": 57
+      },
+      "location": {
+        "where": "Table 2, row 'DBP', Vitamin D baseline",
+        "quote": "DBP (mmHg) | 76.6 ± 12.0 | − 0.84 (− 3.08, 1.40) | 0.46 | 75.9 ± 9.9"
+      }
+    },
+    {
+      "id": "vitd_triglycerides",
+      "description": "Baseline triglycerides, vitamin D group before supplementation, taken as fasting",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_vitd_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.84,
+        "n": 57
+      },
+      "location": {
+        "where": "Table 2, row 'Triglyceride', Vitamin D baseline",
+        "quote": "Triglyceride (mmol/L) | 1.5 ± 0.74 | 0.16 (− 0.10, 0.43) | 0.23 | 1.6 ± 0.84"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "6-month changes in the vitamin D group (glucose, insulin, blood pressure, triglycerides and others, Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "vitamin_d_supplementation"
+      }
+    },
+    {
+      "what": "6-month changes in the placebo group (2 h glucose, fasting glucose and insulin, blood pressure and others, Table 2)",
+      "missing": {
+        "kind": "timescale",
+        "name": "months_of_follow_up"
+      }
+    },
+    {
+      "what": "glucose and insulin AUC 0-120 min by group at baseline, 3 and 6 months (Figure 2): error bars are not labelled, and the printed axis units give no time unit",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "plasma glucose at 30, 60 and 90 min of the OGTT and the other OGTT measures over time (Additional file 1: Table S1, not in the text)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "2 h post-challenge insulin and C-peptide, median and interquartile range (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "HOMA-IR, HOMA-beta, Matsuda, disposition and insulinogenic indices (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_indices"
+      }
+    },
+    {
+      "what": "HbA1c (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "total, HDL and LDL cholesterol (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "serum 25(OH)D and parathyroid hormone (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "vitamin_d"
+      }
+    }
+  ]
+}

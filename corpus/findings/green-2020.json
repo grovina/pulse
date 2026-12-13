@@ -1,0 +1,475 @@
+{
+  "paper": "green-2020",
+  "citation": {
+    "authors": "Green CJ, Pramfalk C, Charlton CA, et al.",
+    "title": "Hepatic de novo lipogenesis is suppressed and fat oxidation is increased by omega-3 fatty acids at the expense of glucose metabolism",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2020,
+    "doi": "10.1136/bmjdrc-2019-000871",
+    "pmid": "32188593",
+    "pmcid": "PMC7078804"
+  },
+  "population": {
+    "n": 38,
+    "sex": "male",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 27.0,
+      "max": 52.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 22.0,
+      "max": 35.1
+    },
+    "status": "unselected",
+    "description": "38 non-diabetic men from the Oxford BioBank who completed the study (19 placebo, 19 omega-3), recruited with fasting plasma TAG of 1.5 mmol/L or greater, BMI below 35 (enrolment criterion), non-smokers, on no medication affecting lipid or glucose metabolism. Table 1 prints median (min-max) age and BMI, so only the observed min and max are entered; the pooled limits span both groups.",
+    "traits": [
+      {
+        "name": "hypertriglyceridemia",
+        "what": "fasting plasma TAG concentrations 1.5 mmol/L or greater",
+        "location": {
+          "where": "Research design and methods, In vivo human studies",
+          "quote": "Healthy male participants, with fasting plasma TAG concentrations 1.5 mmol/L or greater were recruited from the Oxford BioBank (OBB)."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "placebo_group_baseline",
+      "description": "Placebo group at the baseline visit, before any supplement: fasting state after an overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": null,
+          "sd": null,
+          "min": 33.0,
+          "max": 52.0
+        },
+        "bmi": {
+          "mean": null,
+          "sd": null,
+          "min": 22.0,
+          "max": 35.1
+        }
+      }
+    },
+    {
+      "name": "omega3_group_baseline",
+      "description": "Omega-3 group at baseline, before any supplement: fasting state after an overnight fast, before the test meal",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": null,
+          "sd": null,
+          "min": 27.0,
+          "max": 52.0
+        },
+        "bmi": {
+          "mean": null,
+          "sd": null,
+          "min": 24.6,
+          "max": 34.6
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_fasting_glucose",
+      "description": "Fasting plasma glucose, placebo group at baseline",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_group_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Placebo Baseline column",
+        "quote": "Glucose (mmol/L) | 5.4±0.1"
+      }
+    },
+    {
+      "id": "placebo_fasting_insulin",
+      "description": "Fasting plasma insulin, placebo group at baseline",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_group_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13.4,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Placebo Baseline column",
+        "quote": "Insulin (mU/L) | 13.4±1.0"
+      }
+    },
+    {
+      "id": "placebo_fasting_nefa",
+      "description": "Fasting plasma NEFA, placebo group at baseline",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_group_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 388,
+      "unit": "µmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 30,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Placebo Baseline column",
+        "quote": "NEFA (µmol/L) | 388±30"
+      }
+    },
+    {
+      "id": "placebo_fasting_bhb",
+      "description": "Fasting plasma 3-hydroxybutyrate, placebo group at baseline",
+      "marker": "bhb",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_group_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 51,
+      "unit": "µmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 9,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Placebo Baseline column",
+        "quote": "3OHB (µmol/L) | 51±9"
+      }
+    },
+    {
+      "id": "placebo_fat_mass",
+      "description": "Total fat mass by DXA at the baseline visit, placebo group",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_group_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 26.3,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.5,
+        "n": 19
+      },
+      "location": {
+        "where": "Results, Participant characteristics (first value of each pair is placebo)",
+        "quote": "total fat, lean and visceral fat masses being 26.3±1.5 kg vs 27.6±1.9 kg"
+      }
+    },
+    {
+      "id": "omega3_baseline_fasting_glucose",
+      "description": "Fasting plasma glucose, omega-3 group before supplementation",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "omega3_group_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Omega-3 Baseline column",
+        "quote": "Glucose (mmol/L) | 5.5±0.1"
+      }
+    },
+    {
+      "id": "omega3_baseline_fasting_insulin",
+      "description": "Fasting plasma insulin, omega-3 group before supplementation",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "omega3_group_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 14.1,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Omega-3 Baseline column",
+        "quote": "Insulin (mU/L) | 14.1±1.1"
+      }
+    },
+    {
+      "id": "omega3_baseline_fasting_nefa",
+      "description": "Fasting plasma NEFA, omega-3 group before supplementation",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "omega3_group_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 371,
+      "unit": "µmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 30,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Omega-3 Baseline column",
+        "quote": "NEFA (µmol/L) | 371±30"
+      }
+    },
+    {
+      "id": "omega3_baseline_fasting_bhb",
+      "description": "Fasting plasma 3-hydroxybutyrate, omega-3 group before supplementation",
+      "marker": "bhb",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "omega3_group_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 54,
+      "unit": "µmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 9,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Omega-3 Baseline column",
+        "quote": "3OHB (µmol/L) | 54±9"
+      }
+    },
+    {
+      "id": "omega3_fat_mass",
+      "description": "Total fat mass by DXA at the baseline visit, omega-3 group",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "omega3_group_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 27.6,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.9,
+        "n": 19
+      },
+      "location": {
+        "where": "Results, Participant characteristics (second value of each pair is omega-3)",
+        "quote": "total fat, lean and visceral fat masses being 26.3±1.5 kg vs 27.6±1.9 kg"
+      }
+    },
+    {
+      "id": "omega3_baseline_fasting_rer",
+      "description": "Fasting respiratory exchange ratio by indirect calorimetry, omega-3 group before supplementation",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "omega3_group_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.89,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 19
+      },
+      "location": {
+        "where": "Results, effects of omega-3 supplementation on 13C dietary FA metabolism",
+        "quote": "There was a significant increase in the respiratory exchange ratio (RER) between the fasting and postprandial measurement at baseline (going from 0.89±0.02 to 0.96±0.02, p<0.01)"
+      }
+    },
+    {
+      "id": "omega3_baseline_fasting_fat_oxidation",
+      "description": "Fasting net fat oxidation rate, omega-3 group before supplementation; value and SEM read from the plot",
+      "marker": "fat_oxidation_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "omega3_group_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.049,
+      "unit": "g/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.009,
+        "n": 19
+      },
+      "location": {
+        "where": "Figure 1E, Baseline 0 min bar (read from the plot)",
+        "quote": "(E) net fat oxidation (baseline and 120 min postprandial)"
+      }
+    },
+    {
+      "id": "omega3_baseline_fasting_carbohydrate_oxidation",
+      "description": "Fasting net carbohydrate oxidation rate, omega-3 group before supplementation; value and SEM read from the plot",
+      "marker": "carbohydrate_oxidation_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "omega3_group_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.23,
+      "unit": "g/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 19
+      },
+      "location": {
+        "where": "Figure 1F, Baseline 0 min bar (read from the plot)",
+        "quote": "(F) net carbohydrate oxidation (baseline and 120 min postprandial)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Baseline mixed test meal responses of the omega-3 group: glucose and insulin curves (Figure 1A, 1B), glucose time-averaged AUC, 120 min RER and net fat and carbohydrate oxidation (Figure 1E, 1F), postprandial NEFA and 3OHB (Table 2). The paper prints the meal's fat and carbohydrate grams but no protein grams, although it includes skimmed milk and cereal.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "All 8-week omega-3 group values: fasting biochemistry (Table 1), postprandial glucose, insulin, TAG and substrate oxidation (Figure 1, Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "omega3_supplementation"
+      }
+    },
+    {
+      "what": "8-week placebo group (olive oil capsules) fasting values (Table 1); same people as the placebo baseline and on a supplement the protocol cannot express",
+      "missing": {
+        "kind": "input",
+        "name": "olive_oil_capsule_supplementation"
+      }
+    },
+    {
+      "what": "Fasting and postprandial plasma TAG (Table 1, Figure 1C); the group was recruited for fasting TAG of 1.5 mmol/L or greater",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Hepatic de novo lipogenesis percentage in VLDL-TAG, fasting and postprandial (Figure 1D)",
+      "missing": {
+        "kind": "marker",
+        "name": "de_novo_lipogenesis"
+      }
+    },
+    {
+      "what": "Intrahepatocellular triacylglycerol content (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "liver_fat"
+      }
+    },
+    {
+      "what": "VLDL-TAG, VLDL-ApoB, their ratio and chylomicron-TAG (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "vldl_triglycerides"
+      }
+    },
+    {
+      "what": "Total, HDL and non-HDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "13C-labelled palmitate in plasma lipid fractions and whole-body and hepatic 13CO2 production (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "dietary_fat_tracer"
+      }
+    }
+  ]
+}

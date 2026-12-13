@@ -1,0 +1,341 @@
+{
+  "paper": "morettini-2020",
+  "citation": {
+    "authors": "Morettini M, Castriota C, Göbl C, et al.",
+    "title": "Glucose Effectiveness from Short Insulin-Modified IVGTT and Its Application to the Study of Women with Previous Gestational Diabetes Mellitus",
+    "journal": "Diabetes & Metabolism Journal",
+    "year": 2020,
+    "doi": "10.4093/dmj.2019.0016",
+    "pmid": "31950770",
+    "pmcid": "PMC7188979"
+  },
+  "population": {
+    "n": 238,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Retrospective pooling of earlier datasets: nondiabetic subjects (ND, n=108, including people with conditions such as obesity), subjects with type 2 diabetes (n=73) and women with previous gestational diabetes (n=57: 43 non-progressors, 14 progressors). Each arm's age and BMI come from Table 1, which prints mean and SEM; each SD here was computed as SEM x sqrt(n).",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "white Caucasians",
+        "location": {
+          "where": "Discussion",
+          "quote": "all the subjects included in this study were white Caucasians"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "basal_nd",
+      "description": "Basal sample before the IM-IVGTT, nondiabetic subjects (the glucose and insulin injections are not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 33.1,
+          "sd": 10.39,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.2,
+          "sd": 7.27,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "white Caucasians",
+            "location": {
+              "where": "Discussion",
+              "quote": "all the subjects included in this study were white Caucasians"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "basal_t2dm",
+      "description": "Basal sample before the IM-IVGTT, subjects with type 2 diabetes (the glucose and insulin injections are not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 48.8,
+          "sd": 16.23,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.0,
+          "sd": 5.13,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "subjects with T2DM",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "subjects with T2DM (n=73)"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "white Caucasians",
+            "location": {
+              "where": "Discussion",
+              "quote": "all the subjects included in this study were white Caucasians"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "basal_pgdm_nonprog",
+      "description": "Basal sample before the early postpartum IM-IVGTT (4 to 6 months after delivery), women with previous gestational diabetes who did not progress to type 2 diabetes",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 33.9,
+          "sd": 3.93,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.3,
+          "sd": 3.93,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "previous_gestational_diabetes",
+            "what": "women with previous gestational diabetes mellitus, early postpartum",
+            "location": {
+              "where": "Abstract",
+              "quote": "CSG was then tested on a population of women with pGDM (n=57)."
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "white Caucasians",
+            "location": {
+              "where": "Discussion",
+              "quote": "all the subjects included in this study were white Caucasians"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "basal_glucose_nd",
+      "description": "Basal plasma glucose before the IM-IVGTT, nondiabetic subjects",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_nd"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 108
+      },
+      "location": {
+        "where": "Table 1, row ND, column Basal glucose, mmol/L",
+        "quote": "ND | 18/90 | 33.1±1.0 | 28.2±0.7 | 5.0±0.1 | 67.5±4.5"
+      }
+    },
+    {
+      "id": "basal_insulin_nd",
+      "description": "Basal plasma insulin before the IM-IVGTT, nondiabetic subjects",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_nd"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 67.5,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.5,
+        "n": 108
+      },
+      "location": {
+        "where": "Table 1, row ND, column Basal insulin, pmol/L",
+        "quote": "ND | 18/90 | 33.1±1.0 | 28.2±0.7 | 5.0±0.1 | 67.5±4.5"
+      }
+    },
+    {
+      "id": "basal_glucose_t2dm",
+      "description": "Basal plasma glucose before the IM-IVGTT, subjects with type 2 diabetes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_t2dm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 73
+      },
+      "location": {
+        "where": "Table 1, row T2DM, column Basal glucose, mmol/L",
+        "quote": "T2DM | 49/24 | 48.8±1.9 | 30.0±0.6 | 9.1±0.3 | 86.4±7.3"
+      }
+    },
+    {
+      "id": "basal_insulin_t2dm",
+      "description": "Basal plasma insulin before the IM-IVGTT, subjects with type 2 diabetes",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_t2dm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 86.4,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.3,
+        "n": 73
+      },
+      "location": {
+        "where": "Table 1, row T2DM, column Basal insulin, pmol/L",
+        "quote": "T2DM | 49/24 | 48.8±1.9 | 30.0±0.6 | 9.1±0.3 | 86.4±7.3"
+      }
+    },
+    {
+      "id": "basal_glucose_pgdm_nonprog",
+      "description": "Basal plasma glucose early postpartum, women with previous gestational diabetes who did not progress to type 2 diabetes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_pgdm_nonprog"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 1, pGDM NONPROG, row Baseline, column Basal glucose, mmol/L",
+        "quote": "Baseline | 0/43 | 33.9±0.6 | 25.3±0.6 | 4.7±0.1 | 50.5±5.0"
+      }
+    },
+    {
+      "id": "basal_insulin_pgdm_nonprog",
+      "description": "Basal plasma insulin early postpartum, women with previous gestational diabetes who did not progress to type 2 diabetes",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_pgdm_nonprog"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 50.5,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 1, pGDM NONPROG, row Baseline, column Basal insulin, pmol/L",
+        "quote": "Baseline | 0/43 | 33.9±0.6 | 25.3±0.6 | 4.7±0.1 | 50.5±5.0"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "basal glucose and insulin of the progressor (PROG) subgroup of women with previous gestational diabetes, at baseline and follow-up (Table 1); the group is defined by later progression to diabetes",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "follow-up basal glucose and insulin of the non-progressor subgroup (Table 1): a second visit of the women already entered at baseline, selected by their glucose status at follow-up",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_repeated_visit"
+      }
+    },
+    {
+      "what": "minimal model glucose effectiveness (SG) and calculated SG (CSG) by subgroup at baseline and follow-up (Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_effectiveness"
+      }
+    },
+    {
+      "what": "glucose and insulin time courses of the 3-hour insulin-modified IVGTT, described in Methods but not reported in any table or figure",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "paper": "glassman-2018",
+  "citation": {
+    "authors": "Glassman M, Wehring HJ, Pocivavsek A, et al.",
+    "title": "Peripheral Cortisol and Inflammatory Response to a Psychosocial Stressor in People with Schizophrenia",
+    "journal": "Journal of neuropsychiatry (Foster City, Calif.)",
+    "year": 2018,
+    "doi": "10.21767/2471-8548.10008",
+    "pmid": "30801048",
+    "pmcid": "PMC6384221"
+  },
+  "reported": [
+    {
+      "what": "Serum cortisol at baseline and 15, 30, 60 and 90 min after the Trier Social Stress Test, healthy controls and schizophrenia (N=8 each), plotted with error bars that no caption, axis, legend or methods text identifies as SD, SEM or CI (Figure 1). The post-stressor points would also need a psychosocial stress input.",
+      "location": {
+        "where": "Figure 1 caption (curve and error bars read from the plot image)",
+        "quote": "Changes in Cortisol. Group: F=0.39, df=1, 11.7, p=0.54; Time: F=0.67, df=3, 38.2, p=0.57; Group*Time: F=4.34, df=3, 38.2, p=0.01."
+      }
+    },
+    {
+      "what": "Change in mean cortisol from baseline to 30 min after the stressor in each group, printed with no uncertainty",
+      "location": {
+        "where": "Abstract",
+        "quote": "Compared to baseline, at 30 minutes post TSST, mean cortisol levels had increased by 7.6 ng/ml (11%) in healthy controls but decreased by 16.3 ng/ml (25%) in schizophrenia"
+      }
+    },
+    {
+      "what": "Baseline pulse, healthy controls and schizophrenia (N=10 each), given as a value ± an unlabelled spread",
+      "location": {
+        "where": "Table 1, row 'Pulse (bpm)', columns Healthy Controls and Schizophrenia",
+        "quote": "Pulse (bpm) | 73 ± 14.4 | 83.9 ± 12.9"
+      }
+    },
+    {
+      "what": "Baseline systolic blood pressure, both groups, given as a value ± an unlabelled spread",
+      "location": {
+        "where": "Table 1, row 'Systolic Blood Pressure (mmHg)', columns Healthy Controls and Schizophrenia",
+        "quote": "Systolic Blood Pressure (mmHg) | 122.7 ± 21.7 | 117.7 ± 13.1"
+      }
+    },
+    {
+      "what": "Baseline diastolic blood pressure, both groups, given as a value ± an unlabelled spread",
+      "location": {
+        "where": "Table 1, row 'Diastolic Blood Pressure (mmHg)', columns Healthy Controls and Schizophrenia",
+        "quote": "Diastolic Blood Pressure (mmHg)* | 67.2 ± 10.8 | 74.9 ± 5.2"
+      }
+    },
+    {
+      "what": "Plasma or serum IL-6, TNF-α, kynurenine and kynurenic acid at baseline and after the stressor (Figures 2-5). The model has no series for these, and they follow a stressor it cannot be given.",
+      "location": {
+        "where": "Materials and Methods, Stress paradigm visit",
+        "quote": "Blood was drawn at baseline prior to the TSST, and 15, 30, 60 and 90 minutes post stressor."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "Neither the Figure 1 error bars nor the ± values in Table 1 are identified as SD, SEM or CI, so no cortisol, pulse or blood pressure value, including the pre-stressor baselines, can be entered without guessing; the stress response itself would also need a psychosocial stress input."
+}

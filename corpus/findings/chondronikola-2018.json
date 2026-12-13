@@ -1,0 +1,122 @@
+{
+  "paper": "chondronikola-2018",
+  "citation": {
+    "authors": "Chondronikola M, Magkos F, Yoshino J, et al.",
+    "title": "Effect of Progressive Weight Loss on Lactate Metabolism: a Randomized Controlled Trial",
+    "journal": "Obesity (Silver Spring, Md.)",
+    "year": 2018,
+    "doi": "10.1002/oby.22129",
+    "pmid": "29476613",
+    "pmcid": "PMC5866193"
+  },
+  "population": {
+    "n": 33,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 44.0,
+      "sd": 12.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 37.9,
+      "sd": 4.3,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "People with obesity, without diabetes or other serious illness and on no medication known to affect insulin action or lactate metabolism. Age and BMI are mean ± SD of the 40 enrolled. n=33 is the 14 weight-maintenance plus 19 weight-loss subjects. The entered finding is the weight-loss group before intervention (n=19, 16 women and 3 men)."
+  },
+  "protocols": [
+    {
+      "name": "basal_fasting",
+      "description": "Fasting basal state before any weight loss; the glucose tracer is not an input and the later clamp is not entered",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_lactate_obesity_baseline",
+      "description": "Fasting plasma lactate before intervention in the weight-loss group (n=19). Mean and error bar read from Figure 3A, with a reading error of about 0.02 mmol/L on each. The bar is entered as SEM although Methods say 'means ± SD': a between-person SD of 0.09 is not compatible with the individual baseline values of 0.6 to 1.9 mmol/L in Figure 2 and the text.",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.08,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.09,
+        "n": 19
+      },
+      "location": {
+        "where": "Figure 3A, Weight Loss, Pre bar (mean and error bar read from the plot)",
+        "quote": "(A) Fasting [LAC] before and after weight maintenance and 5% weight loss."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting lactate before intervention in the weight-maintenance group (Figure 3A): a second randomised group with identical model inputs and no pooled value printed",
+      "missing": {
+        "kind": "population",
+        "name": "randomised_groups_same_inputs"
+      }
+    },
+    {
+      "what": "Fasting lactate before weight loss in the 9-subject progressive weight-loss subset (Figure 4A): part of the group already entered",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_arm"
+      }
+    },
+    {
+      "what": "Fasting lactate after 5%, 11% and 16% weight loss and after 6 months of weight maintenance (Figures 3A and 4A); BMI at these visits is not printed",
+      "missing": {
+        "kind": "timescale",
+        "name": "weight_loss_over_months"
+      }
+    },
+    {
+      "what": "Percent change in lactate during the hyperinsulinaemic-euglycaemic clamp, before and after intervention (Figures 3B and 4B); only the insulin infusion rate is given, not the plasma insulin and glucose held",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Correlation of baseline fasting lactate with basal glucose Ra per kg fat-free mass (Figure 2A)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Correlations of fasting lactate, and of its change during the clamp, with the percent increase in glucose Rd during the clamp (Figure 2B and 2C)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_with_clamp_response"
+      }
+    },
+    {
+      "what": "Correlations of the 5% weight-loss change in fasting lactate with the changes in glucose Ra and insulin sensitivity (Figure 3C and 3D)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_of_changes"
+      }
+    }
+  ]
+}

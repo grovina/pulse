@@ -1,0 +1,356 @@
+{
+  "paper": "ribelmadsen-2018",
+  "citation": {
+    "authors": "Ribel-Madsen A, Ribel-Madsen R, Nielsen KF et al.",
+    "title": "Plasma ceramide levels are altered in low and normal birth weight men in response to short-term high-fat overfeeding",
+    "journal": "Scientific Reports",
+    "year": 2018,
+    "doi": "10.1038/s41598-018-21419-5",
+    "pmid": "29472552",
+    "pmcid": "PMC5823847"
+  },
+  "population": {
+    "n": 43,
+    "sex": "male",
+    "age_years": {
+      "mean": 24.0,
+      "sd": null,
+      "min": 23.0,
+      "max": 27.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Young, healthy, non-obese Danish men born at term, recruited by birth weight: 25 normal birth weight (NBW) and 18 low birth weight (LBW) analysed. Age range 23 to 27 years, with a mean of 24 from the Discussion ('24 ± 1 years of age', spread type not labelled, so no SD is entered). BMI is given per arm from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "control_diet_fasted_nbw",
+      "description": "NBW men, fasting state before the clamp on the weight-maintaining control diet, after an overnight fast from 22:00 to 07:00",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 9,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 23.3,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_danish",
+            "what": "men recruited from the Danish National Birth Registry, born in Copenhagen",
+            "location": {
+              "where": "Methods, Study population",
+              "quote": "healthy men were recruited from the Danish National Birth Registry according to birth weight"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "control_diet_fasted_lbw",
+      "description": "LBW men, fasting state before the clamp on the weight-maintaining control diet, after an overnight fast from 22:00 to 07:00",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 9,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 24.6,
+          "sd": 3.8,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_danish",
+            "what": "men recruited from the Danish National Birth Registry, born in Copenhagen",
+            "location": {
+              "where": "Methods, Study population",
+              "quote": "healthy men were recruited from the Danish National Birth Registry according to birth weight"
+            }
+          },
+          {
+            "name": "birth_weight_class",
+            "what": "low birth weight, 2717 ± 268 g (≤10th percentile), born at term",
+            "location": {
+              "where": "Methods, Study population",
+              "quote": "20 men had a LBW (2717 ± 268 g) (≤10th percentile)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "nbw_fasting_glucose_control",
+      "description": "Fasting blood glucose of NBW men before the clamp, control diet",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_diet_fasted_nbw"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.59,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.47,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, Clamp Basal, column NBW C",
+        "quote": "B-Glucose (mM) | 4.59 ± 0.47"
+      }
+    },
+    {
+      "id": "lbw_fasting_glucose_control",
+      "description": "Fasting blood glucose of LBW men before the clamp, control diet",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_diet_fasted_lbw"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.97,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.48,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Clamp Basal, column LBW C",
+        "quote": "B-Glucose (mM) | 4.97 ± 0.48"
+      }
+    },
+    {
+      "id": "nbw_fasting_insulin_control",
+      "description": "Fasting serum insulin of NBW men before the clamp, control diet",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_diet_fasted_nbw"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 30.2,
+      "unit": "pM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.7,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, Clamp Basal, column NBW C",
+        "quote": "S-Insulin (pM) | 30.2 ± 14.7"
+      }
+    },
+    {
+      "id": "lbw_fasting_insulin_control",
+      "description": "Fasting serum insulin of LBW men before the clamp, control diet",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_diet_fasted_lbw"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 41.7,
+      "unit": "pM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.6,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Clamp Basal, column LBW C",
+        "quote": "S-Insulin (pM) | 41.7 ± 14.6"
+      }
+    },
+    {
+      "id": "nbw_fasting_nefa_control",
+      "description": "Fasting plasma NEFA of NBW men before the clamp, control diet",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_diet_fasted_nbw"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 334,
+      "unit": "µM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 136,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, Clamp Basal, column NBW C",
+        "quote": "P-NEFA (µM) | 334 ± 136"
+      }
+    },
+    {
+      "id": "lbw_fasting_nefa_control",
+      "description": "Fasting plasma NEFA of LBW men before the clamp, control diet",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_diet_fasted_lbw"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 406,
+      "unit": "µM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 200,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Clamp Basal, column LBW C",
+        "quote": "P-NEFA (µM) | 406 ± 200"
+      }
+    },
+    {
+      "id": "nbw_fasting_tg_control",
+      "description": "Fasting plasma triacylglycerol of NBW men, control diet",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_diet_fasted_nbw"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.92,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.35,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, Lipid profiling, column NBW C",
+        "quote": "P-TG (mM) | 0.92 ± 0.35"
+      }
+    },
+    {
+      "id": "lbw_fasting_tg_control",
+      "description": "Fasting plasma triacylglycerol of LBW men, control diet",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_diet_fasted_lbw"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.07,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.37,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Lipid profiling, column LBW C",
+        "quote": "P-TG (mM) | 1.07 ± 0.37"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucose, insulin, NEFA and triacylglycerol after the 5-day high-fat, high-calorie diet in both groups (Table 1, O columns): the times of the five daily servings are not printed, so the preceding diet days cannot be written",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Basal hepatic glucose production, glucose oxidation and fat oxidation per kg fat-free mass, both groups and diets (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Hepatic insulin resistance index, both groups and diets (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hepatic_insulin_resistance_index"
+      }
+    },
+    {
+      "what": "Insulin-stimulated NEFA, M-value, glucose oxidation and fat oxidation during the clamp (Table 1): no insulin infusion rate or clamp plasma insulin is printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "IVGTT first-phase insulin response and hepatic and peripheral disposition indices (Table 1): the glucose dose and sampling are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "VLDL, LDL, HDL and total cholesterol, both groups and diets (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Plasma levels of individual and total ceramides and dihydroceramides, both groups and diets (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "ceramides"
+      }
+    },
+    {
+      "what": "Associations of ceramides with lipids and physiological measures (Results, Figure 1, Supplementary Table S4)",
+      "missing": {
+        "kind": "marker",
+        "name": "ceramides"
+      }
+    },
+    {
+      "what": "24-hour indirect calorimetry substrate oxidation and energy expenditure (Supplementary Table S3, not in the paper text)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

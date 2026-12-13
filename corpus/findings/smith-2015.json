@@ -1,0 +1,177 @@
+{
+  "paper": "smith-2015",
+  "citation": {
+    "authors": "Smith GI, Yoshino J, Stromsdorfer KL et al.",
+    "title": "Protein Ingestion Induces Muscle Insulin Resistance Independent of Leucine-Mediated mTOR Activation",
+    "journal": "Diabetes",
+    "year": 2015,
+    "doi": "10.2337/db14-1279",
+    "pmid": "25475435",
+    "pmcid": "PMC4407849"
+  },
+  "population": {
+    "n": 22,
+    "sex": "female",
+    "age_years": {
+      "mean": 57.8,
+      "sd": 4.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Twenty-two sedentary, weight-stable postmenopausal women aged 50-65 y (mean ± SD 57.8 ± 4.2), obese, with no diabetes on history and an OGTT. Randomised to a whey protein group (n=11) or a leucine group (n=11). BMI differs by group (Table 1, mean ± SEM); SD is SEM x sqrt(11), computed by me, and given in each arm's override."
+  },
+  "protocols": [
+    {
+      "name": "fasted_whey_group",
+      "description": "Overnight-fasted morning fasting blood sample in the whey protein group (Table 1 footnote: values obtained after an overnight fast). Subjects ate dinner 18-19 h and fasted until morning.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 33.6,
+          "sd": 2.65,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_leucine_group",
+      "description": "Overnight-fasted morning fasting blood sample in the leucine group (Table 1 footnote: values obtained after an overnight fast). Subjects ate dinner 18-19 h and fasted until morning.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 36.0,
+          "sd": 4.97,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_whey_group",
+      "description": "Fasting plasma glucose after an overnight fast, whey protein group (n=11), mean ± SEM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_whey_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.11,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/L)†', whey protein group column",
+        "quote": "Glucose (mmol/L)† | 5.11 ± 0.10"
+      }
+    },
+    {
+      "id": "fasting_glucose_leucine_group",
+      "description": "Fasting plasma glucose after an overnight fast, leucine group (n=11), mean ± SEM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_leucine_group"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.43,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.17,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/L)†', leucine group column",
+        "quote": "Glucose (mmol/L)† | 5.11 ± 0.10 | 5.43 ± 0.17"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Whole-body glucose Rd and leg glucose uptake during the clamp with and without whey protein or leucine (Figure 1) are printed in µmol/min (whole-body, not per kg), a unit the loader does not list; the 0.6 g/kg FFM whey drink during the clamp is also not entered since no finding uses it",
+      "missing": {
+        "kind": "input",
+        "name": "glucose_disposal_in_umol_per_min"
+      }
+    },
+    {
+      "what": "Glucose Rd-to-insulin ratio during the clamp, median (quartiles), whey vs control and leucine vs control (Results, Whole-Body Glucose Kinetics; abstract)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Endogenous glucose Ra, basal and during the clamp, in µmol/min (Results, Whole-Body Glucose Kinetics)",
+      "missing": {
+        "kind": "input",
+        "name": "glucose_disposal_in_umol_per_min"
+      }
+    },
+    {
+      "what": "Plasma leucine, BCAA, essential, nonessential and total amino acid concentrations (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "Muscle p-mTOR, p-p70S6K, p-AKT, p-AMPK, p-ACC contents in arbitrary units (Figures 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_protein_phosphorylation"
+      }
+    },
+    {
+      "what": "Leg plasma flow and arterio-venous glucose difference (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "leg_plasma_flow"
+      }
+    },
+    {
+      "what": "Clamp-period plasma insulin and glucose (Table 2) are inputs of the clamp; basal insulin 5-6 uU/mL is a minute-0 value only",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Triglycerides, cholesterol, 2-h post-OGTT glucose (Table 1); OGTT load not stated",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    }
+  ]
+}

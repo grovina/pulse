@@ -1,0 +1,39 @@
+{
+  "paper": "bonnetserrano-2020",
+  "citation": {
+    "authors": "Bonnet-Serrano F, Jaoude MA, Gobeaux C, et al.",
+    "title": "MON-623 Pattern of C-Peptide Response to Oral Glucose Tolerance Test: Interest and Cut-Off Values",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2020,
+    "doi": "10.1210/jendso/bvaa046.1019",
+    "pmcid": "PMC7208023"
+  },
+  "reported": [
+    {
+      "what": "C-peptide at 0, 30, 60 and 120 min of an OGTT (mean and 95% CI, nmol/L) in the subgroup with both normal glycaemic and insulin (pattern I) responses. The number of people in this subgroup is not printed.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Mean and 95% confidence interval of C-peptide value at the different times of OGTT were also calculated in the subgroup of patients with both normal glycemic and insulin (pattern I) responses to propose reference values: respectively T0: 0.53 (0.26-0.77); T30: 2.2 (1.24-3.29); T60: 2.26 (1.36-3.68); T120: 1.88 (0.84-2.62) nmol/L."
+      }
+    },
+    {
+      "what": "Distribution of the 128 patients across the five Hayashi insulin response profiles after the OGTT. These are counts of people in groups defined by the shape of the insulin curve, with no insulin concentrations.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "According to Hayashi classification, 23 (18%) patients of the whole cohort harbored a physiological insulin response corresponding to profile I (peak of insulin during OGTT at 30 min and higher insulin level at 60 vs. 120 min). Others presented 5 pathological profiles: 14 (11%) patients were classified in profile II (peak of insulin at 30 min and lower or equal insulin level at 60 vs. 120 min), 56 (44%) in profile III (peak of insulin at 60 min), 26 (20%) in profile IV (peak of insulin at 120 min and lower insulin level at 30 vs. 60 min), and finally 9 (7%) in profile V (peak of insulin at 120 min and higher or equal insulin level at 30 vs. 60 min)."
+      }
+    },
+    {
+      "what": "Mean C-peptide profiles by insulin profile subgroup, described only in words, with no values printed",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Only 4 different mean C-peptide profiles emerged from the subgroups previously defined by insulin profile, mean C-peptide profile being substantially similar to mean insulin profile."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The only concentrations printed are the C-peptide reference values, and their uncertainty cannot be stated because the subgroup's n is not given (the 23 with insulin pattern I is only an upper bound, before restricting to normal glycaemia), and the abstract prints no measured glucose or insulin values that could be entered instead."
+}

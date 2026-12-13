@@ -1,0 +1,181 @@
+{
+  "paper": "mohammadi-2019",
+  "citation": {
+    "authors": "Mohammadi A, Emamgoli A, Shirinkalam M, et al.",
+    "title": "The persistent effect of acute psychosocial stress on heart rate variability",
+    "journal": "The Egyptian Heart Journal",
+    "year": 2019,
+    "doi": "10.1186/s43044-019-0009-z",
+    "pmid": "31659513",
+    "pmcid": "PMC6821413"
+  },
+  "population": {
+    "n": 33,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 18.0,
+      "max": 30.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Thirty-three young volunteers (23 men, 10 women) aged 18 to 30, included for general physical and mental health, no smoking and no regular exercise. Table 1 heads the women's column N = 12, while the abstract, methods and results say 10 women; 10 is used here."
+  },
+  "protocols": [
+    {
+      "name": "rest_men",
+      "description": "Men sitting at rest before the Trier Social Stress Test: 30 min preparation and waiting, then a 2 min ECG. The paper prints testing 'between 10 PM and 2 AM'; midnight is used. This may be a misprint for daytime, since the paper compares cortisol with a 9-15 o'clock reference range. No food for at least 1 h before the test.",
+      "duration_min": 32,
+      "start_hour": 0.0,
+      "meals": [],
+      "prefast_hours": 1,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 23.37,
+          "sd": 2.7,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "rest_women",
+      "description": "Women sitting at rest before the Trier Social Stress Test: 30 min preparation and waiting, then a 2 min ECG. The paper prints testing 'between 10 PM and 2 AM'; midnight is used. This may be a misprint for daytime, since the paper compares cortisol with a 9-15 o'clock reference range. No food for at least 1 h before the test.",
+      "duration_min": 32,
+      "start_hour": 0.0,
+      "meals": [],
+      "prefast_hours": 1,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 25.58,
+          "sd": 4.6,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "rest_hr_men",
+      "description": "Resting sitting heart rate before the stress test, men (mean and 95% CI read from the plot, to about 0.5 bpm)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_men"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 32
+      },
+      "value": 75.3,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 71.1,
+        "high": 79.4,
+        "level": 95,
+        "n": 23
+      },
+      "location": {
+        "where": "Figure 4, Men, 'Rest' point and error bar (read from the plot)",
+        "quote": "The mean and CI 95% of heart rate of the men and women in three times of the test."
+      }
+    },
+    {
+      "id": "rest_hr_women",
+      "description": "Resting sitting heart rate before the stress test, women (mean and 95% CI read from the plot, to about 0.5 bpm)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_women"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 32
+      },
+      "value": 84.9,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 76.7,
+        "high": 93.1,
+        "level": 95,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 4, Women, 'Rest' point and error bar (read from the plot)",
+        "quote": "The mean and CI 95% of heart rate of the men and women in three times of the test."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Heart rate after the Trier Social Stress Test and after 20 min recovery, men and women (Figure 4)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary cortisol after the stress test and after recovery, men and women (Figure 3), and its correlation with baseline cortisol",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Rest-condition salivary cortisol, men and women (Table 1, Figure 3): the printed sampling hours (10 PM to 2 AM) span four hours and sit uneasily with the daytime reference range the paper compares against, so the clock time of this strongly circadian level cannot be fixed",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "SD1 of the Poincare plot at rest, after stress and after recovery, by sex (Figure 6, box plots)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "SD2 of the Poincare plot, DFA alpha 1 and spectral entropy (Figure 6, text)",
+      "missing": {
+        "kind": "marker",
+        "name": "hrv_nonlinear_indices"
+      }
+    },
+    {
+      "what": "LF, HF and VLF power percentages and the LF/HF ratio at rest, after stress and after recovery, by sex (Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "hrv_frequency_power"
+      }
+    },
+    {
+      "what": "Mean and SD of RR intervals (methods and results text; no values printed or plotted)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "R2 of cubic regressions between salivary cortisol and HRV features over pooled tests (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "cubic_regression_r2"
+      }
+    }
+  ]
+}

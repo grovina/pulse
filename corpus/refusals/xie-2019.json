@@ -1,0 +1,39 @@
+{
+  "paper": "xie-2019",
+  "citation": {
+    "authors": "Xie D, Carreau AM, Garcia Reyes Y et al.",
+    "title": "OR07-3 Validation of Surrogate Models to Assess Tissue and Whole-Body Insulin Resistance Among High-Risk Adolescent Girls",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2019,
+    "doi": "10.1210/js.2019-or07-3",
+    "pmcid": "PMC6554849"
+  },
+  "reported": [
+    {
+      "what": "Correlation across the girls between the OGTT oral-minimal-model total insulin sensitivity index and the clamp glucose infusion rate. One side is a model-derived index with no series in Pulse, and no glucose infusion rate values are printed.",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "OMM total Si correlated with clamp-measured insulin sensitivity (glucose infusion rate, r=0.65; p<0.0001), whereas muscle IRI did not (p=0.45)."
+      }
+    },
+    {
+      "what": "Correlation between the Abdul-Ghani liver insulin resistance index and clamp-derived hepatic insulin sensitivity (the insulin concentration that suppresses half of basal endogenous glucose production). Both are derived indices, and neither one's values are printed.",
+      "location": {
+        "where": "Abstract, results",
+        "quote": "Liver IRI correlated moderately with clamp-derived hepatic insulin sensitivity (insulin concentration required to suppress 50% of basal endogenous glucose production; r=0.35; p=0.03)."
+      }
+    },
+    {
+      "what": "A 2-hour 75 g OGTT and a multi-phase hyperinsulinemic euglycemic clamp with a glucose tracer were run in 45 adolescent girls. No glucose, insulin, glucose infusion rate or glucose production value from either test is printed.",
+      "location": {
+        "where": "Abstract, methods",
+        "quote": "45 adolescent girls (14.6 ± 1.7 years; BMI %ile 23.3%-98.2%) underwent a standard 2-hour oral glucose tolerance test (OGTT) (75g glucose) and a multi-phase hyper-insulinemic euglycemic clamp (10,16 and 80 mU/m2/min) with a glucose isotope tracer."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "This conference abstract prints no level, curve or spread for any marker Pulse carries, only correlations involving model-derived insulin sensitivity and resistance indices, so there is no number to enter for either the OGTT or the clamp."
+}

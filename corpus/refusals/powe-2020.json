@@ -1,0 +1,46 @@
+{
+  "paper": "powe-2020",
+  "citation": {
+    "authors": "Powe CE, Gordesky LH, Catalano PM",
+    "title": "OR08-02 Do OGTT-based Insulin Secretory Response Measures Approximate 1st Phase Insulin Response in Pregnant Women?",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2020,
+    "doi": "10.1210/jendso/bvaa046.245",
+    "pmcid": "PMC7209693"
+  },
+  "reported": [
+    {
+      "what": "Pearson correlation of insulin AUC / glucose AUC on the OGTT with IVGTT first-phase insulin response, in early pregnancy, late pregnancy and before pregnancy",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "In early and late pregnancy, AUCins/AUCglu had the strongest correlation with 1st phase insulin response (early: R=0.79, P<0.0001; late: R=0.69, P<0.0001), but was not associated with 1st phase insulin response pre-pregnancy (R=0.32, P=0.08)."
+      }
+    },
+    {
+      "what": "Pearson correlation of the insulinogenic index with first-phase insulin response before, early and late in pregnancy",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "IGI had the strongest correlation with first phase insulin response pre-pregnancy (R=0.50, P=0.005) and was correlated with 1st phase insulin response in late (R=0.68, P=0.0001), but not early (R=0.36, P=0.07) pregnancy."
+      }
+    },
+    {
+      "what": "Pearson correlation of the Stumvoll first-phase estimate with first-phase insulin response at the three time points",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Stumvoll was the only OGTT-based measure that was significantly correlated with 1st phase insulin response at all timepoints (pre: R=0.44, P=0.01; early: R=0.67, P=0.0001; late: R=0.67, P=0.0001)."
+      }
+    },
+    {
+      "what": "Pearson correlation of HOMA-B with first-phase insulin response at the three time points",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "HOMAB was the weakest correlate of 1st phase insulin response, though the correlation was significant in early pregnancy (pre: R=-0.04, P=0.82; early: R=0.33, P=0.05; late: R=0.18, P=0.28)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "correlation_between_derived_indices"
+  },
+  "detail": "The abstract's only results are across-person correlations between OGTT-derived secretion indices and the IVGTT 0-10 min incremental insulin area, while the correlation statistic only pairs a marker's window mean with another marker or a person factor; no glucose or insulin level, area or spread is printed for any time point, so nothing else can be entered."
+}

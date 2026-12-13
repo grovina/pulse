@@ -1,0 +1,54 @@
+{
+  "paper": "baig-2019",
+  "citation": {
+    "authors": "Baig S, Parvaresh Rizi E, Chia C et al.",
+    "title": "Genes Involved in Oxidative Stress Pathways Are Differentially Expressed in Circulating Mononuclear Cells Derived From Obese Insulin-Resistant and Lean Insulin-Sensitive Individuals Following a Single Mixed-Meal Challenge",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2019,
+    "doi": "10.3389/fendo.2019.00256",
+    "pmid": "31068904",
+    "pmcid": "PMC6491694"
+  },
+  "reported": [
+    {
+      "what": "Fasting plasma triglycerides in obese insulin-resistant and lean insulin-sensitive Chinese men (9 per group). The model carries this marker, but the text does not say whether the ± is an SD or an SEM. The 'mean ± SEM' label appears only in the figure captions.",
+      "location": {
+        "where": "Results, Subject Characteristics at Baseline",
+        "quote": "plasma triglyceride concentrations (obese: 2.0 ± 0.2mmol/l vs. lean: 0.6 ± 0.1mmol/l; Page adjusted = 0.007)"
+      }
+    },
+    {
+      "what": "Fasting serum insulin and HOMA-IR in both groups. The uncertainty is unlabelled, and the groups were also selected by HOMA-IR, so these values reflect who was enrolled.",
+      "location": {
+        "where": "Results, Subject Characteristics at Baseline",
+        "quote": "fasting serum insulin (obese: 21.0 ± 2.3mU/l vs. lean: 4.3 ± 0.5mU/l; Page adjusted < 0.001)"
+      }
+    },
+    {
+      "what": "Postprandial glucose, insulin, triglyceride and NEFA after the high-carbohydrate, high-fat and high-protein liquid meals. They were sampled to 360 min, but this paper prints no values and refers to earlier publications. The main text gives the meals as macronutrient percentages, not grams or energy.",
+      "location": {
+        "where": "Materials and Methods, Experimental Design",
+        "quote": "Baseline and postmeal venous blood samples were collected at 30 min intervals up to 360 min for the measurement of glucose, insulin, triglyceride and NEFA concentrations."
+      }
+    },
+    {
+      "what": "Fold changes in mononuclear-cell expression of oxidative stress genes at 2 and 6 h after each meal, by group (Table 1, Figure 1). The model has no series for gene expression.",
+      "location": {
+        "where": "Table 1 caption",
+        "quote": "Fold changes in MNC gene expression in lean and obese subjects 2 and 6 h after consuming 3 isocaloric liquid mixed meals."
+      }
+    },
+    {
+      "what": "Urinary F2-isoprostane/creatinine ratio at baseline and 6 h after each meal, and its change (Figure 2). The model has no series for this marker.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Postprandial change in urine F2-IsoPs concentration corrected for urine creatinine concentration (F2-IsoP/Cr ratio) from baseline to 6 h after high carbohydrate (HC), high-fat (HF), and high-protein (HP) meal ingestion in lean and obese individuals."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The only values printed for markers the model carries are fasting baseline values whose ± is not labelled as SD or SEM, while the plotted results (gene expression and urinary F2-isoprostanes) are markers the model has no series for."
+}
