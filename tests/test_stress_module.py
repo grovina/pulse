@@ -22,9 +22,12 @@ _SCALE = torch.tensor([NORM_SCALE[i] for i in _STRESS])
 _N_COUPLING = len(MODULE_COUPLING_CHANNELS["stress"])
 
 
+_NE_TYPICAL = float(NORM_CENTER[MARKER_INDEX["norepinephrine"]])
+
+
 def _norm(cortisol: float, acth: float, crh: float = 100.0,
-          sns: float = SNS_B, epi: float = EPI_B) -> torch.Tensor:
-    raw = torch.tensor([[cortisol, acth, crh, sns, epi]], dtype=torch.float32)
+          sns: float = SNS_B, epi: float = EPI_B, ne: float = _NE_TYPICAL) -> torch.Tensor:
+    raw = torch.tensor([[cortisol, acth, crh, sns, epi, ne]], dtype=torch.float32)
     return (raw - _CENTER) / _SCALE
 
 
@@ -38,7 +41,7 @@ _BALANCED = _time(0.0)
 class TestStressModuleStructure(unittest.TestCase):
     def test_crh_is_internal_marker_in_stress_module(self) -> None:
         self.assertIn("crh", MARKER_INDEX)
-        self.assertEqual(len(_STRESS), 5)
+        self.assertEqual(len(_STRESS), 6)
         self.assertIn(MARKER_INDEX["crh"], _STRESS)
 
     def test_module_local_index_order(self) -> None:
@@ -51,12 +54,12 @@ class TestStressModuleStructure(unittest.TestCase):
         self.assertEqual(_BALANCED.shape[-1], TIME_FEATURES_DIM)
         rate = module(_norm(12.0, 30.0), torch.zeros(1, _N_COUPLING), torch.zeros(1, 2),
                       torch.zeros(1, EMBEDDING_DIM), _BALANCED)
-        self.assertEqual(rate.shape, (1, 5))
+        self.assertEqual(rate.shape, (1, 6))
 
     def test_raw_state_round_trips(self) -> None:
         module = StressModule(embedding_dim=EMBEDDING_DIM)
         raw = module.raw_state(_norm(4.4, 8.0, 60.0))
-        torch.testing.assert_close(raw, torch.tensor([[4.4, 8.0, 60.0, SNS_B, EPI_B]]))
+        torch.testing.assert_close(raw, torch.tensor([[4.4, 8.0, 60.0, SNS_B, EPI_B, _NE_TYPICAL]]))
 
 
 class TestCascadeMechanism(unittest.TestCase):

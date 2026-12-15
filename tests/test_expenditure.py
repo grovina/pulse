@@ -153,13 +153,17 @@ class TestTheLedgerPublishesTheRise(unittest.TestCase):
             name for name, mod in model._modules_by_name.items()
             if type(mod).bind_body is not PhysiologyModule.bind_body
         )
-        self.assertEqual(overrides, ["appetite", "cardiovascular", "metabolic", "thermoreg"])  # cardiovascular binds the fitness code and metabolic the fasted incretins, not kilograms
+        self.assertEqual(overrides, ["appetite", "cardiovascular", "metabolic", "thermoreg"])  # cardiovascular binds the fitness code, sex and the person's kilograms (stroke volume scales with size); metabolic the fasted incretins
         body = model.body_quantities(torch.zeros(2, EMBEDDING_DIM))
         for name, mod in model._modules_by_name.items():
             if name == "metabolic":
                 continue
             const = mod.bind_body(mod.constants(torch.zeros(2, mod.embedding_dim)), body)
-            self.assertNotIn("body_mass_kg", const, name)
+            if name == "cardiovascular":
+                # stroke volume scales with the person's size: it reads the one mass the body holds, never its own
+                self.assertTrue(torch.equal(const["body_mass_kg"], body["body_mass_kg"]), name)
+            else:
+                self.assertNotIn("body_mass_kg", const, name)
         const = model.respiratory.constants(torch.zeros(1, model.respiratory.embedding_dim))
         self.assertNotIn("body_mass_kg", const)
 
