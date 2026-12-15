@@ -18,12 +18,26 @@ from pulse.model import ModularPhysiologyNetwork
 from pulse.types import EMBEDDING_DIM
 
 
+# Six short cohort specs of different kinds. The first six of the registry include day-long fasts and a
+# clamp to minute 1920, and the report's Jacobians took 6 GiB of the 16 GiB box. The tests below need
+# six specs and two rules (n_items == 8), not those six.
+_SPEC_NAMES = (
+    "westphal_1990_protein_glucose",
+    "ogtt_75g_insulin_120min",
+    "wahren_800_splanchnic_glucose",
+    "postprandial_hr_rise",
+    "cryer_1987_fasting_glucose",
+    "vollmer_2008_gip_increment_ratio",
+)
+
+
+_SPECS = [next(s for s in ALL_COHORT_STATISTICS if s.name == n) for n in _SPEC_NAMES]
+
+
 @pytest.fixture(scope="module")
 def model_and_report():
     model = ModularPhysiologyNetwork()
-    report = identifiability_report(
-        model, specs=ALL_COHORT_STATISTICS[:6], rules=PHYSIOLOGY_RULES[:2],
-    )
+    report = identifiability_report(model, specs=_SPECS, rules=PHYSIOLOGY_RULES[:2])
     return model, report
 
 
@@ -54,7 +68,7 @@ def test_a_held_parameter_names_the_items_that_hold_it(model_and_report):
     _, report = model_and_report
     held = [c for c in report["coverage"].values() if c["held_by"]]
     assert held
-    items = {s.name for s in ALL_COHORT_STATISTICS[:6]} | {r.name for r in PHYSIOLOGY_RULES[:2]}
+    items = {s.name for s in _SPECS} | {r.name for r in PHYSIOLOGY_RULES[:2]}
     assert all(set(c["held_by"]) <= items for c in held)
 
 
@@ -102,7 +116,5 @@ def test_a_train_only_model_reports_only_its_trainable_parameters():
     keep = {"metabolic.log_k_lac", "metabolic.log_lac_act_gain"}
     for name, p in model.named_parameters():
         p.requires_grad_(name in keep)
-    report = identifiability_report(
-        model, specs=ALL_COHORT_STATISTICS[:6], rules=PHYSIOLOGY_RULES[:2],
-    )
+    report = identifiability_report(model, specs=_SPECS, rules=PHYSIOLOGY_RULES[:2])
     assert set(report["param_names"]) == keep
