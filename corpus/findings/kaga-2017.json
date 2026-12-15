@@ -1,0 +1,354 @@
+{
+  "paper": "kaga-2017",
+  "citation": {
+    "authors": "Kaga H, Tamura Y, Takeno K et al.",
+    "title": "Correlates of insulin clearance in apparently healthy non-obese Japanese men",
+    "journal": "Scientific Reports",
+    "year": 2017,
+    "doi": "10.1038/s41598-017-01469-x",
+    "pmid": "28469173",
+    "pmcid": "PMC5431197"
+  },
+  "population": {
+    "n": 49,
+    "sex": "male",
+    "age_years": null,
+    "bmi": {
+      "mean": 23.1,
+      "sd": 1.0,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 36.0,
+      "sd": 7.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "traits": [
+      {
+        "name": "ancestry_japanese",
+        "what": "Japanese men",
+        "location": {
+          "where": "Introduction, paragraph 3",
+          "quote": "healthy non-obese (<25 kg/m2) Japanese men without any cardiometabolic risk factors"
+        }
+      }
+    ],
+    "description": "Forty-nine apparently healthy non-obese Japanese men aged 30 to 50 years, BMI 21 to 25 kg/m2, non-diabetic and free of cardiometabolic risk factors (FPG <110 mg/dl, TG <150 and HDL-C >=40 mg/dl, SBP <130 and DBP <85 mmHg), from the Sportology Center Core Study (Research Design and Methods, Study subjects). Age is printed only as median (IQR) 40 (36-45) in Table 1, so age_years is null. BMI is mean +/- SD 23.1 +/- 1.0 from Table 1 (total group, n = 49). VO2peak is mean +/- SD 36.0 +/- 7.0 ml/kg per min from Table 1 (total group), from the peak oxygen uptake test (Research Design and Methods, Study design: 'peak oxygen uptake test')."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Resting morning sample after an overnight fast, no meal before the sample; the baseline values of Table 1 for the total group",
+      "duration_min": 31,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose, total group (n = 49), mean and SD",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 93.2,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.8,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose (mg/dl)', Total column",
+        "quote": "Fasting plasma glucose (mg/dl) | 93.2 ± 6.8"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting serum insulin, total group (n = 49), mean and SD",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 4.9,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.1,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting serum insulin (μU/mL)', Total column",
+        "quote": "Fasting serum insulin (μU/mL) | 4.9 ± 2.1"
+      }
+    },
+    {
+      "id": "fasting_c_peptide",
+      "description": "Fasting serum C-peptide, total group (n = 49), mean and SD",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 1.23,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.38,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting serum C-peptide (ng/ml)', Total column",
+        "quote": "Fasting serum C-peptide (ng/ml) | 1.23 ± 0.38"
+      }
+    },
+    {
+      "id": "fasting_ffa",
+      "description": "Free fatty acids, total group (n = 49), mean and SD",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 335,
+      "unit": "μEq/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 105,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, row 'Free fatty acid (μEq/L)', Total column",
+        "quote": "Free fatty acid (μEq/L) | 335 ± 105"
+      }
+    },
+    {
+      "id": "fasting_triglycerides",
+      "description": "Triglycerides, total group (n = 49), mean and SD",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 108,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 46,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, row 'Triglyceride (mg/dl)', Total column",
+        "quote": "Triglyceride (mg/dl) | 108 ± 46"
+      }
+    },
+    {
+      "id": "resting_systolic_bp",
+      "description": "Systolic blood pressure, total group (n = 49), mean and SD; time of day not printed, entered on a fasted morning",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 118.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.0,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure (mmHg)', Total column",
+        "quote": "Systolic blood pressure (mmHg) | 118.6 ± 7.0"
+      }
+    },
+    {
+      "id": "resting_diastolic_bp",
+      "description": "Diastolic blood pressure, total group (n = 49), mean and SD; time of day not printed, entered on a fasted morning",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 31
+      },
+      "value": 75.4,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.7,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure (mmHg)', Total column",
+        "quote": "Diastolic blood pressure (mmHg) | 75.4 ± 5.7"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Metabolic clearance rate of serum insulin, MCRI (Table 1 total and low/high groups, Results), reported in ml/min per m2",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_surface"
+      }
+    },
+    {
+      "what": "Rate of glucose disappearance Rd at first and second clamp steps (Table 2), reported in mg/kg FFM·min",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Basal endogenous glucose production EGP (Table 2), reported in mg/m2·min",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_surface"
+      }
+    },
+    {
+      "what": "Percent reduction of EGP at the first clamp step, and that reduction divided by steady-state insulin, mean and SD (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "percent_reduction_from_baseline"
+      }
+    },
+    {
+      "what": "Rd/SSSI at second step, median (IQR), and %reduction of EGP at second step, median (IQR) (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Correlations of MCRI with metabolic, fat, fitness and clamp measures (Table 3); the paper does not say which rows are Pearson and which Spearman, and several pair measures taken at different times",
+      "missing": {
+        "kind": "operator",
+        "name": "pearson_or_spearman_unspecified"
+      }
+    },
+    {
+      "what": "Low-MCRI versus high-MCRI group values and between-group differences for all rows of Tables 1 and 2 (groups split at the median of MCRI)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Area under the glucose and insulin curves during the OGTT (Table 1), sampling minutes not printed in this paper",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "HOMA-IR, total group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "Matsuda index, total group, median (IQR) (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "matsuda_index"
+      }
+    },
+    {
+      "what": "HDL cholesterol, total group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hdl_cholesterol"
+      }
+    },
+    {
+      "what": "HbA1c, total group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "High molecular weight adiponectin, total group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "C-reactive protein, total group, median (IQR) (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_reactive_protein"
+      }
+    },
+    {
+      "what": "Intramyocellular lipid in tibialis anterior and soleus by 1H-MRS (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "intramyocellular_lipid"
+      }
+    },
+    {
+      "what": "Intrahepatic lipid, total group, median (IQR) (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "intrahepatic_lipid"
+      }
+    },
+    {
+      "what": "Total body fat content, percent of body mass, total group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    },
+    {
+      "what": "Abdominal visceral fat area and abdominal subcutaneous fat area by MRI, cm2 (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "visceral_fat_area"
+      }
+    }
+  ]
+}
