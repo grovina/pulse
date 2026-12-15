@@ -1,0 +1,40 @@
+{
+  "paper": "fortin-2011",
+  "citation": {
+    "authors": "Fortin MC, Cory-Slechta DA, Ohman-Strickland P et al.",
+    "title": "Increased Lead Biomarker Levels Are Associated with Changes in Hormonal Response to Stress in Occupationally Exposed Male Participants",
+    "journal": "Environmental Health Perspectives",
+    "year": 2011,
+    "doi": "10.1289/ehp.1103873",
+    "pmid": "22112310",
+    "pmcid": "PMC3279445"
+  },
+  "reported": [
+    {
+      "what": "Serum cortisol geometric mean (95% CI) at minutes 0 to 75 around the Trier Social Stress Test (psychosocial stressor), 70 men. The stressor is not an input the protocol can express.",
+      "location": {
+        "where": "Table 3, column CORT [GM (95% CI)], baseline row",
+        "quote": "0 (baseline) | 10.7 (9.5, 12.0)"
+      }
+    },
+    {
+      "what": "Plasma ACTH geometric mean (95% CI) over the TSST time course. The baseline CI as printed (7.5, 22.4) looks like a misprint.",
+      "location": {
+        "where": "Table 2, column ACTH [GM (95% CI)]",
+        "quote": "5 | 22.7 (19.9, 25.8)"
+      }
+    },
+    {
+      "what": "The TSST raised ACTH and cortisol: ACTH 17% higher at minute 5 and peaking at minute 15, cortisol 19% higher at minute 10 and peaking at minute 20.",
+      "location": {
+        "where": "Results, ACTH and CORT paragraphs",
+        "quote": "the TSST induced a statistically significant increase in CORT, with concentrations 19% higher at minute 10 (p = 0.002) and peaking at minute 20 on average"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "The paper's main result is the HPA-axis response to the Trier Social Stress Test, which the protocol inputs cannot express. The only unstressed arm is the minute-0 baseline, drawn after a light lunch whose content is not printed, so it cannot be entered as a finding. The Pb associations are regression percentages by lead level, which the model has no input for."
+}

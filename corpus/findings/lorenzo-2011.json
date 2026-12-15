@@ -1,0 +1,364 @@
+{
+  "paper": "lorenzo-2011",
+  "citation": {
+    "authors": "Lorenzo C, Wagenknecht LE, Karter AJ et al.",
+    "title": "Cross-Sectional and Longitudinal Changes of Glucose Effectiveness in Relation to Glucose Tolerance",
+    "journal": "Diabetes Care",
+    "year": 2011,
+    "doi": "10.2337/dc10-2120",
+    "pmid": "21788626",
+    "pmcid": "PMC3161274"
+  },
+  "population": {
+    "n": 467,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 53.4,
+      "sd": 8.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.9,
+      "sd": 4.3,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "IRAS participants with normal glucose tolerance at baseline (fasting glucose <5.6 and 2-h glucose <7.8 mmol/L), n=467, 60% women. They were non-Hispanic white, Hispanic and African American, and no mix of those is entered as an ancestry trait. Table 1 gives age and BMI as covariate-adjusted means ± SE. SDs were computed as SE x sqrt(467) (age 0.4, BMI 0.2). Participants on glucose-lowering drugs were excluded."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting blood sample on the morning of the first IRAS visit, before the 75 g OGTT (NGT group)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt_75g",
+      "description": "75 g oral glucose tolerance test at the first IRAS visit; 2-h plasma glucose (NGT group)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted_cohort_baseline",
+      "description": "Fasting sample at the baseline exam, 827 participants with both exams (Table 2); not selected by glucose tolerance. Age 55.0 ± 0.3 and BMI 28.6 ± 0.2 are mean ± SE; SDs computed as SE x sqrt(827) = 8.6 and 5.7",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "age_years": {
+          "mean": 55.0,
+          "sd": 8.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.6,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted_cohort_followup",
+      "description": "Fasting sample at the 5-year follow-up exam, same 827 participants (Table 2); age 60.2 ± 0.3 and BMI 29.1 ± 0.2 are mean ± SE; SDs computed as SE x sqrt(827) = 8.6 and 5.7",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "age_years": {
+          "mean": 60.2,
+          "sd": 8.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.1,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt_cohort_baseline",
+      "description": "75 g OGTT at the baseline exam, 827 participants with both exams (Table 2); 2-h glucose; age 55.0, BMI 28.6 as for the fasting arm",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "population": {
+        "age_years": {
+          "mean": 55.0,
+          "sd": 8.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.6,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt_cohort_followup",
+      "description": "75 g OGTT at the 5-year follow-up exam, same 827 participants (Table 2); 2-h glucose; age 60.2, BMI 29.1",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "population": {
+        "age_years": {
+          "mean": 60.2,
+          "sd": 8.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.1,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ngt_fasting_glucose",
+      "description": "Fasting plasma glucose in NGT participants (adjusted mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.01,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.06,
+        "n": 467
+      },
+      "location": {
+        "where": "Table 1, NGT column",
+        "quote": "Fasting glucose (mmol/L) | 5.01 ± 0.06"
+      }
+    },
+    {
+      "id": "ngt_2h_glucose",
+      "description": "2-h plasma glucose after the 75 g OGTT in NGT participants (adjusted mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 5.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 467
+      },
+      "location": {
+        "where": "Table 1, NGT column",
+        "quote": "2-h Glucose (mmol/L) | 5.70 ± 0.10"
+      }
+    },
+    {
+      "id": "cohort_baseline_fasting_glucose",
+      "description": "Fasting plasma glucose at baseline in the 827 participants with both exams (mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_cohort_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.67,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 827
+      },
+      "location": {
+        "where": "Table 2, Baseline assessment column",
+        "quote": "Fasting glucose (mmol/L) | 5.67 ± 0.05 | 5.96 ± 0.095 | <0.001"
+      }
+    },
+    {
+      "id": "cohort_followup_fasting_glucose",
+      "description": "Fasting plasma glucose at the 5-year follow-up in the same 827 participants (mean ± SE; the paper prints SE as 0.095)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_cohort_followup"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.96,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.095,
+        "n": 827
+      },
+      "location": {
+        "where": "Table 2, Follow-up assessment column",
+        "quote": "Fasting glucose (mmol/L) | 5.67 ± 0.05 | 5.96 ± 0.095 | <0.001"
+      }
+    },
+    {
+      "id": "cohort_baseline_2h_glucose",
+      "description": "2-h plasma glucose after the 75 g OGTT at baseline in the 827 participants (mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_cohort_baseline"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 7.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.13,
+        "n": 827
+      },
+      "location": {
+        "where": "Table 2, Baseline assessment column",
+        "quote": "2-h Glucose (mmol/L) | 7.70 ± 0.13 | 8.81 ± 0.13 | <0.001"
+      }
+    },
+    {
+      "id": "cohort_followup_2h_glucose",
+      "description": "2-h plasma glucose after the 75 g OGTT at the 5-year follow-up in the same 827 participants (mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_cohort_followup"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 8.81,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.13,
+        "n": 827
+      },
+      "location": {
+        "where": "Table 2, Follow-up assessment column",
+        "quote": "2-h Glucose (mmol/L) | 7.70 ± 0.13 | 8.81 ± 0.13 | <0.001"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucose and 2-h glucose in the isolated IFG, isolated IGT, IFG+IGT and diabetes groups (Table 1). The groups were defined by these glucose values.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Fasting insulin by group and in the 827-participant cohort (Tables 1 and 2). It was log-transformed and back-transformed, and no CI or SD of the logs is printed.",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "SG, BIE, GEZI, SI and AIR from the frequently sampled IV glucose tolerance test with insulin injection (Tables 1 and 2, Figures 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_effectiveness"
+      }
+    },
+    {
+      "what": "Yearly changes in SG, BIE and GEZI by glucose tolerance transition category (Figure 2) and the relationships with fasting and 2-h glucose (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "paper": "cariou-2011",
+  "citation": {
+    "authors": "Cariou B, Chetiveaux M, Zaïr Y et al.",
+    "title": "Fasting plasma chenodeoxycholic acid and cholic acid concentrations are inversely correlated with insulin sensitivity in adults",
+    "journal": "Nutrition & Metabolism",
+    "year": 2011,
+    "doi": "10.1186/1743-7075-8-48",
+    "pmid": "21736725",
+    "pmcid": "PMC3143920"
+  },
+  "reported": [
+    {
+      "what": "Fasting total plasma bile acids in healthy controls, obese and T2D subjects, given as median [min;max] only. No mean with SD or SEM is printed, and the model's statistics do not cover a median with a range.",
+      "location": {
+        "where": "Table 1, row 'Total BA (μmol/l)'",
+        "quote": "Total BA (μmol/l) | 1.06 [0.46;1.90] | 1.49 [0.64;4.06]* | 1.34 [0.53;5.54]"
+      }
+    },
+    {
+      "what": "Fasting plasma CDCA, CA and DCA by group, as medians with ranges. The model has no series for the individual bile acid species.",
+      "location": {
+        "where": "Table 1, row 'CDCA (μmol/l)'",
+        "quote": "CDCA (μmol/l) | 0.36 [0.09;1.25] | 0.60 [0.31;2.38] | 0.43 [0.09;2.78]"
+      }
+    },
+    {
+      "what": "Spearman correlations of plasma CDCA and CA with the clamp glucose infusion rate, by center. These are species-specific bile acids, not the total bile acid marker, and the clamp insulin level is not printed.",
+      "location": {
+        "where": "Results, Circulating bile acids and glucose homeostasis",
+        "quote": "the GIR was inversely associated with plasma CDCA (r = -0.36, p = 0.05 for Center 1; r = -0.44, p = 0.03 for Center 2) and CA (r = -0.38, p = 0.04 for Center 1; r = -0.65, p = 0.001 for Center 2)"
+      }
+    },
+    {
+      "what": "Regression coefficients (β) of plasma bile acids on HOMA-IR, adjusted for other variables. These are authors' regression-model statistics.",
+      "location": {
+        "where": "Results, Circulating bile acids and glucose homeostasis",
+        "quote": "CDCA (β = 0.116, p = 0.01), CA (β = 0.045, p = 0.01) DCA (β = 0.062, p = 0.007)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_range"
+  },
+  "detail": "Every group value is a median with a min–max range, which is not a mean with SD, SEM or CI. The clamp correlations and regression β values involve single bile acid species (CDCA, CA, DCA) that the model has no series for, and the clamp insulin level is not printed."
+}
