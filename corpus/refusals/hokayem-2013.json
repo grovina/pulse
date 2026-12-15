@@ -1,0 +1,40 @@
+{
+  "paper": "hokayem-2013",
+  "citation": {
+    "authors": "Hokayem M, Blond E, Vidal H et al.",
+    "title": "Grape Polyphenols Prevent Fructose-Induced Oxidative Stress and Insulin Resistance in First-Degree Relatives of Type 2 Diabetic Patients",
+    "journal": "Diabetes Care",
+    "year": 2013,
+    "doi": "10.2337/dc12-1652",
+    "pmid": "23275372",
+    "pmcid": "PMC3661802"
+  },
+  "reported": [
+    {
+      "what": "Fructose (3 g/kg fat-free mass/day for 6 days) cut glucose infusion rate during a two-step clamp by 11% and hepatic insulin sensitivity index by 20% in the placebo group. Grape polyphenols (2 g/day for 8 to 9 weeks) blunted both effects. The absolute values are in Table 1, whose cells are not in the supplied text. Only percentages are printed in the text.",
+      "location": {
+        "where": "Results, Effects of HFrD on IR and protective effect of grape PP supplementation",
+        "quote": "A 20% reduction of the fasting hepatic insulin sensitivity index was noted after HFrD (Table 1), associated with an 11% reduction in GIR in the PCB group (Table 1)."
+      }
+    },
+    {
+      "what": "Urinary F2-isoprostanes, muscle TBARS and muscle protein carbonylation rose with fructose in the placebo group. Grape polyphenols prevented the rise. These values are shown only as bar charts (Figure 1).",
+      "location": {
+        "where": "Results, Effects of HFrD on oxidative stress; Figure 1",
+        "quote": "HFrD significantly increased urinary F2-isoprostanes (Fig. 1A) and muscle TBARS (Fig. 1B) in the PCB group, whereas grape PP supplementation protected against this induction of oxidative stress markers."
+      }
+    },
+    {
+      "what": "Permeabilized muscle fibre respiration (V0 and Vmax, µmol O2/min/g fibres) fell with fructose in the placebo group and rose with grape polyphenols. The values are shown only as bar charts (Figure 3). The Spearman correlation between the change in Vmax palmitoyl-L-carnitine and the change in GIR was r = -0.97.",
+      "location": {
+        "where": "Results, Effects of HFrD on skeletal muscle mitochondrial function",
+        "quote": "Both V0 and Vmax rates for pyruvate (Fig. 3A and B) and palmitoyl-l-carnitine (Fig. 3C and D) were decreased in the PCB group by HFrD"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "grape_polyphenol_supplementation"
+  },
+  "detail": "The paper's central contrast is placebo against 2 g/day grape polyphenol capsules during 6 days of 3 g/kg fat-free mass/day fructose, and the protocol cannot express either the supplement or a multi-day fructose overfeeding. The markers it reports (urinary F2-isoprostanes, muscle TBARS, protein carbonylation, gene expression, respiration in µmol O2/min/g) have no series or accepted unit. Table 1, which holds the glucose, insulin and GIR values, is empty in the supplied text, and the figures are bar charts of those oxidative-stress and mitochondrial measures."
+}

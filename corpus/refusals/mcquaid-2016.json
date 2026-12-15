@@ -1,0 +1,40 @@
+{
+  "paper": "mcquaid-2016",
+  "citation": {
+    "authors": "McQuaid RJ, McInnis OA, Paric A et al.",
+    "title": "Relations between plasma oxytocin and cortisol: The stress buffering role of social support",
+    "journal": "Neurobiology of Stress",
+    "year": 2016,
+    "doi": "10.1016/j.ynstr.2016.01.001",
+    "pmid": "27981177",
+    "pmcid": "PMC5146198"
+  },
+  "reported": [
+    {
+      "what": "Baseline plasma cortisol by oral contraceptive use, drawn in an afternoon session. The paper does not say when the participants last ate, and it does not say which sample is the baseline.",
+      "location": {
+        "where": "Results, Oxytocin, cortisol and estradiol",
+        "quote": "Oral contraceptive users displayed elevated baseline cortisol levels (M = 14.19, SE = 1.61) compared to individuals not taking oral contraceptives (M = 8.62, SE = 1.15)"
+      }
+    },
+    {
+      "what": "Plasma cortisol at five time points in the no-stress control arm, by oral contraceptive use, readable only from the Figure 3 plot. The duration of the control written task is not stated, so the post-task sample times cannot be placed.",
+      "location": {
+        "where": "Figure 3 and Methods, Laboratory session",
+        "quote": "Laboratory sessions were conducted between 1300 and 1730 h, and women were asked not to eat, drink (with the exception of water) or smoke for at least an hour before arriving to the session."
+      }
+    },
+    {
+      "what": "The Trier Social Stress Test raised cortisol only in oral contraceptive users, and social support attenuated that rise. The model has no psychosocial stressor input.",
+      "location": {
+        "where": "Results, Oxytocin, cortisol and estradiol",
+        "quote": "for individuals using oral contraceptives, the stress-no support group displayed a larger cortisol AUC compared to controls (mean difference = 358.86), p = .004"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The sessions ran in the afternoon after only an hour without food and drink, so the fed state is undescribed and no sample is a clean fasted or defined-meal state. The control task duration is also not printed. The stress arms need a psychosocial stressor input the model lacks."
+}

@@ -1,0 +1,189 @@
+{
+  "paper": "zhang-2012",
+  "citation": {
+    "authors": "Zhang F, Tang X, Cao H et al.",
+    "title": "Impaired Secretion of Total Glucagon-like Peptide-1 in People with Impaired Fasting Glucose Combined Impaired Glucose Tolerance",
+    "journal": "International Journal of Medical Sciences",
+    "year": 2012,
+    "doi": "10.7150/ijms.4128",
+    "pmid": "22991496",
+    "pmcid": "PMC3444978"
+  },
+  "population": {
+    "n": 123,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 53.6,
+      "sd": 10.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.93,
+      "sd": 2.89,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Normal glucose tolerance control group (74 men, 49 women), Han Chinese, age-and-sex matched, screened by 75 g OGTT (FPG < 5.6 and 2hPG < 7.8 mmol/l). Age and BMI are mean (SD) from Table 1.",
+    "traits": [
+      {
+        "name": "ancestry_chinese",
+        "what": "Chinese nationality, Han ethnic group",
+        "location": {
+          "where": "Materials and Methods, Subjects and study protocol",
+          "quote": "All participants were of Chinese nationality and from the Han ethnic group."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_ngt",
+      "description": "75 g oral glucose after an overnight fast of more than twelve hours; blood sampled at 0 and 2 h only",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ngt_glp1_2h_over_fasting",
+      "description": "Total GLP-1 at 2 h of the OGTT divided by fasting total GLP-1, NGT group. The ratio is 35.39/23.59 = 1.500. Its SE is propagated from the SDs with n = 123, treating the two as independent (this overstates the error of a paired design). The assay is an ELISA for total GLP-1 in serum without DPP-IV inhibitor.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "ogtt_ngt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.5,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.089,
+        "n": 123
+      },
+      "location": {
+        "where": "Table 2, NGT column",
+        "quote": "Total FGLP-1(pmol/l) | 23.59± 11.62 ; Total 2hGLP-1(pmol/l) | 35.39±15.40"
+      }
+    },
+    {
+      "id": "ngt_glucose_curve",
+      "description": "Plasma glucose at 0 and 120 min of the OGTT, NGT group, mean and SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ngt"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.63,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.49,
+            "n": 123
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.34,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.33,
+            "n": 123
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, NGT column",
+        "quote": "FPG (mmol/l) | 4.63± 0.49 ; 2hPG (mmol/l) | 5.34± 1.33"
+      }
+    },
+    {
+      "id": "ngt_insulin_curve",
+      "description": "Serum insulin at 0 and 120 min of the OGTT, NGT group, mean and SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ngt"
+      ],
+      "unit": "mU/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 7.01,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.91,
+            "n": 123
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 32.86,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 26.27,
+            "n": 123
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, NGT column",
+        "quote": "FINS (mU/l) | 7.01± 2.91 ; 2hINS(mU/l) | 32.86±26.27"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Absolute fasting and 2 h total GLP-1 levels and the 2 h increment (Table 2), all groups",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Isolated IFG, isolated IGT, IFG+IGT and NDDM groups: glucose, insulin and GLP-1 (Tables 2 and 3). The groups were chosen by their OGTT glucose, and the model cannot be told the glucose category.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "HOMA-beta, HOMA-IR, Gutt and Matsuda indexes (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Spearman correlations of GLP-1 with HOMA and insulin sensitivity indexes in all 531 subjects (Table 4), and multiple regression results",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    }
+  ]
+}

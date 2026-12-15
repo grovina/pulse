@@ -1,0 +1,383 @@
+{
+  "paper": "broskey-2018",
+  "citation": {
+    "authors": "Broskey NT, Tam CS, Sutton EF et al.",
+    "title": "Metabolic inflexibility in women with PCOS is similar to women with type 2 diabetes",
+    "journal": "Nutrition & Metabolism",
+    "year": 2018,
+    "doi": "10.1186/s12986-018-0312-9",
+    "pmid": "30377436",
+    "pmcid": "PMC6195988"
+  },
+  "population": {
+    "n": 86,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "86 women studied at Pennington Biomedical: normal BMI (n=17), obesity (n=12), type 2 diabetes (n=27) and PCOS (n=30). Each group is entered as its own arm with its own age and BMI (Table 1, mean ± SD)."
+  },
+  "protocols": [
+    {
+      "name": "basal_normal_bmi",
+      "description": "Basal fasted indirect calorimetry (30 min) before the clamp, women of normal BMI",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 22.8,
+          "sd": 3.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.7,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "basal_obese",
+      "description": "Basal fasted indirect calorimetry (30 min) before the clamp, women with obesity",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 46.1,
+          "sd": 15.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.3,
+          "sd": 2.5,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "basal_t2dm",
+      "description": "Basal fasted indirect calorimetry (30 min) before the clamp, women with type 2 diabetes (off medication for 2 weeks)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 58.2,
+          "sd": 9.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.9,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "women with type 2 diabetes",
+            "location": {
+              "where": "Methods, Comparison group participants",
+              "quote": "Presence of T2DM was identified from the study eligibility criteria"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "basal_pcos",
+      "description": "Basal fasted indirect calorimetry (30 min) before the clamp, women with PCOS",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 28.8,
+          "sd": 4.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 38.9,
+          "sd": 8.1,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "polycystic_ovary_syndrome",
+            "what": "PCOS by NIH/Rotterdam criteria",
+            "location": {
+              "where": "Methods, PCOS participants",
+              "quote": "PCOS was defined by confirmed oligomenorrhea, anovulation, and clinical/biochemical signs of hyperandrogenemia according to the NIH/Rotterdam criteria"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "rq_basal_normal_bmi",
+      "description": "Basal respiratory quotient, normal BMI women (Table 2, basal state)",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_normal_bmi"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.84,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.03,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row RQ, Basal Normal BMI column",
+        "quote": "RQ | 0.84 ± 0.03"
+      }
+    },
+    {
+      "id": "rq_basal_obese",
+      "description": "Basal respiratory quotient, women with obesity (Table 2, basal state)",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.82,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.02,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, row RQ, Basal Obese column",
+        "quote": "RQ | 0.82 ± 0.02"
+      }
+    },
+    {
+      "id": "rq_basal_t2dm",
+      "description": "Basal respiratory quotient, women with T2DM (Table 2, basal state)",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_t2dm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.83,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.05,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 2, row RQ, Basal T2DM column",
+        "quote": "RQ | 0.83 ± 0.05"
+      }
+    },
+    {
+      "id": "rq_basal_pcos",
+      "description": "Basal respiratory quotient, women with PCOS (Table 2, basal state)",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_pcos"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.76,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.04,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 2, row RQ, Basal PCOS column",
+        "quote": "RQ | 0.76 ± 0.04"
+      }
+    },
+    {
+      "id": "glucose_fasting_normal_bmi",
+      "description": "Fasting glucose, normal BMI women (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_normal_bmi"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.3,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row Fasting Glucose, Normal BMI column",
+        "quote": "Fasting Glucose (mg/dL) | 75.6 ± 9.3"
+      }
+    },
+    {
+      "id": "glucose_fasting_obese",
+      "description": "Fasting glucose, women with obesity (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 104.5,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 30.9,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row Fasting Glucose, Obese column",
+        "quote": "Fasting Glucose (mg/dL) | 104.5 ± 30.9"
+      }
+    },
+    {
+      "id": "glucose_fasting_t2dm",
+      "description": "Fasting glucose, women with T2DM (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_t2dm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 136.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 39.3,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, row Fasting Glucose, T2DM column",
+        "quote": "Fasting Glucose (mg/dL) | 136.7 ± 39.3"
+      }
+    },
+    {
+      "id": "glucose_fasting_pcos",
+      "description": "Fasting glucose, women with PCOS (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_pcos"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 90.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.9,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row Fasting Glucose, PCOS column",
+        "quote": "Fasting Glucose (mg/dL) | 90.0 ± 6.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Insulin-stimulated RQ, carbohydrate oxidation, GDR, non-oxidative glucose metabolism and delta-RQ during the 80 mU/m2/min hyperinsulinemic euglycemic clamp (Table 2, Fig. 1); plasma insulin during the clamp is not printed",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Basal carbohydrate oxidation in mg/kgFFM/min (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "PCOS insulin-sensitive vs insulin-resistant subgroups (Table 3), chosen by glucose disposal rate",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Androgen, SHBG, free androgen index and VAT values (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "Fig. 1 error-bar values duplicated in Table 2 and the text",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

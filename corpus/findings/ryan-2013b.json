@@ -1,0 +1,645 @@
+{
+  "paper": "ryan-2013b",
+  "citation": {
+    "authors": "Ryan AS, McLenithan JC, Zietowski GM",
+    "title": "Accelerated metabolic susceptibility to type 2 diabetes in older women with a history of gestational diabetes",
+    "journal": "Endocrine Connections",
+    "year": 2013,
+    "doi": "10.1530/ec-12-0072",
+    "pmid": "23781323",
+    "pmcid": "PMC3680953"
+  },
+  "population": {
+    "n": 73,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "73 overweight/obese (BMI 25-40), sedentary women aged 38-65: pre- and postmenopausal women with prior GDM, postmenopausal controls, and postmenopausal women with T2DM. Each arm's age and BMI are given in the protocol overrides (Table 1 mean±SEM; SD computed as SEM x sqrt(n)).",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "fasted_pre_gdm",
+      "description": "Premenopausal prior-GDM women, morning after 12 h overnight fast, fasting blood sample",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 44.0,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.4,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "gestational_diabetes_history",
+            "what": "prior history of GDM (5-32 years ago)",
+            "location": {
+              "where": "Materials and methods",
+              "quote": "had a prior history of GDM (5–32 years ago)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_post_gdm",
+      "description": "Postmenopausal prior-GDM women, morning after 12 h overnight fast, fasting blood sample",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 58.0,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.3,
+          "sd": 3.6,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "gestational_diabetes_history",
+            "what": "prior history of GDM (5-32 years ago)",
+            "location": {
+              "where": "Materials and methods",
+              "quote": "had a prior history of GDM (5–32 years ago)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_control",
+      "description": "Postmenopausal women without GDM history (17 NGT, 9 IGT), morning after 12 h overnight fast, fasting blood sample",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 57.0,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.2,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": []
+      }
+    },
+    {
+      "name": "fasted_t2dm",
+      "description": "Postmenopausal women with T2DM, morning after 12 h overnight fast, fasting blood sample",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 59.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.6,
+          "sd": 5.6,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "postmenopausal women with T2DM without a history of GDM",
+            "location": {
+              "where": "Materials and methods",
+              "quote": "16 postmenopausal women had T2DM without a history of GDM"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_pre_gdm",
+      "description": "75 g OGTT in premenopausal prior-GDM women after 12 h overnight fast, 2 h glucose sample",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 44.0,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.4,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "gestational_diabetes_history",
+            "what": "prior history of GDM (5-32 years ago)",
+            "location": {
+              "where": "Materials and methods",
+              "quote": "had a prior history of GDM (5–32 years ago)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_post_gdm",
+      "description": "75 g OGTT in postmenopausal prior-GDM women after 12 h overnight fast, 2 h glucose sample",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 58.0,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.3,
+          "sd": 3.6,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "gestational_diabetes_history",
+            "what": "prior history of GDM (5-32 years ago)",
+            "location": {
+              "where": "Materials and methods",
+              "quote": "had a prior history of GDM (5–32 years ago)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_control",
+      "description": "75 g OGTT in postmenopausal controls after 12 h overnight fast, 2 h glucose sample",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 57.0,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.2,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": []
+      }
+    },
+    {
+      "name": "ogtt_t2dm",
+      "description": "75 g OGTT in postmenopausal women with T2DM after 12 h overnight fast, 2 h glucose sample",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 59.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.6,
+          "sd": 5.6,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "postmenopausal women with T2DM without a history of GDM",
+            "location": {
+              "where": "Materials and methods",
+              "quote": "16 postmenopausal women had T2DM without a history of GDM"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_pre_gdm",
+      "description": "Fasting plasma glucose, premenopausal prior-GDM women (Table 3 column 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_pre_gdm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting plasma glucose', premenopausal GDM column",
+        "quote": "Fasting plasma glucose (mmol/l) | 5.5±0.2 | 5.9±0.2 | 5.5±0.1"
+      }
+    },
+    {
+      "id": "fasting_glucose_post_gdm",
+      "description": "Fasting plasma glucose, postmenopausal prior-GDM women (Table 3 column 2)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_post_gdm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting plasma glucose', postmenopausal GDM column",
+        "quote": "Fasting plasma glucose (mmol/l) | 5.5±0.2 | 5.9±0.2 | 5.5±0.1"
+      }
+    },
+    {
+      "id": "fasting_glucose_control",
+      "description": "Fasting plasma glucose, postmenopausal controls (Table 3 column 3)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 26
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting plasma glucose', postmenopausal controls column",
+        "quote": "Fasting plasma glucose (mmol/l) | 5.5±0.2 | 5.9±0.2 | 5.5±0.1"
+      }
+    },
+    {
+      "id": "fasting_glucose_t2dm",
+      "description": "Fasting plasma glucose, postmenopausal women with T2DM (Table 3 column 4)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_t2dm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting plasma glucose', T2DM column",
+        "quote": "Fasting plasma glucose (mmol/l) | 5.5±0.2 | 5.9±0.2 | 5.5±0.1 | 7.1±0.4"
+      }
+    },
+    {
+      "id": "fasting_insulin_pre_gdm",
+      "description": "Fasting plasma insulin, premenopausal prior-GDM women",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_pre_gdm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 70.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 15.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting plasma insulin', premenopausal GDM column",
+        "quote": "Fasting plasma insulin (pmol/l) | 70±15 | 90±11 | 71±5"
+      }
+    },
+    {
+      "id": "fasting_insulin_post_gdm",
+      "description": "Fasting plasma insulin, postmenopausal prior-GDM women",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_post_gdm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 90.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 11.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting plasma insulin', postmenopausal GDM column",
+        "quote": "Fasting plasma insulin (pmol/l) | 70±15 | 90±11 | 71±5"
+      }
+    },
+    {
+      "id": "fasting_insulin_control",
+      "description": "Fasting plasma insulin, postmenopausal controls",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 26
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting plasma insulin', postmenopausal controls column",
+        "quote": "Fasting plasma insulin (pmol/l) | 70±15 | 90±11 | 71±5"
+      }
+    },
+    {
+      "id": "fasting_insulin_t2dm",
+      "description": "Fasting plasma insulin, postmenopausal women with T2DM",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_t2dm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 120.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 27.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting plasma insulin', T2DM column",
+        "quote": "Fasting plasma insulin (pmol/l) | 70±15 | 90±11 | 71±5 | 120±27"
+      }
+    },
+    {
+      "id": "ogtt_g120_pre_gdm",
+      "description": "Plasma glucose at 120 min of the 75 g OGTT, premenopausal prior-GDM women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_pre_gdm"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 8.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose at 120 min of OGTT', premenopausal GDM column",
+        "quote": "Glucoseat 120 min of OGTT (mmol/l) | 8.3±0.9 | 9.2±0.7"
+      }
+    },
+    {
+      "id": "ogtt_g120_post_gdm",
+      "description": "Plasma glucose at 120 min of the 75 g OGTT, postmenopausal prior-GDM women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_post_gdm"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 9.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose at 120 min of OGTT', postmenopausal GDM column",
+        "quote": "Glucoseat 120 min of OGTT (mmol/l) | 8.3±0.9 | 9.2±0.7"
+      }
+    },
+    {
+      "id": "ogtt_g120_control",
+      "description": "Plasma glucose at 120 min of the 75 g OGTT, postmenopausal controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 6.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 26
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose at 120 min of OGTT', postmenopausal controls column",
+        "quote": "Glucoseat 120 min of OGTT (mmol/l) | 8.3±0.9 | 9.2±0.7† | 6.7±0.4"
+      }
+    },
+    {
+      "id": "ogtt_g120_t2dm",
+      "description": "Plasma glucose at 120 min of the 75 g OGTT, postmenopausal women with T2DM",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_t2dm"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 13.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose at 120 min of OGTT', T2DM column",
+        "quote": "Glucoseat 120 min of OGTT (mmol/l) | 8.3±0.9 | 9.2±0.7† | 6.7±0.4 | 13.4±0.6"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose utilization (M), nonoxidative and oxidative glucose disposal during the last 30 min of the 3 h hyperinsulinemic-euglycemic clamp (Table 3). Clamp insulin was a 240 pmol/m2/min infusion; the measured plateau levels are printed, but the M values are per kg fat-free mass.",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Insulin at 120 min of OGTT (Table 3); the control value 504±14 looks inconsistent with the other SEMs, so none of the four groups' values was entered",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Blood pressure and lipoprotein lipids (Table 2) and body composition, VAT, SAT and VO2max (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Correlations of M with age, WHR, fat mass and other variables in the GDM history group (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_disposal_per_ffm"
+      }
+    }
+  ]
+}

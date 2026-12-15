@@ -1,0 +1,1072 @@
+{
+  "paper": "okoye-2026",
+  "citation": {
+    "authors": "Okoye SI, Carlson R, Dallmier K et al.",
+    "title": "Substituting Refined Flour with Soy Flour Improves Postprandial Glycemic Responses in Staple Foods Without Reducing Consumer Acceptability",
+    "journal": "Nutrients",
+    "year": 2026,
+    "doi": "10.3390/nu18081173",
+    "pmid": "42074986",
+    "pmcid": "PMC13118633"
+  },
+  "population": {
+    "n": 17,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 31.8,
+      "sd": 4.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.5,
+      "sd": 3.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "17 adults aged 21-45 with overweight or obesity (BMI 25 to <40), no diabetes; some did more than one food matrix (10 bread, 10 tortilla, 8 arepa). Age and BMI are the bread group's mean (SD) from Table 2."
+  },
+  "protocols": [
+    {
+      "name": "bread0",
+      "description": "Control white bread (0% soy flour), Table 1: 70.5 g carbohydrate, 9.0 g protein, 6.0 g fat, eaten with 8 oz water within 10 min after a 12 h fast",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 70.5,
+          "fat_g": 6.0,
+          "protein_g": 9.0,
+          "form": "solid",
+          "food": "white wheat bread, 0% soy flour"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "bread10",
+      "description": "Bread with 10% soy flour, Table 1: 66.0 g carbohydrate, 13.5 g protein, 6.0 g fat",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 66.0,
+          "fat_g": 6.0,
+          "protein_g": 13.5,
+          "form": "solid",
+          "food": "white wheat bread, 10% soy flour"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "bread30",
+      "description": "Bread with 30% soy flour, Table 1: 58.5 g carbohydrate, 21.0 g protein, 6.0 g fat",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 58.5,
+          "fat_g": 6.0,
+          "protein_g": 21.0,
+          "form": "solid",
+          "food": "white wheat bread, 30% soy flour"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "tortilla0",
+      "description": "Control wheat tortilla (0% soy), Table 1: 68.8 g carbohydrate, 9.6 g protein, 14.4 g fat",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 68.8,
+          "fat_g": 14.4,
+          "protein_g": 9.6,
+          "form": "solid",
+          "food": "wheat tortilla, 0% soy flour"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "tortilla10",
+      "description": "Tortilla with 10% soy flour, Table 1: 65.6 g carbohydrate, 12.8 g protein, 14.4 g fat",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 65.6,
+          "fat_g": 14.4,
+          "protein_g": 12.8,
+          "form": "solid",
+          "food": "wheat tortilla, 10% soy flour"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "tortilla30",
+      "description": "Tortilla with 30% soy flour, Table 1: 58.0 g carbohydrate, 21.6 g protein, 14.9 g fat",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 58.0,
+          "fat_g": 14.9,
+          "protein_g": 21.6,
+          "form": "solid",
+          "food": "wheat tortilla, 30% soy flour"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "arepa0",
+      "description": "Control corn arepa (0% soy), Table 1: 70.0 g carbohydrate, 8.4 g protein, 2.8 g fat; eaten over 20 min (entered at t=0)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 70.0,
+          "fat_g": 2.8,
+          "protein_g": 8.4,
+          "form": "solid",
+          "food": "corn arepa, 0% soy flour"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "arepa30",
+      "description": "Arepa with 30% soy flour, Table 1: 61.1 g carbohydrate, 21.4 g protein, 3.1 g fat; eaten over 20 min (entered at t=0)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 61.1,
+          "fat_g": 3.1,
+          "protein_g": 21.4,
+          "form": "solid",
+          "food": "corn arepa, 30% soy flour"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "bread0_gluc_auc",
+      "description": "Glucose AUC (trapezoid over samples 0-120 min; total area) after 0% soy bread; table value 1.43e4 multiplied out",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "bread0"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 14300.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 400.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, Bread 0% column",
+        "quote": "AUC, mg·min/dL × 104 ± SEM | 1.43 ± 0.04"
+      }
+    },
+    {
+      "id": "bread10_gluc_auc",
+      "description": "Glucose AUC after 10% soy bread; 1.40e4 multiplied out",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "bread10"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 14000.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 400.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, Bread 10% column",
+        "quote": "AUC, mg·min/dL × 104 ± SEM | 1.43 ± 0.04 a | 1.40 ± 0.04"
+      }
+    },
+    {
+      "id": "bread30_gluc_auc",
+      "description": "Glucose AUC after 30% soy bread; 1.33e4 multiplied out",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "bread30"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 13300.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 500.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, Bread 30% column",
+        "quote": "AUC, mg·min/dL × 104 ± SEM | 1.43 ± 0.04 a | 1.40 ± 0.04 a,b | 1.33 ± 0.05"
+      }
+    },
+    {
+      "id": "tortilla0_gluc_auc",
+      "description": "Glucose AUC after 0% soy tortilla; 1.43e4 multiplied out",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "tortilla0"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 14300.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 700.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, Tortilla 0% column",
+        "quote": "1.43 ± 0.07"
+      }
+    },
+    {
+      "id": "tortilla10_gluc_auc",
+      "description": "Glucose AUC after 10% soy tortilla; 1.39e4 multiplied out",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "tortilla10"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 13900.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 600.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, Tortilla 10% column",
+        "quote": "1.39 ± 0.06"
+      }
+    },
+    {
+      "id": "tortilla30_gluc_auc",
+      "description": "Glucose AUC after 30% soy tortilla; 1.34e4 multiplied out",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "tortilla30"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 13400.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 300.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, Tortilla 30% column",
+        "quote": "1.34 ± 0.03"
+      }
+    },
+    {
+      "id": "arepa0_gluc_auc",
+      "description": "Glucose AUC after 0% soy arepa; 1.46e4 multiplied out",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "arepa0"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 14600.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 400.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, Arepa 0% column",
+        "quote": "1.46 ± 0.04"
+      }
+    },
+    {
+      "id": "arepa30_gluc_auc",
+      "description": "Glucose AUC after 30% soy arepa; 1.41e4 multiplied out",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "arepa30"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 14100.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 400.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, Arepa 30% column",
+        "quote": "1.46 ± 0.04 | 1.41 ± 0.04"
+      }
+    },
+    {
+      "id": "bread0_gluc_peak",
+      "description": "Peak glucose, 0% soy bread",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "bread0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 145.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.7,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, Bread 0% column",
+        "quote": "Peak, mg/dL ± SEM | 145.6 ± 5.7"
+      }
+    },
+    {
+      "id": "bread10_gluc_peak",
+      "description": "Peak glucose, 10% soy bread",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "bread10"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 138.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.6,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, Bread 10% column",
+        "quote": "Peak, mg/dL ± SEM | 145.6 ± 5.7 a | 138.6 ± 4.6"
+      }
+    },
+    {
+      "id": "bread30_gluc_peak",
+      "description": "Peak glucose, 30% soy bread",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "bread30"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 130.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, Bread 30% column",
+        "quote": "Peak, mg/dL ± SEM | 145.6 ± 5.7 a | 138.6 ± 4.6 a,b | 130.7 ± 5.0"
+      }
+    },
+    {
+      "id": "tortilla0_gluc_peak",
+      "description": "Peak glucose, 0% soy tortilla",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "tortilla0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 134.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, Tortilla 0% column",
+        "quote": "134.2 ± 7.0"
+      }
+    },
+    {
+      "id": "tortilla10_gluc_peak",
+      "description": "Peak glucose, 10% soy tortilla",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "tortilla10"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 131.3,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, Tortilla 10% column",
+        "quote": "131.3 ± 5.4"
+      }
+    },
+    {
+      "id": "tortilla30_gluc_peak",
+      "description": "Peak glucose, 30% soy tortilla",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "tortilla30"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 127.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.9,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, Tortilla 30% column",
+        "quote": "127.8 ± 4.9"
+      }
+    },
+    {
+      "id": "arepa0_gluc_peak",
+      "description": "Peak glucose, 0% soy arepa",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "arepa0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 141.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, Arepa 0% column",
+        "quote": "141.4 ± 4.0"
+      }
+    },
+    {
+      "id": "arepa30_gluc_peak",
+      "description": "Peak glucose, 30% soy arepa",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "arepa30"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 143.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.5,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, Arepa 30% column",
+        "quote": "141.4 ± 4.0 | 143.2 ± 4.5"
+      }
+    },
+    {
+      "id": "bread0_ins_auc",
+      "description": "Insulin AUC after 0% soy bread; 1.02e4 multiplied out",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "bread0"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 10200.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2900.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Bread 0% column",
+        "quote": "AUC, uU·min/mL × 104 ± SEM | 1.02 ± 0.29"
+      }
+    },
+    {
+      "id": "bread10_ins_auc",
+      "description": "Insulin AUC after 10% soy bread; 0.91e4 multiplied out",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "bread10"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 9100.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1500.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Bread 10% column",
+        "quote": "1.02 ± 0.29 | 0.91 ± 0.15"
+      }
+    },
+    {
+      "id": "bread30_ins_auc",
+      "description": "Insulin AUC after 30% soy bread; 0.92e4 multiplied out",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "bread30"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 9200.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1600.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Bread 30% column",
+        "quote": "1.02 ± 0.29 | 0.91 ± 0.15 | 0.92 ± 0.16"
+      }
+    },
+    {
+      "id": "tortilla0_ins_auc",
+      "description": "Insulin AUC after 0% soy tortilla; 0.78e4 multiplied out",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "tortilla0"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 7800.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1000.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Tortilla 0% column",
+        "quote": "0.78 ± 0.10"
+      }
+    },
+    {
+      "id": "tortilla10_ins_auc",
+      "description": "Insulin AUC after 10% soy tortilla; 0.77e4 multiplied out",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "tortilla10"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 7700.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 800.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Tortilla 10% column",
+        "quote": "0.77 ± 0.08"
+      }
+    },
+    {
+      "id": "tortilla30_ins_auc",
+      "description": "Insulin AUC after 30% soy tortilla; 0.71e4 multiplied out",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "tortilla30"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 7100.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 900.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Tortilla 30% column",
+        "quote": "0.71 ± 0.09"
+      }
+    },
+    {
+      "id": "arepa0_ins_auc",
+      "description": "Insulin AUC after 0% soy arepa; 0.84e4 multiplied out",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "arepa0"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 8400.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1400.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 4, Arepa 0% column",
+        "quote": "0.84 ± 0.14"
+      }
+    },
+    {
+      "id": "arepa30_ins_auc",
+      "description": "Insulin AUC after 30% soy arepa; 0.93e4 multiplied out",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "arepa30"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 9300.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1800.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 4, Arepa 30% column",
+        "quote": "0.84 ± 0.14 | 0.93 ± 0.18"
+      }
+    },
+    {
+      "id": "bread0_ins_peak",
+      "description": "Peak insulin, 0% soy bread",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "bread0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 158.16,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 33.83,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Bread 0% column",
+        "quote": "Peak, uU/mL ± SEM | 158.16 ± 33.83"
+      }
+    },
+    {
+      "id": "bread10_ins_peak",
+      "description": "Peak insulin, 10% soy bread",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "bread10"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 114.11,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 20.82,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Bread 10% column",
+        "quote": "158.16 ± 33.83 | 114.11 ± 20.82"
+      }
+    },
+    {
+      "id": "bread30_ins_peak",
+      "description": "Peak insulin, 30% soy bread",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "bread30"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 127.15,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 21.76,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Bread 30% column",
+        "quote": "158.16 ± 33.83 | 114.11 ± 20.82 | 127.15 ± 21.76"
+      }
+    },
+    {
+      "id": "tortilla0_ins_peak",
+      "description": "Peak insulin, 0% soy tortilla",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "tortilla0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 95.22,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 13.78,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Tortilla 0% column",
+        "quote": "95.22 ± 13.78"
+      }
+    },
+    {
+      "id": "tortilla10_ins_peak",
+      "description": "Peak insulin, 10% soy tortilla",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "tortilla10"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 101.47,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 12.57,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Tortilla 10% column",
+        "quote": "101.47 ± 12.57"
+      }
+    },
+    {
+      "id": "tortilla30_ins_peak",
+      "description": "Peak insulin, 30% soy tortilla",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "tortilla30"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 93.23,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 14.76,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, Tortilla 30% column",
+        "quote": "93.23 ± 14.76"
+      }
+    },
+    {
+      "id": "arepa0_ins_peak",
+      "description": "Peak insulin, 0% soy arepa",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "arepa0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 107.96,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 20.9,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 4, Arepa 0% column",
+        "quote": "107.96 ± 20.90"
+      }
+    },
+    {
+      "id": "arepa30_ins_peak",
+      "description": "Peak insulin, 30% soy arepa",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "arepa30"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 129.57,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 23.66,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 4, Arepa 30% column",
+        "quote": "107.96 ± 20.90 | 129.57 ± 23.66"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose and insulin time-course curves at 0, 15, 30, 60, 90, 120 min (Figure 3) for each matrix and soy level",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Time to peak glucose and insulin (Tables 3 and 4)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Hunger, satiety and liking VAS ratings (Figures 4 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "Soy flour substitution level itself (starch-protein matrix, soy fibre) beyond the printed grams of carbohydrate, protein and fat",
+      "missing": {
+        "kind": "input",
+        "name": "meal_details_not_read"
+      }
+    }
+  ]
+}

@@ -1,0 +1,616 @@
+{
+  "paper": "cropano-2017",
+  "citation": {
+    "authors": "Cropano C, Santoro N, Groop L et al.",
+    "title": "The rs7903146 Variant in the TCF7L2 Gene Increases the Risk of Prediabetes/Type 2 Diabetes in Obese Adolescents by Impairing β-Cell Function and Hepatic Insulin Sensitivity",
+    "journal": "Diabetes Care",
+    "year": 2017,
+    "doi": "10.2337/dc17-0290",
+    "pmid": "28611053",
+    "pmcid": "PMC5521977"
+  },
+  "population": {
+    "n": 955,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 13.3,
+      "sd": 3.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "955 obese children and adolescents (394 boys, 561 girls) from the multiethnic Yale PYOD cohort; BMI is given only as z score (2.15 ± 0.70), so bmi is left null. Per-genotype and ethnicity arms use Table 1 age mean ± SD.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "fasted_cauc_cc",
+      "description": "Fasting sample (08:00, 12 h overnight fast), Caucasians CC genotype",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 14.2,
+          "sd": 3.9,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "Caucasians",
+            "location": {
+              "where": "Methods, Assessment of Insulin Secretion",
+              "quote": "290 Caucasians, 176 African Americans, and 198 Hispanics"
+            }
+          },
+          {
+            "name": "tcf7l2_rs7903146_genotype",
+            "what": "CC (non-risk) genotype",
+            "location": {
+              "where": "Results, Clinical Phenotypes",
+              "quote": "The frequency of the TCF7L2 rs7903146 minor allele (T) was 0.336 in Caucasians"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_cauc_ct",
+      "description": "Fasting sample (08:00, 12 h overnight fast), Caucasians CT genotype",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 13.6,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "Caucasians",
+            "location": {
+              "where": "Methods, Assessment of Insulin Secretion",
+              "quote": "290 Caucasians, 176 African Americans, and 198 Hispanics"
+            }
+          },
+          {
+            "name": "tcf7l2_rs7903146_genotype",
+            "what": "CT genotype",
+            "location": {
+              "where": "Results, Clinical Phenotypes",
+              "quote": "The frequency of the TCF7L2 rs7903146 minor allele (T) was 0.336 in Caucasians"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_cauc_tt",
+      "description": "Fasting sample (08:00, 12 h overnight fast), Caucasians TT genotype",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 13.2,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "Caucasians",
+            "location": {
+              "where": "Methods, Assessment of Insulin Secretion",
+              "quote": "290 Caucasians, 176 African Americans, and 198 Hispanics"
+            }
+          },
+          {
+            "name": "tcf7l2_rs7903146_genotype",
+            "what": "TT (risk) genotype",
+            "location": {
+              "where": "Results, Clinical Phenotypes",
+              "quote": "The frequency of the TCF7L2 rs7903146 minor allele (T) was 0.336 in Caucasians"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_aa_cc",
+      "description": "Fasting sample (08:00, 12 h overnight fast), African Americans CC genotype",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 13.3,
+          "sd": 3.4,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_african_american",
+            "what": "African Americans",
+            "location": {
+              "where": "Methods, Assessment of Insulin Secretion",
+              "quote": "290 Caucasians, 176 African Americans, and 198 Hispanics"
+            }
+          },
+          {
+            "name": "tcf7l2_rs7903146_genotype",
+            "what": "CC (non-risk) genotype",
+            "location": {
+              "where": "Results, Clinical Phenotypes",
+              "quote": "The frequency of the TCF7L2 rs7903146 minor allele (T) was 0.336 in Caucasians"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_aa_ct",
+      "description": "Fasting sample (08:00, 12 h overnight fast), African Americans CT genotype",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 13.3,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_african_american",
+            "what": "African Americans",
+            "location": {
+              "where": "Methods, Assessment of Insulin Secretion",
+              "quote": "290 Caucasians, 176 African Americans, and 198 Hispanics"
+            }
+          },
+          {
+            "name": "tcf7l2_rs7903146_genotype",
+            "what": "CT genotype",
+            "location": {
+              "where": "Results, Clinical Phenotypes",
+              "quote": "The frequency of the TCF7L2 rs7903146 minor allele (T) was 0.336 in Caucasians"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_aa_tt",
+      "description": "Fasting sample (08:00, 12 h overnight fast), African Americans TT genotype",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 14.3,
+          "sd": 4.3,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_african_american",
+            "what": "African Americans",
+            "location": {
+              "where": "Methods, Assessment of Insulin Secretion",
+              "quote": "290 Caucasians, 176 African Americans, and 198 Hispanics"
+            }
+          },
+          {
+            "name": "tcf7l2_rs7903146_genotype",
+            "what": "TT (risk) genotype",
+            "location": {
+              "where": "Results, Clinical Phenotypes",
+              "quote": "The frequency of the TCF7L2 rs7903146 minor allele (T) was 0.336 in Caucasians"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_hisp_cc",
+      "description": "Fasting sample (08:00, 12 h overnight fast), Hispanics CC genotype",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 12.3,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_hispanic",
+            "what": "Hispanics",
+            "location": {
+              "where": "Methods, Assessment of Insulin Secretion",
+              "quote": "290 Caucasians, 176 African Americans, and 198 Hispanics"
+            }
+          },
+          {
+            "name": "tcf7l2_rs7903146_genotype",
+            "what": "CC (non-risk) genotype",
+            "location": {
+              "where": "Results, Clinical Phenotypes",
+              "quote": "The frequency of the TCF7L2 rs7903146 minor allele (T) was 0.336 in Caucasians"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_hisp_ct",
+      "description": "Fasting sample (08:00, 12 h overnight fast), Hispanics CT genotype",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 13.1,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_hispanic",
+            "what": "Hispanics",
+            "location": {
+              "where": "Methods, Assessment of Insulin Secretion",
+              "quote": "290 Caucasians, 176 African Americans, and 198 Hispanics"
+            }
+          },
+          {
+            "name": "tcf7l2_rs7903146_genotype",
+            "what": "CT genotype",
+            "location": {
+              "where": "Results, Clinical Phenotypes",
+              "quote": "The frequency of the TCF7L2 rs7903146 minor allele (T) was 0.336 in Caucasians"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_hisp_tt",
+      "description": "Fasting sample (08:00, 12 h overnight fast), Hispanics TT genotype",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 11.8,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_hispanic",
+            "what": "Hispanics",
+            "location": {
+              "where": "Methods, Assessment of Insulin Secretion",
+              "quote": "290 Caucasians, 176 African Americans, and 198 Hispanics"
+            }
+          },
+          {
+            "name": "tcf7l2_rs7903146_genotype",
+            "what": "TT (risk) genotype",
+            "location": {
+              "where": "Results, Clinical Phenotypes",
+              "quote": "The frequency of the TCF7L2 rs7903146 minor allele (T) was 0.336 in Caucasians"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_cauc_cc",
+      "description": "Fasting plasma glucose, Caucasians CC (Table 1; baseline samples at -15 and 0 min, table does not say which is printed, entered as a fasted morning value)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_cauc_cc"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 90.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.3,
+        "n": 174
+      },
+      "location": {
+        "where": "Table 1, Caucasians CC column",
+        "quote": "Fasting glucose (mg/dL) | 90.2 ± 8.3"
+      }
+    },
+    {
+      "id": "fasting_glucose_cauc_ct",
+      "description": "Fasting plasma glucose, Caucasians CT (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_cauc_ct"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 91.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.3,
+        "n": 187
+      },
+      "location": {
+        "where": "Table 1, Caucasians CT column",
+        "quote": "Fasting glucose (mg/dL) | 90.2 ± 8.3 | 91.2 ± 8.3"
+      }
+    },
+    {
+      "id": "fasting_glucose_cauc_tt",
+      "description": "Fasting plasma glucose, Caucasians TT (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_cauc_tt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 93.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.3,
+        "n": 42
+      },
+      "location": {
+        "where": "Table 1, Caucasians TT column",
+        "quote": "Fasting glucose (mg/dL) | 90.2 ± 8.3 | 91.2 ± 8.3 | 93.9 ± 10.3"
+      }
+    },
+    {
+      "id": "fasting_glucose_aa_cc",
+      "description": "Fasting plasma glucose, African Americans CC (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_aa_cc"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 91.5,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.6,
+        "n": 140
+      },
+      "location": {
+        "where": "Table 1, African Americans CC column",
+        "quote": "Fasting glucose (mg/dL) | 90.2 ± 8.3 | 91.2 ± 8.3 | 93.9 ± 10.3 | 0.036 | 91.5 ± 8.6"
+      }
+    },
+    {
+      "id": "fasting_glucose_aa_ct",
+      "description": "Fasting plasma glucose, African Americans CT (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_aa_ct"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 92.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.6,
+        "n": 107
+      },
+      "location": {
+        "where": "Table 1, African Americans CT column",
+        "quote": "91.5 ± 8.6 | 92.1 ± 8.6"
+      }
+    },
+    {
+      "id": "fasting_glucose_aa_tt",
+      "description": "Fasting plasma glucose, African Americans TT (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_aa_tt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 93.3,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.1,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, African Americans TT column",
+        "quote": "91.5 ± 8.6 | 92.1 ± 8.6 | 93.3 ± 7.1"
+      }
+    },
+    {
+      "id": "fasting_glucose_hisp_cc",
+      "description": "Fasting plasma glucose, Hispanics CC (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_hisp_cc"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 91.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.7,
+        "n": 141
+      },
+      "location": {
+        "where": "Table 1, Hispanics CC column",
+        "quote": "91.6 ± 7.7"
+      }
+    },
+    {
+      "id": "fasting_glucose_hisp_ct",
+      "description": "Fasting plasma glucose, Hispanics CT (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_hisp_ct"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 92.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.6,
+        "n": 119
+      },
+      "location": {
+        "where": "Table 1, Hispanics CT column",
+        "quote": "91.6 ± 7.7 | 92.7 ± 8.6"
+      }
+    },
+    {
+      "id": "fasting_glucose_hisp_tt",
+      "description": "Fasting plasma glucose, Hispanics TT (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_hisp_tt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 16
+      },
+      "value": 96.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.0,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, Hispanics TT column",
+        "quote": "91.6 ± 7.7 | 92.7 ± 8.6 | 96.6 ± 12.0"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "2-h glucose by genotype and ethnicity (Table 1); the OGTT dose was 1.75 g/kg up to 75 g and the group body weight is not printed, so the load in grams cannot be written",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Insulin, WBISI, IGI, DI and oral minimal model indices (Φb, Φd, Φs, Φtotal, SI) by genotype (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "oral_minimal_model_indices"
+      }
+    },
+    {
+      "what": "Percent suppression of endogenous glucose production during 8 and 80 mU/m2/min clamp by genotype (Figure 3); the error bars are not labelled as SD or SEM",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Proinsulin to C-peptide ratio by genotype (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "proinsulin"
+      }
+    },
+    {
+      "what": "Odds ratios for IGT and for progression to IGT/T2D at follow-up",
+      "missing": {
+        "kind": "operator",
+        "name": "odds_ratio"
+      }
+    }
+  ]
+}

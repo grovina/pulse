@@ -1,0 +1,167 @@
+{
+  "paper": "hjbjerre-2011",
+  "citation": {
+    "authors": "Højbjerre L, Sonne MP, Alibegovic AC et al.",
+    "title": "Impact of Physical Inactivity on Adipose Tissue Low-Grade Inflammation in First-Degree Relatives of Type 2 Diabetic Patients",
+    "journal": "Diabetes Care",
+    "year": 2011,
+    "doi": "10.2337/dc11-0631",
+    "pmid": "21836102",
+    "pmcid": "PMC3177724"
+  },
+  "population": {
+    "n": 33,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "33 young white men: 13 first-degree relatives (FDR) of type 2 diabetic patients and 20 controls (CON) without a family history of diabetes. Inclusion: age 20-30 years, fasting plasma glucose <6.1 mmol/L, VO2max 35-55 mL/kg/min, BMI 18.5-24.9 kg/m2. No age summary is printed. BMI is entered per arm as mean and SD, with SD computed as SE x sqrt(n) from the printed 24.9 +/- 0.9 (FDR, n=13) and 24.1 +/- 0.5 (CON, n=20)."
+  },
+  "protocols": [
+    {
+      "name": "con_basal",
+      "description": "Control men, fasted basal state before bed rest (arterial plasma sampled in the basal period of the experimental day)",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 24.1,
+          "sd": 2.2,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fdr_basal",
+      "description": "First-degree relatives of type 2 diabetic patients, fasted basal state before bed rest (arterial plasma sampled in the basal period of the experimental day)",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 24.9,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "family_history_type_2_diabetes",
+            "what": "first-degree relatives of patients with type 2 diabetes",
+            "location": {
+              "where": "Subjects",
+              "quote": "13 FDRs of patients with type 2 diabetes"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "basal_leptin_fdr_minus_con",
+      "description": "Basal arterial plasma leptin before bed rest, FDR minus CON (difference from linear mixed model; n=13 is the FDR arm, the smaller group)",
+      "marker": "leptin",
+      "statistic": "delta_means",
+      "protocols": [
+        "con_basal",
+        "fdr_basal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 5369.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 1031.0,
+        "high": 9708.0,
+        "level": 95,
+        "n": 13
+      },
+      "location": {
+        "where": "Results, Arterial plasma adipokines, CRP, and insulin",
+        "quote": "difference between groups: leptin: 5,369 pg/mL [95% CI 1,031–9,708]"
+      }
+    },
+    {
+      "id": "basal_insulin_fdr_minus_con",
+      "description": "Basal arterial plasma insulin before bed rest, FDR minus CON (difference from linear mixed model; n=13 is the FDR arm, the smaller group)",
+      "marker": "insulin",
+      "statistic": "delta_means",
+      "protocols": [
+        "con_basal",
+        "fdr_basal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 15.6,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 2.1,
+        "high": 29.0,
+        "level": 95,
+        "n": 13
+      },
+      "location": {
+        "where": "Results, Arterial plasma adipokines, CRP, and insulin",
+        "quote": "insulin: 15.6 pmol/L [2.1–29.0]"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Whole-body insulin sensitivity (M value) before and after bed rest, FDR vs CON (Results). The clamp used an insulin infusion rate of 40 mU/min/m2 and no plasma insulin level is printed.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Effects of 10 days of strict bed rest on plasma adiponectin, TNF-alpha and IL-10, and on adipose tissue gene expression (Results, Figures 1 and 2)",
+      "missing": {
+        "kind": "input",
+        "name": "bed_rest"
+      }
+    },
+    {
+      "what": "Plasma adiponectin, IL-6, TNF-alpha, MCP-1, IL-10 and CRP, and microdialysate adipokines (Table 1) and adipose mRNA expression (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipokines_cytokines"
+      }
+    },
+    {
+      "what": "Plasma leptin and insulin absolute levels by group, basal and insulin-stimulated (Figure 1 bars)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Body fat percentage, trunk/total fat mass and VO2max, FDR vs CON",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

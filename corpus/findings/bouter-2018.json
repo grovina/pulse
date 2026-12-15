@@ -1,0 +1,361 @@
+{
+  "paper": "bouter-2018",
+  "citation": {
+    "authors": "Bouter K, Bakker G, Levin E et al.",
+    "title": "Differential metabolic effects of oral butyrate treatment in lean versus metabolic syndrome subjects",
+    "journal": "Clinical and Translational Gastroenterology",
+    "year": 2018,
+    "doi": "10.1038/s41424-018-0025-4",
+    "pmid": "29799027",
+    "pmcid": "PMC5968024"
+  },
+  "population": {
+    "n": 19,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Nine healthy lean Caucasian males and ten Caucasian males with metabolic syndrome (Table 1). Each group's age and BMI are given in its protocol arm. Only the pre-treatment baseline rows are entered.",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "Caucasian males",
+        "location": {
+          "where": "Methods, first paragraph",
+          "quote": "Caucasian, healthy, lean (body mass index (BMI) 20–25 kg/m2) males and Caucasian obese males"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "lean_fasted",
+      "description": "Lean males, baseline (before butyrate) fasting morning measurements",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "healthy",
+        "age_years": {
+          "mean": 25.0,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.1,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "Caucasian males",
+            "location": {
+              "where": "Methods, first paragraph",
+              "quote": "Caucasian, healthy, lean (body mass index (BMI) 20–25 kg/m2) males and Caucasian obese males"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "metsyn_fasted",
+      "description": "Males with metabolic syndrome, baseline (before butyrate) fasting morning measurements",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "unselected",
+        "age_years": {
+          "mean": 42.0,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.2,
+          "sd": 3.6,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "metabolic_syndrome",
+            "what": "obese males fulfilling NCEP criteria for metabolic syndrome",
+            "location": {
+              "where": "Methods, first paragraph",
+              "quote": "Those obese subjects fulfilling the National Cholesterol Education Program (NCEP) criteria for metabolic syndrome"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "Caucasian obese males",
+            "location": {
+              "where": "Methods, first paragraph",
+              "quote": "Caucasian obese males (BMI > 25 kg/m2)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "lean_ffa_baseline",
+      "description": "Baseline fasting FFA, lean group, before butyrate",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, lean 'Before' column",
+        "quote": "FFA (mmol/l) | 0.5 ± 0.2"
+      }
+    },
+    {
+      "id": "lean_tg_baseline",
+      "description": "Baseline fasting triglycerides, lean group, before butyrate",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, lean 'Before' column",
+        "quote": "TG (mmol/l) | 0.8 ± 0.3"
+      }
+    },
+    {
+      "id": "lean_hr_baseline",
+      "description": "Baseline heart rate, lean group, before butyrate",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 64.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, lean 'Before' column",
+        "quote": "Heart rate (bpm) | 64 ± 11"
+      }
+    },
+    {
+      "id": "lean_ree_baseline",
+      "description": "Baseline resting energy expenditure, lean group, before butyrate",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1728.0,
+      "unit": "kcal/day",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 157.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, lean 'Before' column",
+        "quote": "REE (kcal/day) | 1728 ± 157"
+      }
+    },
+    {
+      "id": "metsyn_ffa_baseline",
+      "description": "Baseline fasting FFA, metabolic syndrome group, before butyrate",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "metsyn_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, MetSyn 'Before' column",
+        "quote": "FFA (mmol/l) | 0.5 ± 0.2"
+      }
+    },
+    {
+      "id": "metsyn_tg_baseline",
+      "description": "Baseline fasting triglycerides, metabolic syndrome group, before butyrate",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "metsyn_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, MetSyn 'Before' column",
+        "quote": "TG (mmol/l) | 1.8 ± 0.3"
+      }
+    },
+    {
+      "id": "metsyn_hr_baseline",
+      "description": "Baseline heart rate, metabolic syndrome group, before butyrate",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "metsyn_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 66.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, MetSyn 'Before' column",
+        "quote": "Heart rate (bpm) | 66 ± 6"
+      }
+    },
+    {
+      "id": "metsyn_ree_baseline",
+      "description": "Baseline resting energy expenditure, metabolic syndrome group, before butyrate",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "metsyn_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1938.0,
+      "unit": "kcal/day",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 214.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, MetSyn 'Before' column",
+        "quote": "REE (kcal/day) | 1938 ± 214"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Systolic and diastolic blood pressure rows in Table 1 print no unit, so they are not entered",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "All post-treatment values after 4 weeks of oral sodium butyrate 4 g/day (Table 1, Tables 2a/2b, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "oral_butyrate_supplementation"
+      }
+    },
+    {
+      "what": "Two-step hyperinsulinemic euglycemic clamp Rd and EGP suppression, lean and MetSyn, before and after butyrate; clamp plasma insulin levels are not printed and Fig. 1 shows medians with IQR",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Plasma and fecal SCFA concentrations (acetate, propionate, butyrate)",
+      "missing": {
+        "kind": "marker",
+        "name": "short_chain_fatty_acids"
+      }
+    },
+    {
+      "what": "Fasting plasma lactate before and after butyrate (Results text, ± not labelled as SD or SEM in that sentence)",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "BAT SUVmax after 2 h of mild cold exposure with 18F-FDG PET-CT",
+      "missing": {
+        "kind": "marker",
+        "name": "bat_suv_max"
+      }
+    },
+    {
+      "what": "Plasma FGF19, bile acids, cholesterol, HDLc, LDLc, microbiota composition",
+      "missing": {
+        "kind": "marker",
+        "name": "fgf19"
+      }
+    }
+  ]
+}

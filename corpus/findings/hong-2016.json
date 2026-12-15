@@ -1,0 +1,460 @@
+{
+  "paper": "hong-2016",
+  "citation": {
+    "authors": "Hong BS, Li Y, Lai S et al.",
+    "title": "Ectopic Fat Deposition on Insulin Sensitivity: Correlation of Hepatocellular Lipid Content and M Value",
+    "journal": "Journal of Diabetes Research",
+    "year": 2016,
+    "doi": "10.1155/2016/3684831",
+    "pmid": "27882331",
+    "pmcid": "PMC5108854"
+  },
+  "population": {
+    "n": 59,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "59 adults (30 men): 29 NGT, 17 IGT, 13 T2DM. Group-specific age, BMI and status are given per arm from Table 1 (mean and SD only; min and max not printed)."
+  },
+  "protocols": [
+    {
+      "name": "clamp_ngt",
+      "description": "Hyperinsulinemic-euglycemic clamp, NGT group: insulin 80 mU/m2/min for 2 h, plasma glucose clamped at 5.6 mmol/L; insulin entered at the pooled median 86.5 uU/mL",
+      "duration_min": 120,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 120,
+            "level": 86.5
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 120,
+            "level": 5.6
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "insulin_clamp"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 47.62,
+          "sd": 8.48,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.14,
+          "sd": 3.26,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "clamp_igt",
+      "description": "Hyperinsulinemic-euglycemic clamp, IGT group: insulin 80 mU/m2/min for 2 h, glucose clamped at 5.6 mmol/L; insulin entered at the pooled median 86.5 uU/mL",
+      "duration_min": 120,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 120,
+            "level": 86.5
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 120,
+            "level": 5.6
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "insulin_clamp"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 53.24,
+          "sd": 6.55,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.92,
+          "sd": 2.96,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": []
+      }
+    },
+    {
+      "name": "clamp_t2dm",
+      "description": "Hyperinsulinemic-euglycemic clamp, T2DM group on oral hypoglycemic drugs: insulin 80 mU/m2/min for 2 h, glucose clamped at 5.6 mmol/L; insulin entered at the pooled median 86.5 uU/mL",
+      "duration_min": 120,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "insulin_clamp": {
+        "unit": "uU/mL",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 120,
+            "level": 86.5
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 120,
+            "level": 5.6
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "insulin_clamp"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 50.92,
+          "sd": 7.32,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.39,
+          "sd": 2.76,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes mellitus, on metformin or acarbose",
+            "location": {
+              "where": "Methods 2.1",
+              "quote": "The participants with T2DM had the oral hypoglycemic drugs including metformin or acarbose."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasting_ngt",
+      "description": "Fasting morning blood sample, NGT group",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 47.62,
+          "sd": 8.48,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.14,
+          "sd": 3.26,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "fasting_igt",
+      "description": "Fasting morning blood sample, IGT group",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 53.24,
+          "sd": 6.55,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.92,
+          "sd": 2.96,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": []
+      }
+    },
+    {
+      "name": "fasting_t2dm",
+      "description": "Fasting morning blood sample, T2DM group on oral hypoglycemic drugs",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 50.92,
+          "sd": 7.32,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.39,
+          "sd": 2.76,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes mellitus, on metformin or acarbose",
+            "location": {
+              "where": "Methods 2.1",
+              "quote": "The participants with T2DM had the oral hypoglycemic drugs including metformin or acarbose."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "m_value_ngt",
+      "description": "M value (glucose infusion rate at steady state, last 30 min of the clamp), NGT",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_ngt"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 120
+      },
+      "value": 7.96,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.54,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 2, row 'M value (mg/kg/min)', NGT column",
+        "quote": "M value (mg/kg/min) | 7.96 ± 2.54"
+      }
+    },
+    {
+      "id": "m_value_igt",
+      "description": "M value (glucose infusion rate at steady state, last 30 min of the clamp), IGT",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_igt"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 120
+      },
+      "value": 5.93,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.97,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'M value (mg/kg/min)', IGT column",
+        "quote": "M value (mg/kg/min) | 7.96 ± 2.54 | 5.93 ± 1.97"
+      }
+    },
+    {
+      "id": "m_value_t2dm",
+      "description": "M value (glucose infusion rate at steady state, last 30 min of the clamp), T2DM",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_t2dm"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 120
+      },
+      "value": 4.83,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.8,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, row 'M value (mg/kg/min)', T2DM column",
+        "quote": "M value (mg/kg/min) | 7.96 ± 2.54 | 5.93 ± 1.97† | 4.83 ± 2.80†"
+      }
+    },
+    {
+      "id": "fpg_ngt",
+      "description": "Fasting plasma glucose, NGT",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.02,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.45,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row 'FPG (mmol/L)', NGT column",
+        "quote": "FPG (mmol/L) | 5.02 ± 0.45"
+      }
+    },
+    {
+      "id": "fpg_igt",
+      "description": "Fasting plasma glucose, IGT",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.09,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.36,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'FPG (mmol/L)', IGT column",
+        "quote": "FPG (mmol/L) | 5.02 ± 0.45 | 5.09 ± 0.36"
+      }
+    },
+    {
+      "id": "fpg_t2dm",
+      "description": "Fasting plasma glucose, T2DM on oral hypoglycemic drugs",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_t2dm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.48,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.6,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'FPG (mmol/L)', T2DM column",
+        "quote": "FPG (mmol/L) | 5.02 ± 0.45 | 5.09 ± 0.36 | 7.48 ± 1.60"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Hepatocellular lipid content (MRI) and intramyocellular/extramyocellular lipid of soleus and tibialis anterior (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "ectopic_fat_content"
+      }
+    },
+    {
+      "what": "Correlations of M value with HCL, IMCL, BFR and other variables (Table 4) and stepwise regression",
+      "missing": {
+        "kind": "marker",
+        "name": "ectopic_fat_content"
+      }
+    },
+    {
+      "what": "PG30 and PG2h glucose from the oral glucose test (Table 1); the oral glucose load is not described in the text",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Medians with IQR: TG, HDL-c, HOMA-IR, HOMA-beta, IAI, QUICK (Tables 1 and 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Blood pressure, HbA1c, cholesterol and body composition means (Tables 1 and 3); not entered. Fasting insulin is measured (Methods 2.2) but no value is printed in any table.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "paper": "cefalo-2018",
+  "citation": {
+    "authors": "Cefalo CM, Conte C, Sorice GP et al.",
+    "title": "Effect of Vitamin D Supplementation on Obesity-Induced Insulin Resistance: A Double-Blind, Randomized, Placebo-Controlled Trial",
+    "journal": "Obesity (Silver Spring, Md.)",
+    "year": 2018,
+    "doi": "10.1002/oby.22132",
+    "pmid": "29504254",
+    "pmcid": "PMC6175391"
+  },
+  "population": {
+    "n": 18,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Eighteen non-diabetic adults with overweight/obesity and vitamin D deficiency (25(OH)D < 75 nmol/L), 9 per arm (14 F, 4 M). Age and BMI are given per arm in Table 1 (mean ± SD) and entered as arm overrides. Baseline values are used here."
+  },
+  "protocols": [
+    {
+      "name": "placebo_baseline_fasted",
+      "description": "Baseline fasting sample, placebo group, before the 3-month hypocaloric diet + placebo (no meals)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 35.3,
+          "sd": 11.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 38.7,
+          "sd": 9.75,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "vitd_baseline_fasted",
+      "description": "Baseline fasting sample, vitamin D group, before the 3-month hypocaloric diet + cholecalciferol (no meals)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 45.5,
+          "sd": 11.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 36.6,
+          "sd": 5.14,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_baseline_fasting_glucose",
+      "description": "Baseline fasting glucose, placebo group (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.78,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.22,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/L)', Placebo group column",
+        "quote": "Fasting glucose (mmol/L) | 4.78 ± 0.22"
+      }
+    },
+    {
+      "id": "vitd_baseline_fasting_glucose",
+      "description": "Baseline fasting glucose, vitamin D group (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "vitd_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.08,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.55,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/L)', Vitamin D group column",
+        "quote": "Fasting glucose (mmol/L) | 4.78 ± 0.22 | 5.08 ± 0.55"
+      }
+    },
+    {
+      "id": "placebo_baseline_fasting_insulin",
+      "description": "Baseline fasting insulin, placebo group (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 16.8,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.69,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (µUI/mL)', Placebo group column",
+        "quote": "Fasting insulin (µUI/mL) | 16.8 ± 1.69"
+      }
+    },
+    {
+      "id": "vitd_baseline_fasting_insulin",
+      "description": "Baseline fasting insulin, vitamin D group (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "vitd_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13.7,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.59,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (µUI/mL)', Vitamin D group column",
+        "quote": "Fasting insulin (µUI/mL) | 16.8 ± 1.69 | 13.7 ± 8.59"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose uptake (M value) during hyperinsulinemic-euglycemic clamp at baseline and after 3 months, both groups (Table 1, Results, Figure 2). The clamp insulin level is not printed in the main text (Supporting Information Methods).",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Effect of 3 months of cholecalciferol 25,000 IU/wk or placebo with hypocaloric diet on all follow-up outcomes (25(OH)D, calcium, PTH, trunk fat, body weight)",
+      "missing": {
+        "kind": "input",
+        "name": "vitamin_d_supplementation"
+      }
+    },
+    {
+      "what": "25(OH)D, PTH and serum calcium levels (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "vitamin_d_25oh"
+      }
+    },
+    {
+      "what": "OGTT glucose and insulin AUC 0-120 min (Table 1, header 'x10^4' and 'x10^6'), with the scaling direction ambiguous and no sampling times printed",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "OGTT glucose and insulin curves and AUCs at baseline and follow-up (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "HOMA2-B, insulinogenic index, disposition index (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    }
+  ]
+}

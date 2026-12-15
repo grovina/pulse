@@ -1,0 +1,327 @@
+{
+  "paper": "schmidt-2011",
+  "citation": {
+    "authors": "Schmidt SL, Hickey MS, Koblenz KM et al.",
+    "title": "Cardiometabolic Plasticity in Response to a Short-Term Diet and Exercise Intervention in Young Hispanic and NonHispanic White Adults",
+    "journal": "PLoS ONE",
+    "year": 2011,
+    "doi": "10.1371/journal.pone.0016987",
+    "pmid": "21364957",
+    "pmcid": "PMC3043099"
+  },
+  "population": {
+    "n": 37,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 23.3,
+      "sd": 5.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.4,
+      "sd": 2.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "37 sedentary, non-obese young adults (20 non-Hispanic white, 17 Mexican American), aged 18-39 by enrolment. Age and BMI are the NHW adjusted means from Table 1 (23.3 (1.3), 25.4 (0.5)); SD is SE x sqrt(20), which I computed. Each arm overrides these with its own group's values."
+  },
+  "protocols": [
+    {
+      "name": "nhw_fasted_pre",
+      "description": "Non-Hispanic white adults, fasting blood sample before the diet-exercise intervention, after an overnight fast (Tables 3 and 4, pre-intervention)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 23.3,
+          "sd": 5.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.4,
+          "sd": 2.2,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "non-Hispanic white subjects who traced their ethnicity to at least 3 grandparents of Anglo-European ancestry",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "NHW subjects traced their ethnicity to at least 3 grandparents having Anglo-European ancestry"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ma_fasted_pre",
+      "description": "Mexican American adults, fasting blood sample before the diet-exercise intervention, after an overnight fast (Tables 3 and 4, pre-intervention)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 23.4,
+          "sd": 6.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.7,
+          "sd": 2.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_mexican_american",
+            "what": "Mexican-American subjects with at least 3 grandparents of Mexican descent",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "Mexican-American subjects verified that at least 3 of their grandparents were of Mexican descent"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "nhw_pre_fasting_glucose",
+      "description": "Fasting plasma glucose before the intervention, NHW, adjusted mean (SE) with sex as covariate",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nhw_fasted_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 87.5,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.8,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, Fasting Glucose (mg/dl), Combined a, Pre-Intervention NHW column",
+        "quote": "Combined a | 87.5 (1.8) | 86.8 (2.0)"
+      }
+    },
+    {
+      "id": "ma_pre_fasting_glucose",
+      "description": "Fasting plasma glucose before the intervention, MA, adjusted mean (SE) with sex as covariate",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ma_fasted_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 86.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 3, Fasting Glucose (mg/dl), Combined a, Pre-Intervention MA column",
+        "quote": "Combined a | 87.5 (1.8) | 86.8 (2.0)"
+      }
+    },
+    {
+      "id": "nhw_pre_fasting_insulin",
+      "description": "Fasting plasma insulin before the intervention, NHW, adjusted mean (SE) with sex as covariate",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nhw_fasted_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.64,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 3, Fasting Insulin (µU/mL), Combined a, Pre-Intervention NHW column",
+        "quote": "Combined a | 4.64 (0.50) | 6.34 (0.65)"
+      }
+    },
+    {
+      "id": "ma_pre_fasting_insulin",
+      "description": "Fasting plasma insulin before the intervention, MA, adjusted mean (SE) with sex as covariate",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ma_fasted_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.34,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.65,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 3, Fasting Insulin (µU/mL), Combined a, Pre-Intervention MA column",
+        "quote": "Combined a | 4.64 (0.50) | 6.34 (0.65)"
+      }
+    },
+    {
+      "id": "nhw_pre_fasting_cpeptide",
+      "description": "Fasting plasma C-peptide before the intervention, NHW, adjusted mean (SE) with sex as covariate; n = 10M + 9F per the table footnote",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nhw_fasted_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.68,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.12,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 3, Fasting c-peptide (ng/ml), Combined a, Pre-Intervention NHW column; footnote n = 10M, 9F for NHW",
+        "quote": "Combined a | 1.68 (0.12) | 1.82 (0.13)"
+      }
+    },
+    {
+      "id": "ma_pre_fasting_cpeptide",
+      "description": "Fasting plasma C-peptide before the intervention, MA, adjusted mean (SE) with sex as covariate; n = 4M + 9F per the table footnote",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ma_fasted_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.82,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.13,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 3, Fasting c-peptide (ng/ml), Combined a, Pre-Intervention MA column; footnote n = 4M, 9F for MA",
+        "quote": "Combined a | 1.68 (0.12) | 1.82 (0.13)"
+      }
+    },
+    {
+      "id": "nhw_pre_fasting_triglycerides",
+      "description": "Fasting plasma triglycerides before the intervention, NHW, adjusted mean (SE) with sex as covariate",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nhw_fasted_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 79.3,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10.1,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 4, Triglycerides (mg/dl), Combined a, Pre-Intervention NHW column",
+        "quote": "Combined a | 79.3 (10.1) | 91.7 (11.2)"
+      }
+    },
+    {
+      "id": "ma_pre_fasting_triglycerides",
+      "description": "Fasting plasma triglycerides before the intervention, MA, adjusted mean (SE) with sex as covariate",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ma_fasted_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.7,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 11.2,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 4, Triglycerides (mg/dl), Combined a, Pre-Intervention MA column",
+        "quote": "Combined a | 79.3 (10.1) | 91.7 (11.2)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "3-h IVGTT insulin, glucose and C-peptide AUC pre and post intervention by ethnicity (Figures 1-3; the abstract gives insulin AUC means only, with no uncertainty)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Post-intervention fasting glucose, insulin, C-peptide and triglycerides after 7 days of provided diet plus cycling at 65% VO2max (Tables 3 and 4)",
+      "missing": {
+        "kind": "timescale",
+        "name": "days_of_diet_exercise_intervention"
+      }
+    },
+    {
+      "what": "Plasma total, LDL and HDL cholesterol and small dense LDL particles pre and post intervention (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}
