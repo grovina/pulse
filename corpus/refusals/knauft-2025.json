@@ -1,0 +1,47 @@
+{
+  "paper": "knauft-2025",
+  "citation": {
+    "authors": "Knauft K, Davis KM, Jiang Y et al.",
+    "title": "Lifetime Stressor Severity and Diurnal Cortisol in Older African American Adults: A Comparison of Three Theoretical Models",
+    "journal": "Developmental Psychobiology",
+    "year": 2025,
+    "doi": "10.1002/dev.70034",
+    "pmid": "40108828",
+    "pmcid": "PMC11923406"
+  },
+  "reported": [
+    {
+      "what": "Multilevel-model coefficients linking lifetime, early-life and recent stressor severity (and their interaction) to cortisol at awakening, CAR and diurnal slope. The values are log(cortisol+1) regression coefficients, not cortisol levels.",
+      "location": {
+        "where": "Results, Primary Analyses, Cumulative Model",
+        "quote": "lifetime stressor severity was significantly associated with blunted CAR (b = −0.002, SE = 0.001, p = 0.042)"
+      }
+    },
+    {
+      "what": "Covariate-adjusted average cortisol at awakening, as a log(cortisol+1) model intercept. It is not a raw mean, and the paper prints no raw cortisol level in nmol/L.",
+      "location": {
+        "where": "Table 3, row 'Average cortisol at awakening, β00, γ000', Cumulative model column",
+        "quote": "Average cortisol at awakening, β00, γ000 | 1.656 (0.212)"
+      }
+    },
+    {
+      "what": "Average linear slope of log cortisol with time since waking (a model coefficient, not a measured curve)",
+      "location": {
+        "where": "Table 3, row 'Average linear slope, β20, γ200', Cumulative model column",
+        "quote": "Average linear slope, β20, γ200 | −0.087 (0.013)"
+      }
+    },
+    {
+      "what": "Early-life stressor count predicting a blunted diurnal slope in sensitivity analyses (a regression coefficient; Figure 1 shows fitted lines for high and low count with no readable error bars)",
+      "location": {
+        "where": "Results, Sensitivity Analyses, Theoretical Models",
+        "quote": "early life stressor count emerged as a significant predictor of blunted diurnal cortisol slope (b = 0.001, SE = 0.001, p = 0.032; see Figure 1)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "regression_coefficient"
+  },
+  "detail": "The paper reports only multilevel-model regression coefficients on log-transformed cortisol, with no raw cortisol means, SDs or time-point values and no psychosocial-stress input the protocol can express, so no finding can be entered."
+}

@@ -1,0 +1,33 @@
+{
+  "paper": "mir-2025",
+  "citation": {
+    "authors": "Mir SA, Narasimhan K, Annadurai JK et al.",
+    "title": "Lipidomic Signatures of Insulin Resistance Identified From Hyperinsulinemic-Euglycemic Clamp Studies in Asian Men",
+    "journal": "Diabetes",
+    "year": 2025,
+    "doi": "10.2337/db25-0010",
+    "pmid": "40644319",
+    "pmcid": "PMC12365417"
+  },
+  "reported": [
+    {
+      "what": "Time courses of 672 serum lipid species (NEFA, acylcarnitines, lysophospholipids, S1P, PS, TGs and others) at five time points during the hyperinsulinemic-euglycemic clamp, by insulin sensitivity tertile. They are shown only as clusters and line plots, and the paper prints no concentrations in its text.",
+      "location": {
+        "where": "Results, Lipidomic Signatures of Systemic Response to the HIEC",
+        "quote": "Serum lipidomics was conducted on a total of 1,175 samples representing five time points for 235 study participants."
+      }
+    },
+    {
+      "what": "ROC area under the curve for predicting clamp-derived insulin sensitivity from a 30-lipid panel. This is a classifier statistic and not a physiological marker.",
+      "location": {
+        "where": "Results, Prediction of Clamp-Derived Insulin Sensitivity",
+        "quote": "The lipidomic panel performed slightly better than other indices (area under the curve = 0.86)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "serum_lipidomics"
+  },
+  "detail": "The paper's results are lipid-species concentrations, cluster trends and regression associations. The model has no series for them, and the main text prints no glucose, insulin or other numeric values in a form that could be entered."
+}

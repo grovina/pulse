@@ -1,0 +1,33 @@
+{
+  "paper": "urizar-2026",
+  "citation": {
+    "authors": "Urizar GG, Yim IS, Barragan R et al.",
+    "title": "A randomized trial of prenatal cognitive behavioral stress management effects on obstetric health outcomes and infant cortisol levels",
+    "journal": "Psychoneuroendocrinology",
+    "year": 2026,
+    "doi": "10.1016/j.psyneuen.2026.107807",
+    "pmid": "41747450",
+    "pmcid": "PMC13235819"
+  },
+  "reported": [
+    {
+      "what": "Infant salivary cortisol at 8 am and 8 pm, three months post partum, both randomization groups pooled (infants are not a person the model can represent)",
+      "location": {
+        "where": "Results, Infant Cortisol",
+        "quote": "infants’ postpartum cortisol levels decreased from morning (M = 32.62 nmol/L, SE = 8.37) to evening (M = 12.83 nmol/L, SE = 1.67)"
+      }
+    },
+    {
+      "what": "Maternal baseline overall cortisol output (AUC) and diurnal slope, first trimester, by group. The AUC time unit is not printed, and the intervention effects are subgroup interactions of the CBSM program, which is not an input the model has.",
+      "location": {
+        "where": "Table 1, row 'Overall cortisol output (nmol/L) [M (SE)]'",
+        "quote": "Overall cortisol output (nmol/L) [M (SE)] | 141.8 (± 7.0) | 166.5 (± 16.8)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "population",
+    "name": "infant_three_months_postpartum"
+  },
+  "detail": "The only numeric cortisol levels the paper prints are infant salivary cortisol values and maternal AUCs with no time unit. The model has no way to represent a 3-month-old infant. The CBSM group-intervention effects are reported only as model-adjusted subgroup interactions, with their means shown in the figures."
+}

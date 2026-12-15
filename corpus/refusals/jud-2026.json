@@ -1,0 +1,40 @@
+{
+  "paper": "jud-2026",
+  "citation": {
+    "authors": "Jud DC, Baettig V, Colby AE et al.",
+    "title": "Not All Stress Is the Same: Variable Associations Between Psychosocial Stressors and Urinary Cortisol Rhythms in a Small‐Scale Subsistence Society",
+    "journal": "American Journal of Human Biology",
+    "year": 2026,
+    "doi": "10.1002/ajhb.70205",
+    "pmid": "41649230",
+    "pmcid": "PMC12879915"
+  },
+  "reported": [
+    {
+      "what": "Specific-gravity-corrected urinary cortisol (pg/mL) at waking and later the same day in 129 Tsimane adults. The paper gives a diurnal decline of about 3% per hour and a sex difference in slope. The mean over all 303 samples is printed, and the samples were taken at varying clock times.",
+      "location": {
+        "where": "Results, Hormone Model",
+        "quote": "The average cortisol decline across all participants was about 3% per hour."
+      }
+    },
+    {
+      "what": "Descriptive urinary cortisol by sex across all samples (Table 2), and Model 0 coefficients on the log scale (Table 3)",
+      "location": {
+        "where": "Table 2, row 'Cortisol [pg/mL], n = 303'",
+        "quote": "Cortisol [pg/mL], n = 303 | 293 426.3 | 169 696.4"
+      }
+    },
+    {
+      "what": "Residual correlations of cortisol intercept and slope with questionnaire stressor scores (food insecurity, debt, rumination, health), shown only as posterior plots in Figure 3 and as median r with posterior probabilities in the abstract",
+      "location": {
+        "where": "Abstract",
+        "quote": "Food insecurity was associated with higher morning levels (median r intercept = 0.08, p > 0= 0.73)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "urinary_cortisol"
+  },
+  "detail": "All of the paper's measurements are urinary cortisol (specific-gravity corrected, in pg/mL, from first-morning and later voids), which integrates the previous 4-5 h. The model carries only serum and salivary cortisol, so these numbers cannot be entered. The stressor associations are Bayesian posterior correlations of random effects and also have no matching statistic."
+}

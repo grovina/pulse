@@ -1,0 +1,33 @@
+{
+  "paper": "elrefaay-2023",
+  "citation": {
+    "authors": "Elrefaay SM, Weiss SJ",
+    "title": "Cortisol Regulation among Women Who Experience Suicidal Ideation during Pregnancy",
+    "journal": "Journal of affective disorders reports",
+    "year": 2023,
+    "doi": "10.1016/j.jadr.2023.100642",
+    "pmid": "38344394",
+    "pmcid": "PMC10857818"
+  },
+  "reported": [
+    {
+      "what": "Covariate-adjusted mean salivary cortisol (ug/dL) at waking, 30-45 min after waking, 4 pm and bedtime, for women with suicidal ideation (n=10) and without (Table 5). Table 5 prints means only, with no SD, SEM or CI. The Fig. 1 error bars are not labelled as SD or SEM in the caption, text or methods.",
+      "location": {
+        "where": "Results, Patterns of Diurnal Cortisol for Women Reporting SI and Those Not Reporting SI (Table 5 gives the four means per group)",
+        "quote": "The mean for their bedtime cortisol was significantly higher (x‾ = .315) than the mean of women without SI (x‾ = .095; F = 6.26 (4, 59), p=.015)."
+      }
+    },
+    {
+      "what": "Regression coefficients (B, SE, beta, 95% CI) for suicidal ideation on the diurnal cortisol slope, awakening response and AUC (Tables 3 and 4). These are covariate-adjusted model statistics, not a statistic the model can hold.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Women with SI (n=10) had a dampened diurnal cortisol slope in contrast to other women (β = −.32, p =.005; ηp2 =.094)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The only cortisol time points are adjusted means with no printed spread, and the Fig. 1 error bars carry no SD or SEM label, so no uncertainty can be stated. The sampling times are also only windows (immediately on waking, 30-45 min after, 4 pm, bedtime), and the regression results are not an expressible statistic."
+}

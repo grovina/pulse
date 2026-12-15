@@ -1,0 +1,210 @@
+{
+  "paper": "mitchell-2024",
+  "citation": {
+    "authors": "Mitchell CM, Stinson EJ, Chang DC et al.",
+    "title": "A mixed meal tolerance test predicts onset of type 2 diabetes in Southwestern Indigenous adults",
+    "journal": "Nutrition & Diabetes",
+    "year": 2024,
+    "doi": "10.1038/s41387-024-00269-3",
+    "pmid": "38987291",
+    "pmcid": "PMC11237083"
+  },
+  "population": {
+    "n": 501,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 26.5,
+      "sd": 6.7,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 33.5,
+      "sd": 6.7,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "501 Southwestern Indigenous American adults without diabetes at baseline (279 men, 222 women). Age 26.5 (SEM 0.3) y and BMI 33.5 (SEM 0.3) kg/m2 from Table 1. SDs were computed as SEM x sqrt(501). They were judged healthy by history, examination and routine labs, but glucose tolerance was not used as a screen, so the status is unselected.",
+    "traits": [
+      {
+        "name": "ancestry_native_american",
+        "what": "Southwestern Indigenous American heritage (full vs. non-full; 75% full)",
+        "location": {
+          "where": "Methods, Statistical Analyses",
+          "quote": "full vs. non-full Southwestern Indigenous American heritage (SWIA)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "mmtt_fasted",
+      "description": "Fasting samples at -15 and 0 min before the MMTT breakfast at 07:30. The breakfast is not entered because its energy and grams are not printed.",
+      "duration_min": 30,
+      "start_hour": 7.5,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt_75g",
+      "description": "75 g OGTT after an overnight fast with a 30 min fasted run-in; the 2-h sample falls at minute 150.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "mmtt_fasting_glucose",
+      "description": "Fasting plasma glucose at the MMTT visit, whole cohort",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mmtt_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.03,
+        "n": 501
+      },
+      "location": {
+        "where": "Table 1, Mixed Meal Test, column Total",
+        "quote": "Fasting plasma glucose (mmol/L) | 4.9 (0.03)"
+      }
+    },
+    {
+      "id": "mmtt_fasting_insulin",
+      "description": "Fasting plasma insulin at the MMTT visit, whole cohort",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "mmtt_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 241.6,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.5,
+        "n": 501
+      },
+      "location": {
+        "where": "Table 1, Mixed Meal Test, column Total",
+        "quote": "Fasting plasma insulin (pmol/L) | 241.6 (5.5)"
+      }
+    },
+    {
+      "id": "ogtt_glucose_2h",
+      "description": "2-h plasma glucose during the 75 g OGTT, whole cohort",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 6.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.07,
+        "n": 501
+      },
+      "location": {
+        "where": "Table 1, OGTT, column Total",
+        "quote": "2-h plasma glucose (mmol/L) | 6.7 (0.07)"
+      }
+    },
+    {
+      "id": "ogtt_insulin_2h",
+      "description": "2-h plasma insulin during the 75 g OGTT, whole cohort (values regressed to the original charcoal assay)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 1213.4,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 46.4,
+        "n": 501
+      },
+      "unusual_value_ok": "1213 pmol/L is about 202 uU/mL, just above the plausible range; the paper prints it for a population with marked insulin resistance",
+      "location": {
+        "where": "Table 1, OGTT, column Total",
+        "quote": "2-h plasma insulin (pmol/L) | 1213.4 (46.4)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "MMTT breakfast (30% of weight-maintaining energy, 20% protein / 40% carbohydrate / 40% fat) glucose and insulin responses: AUC, iAUC, peak, rise, decline (Table 1) and curves (Fig 1). The energy or grams of the meal are not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "OGTT glucose and insulin AUC and iAUC 0-180 min (Table 1); the sampling minutes are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Hazard ratios, C-statistics and Cox models predicting incident diabetes (Fig 2, Table 2, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "hazard_ratio"
+      }
+    },
+    {
+      "what": "Glucose and insulin curves in Fig 1 (means and SDs, MMTT and OGTT, by diabetes outcome); plotted only, with groups defined by later outcome",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "AIR (IVGTT) and M (clamp) medians with IQR (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    }
+  ]
+}

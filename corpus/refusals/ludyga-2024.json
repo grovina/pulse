@@ -1,0 +1,33 @@
+{
+  "paper": "ludyga-2024",
+  "citation": {
+    "authors": "Ludyga S, Hanke M, Schwarz A et al.",
+    "title": "The Association of Physical Activity and Stress-induced Neurocognitive Impairments in Inhibitory Control in Children",
+    "journal": "Chronic Stress",
+    "year": 2024,
+    "doi": "10.1177/24705470241261581",
+    "pmid": "38868504",
+    "pmcid": "PMC11168053"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol AUCI after the Trier Social Stress Test for Children versus a control reading task. The sampling minutes and the time unit of the area are not printed, so it cannot be entered as an area even if the stressor could be written.",
+      "location": {
+        "where": "Results, Stress Induction",
+        "quote": "salivary cortisol (AUCI) was higher in the stress (68.8 ± 111.2 nmol/l) compared to the control condition (26.0 ± 79.7 nmol/l)"
+      }
+    },
+    {
+      "what": "Stroop accuracy on incompatible trials fell from pre-test to post-test under the TSST-C. The model has no cognitive-task marker.",
+      "location": {
+        "where": "Results, Stress Induction",
+        "quote": "accuracy on incompatible trials decreased from pre- (85.6 ± 10.2%) to post-test (83.6 ± 11.1%) in the stress condition"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "The paper's main manipulation is a psychosocial stressor (TSST-C), which the protocol inputs cannot express. Its outcomes are Stroop accuracy, reaction time and EEG components, which the model has no markers for. The one physiological marker, cortisol AUCI, has no printed sampling times or time unit."
+}

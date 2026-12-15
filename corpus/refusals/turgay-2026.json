@@ -1,0 +1,40 @@
+{
+  "paper": "turgay-2026",
+  "citation": {
+    "authors": "Turgay B, Zorlu U, Kılıçkıran H et al.",
+    "title": "Predictive value of OGTT parameters and clinical markers in gestational diabetes mellitus: a prospective randomized controlled trial from a tertiary center in Türkiye",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2026,
+    "doi": "10.3389/fendo.2026.1793806",
+    "pmid": "41858856",
+    "pmcid": "PMC12995782"
+  },
+  "reported": [
+    {
+      "what": "ROC AUC of OGTT time points (50 g, 75 g and 100 g tests) for predicting polyhydramnios",
+      "location": {
+        "where": "Results, Predictive performance of OGTT parameters; Table 6",
+        "quote": "The strongest predictors were the 100 g OGTT 2 h value (AUC = 0.816) and the 75 g OGTT 2 h value (AUC = 0.801)"
+      }
+    },
+    {
+      "what": "ROC AUC of OGTT time points for distinguishing diet-controlled from insulin-requiring GDM",
+      "location": {
+        "where": "Results, Predictive performance of OGTT parameters; Table 7",
+        "quote": "the 100 g OGTT 2 h value again performed best (AUC = 0.808)"
+      }
+    },
+    {
+      "what": "GDM prevalence by screening arm (11.7% two-step vs 12.9% one-step), a diagnostic yield with no glucose concentration",
+      "location": {
+        "where": "Results, Diagnostic yield of screening protocols; Table 4",
+        "quote": "12.9% vs 11.7%, p = .318"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "roc_auc"
+  },
+  "detail": "The paper prints no glucose, insulin or other physiological measurement from the OGTTs. It gives only diagnostic thresholds, Youden cut-offs, ROC AUCs for obstetric outcomes and outcome percentages, and none of these is a statistic the model can hold."
+}

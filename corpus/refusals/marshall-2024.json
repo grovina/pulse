@@ -1,0 +1,33 @@
+{
+  "paper": "marshall-2024",
+  "citation": {
+    "authors": "Marshall MJ, Peck K, Hunter R et al.",
+    "title": "Revisiting Eysenck: The Association Between Personality and Acute Stress Reactivity",
+    "journal": "Behavioral Sciences",
+    "year": 2024,
+    "doi": "10.3390/bs14111098",
+    "pmid": "39594398",
+    "pmcid": "PMC11591114"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol at 8 time points (baseline, post-acoustic, pre-TSST, post-TSST, four 10-min recovery samples) around the Trier Social Stress Test, shown by extraversion and neuroticism tertile; only plotted, with unlabelled error bars and no pooled curve",
+      "location": {
+        "where": "Section 2.2.3 and Figure 3",
+        "quote": "Cortisol, a marker of HPA activity, was measured in saliva and sampled 8 times over the course of the experimental protocol"
+      }
+    },
+    {
+      "what": "GSR peak counts through the TSST and recovery, and GSR reactivity and recovery scores by extraversion tertile (High, Moderate, Low)",
+      "location": {
+        "where": "Section 3.3, Results",
+        "quote": "with High Extraversion expressing the greatest rise in GSR (High = 0.797 (SE = 0.911), Mod = 0.398 (SE = 0.627), Low = 0.322 (SE = 0.556))"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "The protocol's stressor is the Trier Social Stress Test, which the model cannot be given; the cortisol curves are also only plotted by personality tertile with unlabelled error bars."
+}

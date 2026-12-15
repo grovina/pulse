@@ -1,0 +1,261 @@
+{
+  "paper": "anderson-2025",
+  "citation": {
+    "authors": "Anderson KR, Kern PA, Steele AL et al.",
+    "title": "Sex Differences in Associations Between Diet and Metabolic Health in Older Adults: The Roles of Vegetable Protein and Alcohol Intake",
+    "journal": "Nutrients",
+    "year": 2025,
+    "doi": "10.3390/nu17213460",
+    "pmid": "41228532",
+    "pmcid": "PMC12608314"
+  },
+  "population": {
+    "n": 96,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Baseline data of 96 generally healthy older adults (47 men, 49 women) from the MASTERS trial, recruited at the University of Kentucky and the University of Alabama at Birmingham. Participants were not on hormone replacement therapy. Age and BMI are given per sex in the protocol arms (Table 1). Fasting glucose is from n = 88 (OGTT subset), and the per-sex n for it is not printed. n = 43 men and 46 women are taken from the Mat-ISI analysis tables (Tables 4 and 3). The paper does not screen for normal glucose tolerance, so status is unselected."
+  },
+  "protocols": [
+    {
+      "name": "men_fasted",
+      "description": "Older men, resting fasting morning sample before the 75 g OGTT (OGTT not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 71.5,
+          "sd": 5.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.3,
+          "sd": 2.7,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "women_fasted",
+      "description": "Older women, resting fasting morning sample before the 75 g OGTT (OGTT not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 69.2,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.6,
+          "sd": 3.4,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "men_fasting_glucose",
+      "description": "Fasting plasma glucose in older men, Table 1 (n = 88 for the glucose, Mat-ISI subset; per-sex n taken as 43 from Table 4)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 99.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.3,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mg/dL)', Men column",
+        "quote": "Fasting glucose (mg/dL) * | 99.4 ± 8.3"
+      }
+    },
+    {
+      "id": "women_fasting_glucose",
+      "description": "Fasting plasma glucose in older women, Table 1 (per-sex n taken as 46 from Table 3)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 92.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.3,
+        "n": 46
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mg/dL)', Women column",
+        "quote": "Fasting glucose (mg/dL) * | 92.0 ± 12.3"
+      }
+    },
+    {
+      "id": "men_sbp",
+      "description": "Resting systolic blood pressure in older men (Table 1). The timing of the measurement is not stated, so a fasted morning is assumed.",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 129.7,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.8,
+        "n": 47
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic BP', Men column",
+        "quote": "Systolic BP 2 (mmHg) | 129.7 ± 15.8"
+      }
+    },
+    {
+      "id": "women_sbp",
+      "description": "Resting systolic blood pressure in older women (Table 1). The timing of the measurement is not stated, so a fasted morning is assumed.",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 123.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.4,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic BP', Women column",
+        "quote": "Systolic BP 2 (mmHg) | 123.1 ± 14.4"
+      }
+    },
+    {
+      "id": "men_dbp",
+      "description": "Resting diastolic blood pressure in older men (Table 1). The timing of the measurement is not stated, so a fasted morning is assumed.",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.9,
+        "n": 47
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic BP', Men column",
+        "quote": "Diastolic BP (mmHg) | 75.0 ± 9.9"
+      }
+    },
+    {
+      "id": "women_dbp",
+      "description": "Resting diastolic blood pressure in older women (Table 1). The timing of the measurement is not stated, so a fasted morning is assumed.",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.1,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic BP', Women column",
+        "quote": "Diastolic BP (mmHg) | 71.1 ± 10.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Matsuda insulin sensitivity index and HOMA-IR by sex (Table 1), which are derived indices, not model markers",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Glucose and insulin at 30, 60, 90 and 120 min of the 75 g OGTT are not printed; only the derived indices are reported",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Univariate and food-group regression associations of nutrients with Mat-ISI, HOMA-IR, android fat and intermuscular fat (Tables 3-9)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    },
+    {
+      "what": "Android region % fat and intermuscular fat ratio by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "regional_fat"
+      }
+    },
+    {
+      "what": "Scatter plots of diet versus Mat-ISI (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

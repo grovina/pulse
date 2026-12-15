@@ -1,0 +1,257 @@
+{
+  "paper": "pathak-2023",
+  "citation": {
+    "authors": "Pathak K, Zhao Y, Calton EK et al.",
+    "title": "The impact of leucine supplementation on body composition and glucose tolerance following energy restriction: an 8-week RCT in adults at risk of the metabolic syndrome",
+    "journal": "European Journal of Clinical Nutrition",
+    "year": 2023,
+    "doi": "10.1038/s41430-023-01360-1",
+    "pmid": "37923932",
+    "pmcid": "PMC10853066"
+  },
+  "population": {
+    "n": 37,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "37 centrally obese adults (20-65 y) at risk of the metabolic syndrome (waist circumference plus at least one other MetS criterion), randomised to placebo (n=19) or leucine (n=18). Pooled age is not printed; each arm's baseline age (mean ± SD, Table 1) is given on its protocol. Baseline values are those before the 8-week energy-restricted diet and capsules. One participant had well-controlled type 2 diabetes.",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "adults of European origin",
+        "location": {
+          "where": "Methods, Participant selection",
+          "quote": "Thirty seven obese adult men and women of European origin (20–65 years)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasted_placebo",
+      "description": "Baseline fasting morning sample (before the diet and capsules) in the group later randomised to placebo, after at least 10 h overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 46.5,
+          "sd": 14.59,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "baseline_fasted_leucine",
+      "description": "Baseline fasting morning sample (before the diet and capsules) in the group later randomised to leucine, after at least 10 h overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 51.3,
+          "sd": 14.79,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_baseline_fasting_glucose",
+      "description": "Baseline fasting glucose, placebo group (Table 1, mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_placebo"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.63,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting Glucose (mmol/l)', Placebo column",
+        "quote": "Fasting Glucose (mmol/l) | 5.5 ± 0.63"
+      }
+    },
+    {
+      "id": "leucine_baseline_fasting_glucose",
+      "description": "Baseline fasting glucose, leucine group (Table 1, mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_leucine"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.97,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting Glucose (mmol/l)', Leucine column",
+        "quote": "Fasting Glucose (mmol/l) | 5.5 ± 0.63 | 5.5 ± 0.97"
+      }
+    },
+    {
+      "id": "placebo_baseline_fasting_insulin",
+      "description": "Baseline fasting insulin, placebo group (Table 1, mean ± SD)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_placebo"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.57,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.302,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting Insulin (mU/L)', Placebo column",
+        "quote": "Fasting Insulin (mU/L) | 9.57 ± 6.302"
+      }
+    },
+    {
+      "id": "leucine_baseline_fasting_insulin",
+      "description": "Baseline fasting insulin, leucine group (Table 1, mean ± SD)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_leucine"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.13,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.332,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting Insulin (mU/L)', Leucine column",
+        "quote": "Fasting Insulin (mU/L) | 9.57 ± 6.302 | 8.13 ± 4.332"
+      }
+    },
+    {
+      "id": "placebo_baseline_fat_mass",
+      "description": "Baseline DEXA fat mass, placebo group (Table 1, mean ± SD)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_placebo"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 38.1,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.55,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass (kg)', Placebo column",
+        "quote": "Fat mass (kg) | 38.1 ± 11.55"
+      }
+    },
+    {
+      "id": "leucine_baseline_fat_mass",
+      "description": "Baseline DEXA fat mass, leucine group (Table 1, mean ± SD)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted_leucine"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 41.8,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.76,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass (kg)', Leucine column",
+        "quote": "Fat mass (kg) | 38.1 ± 11.55 | 41.8 ± 11.76"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "End-of-trial (8 weeks) ANCOVA-adjusted means of weight, fat mass, FFM, lean tissue mass, fasting and 2 h OGTT glucose and insulin and ISI indices, placebo vs leucine (Tables 2 and 3); these follow 8 weeks of energy restriction with capsules",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_diet_and_supplementation"
+      }
+    },
+    {
+      "what": "Leucine 3 g/d capsule supplementation against lactose placebo",
+      "missing": {
+        "kind": "input",
+        "name": "leucine_supplementation"
+      }
+    },
+    {
+      "what": "Fat-free mass, lean tissue mass, appendicular mass, weight and waist circumference as markers (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "fat_free_mass"
+      }
+    },
+    {
+      "what": "FFM by sex and arm (Figure 2, about 52.6, 52.3, 51.4, 53.6 kg) with error bars of 95% CI; end-of-trial adjusted values",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Baseline 75 g OGTT 2 h glucose and insulin are not printed (only end-of-trial values)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

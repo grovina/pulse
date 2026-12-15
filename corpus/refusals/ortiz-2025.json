@@ -1,0 +1,33 @@
+{
+  "paper": "ortiz-2025",
+  "citation": {
+    "authors": "Ortiz R, Joseph J, Johnson MP et al.",
+    "title": "A Community-Engaged Approach for Assessment of Cortisol Dynamic Range and Multilevel Chronic Stress in African Americans: FAITH! Heart Health+ Ancillary Study",
+    "journal": "Journal of Participatory Medicine",
+    "year": 2025,
+    "doi": "10.2196/69604",
+    "pmid": "41325600",
+    "pmcid": "PMC12706454"
+  },
+  "reported": [
+    {
+      "what": "Cortisol dynamic range (CDR), the difference of log morning and log afternoon salivary cortisol, mean and median. The paper does not print the morning or afternoon cortisol concentrations themselves.",
+      "location": {
+        "where": "Results, Exploratory Analysis, paragraph 1",
+        "quote": "Median overall CDR was 1.4 (SD 0.74), with a mean value of 0.78 and 1.99 for below and above the median, respectively."
+      }
+    },
+    {
+      "what": "Regression slopes of CDR on perceived stress, anxiety, Superwoman Schema score and distance from George Floyd Square in women. These are cross-sectional associations with questionnaire and geospatial exposures, not protocol arms.",
+      "location": {
+        "where": "Results, Exploratory Analysis, paragraph 2",
+        "quote": "GPSS: β=–0.07, P=.01, anxiety: β=–0.06, P=.01"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "log_peak_to_nadir_ratio"
+  },
+  "detail": "The only cortisol outcome is a per-person difference of log cortisol (log of the peak-to-nadir ratio), which none of the statistics express, and the underlying morning and afternoon salivary cortisol levels are not printed."
+}

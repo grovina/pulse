@@ -1,0 +1,197 @@
+{
+  "paper": "zeng-2026",
+  "citation": {
+    "authors": "Zeng D, Zhang T, Zhu Y et al.",
+    "title": "Effects of modified fasting therapy on tongue coating and gut microbiome in overweight and obese adults: a controlled clinical trial",
+    "journal": "Frontiers in Nutrition",
+    "year": 2026,
+    "doi": "10.3389/fnut.2025.1686416",
+    "pmid": "41659802",
+    "pmcid": "PMC12880814"
+  },
+  "population": {
+    "n": 7,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 40.66,
+      "sd": 9.81,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 32.08,
+      "sd": 5.49,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Seven overweight or obese adults from the fasting group (BMI >= 24 kg/m2) with blood and fecal data (Table 2, n = 7). BMI is the n = 7 baseline from Table 2. Age is printed only for the whole fasting group (n = 35, Table 1) and is used here. The sex of the 7 is not printed (the fasting group of 35 had 8 men)."
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasted",
+      "description": "Baseline blood sampling at hospital admission before modified fasting therapy, entered as a fasted morning sample (the paper does not give the time of day or the length of the fast). The 7-day fasting regimen (<550 kcal/day) is not entered.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Baseline fasting blood glucose (FGP) before modified fasting therapy, n = 7",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.62,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.82,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 2, row FGP, column Baseline",
+        "quote": "FGP (mmol/L) | 4.62 ± 0.82"
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Baseline fasting insulin before modified fasting therapy, n = 7",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.52,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.84,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 2, row INS, column Baseline",
+        "quote": "INS (μU/mL) | 9.52 ± 7.84"
+      }
+    },
+    {
+      "id": "baseline_triglycerides",
+      "description": "Baseline triglycerides before modified fasting therapy, n = 7",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.94,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.68,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 2, row TG, column Baseline",
+        "quote": "TG (mmol/L) | 1.94 ± 0.68"
+      }
+    },
+    {
+      "id": "baseline_sbp",
+      "description": "Baseline systolic blood pressure before modified fasting therapy, n = 7",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 126.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16.9,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 2, row SBP, column Baseline",
+        "quote": "SBP (mmHg) | 126.6 ± 16.9"
+      }
+    },
+    {
+      "id": "baseline_dbp",
+      "description": "Baseline diastolic blood pressure before modified fasting therapy, n = 7",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.5,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 2, row DBP, column Baseline",
+        "quote": "DBP (mmHg) | 84.9 ± 9.5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Post-MFT glucose, insulin, triglycerides and blood pressure after the 7-day regimen (Table 2, post-MFT column). The 550 kcal/day diet has no printed macronutrient composition.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Tongue coating and fecal 16S microbiome composition, diversity and PICRUSt2 pathways (Figures 2-9)",
+      "missing": {
+        "kind": "marker",
+        "name": "gut_microbiome_composition"
+      }
+    },
+    {
+      "what": "Body weight and BMI changes in the fasting and control groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_weight"
+      }
+    },
+    {
+      "what": "HDL-C, LDL-C, total cholesterol, fecal calprotectin, IGF-1 and HOMA-IR (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}

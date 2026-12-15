@@ -1,0 +1,32 @@
+{
+  "paper": "mathew-2025",
+  "citation": {
+    "authors": "Mathew A, Almansour D, Seyoum B",
+    "title": "SUN-704 Exploring the Role of Fibroblast Growth Factor-21 as a Predictor of Insulin Resistance and Metabolic Syndrome",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2025,
+    "doi": "10.1210/jendso/bvaf149.211",
+    "pmcid": "PMC12546404"
+  },
+  "reported": [
+    {
+      "what": "Negative correlation of plasma FGF-21 with clamp M-value in lean individuals (BMI<30), r = -0.33",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "The negative correlation was replicated in lean individuals (BMI<30) (correlation coeff -0.33, p-value 0.02)."
+      }
+    },
+    {
+      "what": "Plasma FGF-21 before and after a hyperinsulinemic-euglycemic clamp was higher in insulin-resistant than in insulin-sensitive participants, and higher in participants with metabolic syndrome. The abstract prints p-values only, with no FGF-21 levels or spread.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Insulin-resistant participants exhibited nearly double the mean FGF-21 levels before and after the clamp compared to insulin-sensitive individuals (p = 0.04 and p = 0.01, respectively)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "fgf21"
+  },
+  "detail": "The paper is an abstract-only conference record whose only quantitative result is a correlation of plasma FGF-21, a marker the model has no series for, with the clamp M-value. No FGF-21 levels, clamp insulin or glucose levels, or M-values with spread are printed, so no arm can be entered."
+}

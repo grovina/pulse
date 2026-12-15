@@ -1,0 +1,166 @@
+{
+  "paper": "sundarapperuma-2024",
+  "citation": {
+    "authors": "Sundarapperuma TD, Katulanda P, Wijesinghe CJ et al.",
+    "title": "The impact of a culturally adapted lifestyle intervention on the glycaemic profile of mothers with GDM one year after delivery – a community-based, cluster randomized trial in Sri Lanka",
+    "journal": "BMC Endocrine Disorders",
+    "year": 2024,
+    "doi": "10.1186/s12902-024-01643-z",
+    "pmid": "38977979",
+    "pmcid": "PMC11229281"
+  },
+  "population": {
+    "n": 100,
+    "sex": "female",
+    "age_years": {
+      "mean": 33.0,
+      "sd": 5.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "100 postpartum Sri Lankan women with a history of GDM in the index pregnancy (intervention n=50, control n=50). Top-level age is the intervention group's, mean 33.0 (SD 5.1); the control group is 34.3 (6.5) and is given as an arm override. BMI is given only as medians in Figure 2, so it is not entered.",
+    "traits": [
+      {
+        "name": "prior_gestational_diabetes",
+        "what": "postpartum women with a history of GDM in the index pregnancy",
+        "location": {
+          "where": "Methods, Study participants",
+          "quote": "Postpartum women with a history of GDM during the index pregnancy"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting_baseline_intervention",
+      "description": "Fasting plasma glucose at the 6-week postpartum baseline visit, intervention-group women; the paper does not describe the fast, so an overnight fast is assumed",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 33.0,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasting_baseline_control",
+      "description": "Fasting plasma glucose at the 6-week postpartum baseline visit, control-group women; the paper does not describe the fast, so an overnight fast is assumed",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 34.3,
+          "sd": 6.5,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fpg_baseline_intervention",
+      "description": "Fasting plasma glucose at baseline (6 weeks postpartum), intervention group, mean (SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline_intervention"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.2,
+        "n": 50
+      },
+      "location": {
+        "where": "Table 2, FPG (mg/dl), row Baseline, Intervention column",
+        "quote": "Baseline | 89.6 (11.2) | 91.9 (10.7)"
+      }
+    },
+    {
+      "id": "fpg_baseline_control",
+      "description": "Fasting plasma glucose at baseline (6 weeks postpartum), control group, mean (SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.7,
+        "n": 50
+      },
+      "location": {
+        "where": "Table 2, FPG (mg/dl), row Baseline, Control column",
+        "quote": "Baseline | 89.6 (11.2) | 91.9 (10.7)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "2-hour post-OGTT plasma glucose at baseline and 12 months (Table 2); the glucose load is not stated in the paper",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Fasting plasma glucose, HbA1c and HOMA-IR at 12 months in the intervention and control groups (Table 2); the effect of a year-long lifestyle programme, and the control group's 12-month values mix people who became diabetic",
+      "missing": {
+        "kind": "timescale",
+        "name": "months_of_lifestyle_intervention"
+      }
+    },
+    {
+      "what": "HbA1c (%) and HOMA-IR at baseline (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "BMI and waist-hip ratio at baseline and 12 months, plotted as medians without any spread (Figure 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_without_spread"
+      }
+    },
+    {
+      "what": "Energy intake and energy expenditure by diary and IPAQ (Results, dietary and physical activity parameters)",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    }
+  ]
+}

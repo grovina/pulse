@@ -1,0 +1,505 @@
+{
+  "paper": "naito-2024",
+  "citation": {
+    "authors": "Naito H, Kaga H, Someya Y et al.",
+    "title": "Fat Accumulation and Elevated Free Fatty Acid Are Associated With Age-Related Glucose Intolerance: Bunkyo Health Study",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2024,
+    "doi": "10.1210/jendso/bvad164",
+    "pmid": "38188453",
+    "pmcid": "PMC10768880"
+  },
+  "population": {
+    "n": 1438,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 73.0,
+      "sd": 5.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.7,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "1438 community-dwelling Japanese adults aged 65-84 years with no prior diabetes diagnosis (undiagnosed diabetes and prediabetes were included). Age and BMI are the pooled mean (SD) from the abstract. About 60% were women. The arms are the four age groups in Table 1.",
+    "traits": [
+      {
+        "name": "ancestry_japanese",
+        "what": "Japanese older adults",
+        "location": {
+          "where": "Abstract",
+          "quote": "1438 Japanese older adults without diabetes"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_65_69",
+      "description": "Fasting morning sample before the 75 g OGTT, age group 65-69 years (the OGTT itself is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 67.0,
+          "sd": 1.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.9,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_70_74",
+      "description": "Fasting morning sample before the 75 g OGTT, age group 70-74 years",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 71.9,
+          "sd": 1.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.0,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_75_79",
+      "description": "Fasting morning sample before the 75 g OGTT, age group 75-79 years",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 76.8,
+          "sd": 1.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.2,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_80_84",
+      "description": "Fasting morning sample before the 75 g OGTT, age group 80-84 years",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 81.7,
+          "sd": 1.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.6,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fpg_65_69",
+      "description": "Fasting plasma glucose, age 65-69",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_65_69"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 96.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.6,
+        "n": 465
+      },
+      "location": {
+        "where": "Table 1, column 65-69",
+        "quote": "Fasting plasma glucose (mg/dL) | 96.2 ± 11.6"
+      }
+    },
+    {
+      "id": "fpg_70_74",
+      "description": "Fasting plasma glucose, age 70-74",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_70_74"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 97.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.8,
+        "n": 422
+      },
+      "location": {
+        "where": "Table 1, column 70-74",
+        "quote": "Fasting plasma glucose (mg/dL) | 97.7 ± 10.8"
+      }
+    },
+    {
+      "id": "fpg_75_79",
+      "description": "Fasting plasma glucose, age 75-79",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_75_79"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 96.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.3,
+        "n": 326
+      },
+      "location": {
+        "where": "Table 1, column 75-79",
+        "quote": "Fasting plasma glucose (mg/dL) | 96.9 ± 11.3"
+      }
+    },
+    {
+      "id": "fpg_80_84",
+      "description": "Fasting plasma glucose, age 80-84",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_80_84"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 97.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.3,
+        "n": 225
+      },
+      "location": {
+        "where": "Table 1, column 80-84",
+        "quote": "Fasting plasma glucose (mg/dL) | 97.0 ± 11.3"
+      }
+    },
+    {
+      "id": "fins_65_69",
+      "description": "Fasting serum insulin, age 65-69",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_65_69"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.55,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.17,
+        "n": 465
+      },
+      "location": {
+        "where": "Table 1, column 65-69",
+        "quote": "Fasting serum insulin (µU/mL) | 4.55 ± 3.17"
+      }
+    },
+    {
+      "id": "fins_70_74",
+      "description": "Fasting serum insulin, age 70-74",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_70_74"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.76,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.93,
+        "n": 422
+      },
+      "location": {
+        "where": "Table 1, column 70-74",
+        "quote": "Fasting serum insulin (µU/mL) | 4.76 ± 2.93"
+      }
+    },
+    {
+      "id": "fins_75_79",
+      "description": "Fasting serum insulin, age 75-79",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_75_79"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.93,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.34,
+        "n": 326
+      },
+      "location": {
+        "where": "Table 1, column 75-79",
+        "quote": "Fasting serum insulin (µU/mL) | 4.93 ± 3.34"
+      }
+    },
+    {
+      "id": "fins_80_84",
+      "description": "Fasting serum insulin, age 80-84",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_80_84"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.03,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.99,
+        "n": 225
+      },
+      "location": {
+        "where": "Table 1, column 80-84",
+        "quote": "Fasting serum insulin (µU/mL) | 5.03 ± 2.99"
+      }
+    },
+    {
+      "id": "fcp_65_69",
+      "description": "Fasting C-peptide, age 65-69",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_65_69"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.36,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 465
+      },
+      "location": {
+        "where": "Table 1, column 65-69",
+        "quote": "Fasting C-peptide (ng/mL) | 1.36 ± 0.60"
+      }
+    },
+    {
+      "id": "fcp_70_74",
+      "description": "Fasting C-peptide, age 70-74",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_70_74"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.41,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.58,
+        "n": 422
+      },
+      "location": {
+        "where": "Table 1, column 70-74",
+        "quote": "Fasting C-peptide (ng/mL) | 1.41 ± 0.58"
+      }
+    },
+    {
+      "id": "fcp_75_79",
+      "description": "Fasting C-peptide, age 75-79",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_75_79"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.44,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.58,
+        "n": 326
+      },
+      "location": {
+        "where": "Table 1, column 75-79",
+        "quote": "Fasting C-peptide (ng/mL) | 1.44 ± 0.58"
+      }
+    },
+    {
+      "id": "fcp_80_84",
+      "description": "Fasting C-peptide, age 80-84",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_80_84"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.52,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.62,
+        "n": 225
+      },
+      "location": {
+        "where": "Table 1, column 80-84",
+        "quote": "Fasting C-peptide (ng/mL) | 1.52 ± 0.62"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting free fatty acids by age group (Table 1): printed in 'mEq/L' but the values (475 to 578) are not plausible in that unit",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "AUC of glucose, insulin, C-peptide and FFA during the OGTT (Table 1): the printed units are odd or mis-scaled (e.g. mg·min/dL·10^4, µU·min/dL·10^3) and the first-to-last sample span is not stated for the area",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Glucose, insulin and C-peptide at the 30, 60, 90 and 120 min OGTT samples are not printed; only AUCs and derived indices are",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Matsuda index, disposition index, insulinogenic index and AUC-insulin/AUC-glucose by age group (Table 2) are adjusted means ± SE from ANCOVA, indices computed from the OGTT",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index_adjusted_means"
+      }
+    },
+    {
+      "what": "Correlations of Matsuda and disposition index with VFA, FFA, adiponectin and other parameters (Table 3) and multiple regressions (Table 4); the partner markers are not in the model's partner list",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficients"
+      }
+    },
+    {
+      "what": "Insulin secretion against sensitivity by glucose tolerance class and age group (Figure 1, means ± SE read only from the plot)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Adipose tissue insulin resistance index, HOMA-IR, insulin clearance, adiponectin, CRP, HbA1c",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Visceral and subcutaneous fat area (MRI), appendicular muscle mass, handgrip strength",
+      "missing": {
+        "kind": "marker",
+        "name": "visceral_fat_area"
+      }
+    },
+    {
+      "what": "Glucose tolerance class split (NGT, prediabetes, diabetes) by age: groups defined by the OGTT result itself",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    }
+  ]
+}

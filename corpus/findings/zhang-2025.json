@@ -1,0 +1,421 @@
+{
+  "paper": "zhang-2025",
+  "citation": {
+    "authors": "Zhang S, Bian W, Wang Y et al.",
+    "title": "The MTNR1B Rs724030 variant is associated with islet function and women waist-to-hip ratio in healthy subjects",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2025,
+    "doi": "10.3389/fendo.2024.1398687",
+    "pmid": "39886031",
+    "pmcid": "PMC11779613"
+  },
+  "population": {
+    "n": 1979,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Chinese Han adults with normal glucose tolerance (fasting glucose <6.1 and 2-h glucose <7.8 mmol/L on a 75 g OGTT) and BMI <24 kg/m2, from the Nanjing REACTION community cohort. n is the sum of the genotype groups AA 648, AG 946 and GG 385 (Table 1). Age and BMI means are in Supplementary Table S1, which is not in the text, so they are left null.",
+    "traits": [
+      {
+        "name": "ancestry_chinese",
+        "what": "Chinese Han",
+        "location": {
+          "where": "Materials and methods, Study design and participants",
+          "quote": "The study population was determined to be Chinese Han by questionnaire."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_aa",
+      "description": "NGT, BMI<24, rs724030 AA genotype: 30 min fasted run-in, then 75 g OGTT; samples at fasting, 30 and 120 min after the load",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "mtnr1b_rs724030_genotype",
+            "what": "AA genotype of MTNR1B rs724030",
+            "location": {
+              "where": "Abstract",
+              "quote": "MTNR1B rs724030 A>G variant"
+            }
+          },
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese Han",
+            "location": {
+              "where": "Materials and methods, Study design and participants",
+              "quote": "The study population was determined to be Chinese Han by questionnaire."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_ag",
+      "description": "NGT, BMI<24, rs724030 AG genotype: 30 min fasted run-in, then 75 g OGTT; samples at fasting, 30 and 120 min after the load",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "mtnr1b_rs724030_genotype",
+            "what": "AG genotype of MTNR1B rs724030",
+            "location": {
+              "where": "Abstract",
+              "quote": "MTNR1B rs724030 A>G variant"
+            }
+          },
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese Han",
+            "location": {
+              "where": "Materials and methods, Study design and participants",
+              "quote": "The study population was determined to be Chinese Han by questionnaire."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_gg",
+      "description": "NGT, BMI<24, rs724030 GG genotype: 30 min fasted run-in, then 75 g OGTT; samples at fasting, 30 and 120 min after the load",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "mtnr1b_rs724030_genotype",
+            "what": "GG genotype of MTNR1B rs724030",
+            "location": {
+              "where": "Abstract",
+              "quote": "MTNR1B rs724030 A>G variant"
+            }
+          },
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese Han",
+            "location": {
+              "where": "Materials and methods, Study design and participants",
+              "quote": "The study population was determined to be Chinese Han by questionnaire."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "aa_glucose_fasting",
+      "description": "Fasting plasma glucose, NGT BMI<24, AA genotype (mean over the 30 min run-in)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_aa"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.27,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.36,
+        "n": 648
+      },
+      "location": {
+        "where": "Table 1, BMI<24 kg/m2, NGT AA column, row Fasting",
+        "quote": "Fasting | 5.27 ± 0.36 | 5.31 ± 0.35 | 5.32 ± 0.35"
+      }
+    },
+    {
+      "id": "ag_glucose_fasting",
+      "description": "Fasting plasma glucose, NGT BMI<24, AG genotype (mean over the 30 min run-in)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ag"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.31,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.35,
+        "n": 946
+      },
+      "location": {
+        "where": "Table 1, BMI<24 kg/m2, NGT AG column, row Fasting",
+        "quote": "Fasting | 5.27 ± 0.36 | 5.31 ± 0.35 | 5.32 ± 0.35"
+      }
+    },
+    {
+      "id": "gg_glucose_fasting",
+      "description": "Fasting plasma glucose, NGT BMI<24, GG genotype (mean over the 30 min run-in)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_gg"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.32,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.35,
+        "n": 385
+      },
+      "location": {
+        "where": "Table 1, BMI<24 kg/m2, NGT GG column, row Fasting",
+        "quote": "Fasting | 5.27 ± 0.36 | 5.31 ± 0.35 | 5.32 ± 0.35"
+      }
+    },
+    {
+      "id": "aa_glucose_30min",
+      "description": "Plasma glucose 30 min after the 75 g load, NGT BMI<24, AA genotype",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_aa"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 8.36,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.42,
+        "n": 648
+      },
+      "location": {
+        "where": "Table 1, BMI<24 kg/m2, NGT AA column, row 30 min post OGTT",
+        "quote": "30 min post OGTT | 8.36 ± 1.42 | 8.51 ± 1.42 | 8.65 ± 1.41"
+      }
+    },
+    {
+      "id": "ag_glucose_30min",
+      "description": "Plasma glucose 30 min after the 75 g load, NGT BMI<24, AG genotype",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ag"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 8.51,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.42,
+        "n": 946
+      },
+      "location": {
+        "where": "Table 1, BMI<24 kg/m2, NGT AG column, row 30 min post OGTT",
+        "quote": "30 min post OGTT | 8.36 ± 1.42 | 8.51 ± 1.42 | 8.65 ± 1.41"
+      }
+    },
+    {
+      "id": "gg_glucose_30min",
+      "description": "Plasma glucose 30 min after the 75 g load, NGT BMI<24, GG genotype",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_gg"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 8.65,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.41,
+        "n": 385
+      },
+      "location": {
+        "where": "Table 1, BMI<24 kg/m2, NGT GG column, row 30 min post OGTT",
+        "quote": "30 min post OGTT | 8.36 ± 1.42 | 8.51 ± 1.42 | 8.65 ± 1.41"
+      }
+    },
+    {
+      "id": "aa_glucose_120min",
+      "description": "Plasma glucose 120 min after the 75 g load, NGT BMI<24, AA genotype",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_aa"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 6.08,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.97,
+        "n": 648
+      },
+      "location": {
+        "where": "Table 1, BMI<24 kg/m2, NGT AA column, row 120 min post OGTT",
+        "quote": "120 min post OGTT | 6.08 ± 0.97 | 6.05 ± 0.97 | 6.06 ± 0.97"
+      }
+    },
+    {
+      "id": "ag_glucose_120min",
+      "description": "Plasma glucose 120 min after the 75 g load, NGT BMI<24, AG genotype",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ag"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 6.05,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.97,
+        "n": 946
+      },
+      "location": {
+        "where": "Table 1, BMI<24 kg/m2, NGT AG column, row 120 min post OGTT",
+        "quote": "120 min post OGTT | 6.08 ± 0.97 | 6.05 ± 0.97 | 6.06 ± 0.97"
+      }
+    },
+    {
+      "id": "gg_glucose_120min",
+      "description": "Plasma glucose 120 min after the 75 g load, NGT BMI<24, GG genotype",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_gg"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 6.06,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.97,
+        "n": 385
+      },
+      "location": {
+        "where": "Table 1, BMI<24 kg/m2, NGT GG column, row 120 min post OGTT",
+        "quote": "120 min post OGTT | 6.08 ± 0.97 | 6.05 ± 0.97 | 6.06 ± 0.97"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose by genotype in the overweight (24<=BMI<28) and obese (BMI>=28) NGT groups, and in all IFG/IGT groups (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Serum insulin, HOMA-beta, IGI, DIo, HOMA-IR, ISI Matsuda by genotype as medians with IQR (Tables 1-3)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Per-allele regression betas, adjusted P values and heterogeneity statistics for the genotype effect (Tables 1-3)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_beta"
+      }
+    },
+    {
+      "what": "HbA1c by genotype (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Serum lipids (HDL, LDL, TC) by genotype (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Insulin clearance CpAUC/InsAUC by genotype (Supplementary Table S3)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "WHR-stratified, sex-specific islet function indices (Tables 2 and 3), medians with IQR",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "paper": "saskovets-2025",
+  "citation": {
+    "authors": "Saskovets M, Lohachov M, Liang Z",
+    "title": "Validation of a New Stress Induction Protocol Using Speech Improvisation (IMPRO)",
+    "journal": "Brain Sciences",
+    "year": 2025,
+    "doi": "10.3390/brainsci15050522",
+    "pmid": "40426693",
+    "pmcid": "PMC12110528"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol (nM) before and immediately after the 10 min IMPRO speech-improvisation stress task (n=35, paired t-test). The post-task value depends on a psychosocial stressor, which the protocol cannot express.",
+      "location": {
+        "where": "Results 3.1 Cortisol Analysis",
+        "quote": "Cortisol levels increased from pre-task (M = 2.68, SD = 0.99) to post-task (M = 3.54, SD = 1.25)."
+      }
+    },
+    {
+      "what": "Baseline (pre-task) salivary cortisol, collected between 2:00 and 4:00 p.m. after 5 min of seated rest. The paper does not say when participants last ate, so this is not a fasted sample and the model cannot be given the pre-sample state.",
+      "location": {
+        "where": "Methods 2.4.1 Salivary Cortisol",
+        "quote": "To minimize circadian variation, cortisol samples were collected between 2:00 and 4:00 p.m."
+      }
+    },
+    {
+      "what": "Tonic EDA (min-max normalised, 0-1 scale) across baseline, anticipation, tasks A-C and recovery. EDA is not a model marker, and the stressor is not a model input.",
+      "location": {
+        "where": "Table 4, row '13th (task-A)'",
+        "quote": "13th (task-A) | 0.651–0.753 | 0.470–0.975 | 0.705 | 0.165"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress"
+  },
+  "detail": "The paper's one dynamic result is a cortisol rise caused by a social-evaluative speech and arithmetic stressor, which the protocol inputs cannot express. The only stress-free arm, the afternoon baseline, was drawn after food the paper does not describe, so it cannot be entered as a fasted sample."
+}

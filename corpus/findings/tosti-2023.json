@@ -1,0 +1,208 @@
+{
+  "paper": "tosti-2023",
+  "citation": {
+    "authors": "Tosti V, Barve RA, Bertozzi B et al.",
+    "title": "When a Calorie Is Not a Calorie: Metabolic and Molecular Effects of Intermittent Fasting in Humans; Exploratory Outcomes of a Randomized Clinical Trial",
+    "journal": "Aging biology",
+    "year": 2023,
+    "doi": "10.59368/agingbio.20230013",
+    "pmid": "42182822",
+    "pmcid": "PMC13196608"
+  },
+  "population": {
+    "n": 41,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 49.3,
+      "sd": 8.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 29.8,
+      "sd": 2.9,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Overweight or mildly obese men and women aged 30-65 y (BMI 24-35 kg/m2, weight stable, free of serious chronic disease), no glucoregulatory medication. The findings use the pre-intervention baseline row of the IF-combined group (A + D), n = 41. Age is mean (SD) of the whole randomized cohort (Abstract: 49.3 ± 8.2 y); BMI is the Table 1 baseline of the IF-combined group."
+  },
+  "protocols": [
+    {
+      "name": "baseline_ogtt",
+      "description": "Baseline 75 g OGTT after an overnight fast. The arm starts 30 min before the load: min 0-30 is the fasting run-in, the glucose load is at minute 30, and blood is sampled at the load and at 30, 60, 90 and 120 min after it (minutes 30, 60, 90, 120, 150 of the arm).",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Fasting plasma glucose at baseline, IF-combined group (A + D), before the OGTT load. Entered as the mean over the 30 min fasting run-in.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 93.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.5,
+        "n": 41
+      },
+      "location": {
+        "where": "Table 1, Fasting glucose (mg/dL), Baseline, IF_combined (Group A + D) column",
+        "quote": "Baseline | 95.5±10.4 |  | 91.1±11.1 |  | 93.4±9.5"
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Fasting insulin at baseline, IF-combined group (A + D), before the OGTT load. Entered as the mean over the 30 min fasting run-in.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.8,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.8,
+        "n": 41
+      },
+      "location": {
+        "where": "Table 1, Fasting insulin (μU/mL), Baseline, IF_combined (Group A + D) column",
+        "quote": "Baseline | 12.6±6.4 |  | 11.3±6.1 |  | 12.8±8.8"
+      }
+    },
+    {
+      "id": "baseline_glucose_auc",
+      "description": "Total glucose area under the curve in the baseline OGTT, IF-combined group (A + D). Table prints x10^3 mg·min/dL; entered multiplied out (16.5 x 10^3 = 16500). Trapezoid on the 0, 30, 60, 90, 120 min samples (minutes 30-150 of the arm); the paper states the trapezoidal method and nothing about a baseline, so read as total area.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 16500.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3900.0,
+        "n": 41
+      },
+      "location": {
+        "where": "Table 1, Glucose AUC (×10^3 mg · min/dL), Baseline, IF_combined (Group A + D) column",
+        "quote": "Baseline | 17.8±4.3 |  | 14.5±2.7 |  | 16.5±3.9"
+      }
+    },
+    {
+      "id": "baseline_insulin_auc",
+      "description": "Total insulin area under the curve in the baseline OGTT, IF-combined group (A + D). Table prints x10^3 uU·min/mL; entered multiplied out (9.8 x 10^3 = 9800). Trapezoid on the 0, 30, 60, 90, 120 min samples (minutes 30-150 of the arm); read as total area since no baseline subtraction is stated.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 9800.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6400.0,
+        "n": 41
+      },
+      "location": {
+        "where": "Table 1, Insulin AUC (× 10^3 μU · min/mL), Baseline, IF_combined (Group A + D) column",
+        "quote": "Baseline | 9.7±6.5 |  | 8.3±3.6 |  | 9.8±6.4"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Six-month post-intervention values and changes after 6 months of intermittent fasting (weight, glucose, insulin, AUCs, indexes), Table 1",
+      "missing": {
+        "kind": "timescale",
+        "name": "months_of_intervention"
+      }
+    },
+    {
+      "what": "Weight, BMI, waist, fat mass, lean mass, leptin and HMW adiponectin at baseline and six months (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Cytokines and chemokines, hsCRP (IL-6, TNF-a, IL-1b, IL-17, MCP-1, IFN-g, IL-10) (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_cytokines"
+      }
+    },
+    {
+      "what": "HOMA, Matsuda, insulinogenic, disposition and oral disposition indexes (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Group A and control group B baseline columns of fasting glucose, insulin and AUCs; entered only for the combined group to avoid duplicate counting",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    },
+    {
+      "what": "Plasma insulin at each OGTT time point (S Figure 2), colon mucosa RNA-seq and plasma metabolomics",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Serum cortisol at baseline and six months (Figure 2J, box plots only; time of draw not printed)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

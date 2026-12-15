@@ -1,0 +1,40 @@
+{
+  "paper": "mayer-2025",
+  "citation": {
+    "authors": "Mayer AV, Schwarze Y, Stierand J et al.",
+    "title": "Altered association of plasmatic oxytocin with affective stress response in alcohol use disorder",
+    "journal": "Translational Psychiatry",
+    "year": 2025,
+    "doi": "10.1038/s41398-025-03522-0",
+    "pmid": "41115908",
+    "pmcid": "PMC12537864"
+  },
+  "reported": [
+    {
+      "what": "Mean baseline plasma oxytocin in AUD patients and in controls (pg/mL), with the group comparison and the between-visit reliability (ICC, CV)",
+      "location": {
+        "where": "Results, No difference in mean oxytocin levels between groups",
+        "quote": "participants with AUD (M = 2.56 pg/ml, SD = 0.63) and control participants (M = 2.46 pg/ml, SD = 0.63)"
+      }
+    },
+    {
+      "what": "Correlations of plasma oxytocin with the change in STAI-s anxiety after the TSST, by group. The model has no oxytocin series, so it cannot hold the partner marker, and anxiety change is not a model marker either.",
+      "location": {
+        "where": "Results, Oxytocin effects on anxiety change",
+        "quote": "AUD: r = 0.223, controls: r = −0.407, p = 0.006"
+      }
+    },
+    {
+      "what": "The TSST cortisol and pulse-rate responses are printed only as mixed-model coefficients, not as group means with spread. The raw salivary cortisol and pulse-rate time courses are not tabulated.",
+      "location": {
+        "where": "Results, No oxytocin effects on pulse rate change",
+        "quote": "A significant main effect of task suggested a greater change in pulse rate in the TSST condition compared to the control condition (β = 2.58 [1.46, 3.73], p < 0.001)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "oxytocin"
+  },
+  "detail": "The paper's main measurements are plasma oxytocin and its correlations with anxiety change, and the model has no oxytocin series. The TSST cortisol and pulse-rate responses are printed only as regression coefficients, with no group means, curves or spreads to enter."
+}

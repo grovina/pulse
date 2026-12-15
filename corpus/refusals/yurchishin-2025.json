@@ -1,0 +1,33 @@
+{
+  "paper": "yurchishin-2025",
+  "citation": {
+    "authors": "Yurchishin ML, Fowler LA, Goss AM et al.",
+    "title": "Predictability of genetic risk score for insulin resistance is influenced by both BMI and race",
+    "journal": "Obesity (Silver Spring, Md.)",
+    "year": 2025,
+    "doi": "10.1002/oby.24238",
+    "pmid": "39994503",
+    "pmcid": "PMC11937860"
+  },
+  "reported": [
+    {
+      "what": "Fasting glucose, SI-clamp, HOMA-IR and Matsuda index by race, printed as median [IQR] only (no mean, SD or SEM)",
+      "location": {
+        "where": "Table 1 (columns European American, African American), row 'Fasting glucose (mg/dL)'",
+        "quote": "Fasting glucose (mg/dL) | 87 [83–92] | 86 [81–93] | 87 [83–91.8] | 0.98"
+      }
+    },
+    {
+      "what": "Regression coefficients (beta, SE) of genetic risk score on SI-clamp, HOMA-IR and Matsuda index, stratified by race and BMI status. These are statistical associations across people, not physiological measurements.",
+      "location": {
+        "where": "Table 2, Outcome 1: SI-clamp, rows Low BMI",
+        "quote": "Low BMI | −0.005 (0.012) | 0.694 | −0.140 (0.065) | 0.035"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "The paper has no protocol the model can simulate, and it prints its group levels only as median [IQR] and its genotype-phenotype results only as regression betas with a polygenic risk score, so no mean-and-SD finding can be entered."
+}

@@ -1,0 +1,32 @@
+{
+  "paper": "fein-2025",
+  "citation": {
+    "authors": "Fein T, Buxton O, Lee S",
+    "title": "The Influence of Self-reported Exercise and Sleep Duration and Quality on Next-day Cortisol Rhythms in Older Adults",
+    "journal": "Innovation in Aging",
+    "year": 2025,
+    "doi": "10.1093/geroni/igaf122.3858",
+    "pmcid": "PMC12761943"
+  },
+  "reported": [
+    {
+      "what": "Cross-level interaction between within-person prior-day exercise hours and between-person sleep hours on next-day diurnal cortisol slope (multilevel model coefficient)",
+      "location": {
+        "where": "Abstract",
+        "quote": "Cross-level interactions emerged between within-person prior-day exercise hours and between-person sleep hours (B = 0.06, SE = 0.03, p = 0.035)."
+      }
+    },
+    {
+      "what": "Within-person interaction between prior-day exercise and previous-night sleep quality on diurnal cortisol slope (multilevel model coefficient)",
+      "location": {
+        "where": "Abstract",
+        "quote": "a within-person interaction between prior-day exercise and previous-night sleep quality was observed (B=-0.18, SE = 0.08, p = 0.021)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "mixed_model_interaction_coefficient"
+  },
+  "detail": "The paper is an abstract that reports only multilevel-model interaction coefficients from self-reported exercise and sleep. It prints no cortisol level, curve or protocol-defined measurement, so the model's statistics cannot hold it."
+}

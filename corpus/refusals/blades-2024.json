@@ -1,0 +1,33 @@
+{
+  "paper": "blades-2024",
+  "citation": {
+    "authors": "Blades R, Mendes WB, Don BP et al.",
+    "title": "A randomized controlled clinical trial of a Wim Hof Method intervention in women with high depressive symptoms",
+    "journal": "Comprehensive Psychoneuroendocrinology",
+    "year": 2024,
+    "doi": "10.1016/j.cpnec.2024.100272",
+    "pmid": "39606690",
+    "pmcid": "PMC11599992"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol (baseline, 20 and 40 min after onset) around the Trier Social Stress Test before and after 3 weeks of Wim Hof breathing and cold showers or slow breathing and warm showers. The paper gives AUCg and AUCi only as mixed-model coefficients. The raw means are only in Figure 3, and no SD or SEM is printed for them.",
+      "location": {
+        "where": "Methods, Measures, Cortisol reactivity during acute stress",
+        "quote": "a baseline sample before the Trier Social Stress Test (TSST), 20 min after the onset the TSST, and 40 min after onset of TSST"
+      }
+    },
+    {
+      "what": "Post-intervention change in cortisol AUCi in both conditions (mixed-model coefficient, not a group mean with spread)",
+      "location": {
+        "where": "Table 3, row AUCi, Post-Intervention",
+        "quote": "AUCi | Post-Intervention | −0.169 | <0.001 | −0.261 | −0.076 | 0.38"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_test"
+  },
+  "detail": "The cortisol outcomes follow the Trier Social Stress Test, a psychological stressor the protocol cannot express. The interventions (hyperventilation and breath-hold cycles, cold showers) are also not inputs. The remaining outcomes are questionnaire scores, and the cortisol values are given only as regression coefficients or in a figure without a printed uncertainty."
+}

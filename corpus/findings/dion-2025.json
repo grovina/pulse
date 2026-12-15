@@ -1,0 +1,549 @@
+{
+  "paper": "dion-2025",
+  "citation": {
+    "authors": "Dion D, Noll C, Fortin M et al.",
+    "title": "Plasma Endocannabinoids Are Independently Associated With the Metabolic Function of White Adipose Tissue",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2025,
+    "doi": "10.1210/clinem/dgae657",
+    "pmid": "39298666",
+    "pmcid": "PMC12086413"
+  },
+  "population": {
+    "n": 40,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "21 White men and 19 White women, 20 with NGT and 20 with IGT. All four arms are entered. Age and BMI are given per arm in Table 1 (mean ± SEM); the arm SDs are SEM x sqrt(n), which I computed."
+  },
+  "protocols": [
+    {
+      "name": "ngt_male_fasted",
+      "description": "NGT men, fasting sample after a 12 h overnight fast. A 60 min arm holds the pre-meal fasting window. The 906 kcal liquid meal (101 g carbohydrate, 33 g fat, 34 g protein) is given at minute 30 and is not used by any finding.",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 101.0,
+          "fat_g": 33.0,
+          "protein_g": 34.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 60.0,
+          "sd": 6.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.2,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "White men",
+            "location": {
+              "where": "Methods, Study Participants",
+              "quote": "21 White men (10 with NGT, 11 with IGT)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ngt_female_fasted",
+      "description": "NGT women, fasting sample after a 12 h overnight fast. A 60 min arm holds the pre-meal fasting window. The 906 kcal liquid meal (101 g carbohydrate, 33 g fat, 34 g protein) is given at minute 30 and is not used by any finding.",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 101.0,
+          "fat_g": 33.0,
+          "protein_g": 34.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 62.0,
+          "sd": 6.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.4,
+          "sd": 5.5,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "White women",
+            "location": {
+              "where": "Methods, Study Participants",
+              "quote": "19 White women (10 NGT, 9 IGT)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "igt_male_fasted",
+      "description": "IGT men, fasting sample after a 12 h overnight fast. A 60 min arm holds the pre-meal fasting window. The 906 kcal liquid meal (101 g carbohydrate, 33 g fat, 34 g protein) is given at minute 30 and is not used by any finding. Age SD 3 x sqrt(11) = 9.9; BMI SD 1.47 x sqrt(11) = 4.9.",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 101.0,
+          "fat_g": 33.0,
+          "protein_g": 34.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 62.0,
+          "sd": 9.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.4,
+          "sd": 4.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "impaired glucose tolerance, defined by the Diabetes Canada guidelines",
+            "location": {
+              "where": "Methods, Study Participants",
+              "quote": "IGT was defined according to the Diabetes Canada guidelines"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "White men",
+            "location": {
+              "where": "Methods, Study Participants",
+              "quote": "21 White men (10 with NGT, 11 with IGT)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "igt_female_fasted",
+      "description": "IGT women, fasting sample after a 12 h overnight fast. A 60 min arm holds the pre-meal fasting window. The 906 kcal liquid meal (101 g carbohydrate, 33 g fat, 34 g protein) is given at minute 30 and is not used by any finding. Age SD 3 x sqrt(9) = 9.0; BMI SD 1.37 x sqrt(9) = 4.1.",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 101.0,
+          "fat_g": 33.0,
+          "protein_g": 34.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 63.0,
+          "sd": 9.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.5,
+          "sd": 4.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "impaired glucose tolerance, defined by the Diabetes Canada guidelines",
+            "location": {
+              "where": "Methods, Study Participants",
+              "quote": "IGT was defined according to the Diabetes Canada guidelines"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "White women",
+            "location": {
+              "where": "Methods, Study Participants",
+              "quote": "19 White women (10 NGT, 9 IGT)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ngt_male_fasting_glucose",
+      "description": "Fasting plasma glucose, NGT men (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_male_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.95,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.13,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column NGT male (N = 10)",
+        "quote": "Fasting glucose, mM | 4.95 ± 0.13"
+      }
+    },
+    {
+      "id": "ngt_female_fasting_glucose",
+      "description": "Fasting plasma glucose, NGT women (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_female_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.96,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.17,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column NGT female (N = 10)",
+        "quote": "Fasting glucose, mM | 4.95 ± 0.13 | 5.52 ± 0.15 | 4.96 ± 0.17"
+      }
+    },
+    {
+      "id": "igt_male_fasting_glucose",
+      "description": "Fasting plasma glucose, IGT men (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_male_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.52,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.15,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, column IGT male (N = 11)",
+        "quote": "Fasting glucose, mM | 4.95 ± 0.13 | 5.52 ± 0.15"
+      }
+    },
+    {
+      "id": "igt_female_fasting_glucose",
+      "description": "Fasting plasma glucose, IGT women (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_female_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.41,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column IGT female (N = 9)",
+        "quote": "Fasting glucose, mM | 4.95 ± 0.13 | 5.52 ± 0.15 | 4.96 ± 0.17 | 5.70 ± 0.41"
+      }
+    },
+    {
+      "id": "ngt_male_fasting_insulin",
+      "description": "Fasting plasma insulin, NGT men (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_male_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 77.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 16.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column NGT male (N = 10)",
+        "quote": "Fasting insulin, pM | 77 ± 16"
+      }
+    },
+    {
+      "id": "ngt_female_fasting_insulin",
+      "description": "Fasting plasma insulin, NGT women (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_female_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 25.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column NGT female (N = 10)",
+        "quote": "Fasting insulin, pM | 77 ± 16 | 127 ± 19 | 89 ± 25"
+      }
+    },
+    {
+      "id": "igt_male_fasting_insulin",
+      "description": "Fasting plasma insulin, IGT men (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_male_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 127.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 19.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, column IGT male (N = 11)",
+        "quote": "Fasting insulin, pM | 77 ± 16 | 127 ± 19"
+      }
+    },
+    {
+      "id": "igt_female_fasting_insulin",
+      "description": "Fasting plasma insulin, IGT women (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_female_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 145.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 30.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column IGT female (N = 9)",
+        "quote": "Fasting insulin, pM | 77 ± 16 | 127 ± 19 | 89 ± 25 | 145 ± 30"
+      }
+    },
+    {
+      "id": "ngt_male_fasting_tg",
+      "description": "Fasting plasma triglycerides, NGT men (Table 1)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_male_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.92,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.16,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column NGT male (N = 10)",
+        "quote": "Fasting TGs, mM | 0.92 ± 0.16"
+      }
+    },
+    {
+      "id": "ngt_female_fasting_tg",
+      "description": "Fasting plasma triglycerides, NGT women (Table 1)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngt_female_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.21,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column NGT female (N = 10)",
+        "quote": "Fasting TGs, mM | 0.92 ± 0.16 | 1.88 ± 0.25 | 1.21 ± 0.20"
+      }
+    },
+    {
+      "id": "igt_male_fasting_tg",
+      "description": "Fasting plasma triglycerides, IGT men (Table 1)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_male_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.88,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.25,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, column IGT male (N = 11)",
+        "quote": "Fasting TGs, mM | 0.92 ± 0.16 | 1.88 ± 0.25"
+      }
+    },
+    {
+      "id": "igt_female_fasting_tg",
+      "description": "Fasting plasma triglycerides, IGT women (Table 1)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_female_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.26,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column IGT female (N = 9)",
+        "quote": "Fasting TGs, mM | 0.92 ± 0.16 | 1.88 ± 0.25 | 1.21 ± 0.20 | 1.60 ± 0.26"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting NEFA in Table 1, printed in μM but with values such as 0.40, which convert to an implausible level (Figure 1C shows mmol/L)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Postprandial glucose, insulin, NEFA and triglyceride curves by sex and glucose-tolerance group (Figures 1 and 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Plasma endocannabinoids (AEA, 2-AG, 2-OG, 2-LG, OEA, PEA, LEA, SEA, DHEA) and fatty-acid precursors, fasting and over 6 h (Figures 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "endocannabinoids"
+      }
+    },
+    {
+      "what": "Palmitate appearance rates, spillover, intracellular lipolysis, and DFA partitioning to adipose tissue, measured with tracers and PET",
+      "missing": {
+        "kind": "marker",
+        "name": "palmitate_appearance_rate"
+      }
+    },
+    {
+      "what": "Regression and correlation results linking endocannabinoids to WAT function (Tables 2 and 3, Figure 4)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    }
+  ]
+}
