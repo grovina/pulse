@@ -1,0 +1,362 @@
+{
+  "paper": "fatemi-2023",
+  "citation": {
+    "authors": "Fatemi S, Acosta S, Zarrouk M et al.",
+    "title": "A population-based study on hyperinsulinaemia and arterial stiffness in men with and without abdominal aortic aneurysm",
+    "journal": "Cardiovascular Endocrinology & Metabolism",
+    "year": 2023,
+    "doi": "10.1097/xce.0000000000000290",
+    "pmid": "37731907",
+    "pmcid": "PMC10508446"
+  },
+  "population": {
+    "n": 163,
+    "sex": "male",
+    "age_years": {
+      "mean": 65.0,
+      "sd": null,
+      "min": 65.0,
+      "max": 65.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "All 65-year-old men screened for AAA in Malmö: 48 with AAA and 115 with aortic diameter <30 mm. Group BMI is given per arm (Table 1). Not screened for glucose tolerance."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_no_aaa",
+      "description": "75 g OGTT in 65-year-old men without AAA; samples at 0, 60, 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 26.7,
+          "sd": 3.7,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": []
+      }
+    },
+    {
+      "name": "ogtt_aaa",
+      "description": "75 g OGTT in 65-year-old men with screening-detected AAA; samples at 0, 60, 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 28.0,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "abdominal_aortic_aneurysm",
+            "what": "screening-detected AAA (aortic diameter >=30 mm)",
+            "location": {
+              "where": "Methods, Aortic ultrasound",
+              "quote": "an AAA was defined as an aortic diameter of ≥30 mm"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "no_aaa_glucose_curve",
+      "description": "Plasma glucose during the 75 g OGTT in men without AAA (HemoCue)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_no_aaa"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 9.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.3,
+            "n": 112
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 7.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.3,
+            "n": 112
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, No AAA column",
+        "quote": "P-glucose (mmol/l, 60 min) | 9.5 (2.3) (n = 112) ; P-glucose (mmol/l, 120 min) | 7.0 (2.3) (n = 112)"
+      }
+    },
+    {
+      "id": "aaa_glucose_curve",
+      "description": "Plasma glucose during the 75 g OGTT in men with AAA (HemoCue)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_aaa"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 10.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.7,
+            "n": 43
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 7.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.7,
+            "n": 43
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, AAA column",
+        "quote": "P-glucose (mmol/l, 60 min) | 10.3 (2.7) (n = 43) ; P-glucose (mmol/l, 120 min) | 7.6 (2.7) (n = 43)"
+      }
+    },
+    {
+      "id": "no_aaa_insulin_curve",
+      "description": "Serum insulin during the 75 g OGTT in men without AAA",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_no_aaa"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 11.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 6.8,
+            "n": 114
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 83.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 52.0,
+            "n": 112
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 57.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 45.7,
+            "n": 112
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, No AAA column",
+        "quote": "S-insulin (pmol/l, 0 min) | 11.4 (6.8) (n = 114) ; S-insulin (pmol/l, 60 min) | 83.7 (52.0) (n = 112) ; S-insulin (pmol/l, 120 min) | 57.3 (45.7) (n = 112)"
+      }
+    },
+    {
+      "id": "aaa_insulin_curve",
+      "description": "Serum insulin during the 75 g OGTT in men with AAA",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_aaa"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 16.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.7,
+            "n": 42
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 117.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 66.4,
+            "n": 42
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 90.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 64.0,
+            "n": 41
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, AAA column",
+        "quote": "S-insulin (pmol/l, 0 min) | 16.0 (8.7) (n = 42) ; S-insulin (pmol/l, 60 min) | 117.2 (66.4) (n = 42) ; S-insulin (pmol/l, 120 min) | 90.5 (64.0) (n = 41)"
+      }
+    },
+    {
+      "id": "no_aaa_glucagon_curve",
+      "description": "Plasma glucagon at 0 and 120 min of the OGTT in men without AAA",
+      "marker": "glucagon",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_no_aaa"
+      ],
+      "unit": "pg/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 40.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 16.9,
+            "n": 115
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 33.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 14.0,
+            "n": 115
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, No AAA column",
+        "quote": "P-glucagon (pg/ml, 0 min) | 43.0 (14.7) | 40.2 (16.9) ; P-glucagon (pg/ml, 120 min) | 36.6 (11.6) (n = 39) | 33.9 (14.0)"
+      }
+    },
+    {
+      "id": "aaa_glucagon_curve",
+      "description": "Plasma glucagon at 0 and 120 min of the OGTT in men with AAA",
+      "marker": "glucagon",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_aaa"
+      ],
+      "unit": "pg/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 43.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 14.7,
+            "n": 48
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 36.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 11.6,
+            "n": 39
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, AAA column",
+        "quote": "P-glucagon (pg/ml, 0 min) | 43.0 (14.7) | 40.2 (16.9) ; P-glucagon (pg/ml, 120 min) | 36.6 (11.6) (n = 39) | 33.9 (14.0)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting plasma glucose at minute 0 of the OGTT (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Lipids, leukocytes, homocysteine, GFR (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "c-f PWV, augmentation index, central blood pressure, skin autofluorescence of AGE (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "pulse_wave_velocity"
+      }
+    },
+    {
+      "what": "Brachial systolic and diastolic blood pressure (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Regression and odds-ratio associations with aortic diameter and AAA (Tables 4 and 5)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    },
+    {
+      "what": "HbA1c and HOMA-IR (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    }
+  ]
+}

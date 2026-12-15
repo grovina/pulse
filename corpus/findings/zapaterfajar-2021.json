@@ -1,0 +1,154 @@
+{
+  "paper": "zapaterfajar-2021",
+  "citation": {
+    "authors": "Zapater-Fajarí M, Crespo-Sanmiguel I, Pulopulos MM et al.",
+    "title": "Resilience and Psychobiological Response to Stress in Older People: The Mediating Role of Coping Strategies",
+    "journal": "Frontiers in Aging Neuroscience",
+    "year": 2021,
+    "doi": "10.3389/fnagi.2021.632141",
+    "pmid": "33692681",
+    "pmcid": "PMC7937969"
+  },
+  "population": {
+    "n": 66,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 64.24,
+      "sd": 4.65,
+      "min": 56.0,
+      "max": 75.0
+    },
+    "bmi": {
+      "mean": 26.522,
+      "sd": 4.31,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "66 older adults (31 men, 35 women), 56 to 75 years, free of neurological, cardiovascular, psychiatric, endocrine and HPA axis disease, and not on interfering drugs; no glucose tolerance test reported. Age and BMI are the Table 1 means for the total sample with SD computed as SEM x sqrt(66) (age SEM 0.573, BMI SEM 0.531). The control condition (n = 36 enrolled; cortisol n = 32) is the arm entered."
+  },
+  "protocols": [
+    {
+      "name": "control_session",
+      "description": "Afternoon 2 h laboratory session with a non-stressful control task (reading aloud, counting backward). Minute 0 is the first saliva sample at -55 min relative to task onset; the task onset is at minute 55. Samples at minutes 0, 30, 53, 60, 72, 85, 95. No food or drink for 2 h before (stated in Procedure).",
+      "duration_min": 96,
+      "start_hour": 17.0,
+      "meals": [],
+      "prefast_hours": 2,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_salivary_cortisol_curve",
+      "description": "Salivary cortisol in the control condition across the session, read from the plot (Figure 2) with generous uncertainty. Times converted from minutes relative to task onset (-55, -25, -2, +5, +17, +30, +40) to minutes from the first sample (0, 30, 53, 60, 72, 85, 95). Means and SEM of raw values, n = 32.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "control_session"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 3.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.45,
+            "n": 32
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 2.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 32
+          }
+        },
+        {
+          "t_min": 53,
+          "value": 2.05,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 32
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 1.95,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 32
+          }
+        },
+        {
+          "t_min": 72,
+          "value": 2.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 32
+          }
+        },
+        {
+          "t_min": 85,
+          "value": 2.05,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 32
+          }
+        },
+        {
+          "t_min": 95,
+          "value": 1.95,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.25,
+            "n": 32
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2 (control curve, values read from the plot)",
+        "quote": "Salivary cortisol concentrations for stress (n = 27) and control (n = 32) conditions. Depicted values are means and error bars represent the SEM of raw cortisol values"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol curve in the Trier Social Stress Test condition (Figure 2, n = 27), and cortisol reactivity and AUCi for the stress condition",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "STAI-S state anxiety before and after the task (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "state_anxiety"
+      }
+    },
+    {
+      "what": "Resilience, coping and perceived stress scores and the moderated mediation path coefficients (Tables 1 to 3, Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "psychological_questionnaire_scores"
+      }
+    },
+    {
+      "what": "Control-condition cortisol reactivity, printed with a garbled value and on log-transformed cortisol",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    }
+  ]
+}

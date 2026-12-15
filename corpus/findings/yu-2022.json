@@ -1,0 +1,152 @@
+{
+  "paper": "yu-2022",
+  "citation": {
+    "authors": "Yu Y, Yang J, Tang W",
+    "title": "Correlations between glycosylated hemoglobin and glucose levels in Chinese older adults with newly diagnosed type 2 diabetes mellitus",
+    "journal": "Turkish Journal of Medical Sciences",
+    "year": 2022,
+    "doi": "10.55730/1300-0144.5425",
+    "pmid": "36326358",
+    "pmcid": "PMC10388111"
+  },
+  "population": {
+    "n": 455,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 69.1,
+      "sd": 6.33,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.2,
+      "sd": 3.21,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Chinese adults aged 60 years or older with no previously diagnosed prediabetes or diabetes. The entered arm is the 455 people (270 men, 185 women) with HbA1c <= 5.6% (NGT by HbA1c, Table 1). That group was split by HbA1c, not by glucose. Age and BMI are the arm's mean (SD) from Table 1. They were not screened by OGTT, so the status is unselected.",
+    "traits": [
+      {
+        "name": "ancestry_chinese",
+        "what": "older Chinese adults",
+        "location": {
+          "where": "Conclusion",
+          "quote": "When HbA1c ≥ 6.5% in older Chinese adults"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_ngt_hba1c",
+      "description": "75 g OGTT after an overnight fast, with blood drawn at 0, 30, 60 and 120 min, in older adults with HbA1c <= 5.6%",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ngt_hba1c_ogtt_glucose_curve",
+      "description": "Plasma glucose during the 75 g OGTT in older adults with HbA1c <= 5.6% (mean and SD)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ngt_hba1c"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.12,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.59,
+            "n": 455
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 9.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.79,
+            "n": 455
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 9.17,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.4,
+            "n": 455
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.16,
+            "n": 455
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column NGTHbA1c",
+        "quote": "Glucose 0 min (mmol/L) | 5.12 ± 0.59 ; Glucose 30 min (mmol/L) | 9.10 ± 1.79 ; Glucose 60 min (mmol/L) | 9.17 ± 2.40 ; Glucose120 min (mmol/L) | 6.90 ± 2.16"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose at 0, 30, 60 and 120 min in the Pre-DM by HbA1c (n=224) and T2DM by HbA1c (n=104) groups (Table 1). They are separated by HbA1c, which the model cannot be told, and the pooled group is not printed.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Insulin at 0, 30, 60 and 120 min, printed only for the IGT-by-OGTT and T2DM-by-OGTT subgroups with HbA1c < 6.5% (Table 5). Those groups were chosen by OGTT glucose.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Correlations of HbA1c with OGTT glucose, HOMA-IR, HOMA-beta, dI30/dG30, IG120 and GDI (Tables 3 and 4). HbA1c is not a marker the model carries.",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Proportions of subjects classed NGT, Pre-DM and T2DM by OGTT within each HbA1c group (Table 2), and the ROC cut-offs for HbA1c (Figures 1 and 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "diagnostic_classification_proportions"
+      }
+    },
+    {
+      "what": "HOMA-IR, HOMA-beta, dI30/dG30, IG120 and GDI means (Tables 1 and 5). They are derived indices, and the HOMA indices were log-transformed.",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index_values"
+      }
+    }
+  ]
+}

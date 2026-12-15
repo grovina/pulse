@@ -1,0 +1,385 @@
+{
+  "paper": "almario-2017",
+  "citation": {
+    "authors": "Almario RU, Buchan WM, Rocke DM et al.",
+    "title": "Glucose-lowering effect of whey protein depends upon clinical characteristics of patients with type 2 diabetes",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2017,
+    "doi": "10.1136/bmjdrc-2017-000420",
+    "pmid": "28761664",
+    "pmcid": "PMC5530249"
+  },
+  "population": {
+    "n": 22,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 57.1,
+      "sd": 12.6,
+      "min": 26.0,
+      "max": 70.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 20.7,
+      "max": 43.9
+    },
+    "status": "unselected",
+    "description": "Twenty-two patients with T2DM (11 men, 11 women), on diet or metformin monotherapy. Age mean and SD are from the abstract. Age and BMI ranges are from Table 1. Table 1 gives only medians and quartiles for BMI (median 34.2), so no BMI mean or SD is entered. Eighteen of the 22 took part in the acute challenge tests, which supply every finding here. The paper does not print the number of patients in each challenge arm, only 'Eighteen patients underwent a challenge test (not crossover design)'.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "type 2 diabetes, diet or metformin monotherapy, HbA1c 48-70 mmol/mol",
+        "location": {
+          "where": "Research design and methods, Subjects",
+          "quote": "Twenty-two patients with T2DM (11 men and 11 women"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "wp_challenge",
+      "description": "Acute challenge after an overnight fast: one serving of whey protein isolate (21 g protein, 3 g carbohydrate, 0.5 g fat) dissolved in cold water, given after the time-0 sample. Samples at 0, 15, 30, 60 and 120 min.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 3.0,
+          "fat_g": 0.5,
+          "protein_g": 21.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein isolate drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "pl_challenge",
+      "description": "Acute challenge after an overnight fast: placebo serving of indigestible potato starch (printed 1 g protein, 25 g carbohydrate of which 20 g fibre, 0.5 g fat). Available carbohydrate derived as 25 g total minus 20 g fibre = 5 g. Dissolved in cold water. Samples at 0, 15, 30, 60 and 120 min.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 5.0,
+          "fat_g": 0.5,
+          "protein_g": 1.0,
+          "fibre_g": 20.0,
+          "form": "liquid",
+          "food": "indigestible potato starch drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "wp_insulin_change_30",
+      "description": "Plasma insulin change from baseline at 30 min after whey protein. The size of the whey arm is not printed. n=9 is assumed from an even split of the 18 challenge patients, as a conservative (looser) sigma. The uncertainty is read as SEM, per the Results text 'Mean±SEM' and the Figure 1 caption.",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wp_challenge"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 311.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 104.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Acute supplement challenge test, Insulin response",
+        "quote": "insulin increased by 311±104 pmol/L at 30 min, 273±91 pmol/L at 60 min, and 182±61 pmol/L at 120 min"
+      }
+    },
+    {
+      "id": "wp_insulin_change_60",
+      "description": "Plasma insulin change from baseline at 60 min after whey protein. n=9 is assumed.",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wp_challenge"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 273.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 91.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Acute supplement challenge test, Insulin response",
+        "quote": "insulin increased by 311±104 pmol/L at 30 min, 273±91 pmol/L at 60 min, and 182±61 pmol/L at 120 min"
+      }
+    },
+    {
+      "id": "wp_insulin_change_120",
+      "description": "Plasma insulin change from baseline at 120 min after whey protein. n=9 is assumed.",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wp_challenge"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 182.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 61.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Acute supplement challenge test, Insulin response",
+        "quote": "insulin increased by 311±104 pmol/L at 30 min, 273±91 pmol/L at 60 min, and 182±61 pmol/L at 120 min"
+      }
+    },
+    {
+      "id": "pl_insulin_change_30",
+      "description": "Plasma insulin change from baseline at 30 min after placebo. n=9 is assumed.",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "pl_challenge"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": -2.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 13.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Acute supplement challenge test, Insulin response",
+        "quote": "insulin decreased by −2±13 pmol/L in 30 min and −23±19 pmol/L in 120 min"
+      }
+    },
+    {
+      "id": "pl_insulin_change_120",
+      "description": "Plasma insulin change from baseline at 120 min after placebo. n=9 is assumed.",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "pl_challenge"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": -23.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 19.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Acute supplement challenge test, Insulin response",
+        "quote": "insulin decreased by −2±13 pmol/L in 30 min and −23±19 pmol/L in 120 min"
+      }
+    },
+    {
+      "id": "wp_glucose_change_30",
+      "description": "Plasma glucose change from baseline at 30 min after whey protein. n=9 is assumed.",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wp_challenge"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.72,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.19,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Acute supplement challenge test, Glucose response",
+        "quote": "Changes in glucose from the baseline at 30 min were 0.72±0.19 mmol/L in WP versus 0.50±0.27 mmol/L in PL; at 60 min 0.72±0.13 mmol/L in WP versus 0.28±0.27 mmol/L in PL groups."
+      }
+    },
+    {
+      "id": "wp_glucose_change_60",
+      "description": "Plasma glucose change from baseline at 60 min after whey protein. n=9 is assumed.",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "wp_challenge"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.72,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.13,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Acute supplement challenge test, Glucose response",
+        "quote": "Changes in glucose from the baseline at 30 min were 0.72±0.19 mmol/L in WP versus 0.50±0.27 mmol/L in PL; at 60 min 0.72±0.13 mmol/L in WP versus 0.28±0.27 mmol/L in PL groups."
+      }
+    },
+    {
+      "id": "pl_glucose_change_30",
+      "description": "Plasma glucose change from baseline at 30 min after placebo. n=9 is assumed.",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "pl_challenge"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.27,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Acute supplement challenge test, Glucose response",
+        "quote": "Changes in glucose from the baseline at 30 min were 0.72±0.19 mmol/L in WP versus 0.50±0.27 mmol/L in PL; at 60 min 0.72±0.13 mmol/L in WP versus 0.28±0.27 mmol/L in PL groups."
+      }
+    },
+    {
+      "id": "pl_glucose_change_60",
+      "description": "Plasma glucose change from baseline at 60 min after placebo. n=9 is assumed.",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "pl_challenge"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.28,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.27,
+        "n": 9
+      },
+      "location": {
+        "where": "Results, Acute supplement challenge test, Glucose response",
+        "quote": "Changes in glucose from the baseline at 30 min were 0.72±0.19 mmol/L in WP versus 0.50±0.27 mmol/L in PL; at 60 min 0.72±0.13 mmol/L in WP versus 0.28±0.27 mmol/L in PL groups."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Total GLP-1 baseline and changes after whey protein and placebo (Results, GLP-1 response). The lone levels are assay-dependent, and no ratio to baseline is printed.",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Ghrelin baseline and changes in pmol/L (Results, Ghrelin response). The assay is a nominal level and its absolute values are not comparable.",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Fasting baseline levels of glucose, insulin, GLP-1 and ghrelin in each challenge arm, which are minute-0 values only",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "CGM average glucose, highest and lowest glucose, and segmental glucose over 2 controlled-feeding days on whey protein versus placebo before breakfast and dinner (Figure 2, Table 3). CGM reads interstitial glucose, and the effects are regression-model estimates that depend on baseline BMI, triglycerides and GLP-1.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Regression-model estimates of glucose change when whey protein replaces placebo, by baseline quartiles of BMI, triglycerides and GLP-1 (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_model_estimate"
+      }
+    },
+    {
+      "what": "Multi-day controlled-feeding protocol with twice-daily supplements, about 3.5 days per week",
+      "missing": {
+        "kind": "input",
+        "name": "multiday_supplement_schedule"
+      }
+    }
+  ]
+}

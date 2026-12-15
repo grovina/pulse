@@ -1,0 +1,40 @@
+{
+  "paper": "schote-2022",
+  "citation": {
+    "authors": "Schote AB, Dietrich K, Linden AE et al.",
+    "title": "Real sweating in a virtual stress environment: Investigation of the stress reactivity in people with primary focal hyperhidrosis",
+    "journal": "PLoS ONE",
+    "year": 2022,
+    "doi": "10.1371/journal.pone.0272247",
+    "pmid": "35917298",
+    "pmcid": "PMC9345359"
+  },
+  "reported": [
+    {
+      "what": "Free salivary cortisol (nmol/l) over time in PFH patients and healthy controls around the TSST-VR. The text prints only ANOVA statistics. The group means and standard errors appear only as plotted points in Fig 4A, and the per-time tables (S2 Table) are supplementary.",
+      "location": {
+        "where": "Results, Free salivary cortisol (time main effect)",
+        "quote": "F(2.166, 54.153) = 6.901, ε = 0.433, p = 0.002"
+      }
+    },
+    {
+      "what": "Mean heart rate (bpm) in six TSST phases for both groups. The text prints only ANOVA statistics. The phase means are plotted in Fig 6 only, and the per-phase tables (S4 Table) are supplementary.",
+      "location": {
+        "where": "Results, Heart rate (time main effect)",
+        "quote": "F(2.960, 68.075) = 45.351, ε = 0.592, p < 0.001"
+      }
+    },
+    {
+      "what": "Axillary sweat (mg per 15 min) before, during and after the TSST-VR in both groups. The text prints only test statistics. The values are plotted in Fig 7 only, and the sweat marker is also not in the model.",
+      "location": {
+        "where": "Results, Axillary perspiration (Mann Whitney U during the TSST-VR)",
+        "quote": "U = 38.5, Z = -2.443, p = 0.015"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_test"
+  },
+  "detail": "Every arm is a virtual-reality Trier Social Stress Test (preparation, interview and arithmetic task), a psychosocial stressor the protocol inputs cannot express; the text and main-text tables also print no group means for cortisol, heart rate or sweat, which appear only as plotted points in Figs 4-7."
+}

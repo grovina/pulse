@@ -1,0 +1,184 @@
+{
+  "paper": "ilen-2022",
+  "citation": {
+    "authors": "Ilen L, Feller C, Eliez S et al.",
+    "title": "Exploring associations between diurnal cortisol, stress, coping and psychopathology in adolescents and young adults with 22q11.2 deletion syndrome",
+    "journal": "Comprehensive Psychoneuroendocrinology",
+    "year": 2022,
+    "doi": "10.1016/j.cpnec.2021.100103",
+    "pmid": "35755923",
+    "pmcid": "PMC9216249"
+  },
+  "population": {
+    "n": 66,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "36 healthy controls (18 M/18 F, recruited among siblings and the Geneva community) and 30 adolescents and young adults with 22q11.2 deletion syndrome (16 M/14 F). Group age and BMI are given per arm from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "hc_morning_car",
+      "description": "Healthy controls, home saliva sampling on waking (minute 0) and 30 min after waking. Table 1 gives the mean time of the first sample as 8:35, so start_hour is 8.58.",
+      "duration_min": 121,
+      "start_hour": 8.58,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "healthy",
+        "sex": "mixed",
+        "age_years": {
+          "mean": 18.54,
+          "sd": 3.23,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 20.78,
+          "sd": 2.66,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "dq_morning_car",
+      "description": "Adolescents and young adults with 22q11.2 deletion syndrome, home saliva sampling on waking (minute 0) and 30 min after waking. Table 1 gives the mean time of the first sample as 8:49, so start_hour is 8.82.",
+      "duration_min": 121,
+      "start_hour": 8.82,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "unselected",
+        "sex": "mixed",
+        "age_years": {
+          "mean": 19.74,
+          "sd": 5.57,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.49,
+          "sd": 5.3,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "deletion_22q11_2_syndrome",
+            "what": "confirmed diagnosis of 22q11.2 deletion syndrome",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Thirty-three participants with a confirmed diagnosis of 22q11.2 deletion syndrome"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "hc_car",
+      "description": "Cortisol awakening response in healthy controls: salivary cortisol 30 min after waking minus the value on waking (two-day average).",
+      "marker": "salivary_cortisol",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "hc_morning_car"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 4.08,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.74,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, row 'Cortisol awakening response (nmol/L)', Healthy controls column",
+        "quote": "Cortisol awakening response (nmol/L) | 4.08 (±4.74)"
+      }
+    },
+    {
+      "id": "dq_car",
+      "description": "Cortisol awakening response in participants with 22q11DS: salivary cortisol 30 min after waking minus the value on waking (two-day average).",
+      "marker": "salivary_cortisol",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "dq_morning_car"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 3.7,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.38,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row 'Cortisol awakening response (nmol/L)', 22q11DS column",
+        "quote": "Cortisol awakening response (nmol/L) | 4.08 (±4.74) | 3.70 (±5.38)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Daily average cortisol (mean of six samples across the day) and the first (waking) sample level by group (Table 1). They are means of samples taken at waking-relative and clock times, not a time-window mean or a trapezoid area the statistics can hold.",
+      "missing": {
+        "kind": "operator",
+        "name": "mean_of_discrete_samples"
+      }
+    },
+    {
+      "what": "Diurnal cortisol slope (beta from a regression of log10 cortisol on time since waking), by group (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Diurnal cortisol profiles at the six sampling times for both groups (Fig. 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Spearman correlations of cortisol measures with stress exposure, coping and psychopathology (Figs 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "psychopathology_scores"
+      }
+    },
+    {
+      "what": "Stress exposure, coping and psychopathology questionnaire scores by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "psychopathology_scores"
+      }
+    }
+  ]
+}

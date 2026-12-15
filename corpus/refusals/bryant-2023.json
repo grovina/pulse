@@ -1,0 +1,40 @@
+{
+  "paper": "bryant-2023",
+  "citation": {
+    "authors": "Bryant EM, Richardson R, Graham BM",
+    "title": "The relationship between salivary Fibroblast Growth Factor-2 and cortisol reactivity and psychological outcomes prior to and during the COVID-19 pandemic",
+    "journal": "Journal of Affective Disorders Reports",
+    "year": 2023,
+    "doi": "10.1016/j.jadr.2023.100606",
+    "pmid": "37304226",
+    "pmcid": "PMC10246939"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol at five timepoints around the Trier Social Stress Test. The paper prints only square-root-transformed means, with no SD or SEM and no real concentration unit, so the values cannot be entered as salivary_cortisol levels. The psychosocial stressor itself is also not an input the model has.",
+      "location": {
+        "where": "Methods, Salivary collection and analysis",
+        "quote": "The average cortisol values after square root transformation across the five timepoints were 0.46 μg/dL, 0.45 μg/dL, 0.48 μg/dL, 0.47 μg/dL, and 0.40 μg/dL"
+      }
+    },
+    {
+      "what": "Salivary FGF2 AUCi and AUCg and cortisol AUCi and AUCg (computed on transformed values) for responders and non-responders. These are tied to the TSST and to a marker the model lacks.",
+      "location": {
+        "where": "Table 2, row 'CORT AUCg' (Responders)",
+        "quote": "CORT AUCg | 40.61 | 11.82 | 2.03 | 23.10–72.90"
+      }
+    },
+    {
+      "what": "Linear mixed model and partial correlation results linking FGF2 and cortisol reactivity to DASS-21 depression, anxiety and stress. These are questionnaire outcomes with no model series.",
+      "location": {
+        "where": "Results, Depression (DASS-21)",
+        "quote": "lower FGF2 AUCi, but not FGF2 AUCg, significantly predicted higher depressive symptoms across time (β= −0.030, p= .037)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "The central protocol is the Trier Social Stress Test, a psychosocial stressor the protocol cannot express. The only physiological marker with a series (salivary cortisol) is printed solely as square-root-transformed means with no spread, and FGF2 and the DASS-21 scores have no series."
+}

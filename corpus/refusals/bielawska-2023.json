@@ -1,0 +1,33 @@
+{
+  "paper": "bielawska-2023",
+  "citation": {
+    "authors": "Bielawska L, Wysocka E, Baszczuk A et al.",
+    "title": "The Effect of 75 Grams of Glucose during OGTT on Plasma Markers of Lipid and Lipoprotein Peroxidation, Oxidized LDL and Thiobarbituric Acid Reactive Substances, in People with Increased Body Mass",
+    "journal": "Metabolites",
+    "year": 2023,
+    "doi": "10.3390/metabo13040483",
+    "pmid": "37110142",
+    "pmcid": "PMC10140869"
+  },
+  "reported": [
+    {
+      "what": "Fasting and 120-min OGTT glucose (G-0', G-120') and insulin (Ins-0', Ins-120') in 120 overweight or obese adults, as medians with interquartile ranges. Also reported by HOMA-IR quartile (H1-H4) and by sex.",
+      "location": {
+        "where": "Table 1, rows G-0' and G-120' (study population column)",
+        "quote": "G-0’ [mmol/L] | 5.25 (4.91–5.64)"
+      }
+    },
+    {
+      "what": "oxLDL and TBARS at 0 and 120 min of the 75 g OGTT, and their 120'/0' ratios, as medians with IQR. The paper states that all results are medians with IQR (Section 2.3). Table 2 prints the study-population medians.",
+      "location": {
+        "where": "Table 2, row oxLDL-0' (study population column)",
+        "quote": "oxLDL-0’ [U/L] | 67.00 (53.15–89.12)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every number the paper prints is a median with an interquartile range, with no mean, SD, SEM or CI, so the statistics cannot hold it. The glucose and insulin values could only be entered by passing a median off as a mean."
+}

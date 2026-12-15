@@ -1,0 +1,190 @@
+{
+  "paper": "daniele-2020",
+  "citation": {
+    "authors": "Daniele G, Solis-Herrera C, Dardano A et al.",
+    "title": "Increase in endogenous glucose production with SGLT2 inhibition is attenuated in individuals who underwent kidney transplantation and bilateral native nephrectomy",
+    "journal": "Diabetologia",
+    "year": 2020,
+    "doi": "10.1007/s00125-020-05254-w",
+    "pmid": "32827269",
+    "pmcid": "PMC7527374"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 55.5,
+      "sd": 9.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.65,
+      "sd": 4.7,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty non-diabetic renal transplant recipients (autosomal dominant polycystic kidney disease), ten with residual native kidneys and ten with prior bilateral nephrectomy, on stable immunosuppression and prednisone 5 mg/day (Results: 'All participants were taking a stable 5 mg prednisone dose per day'). Age and BMI are the two Table 1 groups pooled by simple averaging (age 52 and 58.9 y; BMI 25.5 and 25.8). The printed age SDs (10 and 9) are used as printed. The table labels all values mean ± SEM, but the age values look like SDs. The BMI SD of about 4.7 is the printed 1.5 SEM times sqrt(10), which I computed. Table 1 prints sex for the native-kidney group as 9/11, which cannot sum to 10, so sex is entered as mixed.",
+    "traits": [
+      {
+        "name": "kidney_transplant_recipient",
+        "what": "renal transplant recipients on stable immunosuppression",
+        "location": {
+          "where": "Methods, Study population",
+          "quote": "All participants underwent renal transplantation because of autosomal dominant polycystic renal disease."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "placebo_native_kidneys",
+      "description": "Placebo arm, residual native kidneys. Arm minute 0 is the tracer start (-120 min in the paper's clock) after a 10 h overnight fast. Placebo is given at arm minute 120 and has no entered effect. Fasted with water only to 360 min on the paper's clock (arm minute 480).",
+      "duration_min": 481,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "kidney_transplant_recipient",
+            "what": "renal transplant recipients with residual native kidneys",
+            "location": {
+              "where": "Methods, Study population",
+              "quote": "Ten renal transplant patients with both residual native kidneys (n = 10)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "placebo_nephrectomy",
+      "description": "Placebo arm, bilateral native nephrectomy before transplantation. Arm minute 0 is the tracer start (-120 min in the paper's clock) after a 10 h overnight fast. Placebo is given at arm minute 120. Fasted to arm minute 480.",
+      "duration_min": 481,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "kidney_transplant_recipient",
+            "what": "renal transplant recipients",
+            "location": {
+              "where": "Methods, Study population",
+              "quote": "All participants underwent renal transplantation because of autosomal dominant polycystic renal disease."
+            }
+          },
+          {
+            "name": "bilateral_nephrectomy",
+            "what": "kidney transplant recipients who underwent bilateral native nephrectomy",
+            "location": {
+              "where": "Methods, Study population",
+              "quote": "ten renal transplant patients who underwent bilateral nephrectomy prior to transplantation"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "egp_placebo_native_120_360",
+      "description": "Mean EGP over 120-360 min after placebo (arm minutes 240-480), residual native kidneys group",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_native_kidneys"
+      ],
+      "window": {
+        "start_min": 240,
+        "end_min": 481
+      },
+      "value": 15.93,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.05,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row 'Mean EGP from 120–360 min', Placebo column, residual native kidneys",
+        "quote": "Mean EGP from 120–360 min (μmol min−1 kg−1) | 15.93 ± 1.05"
+      }
+    },
+    {
+      "id": "egp_placebo_nephrectomy_120_360",
+      "description": "Mean EGP over 120-360 min after placebo (arm minutes 240-480), bilateral nephrectomy group",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_nephrectomy"
+      ],
+      "window": {
+        "start_min": 240,
+        "end_min": 481
+      },
+      "value": 17.54,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.72,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row 'Mean EGP from 120–360 min', Placebo column, bilateral nephrectomy",
+        "quote": "Mean EGP from 120–360 min (μmol min−1 kg−1) | 15.93 ± 1.05 | 18.88 ± 1.77 | 17.54 ± 1.72"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All dapagliflozin 10 mg single-dose arms: EGP, glucose, urinary glucose excretion, Rd, hormones, βOHB and catecholamines (Table 2, Figs 1-6). The model's sglt2 input is empagliflozin 25 mg steady state, not a single dapagliflozin dose.",
+      "missing": {
+        "kind": "input",
+        "name": "dapagliflozin_single_dose"
+      }
+    },
+    {
+      "what": "Baseline EGP row of Table 2. The sampling window of 'baseline' is not stated precisely.",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Fasting plasma glucose by group (Table 1). The table does not say when the sample was drawn, and the arm's own samples at -120 to 0 min are not tabulated.",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Plasma glucose, EGP, insulin, C-peptide, glucagon, βOHB, adrenaline and noradrenaline time courses after placebo (Figs 1, 4, 5, 6), plotted only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Total and tissue glucose Rd shown as box plots with median and quartiles (Fig. 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Correlation of urinary glucose excretion with EGP change after dapagliflozin (r = 0.34, Fig. 2)",
+      "missing": {
+        "kind": "input",
+        "name": "dapagliflozin_single_dose"
+      }
+    }
+  ]
+}

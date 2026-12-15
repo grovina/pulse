@@ -1,0 +1,40 @@
+{
+  "paper": "liu-2021",
+  "citation": {
+    "authors": "Liu Q, Wu J, Zhang L et al.",
+    "title": "The Relationship Between Perceived Control and Hypothalamic–Pituitary–Adrenal Axis Reactivity to the Trier Social Stress Test in Healthy Young Adults",
+    "journal": "Frontiers in Psychology",
+    "year": 2021,
+    "doi": "10.3389/fpsyg.2021.683914",
+    "pmid": "34484038",
+    "pmcid": "PMC8415907"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol before and at 0, 20, 45 and 60 min after the Trier Social Stress Test (TSST). The curve appears only in Figure 2, as mean ± SEM read off the plot at about 8.8, 11.8, 14.7, 11.0 and 8.9 nmol/L. The text prints no values for it.",
+      "location": {
+        "where": "Results, Descriptive Results; Figure 2",
+        "quote": "Post-hoc analysis indicated that the maximum salivary cortisol response occurred 20min after the TSST, which was higher than any other period"
+      }
+    },
+    {
+      "what": "Cortisol AUCi in response to the TSST, mean ± SE, n=54",
+      "location": {
+        "where": "Results, Descriptive Results",
+        "quote": "the mean value (± SE) of the cortisol AUCi was 4.54 (± 0.77)"
+      }
+    },
+    {
+      "what": "Correlation between perceived control and cortisol AUCi across people, r=-0.414",
+      "location": {
+        "where": "Results, Regression Results",
+        "quote": "(r=−0.414, p<0.01; Figure 3)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "The paper's main results are cortisol responses to the Trier Social Stress Test, a psychosocial stressor. The protocol cannot express that input. The only other cortisol values are the pre-stress baseline, which is figure-only, and the AUCi and perceived-control correlation, which both depend on the stressor."
+}

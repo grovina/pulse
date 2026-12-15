@@ -1,0 +1,40 @@
+{
+  "paper": "madison-2021",
+  "citation": {
+    "authors": "Madison AA, Belury MA, Andridge R et al.",
+    "title": "Omega-3 Supplementation and Stress Reactivity of Cellular Aging Biomarkers: An Ancillary Substudy of a Randomized, Controlled Trial in Midlife Adults",
+    "journal": "Molecular psychiatry",
+    "year": 2021,
+    "doi": "10.1038/s41380-021-01077-2",
+    "pmid": "33875799",
+    "pmcid": "PMC8510994"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol (AUCg, AUCi) before and after the Trier Social Stress Test, by omega-3 dose (placebo, 1.25 g/d, 2.5 g/d). The paper gives it only as a plot (Figure 2, error bars 95% CI) plus percent differences and p-values. The model has no psychosocial stress input.",
+      "location": {
+        "where": "Procedure; Results, Omega-3 Supplementation and Cortisol Reactivity",
+        "quote": "Around 10:10, participants completed a 20-minute stressor, detailed below."
+      }
+    },
+    {
+      "what": "Geometric-mean telomerase and IL-10 trajectories (pre-stress, 45 and 120 min post-stress) by dose, with a 24% fall in telomerase in the placebo group. Telomerase and IL-10 are not model markers, and values appear only in Figures 1 and 3.",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "those in the placebo group had a 24% decline in the geometric mean of telomerase from 45 minutes to 120 minutes after the stressor (p=0.001)"
+      }
+    },
+    {
+      "what": "Overall IL-6 geometric mean 33% lower with 2.5 g/d omega-3 than with placebo during the stressor. IL-6 is not a model marker, and no absolute values are printed.",
+      "location": {
+        "where": "Figure 4 caption",
+        "quote": "supplementation with 2.5 g/d of omega-3 resulted in a 33% lower geometric mean of IL-6, compared to the placebo group (p=0.007)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stressor_tsst"
+  },
+  "detail": "The study's perturbation is the Trier Social Stress Test, given after a standardized breakfast of unstated composition, and the model has no psychosocial stress input. Most outcomes (telomerase, cytokines) are not model markers, and the cortisol values are printed only in a figure, as log-transformed adjusted estimates and percent differences."
+}

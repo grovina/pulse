@@ -1,0 +1,355 @@
+{
+  "paper": "umekwe-2022",
+  "citation": {
+    "authors": "Umekwe N, Owei I, Stentz F et al.",
+    "title": "Plasma FGF-21 and Sclerostin Levels, Glycemia, Adiposity, and Insulin Sensitivity in Normoglycemic Black and White Adults",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2022,
+    "doi": "10.1210/jendso/bvab183",
+    "pmid": "34988350",
+    "pmcid": "PMC8694518"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 50.4,
+      "sd": 5.97,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 32.5,
+      "sd": 5.86,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Twenty normoglycemic offspring of parents with T2D (10 African American, 10 European American; 10 men, 10 women) from the POP-ABC study. Normal fasting glucose and normal glucose tolerance were confirmed by a screening 75 g OGTT. Age and BMI are the pooled mean (SD) from the Abstract. Baseline data were used."
+  },
+  "protocols": [
+    {
+      "name": "fasted_african_american",
+      "description": "Fasting morning baseline assessment after an overnight fast, African American arm (n=10)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 51.3,
+          "sd": 4.92,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.3,
+          "sd": 5.25,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_african_american",
+            "what": "non-Hispanic Black (African American)",
+            "location": {
+              "where": "Methods, Study Subjects",
+              "quote": "of self-reported non-Hispanic White (European American) or non-Hispanic Black (African American) race/ethnicity ancestry"
+            }
+          },
+          {
+            "name": "family_history_type_2_diabetes",
+            "what": "1 or both biological parents with T2D",
+            "location": {
+              "where": "Methods, Study Subjects",
+              "quote": "who had 1 or both biological parents with T2D"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_european_american",
+      "description": "Fasting morning baseline assessment after an overnight fast, European American arm (n=10)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 49.5,
+          "sd": 7.03,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 34.7,
+          "sd": 5.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "non-Hispanic White (European American)",
+            "location": {
+              "where": "Methods, Study Subjects",
+              "quote": "of self-reported non-Hispanic White (European American) or non-Hispanic Black (African American) race/ethnicity ancestry"
+            }
+          },
+          {
+            "name": "family_history_type_2_diabetes",
+            "what": "1 or both biological parents with T2D",
+            "location": {
+              "where": "Methods, Study Subjects",
+              "quote": "who had 1 or both biological parents with T2D"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "aa_fasting_glucose",
+      "description": "Fasting plasma glucose, African American arm",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_african_american"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 96.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.74,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column African American",
+        "quote": "FPG (mg/dL) | 96.4 ± 5.74"
+      }
+    },
+    {
+      "id": "ea_fasting_glucose",
+      "description": "Fasting plasma glucose, European American arm",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_european_american"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 95.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.9,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column European American",
+        "quote": "FPG (mg/dL) | 95.7 ± 4.90"
+      }
+    },
+    {
+      "id": "aa_sbp",
+      "description": "Resting systolic blood pressure, African American arm",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_african_american"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 131,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 20.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column African American",
+        "quote": "SBP (mmHg) | 131 ± 20.0"
+      }
+    },
+    {
+      "id": "ea_sbp",
+      "description": "Resting systolic blood pressure, European American arm",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_european_american"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 129,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column European American",
+        "quote": "SBP (mmHg) | 129 ± 14.3"
+      }
+    },
+    {
+      "id": "aa_dbp",
+      "description": "Resting diastolic blood pressure, African American arm",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_african_american"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 76.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.9,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column African American",
+        "quote": "DBP (mmHg) | 76.2 ± 7.90"
+      }
+    },
+    {
+      "id": "ea_dbp",
+      "description": "Resting diastolic blood pressure, European American arm",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_european_american"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 76.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.6,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column European American",
+        "quote": "DBP (mmHg) | 76.6 ± 6.60"
+      }
+    },
+    {
+      "id": "aa_total_fat_mass",
+      "description": "Total fat mass by DXA, African American arm",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_african_american"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 26.7,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column African American",
+        "quote": "Total fat mass (kg) | 26.7 ± 11.5"
+      }
+    },
+    {
+      "id": "ea_total_fat_mass",
+      "description": "Total fat mass by DXA, European American arm",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_european_american"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 37.6,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.7,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column European American",
+        "quote": "Total fat mass (kg) | 37.6 ± 12.7"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma FGF-21 and sclerostin levels by ethnicity and sex (Table 2) and their correlations with adiposity, glycemia, Si-clamp and HOMA-B (Results, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "fgf21"
+      }
+    },
+    {
+      "what": "Plasma sclerostin levels and their correlations",
+      "missing": {
+        "kind": "marker",
+        "name": "sclerostin"
+      }
+    },
+    {
+      "what": "2-hour post-load glucose from the screening 75 g OGTT (Table 1: 112 ± 22.9 and 111 ± 14.3 mg/dL); the Abstract's pooled value (116 ± 5.45) is inconsistent with the Table 1 arm means and SDs, so the correct figures cannot be told",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Hyperinsulinemic euglycemic clamp Si-clamp values and HOMA-B are not printed as group means; only correlations with FGF-21 and sclerostin are given",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Waist circumference, trunk fat mass and lean body mass (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition_other"
+      }
+    }
+  ]
+}

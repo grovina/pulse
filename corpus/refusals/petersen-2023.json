@@ -1,0 +1,32 @@
+{
+  "paper": "petersen-2023",
+  "citation": {
+    "authors": "Petersen MC, Smith GI, Yu J et al.",
+    "title": "FRI032 Cellular Insights Into Metabolically Healthy And Unhealthy Obesity",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2023,
+    "doi": "10.1210/jendso/bvad114.043",
+    "pmcid": "PMC10555440"
+  },
+  "reported": [
+    {
+      "what": "Whole-body insulin sensitivity (clamp glucose infusion rate per plasma insulin, per kg FFM) in lean, MHO and MUO groups. Its unit, (μg glucose/kg FFM/min)/(μU/mL), is not in the unit table, and it is a derived index, not a marker the model has.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Insulin sensitivity progressively decreased from MHL to MHO to MUO [109 ± 7 to 72 ± 7 to 30 ± 2 (μg glucose/kg FFM/min)/(μU/mL), respectively]."
+      }
+    },
+    {
+      "what": "Skeletal muscle ceramide content by subcellular compartment, and its correlations with insulin sensitivity across all subjects. The abstract gives the correlations but not the group values. The marker has no series in the model.",
+      "location": {
+        "where": "Abstract",
+        "quote": "plasma membrane, r = -0.61; mitochondria, r = -0.56; endoplasmic reticulum, r = -0.51, all P < 0.001"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "muscle_ceramide"
+  },
+  "detail": "This is a conference abstract. Its main results are muscle ceramide and DAG content and tissue transcriptomics, which the model has no series for. The only numeric group values are BMI and a clamp insulin-sensitivity index in a unit the model cannot convert. There are no fasting glucose or insulin numbers, and no protocol details or uncertainty for any enterable marker."
+}

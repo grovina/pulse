@@ -1,0 +1,40 @@
+{
+  "paper": "bryant-2022",
+  "citation": {
+    "authors": "Bryant EM, Richardson R, Graham BM",
+    "title": "The Association Between Salivary FGF2 and Physiological and Psychological Components of the Human Stress Response",
+    "journal": "Chronic Stress",
+    "year": 2022,
+    "doi": "10.1177/24705470221114787",
+    "pmid": "35874911",
+    "pmcid": "PMC9297468"
+  },
+  "reported": [
+    {
+      "what": "Salivary FGF2 changed over time after the TSST (main effect of time) but did not change in the no-stress control. FGF2 is plotted only as sqrt-transformed pg/mL.",
+      "location": {
+        "where": "Results, Repeated Measures GLM on Cortisol and FGF2 Levels (Figure 4)",
+        "quote": "For FGF2, there was a significant main effect of time (F4, 340 = 2.809, p = .042)"
+      }
+    },
+    {
+      "what": "Salivary cortisol curves in the TSST and no-stress arms exist only as square-root-transformed means in figures. No raw µg/dL means or SDs are printed, and an SQRT-transformed value cannot be entered as cortisol.",
+      "location": {
+        "where": "Figure 3 and Figure 5 captions; Statistical Analyses",
+        "quote": "values of FGF2 and cortisol were square root transformed prior to analysis"
+      }
+    },
+    {
+      "what": "Correlations of FGF2 AUCi with psychological scores (RTQ-10, PEPQ, BFNE). These are not about a marker in the model, and AUCi is a person factor rather than a window mean.",
+      "location": {
+        "where": "Results, Correlations between FGF2 and CORT AUCg and AUCi and Psychological Measures",
+        "quote": "FGF2 AUCi was significantly associated with scores on the in-session RTQ-10 (r = -.301, p = .005)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "fgf2"
+  },
+  "detail": "The paper's central measurement is salivary FGF2, which the model has no series for. Its cortisol data are printed only as square-root-transformed values in figures, so no raw cortisol level or spread can be entered."
+}

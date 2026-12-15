@@ -1,0 +1,40 @@
+{
+  "paper": "blasberg-2022",
+  "citation": {
+    "authors": "Blasberg JU, Kanske P, Böckler A et al.",
+    "title": "Associations of social processing abilities with psychosocial stress sensitivity",
+    "journal": "Comprehensive Psychoneuroendocrinology",
+    "year": 2022,
+    "doi": "10.1016/j.cpnec.2022.100159",
+    "pmid": "36164367",
+    "pmcid": "PMC9508502"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol, alpha-amylase, heart rate and HF-HRV trajectories across the Trier Social Stress Test (N = 118). The marks are readable on Fig. 2 with standard errors, but the TSST itself cannot be given to the model.",
+      "location": {
+        "where": "Results, Stress induction; Fig. 2",
+        "quote": "Stress marker trajectories for all participants across the testing session are presented in Fig. 2."
+      }
+    },
+    {
+      "what": "Standardized regression coefficients of stress-marker AUCi on empathy, compassion and theory of mind (Table 2). These are regression betas, which the statistics list does not cover.",
+      "location": {
+        "where": "Results, Alpha-amylase",
+        "quote": "There was a significant effect of ToM (β = 0.23, CI [0.04, 0.41], p = 0.018) on alpha-amylase stress-sensitivity."
+      }
+    },
+    {
+      "what": "Correlations of individual-difference scores (empathy, compassion, ToM) with stress-response AUCi, such as ToM with alpha-amylase AUCi (Table 1). The partner variable is not a model marker or person factor.",
+      "location": {
+        "where": "Results, Descriptive results",
+        "quote": "ToM was positively correlated with both alpha-amylase (r = 0.27, CI [0.09, 0.43]) and HF-HRV (r = 0.26, CI [0.06, 0.44])."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "The paper's dynamic arm is the Trier Social Stress Test (a mock job talk and mental arithmetic before a committee), which the protocol inputs cannot express. Its other results are regression betas and correlations with questionnaire-derived scores, and the only stress-free values are a baseline sample drawn on an undescribed snack, juice and clock state."
+}

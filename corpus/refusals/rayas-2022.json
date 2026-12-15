@@ -1,0 +1,32 @@
+{
+  "paper": "rayas-2022",
+  "citation": {
+    "authors": "Rayas MS, Honka H, DeFronzo RA et al.",
+    "title": "201 Effects of GLP-1 on Glucose and Islet-Cell Secretory Responses to Protein Ingestion After Gastric Bypass or Sleeve Gastrectomy",
+    "journal": "Journal of Clinical and Translational Science",
+    "year": 2022,
+    "doi": "10.1017/cts.2022.103",
+    "pmcid": "PMC9209256"
+  },
+  "reported": [
+    {
+      "what": "Glucose, C-peptide and glucagon responses to 50 g protein ingestion in gastric bypass, sleeve gastrectomy and control groups. Only directions and p-values are given; no means, SDs or SEMs are printed.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Protein ingestion enhanced C-peptide responses in all groups, but to a larger extent in GB and SG when compared to CN (p<0.05)."
+      }
+    },
+    {
+      "what": "Effect of the GLP-1 receptor antagonist exendin-(9-39) on premeal and prandial glycemia and on prandial C-peptide secretion (about 25% reduction in GB and SG, about 8% increase in CN). Only approximate percentages are given, with no uncertainty. The antagonist is also an input the model cannot express.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "This glycemic effect of Ex-9 was associated with a ~25% reduction in prandial C-peptide secretion in GB and SG and ~8% increase in CN (p<0.05, interaction)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The supplied text is a conference abstract that gives only directions, p-values and approximate percentages, with no printed values or uncertainties, so no finding can be entered."
+}

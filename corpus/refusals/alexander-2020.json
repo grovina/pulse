@@ -1,0 +1,33 @@
+{
+  "paper": "alexander-2020",
+  "citation": {
+    "authors": "Alexander N, Kirschbaum C, Stalder T et al.",
+    "title": "No association between FKBP5 gene methylation and acute and long-term cortisol output",
+    "journal": "Translational Psychiatry",
+    "year": 2020,
+    "doi": "10.1038/s41398-020-0846-2",
+    "pmid": "32488091",
+    "pmcid": "PMC7266811"
+  },
+  "reported": [
+    {
+      "what": "Whole-blood FKBP5 intron 7 DNA methylation (mean of three CpG sites, and each site), compared across childhood-trauma groups and rs1360780 genotype, and related to cortisol output. The model has no series for it.",
+      "location": {
+        "where": "Materials and methods, Bisulfite pyrosequencing",
+        "quote": "Mean FKBP5 DNAM levels were 83.45 (SD: 3.87"
+      }
+    },
+    {
+      "what": "Salivary cortisol response to the Trier Social Stress Test (7 samples) and hair cortisol concentration. The main text prints only test statistics for cortisol, with no group means or SDs. The group cortisol curve is only in Supplementary Fig. 1. Fig. 3 shows per-person scatter plots of cortisol against methylation. No group cortisol values can be read, so cortisol is left out as figure_only.",
+      "location": {
+        "where": "Results, No association of FKBP5 methylation with acute and chronic cortisol output",
+        "quote": "CT: F1,195 = 0.465, p = 0.496"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "fkbp5_dna_methylation"
+  },
+  "detail": "The paper's results are FKBP5 methylation levels and their regression or correlation with cortisol. The model has no methylation series. The cortisol means and curves it could hold are not printed in the main text or tables, only in a supplementary figure."
+}

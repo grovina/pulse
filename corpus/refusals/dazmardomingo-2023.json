@@ -1,0 +1,33 @@
+{
+  "paper": "dazmardomingo-2023",
+  "citation": {
+    "authors": "Díaz-Mardomingo MdC, Utrera L, Baliyan S et al.",
+    "title": "Sex-related differences in the associations between diurnal cortisol pattern and social and emotional loneliness in older adults",
+    "journal": "Frontiers in Psychology",
+    "year": 2023,
+    "doi": "10.3389/fpsyg.2023.1199405",
+    "pmid": "37744609",
+    "pmcid": "PMC10517049"
+  },
+  "reported": [
+    {
+      "what": "Standardized regression betas linking loneliness subscales (and loneliness x sex interactions) to waking, bedtime, CAR, post-awakening AUCG, total AUCG and diurnal slope of salivary cortisol",
+      "location": {
+        "where": "Results, Association between diurnal cortisol indexes and social loneliness; Tables 2-4",
+        "quote": "positive significant associations were observed between social loneliness and waking cortisol (β = 0.175, p < 0.05), as well as post-awakening AUCG (β = 0.185, p < 0.05)"
+      }
+    },
+    {
+      "what": "Fixed effects of a quadratic multilevel growth model of ln salivary cortisol (waking intercept, CAR, linear and quadratic time). These are the authors' own model-fit coefficients, not group means with a between-person spread.",
+      "location": {
+        "where": "Results, Multilevel modeling of diurnal cortisol patterns",
+        "quote": "Intercept (π^0i = −1.078, SE = 0.037, p < 0.01), CAR (π^1i = 0.236, SE = 0.040, p < 0.01)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "regression_coefficient"
+  },
+  "detail": "The paper prints no raw cortisol levels, curves or arm means, only standardized regression betas, interaction terms and growth-model coefficients; the single predicted-curve figure is a model output split by loneliness quartile. None of these is a statistic the model can be scored against."
+}

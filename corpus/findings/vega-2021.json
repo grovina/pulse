@@ -1,0 +1,149 @@
+{
+  "paper": "vega-2021",
+  "citation": {
+    "authors": "Vega RB, Whytock KL, Gassenhuber J et al.",
+    "title": "A Metabolomic Signature of Glucagon Action in Healthy Individuals With Overweight/Obesity",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2021,
+    "doi": "10.1210/jendso/bvab118",
+    "pmid": "34337278",
+    "pmcid": "PMC8317630"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 45.5,
+      "sd": 5.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 34.89,
+      "sd": 5.74,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Placebo arm (6 F / 4 M) of a randomized trial in non-diabetic people with overweight/obesity (BMI 27 to 45; fasting glucose <126 mg/dL, HbA1c <6.5%). Age and BMI are mean ± SD from Table 1, placebo column. Glucose tolerance was not screened by a test, so the status is unselected."
+  },
+  "protocols": [
+    {
+      "name": "placebo_fasted_predose",
+      "description": "Placebo arm, overnight-fasted blood draw about 30 min before the saline infusion started on Day 1 (Figure 1, hour -0.5). Run as a short fasted arm; the later infusion and meals are not entered.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_predose_glucose",
+      "description": "Placebo-arm glucose (bedside meter) before the infusion (Day 1, -0.5 h), read from the Figure 1B glucose panel at about 101 mg/dL. The SD of about 8 mg/dL is read from the error bar, so the uncertainty is a generous estimate.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted_predose"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 101.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1B glucose panel, placebo (black circles) at hour -0.5, read from the plot; draw times in the Figure 1 caption",
+        "quote": "Blood draws were conducted at −24, −0.5, 4, 23, 47, and 71 hours relative to the beginning of the glucagon or placebo (saline) infusion."
+      }
+    },
+    {
+      "id": "placebo_predose_insulin",
+      "description": "Placebo-arm plasma insulin before the infusion (Day 1, -0.5 h), read from the Figure 1B insulin panel at about 12.5 mU/L. The SD of about 6 mU/L is read from the error bar, so the uncertainty is a generous estimate.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted_predose"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.5,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1B insulin panel, placebo (black circles) at hour -0.5, read from the plot; draw times in the Figure 1 caption",
+        "quote": "Blood draws were conducted at −24, −0.5, 4, 23, 47, and 71 hours relative to the beginning of the glucagon or placebo (saline) infusion."
+      }
+    },
+    {
+      "id": "placebo_predose_ffa",
+      "description": "Placebo-arm free fatty acids before the infusion (Day 1, -0.5 h), read from the Figure 1B FFA panel at about 0.47 mM. The SD of about 0.12 mM is read from the error bar, so the uncertainty is a generous estimate.",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted_predose"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.47,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.12,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1B FFA panel, placebo (black circles) at hour -0.5, read from the plot; draw times in the Figure 1 caption",
+        "quote": "Blood draws were conducted at −24, −0.5, 4, 23, 47, and 71 hours relative to the beginning of the glucagon or placebo (saline) infusion."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose, insulin, glucagon and FFA during the 72 h glucagon infusion at 12.5 and 25 ng/kg/min (Figure 1B)",
+      "missing": {
+        "kind": "input",
+        "name": "glucagon_infusion"
+      }
+    },
+    {
+      "what": "Placebo-arm glucose, insulin, glucagon and FFA at 4, 23, 47 and 71 h and at -24 h (Figure 1B). The 3 meals a day were given only as 50/35/15% of energy with no energy total, so the meals cannot be written.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Plasma amino acids, urea cycle intermediates (ornithine, citrulline, urea), gamma-glutamyl peptides, and diacylglycerol and triglyceride species (Figures 2-5 and the supplemental figures; heat maps and relative levels)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "Total urinary nitrogen per day by arm and study day (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "urinary_nitrogen"
+      }
+    }
+  ]
+}

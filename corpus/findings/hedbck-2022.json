@@ -1,0 +1,788 @@
+{
+  "paper": "hedbck-2022",
+  "citation": {
+    "authors": "Hedbäck N, Hindsø M, Bojsen-Møller KN et al.",
+    "title": "Effect of Meal Texture on Postprandial Glucose Excursions and Gut Hormones After Roux-en-Y Gastric Bypass and Sleeve Gastrectomy",
+    "journal": "Frontiers in Nutrition",
+    "year": 2022,
+    "doi": "10.3389/fnut.2022.889710",
+    "pmid": "35571890",
+    "pmcid": "PMC9100791"
+  },
+  "population": {
+    "n": 36,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 51.4,
+      "sd": 9.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 32.0,
+      "sd": 1.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twelve RYGB-operated, 12 SG-operated and 12 unoperated controls (8 women in each group), matched on age, sex and BMI, weight-stable, no type 2 diabetes (HbA1c < 48 mmol/mol). Top-level age and BMI are the average of the three groups' printed means with an approximate SD; each arm carries its own printed mean (SD) in its population override."
+  },
+  "protocols": [
+    {
+      "name": "con_liquid",
+      "description": "Unoperated controls, liquid blended mixed meal of 309 kcal (47 E% carbohydrate, 18 E% protein, 32 E% fat), eaten over 20 min, 4 h observed; baseline samples at -10, -5, 0 min. Grams derived from 309 kcal: carbohydrate 309x0.47/4=36.3, protein 309x0.18/4=13.9, fat 309x0.32/9=11.0. Arm starts 10 min before the meal.",
+      "duration_min": 251,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 10,
+          "carbs_g": 36.3,
+          "fat_g": 11.0,
+          "protein_g": 13.9,
+          "form": "liquid",
+          "food": "blended potato, chicken, fruit, sauce and milk"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ],
+      "population": {
+        "traits": [],
+        "age_years": {
+          "mean": 51.1,
+          "sd": 9.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.6,
+          "sd": 1.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "con_solid",
+      "description": "Unoperated controls, the same meal served in its original solid textures with the milk separate (grams derived as for the liquid arm from 309 kcal and 47/18/32 E%).",
+      "duration_min": 251,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 10,
+          "carbs_g": 36.3,
+          "fat_g": 11.0,
+          "protein_g": 13.9,
+          "form": "mixed",
+          "food": "solid potato, chicken, fruit, sauce; milk separate"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ],
+      "population": {
+        "traits": [],
+        "age_years": {
+          "mean": 51.1,
+          "sd": 9.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.6,
+          "sd": 1.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "sg_liquid",
+      "description": "Sleeve gastrectomy group (>12 months after surgery), liquid blended meal of 309 kcal (grams derived: 36.3 g carbohydrate, 13.9 g protein, 11.0 g fat).",
+      "duration_min": 251,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 10,
+          "carbs_g": 36.3,
+          "fat_g": 11.0,
+          "protein_g": 13.9,
+          "form": "liquid",
+          "food": "blended potato, chicken, fruit, sauce and milk"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "sleeve_gastrectomy",
+            "what": "SG-operated individuals more than 12 months after surgery",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Twelve RYGB- and 12 SG-operated individuals who had undergone bariatric surgery more than 12 months before at Hvidovre University Hospital, Denmark, were included."
+            }
+          }
+        ],
+        "age_years": {
+          "mean": 52.4,
+          "sd": 9.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.4,
+          "sd": 1.2,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "sg_solid",
+      "description": "Sleeve gastrectomy group, the same meal in solid form (grams derived from 309 kcal and 47/18/32 E%).",
+      "duration_min": 251,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 10,
+          "carbs_g": 36.3,
+          "fat_g": 11.0,
+          "protein_g": 13.9,
+          "form": "mixed",
+          "food": "solid potato, chicken, fruit, sauce; milk separate"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "sleeve_gastrectomy",
+            "what": "SG-operated individuals more than 12 months after surgery",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Twelve RYGB- and 12 SG-operated individuals who had undergone bariatric surgery more than 12 months before at Hvidovre University Hospital, Denmark, were included."
+            }
+          }
+        ],
+        "age_years": {
+          "mean": 52.4,
+          "sd": 9.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.4,
+          "sd": 1.2,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "rygb_liquid",
+      "description": "Roux-en-Y gastric bypass group (>12 months after surgery), liquid blended meal of 309 kcal (grams derived: 36.3 g carbohydrate, 13.9 g protein, 11.0 g fat).",
+      "duration_min": 251,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 10,
+          "carbs_g": 36.3,
+          "fat_g": 11.0,
+          "protein_g": 13.9,
+          "form": "liquid",
+          "food": "blended potato, chicken, fruit, sauce and milk"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "roux_en_y_gastric_bypass",
+            "what": "RYGB-operated individuals more than 12 months after surgery",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Twelve RYGB- and 12 SG-operated individuals who had undergone bariatric surgery more than 12 months before at Hvidovre University Hospital, Denmark, were included."
+            }
+          }
+        ],
+        "age_years": {
+          "mean": 50.7,
+          "sd": 8.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.9,
+          "sd": 1.4,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "rygb_solid",
+      "description": "Roux-en-Y gastric bypass group, the same meal in solid form (grams derived from 309 kcal and 47/18/32 E%).",
+      "duration_min": 251,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 10,
+          "carbs_g": 36.3,
+          "fat_g": 11.0,
+          "protein_g": 13.9,
+          "form": "mixed",
+          "food": "solid potato, chicken, fruit, sauce; milk separate"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "roux_en_y_gastric_bypass",
+            "what": "RYGB-operated individuals more than 12 months after surgery",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Twelve RYGB- and 12 SG-operated individuals who had undergone bariatric surgery more than 12 months before at Hvidovre University Hospital, Denmark, were included."
+            }
+          }
+        ],
+        "age_years": {
+          "mean": 50.7,
+          "sd": 8.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.9,
+          "sd": 1.4,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "con_liq_glucose_peak",
+      "description": "Peak plasma glucose after the liquid meal, unoperated controls (mean +/- SEM)",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "con_liquid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 6.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Peak, mmol/L', Liq, CON column",
+        "quote": "Peak, mmol/Lb | Liq | 6.9 ± 0.2 | 6.9 ± 0.2 | 7.4 ± 0.2"
+      }
+    },
+    {
+      "id": "con_sol_glucose_peak",
+      "description": "Peak plasma glucose after the solid meal, unoperated controls (mean +/- SEM)",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "con_solid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 7.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Peak, mmol/L', Sol, CON column",
+        "quote": "Peak, mmol/Lb | Sol | 7.3 ± 0.2 | 7.0 ± 0.2 | 7.4 ± 0.3"
+      }
+    },
+    {
+      "id": "sg_liq_glucose_peak",
+      "description": "Peak plasma glucose after the liquid meal, SG group (mean +/- SEM)",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "sg_liquid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 6.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Peak, mmol/L', Liq, SG column",
+        "quote": "Peak, mmol/Lb | Liq | 6.9 ± 0.2 | 6.9 ± 0.2 | 7.4 ± 0.2"
+      }
+    },
+    {
+      "id": "sg_sol_glucose_peak",
+      "description": "Peak plasma glucose after the solid meal, SG group (mean +/- SEM)",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "sg_solid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 7.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Peak, mmol/L', Sol, SG column",
+        "quote": "Peak, mmol/Lb | Sol | 7.3 ± 0.2 | 7.0 ± 0.2 | 7.4 ± 0.3"
+      }
+    },
+    {
+      "id": "rygb_liq_glucose_peak",
+      "description": "Peak plasma glucose after the liquid meal, RYGB group (mean +/- SEM)",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "rygb_liquid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 7.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Peak, mmol/L', Liq, RYGB column",
+        "quote": "Peak, mmol/Lb | Liq | 6.9 ± 0.2 | 6.9 ± 0.2 | 7.4 ± 0.2"
+      }
+    },
+    {
+      "id": "rygb_sol_glucose_peak",
+      "description": "Peak plasma glucose after the solid meal, RYGB group (mean +/- SEM)",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "rygb_solid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 7.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Peak, mmol/L', Sol, RYGB column",
+        "quote": "Peak, mmol/Lb | Sol | 7.3 ± 0.2 | 7.0 ± 0.2 | 7.4 ± 0.3"
+      }
+    },
+    {
+      "id": "con_liq_cpep_peak",
+      "description": "Peak serum C-peptide after the liquid meal, unoperated controls (mean +/- SEM)",
+      "marker": "c_peptide",
+      "statistic": "peak_value",
+      "protocols": [
+        "con_liquid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 2353,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 193,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, C-peptide row 'Peak, pmol/L', Liq, CON column",
+        "quote": "Peak, pmol/L | Liq | 2,353 ± 193 | 2,251 ± 200 | 2,365 ± 136"
+      }
+    },
+    {
+      "id": "con_sol_cpep_peak",
+      "description": "Peak serum C-peptide after the solid meal, unoperated controls (mean +/- SEM)",
+      "marker": "c_peptide",
+      "statistic": "peak_value",
+      "protocols": [
+        "con_solid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 2136,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 195,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, C-peptide row 'Peak, pmol/L', Sol, CON column",
+        "quote": "Peak, pmol/L | Sol | 2,136 ± 195+ | 2,087 ± 140 | 2,203 ± 150"
+      }
+    },
+    {
+      "id": "sg_liq_cpep_peak",
+      "description": "Peak serum C-peptide after the liquid meal, SG group (mean +/- SEM)",
+      "marker": "c_peptide",
+      "statistic": "peak_value",
+      "protocols": [
+        "sg_liquid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 2251,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 200,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, C-peptide row 'Peak, pmol/L', Liq, SG column",
+        "quote": "Peak, pmol/L | Liq | 2,353 ± 193 | 2,251 ± 200 | 2,365 ± 136"
+      }
+    },
+    {
+      "id": "sg_sol_cpep_peak",
+      "description": "Peak serum C-peptide after the solid meal, SG group (mean +/- SEM)",
+      "marker": "c_peptide",
+      "statistic": "peak_value",
+      "protocols": [
+        "sg_solid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 2087,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 140,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, C-peptide row 'Peak, pmol/L', Sol, SG column",
+        "quote": "Peak, pmol/L | Sol | 2,136 ± 195+ | 2,087 ± 140 | 2,203 ± 150"
+      }
+    },
+    {
+      "id": "rygb_liq_cpep_peak",
+      "description": "Peak serum C-peptide after the liquid meal, RYGB group (mean +/- SEM)",
+      "marker": "c_peptide",
+      "statistic": "peak_value",
+      "protocols": [
+        "rygb_liquid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 2365,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 136,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, C-peptide row 'Peak, pmol/L', Liq, RYGB column",
+        "quote": "Peak, pmol/L | Liq | 2,353 ± 193 | 2,251 ± 200 | 2,365 ± 136"
+      }
+    },
+    {
+      "id": "rygb_sol_cpep_peak",
+      "description": "Peak serum C-peptide after the solid meal, RYGB group (mean +/- SEM)",
+      "marker": "c_peptide",
+      "statistic": "peak_value",
+      "protocols": [
+        "rygb_solid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 2203,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 150,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, C-peptide row 'Peak, pmol/L', Sol, RYGB column",
+        "quote": "Peak, pmol/L | Sol | 2,136 ± 195+ | 2,087 ± 140 | 2,203 ± 150"
+      }
+    },
+    {
+      "id": "con_liq_gip_peak",
+      "description": "Peak total GIP after the liquid meal, unoperated controls (mean +/- SEM)",
+      "marker": "gip",
+      "statistic": "peak_value",
+      "protocols": [
+        "con_liquid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 49.3,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.4,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, GIP row 'Peak, pmol/L', Liq, CON column",
+        "quote": "Peak, pmol/L | Liq | 49.3 ± 3.4 | 73.5 ± 5.7 | 50.4 ± 4.9"
+      }
+    },
+    {
+      "id": "con_sol_gip_peak",
+      "description": "Peak total GIP after the solid meal, unoperated controls (mean +/- SEM)",
+      "marker": "gip",
+      "statistic": "peak_value",
+      "protocols": [
+        "con_solid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 36.8,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.1,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, GIP row 'Peak, pmol/L', Sol, CON column",
+        "quote": "Peak, pmol/L | Sol | 36.8 ± 2.1+++ | 59.8 ± 5.4+ | 47.6 ± 4.9"
+      }
+    },
+    {
+      "id": "sg_liq_gip_peak",
+      "description": "Peak total GIP after the liquid meal, SG group (mean +/- SEM)",
+      "marker": "gip",
+      "statistic": "peak_value",
+      "protocols": [
+        "sg_liquid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 73.5,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.7,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, GIP row 'Peak, pmol/L', Liq, SG column",
+        "quote": "Peak, pmol/L | Liq | 49.3 ± 3.4 | 73.5 ± 5.7 | 50.4 ± 4.9"
+      }
+    },
+    {
+      "id": "sg_sol_gip_peak",
+      "description": "Peak total GIP after the solid meal, SG group (mean +/- SEM)",
+      "marker": "gip",
+      "statistic": "peak_value",
+      "protocols": [
+        "sg_solid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 59.8,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.4,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, GIP row 'Peak, pmol/L', Sol, SG column",
+        "quote": "Peak, pmol/L | Sol | 36.8 ± 2.1+++ | 59.8 ± 5.4+ | 47.6 ± 4.9"
+      }
+    },
+    {
+      "id": "rygb_liq_gip_peak",
+      "description": "Peak total GIP after the liquid meal, RYGB group (mean +/- SEM)",
+      "marker": "gip",
+      "statistic": "peak_value",
+      "protocols": [
+        "rygb_liquid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 50.4,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.9,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, GIP row 'Peak, pmol/L', Liq, RYGB column",
+        "quote": "Peak, pmol/L | Liq | 49.3 ± 3.4 | 73.5 ± 5.7 | 50.4 ± 4.9"
+      }
+    },
+    {
+      "id": "rygb_sol_gip_peak",
+      "description": "Peak total GIP after the solid meal, RYGB group (mean +/- SEM)",
+      "marker": "gip",
+      "statistic": "peak_value",
+      "protocols": [
+        "rygb_solid"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 251
+      },
+      "value": 47.6,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.9,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, GIP row 'Peak, pmol/L', Sol, RYGB column",
+        "quote": "Peak, pmol/L | Sol | 36.8 ± 2.1+++ | 59.8 ± 5.4+ | 47.6 ± 4.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Absolute total GLP-1 fasting, peak, tAUC and iAUC by group and texture (Table 2, Figure 2); no baseline-ratio is printed",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Plasma glucose iAUC (negative, net of baseline), nadir and time to peak by group and texture (Table 1); AUC sampling window not stated",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Fasting glucose, C-peptide, GIP values (Tables 1 and 2): fasting values are the mean of baseline samples at -10 to 0 min",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Total ghrelin fasting and tAUC by group and texture (Table 2, Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Paracetamol time to peak after the liquid meal as a gastric/pouch emptying index (Table 1, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "paracetamol"
+      }
+    },
+    {
+      "what": "Beta-cell glucose sensitivity and C-peptide iAUC/time to peak (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "beta_cell_glucose_sensitivity"
+      }
+    },
+    {
+      "what": "Liquid versus solid contrasts (peak GLP-1, GIP, C-peptide) in each group",
+      "missing": {
+        "kind": "input",
+        "name": "meal_details_not_read"
+      }
+    },
+    {
+      "what": "Time-resolved glucose, C-peptide, GLP-1, GIP curves by group (Figures 1 and 2): readable but not entered",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

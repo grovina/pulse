@@ -1,0 +1,465 @@
+{
+  "paper": "kamble-2020",
+  "citation": {
+    "authors": "Kamble PG, Theorell-Haglöw J, Wiklund U et al.",
+    "title": "Sleep apnea in men is associated with altered lipid metabolism, glucose tolerance, insulin sensitivity, and body fat percentage",
+    "journal": "Endocrine",
+    "year": 2020,
+    "doi": "10.1007/s12020-020-02369-3",
+    "pmid": "32562183",
+    "pmcid": "PMC7524823"
+  },
+  "population": {
+    "n": 30,
+    "sex": "male",
+    "age_years": {
+      "mean": 66.5,
+      "sd": 8.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.7,
+      "sd": 3.35,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "30 Caucasian men without diabetes from the MUSTACHE cohort: 15 with severe OSA (AHI >30) and 15 age- and BMI-matched men without OSA (AHI <5). Pooled age and BMI are the average of the two groups' printed means (Table 1); the SD is the printed within-group SD. Per-arm values are in the protocols.",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "All participants were Caucasians",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "All participants were Caucasians."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_no_osa",
+      "description": "75 g OGTT in the morning after overnight fast, men without OSA; samples at 0, 15, 30, 60, 90 and 120 min (glucose and insulin; NEFA and glycerol at 0, 30, 60, 90, 120 as plotted in Fig. 1)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 65.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.6,
+          "sd": 3.4,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "All participants were Caucasians",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "All participants were Caucasians."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_osa",
+      "description": "75 g OGTT in the morning after overnight fast, men with severe OSA (AHI >30); same design as the control arm",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 68.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.8,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "All participants were Caucasians",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "All participants were Caucasians."
+            }
+          },
+          {
+            "name": "obstructive_sleep_apnea",
+            "what": "severe OSA, AHI >30 (mean 39.5 ± SD 7.3), untreated",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "15 were participants with OSA (AHI 39.5 ± 7.3)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "no_osa_glucose_auc",
+      "description": "Glucose OGTT AUC 0-120 min (trapezoid over the samples at 0, 15, 30, 60, 90, 120 min), men without OSA; total area including fasting level",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_no_osa"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 938.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 114.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column Men without OSA",
+        "quote": "Glucose, OGTT AUC120 min (min × mmol/l) | 938 (114)"
+      }
+    },
+    {
+      "id": "osa_glucose_auc",
+      "description": "Glucose OGTT AUC 0-120 min (trapezoid over the samples at 0, 15, 30, 60, 90, 120 min), men with OSA; total area including fasting level",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_osa"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 1128.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 119.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column Men with OSA",
+        "quote": "Glucose, OGTT AUC120 min (min × mmol/l) | 1128 (119)"
+      }
+    },
+    {
+      "id": "no_osa_glucose_2h",
+      "description": "Plasma glucose at 2 h of the OGTT, men without OSA",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_no_osa"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 7.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.3,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column Men without OSA",
+        "quote": "2-h plasma glucose (mmol/l) | 7.0 (1.3)"
+      }
+    },
+    {
+      "id": "osa_glucose_2h",
+      "description": "Plasma glucose at 2 h of the OGTT, men with OSA",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_osa"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 8.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.5,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column Men with OSA",
+        "quote": "2-h plasma glucose (mmol/l) | 8.8 (1.5)"
+      }
+    },
+    {
+      "id": "no_osa_insulin_auc",
+      "description": "Serum insulin OGTT AUC 0-120 min (trapezoid over 0, 15, 30, 60, 90, 120 min), men without OSA; total area",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_no_osa"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 5241.0,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3340.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column Men without OSA",
+        "quote": "Insulin, OGTT AUC120 min (min × mU/l) | 5241 (3340)"
+      }
+    },
+    {
+      "id": "osa_insulin_auc",
+      "description": "Serum insulin OGTT AUC 0-120 min (trapezoid over 0, 15, 30, 60, 90, 120 min), men with OSA; total area",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_osa"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 5404.0,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1893.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column Men with OSA",
+        "quote": "Insulin, OGTT AUC120 min (min × mU/l) | 5404 (1893)"
+      }
+    },
+    {
+      "id": "no_osa_nefa_auc",
+      "description": "NEFA OGTT AUC 0-120 min (trapezoid over 0, 30, 60, 90, 120 min as plotted in Fig. 1e), men without OSA; total area",
+      "marker": "ffa",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_no_osa"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 11413.0,
+      "unit": "umol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3694.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column Men without OSA",
+        "quote": "NEFA, OGTT AUC120 min (min × μmol/l) | 11,413 (3694)"
+      }
+    },
+    {
+      "id": "osa_nefa_auc",
+      "description": "NEFA OGTT AUC 0-120 min (trapezoid over 0, 30, 60, 90, 120 min as plotted in Fig. 1e), men with OSA; total area",
+      "marker": "ffa",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_osa"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 14905.0,
+      "unit": "umol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4633.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column Men with OSA",
+        "quote": "NEFA, OGTT AUC120 min (min × μmol/l) | 14,905 (4633)"
+      }
+    },
+    {
+      "id": "no_osa_glycerol_auc",
+      "description": "Glycerol OGTT AUC 0-120 min (trapezoid over 0, 30, 60, 90, 120 min as plotted in Fig. 1g), men without OSA; total area",
+      "marker": "glycerol",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_no_osa"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 6840.0,
+      "unit": "umol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2173.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column Men without OSA",
+        "quote": "Glycerol, OGTT AUC120 min (min × μmol/l) | 6840 (2173)"
+      }
+    },
+    {
+      "id": "osa_glycerol_auc",
+      "description": "Glycerol OGTT AUC 0-120 min (trapezoid over 0, 30, 60, 90, 120 min as plotted in Fig. 1g), men with OSA; total area",
+      "marker": "glycerol",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_osa"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 7416.0,
+      "unit": "umol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2479.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 2, column Men with OSA",
+        "quote": "Glycerol, OGTT AUC120 min (min × μmol/l) | 7416 (2479)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting (minute 0) plasma glucose, insulin, NEFA, glycerol, triglycerides and C-peptide by group (Table 2); a value read only at minute 0 cannot be trained",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Total GLP-1 fasting level and AUC (Table 2, Fig. 1i-j); absolute GLP-1 levels are assay dependent and no baseline ratio is printed",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Time-course curves of glucose, insulin, NEFA, glycerol and GLP-1 (Fig. 1a, c, e, g, i); only mean ± SD plotted, points not printed as numbers",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "HbA1c, HDL, LDL, LDL/HDL cholesterol (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Insulin sensitivity indices (HOMA-IR, revised QUICKI, Matsuda, Gutt, Stumvoll, insulinogenic, disposition) and body fat %, waist, blood pressure (Tables 1, 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "HRV spectral measures (Table 4); log-transformed power, not RMSSD",
+      "missing": {
+        "kind": "marker",
+        "name": "hrv_spectral_power"
+      }
+    },
+    {
+      "what": "Spearman correlations of body fat % with insulin resistance markers within the OSA group",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    }
+  ]
+}

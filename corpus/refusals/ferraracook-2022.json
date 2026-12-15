@@ -1,0 +1,39 @@
+{
+  "paper": "ferraracook-2022",
+  "citation": {
+    "authors": "Ferrara-Cook C, Luo R, De La Torre E et al.",
+    "title": "PSUN304 CRN04777 an Oral, Nonpeptide SST5-selective Somatostatin Agonist Dose Dependently Suppresses Basal and Stimulated Insulin Secretion",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2022,
+    "doi": "10.1210/jendso/bvac150.850",
+    "pmcid": "PMC9624917"
+  },
+  "reported": [
+    {
+      "what": "Basal insulin secretion fell by 73% after 120 mg of the SST5 agonist CRN04777 in healthy volunteers. It is a percent change with no absolute level or uncertainty.",
+      "location": {
+        "where": "Abstract, paragraph 3",
+        "quote": "Basal insulin secretion was reduced dose-dependently, with a 73% reduction following 120 mg of CRN04777."
+      }
+    },
+    {
+      "what": "During the IVGTT, plasma insulin AUC fell by about 50% and plasma glucose AUC roughly doubled after 120 mg of CRN04777. Both are relative changes with no absolute values or spread.",
+      "location": {
+        "where": "Abstract, paragraph 3",
+        "quote": "glucose stimulated insulin secretion during the IVGTT (plasma insulin AUC) was reduced dose-dependently by approximately 50% with a parallel doubling of plasma glucose AUC following 120 mg of CRN04777"
+      }
+    },
+    {
+      "what": "After glibenclamide, 30 and 60 mg of CRN04777 cut insulin AUC 5-180 min by 79% and 90%. At 60 mg no exogenous glucose infusion was needed under the euglycemic clamp. These are percent reductions with no uncertainty, and the glucose infusion rate is not given as a number.",
+      "location": {
+        "where": "Abstract, paragraph 3",
+        "quote": "CRN04777 resulted in dose-dependent reversal of SU-induced insulin secretion, with 79% and 90% reductions in insulin AUC5-180min, respectively, at 30 and 60 mg doses."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "sst5_agonist"
+  },
+  "detail": "Only the abstract is available. It gives percent reductions with no absolute values, units, sample sizes per arm or uncertainty. Every drug arm also needs an oral SST5 somatostatin agonist (and, in the SU cohorts, glibenclamide), which the protocol cannot express. No placebo or baseline number is printed to enter on its own."
+}

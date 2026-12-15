@@ -1,0 +1,211 @@
+{
+  "paper": "herpich-2022",
+  "citation": {
+    "authors": "Herpich C, Lehmann S, Kochlik B et al.",
+    "title": "The Effect of Dextrose or Protein Ingestion on Circulating Growth Differentiation Factor 15 and Appetite in Older Compared to Younger Women",
+    "journal": "Nutrients",
+    "year": 2022,
+    "doi": "10.3390/nu14194066",
+    "pmid": "36235718",
+    "pmcid": "PMC9571024"
+  },
+  "population": {
+    "n": 40,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Twenty older women (73.7 ± 6.30 y) and twenty younger women (25.7 ± 4.39 y), community-dwelling and overall healthy by self-report. Men were excluded. Each arm carries its own age and BMI from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "fasted_older",
+      "description": "Fasting morning blood sample in older women after an overnight fast (Table 1 baseline)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 73.7,
+          "sd": 6.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.9,
+          "sd": 3.93,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_younger",
+      "description": "Fasting morning blood sample in younger women after an overnight fast (Table 1 baseline)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 25.7,
+          "sd": 4.39,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.1,
+          "sd": 2.33,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_older",
+      "description": "Fasting glucose, older women, Table 1",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_older"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.98,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.44,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row Glucose, column Older Women",
+        "quote": "Glucose (mmol/L) | 4.98 ± 0.44"
+      }
+    },
+    {
+      "id": "fasting_glucose_younger",
+      "description": "Fasting glucose, younger women, Table 1",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_younger"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.54,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.42,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row Glucose, column Younger Women",
+        "quote": "Glucose (mmol/L) | 4.98 ± 0.44 | 4.54 ± 0.42"
+      }
+    },
+    {
+      "id": "fasting_insulin_older",
+      "description": "Fasting serum insulin, older women, Table 1",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_older"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.2,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.5,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row Insulin, column Older Women",
+        "quote": "Insulin (µUI/mL) | 12.2 ± 11.5"
+      }
+    },
+    {
+      "id": "fasting_insulin_younger",
+      "description": "Fasting serum insulin, younger women, Table 1",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_younger"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 10.3,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.49,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row Insulin, column Younger Women",
+        "quote": "Insulin (µUI/mL) | 12.2 ± 11.5 | 10.3 ± 2.49"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "GDF15 concentrations at baseline and after dextrose or protein meals (Table 1, Figure 2B,E)",
+      "missing": {
+        "kind": "marker",
+        "name": "gdf15"
+      }
+    },
+    {
+      "what": "Visual analogue scale appetite over time and its correlations with GDF15 (Figures 1, 2A,D, 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "Postprandial glucose and insulin curves after 50 g dextrose and the protein-rich meal (Figure 3), with mean ± SD plotted only in the figure",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "GLP-1 baseline (Table 1, ng/mL) and postprandial GLP-1 (Figure 2C,F); the assay is not specified as total or active and only a lone level is given",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Glucose at 60 min after dextrose, 8.27 vs 5.93 mmol/L (Discussion), printed without uncertainty",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    }
+  ]
+}

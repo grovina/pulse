@@ -1,0 +1,40 @@
+{
+  "paper": "barzegar-2023",
+  "citation": {
+    "authors": "Barzegar M, Jahromi GP, Meftahi GH et al.",
+    "title": "The Complexity of Electroencephalographic Signal Decreases during the Social Stress",
+    "journal": "Journal of Medical Signals and Sensors",
+    "year": 2023,
+    "doi": "10.4103/jmss.jmss_131_21",
+    "pmid": "37292440",
+    "pmcid": "PMC10246589"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol in 44 healthy men before, after and 30 min after recovery from the TSST. The baseline is printed in ng/dl in Table 1, in ng/ml on the Figure 2 axis (about 7.8, 8.9 and 12.4, read from the plot), and in nmol/L in the Methods text. The three units disagree by orders of magnitude, so the number cannot be converted reliably.",
+      "location": {
+        "where": "Table 1, row 'Cortisol baseline (ng/dl)'",
+        "quote": "Cortisol baseline (ng/dl) | 7.94 (3.5)"
+      }
+    },
+    {
+      "what": "EEG relative band powers and nonlinear complexity indices (entropy, fractal dimension) during and after the TSST. They are significance marks on plots only.",
+      "location": {
+        "where": "Abstract",
+        "quote": "The EEG signals of 44 healthy men participating in the study were recorded in the control condition, during and after TSST and after 30 min of recovery."
+      }
+    },
+    {
+      "what": "Emotional Visual Analog Scale (EVAS) stress score rose after the TSST and returned to baseline after recovery (Figure 2, plot only)",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "*: P < 0.05, **: P < 0.001. Plot shows mean and 95% confidence interval"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_implausible"
+  },
+  "detail": "The paper's only entry-able measure, salivary cortisol, is printed in three inconsistent units (ng/dl in the table, ng/ml on the plot axis, nmol/L in the text), and the EEG and EVAS outcomes are markers the model has no series for."
+}

@@ -1,0 +1,33 @@
+{
+  "paper": "borrzlen-2023",
+  "citation": {
+    "authors": "Borráz-León JI, Spreitzer A, Scrivner C et al.",
+    "title": "Cortisol reactivity to psychosocial stress in vulnerable and grandiose narcissists: An exploratory study",
+    "journal": "Frontiers in Psychology",
+    "year": 2023,
+    "doi": "10.3389/fpsyg.2022.1067456",
+    "pmid": "36687967",
+    "pmcid": "PMC9852882"
+  },
+  "reported": [
+    {
+      "what": "Change in salivary cortisol after the TSST by narcissism group (vulnerable n=12, grandiose n=7, mixed n=28). The values are log-transformed and the paper prints no unit for them.",
+      "location": {
+        "where": "Results 3.3 Narcissism subtypes; Figure 2",
+        "quote": "M = 0.27 ± SD = 0.24 vs. M = −0.03 ± SD = 0.10; p = 0.015"
+      }
+    },
+    {
+      "what": "Overall cortisol increase after the TSST, given only as a t statistic and a plotted log-transformed value with no concentration unit",
+      "location": {
+        "where": "Results 3.2; Figure 1",
+        "quote": "Cortisol levels significantly increased after the TSST (t = −3.230, p = 0.002, d = 0.48; Figure 1)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_not_printed"
+  },
+  "detail": "Cortisol results are printed only as log-transformed changes with no unit, plus test statistics. Without a concentration unit and a back-transformable scale, no level or change can be written as a finding."
+}

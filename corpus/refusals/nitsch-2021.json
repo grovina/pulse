@@ -1,0 +1,33 @@
+{
+  "paper": "nitsch-2021",
+  "citation": {
+    "authors": "Nitsch FJ, Sellitto M, Kalenscher T",
+    "title": "Trier social stress test and food-choice: Behavioral, self-report & hormonal data",
+    "journal": "Data in Brief",
+    "year": 2021,
+    "doi": "10.1016/j.dib.2021.107245",
+    "pmid": "34258339",
+    "pmcid": "PMC8255170"
+  },
+  "reported": [
+    {
+      "what": "Seven saliva samples per participant analysed for cortisol and alpha-amylase around the TSST or control procedure (144 participants). The paper describes the files that hold these data and prints no cortisol values, means or spreads.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Physiological stress was estimated via a collection of 7 saliva samples over the course of the experiment analysed for cortisol and alpha-amylase, as well as via the mean heart-rate measured before and during the experimental manipulation."
+      }
+    },
+    {
+      "what": "Mean heart rate before and during the TSST or control procedure. It is mentioned in the abstract only, with no values.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Physiological stress was estimated via a collection of 7 saliva samples over the course of the experiment analysed for cortisol and alpha-amylase, as well as via the mean heart-rate measured before and during the experimental manipulation."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "This Data in Brief descriptor describes the files in an OSF repository and prints no measured values, tables or readable plots (Figures 1 and 2 are a timeline and example trials), so no finding can be entered."
+}

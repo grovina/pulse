@@ -1,0 +1,193 @@
+{
+  "paper": "stefanovski-2022",
+  "citation": {
+    "authors": "Stefanovski D, Vajravelu ME, Givler S et al.",
+    "title": "Exendin-(9-39) Effects on Glucose and Insulin in Children With Congenital Hyperinsulinism During Fasting and During a Meal and a Protein Challenge",
+    "journal": "Diabetes Care",
+    "year": 2022,
+    "doi": "10.2337/dc21-2009",
+    "pmid": "35416981",
+    "pmcid": "PMC9210867"
+  },
+  "population": {
+    "n": 16,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "16 children (6 female, 10 male), ages 10 months to 15 years, with persistent hypoglycemia due to congenital hyperinsulinism (almost all genetically confirmed KATP HI). Treatments were withdrawn before the study. The paper gives age only as a median and range for subgroups, so age is left null. The fasting vehicle arm (n = 16) is entered here.",
+    "traits": [
+      {
+        "name": "congenital_hyperinsulinism",
+        "what": "persistent hypoglycemia due to congenital hyperinsulinism (HI), nearly all KATP HI",
+        "location": {
+          "where": "Research Design and Methods, Subjects",
+          "quote": "with persistent hypoglycemia due to HI were included in the study"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting_vehicle",
+      "description": "Fast after a bedtime snack; about 12 h later 1 h of vehicle (0.9% NaCl) infusion, then 6 h of vehicle infusion (minutes 0-360 = the 6 h study period). Prefast taken as 12 h + 1 h of vehicle = 13 h.",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "vehicle_fasting_glucose_cmax",
+      "description": "Peak plasma glucose (Cmax) during the 6 h vehicle fasting infusion in children with HI; statistical-model-adjusted mean and SE, n = 16",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "fasting_vehicle"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 361
+      },
+      "value": 95.31,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, Glucose, Cmax, Vehicle column (data are model-adjusted means ± SE)",
+        "quote": "Cmax (mg/dL) | 95.31 ± 7.00"
+      }
+    },
+    {
+      "id": "vehicle_fasting_glucose_tcmax",
+      "description": "Time of peak plasma glucose during the 6 h vehicle fasting infusion; model-adjusted mean and SE",
+      "marker": "glucose",
+      "statistic": "time_to_peak",
+      "protocols": [
+        "fasting_vehicle"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 361
+      },
+      "value": 33.42,
+      "unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 19.44,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, Glucose, TCmax, Vehicle column",
+        "quote": "TCmax (min) | 33.42 ± 19.44"
+      }
+    },
+    {
+      "id": "vehicle_fasting_insulin_cmax",
+      "description": "Peak plasma insulin during the 6 h vehicle fasting infusion; model-adjusted mean and SE",
+      "marker": "insulin",
+      "statistic": "peak_value",
+      "protocols": [
+        "fasting_vehicle"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 361
+      },
+      "value": 5.89,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, Insulin, Cmax (μU/mL), Vehicle column",
+        "quote": "Cmax (μU/mL) | 5.89 ± 1.10"
+      }
+    },
+    {
+      "id": "vehicle_fasting_glucagon_cmax",
+      "description": "Peak plasma glucagon during the 6 h vehicle fasting infusion; model-adjusted mean and SE",
+      "marker": "glucagon",
+      "statistic": "peak_value",
+      "protocols": [
+        "fasting_vehicle"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 361
+      },
+      "value": 78.08,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.93,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, Glucagon, Cmax (pg/mL), Vehicle column",
+        "quote": "Cmax (pg/mL) | 78.08 ± 7.93"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Vehicle fasting C-peptide Cmax, 0.98 ± 0.15 ng/mL (Table 2): the admission gate found the model's prediction does not move with its parameters, so it is not entered",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "All exendin-(9-39) arms: fasting groups 1-3 and MMTT/OPTT with exendin (glucose, insulin, C-peptide, glucagon, GLP-1; Tables 2 and 3)",
+      "missing": {
+        "kind": "input",
+        "name": "exendin_9_39_infusion"
+      }
+    },
+    {
+      "what": "Vehicle MMTT and OPTT arms (glucose, insulin, C-peptide, glucagon, GLP-1 AUCs and curves, Table 3, Figures 4 and 5): the breakfast is given only as 55/15/30% of one-third of daily energy needs, and the protein shake as 1 g/kg, with no energy or body weight printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Vehicle fasting AUCs of glucose, insulin, C-peptide, glucagon and GLP-1 (Table 2 and text): sampling minutes are not printed (only visible in Figure 3), and the glucose AUC is misprinted in Table 2",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Odds ratios for hypoglycemia with exendin-(9-39) (Results)",
+      "missing": {
+        "kind": "input",
+        "name": "exendin_9_39_infusion"
+      }
+    },
+    {
+      "what": "Fasting vehicle curves of glucose, insulin, C-peptide and glucagon (Figure 3): plotted without error bars",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Model-estimated insulin FCR, first-pass hepatic extraction and insulin sensitivity during MMTT and OPTT (Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    }
+  ]
+}

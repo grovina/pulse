@@ -1,0 +1,40 @@
+{
+  "paper": "blankenship-2022",
+  "citation": {
+    "authors": "Blankenship JM, Vetter C, Broussard JL",
+    "title": "Impairments in glycemic control during Eastbound transatlantic travel in healthy adults",
+    "journal": "Sleep Advances: A Journal of the Sleep Research Society",
+    "year": 2022,
+    "doi": "10.1093/sleepadvances/zpac009",
+    "pmid": "35601081",
+    "pmcid": "PMC9112920"
+  },
+  "reported": [
+    {
+      "what": "Per-day linear rise in 24-hour mean interstitial (CGM) glucose during Eastbound transatlantic travel (7 time zones east), as a mixed-model slope with 95% CI",
+      "location": {
+        "where": "Results, Changes in glycemic control and variability",
+        "quote": "mean 24-hour glucose progressively increased over the course of the travel period by 0.82 mg/dL per day (95% CI: 0.22, 1.4"
+      }
+    },
+    {
+      "what": "Baseline (day before departure) CGM mean glucose and percent of day above 140 mg/dL, measured by interstitial sensor",
+      "location": {
+        "where": "Results, Participant characteristics",
+        "quote": "At baseline, mean glucose concentrations were 84.7 ± 4.6 mg/dL"
+      }
+    },
+    {
+      "what": "Per-day increases in day and night mean glucose and in duration of individually defined hyperglycemia during travel",
+      "location": {
+        "where": "Results, Changes in glycemic control and variability",
+        "quote": "Mean night glucose also increased over the course of the travel period (0.70 mg/dL per day 95% CI: 0.17, 1.22"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "time_zone_shift_jet_lag"
+  },
+  "detail": "The study's exposure is a 7-8 h eastward time-zone shift with free-living sleep, meals and light not recorded, which the protocol inputs cannot express. All glucose values are interstitial CGM readings (Freestyle Libre Pro), which the corpus excludes. The main results are per-day slopes, not a supported statistic."
+}

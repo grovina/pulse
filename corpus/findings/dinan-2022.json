@@ -1,0 +1,188 @@
+{
+  "paper": "dinan-2022",
+  "citation": {
+    "authors": "Dinan TG, Kennedy PJ, Morais LH et al.",
+    "title": "Altered stress responses in adults born by Caesarean section",
+    "journal": "Neurobiology of Stress",
+    "year": 2022,
+    "doi": "10.1016/j.ynstr.2021.100425",
+    "pmid": "35024387",
+    "pmcid": "PMC8733342"
+  },
+  "population": {
+    "n": 40,
+    "sex": "male",
+    "age_years": {
+      "mean": 20.22,
+      "sd": 1.52,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.66,
+      "sd": 2.91,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Vaginally delivered healthy young male university students (reference arm). Age and BMI are Table 1 mean ± SEM; SD computed as SEM x sqrt(40). The cohort was recruited at 18-25 years and excluded BMI >=30 and psychiatric or chronic illness.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "tsst_rest_vb",
+      "description": "Vaginally delivered men. Pre-stress rest before the TSST: first saliva sample at t-45, then a 45-min baseline, t0 sample at minute 45 (the stressor is not entered). Water only for 2 h before.",
+      "duration_min": 46,
+      "start_hour": 13.5,
+      "meals": [],
+      "prefast_hours": 2,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "tsst_rest_cs",
+      "description": "C-section born men. Same pre-stress rest before the TSST: t-45 sample, 45-min baseline, t0 sample at minute 45 (the stressor is not entered). Water only for 2 h before.",
+      "duration_min": 46,
+      "start_hour": 13.5,
+      "meals": [],
+      "prefast_hours": 2,
+      "population": {
+        "age_years": {
+          "mean": 20.34,
+          "sd": 1.32,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.58,
+          "sd": 3.78,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "birth_by_caesarean_section",
+            "what": "born by C-section (18 planned, 15 emergency, 3 unknown)",
+            "location": {
+              "where": "Methods, Study population",
+              "quote": "Forty vaginally delivered participants and 36 participants born by C-section"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "vb_pre_stress_salivary_cortisol",
+      "description": "Salivary cortisol before the TSST in vaginally born men, at t-45 (minute 0) and t0 (minute 45). Values read off Figure 1B (black line), error bars read as SEM. n=39 is inferred from the caption's df (1,69) with 32 C-section; the caption misprints n = 3 for VB.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "tsst_rest_vb"
+      ],
+      "unit": "pg/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 650.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 110.0,
+            "n": 39
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 650.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 100.0,
+            "n": 39
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B (read from the plot; generous uncertainty), caption",
+        "quote": "Salivary cortisol response (Stress (F(3.19, 220.01) = 73.26, p = 0.001"
+      }
+    },
+    {
+      "id": "cs_pre_stress_salivary_cortisol",
+      "description": "Salivary cortisol before the TSST in C-section born men, at t-45 (minute 0) and t0 (minute 45). Values read off Figure 1B (red line), error bars read as SEM.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "tsst_rest_cs"
+      ],
+      "unit": "pg/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 650.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 100.0,
+            "n": 32
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 510.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 60.0,
+            "n": 32
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B (read from the plot; generous uncertainty), caption",
+        "quote": "Stress x Delivery method (F(3.19, 220.01) = 0.36, p = 0.79, ηp2 = 0.005; n = 3 [VB], n = 32 [C-section])"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol response to the TSST, t+20 to t+80 (Figure 1B)",
+      "missing": {
+        "kind": "input",
+        "name": "trier_social_stress_test"
+      }
+    },
+    {
+      "what": "Psychological stress VAS, PANAS positive and negative affect, STAI, PSS and BDI scores (Figures 1-2)",
+      "missing": {
+        "kind": "marker",
+        "name": "self_reported_psychological_stress"
+      }
+    },
+    {
+      "what": "Plasma IL-1β, IL-10, IL-6, IL-8 and TNF-α (Figures 1-2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cytokines"
+      }
+    },
+    {
+      "what": "Cortisol awakening response AUCG during non-stress and exam-stress periods (Figure 2B)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "CANTAB cognitive scores (Figure 3) and faecal microbiome composition (Figure 4, Tables 3-4)",
+      "missing": {
+        "kind": "marker",
+        "name": "cognitive_and_microbiome_measures"
+      }
+    }
+  ]
+}

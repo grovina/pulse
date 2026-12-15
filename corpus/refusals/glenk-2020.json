@@ -1,0 +1,33 @@
+{
+  "paper": "glenk-2020",
+  "citation": {
+    "authors": "Glenk LM, Kothgassner OD, Felnhofer A et al.",
+    "title": "Salivary cortisol responses to acute stress vary between allergic and healthy individuals: the role of plasma oxytocin, emotion regulation strategies, reported stress and anxiety",
+    "journal": "Stress (Amsterdam, Netherlands)",
+    "year": 2020,
+    "doi": "10.1080/10253890.2019.1675629",
+    "pmid": "31578916",
+    "pmcid": "PMC7261398"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol before (S1) and after (S2-S4) the Trier Social Stress Test in allergic (n=18) and non-allergic (n=21) adults. The paper prints the means as log ng/ml in Table 2 and plots raw ng/ml (mean ± SEM) in Figure 2. The stress response cannot be entered because the TSST is not an input the protocol can express.",
+      "location": {
+        "where": "Table 2, row 'Cortisol S3 (log ng/ml)'",
+        "quote": "Cortisol S3 (log ng/ml) | 2.95 (0.52) | 2.65 (0.60) | 1.658"
+      }
+    },
+    {
+      "what": "Plasma oxytocin before and after the TSST, allergic vs non-allergic. Oxytocin is not a marker the model has, and the stress input is also missing.",
+      "location": {
+        "where": "Plasma oxytocin, Results",
+        "quote": "oxytocin levels prior to the TSST were significantly higher in allergics (M = 1187.62, SD = 256.59 pg/ml) than in nonallergics (M = 997.74, SD = 230.65 pg/ml"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "The main result is the cortisol response to a Trier Social Stress Test, and the protocol has no psychosocial stress input. The only stress-free values are the S1 baseline, drawn in the early afternoon after an undescribed meal eaten at least 90 min earlier (not a fasting sample), and the paper does not give the baseline arm's meal or fasting hours."
+}

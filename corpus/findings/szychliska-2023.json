@@ -1,0 +1,550 @@
+{
+  "paper": "szychliska-2023",
+  "citation": {
+    "authors": "Szychlińska M, Rzeczkowska M, Gontarz-Nowak K et al.",
+    "title": "Do Non-Functional Adrenal Adenomas Affect Metabolic Profile and Carotid Intima-Media Thickness? A Single Centre Study from Poland",
+    "journal": "Journal of Clinical Medicine",
+    "year": 2023,
+    "doi": "10.3390/jcm12144612",
+    "pmid": "37510727",
+    "pmcid": "PMC10380859"
+  },
+  "population": {
+    "n": 92,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "48 patients with non-functional adrenal incidentaloma (NFAI) and 44 age-, sex- and BMI-matched controls without adrenal lesions; diabetes, MI and stroke excluded. Each arm carries its own age and BMI (Table 2, mean ± SD).",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "nfai_fasted",
+      "description": "NFAI patients, morning sample after 12 h fast (labs, seated BP and heart rate, 8 a.m. cortisol and ACTH); short fasted arm",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 58.6,
+          "sd": 9.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.7,
+          "sd": 4.6,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "adrenal_incidentaloma",
+            "what": "non-functional adrenal incidentaloma (adenoma)",
+            "location": {
+              "where": "Abstract",
+              "quote": "The study included 48 patients with NFAI"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "control_fasted",
+      "description": "Control participants without adrenal lesions, morning sample after 12 h fast (labs, seated BP and heart rate)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 57.0,
+          "sd": 7.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.8,
+          "sd": 4.3,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "nfai_ogtt",
+      "description": "NFAI patients, 75 g OGTT after 12 h fast, 2 h glucose",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 58.6,
+          "sd": 9.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.7,
+          "sd": 4.6,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "adrenal_incidentaloma",
+            "what": "non-functional adrenal incidentaloma (adenoma)",
+            "location": {
+              "where": "Abstract",
+              "quote": "The study included 48 patients with NFAI"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "control_ogtt",
+      "description": "Controls, 75 g OGTT after 12 h fast, 2 h glucose",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 57.0,
+          "sd": 7.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.8,
+          "sd": 4.3,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "nfai_fasting_glucose",
+      "description": "Fasting blood glucose, NFAI group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nfai_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 96.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.0,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 3, NFAI column",
+        "quote": "Fasting blood glucose (mg/dL) | 96.1 ± 12"
+      }
+    },
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting blood glucose, control group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 100.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.0,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 3, Control column",
+        "quote": "Fasting blood glucose (mg/dL) | 96.1 ± 12 | 100.4 ± 11"
+      }
+    },
+    {
+      "id": "nfai_fasting_insulin",
+      "description": "Fasting insulin, NFAI group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nfai_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.4,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.9,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 3, NFAI column",
+        "quote": "Fasting insulin uU/mL | 11.4 ± 4.9"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting insulin, control group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.9,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.8,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 3, Control column",
+        "quote": "Fasting insulin uU/mL | 11.4 ± 4.9 | 8.9 ± 5.8"
+      }
+    },
+    {
+      "id": "nfai_ogtt_2h_glucose",
+      "description": "Blood glucose at 2 h of 75 g OGTT, NFAI group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nfai_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 127.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 38.2,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 3, NFAI column",
+        "quote": "Blood glucose in 2 h OGTT (mg/dL) | 127.7 ± 38.2"
+      }
+    },
+    {
+      "id": "control_ogtt_2h_glucose",
+      "description": "Blood glucose at 2 h of 75 g OGTT, control group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 105.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 27.9,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 3, Control column",
+        "quote": "Blood glucose in 2 h OGTT (mg/dL) | 127.7 ± 38.2 | 105.1 ± 27.9"
+      }
+    },
+    {
+      "id": "nfai_sbp",
+      "description": "Seated systolic BP (mean of two readings), NFAI group; time of day not stated, taken as fasted morning",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nfai_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 131.7,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.1,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 2, NFAI column",
+        "quote": "Systolic pressure (mmHg) | 131.7 ± 15.1"
+      }
+    },
+    {
+      "id": "control_sbp",
+      "description": "Seated systolic BP, control group; time of day not stated, taken as fasted morning",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 123.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.8,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 2, Control column",
+        "quote": "Systolic pressure (mmHg) | 131.7 ± 15.1 | 123.6 ± 10.8"
+      }
+    },
+    {
+      "id": "nfai_dbp",
+      "description": "Seated diastolic BP, NFAI group; time of day not stated, taken as fasted morning",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nfai_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 82.5,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.9,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 2, NFAI column",
+        "quote": "Diastolic pressure (mmHg) | 82.5 ± 9.9"
+      }
+    },
+    {
+      "id": "control_dbp",
+      "description": "Seated diastolic BP, control group; time of day not stated, taken as fasted morning",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.7,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.2,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 2, Control column",
+        "quote": "Diastolic pressure (mmHg) | 82.5 ± 9.9 | 75.7 ± 9.2"
+      }
+    },
+    {
+      "id": "nfai_hr",
+      "description": "Heart rate, NFAI group; time of day not stated, taken as fasted morning",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nfai_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 77.2,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.0,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 2, NFAI column",
+        "quote": "Heart rate (per minute) | 77.2 ± 11"
+      }
+    },
+    {
+      "id": "control_hr",
+      "description": "Heart rate, control group; time of day not stated, taken as fasted morning",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 72.5,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.9,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 2, Control column",
+        "quote": "Heart rate (per minute) | 77.2 ± 11 | 72.5 ± 8.9"
+      }
+    },
+    {
+      "id": "nfai_cortisol_8am",
+      "description": "Serum cortisol at 8 a.m., NFAI group (the paper's 'AI group', n = 48; fasting state at this draw not separately stated, taken as the fasted morning)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nfai_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13.4,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.41,
+        "n": 48
+      },
+      "location": {
+        "where": "Results, hormonal assessment paragraph",
+        "quote": "mean 8 a.m. cortisol 13.4 ± 3.41 μg/dL"
+      }
+    },
+    {
+      "id": "nfai_acth_morning",
+      "description": "Morning ACTH, NFAI group (the paper's 'AI group', n = 48; draw time and fasting state not separately stated, taken as the fasted morning)",
+      "marker": "acth",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nfai_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 10.32,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.36,
+        "n": 48
+      },
+      "location": {
+        "where": "Results, hormonal assessment paragraph",
+        "quote": "morning ACTH 10.32 ± 7.36 pg/mL"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Carotid intima-media thickness (Table 3, Results) and its correlations with age, waist, BP and cortisol (Tables 6, 7)",
+      "missing": {
+        "kind": "marker",
+        "name": "carotid_intima_media_thickness"
+      }
+    },
+    {
+      "what": "Lipid profile (total, LDL, HDL, non-HDL cholesterol, triglycerides), Table 3",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Cortisol after the 1 mg dexamethasone suppression test in the NFAI group (Results)",
+      "missing": {
+        "kind": "input",
+        "name": "dexamethasone_suppression_test"
+      }
+    },
+    {
+      "what": "10 p.m. cortisol in the NFAI group (Results); prandial and fasting state at the evening draw not stated",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "DHEA-S, androstenedione, aldosterone-renin ratio, plasma and urinary metanephrines in the NFAI group (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "dhea_s"
+      }
+    },
+    {
+      "what": "Waist circumference, HOMA-IR, sodium, potassium, creatinine, eGFR (Tables 2, 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_circumference"
+      }
+    },
+    {
+      "what": "Prevalences of hypertension, IFG, IGT, dyslipidaemia, metabolic syndrome (Tables 4, 5)",
+      "missing": {
+        "kind": "operator",
+        "name": "prevalence_proportion"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "paper": "saini-2023",
+  "citation": {
+    "authors": "Saini J, Nathani R, Singh S, Fell V, Atkinson E, Achenbach S, Khosla S, Bancos I",
+    "title": "THU605 Impact Of Abnormal Circadian Cortisol Secretion On Bone Metabolism In Patients With Mild Autonomous Cortisol Secretion",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2023,
+    "doi": "10.1210/jendso/bvad114.135",
+    "pmcid": "PMC10554199"
+  },
+  "reported": [
+    {
+      "what": "Mean night-time total cortisol in MACS patients (n=12) vs referent subjects (n=10), printed with a p-value only and no SD, SEM or CI",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "the mean night total (6.7 vs 4.3 mcg/dL, p=0.056) and free cortisol (0.2 vs 0.1 mcg/dL, p=0.035) was higher in MACS vs referent subjects"
+      }
+    },
+    {
+      "what": "24-hour area under the curve for total and free cortisol, MACS vs referent, printed with p-values only and no spread or sampling-time units",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "The 24-hour area under the curve for total (10342 vs 9090 mcg/dL, p=0.468) and free cortisol (437 vs 329 mcg/dL, p=0.086)"
+      }
+    },
+    {
+      "what": "PTH area under the curve (mean 64179 vs 42602 pg/mL) and morning/afternoon ratio of total cortisol and PTH, printed with p-values only and no spread",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "the area under the curve for PTH was higher in patients vs referent subjects (mean 64179 vs 42602 pg/mL, p=0.021)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The paper is a conference abstract. It prints group means or medians with p-values only, with no SD, SEM, CI or range. The sampling-time units for the areas are not printed either, and there are no tables or figures. No number can be entered with a stated uncertainty."
+}

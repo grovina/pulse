@@ -1,0 +1,519 @@
+{
+  "paper": "tao-2021",
+  "citation": {
+    "authors": "Tao Y, Zhu M, Pu J et al.",
+    "title": "Reduction in C-Peptide Levels and Influence on Pharmacokinetics and Pharmacodynamics of Insulin Preparations: How to Conduct a High-Quality Euglycemic Clamp Study",
+    "journal": "Frontiers in Pharmacology",
+    "year": 2021,
+    "doi": "10.3389/fphar.2021.786613",
+    "pmid": "34925042",
+    "pmcid": "PMC8675232"
+  },
+  "population": {
+    "n": 39,
+    "sex": "male",
+    "age_years": {
+      "mean": 27.6,
+      "sd": 5.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.1,
+      "sd": 1.2,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Thirty-nine healthy Chinese male volunteers aged 18-45 y with BMI 19-24 kg/m2, screened with OGTT and insulin release test; split post hoc into groups A, B and C by the C-peptide reduction seen after glargine dosing. Age and BMI are the pooled mean (SD) from Results; enrolment ranges are criteria, not observed min/max.",
+    "traits": [
+      {
+        "name": "ancestry_chinese",
+        "what": "Healthy Chinese male volunteers",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "Healthy Chinese male volunteers aged 18–45 years were enrolled."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_group_a",
+      "description": "Group A (C-peptide reduction <30%, n=13): pre-dose fasting samples after a 10 h fast, before glargine (the injection and clamp are not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 26.9,
+          "sd": 5.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.5,
+          "sd": 1.2,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_group_b",
+      "description": "Group B (C-peptide reduction 30-<50%, n=15): pre-dose fasting samples after a 10 h fast, before glargine (the injection and clamp are not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 29.3,
+          "sd": 5.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.0,
+          "sd": 1.0,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_group_c",
+      "description": "Group C (C-peptide reduction >=50%, n=11): pre-dose fasting samples after a 10 h fast, before glargine (the injection and clamp are not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 26.0,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 21.9,
+          "sd": 1.5,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "a_fasting_glucose",
+      "description": "Fasting glucose, group A",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_a"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Group A column",
+        "quote": "Fasting glucose (mmol/L) | 5.3 ± 0.3 | 5.3 ± 0.3 | 5.0 ± 0.3"
+      }
+    },
+    {
+      "id": "b_fasting_glucose",
+      "description": "Fasting glucose, group B",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_b"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, Group B column",
+        "quote": "Fasting glucose (mmol/L) | 5.3 ± 0.3 | 5.3 ± 0.3 | 5.0 ± 0.3"
+      }
+    },
+    {
+      "id": "c_fasting_glucose",
+      "description": "Fasting glucose, group C",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_c"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, Group C column",
+        "quote": "Fasting glucose (mmol/L) | 5.3 ± 0.3 | 5.3 ± 0.3 | 5.0 ± 0.3"
+      }
+    },
+    {
+      "id": "a_basal_cpeptide",
+      "description": "Basal C-peptide, group A (pre-dose)",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_a"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 484.6,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 207.1,
+        "n": 13
+      },
+      "location": {
+        "where": "Results, C-Peptide Profiles",
+        "quote": "The basal C-peptide levels were 484.6 ± 207.1 pmol/L in group A, 514.0 ± 184.4 pmol/L in group B, and 455.4 ± 154.6 pmol/L in group C."
+      }
+    },
+    {
+      "id": "b_basal_cpeptide",
+      "description": "Basal C-peptide, group B (pre-dose)",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_b"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 514.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 184.4,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, C-Peptide Profiles",
+        "quote": "The basal C-peptide levels were 484.6 ± 207.1 pmol/L in group A, 514.0 ± 184.4 pmol/L in group B, and 455.4 ± 154.6 pmol/L in group C."
+      }
+    },
+    {
+      "id": "c_basal_cpeptide",
+      "description": "Basal C-peptide, group C (pre-dose)",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_c"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 455.4,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 154.6,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, C-Peptide Profiles",
+        "quote": "The basal C-peptide levels were 484.6 ± 207.1 pmol/L in group A, 514.0 ± 184.4 pmol/L in group B, and 455.4 ± 154.6 pmol/L in group C."
+      }
+    },
+    {
+      "id": "a_sbp",
+      "description": "Systolic blood pressure, group A (Table 1 does not say when it was taken; entered on a fasted morning)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_a"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 120.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.2,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Group A column",
+        "quote": "SBP (mmHg) | 120.2 ± 10.2 | 123.1 ± 9.4 | 117.7 ± 7.2"
+      }
+    },
+    {
+      "id": "b_sbp",
+      "description": "Systolic blood pressure, group B",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_b"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 123.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.4,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, Group B column",
+        "quote": "SBP (mmHg) | 120.2 ± 10.2 | 123.1 ± 9.4 | 117.7 ± 7.2"
+      }
+    },
+    {
+      "id": "c_sbp",
+      "description": "Systolic blood pressure, group C",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_c"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 117.7,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.2,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, Group C column",
+        "quote": "SBP (mmHg) | 120.2 ± 10.2 | 123.1 ± 9.4 | 117.7 ± 7.2"
+      }
+    },
+    {
+      "id": "a_dbp",
+      "description": "Diastolic blood pressure, group A",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_a"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 72.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.7,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Group A column",
+        "quote": "DBP (mmHg) | 72.0 ± 8.7 | 78.6 ± 7.5 | 73.7 ± 6.8"
+      }
+    },
+    {
+      "id": "b_dbp",
+      "description": "Diastolic blood pressure, group B",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_b"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 78.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.5,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, Group B column",
+        "quote": "DBP (mmHg) | 72.0 ± 8.7 | 78.6 ± 7.5 | 73.7 ± 6.8"
+      }
+    },
+    {
+      "id": "c_dbp",
+      "description": "Diastolic blood pressure, group C",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_c"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 73.7,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.8,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, Group C column",
+        "quote": "DBP (mmHg) | 72.0 ± 8.7 | 78.6 ± 7.5 | 73.7 ± 6.8"
+      }
+    },
+    {
+      "id": "a_hr",
+      "description": "Resting heart rate, group A (printed as times/min)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_a"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 73.2,
+      "unit": "/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.8,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Group A column",
+        "quote": "HR (times/min) | 73.2 ± 10.8 | 75.5 ± 11.7 | 72.7 ± 9.1"
+      }
+    },
+    {
+      "id": "b_hr",
+      "description": "Resting heart rate, group B (printed as times/min)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_b"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.5,
+      "unit": "/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.7,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, Group B column",
+        "quote": "HR (times/min) | 73.2 ± 10.8 | 75.5 ± 11.7 | 72.7 ± 9.1"
+      }
+    },
+    {
+      "id": "c_hr",
+      "description": "Resting heart rate, group C (printed as times/min)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group_c"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 72.7,
+      "unit": "/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.1,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, Group C column",
+        "quote": "HR (times/min) | 73.2 ± 10.8 | 75.5 ± 11.7 | 72.7 ± 9.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose, C-peptide, GIR and glargine time courses during the 24 h euglycemic clamp after 0.4 IU/kg subcutaneous glargine; Tables 2-4 (oscillation range, PK/PD parameters, clamp quality indices)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_glargine_injection"
+      }
+    },
+    {
+      "what": "Insulin glargine concentrations, Cmax, Tmax, AUC0-24 (Table 3, Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_glargine"
+      }
+    },
+    {
+      "what": "Fasting serum insulin printed in mmol/L (Table 1), an implausible unit for insulin",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Group C-peptide, glucose and GIR curves (Figures 1-3), read only as plots with 95% CI bars",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Correlation of C-peptide reduction ratio with blood glucose (r = -0.552, Figure 4); the groups were defined by a post-dose measurement",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_glargine_injection"
+      }
+    }
+  ]
+}

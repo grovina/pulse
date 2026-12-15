@@ -1,0 +1,377 @@
+{
+  "paper": "smeets-2020",
+  "citation": {
+    "authors": "Smeets ETHC, Mensink RP, Joris PJ",
+    "title": "Dietary macronutrients do not differently affect postprandial vascular endothelial function in apparently healthy overweight and slightly obese men",
+    "journal": "European Journal of Nutrition",
+    "year": 2020,
+    "doi": "10.1007/s00394-020-02340-y",
+    "pmid": "32728881",
+    "pmcid": "PMC7987601"
+  },
+  "population": {
+    "n": 18,
+    "sex": "male",
+    "age_years": null,
+    "bmi": {
+      "mean": 30.5,
+      "sd": 2.9,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Eighteen apparently healthy overweight and slightly obese men (BMI 25-35 kg/m2 inclusion). Age is a median of 65 years (IQR 50.8-67.0, range 27-70), so no mean or SD is entered. BMI is mean (SD) from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "high_fat_meal",
+      "description": "Overnight fast, then a 953 kcal blended liquid high-fat meal (En% F/C/P 52.3/39.2/8.0). Grams derived: fat 953x0.523/9=55.4, carbohydrate 953x0.392/4=93.4, protein 953x0.080/4=19.1. Fasting measurements are in the first 30 min, 2 h post-meal measurements at minute 150.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 93.4,
+          "fat_g": 55.4,
+          "protein_g": 19.1,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "meals"
+      ]
+    },
+    {
+      "name": "high_carb_meal",
+      "description": "Overnight fast, then a 953 kcal blended liquid high-carbohydrate meal (En% F/C/P 9.6/81.5/8.6). Grams derived: fat 953x0.096/9=10.2, carbohydrate 953x0.815/4=194.2, protein 953x0.086/4=20.5. Fasting measurements are in the first 30 min, 2 h post-meal measurements at minute 150.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 194.2,
+          "fat_g": 10.2,
+          "protein_g": 20.5,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "meals"
+      ]
+    },
+    {
+      "name": "high_protein_meal",
+      "description": "Overnight fast, then a 953 kcal blended liquid high-protein meal (En% F/C/P 10.6/51.5/36.9). Grams derived: fat 953x0.106/9=11.2, carbohydrate 953x0.515/4=122.7, protein 953x0.369/4=87.9. Fasting measurements are in the first 30 min, 2 h post-meal measurements at minute 150.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 122.7,
+          "fat_g": 11.2,
+          "protein_g": 87.9,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "hf_sbp_change",
+      "description": "Change in brachial SBP from fasting to 2 h after the high-fat meal (Delta column)",
+      "marker": "sbp",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "high_fat_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.8,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, SBP row, High fat Delta column",
+        "quote": "SBP (mmHg) | 131.9 ± 13.5 | 132.9 ± 15.6 | 0.9 ± 6.8"
+      }
+    },
+    {
+      "id": "hc_sbp_change",
+      "description": "Change in brachial SBP from fasting to 2 h after the high-carbohydrate meal (Delta column)",
+      "marker": "sbp",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "high_carb_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -4.4,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.7,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, SBP row, High carbohydrate Delta column",
+        "quote": "SBP (mmHg) | 134.2 ± 13.8 | 129.8 ± 12.6 | -4.4 ± 5.7"
+      }
+    },
+    {
+      "id": "hp_sbp_change",
+      "description": "Change in brachial SBP from fasting to 2 h after the high-protein meal (Delta column)",
+      "marker": "sbp",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "high_protein_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -0.4,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.6,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, SBP row, High protein Delta column",
+        "quote": "SBP (mmHg) | 132.6 ± 14.0 | 132.2 ± 13.8 | − 0.4 ± 6.6"
+      }
+    },
+    {
+      "id": "hf_dbp_change",
+      "description": "Change in brachial DBP from fasting to 2 h after the high-fat meal (Delta column)",
+      "marker": "dbp",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "high_fat_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -0.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.4,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, DBP row, High fat Delta column",
+        "quote": "DBP (mmHg) | 81.0 ± 7.4 | 80.4 ± 7.9 | − 0.6 ± 4.4"
+      }
+    },
+    {
+      "id": "hc_dbp_change",
+      "description": "Change in brachial DBP from fasting to 2 h after the high-carbohydrate meal (Delta column)",
+      "marker": "dbp",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "high_carb_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -6.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.0,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, DBP row, High carbohydrate Delta column",
+        "quote": "DBP (mmHg) | 82.8 ± 7.5 | 76.7 ± 6.0 | -6.1 ± 4.0"
+      }
+    },
+    {
+      "id": "hp_dbp_change",
+      "description": "Change in brachial DBP from fasting to 2 h after the high-protein meal (Delta column)",
+      "marker": "dbp",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "high_protein_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -3.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.7,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, DBP row, High protein Delta column",
+        "quote": "DBP (mmHg) | 81.2 ± 7.9 | 78.0 ± 8.0 | − 3.2 ± 4.7"
+      }
+    },
+    {
+      "id": "hf_hr_change",
+      "description": "Change in heart rate from fasting to 2 h after the high-fat meal (Delta column)",
+      "marker": "hr",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "high_fat_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.4,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.4,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, HR row, High fat Delta column",
+        "quote": "HR (BPM) | 58 ± 7 | 59 ± 7 | 0.4 ± 2.4"
+      }
+    },
+    {
+      "id": "hc_hr_change",
+      "description": "Change in heart rate from fasting to 2 h after the high-carbohydrate meal (Delta column)",
+      "marker": "hr",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "high_carb_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.9,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.5,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, HR row, High carbohydrate Delta column",
+        "quote": "HR (BPM) | 60 ± 7 | 61 ± 7 | 0.9 ± 2.5"
+      }
+    },
+    {
+      "id": "hp_hr_change",
+      "description": "Change in heart rate from fasting to 2 h after the high-protein meal (Delta column)",
+      "marker": "hr",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "high_protein_meal"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.2,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.9,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, HR row, High protein Delta column",
+        "quote": "HR (BPM) | 58 ± 7 | 61 ± 8 | 2.2 ± 4.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose, serum insulin, FFA and TAG changes after each meal at T0-T240 (Figure 2a-d, mean ± SEM, plotted as changes from fasting)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Brachial artery flow-mediated vasodilation (FMD, %) before and after each meal (Figure 1) and baseline brachial artery diameter (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "flow_mediated_dilation"
+      }
+    },
+    {
+      "what": "Central augmentation index CAIxHR75 (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "augmentation_index"
+      }
+    },
+    {
+      "what": "Fasting serum insulin 11.05 vs 13.3 µU/mg (Results text), with a unit that cannot be converted",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    }
+  ]
+}

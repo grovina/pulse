@@ -1,0 +1,232 @@
+{
+  "paper": "sato-2020",
+  "citation": {
+    "authors": "Sato M, Tamura Y, Someya Y et al.",
+    "title": "Characteristics associated with elevated 1‐h plasma glucose levels during a 75‐g oral glucose tolerance test in non‐obese Japanese men",
+    "journal": "Journal of Diabetes Investigation",
+    "year": 2020,
+    "doi": "10.1111/jdi.13245",
+    "pmid": "32129539",
+    "pmcid": "PMC7610100"
+  },
+  "population": {
+    "n": 59,
+    "sex": "male",
+    "age_years": {
+      "mean": 41.6,
+      "sd": 5.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.0,
+      "sd": 0.5,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 32.3,
+      "sd": 7.5,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "59 non-obese Japanese men with normal glucose tolerance, aged 30 to 50 years (enrolment criterion), BMI 23 to <25 kg/m2 (enrolment criterion). Age, BMI and VO2peak are the overall group's mean ± SD from Table 1 (VO2peak row: 'VO2peak (mL/kg per min) | 32.3 ± 7.5').",
+    "traits": [
+      {
+        "name": "ancestry_japanese",
+        "what": "Japanese men",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "We studied non‐diabetic Japanese men aged between 30 and 50 years with normal glucose tolerance"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_75g",
+      "description": "75 g OGTT after an overnight fast, sampled at 0, 30, 60, 90 and 120 min (Figure 1). The model arm starts 30 min before the load, so the paper's minutes 0 to 120 are arm minutes 30 to 150. The first 30 min is the fasting run-in.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_overall",
+      "description": "Fasting plasma glucose, all 59 men, taken as a mean over the pre-load run-in",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 96.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.7,
+        "n": 59
+      },
+      "location": {
+        "where": "Table 1, column Overall (n = 59)",
+        "quote": "Fasting plasma glucose (mg/dL) | 96.1 ± 5.7"
+      }
+    },
+    {
+      "id": "fasting_insulin_overall",
+      "description": "Fasting serum insulin, all 59 men, taken as a mean over the pre-load run-in",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.5,
+        "n": 59
+      },
+      "location": {
+        "where": "Table 1, column Overall (n = 59)",
+        "quote": "Fasting serum insulin (μU/mL) | 5.1 ± 2.5"
+      }
+    },
+    {
+      "id": "ogtt_glucose_auc_overall",
+      "description": "Total glucose area under the curve during the OGTT, all 59 men. The table prints mg·min/dL ×10^3, so 16.1 is entered as 16100 mg/dL × min. The area is read as the trapezoid over the samples at 0, 30, 60, 90 and 120 min (arm minutes 30 to 150), and it includes the fasting level.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 16100.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2500.0,
+        "n": 59
+      },
+      "location": {
+        "where": "Table 1, column Overall (n = 59); the sampling times are read from Figure 1",
+        "quote": "AUC glucose during OGTT (mg·min/dL·103) | 16.1 ± 2.5"
+      }
+    },
+    {
+      "id": "ogtt_insulin_auc_overall",
+      "description": "Total insulin area under the curve during the OGTT, all 59 men. The table prints μU·min/mL ×10^3, so 5.7 is entered as 5700 uU/mL × min. The area is read as the trapezoid over the samples at 0, 30, 60, 90 and 120 min (arm minutes 30 to 150), and it includes the fasting level.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 5700.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2900.0,
+        "n": 59
+      },
+      "location": {
+        "where": "Table 1, column Overall (n = 59); the sampling times are read from Figure 1",
+        "quote": "AUC insulin during OGTT (μU·min/mL·103) | 5.7 ± 2.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose and insulin curves, AUCs and fasting values for the Low 1-h and High 1-h groups separately (Figure 1, Table 1). The groups are split by the 1-h glucose that the findings measure.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Glucose and insulin OGTT curves in Figure 1 (means ± SD by group, no values printed)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Insulinogenic index, HOMA-β, Matsuda index (derived indices)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "High-molecular-weight adiponectin (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Fasting C-peptide, fasting FFA and triglycerides, overall (Table 1). The FFA row is internally inconsistent: Overall 565.8 against group means of 375.6 and 401.9.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Two-step hyperinsulinemic-euglycemic clamp with [6,6-2H2]glucose: EGP suppression, Rd/SSSI, FFA suppression, MCRI (Table 1). The clamp insulin levels are not printed as plasma values; the infusion rates are 10 and 20 mU/m2/min.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Intramyocellular and intrahepatic lipid, visceral and subcutaneous fat areas, daily activity (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "ectopic_fat"
+      }
+    },
+    {
+      "what": "Correlations of 1-h glucose with insulinogenic index and HMW adiponectin, and regression betas (Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "partner_not_available"
+      }
+    }
+  ]
+}

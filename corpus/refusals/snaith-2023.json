@@ -1,0 +1,32 @@
+{
+  "paper": "snaith-2023",
+  "citation": {
+    "authors": "Snaith JR, Olsen N, Kowalski G, Bruce C, Holmes-Walker J, Greenfield JR",
+    "title": "OR18-03 Peripheral But Not Hepatic Insulin Resistance Associates With Adverse Vascular And Metabolic Health In Type 1 Diabetes: A Possible Target For Adjunctive Therapy",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2023,
+    "doi": "10.1210/jendso/bvad114.895",
+    "pmcid": "PMC10557016"
+  },
+  "reported": [
+    {
+      "what": "Muscle insulin resistance, measured as glucose infusion rate (GIR) in the high-dose step of a two-step hyperinsulinemic euglycemic clamp. Adults with T1D had 62±20 and controls 88±18 µmol/min·kgFFM. The clamp insulin was given as infusion rates only. No plasma insulin level is printed, so the clamp cannot be written as an insulin_clamp input. The GIR is also per kg of fat-free mass, a unit the loader does not list.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Two-step hyperinsulinemic euglycemic clamps (low-dose 20 mU/m2/min, high-dose 60 mU/m2/min insulin) using 6,6-2H2-glucose tracers"
+      }
+    },
+    {
+      "what": "Liver insulin resistance from tracer measurements: basal glucose rate of appearance (B-Ra) and low-dose endogenous glucose production (L-EGP). T1D vs controls: L-EGP 5.9±2.2 vs 3.6±1.7, and B-Ra 18.2±5.1 vs 18.3±2.2, printed as mmol/kgFFM/min. These rates are per kg of fat-free mass and during an infusion-rate clamp. The printed unit would convert to an implausible value.",
+      "location": {
+        "where": "Abstract",
+        "quote": "T1D were insulin-resistant at the liver (L-EGP 5.9±2.2 vs 3.6±1.7 mmol/kgFFM/min; p<0.001)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "insulin_infusion_rate"
+  },
+  "detail": "The only dynamic protocol is a two-step insulin clamp specified by infusion rate (20 and 60 mU/m2/min) with no measured plasma insulin. The model needs a plasma level, and the other numbers (augmentation index, HbA1c, correlations, per-FFM rates) are in this abstract-only record without a usable marker or unit."
+}

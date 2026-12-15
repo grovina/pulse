@@ -1,0 +1,40 @@
+{
+  "paper": "murai-2021",
+  "citation": {
+    "authors": "Murai N, Saito N, Nii S et al.",
+    "title": "Postloading insulinemia is independently associated with arterial stiffness in young Japanese persons",
+    "journal": "Hypertension Research",
+    "year": 2021,
+    "doi": "10.1038/s41440-021-00749-4",
+    "pmid": "34518649",
+    "pmcid": "PMC8568691"
+  },
+  "reported": [
+    {
+      "what": "Background factors (age, BMI, WC, HR, SBP, DBP, MBP, lipids, adiponectin, hsCRP) for all 1193 participants and for the low and high baPWV groups, as medians with 25th and 75th percentiles",
+      "location": {
+        "where": "Table 1",
+        "quote": "HR (/minutes) | 63 (57, 70) | 61 (55, 68) | 65 (58, 73)"
+      }
+    },
+    {
+      "what": "Glucose, insulin and proinsulin at 0, 30, 60 and 120 min of a 75 g OGTT, plus their AUCs and the 1/HOMA-IR and ISI-Matsuda indices, split by baPWV group. These appear only as box-and-whisker plots (Figs 1-3), with no means or SDs printed.",
+      "location": {
+        "where": "Statistical analysis and Fig. 1 caption",
+        "quote": "Values are shown as medians (25th percentile, 75th percentile)."
+      }
+    },
+    {
+      "what": "Insulin AUC by baPWV quartile, as medians with 25th and 75th percentiles",
+      "location": {
+        "where": "Discussion, paragraph 6",
+        "quote": "Q1 (baPWV < 1025, n = 298): 67 (47, 96), Q2 (1025 ≤ baPWV < 1122, n = 297): 70 (51, 98)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every level the paper reports is a median with an interquartile range, or a box plot of one, and the statistics table has no median or IQR entry. The only other numbers are regression t-values for baPWV, which the model has no way to take."
+}

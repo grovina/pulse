@@ -1,0 +1,242 @@
+{
+  "paper": "het-2020",
+  "citation": {
+    "authors": "Het S, Vocks S, Wolf JM et al.",
+    "title": "Treatment-Resistant Blunted HPA Activity, but Reversible Cardiovascular Stress Reactivity in Young Women With Eating Disorders",
+    "journal": "Frontiers in Psychiatry",
+    "year": 2020,
+    "doi": "10.3389/fpsyt.2020.00726",
+    "pmid": "32793011",
+    "pmcid": "PMC7387699"
+  },
+  "population": {
+    "n": 22,
+    "sex": "female",
+    "age_years": {
+      "mean": 23.1,
+      "sd": 5.2,
+      "min": 18.0,
+      "max": 46.0
+    },
+    "bmi": {
+      "mean": 21.9,
+      "sd": 2.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Healthy control group: 22 physically and mentally healthy, medication-free (except oral contraceptives) female students with BMI 18.5-26 kg/m2. Age (23.1, SEM 1.1) and BMI (21.9, SEM 0.6) are from Table 1; SDs are SEM x sqrt(22), computed by me. Age range 18-46 is from the Methods. The paper does not print the n behind each heart-rate cell. The repeated-measures df (F 1/25) imply about 27 participants with heart-rate data, so the n used for the heart-rate findings may overstate the true n.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "hc_baseline",
+      "description": "Healthy controls seated at rest in the afternoon (14:00-17:00) with the Polar heart-rate monitor on; baseline heart rate is the 5 min before the TSST. The TSST itself is not entered.",
+      "duration_min": 10,
+      "start_hour": 15.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "init"
+      ]
+    },
+    {
+      "name": "ed_pre_baseline",
+      "description": "Women with anorexia or bulimia nervosa before in-patient treatment: seated at rest in the afternoon, baseline heart rate over the 5 min before the TSST. The TSST itself is not entered.",
+      "duration_min": 10,
+      "start_hour": 15.0,
+      "meals": [],
+      "init": "norm_center",
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 21.0,
+          "sd": 4.7,
+          "min": 18.0,
+          "max": 29.0
+        },
+        "bmi": {
+          "mean": 17.2,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "eating_disorder",
+            "what": "in-patients with anorexia nervosa (n=8) or bulimia nervosa (n=5), before treatment",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "only patients with AN or BN who completed an in-patient treatment"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "init"
+      ]
+    },
+    {
+      "name": "ed_post_baseline",
+      "description": "The same patients after in-patient treatment (weight restored): seated at rest in the afternoon, baseline heart rate over the 5 min before the TSST. The TSST itself is not entered.",
+      "duration_min": 10,
+      "start_hour": 15.0,
+      "meals": [],
+      "init": "norm_center",
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 21.0,
+          "sd": 4.7,
+          "min": 18.0,
+          "max": 29.0
+        },
+        "bmi": {
+          "mean": 19.5,
+          "sd": 1.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "eating_disorder",
+            "what": "in-patients with anorexia nervosa (n=8) or bulimia nervosa (n=5), after treatment",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "only patients with AN or BN who completed an in-patient treatment"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "hc_pre_baseline_hr",
+      "description": "Baseline heart rate, 5 min before the TSST, healthy controls at the pre-treatment visit (mean, SEM). The n behind the cell is not printed; the group n of 22 is used.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hc_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 5
+      },
+      "value": 80.4,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.1,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 2, Heart Rate Response, Pre-treatment Baseline, Healthy Control column",
+        "quote": "Baseline | 63.5 ( ± 3.1) | 80.4 ( ± 2.1)"
+      }
+    },
+    {
+      "id": "ed_pre_baseline_hr",
+      "description": "Baseline heart rate, 5 min before the TSST, eating-disorder patients before treatment (mean, SEM). The n behind the cell is not printed; the group n of 13 is used.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ed_pre_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 5
+      },
+      "value": 63.5,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.1,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Heart Rate Response, Pre-treatment Baseline, Eating Disorder column",
+        "quote": "Baseline | 63.5 ( ± 3.1) | 80.4 ( ± 2.1)"
+      }
+    },
+    {
+      "id": "ed_post_baseline_hr",
+      "description": "Baseline heart rate, 5 min before the TSST, eating-disorder patients after treatment (mean, SEM). The n behind the cell is not printed; the group n of 13 is used.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ed_post_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 5
+      },
+      "value": 75.7,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.8,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 2, Heart Rate Response, Post-treatment Baseline, Eating Disorder column",
+        "quote": "Baseline | 75.7 ( ± 3.8) | 81.6 ( ± 2.1)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol, alpha-amylase, heart rate and HF-HRV during and after the Trier Social Stress Test, pre- and post-treatment (Figures 1-2, Table 2 stress rows)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress_trier_social_stress_test"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase (u/ml) at -1, +1, +10 and +25 min (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    },
+    {
+      "what": "HF-HRV in ms2 (Table 2); the model's HRV marker is RMSSD, a different measure",
+      "missing": {
+        "kind": "marker",
+        "name": "hf_hrv_power"
+      }
+    },
+    {
+      "what": "PANAS negative affect scores (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "negative_affect_score"
+      }
+    },
+    {
+      "what": "Healthy-control post-treatment baseline heart rate (81.6, SEM 2.1); entering it would give a second finding on the same marker, protocol and window as the pre-treatment one",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Salivary cortisol at -1 min before the TSST, read from Figure 1 only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

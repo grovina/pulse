@@ -1,0 +1,32 @@
+{
+  "paper": "petersen-2022",
+  "citation": {
+    "authors": "Petersen K, Davis K, Proctor D et al.",
+    "title": "The Effect of Meals Containing Culinary Doses of Spices on Postprandial Endothelial Function, Lipemia and Glycemia: A Randomized, Crossover, Controlled-Feeding Study",
+    "journal": "Current Developments in Nutrition",
+    "year": 2022,
+    "doi": "10.1093/cdn/nzac053.068",
+    "pmcid": "PMC9193715"
+  },
+  "reported": [
+    {
+      "what": "Postprandial triglyceride, glucose and insulin responses over 0-240 min after a 1192 kcal meal challenge with low, moderate or high spice doses. The text gives only P values for the area under the curve, with no means, SDs or SEs.",
+      "location": {
+        "where": "Abstract",
+        "quote": "The area under the curve for triglycerides (P = 0.39), glucose (P = 0.49) and insulin (P = 0.07) was not different between the meals."
+      }
+    },
+    {
+      "what": "Flow-mediated dilation at 0, 120 and 240 min. FMD is not a marker the model carries, and no per-meal values are printed.",
+      "location": {
+        "where": "Abstract",
+        "quote": "No between-meal differences were observed for FMD (meal P = 0.30; time P < 0.001; meal by time interaction P > 0.99)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The packet holds only the conference abstract. It prints the meal composition and the participants' baseline characteristics, but no glucose, insulin or triglyceride levels and no uncertainty for any of them, so no finding can be entered."
+}

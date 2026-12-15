@@ -1,0 +1,33 @@
+{
+  "paper": "snchez-2021",
+  "citation": {
+    "authors": "Sánchez I, de la Rubia Ortí JE, Platero JL et al.",
+    "title": "Modification of Diurnal Cortisol Secretion in Women's Professional Basketball. A Pilot Study",
+    "journal": "International Journal of Environmental Research and Public Health",
+    "year": 2021,
+    "doi": "10.3390/ijerph18178961",
+    "pmid": "34501551",
+    "pmcid": "PMC8430658"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol at 09:00 and 23:00 on Monday, Wednesday, Friday and Sunday in 9 elite female basketball players, printed only as median (IQR). Example: Monday morning (M1) 8.62 (8.58) ng/mL in the basketball group and 1.53 (1.33) in the controls.",
+      "location": {
+        "where": "Table 2, row M1 (Cortisol, median (IQR), basketball group and control group columns)",
+        "quote": "M1 | 8.62 (8.58) | 1.53 (1.33) | −2.693 | 0.007 *"
+      }
+    },
+    {
+      "what": "Salivary cortisol in the 9 sedentary control women (the arm without exercise) at the same eight times, also printed only as median (IQR). Example: Wednesday night (N2) 6.38 (12.99) ng/mL in the basketball group and 0.47 (0.70) in the controls. No mean or SD can be recovered.",
+      "location": {
+        "where": "Table 2, row N2 (Cortisol, median (IQR), basketball group and control group columns)",
+        "quote": "N2 | 6.38 (12.99) | 0.47 (0.70) | −3.576 | 0.000 ***"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every cortisol number is a median with an interquartile range (n=9 per arm, Mann-Whitney tests). The statistics table has no median/IQR operator, and a mean and SD cannot be recovered from medians and IQRs. Figures 1 and 2 only plot the same data."
+}

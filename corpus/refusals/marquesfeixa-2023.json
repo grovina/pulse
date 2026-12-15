@@ -1,0 +1,33 @@
+{
+  "paper": "marquesfeixa-2023",
+  "citation": {
+    "authors": "Marques-Feixa L, Palma-Gudiel H, Romero S et al.",
+    "title": "Childhood maltreatment disrupts HPA-axis activity under basal and stress conditions in a dose–response relationship in children and adolescents",
+    "journal": "Psychological Medicine",
+    "year": 2023,
+    "doi": "10.1017/s003329172100249x",
+    "pmid": "34269169",
+    "pmcid": "PMC9976019"
+  },
+  "reported": [
+    {
+      "what": "Diurnal salivary cortisol (B1-B4) and cortisol during the TSST-C (T1-T5), by CM status, severity and frequency. They are printed only as log-transformed values with a unit label of 'μm'. The log base is not stated, and the back-transformed levels would be implausible for saliva in µmol/L. Fig. 3 plots the same values on a 'log µg/dL' axis, also without a log base.",
+      "location": {
+        "where": "Table 2, rows B1-B4 and T1-T5 (diurnal and TSST-C salivary cortisol)",
+        "quote": "Diurnal salivary cortisol (μm log-transformed) | B1 | −0.66 (0.32) | −0.66 (0.25)"
+      }
+    },
+    {
+      "what": "TSST-C cortisol AUCg and AUCi are computed on the log-transformed values, so they cannot be entered either. Their unit is not a convertible cortisol unit.",
+      "location": {
+        "where": "Table 2, TSST-C rows T1-T5 (log-transformed salivary cortisol)",
+        "quote": "Salivary cortisol during TSST-C (μm log-transformed) | T1 | −0.97 (0.31) | −0.97 (0.26)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_implausible"
+  },
+  "detail": "The only physiological series (salivary cortisol) is printed as log-transformed values with an unusable unit label and an unstated log base, so it cannot be converted to nmol/L. The STAI anxiety percentiles are not a model marker."
+}

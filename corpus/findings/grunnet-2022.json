@@ -1,0 +1,246 @@
+{
+  "paper": "grunnet-2022",
+  "citation": {
+    "authors": "Grunnet LG, Bygbjerg IC, Mutabingwa TK et al.",
+    "title": "Influence of placental and peripheral malaria exposure in fetal life on cardiometabolic traits in adult offspring",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2022,
+    "doi": "10.1136/bmjdrc-2021-002639",
+    "pmid": "35379692",
+    "pmcid": "PMC8981354"
+  },
+  "population": {
+    "n": 76,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 19.6,
+      "sd": 1.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "76 young adult offspring (44 men, 32 women) in Muheza, Tanzania, whose mothers were in a 1989-1992 malaria chemosuppression-in-pregnancy study. Age is mean±SD from Methods. HIV and hepatitis B positive people were excluded, but no glucose-tolerance screening was done, so status is unselected. Exposure groups: M- (n=17), PM+ (n=45), PPM+ (n=14).",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "ogtt_m_neg",
+      "description": "75 g OGTT after fasting, in offspring with no peripheral or placental malaria in pregnancy (M-). Fasting glucose, then 30 min glucose.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "traits": []
+      }
+    },
+    {
+      "name": "ogtt_pm",
+      "description": "75 g OGTT after fasting, in offspring exposed to peripheral malaria at least once in pregnancy but not placental malaria (PM+).",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "fetal_malaria_exposure",
+            "what": "peripheral malaria at least once during pregnancy (PM+)",
+            "location": {
+              "where": "Statistical analyses",
+              "quote": "peripheral malaria (PM+) at least once during pregnancy"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_ppm",
+      "description": "75 g OGTT after fasting, in offspring exposed to both peripheral and placental malaria in pregnancy (PPM+).",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "fetal_malaria_exposure",
+            "what": "both peripheral malaria and placental malaria in pregnancy (PPM+)",
+            "location": {
+              "where": "Statistical analyses",
+              "quote": "both peripheral malaria and placental malaria (PPM+)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "m_neg_glucose_fasting_30",
+      "description": "Plasma glucose fasting and 30 min into the OGTT, M- group, mean±SD. Table 2 gives N as 13-16 for this group, so the lower bound 13 is used for n.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_m_neg"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.6,
+            "n": 13
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 6.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.2,
+            "n": 13
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column 'Malaria negative'",
+        "quote": "Fasting glucose (mmol/L) | 4.5±0.6 ; Glucose 30 min (mmol/L) | 6.7±1.2"
+      }
+    },
+    {
+      "id": "pm_glucose_fasting_30",
+      "description": "Plasma glucose fasting and 30 min into the OGTT, PM+ group, mean±SD. Table 2 gives N as 36-43 for this group, so the lower bound 36 is used for n.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_pm"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.6,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 6.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.0,
+            "n": 36
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column 'Peripheral malaria'",
+        "quote": "Fasting glucose (mmol/L) | 4.5±0.6 ; Glucose 30 min (mmol/L) | 6.6±1.0"
+      }
+    },
+    {
+      "id": "ppm_glucose_fasting_30",
+      "description": "Plasma glucose fasting and 30 min into the OGTT, PPM+ group, mean±SD. Table 2 gives N as 11-14 for this group, so the lower bound 11 is used for n.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ppm"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.7,
+            "n": 11
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 7.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.5,
+            "n": 11
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column 'Peripheral+placental malaria'",
+        "quote": "Fasting glucose (mmol/L) | 5.8±0.7 ; Glucose 30 min (mmol/L) | 7.9±1.5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose at 120 min, insulin and C-peptide (fasting, 30, 120 min), HOMA-IR: all reported as median with IQR (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Blood pressure, body composition, visceral/subcutaneous fat, birth weight, estimated aerobic fitness, Phi1 and disposition indices: medians with IQR (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "M-value from the hyperinsulinemic euglycemic clamp (mg glucose/min/kg FFM, mean±SD; Table 1). It is per fat-free mass, and the plasma insulin level during the clamp is not printed, only the 40 mU/m2/min infusion rate.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "IVGTT first-phase insulin response (FPIR, mean±SD; Table 1). Sampling times and the insulin units are not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    }
+  ]
+}

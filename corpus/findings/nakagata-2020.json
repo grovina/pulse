@@ -1,0 +1,267 @@
+{
+  "paper": "nakagata-2020",
+  "citation": {
+    "authors": "Nakagata T, Tamura Y, Kaga H et al.",
+    "title": "Ingestion of an exogenous ketone monoester improves the glycemic response during oral glucose tolerance test in individuals with impaired glucose tolerance: A cross-over randomized trial",
+    "journal": "Journal of Diabetes Investigation",
+    "year": 2020,
+    "doi": "10.1111/jdi.13423",
+    "pmid": "33010116",
+    "pmcid": "PMC8088997"
+  },
+  "population": {
+    "n": 9,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 55.0,
+      "sd": 4.0,
+      "min": 48.0,
+      "max": 62.0
+    },
+    "bmi": {
+      "mean": 23.2,
+      "sd": 1.3,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Nine Japanese adults (5 men, 4 women in Table 1; the abstract says 4 men, 5 women) with impaired glucose tolerance. Age and BMI are mean (SD) from Table 1; the age range 48-62 is from the abstract. BMI enrolment range was 18.5-25.0.",
+    "traits": [
+      {
+        "name": "impaired_glucose_tolerance",
+        "what": "participants with impaired glucose tolerance (IGT)",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "nine participants (4 men, 5 women) with IGT who fulfilled the criteria were included in the present study"
+        }
+      },
+      {
+        "name": "ancestry_japanese",
+        "what": "Japanese participants",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "we recruited candidate Japanese participants"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_control",
+      "description": "75 g oral glucose after a 12 h overnight fast with water in place of ketone monoester; samples 0, 15, 30, 60, 90, 120, 180 min",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_glucose_auc_0_180",
+      "description": "Total trapezoidal glucose AUC 0-180 min, control OGTT (Table 2, Control column; the footnote is ambiguous about incremental area, but the value corresponds to a total area)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 483.2,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 74.3,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, AUC 0-180 min, Glucose, Control column",
+        "quote": "Glucose (mg/dL·h) | 483.2 ± 74.3"
+      }
+    },
+    {
+      "id": "control_glucose_auc_0_90",
+      "description": "Trapezoidal glucose AUC 0-90 min, control OGTT",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90
+      ],
+      "value": 261.6,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 37.1,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, AUC 0-90 min, Glucose, Control column",
+        "quote": "Glucose (mg/dL·h) | 261.6 ± 37.1"
+      }
+    },
+    {
+      "id": "control_cpeptide_auc_0_180",
+      "description": "Trapezoidal C-peptide AUC 0-180 min, control OGTT",
+      "marker": "c_peptide",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 22.4,
+      "unit": "ng/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, AUC 0-180 min, C-peptide, Control column",
+        "quote": "C‐peptide (ng/mL·h) | 22.4 ± 5.0"
+      }
+    },
+    {
+      "id": "control_cpeptide_auc_0_90",
+      "description": "Trapezoidal C-peptide AUC 0-90 min, control OGTT",
+      "marker": "c_peptide",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90
+      ],
+      "value": 8.6,
+      "unit": "ng/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.9,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, AUC 0-90 min, C-peptide, Control column",
+        "quote": "C‐peptide (ng/mL·h) | 8.6 ± 1.9"
+      }
+    },
+    {
+      "id": "control_glucagon_auc_0_180",
+      "description": "Trapezoidal glucagon AUC 0-180 min, control OGTT",
+      "marker": "glucagon",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120,
+        180
+      ],
+      "value": 44.5,
+      "unit": "pg/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 22.4,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 2, AUC 0-180 min, Glucagon, Control column",
+        "quote": "Glucagon (pg/mL·h) | 44.5 ± 22.4"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All ketone monoester arm results (482 mg/kg KM with the glucose load): beta-hydroxybutyrate, glucose, insulin, C-peptide, glucagon and FFA AUCs and curves (Table 2, Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "ketone_ester_ingestion"
+      }
+    },
+    {
+      "what": "Insulin AUCs 0-180 and 0-90 min, control condition (Table 2): the 0-90 and 90-180 parts (55.7 + 78.96 = 134.66) do not add up to the printed 0-180 total (130.4), and insulin at 180 min has n=8",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Plasma beta-hydroxybutyrate AUC in the control condition (Table 2): printed in mmol/L·h, which is implausible next to the ketone arm's 5995 mmol/L·h",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Free fatty acid AUCs: the Table 2 footnote says glucose and FFA were analysed relative to fasting level, so it is unclear whether the printed area is total or incremental",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Fasting glucose and FFA values in the control condition (a minute-0 sample only; text and Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Time-course curves of glucose, insulin, C-peptide, glucagon and FFA in Figure 2 (mean ± SD plotted)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Matsuda index, insulinogenic index and C-peptide/insulin and C-peptide/glucose ratios (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index_ratio"
+      }
+    }
+  ]
+}

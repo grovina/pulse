@@ -1,0 +1,33 @@
+{
+  "paper": "sattler-2021",
+  "citation": {
+    "authors": "Sattler FA, Nater UM, Mewes R",
+    "title": "Gay men’s stress response to a general and a specific social stressor",
+    "journal": "Journal of Neural Transmission",
+    "year": 2021,
+    "doi": "10.1007/s00702-021-02380-6",
+    "pmid": "34313842",
+    "pmcid": "PMC8423632"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol (nmol/L) and testosterone at five time points (t1 to t5) around the Trier Social Stress Test and a gay-specific version, n = 33 gay men. Cortisol went from 7.81 to 8.09 nmol/L (t1 to t3) in the TSST and from 7.80 to 9.12 nmol/L in the GS-TSST. The stressor is the experimental manipulation, and the model has no psychosocial stress input.",
+      "location": {
+        "where": "Procedure and Table 2, row t3, column C",
+        "quote": "At minute 50, the participants were randomly exposed to either the TSST or the GS-TSST in a second room."
+      }
+    },
+    {
+      "what": "Pre-stress baseline salivary cortisol at t1 (minute 30). It was drawn in an afternoon session (2 to 7 pm), and the paper does not say when or what the participants last ate, so a fasted or fed state cannot be written.",
+      "location": {
+        "where": "Procedure",
+        "quote": "which were scheduled somewhere between 2 and 7 pm to control for diurnal fluctuations in salivary cortisol and testosterone"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "social_stress_test"
+  },
+  "detail": "The main results are responses to a psychosocial stressor (the TSST and a gay-specific TSST), which the protocol inputs cannot express. The only stressor-free values, the t1 baselines, were drawn in the afternoon with no description of food intake, so no fasted or fed state can be written."
+}

@@ -1,0 +1,40 @@
+{
+  "paper": "brook-2021",
+  "citation": {
+    "authors": "Brook M, Scaife P, Bass J et al.",
+    "title": "A collagen hydrolysate/milk protein-blend stimulates muscle anabolism equivalently to an isoenergetic milk protein-blend containing a greater quantity of essential amino acids in older men",
+    "journal": "Clinical Nutrition (Edinburgh, Scotland)",
+    "year": 2021,
+    "doi": "10.1016/j.clnu.2021.01.002",
+    "pmid": "33487503",
+    "pmcid": "PMC8251659"
+  },
+  "reported": [
+    {
+      "what": "Myofibrillar muscle protein synthesis (fractional synthesis rate, %/h) at rest and 0-4 h after each 20 g protein drink, in the FED and FED-EX legs. The model has no muscle protein synthesis series.",
+      "location": {
+        "where": "Results, Skeletal muscle protein synthesis (Fig. 4)",
+        "quote": "MPS determined via direct incorporation into muscle biopsy techniques increased similarly in response to MP (0.039 ± 0.005%/h to 0.081 ± 0.014%/h, P < 0.05) and CP+MP (0.042 ± 0.004%/h to 0.085 ± 0.007%/h, P < 0.05) over 0–4 h"
+      }
+    },
+    {
+      "what": "Plasma insulin peaks after the drinks (MP and CP+MP), given in mU/mL. This unit is not in the accepted list. Read as printed, 42 mU/mL is 42,000 uU/mL, which is implausible, so I did not correct it. Plasma insulin curves are in Fig. 3 only.",
+      "location": {
+        "where": "Results, Plasma AA and insulin concentrations",
+        "quote": "peaking at 42 ± 6 mU/mL with MP (P < 0.01) and 58 ± 10 mU/mL with CP+MP (P < 0.01)"
+      }
+    },
+    {
+      "what": "Plasma amino acids (EAA, BCAA, leucine, glycine, proline, NEAA) after the drinks, and muscle p-mTOR, p-AKT and p-eEF2 signalling. The model has no series for any of these.",
+      "location": {
+        "where": "Results, Plasma AA and insulin concentrations",
+        "quote": "MP mean: 917 ± 25 μM, CP+MP mean: 786 ± 15 μM (Feed P < 0.01)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "muscle_protein_synthesis"
+  },
+  "detail": "The paper's main outcome is muscle protein synthesis, which the model has no series for. Its only modelled marker, insulin, is printed in mU/mL, a unit that cannot be converted plausibly."
+}

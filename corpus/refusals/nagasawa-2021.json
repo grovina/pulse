@@ -1,0 +1,40 @@
+{
+  "paper": "nagasawa-2021",
+  "citation": {
+    "authors": "Nagasawa T, Kimura T, Yoshida A et al.",
+    "title": "Konjac Glucomannan Attenuated Triglyceride Metabolism during Rice Gruel Tolerance Test",
+    "journal": "Nutrients",
+    "year": 2021,
+    "doi": "10.3390/nu13072191",
+    "pmid": "34202167",
+    "pmcid": "PMC8308303"
+  },
+  "reported": [
+    {
+      "what": "Baseline characteristics (fasting glucose, insulin, TG, FFA, BP, BMI, age) of the 13 men, as medians with 25th-75th percentiles",
+      "location": {
+        "where": "Table 1",
+        "quote": "Data are expressed as medians (25th–75th percentile range)."
+      }
+    },
+    {
+      "what": "Serum FFA and TG at 0, 30, 60 and 120 min after 0%, 0.4% and 0.8% konjac glucomannan rice gruel (about 75-80 kcal, 250 g), plotted as medians with 25th-75th percentile ranges. LPL, GPIHBP1 and HTGL are also plotted, and the model has no series for them.",
+      "location": {
+        "where": "Figure 2 caption and Section 2.5",
+        "quote": "Data are presented as median values with a 25th–75th percentile range."
+      }
+    },
+    {
+      "what": "Spearman correlations among baseline FFA, TG, LPL, GPIHBP1 and HTGL, pooled over the three visits (n = 39 from 13 men). The model's correlation statistic is Pearson, and the pooled data repeat the same people.",
+      "location": {
+        "where": "Table 2, row FFA",
+        "quote": "FFA | −0.094 | 0.569 | 0.193 | 0.240 | 0.149 | 0.364 | −0.358 | 0.025 *"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every level the paper reports is a median with a 25th-75th percentile range, because the data were not normally distributed. The statistics here have no median or IQR form, and no mean or SD is printed."
+}

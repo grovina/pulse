@@ -1,0 +1,138 @@
+{
+  "paper": "filteau-2021",
+  "citation": {
+    "authors": "Filteau S, PrayGod G, Rehman AM et al.",
+    "title": "Prior undernutrition and insulin production several years later in Tanzanian adults",
+    "journal": "The American Journal of Clinical Nutrition",
+    "year": 2021,
+    "doi": "10.1093/ajcn/nqaa438",
+    "pmid": "33740034",
+    "pmcid": "PMC8168356"
+  },
+  "population": {
+    "n": 630,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "630 Tanzanian adults from the TB-NUT (n=428) and NUSTART (n=202) cohorts. Many had been malnourished 7-14 y earlier, and 359 were HIV-positive on ART. They were not screened for glucose tolerance, and the paper reports no pooled age or BMI. Prior-BMI groups (>18.5, 17.0-18.5, <17.0) cannot be entered as arms because the model has no input for prior BMI. Only the current-BMI 18.5-25.0 arm is entered."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_current_bmi_normal",
+      "description": "82.5 g dextrose monohydrate (equivalent to 75 g anhydrous glucose) in 250 mL water after an overnight fast. Plasma insulin sampled at 0, 30 and 120 min. Arm is participants with current BMI 18.5-25.0 (n=363); the BMI bounds are the category limits, not observed extremes.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": null,
+          "sd": null,
+          "min": 18.5,
+          "max": 25.0
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_insulin_curve_current_bmi_normal",
+      "description": "Plasma insulin during the OGTT in participants with current BMI 18.5-25.0. Values are marginal means from a gamma-log GEE adjusted for time only (unadjusted for other factors), with 95% CI.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_current_bmi_normal"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 42.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 39.0,
+            "high": 44.0,
+            "level": 95,
+            "n": 363
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 313.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 290.0,
+            "high": 337.0,
+            "level": 95,
+            "n": 363
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 260.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 241.0,
+            "high": 279.0,
+            "level": 95,
+            "n": 363
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, row 'Current BMI 18.5-25.0' (columns Baseline, 30 min, 120 min)",
+        "quote": "18.5–25.0 | 363 | 42 (39, 44) | 313 (290, 337) | 260 (241, 279)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Insulin curves for current BMI >25.0 and <18.5 (Table 2). The paper gives no mean or range of BMI for these open-ended groups, so the arm cannot be entered.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Insulin by prior BMI group (Tables 2 and 3, Figures 1 and 2), including the sex-stratified adjusted values. The model has no input for prior undernutrition.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_prior_bmi"
+      }
+    },
+    {
+      "what": "Insulin by HIV status (Tables 2 and 3). Groups split by infection.",
+      "missing": {
+        "kind": "population",
+        "name": "hiv_infection_status"
+      }
+    },
+    {
+      "what": "Early insulin response and the insulin/glucose AUC ratio (Table 4). These are GEE/GLM marginal means of ratios, and the AUC ratio has no matching statistic.",
+      "missing": {
+        "kind": "operator",
+        "name": "ratio_of_areas"
+      }
+    },
+    {
+      "what": "Glucose geometric means at 0, 30 and 120 min by prior BMI (Figure 1). Figure only.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

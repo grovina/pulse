@@ -1,0 +1,40 @@
+{
+  "paper": "narvaezlinares-2022",
+  "citation": {
+    "authors": "Narvaez Linares N, Munelith-Souksanh K, Tanguay A et al.",
+    "title": "The impact of myocardial infarction on basal and stress-induced heart rate variability and cortisol secretion in women: A pilot study",
+    "journal": "Comprehensive Psychoneuroendocrinology",
+    "year": 2022,
+    "doi": "10.1016/j.cpnec.2022.100113",
+    "pmid": "35755922",
+    "pmcid": "PMC9216611"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol at 8 samples (T1 to T8) around the Trier Social Stress Test in women with a history of MI (n=13) and controls (n=16). The text gives group means at T7 and T8 only on the square-root-transformed scale. Fig. 5 shows untransformed values in ug/dL, but its error bars are not labelled as SD or SEM.",
+      "location": {
+        "where": "Results, Physiological reaction to stress, Cortisol",
+        "quote": "the MI group (M = 0.38, SE = 0.02) showed reduced cortisol values at T8 compared to the NoMI group (M = 0.46, SE = 0.02)"
+      }
+    },
+    {
+      "what": "RSA (heart rate variability) over T1 to T8 around the TSST, plotted as change from the T2 acclimatization period. No numbers are printed, and the group effects were not significant.",
+      "location": {
+        "where": "Results, Heart rate variability",
+        "quote": "Analyses revealed no main effects of Group, F(1, 24) = 2.21, p = .15"
+      }
+    },
+    {
+      "what": "Every arm of the study includes the TSST, a psychosocial stressor, between the saliva samples. The stress-induced cortisol and HRV responses (8 saliva samples) cannot be set up as a protocol.",
+      "location": {
+        "where": "Methods, Data collection",
+        "quote": "Saliva samples were collected at 8 key experimental intervals"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "The paper's main result is the cortisol and HRV response to the Trier Social Stress Test, a psychosocial stressor the protocol cannot express. The only numbers printed in the text are square-root-transformed cortisol means, and the untransformed curves exist only in a figure with unlabelled error bars."
+}

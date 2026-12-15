@@ -1,0 +1,172 @@
+{
+  "paper": "papakonstantinou-2022",
+  "citation": {
+    "authors": "Papakonstantinou E, Xaidara M, Siopi V et al.",
+    "title": "Effects of Spaghetti Differing in Soluble Fiber and Protein Content on Glycemic Responses in Humans: A Randomized Clinical Trial in Healthy Subjects",
+    "journal": "International Journal of Environmental Research and Public Health",
+    "year": 2022,
+    "doi": "10.3390/ijerph19053001",
+    "pmid": "35270698",
+    "pmcid": "PMC8909947"
+  },
+  "population": {
+    "n": 14,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 25.21,
+      "sd": 3.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.67,
+      "sd": 3.33,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Fourteen clinically and metabolically healthy subjects (4 men, 10 women). Age and BMI are given as mean ± SEM in Table 3 (25.21 ± 0.91 years; 22.67 ± 0.89 kg/m2). The SDs were computed as SEM x sqrt(14). Enrolment age was 18-55 years."
+  },
+  "protocols": [
+    {
+      "name": "glucose_reference_50g",
+      "description": "Reference drink of 50 g anhydrous glucose in 250 mL water, drunk within 10 min after a 10-14 h overnight fast. Capillary glucose sampled at 0, 15, 30, 45, 60, 90 and 120 min.",
+      "duration_min": 121,
+      "start_hour": 9.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 50.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "sugars_g": 50.0,
+          "food": "glucose drink"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "glucose_drink_glucose_curve",
+      "description": "Capillary blood glucose after the 50 g glucose reference drink (n = 14), read from the plot in Figure 2A. Error bars are SEM per the caption. The bars are about 4-5 mg/dL, and 5 is used as a generous estimate.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "glucose_reference_50g"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 94.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 15,
+          "value": 124.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 158.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 163.5,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 153.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 128.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 97.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A (values read from the plot, glucose series)",
+        "quote": "Glycemic response after consumption of the reference food (D-glucose) and bread (white bread) and the three spaghetti food products (n = 14). Data are the means ± S.E.M."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "White bread and the three spaghetti test meals (glucose curves, Figure 2A; iAUC, peak and GI, Table 4). Fat and protein content of the cooked 50 g available-carbohydrate portions is not printed; Table 1 gives the dried product on its label only.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "iAUC 0-120 min for blood glucose, Table 4 (e.g. glucose 4478 ± 228). Its unit is printed as 'mmol 120 min l-1', which does not match the values, and it is not clear which unit was meant.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Glucose peak value in Table 4 (glucose 79.63 ± 4.23 mg/dL). It is a peak increment above baseline, not an absolute peak, and the model has no statistic for it. GI and GL ratios are also given.",
+      "missing": {
+        "kind": "operator",
+        "name": "peak_increment_over_baseline"
+      }
+    },
+    {
+      "what": "Salivary insulin concentrations over time (Figure 2B). They were measured in saliva and are given only in a figure.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Blood pressure and subjective appetite VAS were reported as 'data not shown'.",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

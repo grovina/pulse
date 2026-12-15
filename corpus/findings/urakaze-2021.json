@@ -1,0 +1,165 @@
+{
+  "paper": "urakaze-2021",
+  "citation": {
+    "authors": "Urakaze M, Kobashi C, Satou Y et al.",
+    "title": "The Beneficial Effects of Astaxanthin on Glucose Metabolism and Modified Low-Density Lipoprotein in Healthy Volunteers and Subjects with Prediabetes",
+    "journal": "Nutrients",
+    "year": 2021,
+    "doi": "10.3390/nu13124381",
+    "pmid": "34959932",
+    "pmcid": "PMC8706636"
+  },
+  "population": {
+    "n": 23,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 46.2,
+      "sd": 13.7,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.0,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Astaxanthin-arm participants (8 men, 15 women) of a Japanese checkup-centre trial, aged 20-74 y by enrolment; fasting glucose under 125 mg/dL, prediabetes allowed (16 of 23 had HbA1c 5.6-6.4). Age and BMI are the arm's pre-supplementation mean (SD) from Table 1. Only the pre-supplementation (before) values are entered."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_before_astx",
+      "description": "75 g OGTT after overnight fast (10-12 h), before 12-week astaxanthin supplementation; 120 min sample",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted_before_astx",
+      "description": "Fasting blood sample after overnight fast (10-12 h), before astaxanthin supplementation",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_insulin_120min_before_astx",
+      "description": "Serum insulin at 120 min of the 75 g OGTT in the astaxanthin group before supplementation (n taken as the arm's 23)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_before_astx"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 39.62,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 34.3,
+        "n": 23
+      },
+      "location": {
+        "where": "Results 3.3 (insulin level at 120 min, before value)",
+        "quote": "39.62 ± 34.3 to 19.09 ± 11.9"
+      }
+    },
+    {
+      "id": "fasting_tg_before_astx",
+      "description": "Fasting triglycerides in the astaxanthin group before supplementation",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_before_astx"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 39.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Astaxanthin 'Before' columns (Mean, SD)",
+        "quote": "TG (mg/dL) | 84.9 | 39.0"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Effects of 12 weeks of 12 mg/day astaxanthin on insulin, Matsuda index, TG, lipids, RHI (after-supplementation values and placebo arm follow-up)",
+      "missing": {
+        "kind": "input",
+        "name": "astaxanthin_supplementation"
+      }
+    },
+    {
+      "what": "HbA1c all subjects and prediabetes subgroup (Figure 4, text 3.3)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Plasma glucose during the 75 g OGTT before and after supplementation (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Apolipoprotein E, MDA-LDL, LDL-C, HDL-C, TC, non-HDL-C (Table 2, Figures 5-6)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Reactive hyperemia index (endothelial function)",
+      "missing": {
+        "kind": "marker",
+        "name": "reactive_hyperemia_index"
+      }
+    },
+    {
+      "what": "Matsuda index values (8.29 vs 11.45)",
+      "missing": {
+        "kind": "operator",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Plasma astaxanthin concentration (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "astaxanthin"
+      }
+    }
+  ]
+}

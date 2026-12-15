@@ -1,0 +1,352 @@
+{
+  "paper": "couch-2023",
+  "citation": {
+    "authors": "Couch CA, Fowler LA, Parcha V et al.",
+    "title": "Associations of atrial natriuretic peptide with measures of insulin and adipose depots",
+    "journal": "Physiological Reports",
+    "year": 2023,
+    "doi": "10.14814/phy2.15625",
+    "pmid": "36905117",
+    "pmcid": "PMC10006508"
+  },
+  "population": {
+    "n": 112,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 29.21,
+      "sd": 8.06,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.41,
+      "sd": 5.6,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "112 healthy African American (n=54) and European American (n=58) men and women aged 19-45 y, screened by 2-h 75 g OGTT (2-h glucose >=200 mg/dL excluded). Age and BMI are for the pooled sample (Results).",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "fasted_aa",
+      "description": "Fasting blood samples at -10 and -5 min before the OGTT load in African American participants (average taken as fasting value); the load is not entered. Also used for the resting BP and DXA fat mass of Table 1, whose timing the paper does not state (fasted morning assumed).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 30.33,
+          "sd": 8.27,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.21,
+          "sd": 5.91,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_african_american",
+            "what": "African American participants (self-report, mean African admixture 84.64%)",
+            "location": {
+              "where": "Methods, Subjects and study design",
+              "quote": "Participants were healthy AA and EA men and women aged 19–45 years"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_ea",
+      "description": "Fasting blood samples at -10 and -5 min before the OGTT load in European American participants (average taken as fasting value); the load is not entered. Also used for the resting BP and DXA fat mass of Table 1, whose timing the paper does not state (fasted morning assumed).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 28.17,
+          "sd": 7.79,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.73,
+          "sd": 4.76,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "European American participants (self-report)",
+            "location": {
+              "where": "Methods, Subjects and study design",
+              "quote": "Participants were healthy AA and EA men and women aged 19–45 years"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_aa",
+      "description": "Fasting glucose (mean of -10 and -5 min samples) in African American participants",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_aa"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 88.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.08,
+        "n": 54
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose, mg/dL', African American column",
+        "quote": "Fasting glucose, mg/dL | 88 ± 8.08"
+      }
+    },
+    {
+      "id": "fasting_glucose_ea",
+      "description": "Fasting glucose (mean of -10 and -5 min samples) in European American participants",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_ea"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 87.5,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.54,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose, mg/dL', European American column",
+        "quote": "Fasting glucose, mg/dL | 88 ± 8.08 | 87.5 ± 9.54"
+      }
+    },
+    {
+      "id": "sbp_aa",
+      "description": "Resting systolic blood pressure after 10 min seated rest, African American participants (time of day not stated; fasted morning assumed)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_aa"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 120.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.4,
+        "n": 54
+      },
+      "location": {
+        "where": "Table 1, row 'SBP, mmHg', African American column",
+        "quote": "SBP, mmHg | 120.6 ± 11.4"
+      }
+    },
+    {
+      "id": "sbp_ea",
+      "description": "Resting systolic blood pressure after 10 min seated rest, European American participants (time of day not stated; fasted morning assumed)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_ea"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 114.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.77,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 1, row 'SBP, mmHg', European American column",
+        "quote": "SBP, mmHg | 120.6 ± 11.4 | 114.2 ± 10.77"
+      }
+    },
+    {
+      "id": "dbp_aa",
+      "description": "Resting diastolic blood pressure after 10 min seated rest, African American participants (time of day not stated; fasted morning assumed)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_aa"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 69.15,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.28,
+        "n": 54
+      },
+      "location": {
+        "where": "Table 1, row 'DBP, mmHg', African American column",
+        "quote": "DBP, mmHg | 69.15 ± 9.28"
+      }
+    },
+    {
+      "id": "dbp_ea",
+      "description": "Resting diastolic blood pressure after 10 min seated rest, European American participants (time of day not stated; fasted morning assumed)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_ea"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 67.69,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.9,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 1, row 'DBP, mmHg', European American column",
+        "quote": "DBP, mmHg | 69.15 ± 9.28 | 67.69 ± 7.9"
+      }
+    },
+    {
+      "id": "fat_mass_aa",
+      "description": "DXA total fat mass, African American participants",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_aa"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 28.69,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.17,
+        "n": 54
+      },
+      "location": {
+        "where": "Table 1, row 'Total fat mass, kg', African American column",
+        "quote": "Total fat mass, kg | 28.69 ± 12.17"
+      }
+    },
+    {
+      "id": "fat_mass_ea",
+      "description": "DXA total fat mass, European American participants",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_ea"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 24.45,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.7,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 1, row 'Total fat mass, kg', European American column",
+        "quote": "Total fat mass, kg | 28.69 ± 12.17 | 24.45 ± 10.7"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Serum glucose and insulin responses to the 75 g OGTT by race (Figure 2, means ± SE)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting insulin, HOMA-IR, Matsuda index (mean ± SD printed, but the SDs are as large as the means and look like SDs of log-transformed values; Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "30-min and 2-h insulin and glucose AUC, triglycerides, cholesterol and LDL-C, printed as median (95% CI) (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "NT-proANP concentrations by race and its regression associations with insulin and adipose depots (Table 1, Table 2, Table 4, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "nt_proanp"
+      }
+    },
+    {
+      "what": "Hyperinsulinemic-euglycemic clamp insulin sensitivity (SIClamp) at 120 mU/m2/min; insulin infusion rate, no measured plasma insulin printed",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "MRI adipose depots (abdominal and thigh SAT, IAAT, IMAT, PMAT, liver fat, renal sinus fat) by race (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "regional_adipose_depots"
+      }
+    },
+    {
+      "what": "Total lean mass and HDL-C by race (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "lean_mass"
+      }
+    }
+  ]
+}

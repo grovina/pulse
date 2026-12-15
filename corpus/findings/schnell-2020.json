@@ -1,0 +1,168 @@
+{
+  "paper": "schnell-2020",
+  "citation": {
+    "authors": "Schnell T, Fuchs D, Hefti R",
+    "title": "Worldview Under Stress: Preliminary Findings on Cardiovascular and Cortisol Stress Responses Predicted by Secularity, Religiosity, Spirituality, and Existential Search",
+    "journal": "Journal of Religion and Health",
+    "year": 2020,
+    "doi": "10.1007/s10943-020-01008-5",
+    "pmid": "32221758",
+    "pmcid": "PMC7677289"
+  },
+  "population": {
+    "n": 50,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 23.0,
+      "sd": 4.0,
+      "min": 19.0,
+      "max": 35.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Fifty Austrian university students (64% female, all of Caucasian background). Age is mean 23, SD 4, range 19 to 35 as printed for the 51 who attended, before one was excluded for raised blood pressure. Not screened by a glucose test.",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "all of them of Caucasian background",
+        "location": {
+          "where": "Material and Method, Participants",
+          "quote": "205 students at an Austrian university (all of them of Caucasian background)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "tsst_preparation_rest",
+      "description": "Seated preparation period of the TSST-G before any stressor: first baseline BP and HR reading (B1), taken early in the 30 min preparation period. Sampling minute is read from the schematic in Fig. 1, where B1 sits at about 8 min. The stress and recovery periods are not entered.",
+      "duration_min": 15,
+      "start_hour": 12.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "b1_sbp",
+      "description": "Systolic BP at the first baseline reading (B1) before stress. Wrist monitor, seated. B1 is placed at about minute 8 by reading Fig. 1.",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "tsst_preparation_rest"
+      ],
+      "window": {
+        "start_min": 6,
+        "end_min": 11
+      },
+      "value": 119.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.42,
+        "n": 50
+      },
+      "location": {
+        "where": "Table 1, row Baseline 1, SBP column",
+        "quote": "Baseline 1 | 119.10 (11.42)"
+      }
+    },
+    {
+      "id": "b1_dbp",
+      "description": "Diastolic BP at the first baseline reading (B1) before stress. B1 is placed at about minute 8 by reading Fig. 1.",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "tsst_preparation_rest"
+      ],
+      "window": {
+        "start_min": 6,
+        "end_min": 11
+      },
+      "value": 81.8,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.18,
+        "n": 50
+      },
+      "location": {
+        "where": "Table 1, row Baseline 1, DBP column",
+        "quote": "Baseline 1 | 119.10 (11.42) | 81.80 (9.18)"
+      }
+    },
+    {
+      "id": "b1_hr",
+      "description": "Heart rate at the first baseline reading (B1) before stress. B1 is placed at about minute 8 by reading Fig. 1.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "tsst_preparation_rest"
+      ],
+      "window": {
+        "start_min": 6,
+        "end_min": 11
+      },
+      "value": 79.4,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.86,
+        "n": 50
+      },
+      "location": {
+        "where": "Table 1, row Baseline 1, HR column (HR per minute)",
+        "quote": "Baseline 1 | 119.10 (11.42) | 81.80 (9.18) | 79.40 (10.86)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "SBP, DBP and HR through the stress tasks and the six recovery readings (Table 1, Stress 1-2, Baseline 3, Recovery 1-6), and the stress reactivity and recovery indices by worldview group (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary cortisol after the stressors (S1, S2, R3-R6; Table 1, Table 3, Fig. 2). Fig. 2's axis is labelled ng/ml; the tables print no unit.",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary cortisol at B2 before the stressors (Table 1, 16.46 (23.51)); its unit is only implied by the Fig. 2 axis label 'ng/ml' and it falls at about minute 28, outside the arm entered",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Group comparisons by self-identified worldview (atheist, agnostic, religious, spiritual) in Tables 2 and 3. These groups differ by a characteristic the model cannot be told.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Correlations of existential search, atheism and religiosity scores with BP, HR and cortisol indices (Table 4)",
+      "missing": {
+        "kind": "population",
+        "name": "worldview_questionnaire_scores"
+      }
+    },
+    {
+      "what": "Later baseline readings B2 and B3 (Table 1). B3 is taken after transfer to the stress room, so it is anticipatory.",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "paper": "bai-2022",
+  "citation": {
+    "authors": "Bai J, Gu L, Chen Y et al.",
+    "title": "Evaluation of psychological stress, cortisol awakening response, and heart rate variability in patients with chronic prostatitis/chronic pelvic pain syndrome complicated by lower urinary tract symptoms and erectile dysfunction",
+    "journal": "Frontiers in Psychology",
+    "year": 2022,
+    "doi": "10.3389/fpsyg.2022.903250",
+    "pmid": "36405196",
+    "pmcid": "PMC9674019"
+  },
+  "reported": [
+    {
+      "what": "24 h Holter time-domain HRV (rMSSD, SDNN, SDANN, pNN50) as mean ± SD in 25 healthy control men and in three patient groups. These are free-living recordings with no meals, doses or activity printed, so the control arm's protocol cannot be written.",
+      "location": {
+        "where": "Table 3, row 'rMSSD (ms)' (columns CP/CPPS+ED, CP/CPPS, ED, Control)",
+        "quote": "rMSSD (ms) | 44.8 ± 15.1 | 51.0 ± 26.8 | 46.2 ± 24.8 | 55.9 ± 29.0"
+      }
+    },
+    {
+      "what": "Salivary cortisol (CAR at 0, 15, 30 and 60 min after waking; diurnal samples at 3 to 12 h) and its areas and slope, given only as median (range) per group, not as a mean with SD or SEM.",
+      "location": {
+        "where": "Table 3, row 'CAR AUCg (μg·min/dl), median (range)'",
+        "quote": "CAR AUCg (μg·min/dl), median (range) | 306.2 (25.33–866.41) | 320.9 (92.98–1544.83) | 365.5 (92.98–577.13) | 350.8 (92.98–1108.28) | 0.457"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The only usable arm is the 24 h free-living HRV of the healthy controls. The paper does not state what these men ate or did during the 24 h (only 'regular daily life' with a time-activity diary), and the protocol rules forbid assuming meals. The cortisol data are medians with ranges, which the statistics cannot hold."
+}

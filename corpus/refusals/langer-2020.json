@@ -1,0 +1,40 @@
+{
+  "paper": "langer-2020",
+  "citation": {
+    "authors": "Langer K, Hagedorn B, Stock LM et al.",
+    "title": "Acute stress improves the effectivity of cognitive emotion regulation in men",
+    "journal": "Scientific Reports",
+    "year": 2020,
+    "doi": "10.1038/s41598-020-68137-5",
+    "pmid": "32665617",
+    "pmcid": "PMC7360604"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol rose after the Trier Social Stress Test relative to the Placebo-TSST. In stressed men the baseline-to-peak rise was 13.96 nmol/L, against -1.61 nmol/L in control men. The model has no psychosocial-stress input, so the stress arm cannot be run.",
+      "location": {
+        "where": "Table 1, column Δ Cortisol (nmol/l), rows Stress MALE and Control MALE",
+        "quote": "MALE | 13.96 ± 1.87***"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase rose after the TSST (stressed men +115.98 U/L, SEM 21.29). The stress arm needs the same missing TSST input.",
+      "location": {
+        "where": "Table 1, column Δ Alpha-amylase (U/l), row Stress MALE",
+        "quote": "MALE | 115.98 ± 21.29**"
+      }
+    },
+    {
+      "what": "Cortisol rise correlated positively with subjective reappraisal success in men.",
+      "location": {
+        "where": "Results, The relationship between cortisol and emotion regulation success",
+        "quote": "r = 0.323, p = 0.042"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "The paper's main manipulation is the Trier Social Stress Test, which the protocol cannot express. The Placebo-TSST control cortisol curve is legible in Figure 1a (about 11.1, 11.0, 10.0 and 7.7 nmol/L at -2, +2, +15 and +45 min from stress offset). Its per-group n is not printed, and the arm was not entered because the stress arm cannot be run, so no contrast is possible. The control-group n would have to be invented, and the paper prints no clock times for the samples."
+}

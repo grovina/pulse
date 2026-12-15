@@ -1,0 +1,364 @@
+{
+  "paper": "segrestin-2022",
+  "citation": {
+    "authors": "Segrestin B, Delage P, Nemeth A et al.",
+    "title": "Polyphenol Supplementation Did Not Affect Insulin Sensitivity and Fat Deposition During One-Month Overfeeding in Randomized Placebo-Controlled Trials in Men and in Women",
+    "journal": "Frontiers in Nutrition",
+    "year": 2022,
+    "doi": "10.3389/fnut.2022.854255",
+    "pmid": "35614978",
+    "pmcid": "PMC9125251"
+  },
+  "population": {
+    "n": 61,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Two parallel trials: 42 healthy men (Lyon) and 19 healthy women (Lausanne). Findings use the placebo-group baseline (before overfeeding) of each cohort: 21 men and 9 women. Each protocol carries its own arm values. Age and BMI are mean ± SEM from Table 1; I converted SD as SEM x sqrt(n)."
+  },
+  "protocols": [
+    {
+      "name": "men_placebo_baseline_fasted",
+      "description": "Men, placebo group, morning after an overnight fast on day 0, before overfeeding (Table 1 baseline column). Table 1 does not give the sampling time.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 33.0,
+          "sd": 9.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.1,
+          "sd": 1.4,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "women_placebo_baseline_fasted",
+      "description": "Women, placebo group, morning after an overnight fast on day 0, before overfeeding, in the follicular phase (Table 1 baseline column). Table 1 does not give the sampling time.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 24.0,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 20.9,
+          "sd": 1.5,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "men_baseline_glucose",
+      "description": "Fasting glycemia, men placebo group, baseline",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_placebo_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.32,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.06,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, Men, Placebo Baseline",
+        "quote": "Glycemia (mmol/L) | 5.32 ± 0.06"
+      }
+    },
+    {
+      "id": "men_baseline_insulin",
+      "description": "Fasting insulinemia, men placebo group, baseline",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_placebo_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.54,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.86,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, Men, Placebo Baseline",
+        "quote": "Insulinemia (mUI/L) | 7.54 ± 0.86"
+      }
+    },
+    {
+      "id": "men_baseline_egp",
+      "description": "Fasting endogenous glucose production, men placebo group, baseline",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_placebo_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.27,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.07,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, Men, Placebo Baseline",
+        "quote": "Fasting EGP (mg/kg/min) | 2.27 ± 0.07"
+      }
+    },
+    {
+      "id": "men_baseline_leptin",
+      "description": "Serum leptin, men placebo group, baseline",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_placebo_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.5,
+      "unit": "ug/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.61,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, Men, Placebo Baseline",
+        "quote": "Leptine (μg/L) | 4.50 ± 0.61"
+      }
+    },
+    {
+      "id": "men_baseline_fat_mass",
+      "description": "DEXA fat mass, men placebo group, baseline",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_placebo_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 19.6,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.2,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, Men, Placebo Baseline",
+        "quote": "Fat mass (kg) | 19.6 ± 1.2"
+      }
+    },
+    {
+      "id": "women_baseline_glucose",
+      "description": "Fasting glycemia, women placebo group, baseline",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_placebo_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.09,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.09,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Women, Placebo Baseline",
+        "quote": "Glycemia (mmol/L) | 5.09 ± 0.09"
+      }
+    },
+    {
+      "id": "women_baseline_insulin",
+      "description": "Fasting insulinemia, women placebo group, baseline",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_placebo_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.33,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.77,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Women, Placebo Baseline",
+        "quote": "Insulinemia (mUI/L) | 6.33 ± 0.77"
+      }
+    },
+    {
+      "id": "women_baseline_egp",
+      "description": "Fasting endogenous glucose production, women placebo group, baseline",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_placebo_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.46,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.09,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Women, Placebo Baseline",
+        "quote": "Fasting EGP (mg/kg/min) | 2.46 ± 0.09"
+      }
+    },
+    {
+      "id": "women_baseline_leptin",
+      "description": "Serum leptin, women placebo group, baseline",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_placebo_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.08,
+      "unit": "ug/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.77,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Women, Placebo Baseline",
+        "quote": "Leptine (μg/L) | 9.08 ± 1.77"
+      }
+    },
+    {
+      "id": "women_baseline_fat_mass",
+      "description": "DEXA fat mass, women placebo group, baseline",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_placebo_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 16.5,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Women, Placebo Baseline",
+        "quote": "Fat mass (kg) | 16.5 ± 1.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Placebo and polyphenol groups after 31 days of overfeeding (+50% energy as soda, chocolate bread, chips and chocolate bars), Table 1: glycemia, insulinemia, HOMA-IR, leptin, fat mass, EGP",
+      "missing": {
+        "kind": "input",
+        "name": "overfeeding_snack_diet_31_days"
+      }
+    },
+    {
+      "what": "Grape polyphenol extract 2 g/day versus placebo, and the polyphenol group's own baseline rows (the same untreated state as the placebo baseline, left out to avoid duplicate arms)",
+      "missing": {
+        "kind": "input",
+        "name": "grape_polyphenol_supplement"
+      }
+    },
+    {
+      "what": "Two-step hyperinsulinemic-euglycemic clamp: GIR, EGP inhibition and hepatic insulin resistance index (Table 1). Insulin was infused at 0.2 and 1 mU/kg/min and no plasma insulin level is printed.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Test meal curves with 13C-triolein: glycemia, insulinemia, triglycerides and 13C-oleate (Figure 2), 5 h iAUC and MISI (Supplementary Table 4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Adipocyte area, android and gynoid fat mass (Figure 3), MRI fat volumes and liver fat",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Adiponectin, CRP, HOMA-IR and the hepatic insulin resistance index at baseline (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

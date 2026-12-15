@@ -1,0 +1,39 @@
+{
+  "paper": "stamou-2023",
+  "citation": {
+    "authors": "Stamou M, Chiu CJ, Jadhav S, Salnikov K, Plummer L, Seminara SB, Balasubramanian R",
+    "title": "OR34-04 Defective FGFR1 Signaling Disrupts Glucose Regulation In Humans: Evidence From Patients With Isolated Hypogonadotropic Hypogonadism Harboring FGFR1 Mutations",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2023,
+    "doi": "10.1210/jendso/bvad114.1043",
+    "pmcid": "PMC10555816"
+  },
+  "reported": [
+    {
+      "what": "C-peptide AUC during the IVGTT in IHH patients with FGFR1 variants versus non-carrier controls. Only the two group values and a p-value are printed, with no units, no SD or SEM, and no CI.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "IHH FGFR1 positive subjects demonstrated a higher AUC for C-peptide compared to controls (167 vs. 92, p=0.001)"
+      }
+    },
+    {
+      "what": "BMI, % fat mass and male testosterone in patients versus controls. Only point values with p-values are printed, with no spread.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Despite similar BMIs (28 vs. 26.5, p=0.29), IHH FGFR1 positive subjects demonstrated higher % fat mass compared to controls (38 vs. 31, p=0.02)."
+      }
+    },
+    {
+      "what": "Higher AUC for glucose, insulin and C-peptide, lower SI and higher AIRg in carriers. Only p-values from non-parametric tests are printed, with no values.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Non-parametric test showed higher AUC for glucose, insulin, and C-peptide (p 0.01, 0.01 & 0.005 respectively) as well as lower SI (p=0.01) and higher AIRg (p=0.037)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The paper is a conference abstract that prints only group point values (without units for the AUCs) and p-values, with no SD, SEM or CI, so no finding can carry an uncertainty. The IVGTT also includes an insulin bolus at 20 min, which the protocol cannot express."
+}

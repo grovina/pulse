@@ -1,0 +1,360 @@
+{
+  "paper": "dobrzycka-2022",
+  "citation": {
+    "authors": "Dobrzycka M, Kołakowski A, Stefanowicz M et al.",
+    "title": "Inverse Regulation of Serum Osteoprotegerin and B-Type Natriuretic Peptide Concentrations by Free Fatty Acids Elevation in Young Healthy Humans",
+    "journal": "Nutrients",
+    "year": 2022,
+    "doi": "10.3390/nu14040837",
+    "pmid": "35215487",
+    "pmcid": "PMC8879157"
+  },
+  "population": {
+    "n": 59,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.2,
+      "sd": 2.65,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "59 young healthy male volunteers, 30 normal-weight (BMI < 25) and 29 overweight/obese. All had normal glucose tolerance on a WHO-criteria OGTT. No pooled age or BMI is printed, so the top-level age is the normal-weight group's (Table 1); each arm overrides age and BMI with its own Table 1 values."
+  },
+  "protocols": [
+    {
+      "name": "fasted_normal_weight",
+      "description": "Fasting baseline sample in normal-weight men (BMI < 25), Table 1. Fasting state, time of day and sample timing are assumed.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.2,
+          "sd": 2.65,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.77,
+          "sd": 1.58,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_overweight_obese",
+      "description": "Fasting baseline sample in overweight/obese men (BMI > 25), Table 1. Fasting state, time of day and sample timing are assumed.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.79,
+          "sd": 2.55,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.72,
+          "sd": 3.05,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "nw_fasting_glucose",
+      "description": "Fasting plasma glucose, normal-weight men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_normal_weight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.21,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.33,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, Normal-Weight column",
+        "quote": "Fasting plasma glucose (mg/dL) | 84.21 ± 8.33"
+      }
+    },
+    {
+      "id": "ow_fasting_glucose",
+      "description": "Fasting plasma glucose, overweight/obese men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_overweight_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.17,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.63,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, Overweight/Obese column",
+        "quote": "Fasting plasma glucose (mg/dL) | 84.17 ± 7.63"
+      }
+    },
+    {
+      "id": "nw_fasting_insulin",
+      "description": "Fasting serum insulin, normal-weight men",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_normal_weight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.51,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.8,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, Normal-Weight column",
+        "quote": "Fasting serum insulin (μIU/mL) | 8.51 ± 3.80"
+      }
+    },
+    {
+      "id": "ow_fasting_insulin",
+      "description": "Fasting serum insulin, overweight/obese men",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_overweight_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13.13,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.8,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, Overweight/Obese column",
+        "quote": "Fasting serum insulin (μIU/mL) | 13.13 ± 4.80"
+      }
+    },
+    {
+      "id": "nw_sbp",
+      "description": "Systolic blood pressure, normal-weight men",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_normal_weight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 122.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.72,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, Normal-Weight column",
+        "quote": "Systolic blood pressure (mmHg) | 122.0 ± 7.72"
+      }
+    },
+    {
+      "id": "ow_sbp",
+      "description": "Systolic blood pressure, overweight/obese men",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_overweight_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 127.96,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.38,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, Overweight/Obese column",
+        "quote": "Systolic blood pressure (mmHg) | 127.96 ± 6.38"
+      }
+    },
+    {
+      "id": "nw_dbp",
+      "description": "Diastolic blood pressure, normal-weight men",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_normal_weight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 77.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.09,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, Normal-Weight column",
+        "quote": "Diastolic blood pressure (mmHg) | 77.1 ± 6.09"
+      }
+    },
+    {
+      "id": "ow_dbp",
+      "description": "Diastolic blood pressure, overweight/obese men",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_overweight_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 81.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.9,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, Overweight/Obese column",
+        "quote": "Diastolic blood pressure (mmHg) | 81.0 ± 6.9"
+      }
+    },
+    {
+      "id": "nw_triglycerides",
+      "description": "Fasting serum triglycerides, normal-weight men",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_normal_weight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 76.67,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 28.17,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, Normal-Weight column",
+        "quote": "Triglycerides (mg/dL) | 76.67 ± 28.17"
+      }
+    },
+    {
+      "id": "ow_triglycerides",
+      "description": "Fasting serum triglycerides, overweight/obese men",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_overweight_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 104.84,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 58.9,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, Overweight/Obese column",
+        "quote": "Triglycerides (mg/dL) | 104.84 ± 58.90"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Serum osteoprotegerin (OPG) at baseline and through the 6-h clamps, with and without Intralipid/heparin (Results 3.2, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "osteoprotegerin"
+      }
+    },
+    {
+      "what": "Serum BNP at baseline and through the 6-h clamps, with and without Intralipid/heparin (Results 3.3, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "bnp"
+      }
+    },
+    {
+      "what": "6-h hyperinsulinemic-euglycemic clamps with concurrent Intralipid/heparin infusion. The paper gives no measured clamp insulin or glucose levels, and the lipid infusion is not an input.",
+      "missing": {
+        "kind": "input",
+        "name": "intralipid_heparin_infusion"
+      }
+    },
+    {
+      "what": "Insulin sensitivity M (mg/kg ffm/min) and the correlations of OPG and BNP with M, BMI and blood pressure (Table 1, Results 3.1)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Total cholesterol, HDL- and LDL-cholesterol, waist circumference and % body fat (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}

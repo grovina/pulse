@@ -1,0 +1,276 @@
+{
+  "paper": "berdina-2022",
+  "citation": {
+    "authors": "Berdina O, Madaeva I, Bolshakova S et al.",
+    "title": "Circadian Rhythm of Salivary Cortisol in Obese Adolescents With and Without Apnea: A Pilot Study",
+    "journal": "Frontiers in Pediatrics",
+    "year": 2022,
+    "doi": "10.3389/fped.2022.795635",
+    "pmid": "35558378",
+    "pmcid": "PMC9090445"
+  },
+  "population": {
+    "n": 80,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "80 male adolescents aged 15-17 years (enrolment criterion): 33 obese with OSA, 27 obese without OSA and 20 lean controls. BMI is printed only as percentile and BMI-SDS, so it is not entered. Each arm carries its own age from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "obese_osa",
+      "description": "Obese adolescents with OSA (AHI >= 2/h); saliva at 07:00, 13:00, 19:00, 23:00 on the day before polysomnography. Meals are not described and are not entered.",
+      "duration_min": 961,
+      "start_hour": 7.0,
+      "meals": [],
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 16.3,
+          "sd": 0.1,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "obstructive_sleep_apnea",
+            "what": "OSA identified by AHI >= 2/h on polysomnography",
+            "location": {
+              "where": "Methods, Study Design and Subjects",
+              "quote": "OSA was identified if the apnea/hypopnea index (AHI) was ≥2 number/h"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "obese_no_osa",
+      "description": "Obese adolescents without OSA; saliva at 07:00, 13:00, 19:00, 23:00. Meals are not described and are not entered.",
+      "duration_min": 961,
+      "start_hour": 7.0,
+      "meals": [],
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 16.2,
+          "sd": 0.4,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "lean_control",
+      "description": "Lean control adolescents (BMI 5th-85th percentile); saliva at 07:00, 13:00, 19:00, 23:00. Meals are not described and are not entered.",
+      "duration_min": 961,
+      "start_hour": 7.0,
+      "meals": [],
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 16.1,
+          "sd": 0.3,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "osa_salivary_cortisol_curve",
+      "description": "Salivary cortisol (ELISA) at 07:00, 13:00, 19:00 and 23:00 in obese adolescents with OSA, mean and SD",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "obese_osa"
+      ],
+      "unit": "ng/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 49.21,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 19.22,
+            "n": 33
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 40.19,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 17.89,
+            "n": 33
+          }
+        },
+        {
+          "t_min": 720,
+          "value": 28.65,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 18.67,
+            "n": 33
+          }
+        },
+        {
+          "t_min": 960,
+          "value": 27.78,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 18.37,
+            "n": 33
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Salivary Cortisol Levels; Figure 1 caption gives M ± SD",
+        "quote": "49.21 ± 19.22 ng/ml vs. 39.62 ± 12.06 ng/ml vs. 37.32 ± 12.47 ng/ml, p = 0.215, respectively), although this measurement had a pronounced upward trend. However, e-sCort and n-sCort in obese with OSA participants were significantly higher compared with those in the lean control group (28.65 ± 18.67 ng/ml vs. 12.31 ± 5.66 ng/ml, p = 0.003 and 27.78 ± 18.37 ng/ml vs. 5.8 ± 3.066 ng/ml, p = 0.000, respectively) as well as to those with obesity but without OSA (14.35 ± 10.54 ng/ml, p = 0.015 and 8.09 ± 4.42 ng/ml, p = 0.005, respectively). There were also significant differences between a-sCort levels in the obese with OSA group and the lean control group (40.19 ± 17.89 ng/ml vs. 20.97 ± 12.03 ng/ml, p = 0.007). The a-sCort in obese non-OSA participants was significantly higher than that in lean controls (33.12 ± 9.76 ng/ml vs. 20.97 ± 12.03 ng/ml, p = 0.032)"
+      }
+    },
+    {
+      "id": "obese_no_osa_salivary_cortisol_curve",
+      "description": "Salivary cortisol at 07:00, 13:00, 19:00 and 23:00 in obese adolescents without OSA, mean and SD. The 13:00 value is the text's 33.12 ± 9.76; Figure 1 plots this point nearer 31.5.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "obese_no_osa"
+      ],
+      "unit": "ng/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 39.62,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 12.06,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 33.12,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 9.76,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 720,
+          "value": 14.35,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 10.54,
+            "n": 27
+          }
+        },
+        {
+          "t_min": 960,
+          "value": 8.09,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.42,
+            "n": 27
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Salivary Cortisol Levels; Figure 1 caption gives M ± SD",
+        "quote": "49.21 ± 19.22 ng/ml vs. 39.62 ± 12.06 ng/ml vs. 37.32 ± 12.47 ng/ml, p = 0.215, respectively), although this measurement had a pronounced upward trend. However, e-sCort and n-sCort in obese with OSA participants were significantly higher compared with those in the lean control group (28.65 ± 18.67 ng/ml vs. 12.31 ± 5.66 ng/ml, p = 0.003 and 27.78 ± 18.37 ng/ml vs. 5.8 ± 3.066 ng/ml, p = 0.000, respectively) as well as to those with obesity but without OSA (14.35 ± 10.54 ng/ml, p = 0.015 and 8.09 ± 4.42 ng/ml, p = 0.005, respectively). There were also significant differences between a-sCort levels in the obese with OSA group and the lean control group (40.19 ± 17.89 ng/ml vs. 20.97 ± 12.03 ng/ml, p = 0.007). The a-sCort in obese non-OSA participants was significantly higher than that in lean controls (33.12 ± 9.76 ng/ml vs. 20.97 ± 12.03 ng/ml, p = 0.032)"
+      }
+    },
+    {
+      "id": "lean_salivary_cortisol_curve",
+      "description": "Salivary cortisol at 07:00, 13:00, 19:00 and 23:00 in lean control adolescents, mean and SD",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "lean_control"
+      ],
+      "unit": "ng/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 37.32,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 12.47,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 20.97,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 12.03,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 720,
+          "value": 12.31,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.66,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 960,
+          "value": 5.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 3.066,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Salivary Cortisol Levels; Figure 1 caption gives M ± SD",
+        "quote": "49.21 ± 19.22 ng/ml vs. 39.62 ± 12.06 ng/ml vs. 37.32 ± 12.47 ng/ml, p = 0.215, respectively), although this measurement had a pronounced upward trend. However, e-sCort and n-sCort in obese with OSA participants were significantly higher compared with those in the lean control group (28.65 ± 18.67 ng/ml vs. 12.31 ± 5.66 ng/ml, p = 0.003 and 27.78 ± 18.37 ng/ml vs. 5.8 ± 3.066 ng/ml, p = 0.000, respectively) as well as to those with obesity but without OSA (14.35 ± 10.54 ng/ml, p = 0.015 and 8.09 ± 4.42 ng/ml, p = 0.005, respectively). There were also significant differences between a-sCort levels in the obese with OSA group and the lean control group (40.19 ± 17.89 ng/ml vs. 20.97 ± 12.03 ng/ml, p = 0.007). The a-sCort in obese non-OSA participants was significantly higher than that in lean controls (33.12 ± 9.76 ng/ml vs. 20.97 ± 12.03 ng/ml, p = 0.032)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Diurnal cortisol slope (morning minus night difference scores) per group (Results: 21.42 ± 1.15, 31.53 ± 8.175, 31.43 ± 6.67). The means roughly match the time-point differences, but the OSA SD of 1.15 is implausible next to the 07:00 and 23:00 SDs of about 19, so the uncertainty is not usable; the slope is also a derived difference of the entered curve points",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Spearman correlations of time-point cortisol with BMI-SDS and polysomnography indices (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "spearman_correlation"
+      }
+    },
+    {
+      "what": "Meals and food intake on the sampling day are not described, so they are not entered; the nights before and after are not described either",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Polysomnography sleep architecture, AHI and SpO2 per group (Table 2) are descriptors of the arms. They are not sampled series for the model.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

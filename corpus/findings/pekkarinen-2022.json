@@ -1,0 +1,401 @@
+{
+  "paper": "pekkarinen-2022",
+  "citation": {
+    "authors": "Pekkarinen L, Kantonen T, Rebelos E et al.",
+    "title": "Obesity risk is associated with brain glucose uptake and insulin resistance",
+    "journal": "European Journal of Endocrinology",
+    "year": 2022,
+    "doi": "10.1530/eje-22-0509",
+    "pmid": "36288097",
+    "pmcid": "PMC9782452"
+  },
+  "population": {
+    "n": 41,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Healthy young males aged 20-35 y: 22 at low risk (LR) and 19 at high risk (HR) for obesity. HR was defined by BMI 25-30, physical activity under 4 h/week and parental overweight, obesity or T2D. Per-arm age and BMI are in the protocols (Table 1). Parental overweight/obesity/T2D is not entered as a trait."
+  },
+  "protocols": [
+    {
+      "name": "lr_fasting",
+      "description": "Low-risk group, fasting blood sample after a 12 h overnight fast (Table 1 fasting rows)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.0,
+          "sd": 3.0,
+          "min": 20.0,
+          "max": 30.0
+        },
+        "bmi": {
+          "mean": 21.9,
+          "sd": 2.0,
+          "min": 18.5,
+          "max": 25.1
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "hr_fasting",
+      "description": "High-risk group, fasting blood sample after a 12 h overnight fast (Table 1 fasting rows)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 27.0,
+          "sd": 4.0,
+          "min": 22.0,
+          "max": 34.0
+        },
+        "bmi": {
+          "mean": 27.1,
+          "sd": 1.9,
+          "min": 24.8,
+          "max": 31.1
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "lr_clamp",
+      "description": "Low-risk group, hyperinsulinemic-euglycemic clamp after a 12 h fast. Glucose is held at the measured steady-state 5.3 mmol/L and insulin at the measured steady-state 510.5 pmol/L. Duration is assumed: about 80 min to steady glycemia plus a 70 min scan.",
+      "duration_min": 150,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 150,
+            "level": 5.3
+          }
+        ]
+      },
+      "insulin_clamp": {
+        "unit": "pmol/L",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 150,
+            "level": 510.5
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.0,
+          "sd": 3.0,
+          "min": 20.0,
+          "max": 30.0
+        },
+        "bmi": {
+          "mean": 21.9,
+          "sd": 2.0,
+          "min": 18.5,
+          "max": 25.1
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "hr_clamp",
+      "description": "High-risk group, hyperinsulinemic-euglycemic clamp after a 12 h fast. Glucose is held at the measured steady-state 5.3 mmol/L and insulin at the measured steady-state 581.7 pmol/L. Duration is assumed: about 80 min to steady glycemia plus a 70 min scan.",
+      "duration_min": 150,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 150,
+            "level": 5.3
+          }
+        ]
+      },
+      "insulin_clamp": {
+        "unit": "pmol/L",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 150,
+            "level": 581.7
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 27.0,
+          "sd": 4.0,
+          "min": 22.0,
+          "max": 34.0
+        },
+        "bmi": {
+          "mean": 27.1,
+          "sd": 1.9,
+          "min": 24.8,
+          "max": 31.1
+        },
+        "status": "unselected"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "lr_fasting_glucose",
+      "description": "Fasting plasma glucose, low-risk group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, Fasting, Low risk column",
+        "quote": "Plasma glucose (mmol/L) | 4.9 ± 0.5"
+      }
+    },
+    {
+      "id": "hr_fasting_glucose",
+      "description": "Fasting plasma glucose, high-risk group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Fasting, High risk column",
+        "quote": "Plasma glucose (mmol/L) | 5.5 ± 0.4"
+      }
+    },
+    {
+      "id": "lr_fasting_insulin",
+      "description": "Fasting plasma insulin, low-risk group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 38.7,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 21.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, Fasting, Low risk column",
+        "quote": "Plasma insulin (pmol/L) | 38.7 ± 21.0"
+      }
+    },
+    {
+      "id": "hr_fasting_insulin",
+      "description": "Fasting plasma insulin, high-risk group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 61.8,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 20.8,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Fasting, High risk column",
+        "quote": "Plasma insulin (pmol/L) | 61.8 ± 20.8"
+      }
+    },
+    {
+      "id": "lr_clamp_m_value",
+      "description": "Whole-body insulin sensitivity (M value, glucose infusion rate) at clamp steady state, low-risk group. The window 80-150 min is assumed (steady glycemia was reached at 80 ± 13 min).",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lr_clamp"
+      ],
+      "window": {
+        "start_min": 80,
+        "end_min": 150
+      },
+      "value": 58.0,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.7,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, Low risk column",
+        "quote": "M value (µmol/kg/min) | 58.0 ± 14.7"
+      }
+    },
+    {
+      "id": "hr_clamp_m_value",
+      "description": "Whole-body insulin sensitivity (M value, glucose infusion rate) at clamp steady state, high-risk group. The window 80-150 min is assumed.",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hr_clamp"
+      ],
+      "window": {
+        "start_min": 80,
+        "end_min": 150
+      },
+      "value": 38.7,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.7,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, High risk column",
+        "quote": "M value (µmol/kg/min) | 38.7 ± 13.7"
+      }
+    },
+    {
+      "id": "lr_clamp_ffa",
+      "description": "Plasma FFA during the clamp, low-risk group. The window 80-150 min is assumed.",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lr_clamp"
+      ],
+      "window": {
+        "start_min": 80,
+        "end_min": 150
+      },
+      "value": 0.03,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.01,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, Low risk column",
+        "quote": "Clamp FFA (mmol/L) | 0.03 ± 0.01"
+      }
+    },
+    {
+      "id": "hr_clamp_ffa",
+      "description": "Plasma FFA during the clamp, high-risk group. The window 80-150 min is assumed.",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hr_clamp"
+      ],
+      "window": {
+        "start_min": 80,
+        "end_min": 150
+      },
+      "value": 0.05,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.03,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, High risk column",
+        "quote": "Clamp FFA (mmol/L) | 0.05 ± 0.03"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Brain, skeletal muscle, BAT, VAT, SAT, liver and myocardial glucose uptake rates by [18F]FDG PET (Fig. 1, Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "tissue_glucose_uptake_pet"
+      }
+    },
+    {
+      "what": "Endogenous glucose production during the clamp (Table 1). Its mean is negative and outside the marker's plausible range.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "2-h OGTT glucose and insulin and Matsuda-ISI (Table 1). The OGTT load is not described in the paper's methods beyond '75 g'.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Correlations of BGU with M value, EGP, FFA and tissue glucose uptake, as plotted (Figs. 2-4, Supplementary Tables)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Lipids, liver enzymes, hs-CRP, GlycA, HbA1c and blood pressure (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

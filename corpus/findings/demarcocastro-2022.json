@@ -1,0 +1,269 @@
+{
+  "paper": "demarcocastro-2022",
+  "citation": {
+    "authors": "de Marco Castro E, Valli G, Buffière C et al.",
+    "title": "Peripheral Amino Acid Appearance Is Lower Following Plant Protein Fibre Products, Compared to Whey Protein and Fibre Ingestion, in Healthy Older Adults despite Optimised Amino Acid Profile",
+    "journal": "Nutrients",
+    "year": 2022,
+    "doi": "10.3390/nu15010035",
+    "pmid": "36615694",
+    "pmcid": "PMC9824653"
+  },
+  "population": {
+    "n": 9,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 74.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.5,
+      "sd": 3.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Nine older adults (5 women, 4 men), aged 65 years or over, otherwise healthy by a medical screening questionnaire (self-reported; no glucose test). Diabetes and prediabetes were self-reported exclusions. Age and BMI are mean ± SD from Results 3.1.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "wpf_soup",
+      "description": "Overnight-fasted older adults eat a soup with whey protein plus 10 g pea fibre (Table 1: 15.2 g carbohydrate, 30.0 g lipid, 30.9 g protein), sampled for 3 h. The carbohydrate figure is entered as printed, and the 10 g pea fibre is entered separately as fibre.",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 15.2,
+          "fat_g": 30.0,
+          "protein_g": 30.9,
+          "fibre_g": 10.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "vegetable soup with whey protein and pea fibre"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ppf1_soup",
+      "description": "The same soup with plant protein fibre product 1 (67% pea, 33% pumpkin protein plus 10 g pea fibre) (Table 1: 15.2 g carbohydrate, 30.0 g lipid, 41.3 g protein)",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 15.2,
+          "fat_g": 30.0,
+          "protein_g": 41.3,
+          "fibre_g": 10.0,
+          "protein_source": "plant",
+          "form": "liquid",
+          "food": "vegetable soup with pea and pumpkin protein and pea fibre"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "wpf_insulin_curve",
+      "description": "Plasma insulin after the whey protein plus fibre soup. Read from the Figure 5A plot, with SD bars estimated by eye (generous). The paper gives insulin in ug/L.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "wpf_soup"
+      ],
+      "unit": "ug/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.25,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.1,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 0.97,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.5,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 1.83,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.9,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 1.53,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.7,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.87,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.4,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 0.62,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.3,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 0.52,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.3,
+            "n": 9
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 5A (insulin, WPF), read from the plot",
+        "quote": "Values are mean ± SD (n = 9)."
+      }
+    },
+    {
+      "id": "ppf1_insulin_curve",
+      "description": "Plasma insulin after the PPF1 soup. Read from the Figure 5A plot, with SD bars partly hidden and estimated generously.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ppf1_soup"
+      ],
+      "unit": "ug/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.28,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.1,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 0.81,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.4,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 0.92,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.4,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 0.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.4,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 0.69,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.3,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 150,
+          "value": 0.56,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.3,
+            "n": 9
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 0.55,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.3,
+            "n": 9
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 5A (insulin, PPF1), read from the plot",
+        "quote": "Values are mean ± SD (n = 9)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma amino acid concentrations (leucine, ΣBCAA, ΣIAA, ΣAA, and single amino acids) over time, Cmax, Tmax and iAUC (Figures 3-4)",
+      "missing": {
+        "kind": "marker",
+        "name": "plasma_amino_acids"
+      }
+    },
+    {
+      "what": "Plasma glucose curves for all four meals (Figure 5A). The axis unit is printed as 'nM', which is a misprint for mmol/L, so the unit was not supplied.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Insulin curves for PPF2 and PPF3 (Figure 5A), and insulin and glucose iAUC box plots (Figure 5B)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Differences between protein sources in amino acid composition and digestion speed, beyond whey against plant protein (PPF2 and PPF3 composition)",
+      "missing": {
+        "kind": "input",
+        "name": "amino_acid_composition"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "paper": "farmer-2021",
+  "citation": {
+    "authors": "Farmer BC, Williams HC, Devanney NA et al.",
+    "title": "APOΕ4 lowers energy expenditure in females and impairs glucose oxidation by increasing flux through aerobic glycolysis",
+    "journal": "Molecular Neurodegeneration",
+    "year": 2021,
+    "doi": "10.1186/s13024-021-00483-y",
+    "pmid": "34488832",
+    "pmcid": "PMC8420022"
+  },
+  "reported": [
+    {
+      "what": "Resting energy expenditure in young and middle-aged female APOE4 carriers and non-carriers (n = 27 and 44 for all females; 20 and 33 for young females). The values appear only as plotted points and bars in Fig. 4e. The text prints no mean, SEM or SD. The bar values and error bars could not be read reliably.",
+      "location": {
+        "where": "Results, 'Young female Ε4 carriers have a lower resting energy expenditure'; Fig. 4e caption",
+        "quote": "Average REE for all, young, and middle-age E4- (n = 44, 33, and 11 respectively) and E4+ females (n = 27, 20, and 7 respectively)"
+      }
+    },
+    {
+      "what": "Time course of energy expenditure and VO2 after the 50 g sugar-in-milk drink, and the incremental AUC and thermic effect of feeding, by E4 carriage. These appear only as plotted curves, with shaded SEM and scatter points, in Figs. 4i and 5a-d.",
+      "location": {
+        "where": "Fig. 5a, c caption",
+        "quote": "Values shown are means (lines) +/− SEM (shaded). (E4- n = 44, E4+ n = 27; *P < 0.05, Two-way ANOVA repeated measures)"
+      }
+    },
+    {
+      "what": "Plasma lactate by E4 carriage, before and after the glucose drink. It is given only as relative GC-MS abundance in individual-subject plots, plus metabolome tables in the supplement that were not provided.",
+      "location": {
+        "where": "Results, Targeted metabolomics section",
+        "quote": "E4 carriers displayed dramatically higher plasma lactate concentrations before and after the glucose drink (Fig. 5g, Supplemental Fig. 12)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "figure_only"
+  },
+  "detail": "The human indirect-calorimetry results (REE, VO2, EE after the glucose drink) and the lactate data are given only in figures or supplementary tables, with no printed numbers or readable error bars in the main text. The mouse and astrocyte findings are outside the model's scope."
+}

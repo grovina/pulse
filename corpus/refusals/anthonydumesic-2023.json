@@ -1,0 +1,32 @@
+{
+  "paper": "anthonydumesic-2023",
+  "citation": {
+    "authors": "Anthony Dumesic D, Turcu AF, Liu H et al.",
+    "title": "OR35-05 Interaction of Cortisol with Testosterone Predicts Abdominal Fat Mass in Normal-weight Polycystic Ovary Syndrome Women with Normal Serum 11-Oxygenated Androgens",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2023,
+    "doi": "10.1210/jendso/bvad114.1711",
+    "pmcid": "PMC10554444"
+  },
+  "reported": [
+    {
+      "what": "Serum cortisol correlated negatively with % total body fat in all women combined (R=-0.45). The abstract prints no n for the correlation. Hormone levels, means and SDs are not printed anywhere in the abstract.",
+      "location": {
+        "where": "Abstract",
+        "quote": "serum cortisol with % total body fat (R=-0.45, P=0.006)"
+      }
+    },
+    {
+      "what": "Serum cortisol correlated negatively with android fat mass in all women combined (R=-0.38). Android fat mass is a DXA measure the model does not carry, and no n is printed for the correlation.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Serum cortisol levels also correlated negatively with android fat mass in all women combined (R=-0.38, P=0.021)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The conference abstract prints only correlation coefficients and P values. It gives no hormone means or SDs, no sampling protocol, and no n for the correlations (40 women were enrolled, but the P values imply fewer were analysed), so no finding can be written without guessing."
+}

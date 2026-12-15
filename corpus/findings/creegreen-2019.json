@@ -1,0 +1,245 @@
+{
+  "paper": "creegreen-2019",
+  "citation": {
+    "authors": "Cree-Green M, Ravi S, Carreau AM et al.",
+    "title": "Nonalcoholic fatty liver disease in obese adolescent females is associated with multi-tissue insulin resistance and visceral adiposity markers",
+    "journal": "Metabolism Open",
+    "year": 2019,
+    "doi": "10.1016/j.metop.2019.100011",
+    "pmid": "32812939",
+    "pmcid": "PMC7424794"
+  },
+  "population": {
+    "n": 73,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "73 obese adolescent girls aged 12-19 y (BMI >95th percentile), physically inactive; 29 with hepatic steatosis (IHTG >5.5%) and 44 without. Mixed disease states (T2D, PCOS, obese controls). Age is given only as median (IQR), so it is left null."
+  },
+  "protocols": [
+    {
+      "name": "fasted_non_nafld",
+      "description": "Fasting morning values (Tables 1 and 2) in girls without hepatic steatosis; the paper does not state the fast length for these table values, so an overnight fast is assumed",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted_nafld",
+      "description": "Fasting morning values (Tables 1 and 2) in girls with hepatic steatosis; the paper does not state the fast length for these table values, so an overnight fast is assumed",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt_non_nafld",
+      "description": "75 g OGTT, girls without hepatic steatosis (not performed in T2D); 2 h sample. n=33 derived as 44 minus 11 with T2D (Table 1).",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt_nafld",
+      "description": "75 g OGTT, girls with hepatic steatosis (not performed in T2D); 2 h sample. n=23 derived as 29 minus 6 with T2D (Table 1).",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "non_nafld_fasting_glucose",
+      "description": "Fasting glucose, girls without hepatic steatosis (mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_non_nafld"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 83.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.84,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 2, row Fasting Glucose, Non-NAFLD column",
+        "quote": "Fasting Glucose (mg/dL) | 83 ± 0.84"
+      }
+    },
+    {
+      "id": "non_nafld_sbp",
+      "description": "Systolic blood pressure, girls without hepatic steatosis (mean ± SE)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_non_nafld"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 116.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.43,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 1, row Systolic Blood Pressure, Non-NAFLD column",
+        "quote": "Systolic Blood Pressure (mmHg) | 116 ± 1.43"
+      }
+    },
+    {
+      "id": "nafld_sbp",
+      "description": "Systolic blood pressure, girls with hepatic steatosis (mean ± SE)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_nafld"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 121.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.62,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row Systolic Blood Pressure, NAFLD column",
+        "quote": "Systolic Blood Pressure (mmHg) | 116 ± 1.43 | 121 ± 1.62"
+      }
+    },
+    {
+      "id": "non_nafld_ogtt_2h_glucose",
+      "description": "2 h OGTT glucose, girls without hepatic steatosis and without T2D (mean ± SE, n derived)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_non_nafld"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 112.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.3,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 2, row 2 h OGTT glucose, Non-NAFLD column",
+        "quote": "2 h OGTT glucose (mg/dL) a | 112 ± 3.3"
+      }
+    },
+    {
+      "id": "nafld_ogtt_2h_glucose",
+      "description": "2 h OGTT glucose, girls with hepatic steatosis and without T2D (mean ± SE, n derived)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_nafld"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 147.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.8,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, row 2 h OGTT glucose, NAFLD column",
+        "quote": "2 h OGTT glucose (mg/dL) a | 112 ± 3.3 | 147 ± 5.8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucose in NAFLD girls printed as 85 ± 7.3 (Table 2); the SE looks like a misprint next to 0.84 in the other group",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Glucose, insulin, EGP, glucose Rd, FFA, glycerol Ra and fat oxidation across the 4-phase hyperinsulinemic clamp with isotope tracers (Figures 1 and 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting insulin, C-peptide, triglycerides, 2 h OGTT insulin, adiponectin, ALT and similar values given as median (IQR) (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Visceral and subcutaneous fat, IHTG, waist/hip ratio, muscle mitochondrial and IMCL measures (Tables 1 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "visceral_fat"
+      }
+    },
+    {
+      "what": "Percent suppression of EGP (80 ± 7 vs 97 ± 5%) at the 80 mU/m2/min clamp phase",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    }
+  ]
+}

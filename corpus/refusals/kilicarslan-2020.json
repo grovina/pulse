@@ -1,0 +1,33 @@
+{
+  "paper": "kilicarslan-2020",
+  "citation": {
+    "authors": "Kilicarslan M, de Weijer BA, Simonyté Sjödin K et al.",
+    "title": "RBP4 increases lipolysis in human adipocytes and is associated with increased lipolysis and hepatic insulin resistance in obese women",
+    "journal": "The FASEB Journal",
+    "year": 2020,
+    "doi": "10.1096/fj.201901979rr",
+    "pmid": "32167208",
+    "pmcid": "PMC7317205"
+  },
+  "reported": [
+    {
+      "what": "Fasting glucose of 20 obese women and 6 lean controls, given as median [range] only (Table 1; the Statistical analysis section says in vivo data are medians and ranges). The paper gives no mean, SD or SEM, so nothing can be entered with a stated uncertainty. Fasting insulin is reported the same way.",
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmoL/L)', columns Lean (N = 6) and Obese (N = 20)",
+        "quote": "Fasting glucose (mmoL/L) | 5.0 [4.5‐5.6] | 5.4 [4.4‐8.8]"
+      }
+    },
+    {
+      "what": "Spearman correlations of serum RBP4 with glucose disposal, and with insulin-mediated suppression of lipolysis, FFA and EGP, in the two-step clamp (Figure 3). RBP4 is not a marker the model carries, and the clamp fluxes are reported only as correlations with it.",
+      "location": {
+        "where": "Results, Serum RBP4 levels correlate inversely with insulin sensitivity",
+        "quote": "there was a strong inverse correlation between serum RBP4 levels and insulin‐mediated suppression of lipolysis (rs = −0.635, P = .008), FFA (rs = −0.672, P = .003), and EGP (rs = −0.637, P = .006)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "All in vivo data are medians with ranges, which are not a mean with an SD, SEM or CI. The only other human results are correlations with serum RBP4, which the model has no series for. The other experiments are in vitro cell work."
+}

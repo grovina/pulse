@@ -1,0 +1,211 @@
+{
+  "paper": "rudwill-2018",
+  "citation": {
+    "authors": "Rudwill F, O'Gorman D, Lefai E et al.",
+    "title": "Metabolic Inflexibility Is an Early Marker of Bed-Rest–Induced Glucose Intolerance Even When Fat Mass Is Stable",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2018,
+    "doi": "10.1210/jc.2017-02267",
+    "pmid": "29546280",
+    "pmcid": "PMC7263792"
+  },
+  "population": {
+    "n": 9,
+    "sex": "male",
+    "age_years": {
+      "mean": 31.0,
+      "sd": 6.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.8,
+      "sd": 1.5,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Ten healthy, active men (BMI 20-25 kg/m2) enrolled; nine completed both conditions and are analysed. Age and BMI are the Table 1 control-condition mean ± SEM (age 31.0 ± 2.1, BMI 23.8 ± 0.5). I computed the SDs as SEM x sqrt(9), which gives 6.3 and 1.5."
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasted",
+      "description": "Fasting morning plasma sample before bed rest (Table 1, Baseline column, control condition). The paper does not give the time of day or fast length for this sample.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Fasting plasma glucose before bed rest, control condition (printed in g/L)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.84,
+      "unit": "g/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Plasma fasting metabolic variables, Control Baseline column",
+        "quote": "Glucose, g/L | 0.84 ± 0.02"
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Fasting plasma insulin before bed rest, control condition",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.01,
+      "unit": "mIU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.73,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Plasma fasting metabolic variables, Control Baseline column",
+        "quote": "Insulin, mIU/L | 6.01 ± 0.73"
+      }
+    },
+    {
+      "id": "baseline_fasting_nefa",
+      "description": "Fasting plasma NEFA before bed rest, control condition",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.33,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.04,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Plasma fasting metabolic variables, Control Baseline column",
+        "quote": "NEFA, mmol/L | 0.33 ± 0.04"
+      }
+    },
+    {
+      "id": "baseline_fasting_leptin",
+      "description": "Fasting plasma leptin before bed rest, control condition",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.92,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.14,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, Plasma fasting metabolic variables, Control Baseline column",
+        "quote": "Leptin, ng/mL | 8.92 ± 4.14"
+      }
+    },
+    {
+      "id": "baseline_fat_mass",
+      "description": "Fat mass by DXA before bed rest, control condition",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 18.6,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.3,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, BM and body composition, Control Baseline column",
+        "quote": "FM, kg | 18.6 ± 1.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All post-bed-rest values (21 days of -6 degree head-down tilt bed rest): fasting markers, body composition, adiponectin and the other Table 1 rows, both treatments",
+      "missing": {
+        "kind": "input",
+        "name": "bed_rest"
+      }
+    },
+    {
+      "what": "Whey protein plus KHCO3 supplementation arm (Table 1 Protein columns)",
+      "missing": {
+        "kind": "input",
+        "name": "whey_protein_supplementation"
+      }
+    },
+    {
+      "what": "OGTT glucose, insulin and d7-glucose oxidation kinetics and AUCs, baseline and bed rest (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Test-meal glucose, insulin, glucose oxidation, triglyceride, NEFA, CM-TG and NPRQ kinetics and AUCs over 7 h (Figures 2-4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Metabolic-flexibility indices (NPRQ variance, insulin variance, peak-to-nadir NPRQ)",
+      "missing": {
+        "kind": "operator",
+        "name": "variance_index"
+      }
+    },
+    {
+      "what": "Fasting adiponectin, ALT, AST, GGT, CRP, KRL, LDL/HDL, liver and calf fat, adipose tissue pixels, and muscle mRNA levels (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    }
+  ]
+}

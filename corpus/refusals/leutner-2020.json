@@ -1,0 +1,40 @@
+{
+  "paper": "leutner-2020",
+  "citation": {
+    "authors": "Leutner M, Matzhold C, Bellach L et al.",
+    "title": "Betatrophin is downregulated in pregnant women with a history of RYGB operation and a high risk of postprandial hypoglycaemia",
+    "journal": "Scientific Reports",
+    "year": 2020,
+    "doi": "10.1038/s41598-020-70075-1",
+    "pmid": "32753693",
+    "pmcid": "PMC7403341"
+  },
+  "reported": [
+    {
+      "what": "Plasma betatrophin (ng/mL) at 0, 60 and 120 min of a 75 g OGTT, and its 0-120 min AUC, in pregnant controls, RYGB and obese women (mean ± SD)",
+      "location": {
+        "where": "Table 1, row 'Betatrophin 0′'",
+        "quote": "Betatrophin 0′ | 15.68 ± 6.48 | 13.66 ± 5.88b | 19.03 ± 4.15 | 0.016"
+      }
+    },
+    {
+      "what": "Correlation of basal betatrophin with the disposition index in the RYGB group",
+      "location": {
+        "where": "Table 2, row 'Disposition Index'",
+        "quote": "Disposition Index | 18 | − 0.11 | 0.656 | 21 | − 0.53 | 0.014 | 16 | − 0.32 | 0.230"
+      }
+    },
+    {
+      "what": "Glucose during the 3 h OGTT in the three groups was shown only as group-mean lines. The plot has no error bars and the text prints no glucose values or SDs, so no uncertainty can be read for it.",
+      "location": {
+        "where": "Figure 2",
+        "quote": "Figure 2 presents the dynamic changes of glucose values during the OGTT in the three groups"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "betatrophin"
+  },
+  "detail": "Every number the paper prints with an uncertainty is betatrophin, which the model has no series for. The only other main result, OGTT glucose, appears only as mean lines in Figure 2 with no error bars or printed SDs."
+}

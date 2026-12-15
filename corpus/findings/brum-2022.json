@@ -1,0 +1,189 @@
+{
+  "paper": "brum-2022",
+  "citation": {
+    "authors": "Brum MCB, Senger MB, Schnorr CC et al.",
+    "title": "Effect of night-shift work on cortisol circadian rhythm and melatonin levels",
+    "journal": "Sleep Science",
+    "year": 2022,
+    "doi": "10.5935/1984-0063.20220034",
+    "pmid": "35755906",
+    "pmcid": "PMC9210564"
+  },
+  "population": {
+    "n": 36,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 45.0,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "36 hospital workers in southern Brazil (19 day-shift, 17 fixed night-shift), mean age 45 years, no chronic disease. Screened by history and questionnaire only, so status is unselected. Per-arm age SDs were computed from the Table 1 95% CIs as half-width / t quantile x sqrt(n)."
+  },
+  "protocols": [
+    {
+      "name": "day_shift_night_to_morning",
+      "description": "Day-shift workers on a work day. Night saliva sample 22:00-24:00, then sleep, then morning sample 06:00-08:00. The arm starts at 22:00. Sleep of 6.66 h with midpoint 02:98 (Table 2) gives roughly 23:40 to 06:20, entered as minutes 100-500. The morning sample is taken in minutes 500-600, after waking.",
+      "duration_min": 600,
+      "start_hour": 22.0,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 100,
+            "to_min": 500,
+            "level": 0.0
+          }
+        ]
+      },
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 44.05,
+          "sd": 8.7,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": []
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "sleep_wake"
+      ]
+    },
+    {
+      "name": "night_shift_work_night",
+      "description": "Fixed night-shift workers (19:00-07:00 shift) on a work day. Night sample 22:00-24:00 and morning sample 06:00-08:00 are both taken during or at the end of the shift, so the arm is entered as awake throughout (no sleep input). Work activity and light are not entered.",
+      "duration_min": 600,
+      "start_hour": 22.0,
+      "meals": [],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 46.18,
+          "sd": 6.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "night_shift_work",
+            "what": "fixed night shift (7:00 p.m. to 7:00 a.m. with 60 hours rests)",
+            "location": {
+              "where": "Methods, Study participants and design",
+              "quote": "17 participants worked on fixed night shift (7:00 p.m. to 7:00 a.m. with 60 hours rests)"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "day_shift_cortisol_morning_minus_night",
+      "description": "Day-shift workers: delta salivary cortisol (morning 06:00-08:00 sample minus night 22:00-24:00 sample), raw Student t analysis, 95% bootstrap CI. Cortisol unit is ug/dL per the Figure 1 axis.",
+      "marker": "salivary_cortisol",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "day_shift_night_to_morning"
+      ],
+      "window": {
+        "start_min": 500,
+        "end_min": 600
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 120
+      },
+      "value": 0.76,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 0.55,
+        "high": 1.0,
+        "level": 95,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, row 'Delta cortisol Raw', Day-shift column",
+        "quote": "Delta cortisol Raw | >0.76 (0.55; 1)"
+      }
+    },
+    {
+      "id": "night_shift_cortisol_morning_minus_night",
+      "description": "Night-shift workers on a work day: delta salivary cortisol (morning 06:00-08:00 sample minus night 22:00-24:00 sample), raw Student t analysis, 95% bootstrap CI. Cortisol unit is ug/dL per the Figure 1 axis.",
+      "marker": "salivary_cortisol",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "night_shift_work_night"
+      ],
+      "window": {
+        "start_min": 500,
+        "end_min": 600
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 120
+      },
+      "value": 0.37,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "ci",
+        "low": -0.03,
+        "high": 0.81,
+        "level": 95,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Delta cortisol Raw', Night-shift column",
+        "quote": "0.37 (-0.03; 0.81)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Mean salivary cortisol in the morning and night samples for each group (Figure 1 and Results), reported with 98.3% bootstrap CIs",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Salivary cortisol of night-shift workers on days off. The sleep timing relative to the samples is unclear (free-day sleep midpoint 4.3 h and duration 7.57 h overlap the 06:00-08:00 sample).",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Salivary melatonin, morning and night samples, and delta melatonin (Figure 1, Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "melatonin"
+      }
+    },
+    {
+      "what": "Sleep duration, sleep midpoint and social jet lag by shift (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "sleep_duration_questionnaire"
+      }
+    },
+    {
+      "what": "Alcohol-adjusted (ANCOVA) delta cortisol (Table 2, Adj row)",
+      "missing": {
+        "kind": "operator",
+        "name": "covariate_adjusted_mean"
+      }
+    }
+  ]
+}

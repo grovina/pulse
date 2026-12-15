@@ -1,0 +1,33 @@
+{
+  "paper": "murai-2022",
+  "citation": {
+    "authors": "Murai N, Saito N, Nii S et al.",
+    "title": "Diabetic family history in young Japanese persons with normal glucose tolerance associates with k-means clustering of glucose response to oral glucose load, insulinogenic index and Matsuda index",
+    "journal": "Metabolism Open",
+    "year": 2022,
+    "doi": "10.1016/j.metop.2022.100196",
+    "pmid": "35733612",
+    "pmcid": "PMC9207666"
+  },
+  "reported": [
+    {
+      "what": "Plasma glucose and insulin at 0, 30, 60 and 120 min of a 75 g OGTT, by diabetic family history (FH-, FH+, FH1+, FH2+), printed as median (25th, 75th percentile)",
+      "location": {
+        "where": "Table 2, row PG30 (mg/dL), FH- and FH+ columns",
+        "quote": "PG30 (mg/dL) | 131 (111, 148) | 135 (119, 153) ***"
+      }
+    },
+    {
+      "what": "Mean glucose and insulin curves for three k-means OGTT clusters, shown as plotted means with no error bars, so no uncertainty can be read",
+      "location": {
+        "where": "Results, Identification of OGTT shape clusters (Fig. 1; the caption says data are shown as means)",
+        "quote": "The OGTT shape was divided into three groups with stepwise decreases in glucose tolerance (Fig. 1)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "The tables give only medians with interquartile ranges (\"results are expressed as the median (25th percentile, 75th percentile)\"), and the cluster means in Figures 1-3 have no printed error bars or SD, so no finding can be entered with a stated uncertainty."
+}

@@ -1,0 +1,233 @@
+{
+  "paper": "kaga-2020",
+  "citation": {
+    "authors": "Kaga H, Tamura Y, Takeno K et al.",
+    "title": "Shape of the glucose response curve during an oral glucose tolerance test is associated with insulin clearance and muscle insulin sensitivity in healthy non‐obese men",
+    "journal": "Journal of Diabetes Investigation",
+    "year": 2020,
+    "doi": "10.1111/jdi.13227",
+    "pmid": "32020726",
+    "pmcid": "PMC7378447"
+  },
+  "population": {
+    "n": 49,
+    "sex": "male",
+    "age_years": {
+      "mean": 40.2,
+      "sd": 5.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.1,
+      "sd": 1.0,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 36.0,
+      "sd": 7.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "49 healthy non-obese Japanese men (BMI 21.0 to <25.0 kg/m2 enrolment criterion, no cardiometabolic risk factors: hyperglycemia, dyslipidemia, hypertension), pooled across monophasic (n=31) and biphasic (n=18) glucose response curve groups. Age, BMI and VO2peak (Table 1: 'VO2peak (mL/kg per min) | 36.0 ± 7.0') are the overall column of Table 1. The paper calls the group healthy, so status is healthy.",
+    "traits": [
+      {
+        "name": "ancestry_japanese",
+        "what": "Japanese men",
+        "location": {
+          "where": "Abstract",
+          "quote": "we studied 49 healthy non‐obese Japanese men"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting blood sample before the 75 g OGTT, short fasted arm",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt_75g",
+      "description": "75 g oral glucose tolerance test, samples at 0, 30, 60, 90 and 120 min (Figure 1 x-axis); morning start and overnight fast assumed",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose, all 49 men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 93.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.8,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, Overall column",
+        "quote": "Fasting plasma glucose (mg/dL) | 93.2 ± 6.8"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting serum insulin, all 49 men",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.1,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, Overall column",
+        "quote": "Fasting serum insulin (μU/mL) | 4.9 ± 2.1"
+      }
+    },
+    {
+      "id": "ffa_baseline",
+      "description": "Free fatty acids from Table 1, all 49 men; the table does not say when drawn, read as a fasted morning value",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 335.0,
+      "unit": "uEq/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 105.0,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, Overall column",
+        "quote": "Free fatty acid (μEq/L) | 335 ± 105"
+      }
+    },
+    {
+      "id": "ogtt_glucose_auc",
+      "description": "Total area under the plasma glucose curve during the 75 g OGTT, all 49 men; table header 'x10^3' multiplied out (15.6 x 1000 = 15600, SD 2.3 x 1000 = 2300); trapezoid over the samples at 0, 30, 60, 90, 120 min shown in Figure 1; the paper names no baseline rule, so read as total area",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 15600.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2300.0,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, Overall column",
+        "quote": "AUC‐glucose during OGTT (mg·min/dL·103) | 15.6 ± 2.3"
+      }
+    },
+    {
+      "id": "ogtt_insulin_auc",
+      "description": "Total area under the serum insulin curve during the 75 g OGTT, all 49 men; table header 'x10^3' multiplied out (5.2 x 1000 = 5200, SD 2.8 x 1000 = 2800); trapezoid over the samples at 0, 30, 60, 90, 120 min shown in Figure 1; total area",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 5200.0,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2800.0,
+        "n": 49
+      },
+      "location": {
+        "where": "Table 1, Overall column",
+        "quote": "AUC‐insulin during OGTT (μU·min/mL·103) | 5.2 ± 2.8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose and insulin curves during the 75 g OGTT by monophasic and biphasic group (Figure 1); the groups are defined by the curve shape, and the values are plotted only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Two-step hyperinsulinemic-euglycemic clamp results: MCRI, steady-state serum insulin, Rd, EGP and FFA suppression (Table 1). The clamp insulin was an infusion rate, and Rd is per kg fat-free mass.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Visceral and subcutaneous fat area, intrahepatic and intramyocellular lipid, adiponectin, insulinogenic index (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "visceral_fat_area"
+      }
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "paper": "paramalingam-2023",
+  "citation": {
+    "authors": "Paramalingam N, Keating BL, Chetty T, et al.",
+    "title": "Protein Ingestion in Reducing the Risk of Late-Onset Post-Exercise Hypoglycemia: A Pilot Study in Adolescents and Youth with Type 1 Diabetes",
+    "journal": "Nutrients",
+    "year": 2023,
+    "doi": "10.3390/nu15030543",
+    "pmid": "36771250",
+    "pmcid": "PMC9920079"
+  },
+  "population": {
+    "n": 6,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 20.2,
+      "sd": 3.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.7,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 32.5,
+      "sd": 9.7,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "traits": [
+      {
+        "name": "type_1_diabetes",
+        "what": "confirmed T1D, duration > 1 year; five participants c-peptide negative, one with c-peptide 0.16",
+        "location": {
+          "where": "Methods 2.1 Participants",
+          "quote": "Six participants with confirmed T1D duration > 1 year, who were hypoglycemia aware and otherwise healthy, participated in this study."
+        }
+      }
+    ],
+    "description": "Six people (3M:3F) with type 1 diabetes on exogenous basal insulin held at the measured free insulin of 10.3/10.7 pmol/L. The glucose clamp target of 6.0 mmol/L is the midpoint of the stated 5.5-6.5 range. VO2peak is from the familiarization test (Results 3.1: 'V˙O2 peak of 32.5 ± 9.7 mL/kg/min')."
+  },
+  "protocols": [
+    {
+      "name": "protein_night",
+      "description": "From 1600 h: 45 min cycling at 55.7% of VO2peak (0.557 x 32.5 = 18.1 mL/kg/min, level (18.1-3.7)/31.7 = 0.45). Basal insulin plateau at the mean measured serum free insulin of 10.3 pmol/L (pre-exercise to end of study). Glucose clamped at 6 mmol/L (midpoint of the 5.5-6.5 target) until the 2000 h drink (t=240); after that the clamp input is off. In the paper the IV glucose was ceased for 380 +/- 112 min and then resumed (Figure 1A), which the protocol does not express. Drink: 50 g whey protein in 125 mL water, with Stevia sweetener (about 1 g glucose equivalent, entered as 0 carbohydrate). Run to 0545 h. The lunch at 1200 h is not described, so the arm starts at 1600 h from typical values.",
+      "duration_min": 826,
+      "start_hour": 16.0,
+      "meals": [
+        {
+          "t_min": 240,
+          "carbs_g": 0.0,
+          "fat_g": 0.0,
+          "protein_g": 50.0,
+          "protein_source": "whey",
+          "form": "liquid",
+          "food": "whey protein isolate drink"
+        }
+      ],
+      "activity": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 45,
+            "level": 0.45
+          }
+        ]
+      },
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 420,
+            "to_min": 826,
+            "level": 0
+          }
+        ]
+      },
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 826,
+            "level": 10.3
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 240,
+            "level": 6.0
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "init": "norm_center",
+      "assumed": [
+        "init",
+        "sleep_wake",
+        "insulin_clamp",
+        "glucose_clamp",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "pr_glucose_peak",
+      "description": "Peak blood glucose on the protein night after the drink (IV glucose was ceased for a period and then resumed; not modelled)",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "protein_night"
+      ],
+      "window": {
+        "start_min": 240,
+        "end_min": 826
+      },
+      "value": 9.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.6,
+        "n": 6
+      },
+      "location": {
+        "where": "Results 3.3",
+        "quote": "The BGLs on the Pr-night peaked at 9.6 ± 1.6 mmol/L (range 7.7–11.9 mmol/L)"
+      }
+    },
+    {
+      "id": "pr_glucagon_peak",
+      "description": "Peak plasma glucagon on the protein night after the drink",
+      "marker": "glucagon",
+      "statistic": "peak_value",
+      "protocols": [
+        "protein_night"
+      ],
+      "window": {
+        "start_min": 240,
+        "end_min": 826
+      },
+      "value": 82.6,
+      "unit": "ng/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 26.9,
+        "n": 6
+      },
+      "location": {
+        "where": "Results 3.4",
+        "quote": "the glucagon levels peaked at 82.6 ± 26.9 ng/L at 65 ± 31 min"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Mean glucose infusion rate on each night, in the LOPEH period (0.27 vs 1.60 mg/kg/min) and overnight (0.51 vs 1.34 mg/kg/min); on the protein night the infusion was titrated (ceased, then resumed) rather than clamped (Results 3.3, Figure 1A)",
+      "missing": {
+        "kind": "input",
+        "name": "titrated_glucose_infusion"
+      }
+    },
+    {
+      "what": "Mean blood glucose on the protein night in the LOPEH period (7.8 mmol/L) and overnight (7.2 mmol/L): produced under a titrated, partly resumed IV glucose infusion that the protocol cannot express (Results 3.3)",
+      "missing": {
+        "kind": "input",
+        "name": "titrated_glucose_infusion"
+      }
+    },
+    {
+      "what": "Water-night mean glucose during the LOPEH period and overnight (5.9 and 6.0 mmol/L); it is set by the clamp target, not by the body",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Mean post-drink plasma glucagon on both nights (51.5 vs 27.3 ng/L): the paper prints no sampling window, and Figure 1C shows samples only to about 0245 h (Results 3.4)",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Post-drink GIP (26.8 vs 13.9 pmol/L) and GLP-1 (18.8 vs 10.2 pmol/L) with no baseline printed for each arm; the GLP-1 level is assay-dependent",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Hourly curves of glucose, glucagon, GIP, GLP-1 and GIR (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Standardized 1200 h lunch and IV insulin bolus, contents and dose not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Serum free insulin, glucose infusion rates during exercise, pre-drink values",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

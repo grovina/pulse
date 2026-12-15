@@ -1,0 +1,40 @@
+{
+  "paper": "bibik-2023",
+  "citation": {
+    "authors": "Bibik EE, Dobreva EA, Elfimova AR et al.",
+    "title": "Primary hyperparathyroidism in young patients is associated with metabolic disorders: a prospective comparative study",
+    "journal": "BMC Endocrine Disorders",
+    "year": 2023,
+    "doi": "10.1186/s12902-023-01302-9",
+    "pmid": "36890506",
+    "pmcid": "PMC9995253"
+  },
+  "reported": [
+    {
+      "what": "Baseline fasting glucose, 2-h OGTT glucose, triglycerides and clamp M-value in PHPT patients (n=24) and matched healthy controls (n=20), given only as median [IQR]",
+      "location": {
+        "where": "Table 2, row 'M-value, mg/kg/min' (PHPT | control)",
+        "quote": "M-value, mg/kg/min | 5.60 [4.25; 7.45] | 7.90 [7.00; 10.6]"
+      }
+    },
+    {
+      "what": "C-peptide and insulin (IRI) AUCs for phase 1 and phase 2 of the hyperglycemic clamp, PHPT vs control and before vs after parathyroidectomy, all as median [IQR]",
+      "location": {
+        "where": "Table 2, row 'AUC IRI phase 1' (PHPT | control)",
+        "quote": "AUC IRI phase 1 | 648 [438; 834] | 294 [259; 384]"
+      }
+    },
+    {
+      "what": "The Methods state that every quantitative result is a median with interquartile range, so no mean, SD, SEM or CI is printed anywhere in the text or tables",
+      "location": {
+        "where": "Methods, statistical analysis",
+        "quote": "Descriptive statistics of quantitative characteristics are presented by medians and interquartile ranges (Median, IQR [25;75]%)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "All of the paper's numbers (OGTT and clamp glucose, C-peptide and insulin AUCs, M-value, lipids) are medians with interquartile ranges, which the statistics cannot hold as a mean with an SD, SEM or CI. Converting them would invent an uncertainty the paper did not print."
+}

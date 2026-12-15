@@ -1,0 +1,39 @@
+{
+  "paper": "julianledezma-2023",
+  "citation": {
+    "authors": "Julian Ledezma A, Espinel Pachón CF, sthefany Perea S et al.",
+    "title": "THU251 Diagnostic Performance For Predicting Hepatic And Peripheral Tissue Insulin Resistance In Young Adult Men Using 1Hour Post Load Serum Glucose And Insulin Levels A Pilot Study",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2023,
+    "doi": "10.1210/jendso/bvad114.688",
+    "pmcid": "PMC10555184"
+  },
+  "reported": [
+    {
+      "what": "ROC AUC, sensitivity and specificity of 1 h versus 2 h post-load glucose for classifying insulin resistance (Matsuda index cutoff 4.3). No glucose or insulin concentrations are printed.",
+      "location": {
+        "where": "Abstract",
+        "quote": "1h post load glucose levels had higher sensitivity 84.1% vs 47.7% and AUC 83.9% [CI 95% 75.6; 92.1%] vs 72.4% [CI 95% 61.8%; 83.0%] than 2h post load during OGTT"
+      }
+    },
+    {
+      "what": "ROC AUC of 1 h versus 2 h post-load insulin, HOMA-IR, 1/fasting insulin and waist/height ratio for insulin resistance",
+      "location": {
+        "where": "Abstract",
+        "quote": "1h post load insulin levels had higher sensitivity 90.9% vs 77% and AUC 97.1% [CI 95% 94; 100%] vs 91.9% [CI 95% 86.3; 97.5%] than 2h post load during OGTT"
+      }
+    },
+    {
+      "what": "Spearman correlations of waist/height ratio with the Matsuda index and with 1 h glucose/insulin indices",
+      "location": {
+        "where": "Abstract",
+        "quote": "Waist/height ratio presented a high correlation with respect to Matsuda -0.8672; p<0.01"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "roc_auc_diagnostic_performance"
+  },
+  "detail": "The abstract reports only diagnostic ROC AUCs, sensitivities, specificities and Spearman correlations, not glucose or insulin levels with an SD or SEM, so none of it fits the contract's statistics."
+}

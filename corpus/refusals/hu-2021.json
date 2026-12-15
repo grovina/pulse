@@ -1,0 +1,40 @@
+{
+  "paper": "hu-2021",
+  "citation": {
+    "authors": "Hu S, Lu Y, Tura A et al.",
+    "title": "An Analysis of Glucose Effectiveness in Subjects With or Without Type 2 Diabetes via Hierarchical Modeling",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2021,
+    "doi": "10.3389/fendo.2021.641713",
+    "pmid": "33854483",
+    "pmcid": "PMC8039510"
+  },
+  "reported": [
+    {
+      "what": "Population-typical glucose effectiveness at zero insulin (GEZI), a minimal-model parameter fitted to pooled IVGTT and IM-IVGTT data, in ND and T2D subjects",
+      "location": {
+        "where": "Abstract",
+        "quote": "GEZI was reduced from 0.021 min–1 (standard error – 0.00078 min–1) in the ND population to 0.011 min–1 (standard error – 0.00045 min–1) in T2D"
+      }
+    },
+    {
+      "what": "Model-derived fraction of glucose disposal that does not depend on insulin, computed from individual parameter estimates, in ND and T2D subjects",
+      "location": {
+        "where": "Abstract",
+        "quote": "the fraction of total glucose disposal independent of insulin was 72.8% ± 12.0% in the 238 ND subjects"
+      }
+    },
+    {
+      "what": "Covariate effects on insulin sensitivity SI and distribution volume V (T2D, BMI, test type, weight), taken from the authors' population model fit (Table 3)",
+      "location": {
+        "where": "Results, SI Decreases With BMI in Both ND and T2D",
+        "quote": "SI=(6.26e–5)*(1–0.479*T2D)*(1–0.345*IM)*(BMI/25.3)–2.14"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "glucose_effectiveness_gezi"
+  },
+  "detail": "The paper prints no measured glucose, insulin or other marker values, only minimal-model parameters and quantities derived from the authors' own fits (GEZI, SI, p2, V and the fraction of non-insulin-dependent disposal). The model has no series for these. Table 1 gives only subject characteristics, and the IVGTT glucose curves are not printed."
+}

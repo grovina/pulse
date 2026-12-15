@@ -1,0 +1,40 @@
+{
+  "paper": "koopen-2022",
+  "citation": {
+    "authors": "Koopen A, Witjes J, Wortelboer K et al.",
+    "title": "Duodenal Anaerobutyricum soehngenii infusion stimulates GLP-1 production, ameliorates glycaemic control and beneficially shapes the duodenal transcriptome in metabolic syndrome subjects: a randomised double-blind placebo-controlled cross-over study",
+    "journal": "Gut",
+    "year": 2022,
+    "doi": "10.1136/gutjnl-2020-323297",
+    "pmid": "34697034",
+    "pmcid": "PMC9279853"
+  },
+  "reported": [
+    {
+      "what": "Postprandial plasma GLP-1 curve (0, 20, 30, 60, 120 min) after a mixed meal, A. soehngenii vs placebo, drawn with shaded bands whose kind (SD, SEM or CI) is not stated; GLP-1 AUC shown only as individual paired points",
+      "location": {
+        "where": "Results, A. soehngenii L2-7 intake increases postprandial GLP-1 response; Figure 3A-B",
+        "quote": "A significant increase in postprandial plasma GLP-1 levels was observed upon A. soehngenii L2-7 treatment (figure 3A, B; p=0.021)."
+      }
+    },
+    {
+      "what": "24 h glucose variability (median absolute deviation of CGM glucose) lower after treatment than after placebo, shown only as individual paired points with a p-value",
+      "location": {
+        "where": "Results; Figure 3C",
+        "quote": "glucose excursions, determined as median absolute deviations (MADs) of continuous glucose measurements by FreeStyle Libre technology, were significantly diminished after A. soehngenii L2-7 intake compared with placebo infusion (figure 3C, p=0.045)."
+      }
+    },
+    {
+      "what": "Baseline characteristics of the 12 men with metabolic syndrome are printed only as medians with interquartile ranges (e.g. age, median 64, IQR 56-67)",
+      "location": {
+        "where": "Table 1, row 'Age (years)'",
+        "quote": "Age (years) | 64(56 – 67)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The only readable result is the GLP-1 curve, whose shaded bands are not labelled as SD, SEM or CI. The AUC and glucose MAD are plotted only as individual points, and the baseline table is medians with IQR, so no finding with a stated uncertainty can be entered."
+}

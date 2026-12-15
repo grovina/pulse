@@ -1,0 +1,124 @@
+{
+  "paper": "dreisoerner-2021",
+  "citation": {
+    "authors": "Dreisoerner A, Junker NM, Schlotz W, Heimrich J, Bloemeke S, Ditzen B, van Dick R",
+    "title": "Self-soothing touch and being hugged reduce cortisol responses to stress: A randomized controlled trial on stress, physical touch, and social identity",
+    "journal": "Comprehensive Psychoneuroendocrinology",
+    "year": 2021,
+    "doi": "10.1016/j.cpnec.2021.100091",
+    "pmid": "35757667",
+    "pmcid": "PMC9216399"
+  },
+  "population": {
+    "n": 159,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 21.78,
+      "sd": 3.38,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "159 participants (96 women, 62 men, 1 non-binary), recruited on a German university campus, aged 18 to 35 years (enrolment criterion). No regular smokers, no hormonal medication or oral contraception, no current illness. Not screened by a glucose test. Cortisol analysis used n = 152."
+  },
+  "protocols": [
+    {
+      "name": "pre_stress_baseline",
+      "description": "Lab session in the afternoon before the Trier Social Stress Test. Identity priming runs 0 to 30 min, with saliva sample 1 at 10 min and sample 2 at 30 min (Fig. 1). The stressor, the touch interventions and later samples are not entered. Participants abstained from food or coffee for 1 h before the session. Start hour is the mean start time in Table 1 (about 14.4 h).",
+      "duration_min": 31,
+      "start_hour": 14.4,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "pre_stress_salivary_cortisol",
+      "description": "Salivary cortisol, all participants pooled, at the two pre-stress samples (10 and 30 min of the session), read from the plot in Fig. 2A. Means and the ±95% CI error bars are read by eye, so the uncertainty is generous. Time is placed on the Fig. 1 clock (10' and 30'). The Fig. 2A axis labels the same samples -30 and -15 min.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "pre_stress_baseline"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 10,
+          "value": 18.3,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 16.3,
+            "high": 20.3,
+            "level": 95,
+            "n": 152
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 18.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 16.0,
+            "high": 20.0,
+            "level": 95,
+            "n": 152
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A (read from the plot; the numbers are not printed in the text)",
+        "quote": "Thick orange lines and dots (±95% CIs) indicate average trajectories."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol response to the Trier Social Stress Test (samples 3 to 6, +1 to +40 min), overall and by touch condition (Fig. 2A, Fig. 3, Table 3)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress_tsst"
+      }
+    },
+    {
+      "what": "Self-soothing touch and 20 s hug interventions, and the control paper-plane task: cortisol differences against control at each time (Table 3; mean difference -4.86 and -4.13 nmol/L overall)",
+      "missing": {
+        "kind": "input",
+        "name": "touch_intervention"
+      }
+    },
+    {
+      "what": "Heart rate in the preparation, speech and arithmetic phases of the TSST (Fig. 2B)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress_tsst"
+      }
+    },
+    {
+      "what": "Subjective-emotional responses (SERS tense arousal, self-conscious affect, anxiety) (Fig. 2C-E)",
+      "missing": {
+        "kind": "marker",
+        "name": "subjective_emotional_stress"
+      }
+    },
+    {
+      "what": "Identity manipulation (personal against social identity) and its interactions (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "social_identity_manipulation"
+      }
+    },
+    {
+      "what": "Cortisol trajectories by touch condition, read from Fig. 3 only: the pre-stress means are similar in all arms, and the arm-by-time means after the stressor are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

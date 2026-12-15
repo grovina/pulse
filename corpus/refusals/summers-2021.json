@@ -1,0 +1,33 @@
+{
+  "paper": "summers-2021",
+  "citation": {
+    "authors": "Summers SJ, Keegan RJ, Flood A et al.",
+    "title": "The Acute Readiness Monitoring Scale: Assessing Predictive and Concurrent Validation",
+    "journal": "Frontiers in Psychology",
+    "year": 2021,
+    "doi": "10.3389/fpsyg.2021.738519",
+    "pmid": "34630249",
+    "pmcid": "PMC8498198"
+  },
+  "reported": [
+    {
+      "what": "RMSSD before, immediately after, and 24 and 48 h after 24 h sleep deprivation, shown as mean and SD only in Figure 4; the text states only that there was no change",
+      "location": {
+        "where": "Results, responsiveness section; Figure 4 HRV panel",
+        "quote": "No change in HRV (RMSSD) was observed in response to sleep deprivation [LMEM: F(3, 79) = 1.16, p = 0.33]."
+      }
+    },
+    {
+      "what": "Cortisol awakening response (waking to 30 min post-waking) over the same four time points, figure only",
+      "location": {
+        "where": "Results, responsiveness section; Figure 4 cortisol panel",
+        "quote": "cortisol: LMEM: F(3, 81) = 4.69, p = 0.005"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "figure_only"
+  },
+  "detail": "The only physiology the model carries here (RMSSD) is printed as mean and SD only in Figure 4, with no numeric value or quotable text, and the post-deprivation recording time is after 08:00 rather than on waking; the other outcomes are psychometric scores the model has no series for."
+}

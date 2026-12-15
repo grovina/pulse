@@ -1,0 +1,40 @@
+{
+  "paper": "costi-2023",
+  "citation": {
+    "authors": "Costi S, Evers A, Jha MK et al.",
+    "title": "A randomized pilot study of the prophylactic effect of ketamine on laboratory-induced stress in healthy adults",
+    "journal": "Neurobiology of Stress",
+    "year": 2023,
+    "doi": "10.1016/j.ynstr.2022.100505",
+    "pmid": "36620306",
+    "pmcid": "PMC9813787"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol (ug/dL) at t-25, +0, +15, +30, +45 and +60 min around the Trier Social Stress Test, in the ketamine and midazolam arms. The stress response is the paper's main measurement, and the model has no psychosocial stress input.",
+      "location": {
+        "where": "Table 4, Salivary Cortisol, Midazolam row",
+        "quote": "Midazolam, M (SD) | 0.22 (0.34) | 0.22 (0.2) | 0.27 (0.18) | 0.22 (0.17) | 0.2 (0.14) | 0.18 (0.12)"
+      }
+    },
+    {
+      "what": "Salivary alpha amylase (U/mL) around the TSST in both arms. This is a sympathetic marker with no series in the model, and the TSST is the same missing input.",
+      "location": {
+        "where": "Table 4, Salivary alpha amylase, Midazolam row",
+        "quote": "Midazolam, M (SD) | 129.1 (43.5) | 270.8 (126.8) | 174.5 (81.6) | 153.7 (68.4) | 147.7 (64.4) | 135.6 (51)"
+      }
+    },
+    {
+      "what": "Ketamine 0.5 mg/kg or midazolam 0.045 mg/kg given IV one week before the TSST. The model has no ketamine or midazolam input and no week-long carry-over.",
+      "location": {
+        "where": "Abstract",
+        "quote": "randomized to receive either ketamine (0.5 mg/kg) or midazolam (0.045 mg/kg) intravenously one week prior to an acute stress"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "The cortisol and alpha-amylase curves are responses to the Trier Social Stress Test, and the model has no psychosocial stress input. Midazolam, the closest thing to a control arm, still had the TSST, and its only unstressed value is the t-25 sample, which can't be entered at minute 0. The ketamine and midazolam doses given a week earlier are inputs the model also lacks."
+}

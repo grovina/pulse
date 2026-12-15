@@ -1,0 +1,295 @@
+{
+  "paper": "shimy-2020",
+  "citation": {
+    "authors": "Shimy KJ, Feldman HA, Klein GL et al.",
+    "title": "Effects of Dietary Carbohydrate Content on Circulating Metabolic Fuel Availability in the Postprandial State",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2020,
+    "doi": "10.1210/jendso/bvaa062",
+    "pmid": "32666008",
+    "pmcid": "PMC7326475"
+  },
+  "population": {
+    "n": 29,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 42.1,
+      "sd": null,
+      "min": 20.0,
+      "max": 66.0
+    },
+    "bmi": {
+      "mean": 27.4,
+      "sd": 3.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "29 analysed adults (17 men, 12 women) with overweight or obesity (baseline BMI >=25), studied after 10-14% diet-induced weight loss, 10-15 weeks into weight-loss maintenance on a test diet. Age mean is the n-weighted mean of the three arms' means in Table 1 (46, 42, 38); the range 20-66 is the span of the arm ranges. BMI is the n-weighted mean of 'BMI at 24-hour admission' (26.7, 28.8, 26.9), with an approximate SD of 3.2 taken from the arm SDs (2.9, 3.6, 3.1). Table 1 gives 91%, 100% and 90% white."
+  },
+  "protocols": [
+    {
+      "name": "hc_breakfast",
+      "description": "High-carbohydrate diet (60% carbohydrate, 20% fat, 20% protein). Breakfast at 07:30 after the previous evening's 18:00 dinner and snack. Breakfast is 22.5% of the daily prescription of 2359 kcal (Table 1), which is 530.8 kcal. Grams: carbohydrate 530.8x0.6/4 = 79.6, fat 530.8x0.2/9 = 11.8, protein 530.8x0.2/4 = 26.5. Sampled at 0, 30, 60, 120, 180, 240 and 300 min.",
+      "duration_min": 301,
+      "start_hour": 7.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 79.6,
+          "fat_g": 11.8,
+          "protein_g": 26.5
+        }
+      ],
+      "prefast_hours": 13.5,
+      "assumed": [
+        "meals",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "mc_breakfast",
+      "description": "Moderate-carbohydrate diet (40% carbohydrate, 40% fat, 20% protein). Breakfast at 07:30. Breakfast is 22.5% of the daily prescription of 2337 kcal (Table 1), which is 525.8 kcal. Grams: carbohydrate 525.8x0.4/4 = 52.6, fat 525.8x0.4/9 = 23.4, protein 525.8x0.2/4 = 26.3.",
+      "duration_min": 301,
+      "start_hour": 7.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 52.6,
+          "fat_g": 23.4,
+          "protein_g": 26.3
+        }
+      ],
+      "prefast_hours": 13.5,
+      "assumed": [
+        "meals",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "lc_breakfast",
+      "description": "Low-carbohydrate diet (20% carbohydrate, 60% fat, 20% protein). Breakfast at 07:30. Breakfast is 22.5% of the daily prescription of 2424 kcal (Table 1), which is 545.4 kcal. Grams: carbohydrate 545.4x0.2/4 = 27.3, fat 545.4x0.6/9 = 36.4, protein 545.4x0.2/4 = 27.3.",
+      "duration_min": 301,
+      "start_hour": 7.5,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 27.3,
+          "fat_g": 36.4,
+          "protein_g": 27.3
+        }
+      ],
+      "prefast_hours": 13.5,
+      "assumed": [
+        "meals",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "hc_insulin_iauc",
+      "description": "Incremental insulin AUC (excursion from baseline, averaged over the 3 meals; adjusted model estimate) on the high-carbohydrate diet. Sampling at 0-300 min is the paper's schedule. The paper does not say how area below baseline is handled. The +/- is read as the standard error of the model estimate; the paper does not label it for this sentence.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "hc_breakfast"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 160.0,
+      "unit": "uU/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 15.0,
+        "n": 11
+      },
+      "location": {
+        "where": "Results, Hormones",
+        "quote": "160 ± 15 uU/mL × h in the HC group"
+      }
+    },
+    {
+      "id": "mc_insulin_iauc",
+      "description": "Incremental insulin AUC (excursion from baseline, averaged over the 3 meals; adjusted model estimate) on the moderate-carbohydrate diet. The +/- is read as the standard error.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "mc_breakfast"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 129.0,
+      "unit": "uU/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 17.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Hormones",
+        "quote": "129 ± 17uU/mL × h in the MC group"
+      }
+    },
+    {
+      "id": "lc_insulin_iauc",
+      "description": "Incremental insulin AUC (excursion from baseline, averaged over the 3 meals; adjusted model estimate) on the low-carbohydrate diet. The +/- is read as the standard error.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "lc_breakfast"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 54.0,
+      "unit": "uU/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 15.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Results, Hormones",
+        "quote": "54 ± 15 uU/mL × h in the LC group"
+      }
+    },
+    {
+      "id": "hc_glucagon_iauc",
+      "description": "Incremental glucagon AUC (adjusted model estimate, averaged over the 3 meals) on the high-carbohydrate diet. Glucagon was sampled at 0, 120 and 240 min and was missing in 4 HC subjects, so n=7. The +/- is read as the standard error.",
+      "marker": "glucagon",
+      "statistic": "incremental_area",
+      "protocols": [
+        "hc_breakfast"
+      ],
+      "times": [
+        0,
+        120,
+        240
+      ],
+      "below_baseline": "unstated",
+      "value": 61.0,
+      "unit": "pg/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 20.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Results, Hormones",
+        "quote": "61 ± 20 pg/mL × h in the HC group"
+      }
+    },
+    {
+      "id": "mc_glucagon_iauc",
+      "description": "Incremental glucagon AUC (adjusted model estimate) on the moderate-carbohydrate diet. Glucagon was missing in 2 MC subjects, so n=6. The +/- is read as the standard error.",
+      "marker": "glucagon",
+      "statistic": "incremental_area",
+      "protocols": [
+        "mc_breakfast"
+      ],
+      "times": [
+        0,
+        120,
+        240
+      ],
+      "below_baseline": "unstated",
+      "value": 82.0,
+      "unit": "pg/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 22.0,
+        "n": 6
+      },
+      "location": {
+        "where": "Results, Hormones",
+        "quote": "82 ± 22 pg/mL × h in the MC group"
+      }
+    },
+    {
+      "id": "lc_glucagon_iauc",
+      "description": "Incremental glucagon AUC (adjusted model estimate) on the low-carbohydrate diet. Glucagon was missing in 2 LC subjects, so n=8. The +/- is read as the standard error.",
+      "marker": "glucagon",
+      "statistic": "incremental_area",
+      "protocols": [
+        "lc_breakfast"
+      ],
+      "times": [
+        0,
+        120,
+        240
+      ],
+      "below_baseline": "unstated",
+      "value": 148.0,
+      "unit": "pg/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 19.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Hormones",
+        "quote": "148 ± 19 pg/mL × h in the LC group"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Total energy availability of glucose + BOHB + FFA (kcal/L), early and late postprandial means and decline rates, by diet (Results, Energy availability; Figs 2-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "energy_availability"
+      }
+    },
+    {
+      "what": "Insulin, glucagon, epinephrine, glucose, BOHB, FFA and lactate postprandial time courses by diet (Fig 4), read only as plotted",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Hunger and satiety visual analog scores",
+      "missing": {
+        "kind": "marker",
+        "name": "hunger_satiety_vas"
+      }
+    },
+    {
+      "what": "Meal Insulin-30 effect modification (log insulin slopes on the rate of EA decline)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    }
+  ]
+}

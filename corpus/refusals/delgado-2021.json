@@ -1,0 +1,40 @@
+{
+  "paper": "delgado-2021",
+  "citation": {
+    "authors": "Delgado I, Dexpert S, Sauvant J et al.",
+    "title": "Influence of pro-obesogenic dietary habits on stress-induced cognitive alterations in healthy adult volunteers",
+    "journal": "Neurobiology of Stress",
+    "year": 2021,
+    "doi": "10.1016/j.ynstr.2021.100353",
+    "pmid": "34189193",
+    "pmcid": "PMC8220106"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol, SBP, DBP, HR and VAS-stress time courses around the Trier Social Stress Test, for the whole sample and by diet group. The values appear only in Figure 3, and every post-baseline point depends on the TSST.",
+      "location": {
+        "where": "Results, TSST-induced stress response (Figure 3)",
+        "quote": "TSST-induced changes in SBP and DBP were also observed (Fig. 3B and C), with significant increases at T+20, regardless of dietary classification"
+      }
+    },
+    {
+      "what": "Verbal recognition memory and RVP attention scores before and after the TSST, by diet group. These are cognitive test scores, not physiological markers the model carries.",
+      "location": {
+        "where": "Results, Relationship between diet and TSST-induced cognitive alterations (Figure 4)",
+        "quote": "F(1,42) = 30.0, p < 0.001, η2 = 0.4 for immediate recognition"
+      }
+    },
+    {
+      "what": "hsCRP by diet group, shown only as bars in Figure 2 (log-transformed ANCOVA). hsCRP is not a model marker.",
+      "location": {
+        "where": "Results, Inflammatory profile (Figure 2)",
+        "quote": "F (1,42) = 8.8, p = 0.005, η2 = 0.1"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "The study's intervention is the Trier Social Stress Test, a psychosocial stressor the protocol cannot express. The only pre-stress physiology (resting HR, BP and cortisol) is printed in Figure 3 at T0 and T-30, and a baseline read only at minute 0 cannot train the model. The cognitive outcomes and hsCRP are markers the model does not carry."
+}

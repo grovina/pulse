@@ -1,0 +1,33 @@
+{
+  "paper": "olofsson-2021",
+  "citation": {
+    "authors": "Olofsson C, Eriksson M, Bragfors Helin AC et al.",
+    "title": "Effects of Acute Fructose Loading on Markers of Inflammation—A Pilot Study",
+    "journal": "Nutrients",
+    "year": 2021,
+    "doi": "10.3390/nu13093110",
+    "pmid": "34578989",
+    "pmcid": "PMC8465001"
+  },
+  "reported": [
+    {
+      "what": "Glucose and insulin after a pure 35 g fructose drink, Coca-Cola (17.5 g fructose + 17.5 g glucose) and a blueberry drink, with and without pizza, in T2D and healthy subjects (Figure 1, plot only). The exposure is fructose, which the carbohydrate input cannot distinguish from glucose.",
+      "location": {
+        "where": "Methods 2.2",
+        "quote": "fructose drink; 35 g fructose (20 cL)"
+      }
+    },
+    {
+      "what": "IL-6, MCP-1, IGFBP-1, IL-18, ICAM-1, VCAM-1 and LPS before and after the drinks, as medians (min, max)",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Levels of IL-6, MCP-1 (median pg/mL [min, max]) and IGFBP-1 (median µg/mL [min, max])"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "sugar_type"
+  },
+  "detail": "The exposure is pure fructose (35 g) and fructose/glucose mixtures at equal calories, which the carbohydrate input cannot tell from glucose, and the inflammatory outcomes are medians with ranges for markers the model lacks."
+}

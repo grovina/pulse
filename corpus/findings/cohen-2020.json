@@ -1,0 +1,205 @@
+{
+  "paper": "cohen-2020",
+  "citation": {
+    "authors": "Cohen A, Zemel OC, Colodner R et al.",
+    "title": "The Role of Endocrine Stress Systems and Sex Hormones in the Enhancing Effects of Stress on Mental Rotation Capabilities",
+    "journal": "Brain Sciences",
+    "year": 2020,
+    "doi": "10.3390/brainsci10110791",
+    "pmid": "33137903",
+    "pmcid": "PMC7693164"
+  },
+  "population": {
+    "n": 107,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 24.47,
+      "sd": 2.63,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.24,
+      "sd": 3.21,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "107 young adults (37 men, 70 women: 34 on oral contraceptives, 36 naturally cycling in the mid-luteal phase), recruited from college students. Age and BMI are the pooled mean (SD) from Methods 2.1. Participants reported no serious medical, gynecological or hormonal problems and were nonsmokers; no glucose-tolerance screening, so status is unselected."
+  },
+  "protocols": [
+    {
+      "name": "baseline_men",
+      "description": "Baseline (T1) saliva sample of the men, 8:00-8:30 a.m., before the TSST or control task; participants awake at least 1 h and had refrained from eating and drinking (except water) for at least 1 h",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male"
+      }
+    },
+    {
+      "name": "baseline_oc",
+      "description": "Baseline (T1) saliva sample of women taking oral contraceptives, 8:00-8:30 a.m., before the TSST or control task; same preparation as the men",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "traits": [
+          {
+            "name": "oral_contraceptive_use",
+            "what": "women in the OC group used contraceptive pills containing ethinylestradiol and gestodene",
+            "location": {
+              "where": "Methods 2.1 Participants",
+              "quote": "women in the OC group reported using contraceptive pills containing 25 mg of estradiol (ethinylestradiol) and 75 mg of progestin (gestodene)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "baseline_lp",
+      "description": "Baseline (T1) saliva sample of naturally cycling women tested on day 21 of the cycle (mid-luteal), 8:00-8:30 a.m., before the TSST or control task; same preparation as the men",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "traits": [
+          {
+            "name": "luteal_phase_day_21",
+            "what": "tested on day 21 of a regular menstrual cycle, not using oral contraceptives",
+            "location": {
+              "where": "Methods 2.1 Participants",
+              "quote": "reported for testing to the research laboratory on the twenty-first day of their cycle"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_salivary_cortisol_men",
+      "description": "Baseline salivary cortisol (T1) in men, mean (SD)",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.54,
+      "unit": "µg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.39,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, column Men (N = 37), M (SD)",
+        "quote": "Cortisol (µg/dL) | 0.54 (0.39)"
+      }
+    },
+    {
+      "id": "baseline_salivary_cortisol_oc",
+      "description": "Baseline salivary cortisol (T1) in women on oral contraceptives, mean (SD)",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_oc"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.58,
+      "unit": "µg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.32,
+        "n": 34
+      },
+      "location": {
+        "where": "Table 1, column OC (N = 34), M (SD)",
+        "quote": "Cortisol (µg/dL) | 0.58 (0.32)"
+      }
+    },
+    {
+      "id": "baseline_salivary_cortisol_lp",
+      "description": "Baseline salivary cortisol (T1) in luteal-phase women, mean (SD)",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_lp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.56,
+      "unit": "µg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.39,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 1, column LP (N = 36), M (SD)",
+        "quote": "Cortisol (µg/dL) | 0.56 (0.39)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol at T2-T4 after the TSST or control task, by group (described in text; values not printed in this paper)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase (sAA) at baseline (Table 1) and after the TSST",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    },
+    {
+      "what": "Salivary testosterone, estradiol and progesterone at baseline (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "sex_hormones_saliva"
+      }
+    },
+    {
+      "what": "Mental rotation scores before and after TSST or control (Table 2) and their correlations with cortisol reactivity and estradiol",
+      "missing": {
+        "kind": "marker",
+        "name": "mental_rotation_score"
+      }
+    },
+    {
+      "what": "Trier social stress test exposure",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress_tsst"
+      }
+    }
+  ]
+}
