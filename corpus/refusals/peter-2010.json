@@ -1,0 +1,40 @@
+{
+  "paper": "peter-2010",
+  "citation": {
+    "authors": "Peter A, Kantartzis K, Machann J et al.",
+    "title": "Relationships of Circulating Sex Hormone–Binding Globulin With Metabolic Traits in Humans",
+    "journal": "Diabetes",
+    "year": 2010,
+    "doi": "10.2337/db10-0179",
+    "pmid": "20841609",
+    "pmcid": "PMC2992779"
+  },
+  "reported": [
+    {
+      "what": "Circulating SHBG correlated negatively with fasting glycemia after adjustment for sex, age and total body fat. SHBG is the measured exposure and the model has no series for it, so it cannot be the partner of a correlation.",
+      "location": {
+        "where": "Results, Relationship between circulating SHBG and metabolic characteristics in 225 subjects",
+        "quote": "SHBG levels were negatively associated with fasting glycemia (r = −0.17, P = 0.009)"
+      }
+    },
+    {
+      "what": "Serum SHBG was higher in females than in males (mean ± SE). SHBG is not a marker the model carries.",
+      "location": {
+        "where": "Results, Characteristics of all 225 subjects",
+        "quote": "Circulating SHBG was lower in males than females (means ± SE; 24.8 ± 1.1 vs. 56.2 ± 4.3 mM, P < 0.0001)"
+      }
+    },
+    {
+      "what": "Table 1 baseline fasting glucose is printed as a median with a range, not a mean with SD or SEM. The same holds for 2-h glucose, fasting and 2-h insulin, and OGTT and clamp insulin sensitivity. The 9-month lifestyle intervention is also not an input the model has.",
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mM)', Baseline column (footnote: data represent unadjusted medians (range))",
+        "quote": "Fasting glucose (mM) | 5.17 (4.33–7.42)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "shbg"
+  },
+  "detail": "The paper is an association study centred on circulating SHBG, which the model has no series for. Its only metabolic table gives medians with ranges, and no baseline OGTT or clamp value is printed as a mean with SD or SEM."
+}

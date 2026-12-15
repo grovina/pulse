@@ -1,0 +1,199 @@
+{
+  "paper": "derooij-2009",
+  "citation": {
+    "authors": "de Rooij SR, Nijpels G, Nilsson PM et al.",
+    "title": "Low-Grade Chronic Inflammation in the Relationship between Insulin Sensitivity and Cardiovascular Disease (RISC) Population",
+    "journal": "Diabetes Care",
+    "year": 2009,
+    "doi": "10.2337/dc08-1795",
+    "pmid": "19366964",
+    "pmcid": "PMC2699728"
+  },
+  "population": {
+    "n": 1313,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 43.8,
+      "sd": 8.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "RISC cohort: clinically healthy, nondiabetic European men and women aged 30-60 years (591 men, 45%), analysed group n = 1,313. Age is mean ± SD from Table 1 'All' column; the 30-60 range is an enrolment criterion, so min and max are left null."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Basal clinic or fasting-sample measurements in the RISC cohort. The paper does not give the time of day or the fast length, so a fasted morning is assumed.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "heart_rate_all",
+      "description": "Resting heart rate, whole cohort, mean ± SD (median of three automatic measurements per person)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 68.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 1313
+      },
+      "location": {
+        "where": "Table 1, row 'Heart rate (bpm)', column 'All'",
+        "quote": "Heart rate (bpm) | 68 ± 10"
+      }
+    },
+    {
+      "id": "sbp_all",
+      "description": "Systolic blood pressure, whole cohort, mean ± SD",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 117.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.0,
+        "n": 1313
+      },
+      "location": {
+        "where": "Table 1, row 'SBP (mmHg)', column 'All'",
+        "quote": "SBP (mmHg) | 117 ± 12"
+      }
+    },
+    {
+      "id": "dbp_all",
+      "description": "Diastolic blood pressure, whole cohort, mean ± SD",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 74.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 1313
+      },
+      "location": {
+        "where": "Table 1, row 'DBP (mmHg)', column 'All'",
+        "quote": "DBP (mmHg) | 74 ± 8"
+      }
+    },
+    {
+      "id": "fat_mass_all",
+      "description": "Fat mass (body weight minus bioimpedance fat-free mass), whole cohort, mean ± SD",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 20.9,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.9,
+        "n": 1313
+      },
+      "location": {
+        "where": "Table 1, row 'Fat mass (kg)', column 'All'",
+        "quote": "Fat mass (kg) | 20.9 ± 8.9"
+      }
+    },
+    {
+      "id": "fasting_c_peptide_all",
+      "description": "Fasting C-peptide, whole cohort, mean ± SD",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 540.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 232.0,
+        "n": 1313
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting C-peptide (pmol/l)', column 'All'",
+        "quote": "Fasting C-peptide (pmol/l) | 540 ± 232"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "WBC and ESR values, their quartile splits, and their Spearman correlations and standardized regression coefficients with cardiometabolic markers (Tables 1-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "white_blood_cell_count"
+      }
+    },
+    {
+      "what": "Insulin sensitivity M/I from the hyperinsulinemic-euglycemic clamp (median with IQR; clamp insulin infused at 240 pmol/min/m2, a rate rather than a plasma level)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Fasting insulin, proinsulin, 2-h glucose and 2-h insulin, triglycerides, alcohol intake (medians with IQR, Table 1 'All')",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Waist circumference and HDL cholesterol means ± SD (Table 1 'All')",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_circumference"
+      }
+    },
+    {
+      "what": "Sex-specific and quartile-specific means for heart rate, blood pressure, fat mass and C-peptide (Table 1): the quartile groups are chosen by WBC or ESR, and no SD is printed",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    }
+  ]
+}

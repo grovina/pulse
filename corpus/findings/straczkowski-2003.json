@@ -1,0 +1,219 @@
+{
+  "paper": "straczkowski-2003",
+  "citation": {
+    "authors": "Straczkowski M, Kowalska I, Nikolajuk A et al.",
+    "title": "Plasma interleukin 8 concentrations in obese subjects with impaired glucose tolerance",
+    "journal": "Cardiovascular Diabetology",
+    "year": 2003,
+    "doi": "10.1186/1475-2840-2-5",
+    "pmid": "12793907",
+    "pmcid": "PMC162167"
+  },
+  "population": {
+    "n": 44,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "44 markedly overweight or obese subjects (BMI > 27.8 kg/m2) without previously diagnosed glucose disturbance; by OGTT 27 had NGT (12 men, 15 women) and 17 had IGT (7 men, 10 women). Age and BMI are given per arm (Table 1, mean ± SD) in the protocol overrides. The paper prints no min or max."
+  },
+  "protocols": [
+    {
+      "name": "fasted_ngt",
+      "description": "Fasting venous samples after an overnight fast in obese subjects with normal glucose tolerance (NGT arm, n=27)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 40.89,
+          "sd": 11.76,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.62,
+          "sd": 3.19,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "fasted_igt",
+      "description": "Fasting venous samples after an overnight fast in obese subjects with impaired glucose tolerance (IGT arm, n=17)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 42.41,
+          "sd": 5.79,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.93,
+          "sd": 3.99,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "17 obese subjects with IGT by WHO criteria on OGTT",
+            "location": {
+              "where": "Methods, first paragraph",
+              "quote": "17 had IGT (7 men and 10 women) according to WHO criteria"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ngt_fasting_glucose",
+      "description": "Fasting plasma glucose in obese NGT subjects (Table 2, NGT column)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.41,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.49,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose (mmol/l)', NGT group column",
+        "quote": "Fasting glucose (mmol/l) | 5.41 ± 0.49"
+      }
+    },
+    {
+      "id": "igt_fasting_glucose",
+      "description": "Fasting plasma glucose in obese IGT subjects (Table 2, IGT column)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.65,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose (mmol/l)', IGT group column",
+        "quote": "Fasting glucose (mmol/l) | 5.41 ± 0.49 | 6.10 ± 0.65"
+      }
+    },
+    {
+      "id": "ngt_fasting_insulin",
+      "description": "Fasting plasma insulin in obese NGT subjects (Table 2, NGT column)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 138.37,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 113.23,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting insulin (pmol/l)', NGT group column",
+        "quote": "Fasting insulin (pmol/l) | 138.37 ± 113.23"
+      }
+    },
+    {
+      "id": "igt_fasting_insulin",
+      "description": "Fasting plasma insulin in obese IGT subjects (Table 2, IGT column)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 154.44,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 38.65,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting insulin (pmol/l)', IGT group column",
+        "quote": "Fasting insulin (pmol/l) | 138.37 ± 113.23 | 154.44 ± 38.65"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Postload (2 h OGTT) glucose and insulin in NGT and IGT (Table 2). The paper does not print the glucose dose of the OGTT.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Plasma IL-8 fasting, after OGTT and after clamp, and the correlations of IL-8 with other variables (Table 3, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "interleukin_8"
+      }
+    },
+    {
+      "what": "Euglycemic hyperinsulinemic clamp (insulin 50 mU/kg/h, about 550 pmol/L, glucose held at 5.0 mmol/L) and the M/FFM glucose uptake per kg of fat-free mass (Table 2). Insulin is given as an approximate level and the uptake is per fat-free mass.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Plasma lipids (TC, TG, HDL-C, LDL-C) and HbA1c (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

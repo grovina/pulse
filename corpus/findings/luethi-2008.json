@@ -1,0 +1,108 @@
+{
+  "paper": "luethi-2008",
+  "citation": {
+    "authors": "Luethi M, Meier B, Sandi C",
+    "title": "Stress Effects on Working Memory, Explicit Memory, and Implicit Memory for Neutral and Emotional Stimuli in Healthy Men",
+    "journal": "Frontiers in Behavioral Neuroscience",
+    "year": 2008,
+    "doi": "10.3389/neuro.08.005.2008",
+    "pmid": "19169362",
+    "pmcid": "PMC2628592"
+  },
+  "population": {
+    "n": 35,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.4,
+      "sd": 2.9,
+      "min": 20.0,
+      "max": 34.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Thirty-five healthy male student volunteers (19 stress, 16 control), age M ± SD 23.4 ± 2.9, range 20-34. The control arm (n = 16) is the one entered. Subjects were medication-free and refrained from exercise, smoking, eating and alcohol for at least 1 h before testing."
+  },
+  "protocols": [
+    {
+      "name": "control_afternoon_session",
+      "description": "Control group: 30 min relaxation (sample 1 at t30), then memory testing starting at t30 with no stressor (sample 2 at t45, 15 min after memory testing began, sample 3 at t86, end of memory testing). Tested in the second half of the day (11-13 h, 14-16 h or 16-18 h); the clock hour and the food state are not given precisely, so start_hour 14.0 and norm_center are assumed. Methods give a 25 min relaxation phase but Table 1 gives 30 min; Table 1 timing is used. No meals are entered.",
+      "duration_min": 87,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_salivary_cortisol_curve",
+      "description": "Salivary free cortisol in the unstressed control group at three samples: end of relaxation (t30), 15 min after the start of memory testing (t45) and end of memory testing (t86). Sample times follow Methods and Table 1 (control group).",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "control_afternoon_session"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 8.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.7,
+            "n": 16
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 9.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 3.2,
+            "n": 16
+          }
+        },
+        {
+          "t_min": 86,
+          "value": 10.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 3.2,
+            "n": 16
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Salivary cortisol levels (control values)",
+        "quote": "at baseline (M = 10.0 nmol/L, SD = 3.9 vs. M = 8.6 nmol/L, SD = 4.7), but they were elevated in the stress group 15 min after the beginning of the testing phase [M = 23.2 nmol/L, SD = 13.6 vs. M = 9.6 nmol/L, SD = 3.2; t(20.5) = 4.2, p < 0.001] and at the end of the testing phase [M = 15.6 nmol/L, SD = 7.2 vs. M = 10.6 nmol/L, SD = 3.2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol in the TSST stress group (baseline 10.0, 23.2 and 15.6 nmol/L at the three samples; Results, Salivary cortisol levels)",
+      "missing": {
+        "kind": "input",
+        "name": "trier_social_stress_test"
+      }
+    },
+    {
+      "what": "Memory task scores: verbal and spatial explicit memory, reading span, perceptual and contextual priming, and conditioning ratings (Table 2, Figure 1), by group",
+      "missing": {
+        "kind": "marker",
+        "name": "memory_performance"
+      }
+    },
+    {
+      "what": "Pokemon CS pos and CS neg rating scores plotted by group (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

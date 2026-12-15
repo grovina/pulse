@@ -1,0 +1,438 @@
+{
+  "paper": "mingrone-2008",
+  "citation": {
+    "authors": "Mingrone G, Manco M, Valera Mora ME et al.",
+    "title": "Influence of Maternal Obesity on Insulin Sensitivity and Secretion in Offspring",
+    "journal": "Diabetes Care",
+    "year": 2008,
+    "doi": "10.2337/dc08-0432",
+    "pmid": "18535193",
+    "pmcid": "PMC2518362"
+  },
+  "population": {
+    "n": 67,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 23.8,
+      "sd": 4.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "67 young adult offspring (39 women, 28 men) of obese mothers (Ob group, n=52 in Table 1) or normal-weight mothers (control, n=15). Control subjects were screened for no diabetes, IGT or IFG; the Ob group was not screened, and it included one diabetic and 8 IGT subjects. Arm-specific age and BMI are from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_control_women",
+      "description": "75 g OGTT after a 12-14 h overnight fast, samples every 30 min for 2 h; women, offspring of normal-weight mothers",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 23.75,
+          "sd": 2.96,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 21.45,
+          "sd": 3.07,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "ogtt_control_men",
+      "description": "75 g OGTT after a 12-14 h overnight fast, samples every 30 min for 2 h; men, offspring of normal-weight mothers",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 26.0,
+          "sd": 5.74,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.8,
+          "sd": 2.83,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "ogtt_ob_women",
+      "description": "75 g OGTT after a 12-14 h overnight fast, samples every 30 min for 2 h; women, offspring of obese mothers",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 23.63,
+          "sd": 4.43,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 34.94,
+          "sd": 8.53,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "maternal_obesity",
+            "what": "mother with BMI of 30 kg/m2 or more before and during pregnancy",
+            "location": {
+              "where": "Research Design and Methods, Offspring of obese mothers",
+              "quote": "Maternal obesity was defined as a documented BMI of ≥30 kg/m2 before and during pregnancy."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_ob_men",
+      "description": "75 g OGTT after a 12-14 h overnight fast, samples every 30 min for 2 h; men, offspring of obese mothers",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 24.41,
+          "sd": 4.83,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.55,
+          "sd": 5.31,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "maternal_obesity",
+            "what": "mother with BMI of 30 kg/m2 or more before and during pregnancy",
+            "location": {
+              "where": "Research Design and Methods, Offspring of obese mothers",
+              "quote": "Maternal obesity was defined as a documented BMI of ≥30 kg/m2 before and during pregnancy."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "glucose_mean_control_women",
+      "description": "Mean OGTT plasma glucose, women offspring of normal-weight mothers",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 5.33,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.3,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Mean glucose (mmol/l)', Women, Control group",
+        "quote": "Mean glucose (mmol/l) | Women | 5.33 ± 1.30"
+      }
+    },
+    {
+      "id": "glucose_mean_control_men",
+      "description": "Mean OGTT plasma glucose, men offspring of normal-weight mothers",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 5.98,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.17,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, row 'Mean glucose (mmol/l)', Men, Control group",
+        "quote": "Men | 5.98 ± 1.17"
+      }
+    },
+    {
+      "id": "glucose_mean_ob_women",
+      "description": "Mean OGTT plasma glucose, women offspring of obese mothers",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ob_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 6.91,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.69,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, row 'Mean glucose (mmol/l)', Women, Ob group",
+        "quote": "Women | 5.33 ± 1.30 | 6.91 ± 1.69‡"
+      }
+    },
+    {
+      "id": "glucose_mean_ob_men",
+      "description": "Mean OGTT plasma glucose, men offspring of obese mothers",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ob_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 6.82,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.35,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Mean glucose (mmol/l)', Men, Ob group",
+        "quote": "Men | 5.98 ± 1.17 | 6.82 ± 1.35"
+      }
+    },
+    {
+      "id": "insulin_mean_control_women",
+      "description": "Mean OGTT plasma insulin, women offspring of normal-weight mothers",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 351.05,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 168.42,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 'Mean insulin (pmol/l)', Women, Control group",
+        "quote": "Mean insulin (pmol/l) | Women | 351.05 ± 168.42"
+      }
+    },
+    {
+      "id": "insulin_mean_control_men",
+      "description": "Mean OGTT plasma insulin, men offspring of normal-weight mothers",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 206.71,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 85.59,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, row 'Mean insulin (pmol/l)', Men, Control group",
+        "quote": "Men | 206.71 ± 85.59"
+      }
+    },
+    {
+      "id": "insulin_mean_ob_women",
+      "description": "Mean OGTT plasma insulin, women offspring of obese mothers",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ob_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 589.37,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 472.17,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, row 'Mean insulin (pmol/l)', Women, Ob group",
+        "quote": "Women | 351.05 ± 168.42 | 589.37 ± 472.17"
+      }
+    },
+    {
+      "id": "insulin_mean_ob_men",
+      "description": "Mean OGTT plasma insulin, men offspring of obese mothers",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ob_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 575.07,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 300.45,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Mean insulin (pmol/l)', Men, Ob group",
+        "quote": "Men | 206.71 ± 85.59 | 575.07 ± 300.45*"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "OGIS insulin sensitivity index by sex and group (Table 1, abstract)",
+      "missing": {
+        "kind": "marker",
+        "name": "ogis"
+      }
+    },
+    {
+      "what": "Total and fasting insulin secretion from the C-peptide model, in nmol/m2 and pmol/min/m2 (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_surface_area"
+      }
+    },
+    {
+      "what": "Beta-cell glucose sensitivity by sex and group (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "beta_cell_glucose_sensitivity"
+      }
+    },
+    {
+      "what": "Adiponectin by sex and group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Fasting leptin and DXA fat mass by sex and group (Table 1); single fasting samples at minute 0, not entered",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Regression, multivariate ANOVA and correlation results (Tables 2 and 3, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficients"
+      }
+    },
+    {
+      "what": "Per-timepoint glucose, insulin and C-peptide OGTT curves are not tabulated",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

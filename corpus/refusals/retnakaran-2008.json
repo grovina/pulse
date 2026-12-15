@@ -1,0 +1,40 @@
+{
+  "paper": "retnakaran-2008",
+  "citation": {
+    "authors": "Retnakaran R, Qi Y, Sermer M et al.",
+    "title": "Isolated Hyperglycemia at 1 Hour on Oral Glucose Tolerance Test in Pregnancy Resembles Gestational Diabetes Mellitus in Predicting Postpartum Metabolic Dysfunction",
+    "journal": "Diabetes Care",
+    "year": 2008,
+    "doi": "10.2337/dc08-0126",
+    "pmid": "18356402",
+    "pmcid": "PMC2453676"
+  },
+  "reported": [
+    {
+      "what": "Fasting, 1-h, 2-h and 3-h glucose on the 100-g antepartum OGTT, by glucose tolerance group, as median (IQR) only (Table 1). The paper prints no means or SDs for these glucose values.",
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/l)'",
+        "quote": "Fasting glucose (mmol/l) | 4.2 (4.0–4.5) | 4.4 (4.2–4.6) | 4.5 (4.2–4.8) | 4.8 (4.5–5.1) | 4.6 (4.4–5.1)"
+      }
+    },
+    {
+      "what": "Insulin sensitivity (ISOGTT) and beta-cell function (insulinogenic index/HOMA-IR) in pregnancy are reported as median (IQR) only. These are derived indices, not model markers.",
+      "location": {
+        "where": "Table 1, row 'ISOGTT'",
+        "quote": "ISOGTT | 5.5 (3.6–7.5) | 5.4 (3.7–7.6) | 3.6 (2.8–5.2) | 3.4 (2.8–4.6) | 3.3 (2.3–5.2)"
+      }
+    },
+    {
+      "what": "AUCgluc is printed as mean ± SD by group, but no unit or sampling times are printed in the table. The postpartum values appear only in Figure 1 box plots.",
+      "location": {
+        "where": "Table 1, row 'AUCgluc'",
+        "quote": "AUCgluc | 19.5 ± 2.2 | 20.8 ± 2.4 | 24.3 ± 1.4 | 24.9 ± 1.2 | 27.7 ± 2.3"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "The paper's glucose values are medians with interquartile ranges, which the statistics cannot hold. The only mean ± SD for a model marker is AUCgluc, which has no printed unit, and the postpartum OGTT results appear only in a box-plot figure."
+}

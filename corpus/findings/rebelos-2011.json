@@ -1,0 +1,180 @@
+{
+  "paper": "rebelos-2011",
+  "citation": {
+    "authors": "Rebelos E, Muscelli E, Natali A et al.",
+    "title": "Body Weight, Not Insulin Sensitivity or Secretion, May Predict Spontaneous Weight Changes in Nondiabetic and Prediabetic Subjects",
+    "journal": "Diabetes",
+    "year": 2011,
+    "doi": "10.2337/db11-0217",
+    "pmid": "21617179",
+    "pmcid": "PMC3121437"
+  },
+  "population": {
+    "n": 1048,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 44.0,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "RISC cohort, 1,048 clinically healthy Europeans aged 30-60 who attended the 3-year follow-up (577 women, 471 men per Fig. 1). Mean age 44 from the abstract. About 9% had IGT, so status is unselected. Findings use the weight-stable men and women of Table 2 (baseline measurements), each with its own arm override.",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "European descent",
+        "location": {
+          "where": "Discussion, paragraph 1",
+          "quote": "The RISC cohort is composed of relatively young, essentially healthy women and men of European descent."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_men_stable",
+      "description": "Fasting morning blood sample at baseline, weight-stable men (Table 2)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 44.0,
+          "sd": 9.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.7,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_women_stable",
+      "description": "Fasting morning blood sample at baseline, weight-stable women (Table 2)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 45.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.1,
+          "sd": 3.9,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_men_stable",
+      "description": "Baseline fasting plasma glucose, weight-stable men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men_stable"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.21,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.49,
+        "n": 281
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose', Weight stable / Men column",
+        "quote": "Fasting glucose (mmol/L)* | 5.23 ± 0.53 | 4.93 ± 0.6 | 5.21 ± 0.49 | 4.98 ± 0.51 | 5.12 ± 0.48 | 4.94 ± 0.70"
+      }
+    },
+    {
+      "id": "fasting_glucose_women_stable",
+      "description": "Baseline fasting plasma glucose, weight-stable women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women_stable"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.98,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.51,
+        "n": 349
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose', Weight stable / Women column",
+        "quote": "Fasting glucose (mmol/L)* | 5.23 ± 0.53 | 4.93 ± 0.6 | 5.21 ± 0.49 | 4.98 ± 0.51 | 5.12 ± 0.48 | 4.94 ± 0.70"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "2-h OGTT glucose by weight category (Table 2). The gainer rows duplicate the fasting values (5.12 ± 0.48 and 4.94 ± 0.70), so the row looks misprinted.",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Clamp M value, M/I and steady-state insulin, given as median [IQR] (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Fasting insulin secretion, total insulin output, glucose sensitivity and AIR, given as median [IQR] (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Odds ratios for weight gain or loss by waist and insulin sensitivity (Fig. 4)",
+      "missing": {
+        "kind": "operator",
+        "name": "odds_ratio"
+      }
+    },
+    {
+      "what": "3-year weight and BMI changes (Table 3, median [IQR])",
+      "missing": {
+        "kind": "timescale",
+        "name": "years_of_weight_change"
+      }
+    }
+  ]
+}

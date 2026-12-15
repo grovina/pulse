@@ -1,0 +1,40 @@
+{
+  "paper": "utzschneider-2009",
+  "citation": {
+    "authors": "Utzschneider KM, Prigeon RL, Faulenbach MV et al.",
+    "title": "Oral Disposition Index Predicts the Development of Future Diabetes Above and Beyond Fasting and 2-h Glucose Levels",
+    "journal": "Diabetes Care",
+    "year": 2009,
+    "doi": "10.2337/dc08-1478",
+    "pmid": "18957530",
+    "pmcid": "PMC2628704"
+  },
+  "reported": [
+    {
+      "what": "Fasting glucose, 2-h glucose, fasting insulin, HOMA-S, early insulin response and incremental insulin/glucose area at the 75 g OGTT, by glucose tolerance group. They are printed as medians with interquartile ranges, not as means with SD or SEM.",
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (pmol/l)', NGT column",
+        "quote": "Fasting insulin (pmol/l) | 66 (36)"
+      }
+    },
+    {
+      "what": "Baseline oral disposition index by glucose tolerance group and by progressor status. It is printed as a median with an interquartile range.",
+      "location": {
+        "where": "Results, DIO was associated with the development of diabetes over 10 years",
+        "quote": "NGT median 0.90 [interquartile range 0.40] vs. 1.72 [1.42] mM−1"
+      }
+    },
+    {
+      "what": "Logistic regression odds ratio for 10-year diabetes per unit ln(DIO). It is an outcome-prediction statistic, not a physiological level.",
+      "location": {
+        "where": "Results, DIO was associated with the development of diabetes over 10 years",
+        "quote": "odds ratio [OR] 0.40 [95% CI 0.25–0.66], P < 0.001"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every OGTT marker value is printed as a median with an interquartile range, and the other statistics are regression slopes, odds ratios or ROC areas, so none can be entered as a finding. Only age and BMI are printed as means with an SD or SEM."
+}

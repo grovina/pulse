@@ -1,0 +1,218 @@
+{
+  "paper": "maahs-2010",
+  "citation": {
+    "authors": "Maahs DM, Hokanson JE, Wang H et al.",
+    "title": "Lipoprotein Subfraction Cholesterol Distribution Is Proatherogenic in Women With Type 1 Diabetes and Insulin Resistance",
+    "journal": "Diabetes",
+    "year": 2010,
+    "doi": "10.2337/db09-1626",
+    "pmid": "20393149",
+    "pmcid": "PMC2889778"
+  },
+  "population": {
+    "n": 42,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "42 nondiabetic control subjects (22 women, 20 men) from the CACTI clamp substudy, recruited from friends and spouses of the type 1 diabetes cohort, with no history of CAD. Only the control arms are entered. Age and BMI are given per sex arm from Table 1 (mean ± SD)."
+  },
+  "protocols": [
+    {
+      "name": "control_women_fasting",
+      "description": "Nondiabetic control women, fasting baseline samples drawn over the final 30 min before the clamp, after a standard dinner and an overnight fast (clamp itself not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 44.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.8,
+          "sd": 4.3,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "control_men_fasting",
+      "description": "Nondiabetic control men, fasting baseline samples drawn over the final 30 min before the clamp, after a standard dinner and an overnight fast (clamp itself not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 47.0,
+          "sd": 6.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.2,
+          "sd": 3.6,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_women_fasting_glucose",
+      "description": "Fasting glucose in nondiabetic control women (Table 1, Women, Control column)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_women_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 92.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', Women Control column",
+        "quote": "Fasting glucose (mg/dl) | 92 ± 6"
+      }
+    },
+    {
+      "id": "control_women_baseline_insulin",
+      "description": "Baseline insulin before the clamp in nondiabetic control women (Table 1, Women, Control column)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_women_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.0,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 1, row 'Baseline insulin', Women Control column",
+        "quote": "Baseline insulin (μU/ml) | 8 ± 2"
+      }
+    },
+    {
+      "id": "control_men_fasting_glucose",
+      "description": "Fasting glucose in nondiabetic control men (Table 1, Men, Control column)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_men_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 99.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', Men Control column",
+        "quote": "Fasting glucose (mg/dl) | 99 ± 9"
+      }
+    },
+    {
+      "id": "control_men_baseline_insulin",
+      "description": "Baseline insulin before the clamp in nondiabetic control men (Table 1, Men, Control column)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_men_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 10.0,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'Baseline insulin', Men Control column",
+        "quote": "Baseline insulin (μU/ml) | 10 ± 5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Type 1 diabetes arms (fasting glucose, insulin, lipids, glucose infusion rate): overnight IV regular insulin and exogenous insulin therapy, with no C-peptide-based endogenous insulin (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "intravenous_insulin_overnight"
+      }
+    },
+    {
+      "what": "Three-stage hyperinsulinemic-euglycemic clamp (4, 8, 40 mU/m2/min). Only the final-stage insulin is printed (Table 1), not the first two stages' plasma levels",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Glucose infusion rate in mg/kg fat-free mass/min (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "FPLC lipoprotein subfraction cholesterol distribution, differences by diabetes, sex, insulin resistance tertiles and visceral fat (Figures 2-6)",
+      "missing": {
+        "kind": "marker",
+        "name": "lipoprotein_subfraction_cholesterol"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Fasting triglycerides in control women and men (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

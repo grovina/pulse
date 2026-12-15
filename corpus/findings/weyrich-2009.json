@@ -1,0 +1,215 @@
+{
+  "paper": "weyrich-2009",
+  "citation": {
+    "authors": "Weyrich P, Staiger H, Stančáková A et al.",
+    "title": "Common polymorphisms within the NR4A3 locus, encoding the orphan nuclear receptor Nor-1, are associated with enhanced β-cell function in non-diabetic subjects",
+    "journal": "BMC Medical Genetics",
+    "year": 2009,
+    "doi": "10.1186/1471-2350-10-77",
+    "pmid": "19682370",
+    "pmcid": "PMC2741445"
+  },
+  "population": {
+    "n": 1495,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 39.0,
+      "sd": 13.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 28.6,
+      "sd": 8.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "TÜF/TULIP cohort: 1495 non-diabetic subjects from Southern Germany (506 male, 989 female). 10% had impaired fasting glucose, 9.5% impaired glucose tolerance and 7.6% both, so the group is unselected for glucose tolerance. Age and BMI are mean ± SD from Table 1. The METSIM arm (5265 Finnish men) is a separate arm with its own age and BMI."
+  },
+  "protocols": [
+    {
+      "name": "tuf_fasting",
+      "description": "TÜF/TULIP fasting sample after a 12 h fast (the OGTT is not entered because the glucose dose is not printed)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "metsim_fasting",
+      "description": "METSIM fasting sample in Finnish men before the OGTT",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 58.0,
+          "sd": 6.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.8,
+          "sd": 3.8,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "tuf_fasting_glucose",
+      "description": "Fasting plasma glucose in the TÜF/TULIP cohort (Table 1, mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "tuf_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.55,
+        "n": 1495
+      },
+      "location": {
+        "where": "Table 1, TÜF/TULIP column",
+        "quote": "Fasting glucose (mM) | 5.10 ± 0.55"
+      }
+    },
+    {
+      "id": "tuf_fasting_insulin",
+      "description": "Fasting plasma insulin in the TÜF/TULIP cohort (Table 1, mean ± SD)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "tuf_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 62.4,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 51.2,
+        "n": 1495
+      },
+      "location": {
+        "where": "Table 1, TÜF/TULIP column",
+        "quote": "Fasting insulin (pM) | 62.4 ± 51.2"
+      }
+    },
+    {
+      "id": "metsim_fasting_glucose",
+      "description": "Fasting plasma glucose in non-diabetic METSIM men (Table 1, mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "metsim_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.69,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 5265
+      },
+      "location": {
+        "where": "Table 1, METSIM column",
+        "quote": "Fasting glucose (mM) | 5.10 ± 0.55 | 5.69 ± 0.50"
+      }
+    },
+    {
+      "id": "metsim_fasting_insulin",
+      "description": "Fasting plasma insulin in non-diabetic METSIM men (Table 1, mean ± SD)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "metsim_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 48.6,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 33.8,
+        "n": 5265
+      },
+      "location": {
+        "where": "Table 1, METSIM column",
+        "quote": "Fasting insulin (pM) | 62.4 ± 51.2 | 48.6 ± 33.8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose at 120 min and insulin at 30 min of the OGTT, both cohorts (Table 1). The paper says the OGTT followed WHO recommendations but does not print the glucose dose.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "C-peptide, AUC C-peptide-to-AUC glucose ratio and AUC insulin30-to-glucose30 ratio, OGTT (Tables 3 and 4). The ratios are the authors' own indices and the OGTT dose is not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Genotype-specific values by NR4A3 SNP (rs1526267, rs12686676, rs10819699) for BMI, glucose, HOMA, clamp insulin sensitivity and insulin secretion indices (Tables 3 and 4). The model has no genotype trait to condition on.",
+      "missing": {
+        "kind": "population",
+        "name": "genotype_arms"
+      }
+    },
+    {
+      "what": "Clamp insulin sensitivity (U) in the 506-subject subgroup (Table 3); the unit 'U' is not defined in the paper and the model has no such series",
+      "missing": {
+        "kind": "marker",
+        "name": "clamp_insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Body fat percentage by bioelectrical impedance (Tables 1 and 3); the model carries fat mass in kg, not percent",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    },
+    {
+      "what": "NR4A3 gene expression in human islets and adipose tissue by qPCR (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "nr4a3_expression"
+      }
+    }
+  ]
+}

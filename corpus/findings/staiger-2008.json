@@ -1,0 +1,196 @@
+{
+  "paper": "staiger-2008",
+  "citation": {
+    "authors": "Staiger H, Machicao F, Schäfer SA et al.",
+    "title": "Polymorphisms within the Novel Type 2 Diabetes Risk Locus MTNR1B Determine β-Cell Function",
+    "journal": "PLoS ONE",
+    "year": 2008,
+    "doi": "10.1371/journal.pone.0003962",
+    "pmid": "19088850",
+    "pmcid": "PMC2597741"
+  },
+  "population": {
+    "n": 1578,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 40.0,
+      "sd": 13.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 28.9,
+      "sd": 8.2,
+      "min": 16.3,
+      "max": 76.9
+    },
+    "status": "unselected",
+    "description": "1,578 non-diabetic subjects from the Tübingen Family Study (1044 women, 534 men), mostly with a family history of type 2 diabetes or impaired fasting glycaemia; 1139 NGT, 439 IFG and/or IGT. Age and BMI are mean (SD) from Table 1. The BMI range is the cohort range given in the Discussion.",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "At least 99.5% of the TÜF participants are of European ancestry",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "At least 99.5% of the TÜF participants are of European ancestry."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_with_runin",
+      "description": "10 h overnight fast, a 30 min fasted run-in (to represent the fasting sample), then 75 g OGTT at minute 30; samples at 0, 30, 60, 90 and 120 min after the load, so 150 min after arm start",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose in the whole cohort, taken as the mean over the fasted run-in",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_with_runin"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.11,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.55,
+        "n": 1578
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mM)'",
+        "quote": "Fasting glucose (mM) | 5.11±0.55"
+      }
+    },
+    {
+      "id": "glucose_120min",
+      "description": "Plasma glucose 120 min after the 75 g OGTT load",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_with_runin"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 6.27,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.66,
+        "n": 1578
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose, 120 min OGTT (mM)'",
+        "quote": "Glucose, 120 min OGTT (mM) | 6.27±1.66"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting plasma insulin in the whole cohort, taken as the mean over the fasted run-in",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_with_runin"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 63.7,
+      "unit": "pM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 52.9,
+        "n": 1578
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (pM)'",
+        "quote": "Fasting insulin (pM) | 63.7±52.9"
+      }
+    },
+    {
+      "id": "insulin_30min",
+      "description": "Plasma insulin 30 min after the 75 g OGTT load",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_with_runin"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 493.0,
+      "unit": "pM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 393.0,
+        "n": 1578
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin, 30 min OGTT (pM)'",
+        "quote": "Insulin, 30 min OGTT (pM) | 493±393"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Genotype-specific means (MTNR1B SNPs rs10830962, rs4753426, rs12804291, rs10830963, rs3781638) for glucose, HOMA-IR, ISI, insulin secretion indices and disposition index (Tables 3 and 4)",
+      "missing": {
+        "kind": "population",
+        "name": "genotype_arms_not_entered"
+      }
+    },
+    {
+      "what": "IVGTT C-peptide and glucose curves by genotype (Figure 2, means±SD, plotted only, 0.3 g/kg bolus)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Hyperinsulinemic-euglycemic clamp insulin sensitivity (ISI clamp, subgroup N = 513; 40 mU/m2/min insulin infusion rate, no plasma insulin level printed)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Derived indices: HOMA-IR, Matsuda ISI, first-phase insulin secretion, insulinogenic index, AUC C-pep/AUC glc, disposition index (Tables 3 and 4, by genotype only)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "Proinsulin and C-peptide OGTT values and proinsulin conversion ratios (Methods; no cohort-level values printed)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,587 @@
+{
+  "paper": "chavez-2009",
+  "citation": {
+    "authors": "Chavez AO, Molina-Carrion M, Abdul-Ghani MA et al.",
+    "title": "Circulating Fibroblast Growth Factor-21 Is Elevated in Impaired Glucose Tolerance and Type 2 Diabetes and Correlates With Muscle and Hepatic Insulin Resistance",
+    "journal": "Diabetes Care",
+    "year": 2009,
+    "doi": "10.2337/dc09-0684",
+    "pmid": "19487637",
+    "pmcid": "PMC2713625"
+  },
+  "population": {
+    "n": 41,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "41 subjects in good general health: 8 lean NGT, 9 obese NGT, 12 IFG/IGT, 12 type 2 diabetes. Age and BMI are given per arm. Per-arm SDs were computed as SE x sqrt(n) from Table 1 (means ± SE). Sex is not reported."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_lean_ngt",
+      "description": "Lean NGT: 30 min of baseline sampling, then a 75 g oral glucose load, sampled for 2 h. The load is at minute 30, so the 2-h sample is at minute 150.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "healthy",
+        "age_years": {
+          "mean": 40.0,
+          "sd": 14.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.0,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "ogtt_obese_ngt",
+      "description": "Obese NGT: 30 min of baseline sampling, then a 75 g oral glucose load, sampled for 2 h. The 2-h sample is at minute 150.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "unselected",
+        "age_years": {
+          "mean": 45.0,
+          "sd": 6.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.0,
+          "sd": 6.0,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "ogtt_igt",
+      "description": "IFG/IGT subjects: 30 min of baseline sampling, then a 75 g oral glucose load, sampled for 2 h. The 2-h sample is at minute 150.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "unselected",
+        "age_years": {
+          "mean": 44.0,
+          "sd": 10.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.0,
+          "sd": 6.9,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "ogtt_t2d",
+      "description": "Type 2 diabetic subjects: 30 min of baseline sampling, then a 75 g oral glucose load, sampled for 2 h. The 2-h sample is at minute 150.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "unselected",
+        "age_years": {
+          "mean": 54.0,
+          "sd": 6.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 34.0,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetic subjects",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "12 with type 2 diabetes"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "lean_fasting_glucose",
+      "description": "Fasting plasma glucose, lean NGT. Table 1 does not say when it was drawn, so it is read as the baseline run-in.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_lean_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 92.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, column Lean subjects with NGT",
+        "quote": "Fasting plasma glucose (mg/dl) | 92 ± 5"
+      }
+    },
+    {
+      "id": "lean_2h_glucose",
+      "description": "2-h plasma glucose after the 75 g OGTT, lean NGT",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_lean_ngt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 98.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, column Lean subjects with NGT",
+        "quote": "2-h glucose (mg/dl) | 98 ± 4"
+      }
+    },
+    {
+      "id": "lean_fasting_insulin",
+      "description": "Fasting plasma insulin, lean NGT",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_lean_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.6,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, column Lean subjects with NGT",
+        "quote": "Fasting plasma insulin (μU/ml) | 2.6 ± 0.7"
+      }
+    },
+    {
+      "id": "lean_fasting_ffa",
+      "description": "Fasting free fatty acids, lean NGT",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_lean_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 477.0,
+      "unit": "ueq/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 39.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, column Lean subjects with NGT",
+        "quote": "Fasting free fatty acids (μEq/l) | 477 ± 39"
+      }
+    },
+    {
+      "id": "obese_fasting_glucose",
+      "description": "Fasting plasma glucose, obese NGT",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_obese_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 96.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Obese subjects with NGT",
+        "quote": "Fasting plasma glucose (mg/dl) | 92 ± 5 | 96 ± 3"
+      }
+    },
+    {
+      "id": "obese_2h_glucose",
+      "description": "2-h plasma glucose after the 75 g OGTT, obese NGT",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_obese_ngt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 102.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Obese subjects with NGT",
+        "quote": "2-h glucose (mg/dl) | 98 ± 4 | 102 ± 7"
+      }
+    },
+    {
+      "id": "obese_fasting_insulin",
+      "description": "Fasting plasma insulin, obese NGT",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_obese_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 3.8,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Obese subjects with NGT",
+        "quote": "Fasting plasma insulin (μU/ml) | 2.6 ± 0.7 | 3.8 ± 1"
+      }
+    },
+    {
+      "id": "obese_fasting_ffa",
+      "description": "Fasting free fatty acids, obese NGT",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_obese_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 510.0,
+      "unit": "ueq/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 48.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Obese subjects with NGT",
+        "quote": "Fasting free fatty acids (μEq/l) | 477 ± 39 | 510 ± 48*"
+      }
+    },
+    {
+      "id": "igt_fasting_glucose",
+      "description": "Fasting plasma glucose, IFG/IGT. Table 1 does not say when it was drawn, so it is read as the baseline run-in.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 105.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, column Subjects with IFG/IGT",
+        "quote": "Fasting plasma glucose (mg/dl) | 92 ± 5 | 96 ± 3 | 105 ± 2*"
+      }
+    },
+    {
+      "id": "igt_2h_glucose",
+      "description": "2-h plasma glucose after the 75 g OGTT, IFG/IGT",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_igt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 140.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, column Subjects with IFG/IGT",
+        "quote": "2-h glucose (mg/dl) | 98 ± 4 | 102 ± 7 | 140 ± 6*"
+      }
+    },
+    {
+      "id": "igt_fasting_insulin",
+      "description": "Fasting plasma insulin, IFG/IGT",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.8,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, column Subjects with IFG/IGT",
+        "quote": "Fasting plasma insulin (μU/ml) | 2.6 ± 0.7 | 3.8 ± 1 | 9.8 ± 2*†"
+      }
+    },
+    {
+      "id": "igt_fasting_ffa",
+      "description": "Fasting free fatty acids, IFG/IGT",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 585.0,
+      "unit": "ueq/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 36.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, column Subjects with IFG/IGT",
+        "quote": "Fasting free fatty acids (μEq/l) | 477 ± 39 | 510 ± 48* | 585 ± 36*"
+      }
+    },
+    {
+      "id": "t2d_fasting_glucose",
+      "description": "Fasting plasma glucose, type 2 diabetes. Table 1 does not say when it was drawn, so it is read as the baseline run-in.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_t2d"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 152.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 12.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, column Type 2 diabetic subjects",
+        "quote": "Fasting plasma glucose (mg/dl) | 92 ± 5 | 96 ± 3 | 105 ± 2* | 152 ± 12*†"
+      }
+    },
+    {
+      "id": "t2d_2h_glucose",
+      "description": "2-h plasma glucose after the 75 g OGTT, type 2 diabetes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_t2d"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 244.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 23.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, column Type 2 diabetic subjects",
+        "quote": "2-h glucose (mg/dl) | 98 ± 4 | 102 ± 7 | 140 ± 6* | 244 ± 23*†"
+      }
+    },
+    {
+      "id": "t2d_fasting_insulin",
+      "description": "Fasting plasma insulin, type 2 diabetes",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_t2d"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.3,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, column Type 2 diabetic subjects",
+        "quote": "Fasting plasma insulin (μU/ml) | 2.6 ± 0.7 | 3.8 ± 1 | 9.8 ± 2*† | 11.3 ± 2*†"
+      }
+    },
+    {
+      "id": "t2d_fasting_ffa",
+      "description": "Fasting free fatty acids, type 2 diabetes",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_t2d"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 639.0,
+      "unit": "ueq/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 27.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, column Type 2 diabetic subjects",
+        "quote": "Fasting free fatty acids (μEq/l) | 477 ± 39 | 510 ± 48* | 585 ± 36* | 639 ± 27*†"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma FGF-21 levels by group, and its correlations with insulin sensitivity, glycaemia, BMI and the hepatic and adipocyte insulin resistance indices (Figures 1-3, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "fgf21"
+      }
+    },
+    {
+      "what": "Insulin-stimulated glucose disposal Rd during the 80 mU/m2/min clamp, and EGP (Table 1). The plasma insulin level during the clamp is not printed.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Plasma insulin, C-peptide and FFA at 15-min intervals during the OGTT, mentioned in Methods but not tabulated",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Blood pressure, lipids, A1C, HOMA-IR, and the hepatic and adipocyte insulin resistance indices (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

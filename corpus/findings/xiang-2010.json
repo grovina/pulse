@@ -1,0 +1,242 @@
+{
+  "paper": "xiang-2010",
+  "citation": {
+    "authors": "Xiang AH, Kawakubo M, Trigo E, Buchanan TA et al.",
+    "title": "Declining β-Cell Compensation for Insulin Resistance in Hispanic Women With Recent Gestational Diabetes Mellitus",
+    "journal": "Diabetes Care",
+    "year": 2010,
+    "doi": "10.2337/dc09-1493",
+    "pmid": "19933993",
+    "pmcid": "PMC2809290"
+  },
+  "population": {
+    "n": 60,
+    "sex": "female",
+    "age_years": {
+      "mean": 32.6,
+      "sd": 5.6,
+      "min": 22.0,
+      "max": 42.6
+    },
+    "bmi": {
+      "mean": 30.6,
+      "sd": 4.9,
+      "min": 18.2,
+      "max": 45.4
+    },
+    "status": "unselected",
+    "description": "Sixty nondiabetic Hispanic (Latino) women with recent gestational diabetes at baseline (28 normal and 32 impaired glucose tolerance). Age and BMI are baseline mean (SD) and range from Table 1.",
+    "traits": [
+      {
+        "name": "recent_gestational_diabetes",
+        "what": "Latino women managed for gestational diabetes mellitus, studied 15 to 30 months postpartum",
+        "location": {
+          "where": "Research Design and Methods",
+          "quote": "all Latino women referred to Los Angeles County Women's Hospital for management of gestational diabetes mellitus"
+        }
+      },
+      {
+        "name": "ancestry_hispanic",
+        "what": "both parents and at least three of four grandparents from Mexico, Guatemala, or El Salvador",
+        "location": {
+          "where": "Research Design and Methods",
+          "quote": "both parents and at least three of four grandparents from Mexico, Guatemala, or El Salvador"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_75g",
+      "description": "75 g dextrose OGTT after an 8-12 h overnight fast; 30 min fasting run-in before the load; samples before and at 15, 30, 60, 90, 120 min",
+      "duration_min": 151,
+      "start_hour": 7.5,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_ogtt",
+      "description": "Baseline fasting plasma glucose before the OGTT, as a mean over the run-in",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 96.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.5,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, baseline, column Mean ± SD",
+        "quote": "Fasting glucose (mg/dl)‡ | 96.8 ± 8.5"
+      }
+    },
+    {
+      "id": "glucose_2h_ogtt",
+      "description": "Baseline 2-h plasma glucose in the 75 g OGTT (minute 120 after the load)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 142.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 30.4,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, baseline, column Mean ± SD",
+        "quote": "2-h glucose (mg/dl)‡ | 142.6 ± 30.4"
+      }
+    },
+    {
+      "id": "fasting_ffa_ogtt",
+      "description": "Baseline fasting plasma free fatty acids from the OGTT fasting sample",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 500.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 205.0,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, baseline, column Mean ± SD",
+        "quote": "Fasting FFA (μmol/l) | 500 ± 205"
+      }
+    },
+    {
+      "id": "fasting_leptin_ogtt",
+      "description": "Baseline fasting plasma leptin from the OGTT fasting sample",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.8,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.5,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, baseline, column Mean ± SD",
+        "quote": "Leptin (ng/ml) | 11.8 ± 4.5"
+      }
+    },
+    {
+      "id": "fasting_triglycerides_baseline",
+      "description": "Baseline fasting triglycerides (Table 1 labels them fasting; subjects came after an 8-12 h overnight fast), entered in the fasted run-in; the day of the draw is not stated",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 136.1,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 71.2,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, baseline, column Mean ± SD",
+        "quote": "Fasting triglycerides (mg/dl) | 136.1 ± 71.2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting and 2-h insulin and 30-min incremental insulin, printed as geometric means ± SD (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "IVGTT-derived SI, AIRg and disposition index at baseline and by visit month (Table 1, Figure 1; IVGTT includes a later insulin infusion)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Adiponectin, CRP and IL-6 baseline levels",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Rates of change over follow-up and mixed-model regression associations between DI decline and weight, adiponectin, CRP (Tables 1 and 2, Results)",
+      "missing": {
+        "kind": "timescale",
+        "name": "years_of_follow_up"
+      }
+    },
+    {
+      "what": "Fasting total, HDL and LDL cholesterol at baseline (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Body percent fat by bioelectrical impedance at baseline",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    },
+    {
+      "what": "Mean weight, DI, SI and AIRg by visit month, plotted with 95% CIs (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

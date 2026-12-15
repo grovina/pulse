@@ -1,0 +1,227 @@
+{
+  "paper": "pasarica-2009",
+  "citation": {
+    "authors": "Pasarica M, Sereda OR, Redman LM et al.",
+    "title": "Reduced Adipose Tissue Oxygenation in Human Obesity",
+    "journal": "Diabetes",
+    "year": 2009,
+    "doi": "10.2337/db08-1098",
+    "pmid": "19074987",
+    "pmcid": "PMC2646071"
+  },
+  "population": {
+    "n": 21,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Twenty-one men (11) and women (10): 9 lean (BMI 20-25) and 12 overweight/obese (BMI 27-35), of whom 6 had type 2 diabetes. Age and BMI are given per arm (Table 1, mean ± SD; BMI ranges from Results).",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "lean_fasted",
+      "description": "Lean group, fasting blood sample after an overnight fast (Table 1)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 22.6,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.1,
+          "sd": 1.0,
+          "min": 20.4,
+          "max": 23.8
+        },
+        "status": "unselected",
+        "traits": []
+      }
+    },
+    {
+      "name": "overweight_obese_fasted",
+      "description": "Overweight/obese group (6 of 12 with type 2 diabetes), fasting blood sample after an overnight fast (Table 1)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 38.9,
+          "sd": 15.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.7,
+          "sd": 1.9,
+          "min": 28.9,
+          "max": 34.7
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "six of the twelve overweight/obese subjects had type 2 diabetes",
+            "location": {
+              "where": "Results, Overweight/obese subjects have lower AT pO2",
+              "quote": "six overweight/obese subjects with type 2 diabetes"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "lean_fasting_glucose",
+      "description": "Fasting glucose, lean group (blood drawn after an overnight fast)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', lean column",
+        "quote": "Fasting glucose (mg/dl) | 89 ± 3"
+      }
+    },
+    {
+      "id": "oo_fasting_glucose",
+      "description": "Fasting glucose, overweight/obese group (includes 6 with type 2 diabetes)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overweight_obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 110.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 27.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', overweight/obese column",
+        "quote": "Fasting glucose (mg/dl) | 89 ± 3 | 110 ± 27"
+      }
+    },
+    {
+      "id": "lean_fasting_insulin",
+      "description": "Fasting insulin, lean group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.0,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', lean column",
+        "quote": "Fasting insulin (μU/ml) | 4.9 ± 2.0"
+      }
+    },
+    {
+      "id": "oo_fasting_insulin",
+      "description": "Fasting insulin, overweight/obese group (includes 6 with type 2 diabetes)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overweight_obese_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 14.4,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.6,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', overweight/obese column",
+        "quote": "Fasting insulin (μU/ml) | 4.9 ± 2.0 | 14.4 ± 9.6"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Adipose tissue pO2 (mmHg) in lean and overweight/obese subjects, and its correlations with percent fat (Table 1, Fig. 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipose_tissue_po2"
+      }
+    },
+    {
+      "what": "Abdominal subcutaneous adipose tissue temperature (Table 1); the model's temp marker is core temperature",
+      "missing": {
+        "kind": "marker",
+        "name": "adipose_tissue_temperature"
+      }
+    },
+    {
+      "what": "Glucose disposal rate during the euglycemic-hyperinsulinemic clamp, in mg/min per kg fat-free mass (Table 1); the unit is not convertible and the clamp plasma insulin was not printed",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Adipose gene expression, capillary density, adipocyte size and cytokine release (Table 2, Fig. 2-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipose_gene_expression"
+      }
+    },
+    {
+      "what": "Percent body fat, waist and body weight (Table 1) are not modelled as markers other than via fat_mass, which is not printed in kg",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

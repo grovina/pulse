@@ -1,0 +1,33 @@
+{
+  "paper": "kim-2001",
+  "citation": {
+    "authors": "Kim J, Choi S, Kong B et al.",
+    "title": "Insulin secretion and sensitivity during oral glucose tolerance test in Korean lean elderly women",
+    "journal": "Journal of Korean Medical Science",
+    "year": 2001,
+    "doi": "10.3346/jkms.2001.16.5.592",
+    "pmid": "11641528",
+    "pmcid": "PMC3057583"
+  },
+  "reported": [
+    {
+      "what": "Insulin AUC during the 2 h OGTT in NGT and diabetic elderly lean women (mean ± unlabelled spread). The sampling minutes are not printed in the text I had, and the unit is given without a time component.",
+      "location": {
+        "where": "Abstract",
+        "quote": "the AUC(ins), a marker of total insulin secretion, decreased significantly in diabetic group [0.53 (-0.44 -1.45) vs. 0.18 (0.00 -1.11), p=0.03 and 306+/-165 vs. 199+/-78 pmol/L, p=0.02 respectively]"
+      }
+    },
+    {
+      "what": "C-peptide AUC in the NGT, IGT and diabetic groups (mean ± unlabelled spread). The sampling minutes are not printed in the text I had.",
+      "location": {
+        "where": "Abstract",
+        "quote": "A significant difference was found in the AUC(c-peptide) among each group (221+/-59 vs. 206+/-34 vs. 149+/-51 pmol/L, p=0.001 for each)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "time_not_printed"
+  },
+  "detail": "Only the abstract was available, so the OGTT sampling minutes are unknown, and the ± spread is not labelled as SD or SEM. An area cannot be entered without its sampling times, and a stated uncertainty needs a label, so no finding could be written."
+}

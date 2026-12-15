@@ -1,0 +1,378 @@
+{
+  "paper": "larsson-2009",
+  "citation": {
+    "authors": "Larsson CA, Gullberg B, Råstam L et al.",
+    "title": "Salivary cortisol differs with age and sex and shows inverse associations with WHR in Swedish women: a cross-sectional study",
+    "journal": "BMC Endocrine Disorders",
+    "year": 2009,
+    "doi": "10.1186/1472-6823-9-16",
+    "pmid": "19545400",
+    "pmcid": "PMC2711063"
+  },
+  "population": {
+    "n": 1671,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 48.0,
+      "sd": 12.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Randomly selected Vara (Sweden) population sample, 838 women and 833 men aged 30-75 years, 81% participation; pregnant women and users of cortisone were excluded. Age mean 48 (SD 12) in both sexes from Table 1. BMI is given per arm below. Table 1 means are age-adjusted (footnote). n for 2 h glucose is the group n minus the printed missing values (838-33 and 833-32)."
+  },
+  "protocols": [
+    {
+      "name": "women_fasted",
+      "description": "Women, morning visit after a 10 h overnight fast: fasting glucose and supine blood pressure (Table 1, age-adjusted means)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 48.0,
+          "sd": 12.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.8,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "men_fasted",
+      "description": "Men, morning visit after a 10 h overnight fast: fasting glucose and supine blood pressure (Table 1, age-adjusted means)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 48.0,
+          "sd": 12.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.9,
+          "sd": 4.6,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "women_ogtt",
+      "description": "Women, 75 g standard oral glucose load after a 10 h overnight fast, 2 h glucose at 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 48.0,
+          "sd": 12.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.8,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "men_ogtt",
+      "description": "Men, 75 g standard oral glucose load after a 10 h overnight fast, 2 h glucose at 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 48.0,
+          "sd": 12.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.9,
+          "sd": 4.6,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "women_fasting_glucose",
+      "description": "Fasting plasma glucose, women (age-adjusted mean, SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.1,
+        "n": 838
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting p-glucose', women columns m and sd",
+        "quote": "Fasting p-glucose, mmol L-1 | 0 | 5.3 | 1.1 | 0 | 5.5 | 1.1 | 0.001"
+      }
+    },
+    {
+      "id": "men_fasting_glucose",
+      "description": "Fasting plasma glucose, men (age-adjusted mean, SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.1,
+        "n": 833
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting p-glucose', men columns m and sd",
+        "quote": "Fasting p-glucose, mmol L-1 | 0 | 5.3 | 1.1 | 0 | 5.5 | 1.1 | 0.001"
+      }
+    },
+    {
+      "id": "women_glucose_2h",
+      "description": "Plasma glucose 2 h after the 75 g OGTT, women (age-adjusted mean, SD; insulin-treated excluded)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 5.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.1,
+        "n": 805
+      },
+      "location": {
+        "where": "Table 1, row '2 h p-glucose', women columns m and sd",
+        "quote": "2 h p-glucose, mmol L-1 | 33 | 5.8 | 2.1 | 32 | 5.5 | 2.2 | 0.017"
+      }
+    },
+    {
+      "id": "men_glucose_2h",
+      "description": "Plasma glucose 2 h after the 75 g OGTT, men (age-adjusted mean, SD; insulin-treated excluded)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.2,
+        "n": 801
+      },
+      "location": {
+        "where": "Table 1, row '2 h p-glucose', men columns m and sd",
+        "quote": "2 h p-glucose, mmol L-1 | 33 | 5.8 | 2.1 | 32 | 5.5 | 2.2 | 0.017"
+      }
+    },
+    {
+      "id": "women_sbp",
+      "description": "Supine systolic blood pressure at the fasted morning visit, women",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 121.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.0,
+        "n": 838
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic BP', women columns m and sd",
+        "quote": "Systolic BP, mm Hg | 0 | 121 | 14 | 0 | 125 | 14 | <0.001"
+      }
+    },
+    {
+      "id": "men_sbp",
+      "description": "Supine systolic blood pressure at the fasted morning visit, men",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 125.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.0,
+        "n": 833
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic BP', men columns m and sd",
+        "quote": "Systolic BP, mm Hg | 0 | 121 | 14 | 0 | 125 | 14 | <0.001"
+      }
+    },
+    {
+      "id": "women_dbp",
+      "description": "Supine diastolic blood pressure at the fasted morning visit, women",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 69.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 838
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic BP', women columns m and sd",
+        "quote": "Diastolic BP, mm Hg | 0 | 69 | 9 | 0 | 72 | 9 | <0.001"
+      }
+    },
+    {
+      "id": "men_dbp",
+      "description": "Supine diastolic blood pressure at the fasted morning visit, men",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 72.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 833
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic BP', men columns m and sd",
+        "quote": "Diastolic BP, mm Hg | 0 | 69 | 9 | 0 | 72 | 9 | <0.001"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Morning (0800) and evening (2200) salivary cortisol geometric means by sex and age group (Tables 1 and 2): the unit is printed 'mmol L-1' (a misprint for nmol/L), and only quartiles q1-q3 are given, with no CI or SD of the logs",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Correlation between morning and evening salivary cortisol (r 0.297 women, 0.240 men; Results, Sex-differences): the cortisol unit is a misprint and the samples were self-collected at home with no protocol the model can run",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Δ-cortisol (log morning minus log evening cortisol) by sex and age (Tables 1, 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "delta_cortisol_log_ratio"
+      }
+    },
+    {
+      "what": "WHR, waist and hip circumference by quartile of morning, evening and Δ-cortisol (Tables 3-5, Figures 1-3), and odds ratios and regression results",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_hip_ratio"
+      }
+    },
+    {
+      "what": "Waist circumference, hip circumference, WHR and BMI of the whole sample (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_hip_ratio"
+      }
+    }
+  ]
+}

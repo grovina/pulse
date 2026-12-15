@@ -1,0 +1,373 @@
+{
+  "paper": "haus-2009",
+  "citation": {
+    "authors": "Haus JM, Kashyap SR, Kasumov T et al.",
+    "title": "Plasma Ceramides Are Elevated in Obese Subjects With Type 2 Diabetes and Correlate With the Severity of Insulin Resistance",
+    "journal": "Diabetes",
+    "year": 2009,
+    "doi": "10.2337/db08-1228",
+    "pmid": "19008343",
+    "pmcid": "PMC2628606"
+  },
+  "population": {
+    "n": 27,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Pooled group of 14 lean healthy control subjects with normal glucose tolerance on a 75-g OGTT and 13 obese type 2 diabetic patients, so the pooled status is unselected. Arm-specific status, age and BMI are given in each protocol. Their SDs were computed as SE x sqrt(n) from Table 1 means ± SE."
+  },
+  "protocols": [
+    {
+      "name": "control_fasted",
+      "description": "Healthy control subjects, morning after a 12-h overnight fast; fasting blood sample before the clamp",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 40.0,
+          "sd": 15.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.3,
+          "sd": 3.7,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "t2d_fasted",
+      "description": "Obese type 2 diabetic patients, morning after a 12-h overnight fast; fasting blood sample before the clamp",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 50.0,
+          "sd": 10.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.9,
+          "sd": 3.6,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes, mean A1C 7.5%, diet or sulfonylurea treated",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "Thirteen subjects had type 2 diabetes, and 14 were healthy nondiabetic control subjects."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose, control subjects (Table 1, mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.0,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, Control subjects column",
+        "quote": "FPG (mg/dl) | 91 ± 2"
+      }
+    },
+    {
+      "id": "t2d_fasting_glucose",
+      "description": "Fasting plasma glucose, type 2 diabetic patients (Table 1, mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 151.0,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 17.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Type 2 diabetic patients column",
+        "quote": "FPG (mg/dl) | 91 ± 2 | 151 ± 17"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting plasma insulin, control subjects (Table 1, mean ± SE)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.6,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, Control subjects column",
+        "quote": "FPI (μU/ml) | 5.6 ± 0.6"
+      }
+    },
+    {
+      "id": "t2d_fasting_insulin",
+      "description": "Fasting plasma insulin, type 2 diabetic patients (Table 1, mean ± SE)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 14.0,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.4,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Type 2 diabetic patients column",
+        "quote": "FPI (μU/ml) | 5.6 ± 0.6 | 14.0 ± 1.4"
+      }
+    },
+    {
+      "id": "control_fasting_ffa",
+      "description": "Fasting plasma free fatty acids, control subjects (Table 1, mean ± SE)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 495.0,
+      "unit": "umol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 48.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, Control subjects column",
+        "quote": "F-FFA (μmol/l) | 495 ± 48"
+      }
+    },
+    {
+      "id": "t2d_fasting_ffa",
+      "description": "Fasting plasma free fatty acids, type 2 diabetic patients (Table 1, mean ± SE)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 887.0,
+      "unit": "umol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 77.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Type 2 diabetic patients column",
+        "quote": "F-FFA (μmol/l) | 495 ± 48 | 887 ± 77"
+      }
+    },
+    {
+      "id": "control_fasting_tg",
+      "description": "Fasting triglycerides, control subjects (Table 1, mean ± SE)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 86.0,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 12.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, Control subjects column",
+        "quote": "TG (mg/dl) | 86 ± 12"
+      }
+    },
+    {
+      "id": "t2d_fasting_tg",
+      "description": "Fasting triglycerides, type 2 diabetic patients (Table 1, mean ± SE)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 188.0,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 23.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, Type 2 diabetic patients column",
+        "quote": "TG (mg/dl) | 86 ± 12 | 188 ± 23"
+      }
+    },
+    {
+      "id": "control_basal_egp",
+      "description": "Basal endogenous glucose production (tritiated glucose tracer), control subjects, mean ± SE",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.7,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 14
+      },
+      "location": {
+        "where": "Results, Metabolic characteristics",
+        "quote": "Basal endogenous glucose production (EGP) (mg · kg−1 · min−1) was increased in type 2 diabetic patients (2.1 ± 0.1) versus control subjects (1.7 ± 0.1)"
+      }
+    },
+    {
+      "id": "t2d_basal_egp",
+      "description": "Basal endogenous glucose production (tritiated glucose tracer), type 2 diabetic patients, mean ± SE",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.1,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 13
+      },
+      "location": {
+        "where": "Results, Metabolic characteristics",
+        "quote": "Basal endogenous glucose production (EGP) (mg · kg−1 · min−1) was increased in type 2 diabetic patients (2.1 ± 0.1) versus control subjects (1.7 ± 0.1)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma ceramide subspecies (C18:1, C18:0, C20:0, C24:1, C24:0) and total ceramide, control vs type 2 diabetes (Results, Fig. 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "ceramide"
+      }
+    },
+    {
+      "what": "Plasma TNF-alpha concentration, control vs type 2 diabetes (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "tnf_alpha"
+      }
+    },
+    {
+      "what": "Insulin-stimulated glucose disposal in the 80 mU/m2/min euglycemic clamp (4.9 vs 9.6 mg/kg/min). Plasma insulin during the clamp is not printed, only the infusion rate",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Spearman correlations of ceramide subspecies with glucose disposal, TNF-alpha and triglycerides (Figs. 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "ceramide"
+      }
+    },
+    {
+      "what": "Basal hepatic insulin resistance index (30.3 vs 9.4 mg/kg/min x uU/ml)",
+      "missing": {
+        "kind": "marker",
+        "name": "hepatic_insulin_resistance_index"
+      }
+    },
+    {
+      "what": "Total cholesterol, HDL and LDL (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}

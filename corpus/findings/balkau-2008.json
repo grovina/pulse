@@ -1,0 +1,158 @@
+{
+  "paper": "balkau-2008",
+  "citation": {
+    "authors": "Balkau B, Mhamdi L, Oppert JM et al.",
+    "title": "Physical Activity and Insulin Sensitivity",
+    "journal": "Diabetes",
+    "year": 2008,
+    "doi": "10.2337/db07-1605",
+    "pmid": "18591396",
+    "pmcid": "PMC2551669"
+  },
+  "population": {
+    "n": 801,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "346 men and 455 women aged 30-60 years from the European RISC study, without cardiovascular disease and not treated for diabetes, hypertension, dyslipidemia or obesity. Age and BMI are given per sex in the protocol arms (Table 1). Participants had an OGTT as part of the clinical examination."
+  },
+  "protocols": [
+    {
+      "name": "fasting_men",
+      "description": "Fasting morning sample in men (Table 1 metabolic parameters)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 43.0,
+          "sd": 9.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.9,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasting_women",
+      "description": "Fasting morning sample in women (Table 1 metabolic parameters)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 45.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.4,
+          "sd": 4.1,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_men",
+      "description": "Fasting plasma glucose in men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 346
+      },
+      "location": {
+        "where": "Table 1, column Men",
+        "quote": "Fasting glucose (mmol/l) | 5.2 ± 0.5 | 5.0 ± 0.5"
+      }
+    },
+    {
+      "id": "fasting_glucose_women",
+      "description": "Fasting plasma glucose in women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 455
+      },
+      "location": {
+        "where": "Table 1, column Women",
+        "quote": "Fasting glucose (mmol/l) | 5.2 ± 0.5 | 5.0 ± 0.5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting insulin (Table 1, starred row): the paper log-transformed insulin and says 'Data are presented transformed to the original units', so the printed mean ± SD may be back-transformed (geometric) rather than arithmetic, and no CI or log-SD is printed",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Insulin sensitivity M/I from the hyperinsulinemic-euglycemic clamp (Table 1, Figure 1), in umol/min/kgFFM/(nmol/l)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index_m_over_i"
+      }
+    },
+    {
+      "what": "2-h glucose and 2-h insulin at the OGTT (Table 1); the glucose dose is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Accelerometer-measured habitual physical activity (counts/min, percent time sedentary, light, moderate or vigorous) and its regression on insulin sensitivity (Table 2, Figures 1 and 2)",
+      "missing": {
+        "kind": "input",
+        "name": "accelerometer_habitual_activity"
+      }
+    }
+  ]
+}

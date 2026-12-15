@@ -1,0 +1,184 @@
+{
+  "paper": "blake-2026",
+  "citation": {
+    "authors": "Blake EF, Eagan LE, Weiner CM et al.",
+    "title": "Allostatic load is not associated with augmented vasoconstrictive response to cold pressor test or functional sympatholysis in Black emerging adults",
+    "journal": "Experimental Physiology",
+    "year": 2026,
+    "doi": "10.1113/ep093867",
+    "pmid": "43052044",
+    "pmcid": "PMC13781641"
+  },
+  "population": {
+    "n": 35,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 20.0,
+      "sd": 1.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "35 Black undergraduate students (24 F, 11 M), aged 18 to 25 (enrolment range; 20 ± 1 years). One participant had type 1 diabetes and six had asthma. No screening for glucose tolerance was reported. BMI is not reported (weight 73.9 ± 14.8 kg).",
+    "traits": [
+      {
+        "name": "ancestry_black_self_identified",
+        "what": "Participants self-identified as Black (African-American, Afro-Caribbean, Afro-Latinx, African)",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "Eligible participants self‐identified as Black (e.g., African‐American, Afro‐Caribbean, Afro‐Latinx, African)."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_rest",
+      "description": "Morning visit after a 6 h fast of all food and drink other than water; resting seated measures of HR, BP and fasting glucose. Sampling time and duration are not stated.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 6,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "resting_hr",
+      "description": "Resting heart rate, seated after 10 min rest, pooled N = 35 (Table 1)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 68.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.0,
+        "n": 35
+      },
+      "location": {
+        "where": "Table 1, Pooled column",
+        "quote": "Resting heart rate (bpm) | 68 ± 11"
+      }
+    },
+    {
+      "id": "resting_sbp",
+      "description": "Resting systolic blood pressure, seated, pooled",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 117.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 35
+      },
+      "location": {
+        "where": "Table 1, Pooled column, Systolic row",
+        "quote": "Systolic | 117 ± 10"
+      }
+    },
+    {
+      "id": "resting_dbp",
+      "description": "Resting diastolic blood pressure, seated, pooled",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 73.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 35
+      },
+      "location": {
+        "where": "Table 1, Pooled column, Diastolic row",
+        "quote": "Diastolic | 73 ± 9"
+      }
+    },
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting serum glucose after a 6 h fast, pooled",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 83.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.7,
+        "n": 35
+      },
+      "location": {
+        "where": "Table 1, Pooled column",
+        "quote": "Fasting glucose (mg/dL) | 83.7 ± 4.7"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Forearm blood flow and conductance, HR and MAP during the cold pressor test, alone and with handgrip exercise, and the percent changes and sympatholysis magnitude (Table 2, Figure 1, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "cold_pressor_test"
+      }
+    },
+    {
+      "what": "Forearm blood flow, forearm vascular conductance and brachial artery diameter",
+      "missing": {
+        "kind": "marker",
+        "name": "forearm_blood_flow"
+      }
+    },
+    {
+      "what": "Rhythmic handgrip exercise at 20% MVC (HR and MAP during exercise); no oxygen uptake is printed, so the intensity cannot be put on the activity scale (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Correlations of allostatic load, cortisol diurnal slope and the other biomarkers with CPT responses and sympatholysis (Tables 3 and 4, Figures 2-4)",
+      "missing": {
+        "kind": "marker",
+        "name": "allostatic_load_index"
+      }
+    },
+    {
+      "what": "Diurnal salivary cortisol slope (log10 evening minus morning, z-standardized in some analyses), CRP, creatinine, cholesterol ratio and body fat (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "cortisol_diurnal_slope"
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "paper": "gonzlezvidal-2026",
+  "citation": {
+    "authors": "González-Vidal T, Rojo-Martínez G, Valdés S et al.",
+    "title": "Association of Post-Oral Glucose Tolerance Test Hypoglycaemia With Clinical Features, Incident Diabetes and Mortality in the Di@bet.es Cohort",
+    "journal": "Diabetes, Obesity & Metabolism",
+    "year": 2026,
+    "doi": "10.1111/dom.70951",
+    "pmid": "42244146",
+    "pmcid": "PMC13341360"
+  },
+  "reported": [
+    {
+      "what": "Serum glucose at 0, 30 and 120 min of a 75 g OGTT, by 2-h glucose category (<70, 70 to <140, 140 to <200, ≥200 mg/dL). All are medians with IQR, not means with SD or SEM. Quoted here is the 120 min row, <70 mg/dL column.",
+      "location": {
+        "where": "Table 1, row 'Serum glucose at 120 min (mg/dL)', column < 70 mg/dL (continuous variables are medians with IQR per the table note)",
+        "quote": "Serum glucose at 120 min (mg/dL) | 60 (53–66)"
+      }
+    },
+    {
+      "what": "Serum insulin at 0, 30 and 120 min of the OGTT by 2-h glucose category, as medians with IQR (pmol/L)",
+      "location": {
+        "where": "Table 1, row 'Serum insulin at 30 min (pmol/L)', column < 70 mg/dL",
+        "quote": "Serum insulin at 30 min (pmol/L) l | 383 (289–473)"
+      }
+    },
+    {
+      "what": "HOMA-IR and Matsuda index by category, as medians with IQR",
+      "location": {
+        "where": "Table 1, row 'Matsuda index', column < 70 mg/dL",
+        "quote": "Matsuda index n | 11.7 (8.5–17.3)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every continuous result is a median with an interquartile range. The paper prints no mean, SD, SEM or CI for glucose, insulin or the indices, and the statistics table has no median-with-IQR entry. Entering medians as means would misstate the paper. The incidence, mortality and odds-ratio results are outcomes the model does not simulate."
+}

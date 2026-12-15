@@ -1,0 +1,33 @@
+{
+  "paper": "reid-2026",
+  "citation": {
+    "authors": "Reid BM, Celestin GF, Georgieff MK et al.",
+    "title": "Cortisol Stress Response is Associated with Iron Status in Pregnancy",
+    "journal": "medRxiv",
+    "year": 2026,
+    "doi": "10.64898/2026.06.22.26356237",
+    "pmid": "42396315",
+    "pmcid": "PMC13321144"
+  },
+  "reported": [
+    {
+      "what": "Mean salivary cortisol (ug/dL) fell from 20 min before the Trier Social Stress Test to 50 min after it, in each trimester. The paper prints only these two means, with t statistics and no SD, SEM or CI. The cortisol was sampled around a psychosocial stressor (the TSST), which the protocol cannot express.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "first trimester (M = 0.178 → 0.120, t(2383) = 2.54, p = .011); second trimester (M = 0.213 → 0.132, t(2387) = 6.17, p < .001); third trimester (M = 0.276 → 0.201, t(2384) = 5.09, p < .001)"
+      }
+    },
+    {
+      "what": "Third-trimester cortisol reactivity (ln) was negatively associated with serum ferritin (standardised beta, regression across people). Ferritin is not a model marker and the statistic is a regression coefficient.",
+      "location": {
+        "where": "Results, Cortisol and Ferritin; Table 2",
+        "quote": "Cortisol reactivity to the TSST was negatively associated with serum ferritin in the third trimester (β = −0.197, 95% CI [−0.329, −0.064], p = .004"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "trier_social_stress_test"
+  },
+  "detail": "The cortisol sampling is built around the Trier Social Stress Test, a psychosocial stressor the protocol cannot express, and the paper prints no SD, SEM or CI for the cortisol means. The other reported numbers are ferritin, IL-6 and CRP summaries, ln-scale reactivity and regression or mediation coefficients, which are not model markers or supported statistics."
+}

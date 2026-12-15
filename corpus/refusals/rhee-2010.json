@@ -1,0 +1,47 @@
+{
+  "paper": "rhee-2010",
+  "citation": {
+    "authors": "Rhee SY, Kim JY, Chon S et al.",
+    "title": "The Changes in Early Phase Insulin Secretion in Newly Diagnosed, Drug Naive Korean Prediabetes Subjects",
+    "journal": "Korean Diabetes Journal",
+    "year": 2010,
+    "doi": "10.4093/kdj.2010.34.3.157",
+    "pmid": "20617076",
+    "pmcid": "PMC2898929"
+  },
+  "reported": [
+    {
+      "what": "Early phase insulin secretion (IGI/HOMA-IR and ACR/HOMA-IR) falls across fasting-glucose subgroups, given as percentages relative to subgroups F1 and F2. These are derived indices with no marker in the model.",
+      "location": {
+        "where": "Results, changes in early phase insulin secretion depending on Glc0",
+        "quote": "In the F4 subgroup, the mean value of IGI/HOMA-IR was 29.4% for F1 and 61.1% for F2, and the mean value of ACR/HOMA-IR was 36.3% and 57.9%, respectively."
+      }
+    },
+    {
+      "what": "Early phase insulin secretion by 2-hour glucose subgroup, given as percentages relative to subgroups P1 and P2.",
+      "location": {
+        "where": "Results, changes in early phase insulin secretion depending on Glc120",
+        "quote": "In subgroup P4, the mean value of IGI/HOMA-IR was 33.2% for P1 and 53.6% for P2"
+      }
+    },
+    {
+      "what": "Early phase insulin secretion by HbA1c subgroup, given as percentages relative to subgroups H1 and H2.",
+      "location": {
+        "where": "Results, changes in early phase insulin secretion depending on A1c",
+        "quote": "In subgroup H4, mean IGI/HOMA-IR was 39.4% for H1 and 51.4% for H2"
+      }
+    },
+    {
+      "what": "Group means of IGI, ACR, HOMA-beta, HOMA-IR and QUICKI, plus fasting glucose and insulin, for NGT (n=102), prediabetes (n=307) and T2DM (n=464) are in Tables 1 and 2. The packet has only the table captions and footnotes, with no cell values.",
+      "location": {
+        "where": "Results, Clinical characteristics",
+        "quote": "Among the 873 enrolled subjects, 102 were diagnosed with NGT, 307 were diagnosed with preDM and 464 were diagnosed with T2DM according to OGTT."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "igi_homa_ir_ratio"
+  },
+  "detail": "The text results and all three figures are relative IGI/HOMA-IR and ACR/HOMA-IR indices (means with 95% CIs by glucose or HbA1c subgroup), for which the model has no marker. The Table 1-2 cell values for the groups are also absent from the packet."
+}

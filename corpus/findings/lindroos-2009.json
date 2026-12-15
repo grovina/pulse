@@ -1,0 +1,650 @@
+{
+  "paper": "lindroos-2009",
+  "citation": {
+    "authors": "Lindroos MM, Majamaa K, Tura A et al.",
+    "title": "m.3243A>G Mutation in Mitochondrial DNA Leads to Decreased Insulin Sensitivity in Skeletal Muscle and to Progressive β-Cell Dysfunction",
+    "journal": "Diabetes",
+    "year": 2009,
+    "doi": "10.2337/db08-0981",
+    "pmid": "19073775",
+    "pmcid": "PMC2646052"
+  },
+  "population": {
+    "n": 28,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "13 healthy Finnish control subjects and 15 Finnish patients with the m.3243A>G mtDNA mutation (group 1 n=5, group 2 n=3, group 3 n=7). Each arm's age and BMI are given in the protocol overrides. Arm SDs were computed as SE x sqrt(n) from Table 1 (means ± SE).",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "fasted_control",
+      "description": "Fasting morning samples in control subjects with normal glucose tolerance (Table 1), after a 10 h fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "status": "healthy",
+        "sex": "mixed",
+        "age_years": {
+          "mean": 47.0,
+          "sd": 10.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.1,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "fasted_group1",
+      "description": "Fasting morning samples in group 1: m.3243A>G carriers with normal or impaired glucose tolerance on OGTT, after a 10 h fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "status": "unselected",
+        "sex": "female",
+        "age_years": {
+          "mean": 48.0,
+          "sd": 8.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.9,
+          "sd": 2.7,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "mtdna_m3243a_g_mutation",
+            "what": "m.3243A>G mutation in mitochondrial DNA, muscle heteroplasmy 46 ± 8%",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "Fifteen patients with the m.3243A>G mutation"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_group2",
+      "description": "Fasting morning samples in group 2: m.3243A>G carriers with newly diagnosed diabetes on OGTT, after a 10 h fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "status": "unselected",
+        "sex": "female",
+        "age_years": {
+          "mean": 46.0,
+          "sd": 8.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.9,
+          "sd": 3.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "mtdna_m3243a_g_mutation",
+            "what": "m.3243A>G mutation in mitochondrial DNA, muscle heteroplasmy 74 ± 1%",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "Fifteen patients with the m.3243A>G mutation"
+            }
+          },
+          {
+            "name": "mitochondrial_diabetes",
+            "what": "newly diagnosed diabetes detected on the basis of high 2-h glucose in OGTT",
+            "location": {
+              "where": "Results, Subject characteristics",
+              "quote": "Patients in group 2 had newly diagnosed diabetes that was detected on the basis of high 2-h glucose in OGTT"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_group3",
+      "description": "Fasting morning samples in group 3: m.3243A>G carriers with previously diagnosed diabetes (6/7 on insulin, which was ceased before the study), after a 10 h fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "status": "unselected",
+        "sex": "mixed",
+        "age_years": {
+          "mean": 46.0,
+          "sd": 12.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 20.6,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "mtdna_m3243a_g_mutation",
+            "what": "m.3243A>G mutation in mitochondrial DNA, muscle heteroplasmy 80 ± 5%",
+            "location": {
+              "where": "Research Design and Methods",
+              "quote": "Fifteen patients with the m.3243A>G mutation"
+            }
+          },
+          {
+            "name": "mitochondrial_diabetes",
+            "what": "diabetes diagnosed previously and treated",
+            "location": {
+              "where": "Results, Subject characteristics",
+              "quote": "Group 3 patients were all treated for diabetes that had been diagnosed previously"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ctrl_fasting_glucose",
+      "description": "Fasting plasma glucose, control subjects",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, column Control subjects",
+        "quote": "Fasting glucose (mmol/l) | 5.2 ± 0.1"
+      }
+    },
+    {
+      "id": "g1_fasting_glucose",
+      "description": "Fasting plasma glucose, group 1",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 1, column Group 1",
+        "quote": "Fasting glucose (mmol/l) | 5.2 ± 0.1 | 5.4 ± 0.1"
+      }
+    },
+    {
+      "id": "g2_fasting_glucose",
+      "description": "Fasting plasma glucose, group 2",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group2"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 3
+      },
+      "location": {
+        "where": "Table 1, column Group 2",
+        "quote": "Fasting glucose (mmol/l) | 5.2 ± 0.1 | 5.4 ± 0.1 | 6.0 ± 0.3"
+      }
+    },
+    {
+      "id": "g3_fasting_glucose",
+      "description": "Fasting plasma glucose, group 3",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group3"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.8,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, column Group 3",
+        "quote": "Fasting glucose (mmol/l) | 5.2 ± 0.1 | 5.4 ± 0.1 | 6.0 ± 0.3 | 9.2 ± 0.8"
+      }
+    },
+    {
+      "id": "ctrl_fasting_insulin",
+      "description": "Fasting plasma insulin, control subjects",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 39.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, column Control subjects",
+        "quote": "Fasting insulin (pmol/l) | 39 ± 4"
+      }
+    },
+    {
+      "id": "g1_fasting_insulin",
+      "description": "Fasting plasma insulin, group 1",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 40.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 1, column Group 1",
+        "quote": "Fasting insulin (pmol/l) | 39 ± 4 | 40 ± 7"
+      }
+    },
+    {
+      "id": "g2_fasting_insulin",
+      "description": "Fasting plasma insulin, group 2",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group2"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 60.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 16.0,
+        "n": 3
+      },
+      "location": {
+        "where": "Table 1, column Group 2",
+        "quote": "Fasting insulin (pmol/l) | 39 ± 4 | 40 ± 7 | 60 ± 16"
+      }
+    },
+    {
+      "id": "g3_fasting_insulin",
+      "description": "Fasting plasma insulin, group 3",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group3"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 31.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, column Group 3",
+        "quote": "Fasting insulin (pmol/l) | 39 ± 4 | 40 ± 7 | 60 ± 16 | 31 ± 4"
+      }
+    },
+    {
+      "id": "ctrl_fasting_cpeptide",
+      "description": "Fasting C-peptide, control subjects",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.55,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.04,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, column Control subjects",
+        "quote": "Fasting C-peptide (nmol/l) | 0.55 ± 0.04"
+      }
+    },
+    {
+      "id": "g1_fasting_cpeptide",
+      "description": "Fasting C-peptide, group 1",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.6,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 1, column Group 1",
+        "quote": "Fasting C-peptide (nmol/l) | 0.55 ± 0.04 | 0.60 ± 0.05"
+      }
+    },
+    {
+      "id": "ctrl_fasting_ffa",
+      "description": "Fasting serum free fatty acids, control subjects",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.45,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, column Control subjects",
+        "quote": "Fasting free fatty acids (mmol/l) | 0.45 ± 0.1"
+      }
+    },
+    {
+      "id": "g1_fasting_ffa",
+      "description": "Fasting serum free fatty acids, group 1",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.46,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 1, column Group 1",
+        "quote": "Fasting free fatty acids (mmol/l) | 0.45 ± 0.1 | 0.46 ± 0.1"
+      }
+    },
+    {
+      "id": "g3_fasting_ffa",
+      "description": "Fasting serum free fatty acids, group 3",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group3"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.66,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, column Group 3",
+        "quote": "Fasting free fatty acids (mmol/l) | 0.45 ± 0.1 | 0.46 ± 0.1 | 0.66 ± 0.2 | 0.66 ± 0.1"
+      }
+    },
+    {
+      "id": "ctrl_ree",
+      "description": "Resting energy expenditure by indirect calorimetry in the fasting state, control subjects",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.07,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, column Control subjects",
+        "quote": "Resting energy expenditure (kcal/min) | 1.07 ± 0.02"
+      }
+    },
+    {
+      "id": "g1_ree",
+      "description": "Resting energy expenditure, group 1",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.05,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 1, column Group 1",
+        "quote": "Resting energy expenditure (kcal/min) | 1.07 ± 0.02 | 1.05 ± 0.08"
+      }
+    },
+    {
+      "id": "g2_ree",
+      "description": "Resting energy expenditure, group 2",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group2"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.0,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.11,
+        "n": 3
+      },
+      "location": {
+        "where": "Table 1, column Group 2",
+        "quote": "Resting energy expenditure (kcal/min) | 1.07 ± 0.02 | 1.05 ± 0.08 | 1.00 ± 0.11"
+      }
+    },
+    {
+      "id": "g3_ree",
+      "description": "Resting energy expenditure, group 3",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_group3"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.93,
+      "unit": "kcal/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.07,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, column Group 3",
+        "quote": "Resting energy expenditure (kcal/min) | 1.07 ± 0.02 | 1.05 ± 0.08 | 1.00 ± 0.11 | 0.93 ± 0.07"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Whole-body glucose disposal (M value) during the hyperinsulinemic-euglycemic clamp, all four groups (Table 2). Insulin was infused at 1 mU/kg/min and the paper prints no plasma insulin level for the clamp.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Femoral muscle glucose uptake, blood flow and glucose extraction by PET (Figures 3 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_glucose_uptake"
+      }
+    },
+    {
+      "what": "OGTT glucose, insulin and C-peptide curves by group (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "IGI, AUCI/AUCG, glucose sensitivity, rate sensitivity, potentiation ratio and disposition index from model analysis (Table 2, Fig. 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "model_derived_beta_cell_indices"
+      }
+    },
+    {
+      "what": "Basal insulin secretion rate per m2 body surface area (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_surface_area"
+      }
+    },
+    {
+      "what": "Correlations of insulin secretion parameters with muscle and buccal heteroplasmy (Results, Fig. 5)",
+      "missing": {
+        "kind": "population",
+        "name": "heteroplasmy_as_partner"
+      }
+    },
+    {
+      "what": "Fasting C-peptide for groups 2 and 3, and FFA for group 2, were not entered. The group-2 FFA SE is printed as 0.2 on 3 subjects.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Glycated haemoglobin, uric acid and creatine kinase (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "glycated_hemoglobin"
+      }
+    }
+  ]
+}

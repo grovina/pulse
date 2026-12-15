@@ -1,0 +1,396 @@
+{
+  "paper": "phielix-2008",
+  "citation": {
+    "authors": "Phielix E, Schrauwen-Hinderling VB, Mensink M et al.",
+    "title": "Lower Intrinsic ADP-Stimulated Mitochondrial Respiration Underlies In Vivo Mitochondrial Dysfunction in Muscle of Male Type 2 Diabetic Patients",
+    "journal": "Diabetes",
+    "year": 2008,
+    "doi": "10.2337/db08-0391",
+    "pmid": "18678616",
+    "pmcid": "PMC2570390"
+  },
+  "population": {
+    "n": 16,
+    "sex": "male",
+    "age_years": {
+      "mean": 59.2,
+      "sd": 2.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 29.1,
+      "sd": 2.8,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 31.2,
+      "sd": 6.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "traits": [],
+    "description": "Sixteen overweight male control subjects without family history of type 2 diabetes (Table 1). Age, BMI and VO2max are mean with SD computed as SE x sqrt(16) from Table 1 (SE 0.7, 0.7, 1.6). VO2max from the maximal aerobic capacity test: 'Vo2max 28.2 ± 2.3, 32.6 ± 9.6, and 31.2 ± 1.6 ml · kg−1 · min−1'. The diabetic (n=10) and first-degree relative (n=12) arms are overridden in their protocols. Not given the healthy status because overweight."
+  },
+  "protocols": [
+    {
+      "name": "fasted_control",
+      "description": "Fasting blood sample in control subjects (Table 1), water only; timing assumed to be an overnight fast in the morning",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasted_t2d",
+      "description": "Fasting blood sample in male type 2 diabetic patients (Table 1); timing assumed to be an overnight fast in the morning. Antidiabetic medication was withdrawn one week before the clamp visit.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 61.4,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.9,
+          "sd": 2.2,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 28.2,
+          "sd": 7.3,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "male type 2 diabetic patients on metformin, diagnosed at least 2 years earlier",
+            "location": {
+              "where": "Research Design and Methods, first paragraph",
+              "quote": "Ten male type 2 diabetic patients (diabetic patients)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_fdr",
+      "description": "Fasting blood sample in male first-degree relatives of type 2 diabetic patients (Table 1, n=12); timing assumed to be an overnight fast in the morning. Age and BMI SD computed as SE x sqrt(12) (SE 0.9 and 1.2).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 60.1,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.1,
+          "sd": 4.2,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "first_degree_relative_of_type_2_diabetes",
+            "what": "male first-degree relatives of type 2 diabetic patients, normoglycaemic by OGTT",
+            "location": {
+              "where": "Research Design and Methods, first paragraph",
+              "quote": "12 male first-degree relatives"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose, control subjects (Table 1, mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row Glucose, control column",
+        "quote": "Glucose (mmol/l) | 6.0 ± 0.2 | 6.0 ± 0.2 | 8.6 ± 0.6*†"
+      }
+    },
+    {
+      "id": "t2d_fasting_glucose",
+      "description": "Fasting plasma glucose, type 2 diabetic patients (Table 1, mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_t2d"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row Glucose, diabetic patients column",
+        "quote": "Glucose (mmol/l) | 6.0 ± 0.2 | 6.0 ± 0.2 | 8.6 ± 0.6*†"
+      }
+    },
+    {
+      "id": "fdr_fasting_glucose",
+      "description": "Fasting plasma glucose, first-degree relatives (Table 1, mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_fdr"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row Glucose, first-degree relatives column",
+        "quote": "Glucose (mmol/l) | 6.0 ± 0.2 | 6.0 ± 0.2 | 8.6 ± 0.6*†"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting plasma insulin, control subjects (Table 1, mean ± SE)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13.7,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.1,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row Insulin, control column",
+        "quote": "Insulin (mU/l) | 13.7 ± 2.1 | 14.5 ± 1.8 | 17.5 ± 2.1"
+      }
+    },
+    {
+      "id": "t2d_fasting_insulin",
+      "description": "Fasting plasma insulin, type 2 diabetic patients (Table 1, mean ± SE)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_t2d"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 17.5,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.1,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row Insulin, diabetic patients column",
+        "quote": "Insulin (mU/l) | 13.7 ± 2.1 | 14.5 ± 1.8 | 17.5 ± 2.1"
+      }
+    },
+    {
+      "id": "fdr_fasting_insulin",
+      "description": "Fasting plasma insulin, first-degree relatives (Table 1, mean ± SE)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_fdr"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 14.5,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.8,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row Insulin, first-degree relatives column",
+        "quote": "Insulin (mU/l) | 13.7 ± 2.1 | 14.5 ± 1.8 | 17.5 ± 2.1"
+      }
+    },
+    {
+      "id": "control_fasting_nefa",
+      "description": "Fasting plasma NEFA, control subjects (Table 1, mean ± SE)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 464.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 22.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row NEFA, control column",
+        "quote": "NEFA (μmol/l) | 464 ± 22 | 432 ± 41 | 526 ± 49"
+      }
+    },
+    {
+      "id": "t2d_fasting_nefa",
+      "description": "Fasting plasma NEFA, type 2 diabetic patients (Table 1, mean ± SE)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_t2d"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 526.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 49.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row NEFA, diabetic patients column",
+        "quote": "NEFA (μmol/l) | 464 ± 22 | 432 ± 41 | 526 ± 49"
+      }
+    },
+    {
+      "id": "fdr_fasting_nefa",
+      "description": "Fasting plasma NEFA, first-degree relatives (Table 1, mean ± SE)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_fdr"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 432.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 41.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row NEFA, first-degree relatives column",
+        "quote": "NEFA (μmol/l) | 464 ± 22 | 432 ± 41 | 526 ± 49"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Hyperinsulinemic-euglycemic clamp results (Table 3: Rd, EGP, carbohydrate and lipid oxidation, per kg fat-free mass); the plasma insulin level during the clamp is not printed, only the infusion rate of 40 mU/m2/min",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Basal glucose Rd, EGP and substrate oxidation per kg fat-free mass (Table 3)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "In vivo mitochondrial function as phosphocreatine recovery half-time after knee-extension exercise (Fig. 2, text)",
+      "missing": {
+        "kind": "marker",
+        "name": "pcr_recovery_half_time"
+      }
+    },
+    {
+      "what": "Ex vivo permeabilized fibre respiration (states 3, 4, u), mtDNA copy number and citrate synthase activity (Table 4, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "ex_vivo_mitochondrial_respiration"
+      }
+    },
+    {
+      "what": "Metabolic flexibility (change in RQ from fasting to clamp, Fig. 1)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Intramyocellular lipid content (1H-MRS, text)",
+      "missing": {
+        "kind": "marker",
+        "name": "intramyocellular_lipid"
+      }
+    }
+  ]
+}

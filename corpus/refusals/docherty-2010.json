@@ -1,0 +1,33 @@
+{
+  "paper": "docherty-2010",
+  "citation": {
+    "authors": "Docherty PD, Chase JG, Hann CE et al.",
+    "title": "The Identification of Insulin Saturation Effects During the Dynamic Insulin Sensitivity Test",
+    "journal": "The Open Medical Informatics Journal",
+    "year": 2010,
+    "doi": "10.2174/1874431101004010141",
+    "pmid": "21603183",
+    "pmcid": "PMC3096059"
+  },
+  "reported": [
+    {
+      "what": "Population mean insulin concentration at half-maximal action (I50), a parameter of the authors' saturable model fit, with CV. It is also given for the NGT and IFG-T2DM subgroups.",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "The mean insulin concentration at half maximal action (I50) for the total population was found as 139.3 mU·L-1 (CV =130.5%)."
+      }
+    },
+    {
+      "what": "Proportional insulin sensitivity SIL, saturable SIS and SG free-variable SIG and SG, as identified model parameters with CV. The paper reports no measured glucose, insulin or C-peptide values.",
+      "location": {
+        "where": "Table 2, row 'SIL*', column 'Total Mean (CV)'",
+        "quote": "SIL* | 13.8% | 1.004 1.076 | 14.38* (61.5%)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "insulin_half_max_action_i50"
+  },
+  "detail": "Every number is a parameter or fit statistic from the authors' own models (SI, I50, SG, intra-subject variability, normalised fit error). The paper prints no glucose, insulin or C-peptide time course or level that can be entered as a finding, and the model has no series for an I50 saturation parameter."
+}

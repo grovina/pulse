@@ -1,0 +1,363 @@
+{
+  "paper": "hsu-2026",
+  "citation": {
+    "authors": "Hsu JW, Elizondo A, Gutierrez A et al.",
+    "title": "Diminished arginine bioavailability during hyperglycaemia distinguishes individuals with A−β+ ketosis-prone diabetes from those with type 2 diabetes: implications for the pathogenesis of ketoacidosis in A−β+ ketosis-prone diabetes",
+    "journal": "Diabetologia",
+    "year": 2026,
+    "doi": "10.1007/s00125-026-06834-y",
+    "pmid": "42595807",
+    "pmcid": "PMC13714159"
+  },
+  "population": {
+    "n": 11,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 35.4,
+      "sd": 11.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 32.6,
+      "sd": 3.91,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Protocol 1 healthy normoglycaemic control group (n=11, 72.7% male). Age and BMI are mean with SD computed as SEM x sqrt(n) from Table 1 (35.4 ± 3.46; 32.6 ± 1.18). The KPD (n=10) and type 2 diabetes (n=7) arms override this in their protocols."
+  },
+  "protocols": [
+    {
+      "name": "control_fasted",
+      "description": "Control group, euglycaemic study (Protocol 1A): fasting baseline after an overnight 10 h fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "kpd_fasted",
+      "description": "KPD group, euglycaemic study (Protocol 1A): fasting baseline after an overnight 10 h fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "status": "unselected",
+        "age_years": {
+          "mean": 35.3,
+          "sd": 9.49,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 36.5,
+          "sd": 6.39,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ketosis_prone_diabetes",
+            "what": "A−β+ ketosis-prone diabetes, on metformin alone",
+            "location": {
+              "where": "Methods, Protocol 1",
+              "quote": "Participants with KPD (n=10) were recruited 0.98 ± 0.3 years after presentation with unprovoked DKA."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "t2d_fasted",
+      "description": "Type 2 diabetes group, euglycaemic study (Protocol 1A): fasting baseline after an overnight 10 h fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "status": "unselected",
+        "age_years": {
+          "mean": 45.7,
+          "sd": 7.01,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.5,
+          "sd": 5.87,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes on metformin only, duration <3 years",
+            "location": {
+              "where": "Methods, Protocol 1",
+              "quote": "Participants with type 2 diabetes (n=7; 2.62 ± 0.25 years after diagnosis)"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "kpd_fasting_glucose_eug",
+      "description": "Fasting plasma glucose before the euglycaemic study in KPD (Table 1, euglycaemic study block)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "kpd_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.98,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.29,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, Euglycaemic study (fasting parameters at baseline), column KPD",
+        "quote": "Glucose, mmol/l | 5.98 ± 0.29"
+      }
+    },
+    {
+      "id": "t2d_fasting_glucose_eug",
+      "description": "Fasting plasma glucose before the euglycaemic study in type 2 diabetes (Table 1, euglycaemic study block)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.84,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.31,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, Euglycaemic study (fasting parameters at baseline), column T2D",
+        "quote": "Glucose, mmol/l | 6.84 ± 0.31"
+      }
+    },
+    {
+      "id": "control_fasting_insulin_eug",
+      "description": "Fasting plasma insulin before the euglycaemic study in controls",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 61.2,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.56,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, Euglycaemic study, column Control",
+        "quote": "Insulin, pmol/l | 61.2 ± 6.56"
+      }
+    },
+    {
+      "id": "kpd_fasting_insulin_eug",
+      "description": "Fasting plasma insulin before the euglycaemic study in KPD",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "kpd_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 163.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 45.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, Euglycaemic study, column KPD",
+        "quote": "Insulin, pmol/l | 163 ± 45.3"
+      }
+    },
+    {
+      "id": "t2d_fasting_insulin_eug",
+      "description": "Fasting plasma insulin before the euglycaemic study in type 2 diabetes",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 166.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 25.7,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, Euglycaemic study, column T2D",
+        "quote": "Insulin, pmol/l | 166 ± 25.7"
+      }
+    },
+    {
+      "id": "control_fasting_cpep_eug",
+      "description": "Fasting C-peptide before the euglycaemic study in controls",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.74,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, Euglycaemic study, column Control",
+        "quote": "C-peptide, nmol/l | 0.74 ± 0.05"
+      }
+    },
+    {
+      "id": "kpd_fasting_cpep_eug",
+      "description": "Fasting C-peptide before the euglycaemic study in KPD",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "kpd_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.18,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, Euglycaemic study, column KPD",
+        "quote": "C-peptide, nmol/l | 1.18 ± 0.10"
+      }
+    },
+    {
+      "id": "t2d_fasting_cpep_eug",
+      "description": "Fasting C-peptide before the euglycaemic study in type 2 diabetes",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.16,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.17,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, Euglycaemic study, column T2D",
+        "quote": "C-peptide, nmol/l | 1.16 ± 0.17"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Control fasting glucose in the euglycaemic study (5.21 ± 1.40, Table 1): the SEM looks like a misprint next to the other groups",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Arginine, citrulline, ornithine and phenylalanine fluxes, de novo arginine synthesis, arginine bioavailability, oxidation and NO synthesis (Figs 1-3, ESM)",
+      "missing": {
+        "kind": "marker",
+        "name": "arginine_flux"
+      }
+    },
+    {
+      "what": "Hyperglycaemic clamp study at ~18 mmol/L (Protocol 1B): clamp-period tracer kinetics and amino acid data are shown only in figures (Figs 1-3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Pre-clamp fasting baseline rows of the hyperglycaemic study (glucose, insulin, HOMA-IR, C-peptide, Table 1): printed in the table but the same fasted state as the euglycaemic baselines already entered, so not entered again",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Insulin responses to the arginine bolus (5 g) and the glucose bolus (20 g) after euglycaemia or hyperglycaemia (Fig. 4: mean curves and iAUC violin plots, no printed values or SEM)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Protocol 2 crossover of citrulline against alanine supplementation for 20 days (Fig. 5)",
+      "missing": {
+        "kind": "input",
+        "name": "citrulline_supplementation"
+      }
+    },
+    {
+      "what": "Plasma amino acid concentrations (arginine, total essential amino acids)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    }
+  ]
+}

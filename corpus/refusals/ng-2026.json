@@ -1,0 +1,33 @@
+{
+  "paper": "ng-2026",
+  "citation": {
+    "authors": "Ng TKS, Beck T, Sudhini Y et al.",
+    "title": "Salivary Cortisol and Cognitive Decline and Alzheimer Disease in Older Adults",
+    "journal": "JAMA Network Open",
+    "year": 2026,
+    "doi": "10.1001/jamanetworkopen.2026.22955",
+    "pmid": "42455572",
+    "pmcid": "PMC13373666"
+  },
+  "reported": [
+    {
+      "what": "Mean daily salivary cortisol (nmol/L) from three samples (waking, 5-6 pm, 9-10 pm), by race and overall. It is reported only as a median with IQR, not as a mean with an SD, SEM or CI.",
+      "location": {
+        "where": "Results, Sample Characteristics; Table, row 'Cortisol, median (IQR), nmol/L'",
+        "quote": "median [IQR] cortisol, 7.1 [4.9-10.5] nmol/L vs 7.7 [5.3-11.0] nmol/L"
+      }
+    },
+    {
+      "what": "Diurnal slope of salivary cortisol, by race. This is an index derived from the three samples, and the model has no series for it. Cortisol CV and AUCi are in the same position, and AUCg is a median with IQR.",
+      "location": {
+        "where": "Results, Sample Characteristics; Table, row 'Diurnal slope, mean (SD)'",
+        "quote": "mean [SD] slope, –0.071 [0.027] vs –0.080 [0.029]"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "The paper is an observational cohort study. Its cortisol numbers are medians with IQRs, or derived indices (CV, slope, AUCg, AUCi) the model has no series for, and no timepoint-level mean with SD is printed, so nothing can be entered."
+}

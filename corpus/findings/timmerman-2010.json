@@ -1,0 +1,278 @@
+{
+  "paper": "timmerman-2010",
+  "citation": {
+    "authors": "Timmerman KL, Lee JL, Fujita S, Dhanani S, Dreyer HC, Fry CS, Drummond MJ, Sheffield-Moore M, Rasmussen BB, Volpi E",
+    "title": "Pharmacological Vasodilation Improves Insulin-Stimulated Muscle Protein Anabolism but Not Glucose Utilization in Older Adults",
+    "journal": "Diabetes",
+    "year": 2010,
+    "doi": "10.2337/db10-0415",
+    "pmid": "20724580",
+    "pmcid": "PMC2963534"
+  },
+  "population": {
+    "n": 12,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 71.0,
+      "sd": 6.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Twelve healthy, sedentary older volunteers (9 men, 3 women), with normal screening results including a 2-h 75-g OGTT, randomised to Control (n=6) or SNP (n=6). Age is the abstract's 71 +/- 2 years (SE); the SD of 6.9 is my computation (SE x sqrt(12)). BMI is printed only per group (Table 1: Control 26.5 +/- 2.0, SNP 24.8 +/- 1.6, SE), so it is left null."
+  },
+  "protocols": [
+    {
+      "name": "basal_fasted",
+      "description": "Basal period of the older volunteers after an overnight fast (standardised dinner and a snack at 11 PM, then water only). Basal samples were taken before any insulin or SNP infusion.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_basal_glucose",
+      "description": "Basal arterial glucose, Control group (n=6), mean +/- SE",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'Arterial concentration (mmol/l)', Control Basal column",
+        "quote": "Arterial concentration (mmol/l) | 5.2 ± 0.2 | 5.3 ± 0.2 | 5.2 ± 0.1 | 5.3 ± 0.2"
+      }
+    },
+    {
+      "id": "snp_basal_glucose",
+      "description": "Basal arterial glucose, SNP group (n=6), mean +/- SE",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'Arterial concentration (mmol/l)', SNP Basal column",
+        "quote": "Arterial concentration (mmol/l) | 5.2 ± 0.2 | 5.3 ± 0.2 | 5.2 ± 0.1 | 5.3 ± 0.2"
+      }
+    },
+    {
+      "id": "control_basal_insulin",
+      "description": "Basal systemic insulin, Control group (n=6), mean +/- SE",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 32.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.0,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'Systemic concentration (pmol/l)', Control Basal column",
+        "quote": "Systemic concentration (pmol/l) | 32 ± 6 | 87 ± 19* | 39 ± 7 | 101 ± 34*"
+      }
+    },
+    {
+      "id": "snp_basal_insulin",
+      "description": "Basal systemic insulin, SNP group (n=6), mean +/- SE",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 39.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'Systemic concentration (pmol/l)', SNP Basal column",
+        "quote": "Systemic concentration (pmol/l) | 32 ± 6 | 87 ± 19* | 39 ± 7 | 101 ± 34*"
+      }
+    },
+    {
+      "id": "control_basal_sbp",
+      "description": "Basal systolic blood pressure, Control group (n=6), mean +/- SE",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 132.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'Systolic (mmHg)', Control Basal column",
+        "quote": "Systolic (mmHg) | 132 ± 4 | 126 ± 5 | 128 ± 5 | 126 ± 6"
+      }
+    },
+    {
+      "id": "snp_basal_sbp",
+      "description": "Basal systolic blood pressure, SNP group (n=6), mean +/- SE",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 128.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'Systolic (mmHg)', SNP Basal column",
+        "quote": "Systolic (mmHg) | 132 ± 4 | 126 ± 5 | 128 ± 5 | 126 ± 6"
+      }
+    },
+    {
+      "id": "control_basal_egp",
+      "description": "Basal whole-body endogenous glucose production, Control group (n=6), mean +/- SE (single-pool tracer model)",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.6,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'Endogenous production (μmol · kg−1 · min−1)', Control Basal column",
+        "quote": "Endogenous production (μmol · kg−1 · min−1) | 8.6 ± 0.4 | 6.7 ± 0.4* | 9.1 ± 0.2 | 6.5 ± 0.2*"
+      }
+    },
+    {
+      "id": "snp_basal_egp",
+      "description": "Basal whole-body endogenous glucose production, SNP group (n=6), mean +/- SE (single-pool tracer model)",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "basal_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.1,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'Endogenous production (μmol · kg−1 · min−1)', SNP Basal column",
+        "quote": "Endogenous production (μmol · kg−1 · min−1) | 8.6 ± 0.4 | 6.7 ± 0.4* | 9.1 ± 0.2 | 6.5 ± 0.2*"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Local intra-arterial insulin infusion into one leg (0.15 mU/min/100 ml leg) with or without sodium nitroprusside, and the resulting insulin-period glucose, insulin, blood-pressure and endogenous-production values (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "sodium_nitroprusside_local_infusion"
+      }
+    },
+    {
+      "what": "Leg and femoral-vein insulin, leg glucose uptake and fractional extraction (Table 2); leg blood flow and microvascular perfusion (Table 2, Fig. 3A)",
+      "missing": {
+        "kind": "marker",
+        "name": "leg_blood_flow"
+      }
+    },
+    {
+      "what": "Phenylalanine concentrations, enrichments and kinetics, and muscle protein fractional synthetic rate (Table 3, Figs 3B and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_protein_synthesis"
+      }
+    },
+    {
+      "what": "Muscle Akt, mTOR, S6K1 and 4E-BP1 phosphorylation (Fig. 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_akt_mtor_phosphorylation"
+      }
+    },
+    {
+      "what": "Whole-body glucose uptake (Table 2, basal 8.6 and 9.1 umol/kg/min), the same tracer quantity as endogenous production at baseline, so it would duplicate that entry; the insulin-period values need the local infusion",
+      "missing": {
+        "kind": "input",
+        "name": "sodium_nitroprusside_local_infusion"
+      }
+    },
+    {
+      "what": "Younger comparison group (n=7), shown only in Fig. 3",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

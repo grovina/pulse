@@ -1,0 +1,125 @@
+{
+  "paper": "mssig-2009",
+  "citation": {
+    "authors": "Müssig K, Staiger H, Machicao F et al.",
+    "title": "Association of Type 2 Diabetes Candidate Polymorphisms in KCNQ1 With Incretin and Insulin Secretion",
+    "journal": "Diabetes",
+    "year": 2009,
+    "doi": "10.2337/db08-1589",
+    "pmid": "19366866",
+    "pmcid": "PMC2699873"
+  },
+  "population": {
+    "n": 1578,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 40.0,
+      "sd": 13.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 28.9,
+      "sd": 8.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "1,578 nondiabetic German subjects at increased risk of type 2 diabetes (family history, gestational diabetes, overweight, IFG or IGT; 1,044 women, 534 men). Age and BMI are mean (SD) from Table 1. The whole cohort is entered, pooled across KCNQ1 genotypes."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting blood sample before the OGTT; the paper does not state the fast length or the clock time, so they are assumed. The OGTT load is not entered because the glucose dose is not printed in this paper.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose of the whole cohort (Table 1); the draw time is not stated, so a fasted morning is assumed",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.11,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.55,
+        "n": 1578
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/l)'",
+        "quote": "Fasting glucose (mmol/l) | 5.11 ± 0.55"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting plasma insulin of the whole cohort (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 63.7,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 52.9,
+        "n": 1578
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (pmol/l)'",
+        "quote": "Fasting insulin (pmol/l) | 63.7 ± 52.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose at 120 min and insulin at 30 min of the OGTT, whole cohort (Table 1). The glucose dose of the OGTT is not printed in this paper (the assays are 'as previously described').",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Genotype-specific (rs151290, rs2237892, rs2237895, rs2237897) metabolic traits, OGTT indexes, IVGTT C-peptide and clamp insulin sensitivity (Table 2)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "GLP-1 and GIP at 0, 30 and 120 min of the OGTT by genotype in a subset of about 170 subjects (Table 3, Figure 1B and C). No pooled values are printed, and the OGTT dose is not printed.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Hyperglycemic clamp with GLP-1 and arginine stimulation (supplementary Table 1 only)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}
