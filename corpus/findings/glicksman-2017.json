@@ -1,0 +1,201 @@
+{
+  "paper": "glicksman-2017",
+  "citation": {
+    "authors": "Glicksman M, Asthana A, Abel BS, et al.",
+    "title": "Plasma serpinB1 is related to insulin sensitivity but not pancreatic β-Cell function in non-diabetic adults",
+    "journal": "Physiological Reports",
+    "year": 2017,
+    "doi": "10.14814/phy2.13193",
+    "pmid": "28292880",
+    "pmcid": "PMC5350189"
+  },
+  "population": {
+    "n": 117,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 37.6,
+      "sd": 10.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 31.1,
+      "sd": 7.8,
+      "min": 19.0,
+      "max": 60.0
+    },
+    "status": "unselected",
+    "description": "117 non-diabetic adults (67 men, 50 women; 53 Caucasian, 64 African American), lean to obese, on no medication affecting insulin sensitivity or glucose metabolism. Age is mean ± SD from the Abstract (Table 1 prints a median of 36 with 29–45). BMI SD is from Table 1 (the Abstract prints 7.7). The observed BMI range 19–60 is from the Discussion.",
+    "traits": [
+      {
+        "name": "ancestry_african_american_and_white",
+        "what": "53 W (Caucasian), 64 AA (African American)",
+        "location": {
+          "where": "Table 1, row 'Race'",
+          "quote": "Race (W: Caucasian, AA: African American) | 53 W, 64 AA"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "overnight_fast",
+      "description": "Routine fasting blood sample during the inpatient admission",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose, whole cohort",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fast"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mg/dL)'",
+        "quote": "Fasting glucose (mg/dL) | 89 ± 10"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting plasma insulin, whole cohort (arithmetic mean and SD as printed)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fast"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.8,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.3,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (μU/mL)'",
+        "quote": "Fasting insulin (μU/mL) | 9.8 ± 10.3"
+      }
+    },
+    {
+      "id": "fasting_triglycerides",
+      "description": "Fasting triglycerides, whole cohort",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fast"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 100,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 58,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides (mg/dL)'",
+        "quote": "Triglycerides (mg/dL) | 100 ± 58"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Acute insulin response, insulin above basal over 0–10 min of the FSIVGTT (Table 1, Results): the printed unit μU·mL−1·min−1 does not fit the area the Methods define",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Insulin sensitivity index SI from minimal model analysis of the FSIVGTT (Table 1), and its correlations with BMI, body fat and AIR (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Disposition index, SI × AIR (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "disposition_index"
+      }
+    },
+    {
+      "what": "QUICKI (Table 1) and its correlation with serpinB1",
+      "missing": {
+        "kind": "marker",
+        "name": "quicki"
+      }
+    },
+    {
+      "what": "Correlations of AIR, an area, with BMI, total body fat percent and A1C (Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_of_area"
+      }
+    },
+    {
+      "what": "Plasma serpinB1 level and its correlations with age, BMI, body fat and metabolic measures (Table 2, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "serpinb1"
+      }
+    },
+    {
+      "what": "Body fat percent (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    },
+    {
+      "what": "Hemoglobin A1C (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Glucose and insulin samples through 180 min of the insulin-modified FSIVGTT (Methods); no values are printed, and the 0.03 U/kg IV insulin bolus at 20 min has no input",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

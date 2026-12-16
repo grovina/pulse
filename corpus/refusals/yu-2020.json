@@ -1,0 +1,46 @@
+{
+  "paper": "yu-2020",
+  "citation": {
+    "authors": "Yu EWY, Liu G, Stastka P et al.",
+    "title": "OR26-06 Fecal Microbiota Transplantation Trial for the Improvement of Metabolism (FMT-TRIM): A Randomized Double-Blind Placebo-Controlled Pilot Trial",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2020,
+    "doi": "10.1210/jendso/bvaa046.995",
+    "pmcid": "PMC7208876"
+  },
+  "reported": [
+    {
+      "what": "Change in clamp insulin sensitivity from 0 to 6 weeks, FMT vs placebo capsules, as percentages and a between-group percent difference. No absolute clamp values, insulin levels or glucose infusion rates are printed for either arm, and the spread on the arm percentages is not labelled in that sentence.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "there were no statistically significant differences in insulin sensitivity between the FMT and placebo groups (+5 ± 12% FMT vs -3 ± 32% placebo, mean percent difference 9%, 95% CI -5% to 28%; p=0.16)"
+      }
+    },
+    {
+      "what": "HbA1c difference between FMT and placebo at 12 weeks. No arm levels are printed.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "There was a minor improvement in HbA1c at 12 weeks after FMT as compared to placebo (mean difference -0.1, 95% CI -0.3-0.01)"
+      }
+    },
+    {
+      "what": "Post-hoc subgroup with low baseline microbiome diversity: between-group differences at 12 weeks in HbA1c, total cholesterol and fasting glucose. The subgroup is chosen by a microbiome measurement and no arm levels are printed.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Subgroup analyses of subjects with low microbiome diversity at baseline (FMT n=4, placebo n=7) showed a relative benefit of FMT over placebo at 12 weeks for HbA1c (mean difference -0.2, 95% CI -0.4 to -0.01), total cholesterol (-22 mg/dL, 95% CI -40 to -4 mg/dL), and fasting glucose (-10 mg/dL, 95% CI -19 to -1 mg/dL)."
+      }
+    },
+    {
+      "what": "Baseline age, BMI and sex of the obese, insulin-resistant participants. These describe who was studied and are not findings. No baseline metabolic values are printed.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "FMT and placebo groups were well balanced in terms of age (mean±SD 40±9 yrs), BMI (40±6 kg/m2), sex (72% female), and baseline metabolic measures."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "fecal_microbiota_transplantation"
+  },
+  "detail": "The results are effects of 6 weeks of oral faecal microbiota capsules against placebo, which the protocol cannot express (the weeks-long follow-up is also beyond it), and the abstract prints no absolute baseline or placebo-arm level of any modelled marker that could be entered on its own."
+}

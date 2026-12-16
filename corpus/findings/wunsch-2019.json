@@ -1,0 +1,107 @@
+{
+  "paper": "wunsch-2019",
+  "citation": {
+    "authors": "Wunsch K, Meier M, Ueberholz L, et al.",
+    "title": "Acute psychosocial stress and working memory performance: the potential of physical activity to modulate cognitive functions in children",
+    "journal": "BMC Pediatrics",
+    "year": 2019,
+    "doi": "10.1186/s12887-019-1637-x",
+    "pmid": "31382947",
+    "pmcid": "PMC6683391"
+  },
+  "population": {
+    "n": 33,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 11.33,
+      "sd": 0.65,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 17.25,
+      "sd": 2.33,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "The low-active group (under 60 min of moderate-to-vigorous activity per day) of a sample of preadolescent children in Freiburg, Germany: 33 of 44 (26 boys, 7 girls). It is the majority group and is taken as the reference. The paper describes its sample as healthy. Children with neurological or psychological disease or regular medication, and girls who had reached puberty, were excluded; enrolment age was 10 to 12 years. BMI comes from Table 1, where only 38 of the 44 children gave valid data."
+  },
+  "protocols": [
+    {
+      "name": "pre_stress_rest",
+      "description": "Early-afternoon laboratory visit: 10 min seated rest after arrival, then the first saliva sample (minute 10 here, the paper's minute 0), before the Trier Social Stress Test for Children, which is not entered. Sessions started between 1 and 3 p.m.; 14:00 is the midpoint. Children were asked not to eat or drink sugar-containing beverages for 2 h beforehand; earlier meals are not described.",
+      "duration_min": 11,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_salivary_cortisol_low_active",
+      "description": "Salivary free cortisol in the early afternoon after 10 min of rest, before the stress test, in low-active children. Table 1 does not label its ± values. They are read as SD because the same table's age rows reproduce the SD of age stated in Methods (0.67), and the printed t statistics agree with SD and not with SE.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pre_stress_rest"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 11
+      },
+      "value": 4.73,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.37,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row 'Baseline sCort', column 'Low active group' (unit nmol/l from Methods, Stress response)",
+        "quote": "Baseline sCort | 4.73 (± 3.37)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol time course at 13, 23, 50, 60 and 80 min around the Trier Social Stress Test for Children (Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary cortisol curves and baselines split into high and low responders by each child's own peak-minus-baseline rise (Figure 2, Table 3)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase at baseline (Table 1) and over the stress test (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    },
+    {
+      "what": "Baseline salivary cortisol of the active group (Table 1); the model has no input for habitual activity level to separate it from the low-active group",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_habitual_activity"
+      }
+    },
+    {
+      "what": "Operation span working memory scores by activity status and stress reactivity (Figures 4 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "working_memory_performance"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "paper": "armiyaw-2020",
+  "citation": {
+    "authors": "Armiyaw AL, Fosam A, Sarcone C et al.",
+    "title": "SAT-651 Ethnic Differences in the Relationship Between Uric Acid Clearance and Insulin Sensitivity",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2020,
+    "doi": "10.1210/jendso/bvaa046.1820",
+    "pmcid": "PMC7209748"
+  },
+  "reported": [
+    {
+      "what": "Correlation of fractional excretion of uric acid with insulin sensitivity (Si) in Caucasian (n=88) and African-American (n=40) adults; uric acid has no series in the model",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Si was a significant predictor of FE of UA in CA (r = 0.33, p=0.001), but not AA (r = - 0.02, p=0.92)."
+      }
+    },
+    {
+      "what": "Correlation of plasma uric acid with Si in each group; no uric acid concentrations are printed, and the text calls the Caucasian association negative while printing a positive r",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "There was also a negative association between Si and plasma UA in CA (r = 0.48, p < 0.0001), but not in AA (r = 0.06, p = 0.70)."
+      }
+    },
+    {
+      "what": "Association of uric acid production (urine urate-to-creatinine ratio) with Si, reported only as p values",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "There was no association between Si and UA production in both groups (AA: p = 0.33, CA: p = 0.69)."
+      }
+    },
+    {
+      "what": "Diastolic blood pressure by group (the model has this marker), printed as ± without saying whether it is SD or SEM",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "diastolic BP (74 ± 9 vs. 71 ± 8 mm of Hg, p = 0.02)"
+      }
+    },
+    {
+      "what": "Insulin sensitivity (Si) from an IVGTT minimal model by group, a model-derived index with unlabelled ± spread; the glucose dose and sampling times are not printed",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "lower Si (2.36 ± 2.7 vs. 4.43 ± 3.4 min−1·μU·ml−1, p = 0.0004) compared to CA."
+      }
+    },
+    {
+      "what": "HbA1c and percent body fat by group, with unlabelled ± spread",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "percent body fat (45.8 ± 8.9 vs. 39.7 ± 11.5 %, p = 0.0007), A1C (5.8 ± 0.4 vs. 5.5 ± 0.3 %, p = 0.0006)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "uric_acid"
+  },
+  "detail": "The paper's main results are about uric acid clearance, plasma level and production in relation to insulin sensitivity, and the model has no uric acid series; the only other candidate entry, diastolic blood pressure, has an unlabelled spread and so cannot be entered."
+}

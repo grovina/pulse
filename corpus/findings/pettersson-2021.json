@@ -1,0 +1,978 @@
+{
+  "paper": "pettersson-2021",
+  "citation": {
+    "authors": "Pettersson S, Edin F, Hjelte C et al.",
+    "title": "Six Weeks of Aerobic Exercise in Untrained Men With Overweight/Obesity Improved Training Adaptations, Performance and Body Composition Independent of Oat/Potato or Milk Based Protein-Carbohydrate Drink Supplementation",
+    "journal": "Frontiers in Nutrition",
+    "year": 2021,
+    "doi": "10.3389/fnut.2021.617344",
+    "pmid": "33659268",
+    "pmcid": "PMC7917245"
+  },
+  "population": {
+    "n": 28,
+    "sex": "male",
+    "age_years": {
+      "mean": 28.4,
+      "sd": 5.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.4,
+      "sd": 2.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "28 untrained, non-smoking men with overweight or obesity and no chronic disease, recruited in Gothenburg. Eligibility was BMI 28-32 kg/m2, age 20-40 years and no more than 2 h/week of conditioning exercise. Each arm carries its drink group's age, BMI (Table 1) and pre-intervention VO2peak in mL/kg/min (Table 3, 'V˙O2peak (ml/min/kg) Pre', from the incremental cycle ergometer test). All findings are pre-intervention values."
+  },
+  "protocols": [
+    {
+      "name": "control_fasting",
+      "description": "Control group, pre-intervention blood sample and DXA after an overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 27.9,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.4,
+          "sd": 1.8,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 38.2,
+          "sd": 5.9,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "oatpotato_fasting",
+      "description": "Oat/Potato group, pre-intervention blood sample and DXA after an overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 29.3,
+          "sd": 5.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.3,
+          "sd": 2.3,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 39.7,
+          "sd": 4.7,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "milk_fasting",
+      "description": "Milk group, pre-intervention blood sample and DXA after an overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 28.2,
+          "sd": 5.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.8,
+          "sd": 2.3,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 38.6,
+          "sd": 5.6,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "control_endurance",
+      "description": "Control group, pre-intervention endurance test: breakfast drink at 05:45, control drink 15 min before exercise, 5 min at 55% and 90 min at 65% VO2peak from 08:45. Activity = (fraction x 38.2 mL/kg/min - 3.7) / 31.7: 0.546 warm-up, 0.667 main bout",
+      "duration_min": 276,
+      "start_hour": 5.75,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 67.0,
+          "fat_g": 0.0,
+          "protein_g": 8.0,
+          "fibre_g": 0.0,
+          "form": "liquid",
+          "food": "Fresubin Jucy Drink, 200 ml"
+        },
+        {
+          "t_min": 165,
+          "carbs_g": 15.0,
+          "fat_g": 7.6,
+          "protein_g": 0.0,
+          "fat_source": "rapeseed oil",
+          "form": "liquid",
+          "food": "maltodextrin, dextrose and rapeseed oil drink"
+        }
+      ],
+      "activity": {
+        "segments": [
+          {
+            "from_min": 180,
+            "to_min": 185,
+            "level": 0.546
+          },
+          {
+            "from_min": 185,
+            "to_min": 275,
+            "level": 0.667
+          }
+        ]
+      },
+      "population": {
+        "age_years": {
+          "mean": 27.9,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.4,
+          "sd": 1.8,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 38.2,
+          "sd": 5.9,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "prefast_hours",
+        "activity"
+      ]
+    },
+    {
+      "name": "oatpotato_endurance",
+      "description": "Oat/Potato group, pre-intervention endurance test: breakfast drink at 05:45, oat and potato protein drink 15 min before exercise, 5 min at 55% and 90 min at 65% VO2peak from 08:45. Activity = (fraction x 39.7 mL/kg/min - 3.7) / 31.7: 0.572 warm-up, 0.697 main bout",
+      "duration_min": 276,
+      "start_hour": 5.75,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 67.0,
+          "fat_g": 0.0,
+          "protein_g": 8.0,
+          "fibre_g": 0.0,
+          "form": "liquid",
+          "food": "Fresubin Jucy Drink, 200 ml"
+        },
+        {
+          "t_min": 165,
+          "carbs_g": 16.0,
+          "fat_g": 3.8,
+          "protein_g": 10.0,
+          "protein_source": "plant",
+          "fat_source": "rapeseed oil",
+          "form": "liquid",
+          "food": "oat drink with potato protein isolate"
+        }
+      ],
+      "activity": {
+        "segments": [
+          {
+            "from_min": 180,
+            "to_min": 185,
+            "level": 0.572
+          },
+          {
+            "from_min": 185,
+            "to_min": 275,
+            "level": 0.697
+          }
+        ]
+      },
+      "population": {
+        "age_years": {
+          "mean": 29.3,
+          "sd": 5.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.3,
+          "sd": 2.3,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 39.7,
+          "sd": 4.7,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "prefast_hours",
+        "activity"
+      ]
+    },
+    {
+      "name": "milk_endurance",
+      "description": "Milk group, pre-intervention endurance test: breakfast drink at 05:45, milk drink 15 min before exercise, 5 min at 55% and 90 min at 65% VO2peak from 08:45. Activity = (fraction x 38.6 mL/kg/min - 3.7) / 31.7: 0.553 warm-up, 0.675 main bout",
+      "duration_min": 276,
+      "start_hour": 5.75,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 67.0,
+          "fat_g": 0.0,
+          "protein_g": 8.0,
+          "fibre_g": 0.0,
+          "form": "liquid",
+          "food": "Fresubin Jucy Drink, 200 ml"
+        },
+        {
+          "t_min": 165,
+          "carbs_g": 15.0,
+          "fat_g": 3.2,
+          "protein_g": 9.0,
+          "protein_source": "dairy",
+          "fat_source": "milk fat and rapeseed oil",
+          "form": "liquid",
+          "food": "1.5% fat milk drink with whey and caseinate"
+        }
+      ],
+      "activity": {
+        "segments": [
+          {
+            "from_min": 180,
+            "to_min": 185,
+            "level": 0.553
+          },
+          {
+            "from_min": 185,
+            "to_min": 275,
+            "level": 0.675
+          }
+        ]
+      },
+      "population": {
+        "age_years": {
+          "mean": 28.2,
+          "sd": 5.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.8,
+          "sd": 2.3,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 38.6,
+          "sd": 5.6,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "prefast_hours",
+        "activity"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting glucose before training, Control group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 7, row 'Glucose (mM)' Pre, column Control",
+        "quote": "Glucose (mM) | Pre | 5.5 ± 0.3 | 5.6 ± 0.5 | 5.4 ± 0.3"
+      }
+    },
+    {
+      "id": "oatpotato_fasting_glucose",
+      "description": "Fasting glucose before training, Oat/Potato group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "oatpotato_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.6,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 7, row 'Glucose (mM)' Pre, column Oat/Potato",
+        "quote": "Glucose (mM) | Pre | 5.5 ± 0.3 | 5.6 ± 0.5 | 5.4 ± 0.3"
+      }
+    },
+    {
+      "id": "milk_fasting_glucose",
+      "description": "Fasting glucose before training, Milk group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "milk_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 7, row 'Glucose (mM)' Pre, column Milk",
+        "quote": "Glucose (mM) | Pre | 5.5 ± 0.3 | 5.6 ± 0.5 | 5.4 ± 0.3"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting insulin before training, Control group (arithmetic mean as printed)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.2,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 7, row 'Insulin (mU/L)' Pre, column Control",
+        "quote": "Insulin (mU/L) | Pre | 11.2 ± 4.5 | 13.0 ± 10.3 | 9.3 ± 4.4"
+      }
+    },
+    {
+      "id": "oatpotato_fasting_insulin",
+      "description": "Fasting insulin before training, Oat/Potato group (arithmetic mean as printed)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "oatpotato_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.3,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 7, row 'Insulin (mU/L)' Pre, column Oat/Potato",
+        "quote": "Insulin (mU/L) | Pre | 11.2 ± 4.5 | 13.0 ± 10.3 | 9.3 ± 4.4"
+      }
+    },
+    {
+      "id": "milk_fasting_insulin",
+      "description": "Fasting insulin before training, Milk group (arithmetic mean as printed)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "milk_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.3,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 7, row 'Insulin (mU/L)' Pre, column Milk",
+        "quote": "Insulin (mU/L) | Pre | 11.2 ± 4.5 | 13.0 ± 10.3 | 9.3 ± 4.4"
+      }
+    },
+    {
+      "id": "control_fasting_tg",
+      "description": "Fasting triglycerides before training, Control group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.2,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 7, row 'Triglycerides (mM)' Pre, column Control",
+        "quote": "Triglycerides (mM) | Pre | 1.2 ± 0.6 | 1.5 ± 0.9 | 1.2 ± 0.2"
+      }
+    },
+    {
+      "id": "oatpotato_fasting_tg",
+      "description": "Fasting triglycerides before training, Oat/Potato group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "oatpotato_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.5,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.9,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 7, row 'Triglycerides (mM)' Pre, column Oat/Potato",
+        "quote": "Triglycerides (mM) | Pre | 1.2 ± 0.6 | 1.5 ± 0.9 | 1.2 ± 0.2"
+      }
+    },
+    {
+      "id": "milk_fasting_tg",
+      "description": "Fasting triglycerides before training, Milk group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "milk_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.2,
+      "unit": "mM",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 7, row 'Triglycerides (mM)' Pre, column Milk",
+        "quote": "Triglycerides (mM) | Pre | 1.2 ± 0.6 | 1.5 ± 0.9 | 1.2 ± 0.2"
+      }
+    },
+    {
+      "id": "control_fat_mass",
+      "description": "DXA fat mass before training, Control group",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 32.9,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 5, row 'Fat Mass (kg)' Pre, column Control",
+        "quote": "Fat Mass (kg) | Pre | 32.9 ± 8.3 | 34.4 ± 6.9 | 32.4 ± 6.9"
+      }
+    },
+    {
+      "id": "oatpotato_fat_mass",
+      "description": "DXA fat mass before training, Oat/Potato group",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "oatpotato_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 34.4,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.9,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 5, row 'Fat Mass (kg)' Pre, column Oat/Potato",
+        "quote": "Fat Mass (kg) | Pre | 32.9 ± 8.3 | 34.4 ± 6.9 | 32.4 ± 6.9"
+      }
+    },
+    {
+      "id": "milk_fat_mass",
+      "description": "DXA fat mass before training, Milk group",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "milk_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 32.4,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.9,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 5, row 'Fat Mass (kg)' Pre, column Milk",
+        "quote": "Fat Mass (kg) | Pre | 32.9 ± 8.3 | 34.4 ± 6.9 | 32.4 ± 6.9"
+      }
+    },
+    {
+      "id": "control_exercise_lactate",
+      "description": "Lactate directly after the 90 min bout before training, Control group",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_endurance"
+      ],
+      "window": {
+        "start_min": 275,
+        "end_min": 276
+      },
+      "value": 4.95,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.63,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, row 'Lactate (mmol/L)' Pre, column Control",
+        "quote": "Lactate (mmol/L) | Pre | 4.95 ± 1.63 | 4.22 ± 1.47 | 5.44 ± 2.50"
+      }
+    },
+    {
+      "id": "oatpotato_exercise_lactate",
+      "description": "Lactate directly after the 90 min bout before training, Oat/Potato group",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "oatpotato_endurance"
+      ],
+      "window": {
+        "start_min": 275,
+        "end_min": 276
+      },
+      "value": 4.22,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.47,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 4, row 'Lactate (mmol/L)' Pre, column Oat/Potato",
+        "quote": "Lactate (mmol/L) | Pre | 4.95 ± 1.63 | 4.22 ± 1.47 | 5.44 ± 2.50"
+      }
+    },
+    {
+      "id": "milk_exercise_lactate",
+      "description": "Lactate directly after the 90 min bout before training, Milk group",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "milk_endurance"
+      ],
+      "window": {
+        "start_min": 275,
+        "end_min": 276
+      },
+      "value": 5.44,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, row 'Lactate (mmol/L)' Pre, column Milk",
+        "quote": "Lactate (mmol/L) | Pre | 4.95 ± 1.63 | 4.22 ± 1.47 | 5.44 ± 2.50"
+      }
+    },
+    {
+      "id": "control_exercise_hr",
+      "description": "Average heart rate over the 90 min bout before training, Control group",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_endurance"
+      ],
+      "window": {
+        "start_min": 185,
+        "end_min": 275
+      },
+      "value": 156,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 17,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, row 'HR (bpm)' Pre, column Control",
+        "quote": "HR (bpm) | Pre | 156 ± 17 | 157 ± 10 | 160 ± 12"
+      }
+    },
+    {
+      "id": "oatpotato_exercise_hr",
+      "description": "Average heart rate over the 90 min bout before training, Oat/Potato group",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "oatpotato_endurance"
+      ],
+      "window": {
+        "start_min": 185,
+        "end_min": 275
+      },
+      "value": 157,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 4, row 'HR (bpm)' Pre, column Oat/Potato",
+        "quote": "HR (bpm) | Pre | 156 ± 17 | 157 ± 10 | 160 ± 12"
+      }
+    },
+    {
+      "id": "milk_exercise_hr",
+      "description": "Average heart rate over the 90 min bout before training, Milk group",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "milk_endurance"
+      ],
+      "window": {
+        "start_min": 185,
+        "end_min": 275
+      },
+      "value": 160,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, row 'HR (bpm)' Pre, column Milk",
+        "quote": "HR (bpm) | Pre | 156 ± 17 | 157 ± 10 | 160 ± 12"
+      }
+    },
+    {
+      "id": "control_exercise_vo2",
+      "description": "Average measured oxygen uptake over the 90 min bout before training, Control group",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_endurance"
+      ],
+      "window": {
+        "start_min": 185,
+        "end_min": 275
+      },
+      "value": 2.62,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.37,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, row 'V˙O2 (L/min)' Pre, column Control",
+        "quote": "V˙O2 (L/min) | Pre | 2.62 ± 0.37 | 2.88 ± 0.42 | 2.78 ± 0.39"
+      }
+    },
+    {
+      "id": "oatpotato_exercise_vo2",
+      "description": "Average measured oxygen uptake over the 90 min bout before training, Oat/Potato group",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "oatpotato_endurance"
+      ],
+      "window": {
+        "start_min": 185,
+        "end_min": 275
+      },
+      "value": 2.88,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.42,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 4, row 'V˙O2 (L/min)' Pre, column Oat/Potato",
+        "quote": "V˙O2 (L/min) | Pre | 2.62 ± 0.37 | 2.88 ± 0.42 | 2.78 ± 0.39"
+      }
+    },
+    {
+      "id": "milk_exercise_vo2",
+      "description": "Average measured oxygen uptake over the 90 min bout before training, Milk group",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "milk_endurance"
+      ],
+      "window": {
+        "start_min": 185,
+        "end_min": 275
+      },
+      "value": 2.78,
+      "unit": "L/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.39,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, row 'V˙O2 (L/min)' Pre, column Milk",
+        "quote": "V˙O2 (L/min) | Pre | 2.62 ± 0.37 | 2.88 ± 0.42 | 2.78 ± 0.39"
+      }
+    },
+    {
+      "id": "control_exercise_rq",
+      "description": "Average respiratory exchange ratio over the 90 min bout before training, Control group",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_endurance"
+      ],
+      "window": {
+        "start_min": 185,
+        "end_min": 275
+      },
+      "value": 0.93,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.02,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, row 'RER' Pre, column Control",
+        "quote": "RER | Pre | 0.93 ± 0.02 | 0.92 ± 0.03 | 0.94 ± 0.03"
+      }
+    },
+    {
+      "id": "oatpotato_exercise_rq",
+      "description": "Average respiratory exchange ratio over the 90 min bout before training, Oat/Potato group",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "oatpotato_endurance"
+      ],
+      "window": {
+        "start_min": 185,
+        "end_min": 275
+      },
+      "value": 0.92,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.03,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 4, row 'RER' Pre, column Oat/Potato",
+        "quote": "RER | Pre | 0.93 ± 0.02 | 0.92 ± 0.03 | 0.94 ± 0.03"
+      }
+    },
+    {
+      "id": "milk_exercise_rq",
+      "description": "Average respiratory exchange ratio over the 90 min bout before training, Milk group",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "milk_endurance"
+      ],
+      "window": {
+        "start_min": 185,
+        "end_min": 275
+      },
+      "value": 0.94,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.03,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 4, row 'RER' Pre, column Milk",
+        "quote": "RER | Pre | 0.93 ± 0.02 | 0.92 ± 0.03 | 0.94 ± 0.03"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All post-intervention values after 6 weeks of training and drink supplementation, and their pre-post changes (Tables 3-7)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Time to exhaustion at 85% VO2peak (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "time_to_exhaustion"
+      }
+    },
+    {
+      "what": "Serum creatine kinase over 36 h around the endurance and TTE tests (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "creatine_kinase"
+      }
+    },
+    {
+      "what": "Fasting total, HDL and LDL cholesterol (Table 7)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Fasting CRP, TNF-alpha and IL-6 (Table 7)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_markers"
+      }
+    },
+    {
+      "what": "HOMA-IR (Table 7)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "Total and regional lean mass before training (Tables 5 and 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "lean_mass"
+      }
+    },
+    {
+      "what": "Regional fat mass of arms, legs and trunk (Table 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "regional_fat_mass"
+      }
+    },
+    {
+      "what": "Muscle HAD, CS and LDH activities and muscle protein expression (Figures 3 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_enzyme_activity"
+      }
+    },
+    {
+      "what": "Beta-glucan content of the Oat/Potato drink (Table 2); total dietary fibre is not stated",
+      "missing": {
+        "kind": "input",
+        "name": "fibre_type"
+      }
+    }
+  ]
+}

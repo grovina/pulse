@@ -1,0 +1,47 @@
+{
+  "paper": "pedersen-2019",
+  "citation": {
+    "authors": "Pedersen WS, Kral TRA, Rosenkranz MA et al.",
+    "title": "Increased BNST reactivity to affective images is associated with greater α-amylase response to social stress",
+    "journal": "Social Cognitive and Affective Neuroscience",
+    "year": 2019,
+    "doi": "10.1093/scan/nsaa010",
+    "pmid": "31993663",
+    "pmcid": "PMC7137719"
+  },
+  "reported": [
+    {
+      "what": "Rise of salivary cortisol from baseline to peak after the Trier social stress test (mean difference, no SD, SEM or CI printed)",
+      "location": {
+        "where": "Results, BNST and CM activation as predictors of stress reactivity during the TSST",
+        "quote": "Peak cortisol and AA levels during the TSST were higher than at baseline (cortisol, mean difference = 13.28 nmol/L, t(137) = 11.51, P < 0.001"
+      }
+    },
+    {
+      "what": "Rise of salivary α-amylase from baseline to peak after the Trier social stress test (the model also has no salivary α-amylase series)",
+      "location": {
+        "where": "Results, BNST and CM activation as predictors of stress reactivity during the TSST",
+        "quote": "AA, mean difference = 104.05 U/ml, t(139) = 12.2, P < 0.001), indicating that the TSST was successful in inducing a stress response."
+      }
+    },
+    {
+      "what": "Saliva sampled at baseline, immediately after the TSST and every 10 min for 40 min; no level or time course is printed or plotted, only the baseline-to-peak differences and regressions on log-transformed AUC",
+      "location": {
+        "where": "Method, TSST",
+        "quote": "Subsequent saliva samples were collected immediately after the completion of the TSST, as well as every 10 min for the next 40 min, for a total of six saliva samples."
+      }
+    },
+    {
+      "what": "Associations of BNST and centromedial amygdala BOLD responses to affective images with the cortisol and α-amylase AUC (standardised regression coefficients, Figures 2 and 3)",
+      "location": {
+        "where": "Results, BNST and CM activation as predictors of stress reactivity during the TSST",
+        "quote": "The NEGPOS > NEU contrast, in both the left and right BNST, was related to the AA response to the TSST (left BNST, ß = 0.263, t = 3.432, P = 0.006, pr = 0.282"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The only hormone levels reported are baseline-to-peak rises after the Trier social stress test, printed without SD, SEM or CI (and with no baseline level to enter on its own), and the protocol also has no psychosocial stress input to express the test."
+}

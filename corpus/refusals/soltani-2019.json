@@ -1,0 +1,54 @@
+{
+  "paper": "soltani-2019",
+  "citation": {
+    "authors": "Soltani H, Keim NL, Laugero KD",
+    "title": "Increasing Dietary Carbohydrate as Part of a Healthy Whole Food Diet Intervention Dampens Eight Week Changes in Salivary Cortisol and Cortisol Responsiveness",
+    "journal": "Nutrients",
+    "year": 2019,
+    "doi": "10.3390/nu11112563",
+    "pmid": "31652899",
+    "pmcid": "PMC6893582"
+  },
+  "reported": [
+    {
+      "what": "Log salivary cortisol at 14 samples from waking to bedtime, DGA and TAD groups, at baseline and week 9 (Figure 1A): adjusted least-square means plotted with no error bars, log base not stated",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "For visual clarity, data shown in Figure 1A,B are adjusted means (least-square means; LSMEANS) only."
+      }
+    },
+    {
+      "what": "Log salivary cortisol profiles estimated at the 90th percentile of change in carbohydrate intake (Figure 1B): model estimates plotted with no error bars",
+      "location": {
+        "where": "Figure 1 caption, panel B",
+        "quote": "Salivary cortisol (nmol/L) at baseline and week 9 for each diet group at the highest increase (90th percentile) in carbohydrate consumption from the pre-intervention (habitual) to the intervention period."
+      }
+    },
+    {
+      "what": "Eight-week change in log salivary cortisol before and after the Trier Social Stress Test in the DGA group with the highest (90th percentile) increase in carbohydrate intake, printed as estimate ± a spread that the Abstract does not label",
+      "location": {
+        "where": "Abstract",
+        "quote": "This interaction was reflected primarily by an 8-week reduction in salivary cortisol during a period just prior to (log Δ −0.35 ± 0.12 nmol/L) and 30 (log Δ −0.49 ± 0.12 nmol/L), 60 (log Δ −0.50 ± 0.13 nmol/L), 90 (log Δ −0.51 ± 0.13 nmol/L), and 120 (log Δ −0.4476 ± 0.1231 nmol/L) min after the TSST in the DGA group"
+      }
+    },
+    {
+      "what": "Eight-week change in salivary cortisol for low, mean and high increases in carbohydrate intake (Figure 1C, LSMEANS ± s.e.): model estimates of a change over 8 weeks, not levels",
+      "location": {
+        "where": "Figure 1 caption, panel C",
+        "quote": "For Figure 1C, LSMEANS ± s.e. are presented."
+      }
+    },
+    {
+      "what": "Slopes of log salivary cortisol on change in carbohydrate intake, by diet group, week and sample from just before to 120 min after the stress test (Table 1)",
+      "location": {
+        "where": "Table 1, row '30 min post-TSST (10), DGA, week 9'",
+        "quote": "30 min post-TSST (10) | DGA | 9 | −0.0039 | 0.001487 | 0.0096 **"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The salivary cortisol levels, including the pre-intervention profile, are plotted only as adjusted log means without error bars, and the only printed spreads belong to regression slopes and to changes estimated at a chosen percentile of carbohydrate intake after an 8-week diet and a social stress test, so no number can be entered with its uncertainty."
+}

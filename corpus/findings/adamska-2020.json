@@ -1,0 +1,713 @@
+{
+  "paper": "adamska-2020",
+  "citation": {
+    "authors": "Adamska A, Łebkowska A, Krentowska A, et al.",
+    "title": "The Association Between Serum Ferritin Concentration and Visceral Adiposity Estimated by Whole-Body DXA Scan in Women With Polycystic Ovary Syndrome",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2020,
+    "doi": "10.3389/fendo.2019.00873",
+    "pmid": "31969861",
+    "pmcid": "PMC6960176"
+  },
+  "population": {
+    "n": 104,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "104 young women: 65 with polycystic ovary syndrome (Rotterdam criteria) and 39 controls matched for age and BMI. All were non-smokers, took no medication and had no diabetes. Age and BMI are printed only by group and are given on each arm (Table 1).",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "Caucasian women",
+        "location": {
+          "where": "Discussion, paragraph 2",
+          "quote": "we examined young (mean age 25.1 years) Caucasian women"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "control_ogtt",
+      "description": "Control women, early follicular phase: 75 g oral glucose after an 8 to 12 h overnight fast, sampled at 0, 30, 60 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 26.2,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.7,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "pcos_ogtt",
+      "description": "Women with PCOS: 75 g oral glucose after an 8 to 12 h overnight fast, sampled at 0, 30, 60 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 25.1,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.2,
+          "sd": 1.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "polycystic_ovary_syndrome",
+            "what": "PCOS by the 2003 Rotterdam criteria",
+            "location": {
+              "where": "Subjects and Methods, Subjects",
+              "quote": "PCOS was diagnosed according to the 2003 Rotterdam ESHRE/ASRM PCOS Consensus Workshop Group diagnostic criteria"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "Caucasian women",
+            "location": {
+              "where": "Discussion, paragraph 2",
+              "quote": "we examined young (mean age 25.1 years) Caucasian women"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "control_fasting",
+      "description": "Control women, fasting blood sample after an overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 26.2,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.7,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "pcos_fasting",
+      "description": "Women with PCOS, fasting blood sample after an overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 25.1,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.2,
+          "sd": 1.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "polycystic_ovary_syndrome",
+            "what": "PCOS by the 2003 Rotterdam criteria",
+            "location": {
+              "where": "Subjects and Methods, Subjects",
+              "quote": "PCOS was diagnosed according to the 2003 Rotterdam ESHRE/ASRM PCOS Consensus Workshop Group diagnostic criteria"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "Caucasian women",
+            "location": {
+              "where": "Discussion, paragraph 2",
+              "quote": "we examined young (mean age 25.1 years) Caucasian women"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_ogtt_glucose_curve",
+      "description": "Plasma glucose during the 75 g OGTT, control women",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 91,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 7.6,
+            "n": 39
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 130,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 23.3,
+            "n": 39
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 110,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 26.8,
+            "n": 39
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 92,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 21.6,
+            "n": 39
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column 'Control group (n = 39)', glucose rows",
+        "quote": "Glucose 0′ OGTT (mg/dl) | 91 ± 7.6 ; Glucose 30′ OGTT (mg/dl) | 130 ± 23.3 ; Glucose 60′ OGTT (mg/dl) | 110 ± 26.8 ; Glucose 120′ OGTT (mg/dl) | 92 ± 21.6"
+      }
+    },
+    {
+      "id": "pcos_ogtt_glucose_curve",
+      "description": "Plasma glucose during the 75 g OGTT, women with PCOS",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "pcos_ogtt"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 92,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 7.5,
+            "n": 65
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 138,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 25.7,
+            "n": 65
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 115,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 36.8,
+            "n": 65
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 97,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 23.5,
+            "n": 65
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column 'PCOS (n = 65)', glucose rows",
+        "quote": "Glucose 0′ OGTT (mg/dl) | 92 ± 7.5 ; Glucose 30′ OGTT (mg/dl) | 138 ± 25.7 ; Glucose 60′ OGTT (mg/dl) | 115 ± 36.8 ; Glucose 120′ OGTT (mg/dl) | 97 ± 23.5"
+      }
+    },
+    {
+      "id": "control_ogtt_insulin_curve",
+      "description": "Serum insulin during the 75 g OGTT, control women",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "unit": "μIU/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 9.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.7,
+            "n": 39
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 69.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 52.1,
+            "n": 39
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 51.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 43.8,
+            "n": 39
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 28.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 15.5,
+            "n": 39
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column 'Control group (n = 39)', insulin rows",
+        "quote": "Insulin 0′ OGTT (μIU/ml) | 9.4 ± 5.7 ; Insulin 30′ OGTT (μIU/ml) | 69.8 ± 52.1 ; Insulin 60′ OGTT (μIU/ml) | 51.5 ± 43.8 ; Insulin 120′ OGTT (μIU/ml) | 28.3 ± 15.5"
+      }
+    },
+    {
+      "id": "pcos_ogtt_insulin_curve",
+      "description": "Serum insulin during the 75 g OGTT, women with PCOS",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "pcos_ogtt"
+      ],
+      "unit": "μIU/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 11.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.1,
+            "n": 65
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 80.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 45.2,
+            "n": 65
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 75.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 50.1,
+            "n": 65
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 54.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 57.2,
+            "n": 65
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column 'PCOS (n = 65)', insulin rows",
+        "quote": "Insulin 0′ OGTT (μIU/ml) | 11.4 ± 5.1* ; Insulin 30′ OGTT (μIU/ml) | 80.2 ± 45.2 ; Insulin 60′ OGTT (μIU/ml) | 75.8 ± 50.1* ; Insulin 120′ OGTT (μIU/ml) | 54.4 ± 57.2*"
+      }
+    },
+    {
+      "id": "control_fasting_triglycerides",
+      "description": "Fasting plasma triglycerides, control women",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 66.6,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 29.3,
+        "n": 39
+      },
+      "location": {
+        "where": "Table 1, row 'TG', column 'Control group (n = 39)'",
+        "quote": "TG (mg/dl) | 66.6 ± 29.3"
+      }
+    },
+    {
+      "id": "pcos_fasting_triglycerides",
+      "description": "Fasting plasma triglycerides, women with PCOS",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.5,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 45.4,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 1, row 'TG', column 'PCOS (n = 65)'",
+        "quote": "TG (mg/dl) | 75.5 ± 45.4"
+      }
+    },
+    {
+      "id": "control_fasting_glucose_spread",
+      "description": "Between-person SD of fasting plasma glucose, control women",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.6,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 39
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose 0′ OGTT', column 'Control group (n = 39)' (SD)",
+        "quote": "Glucose 0′ OGTT (mg/dl) | 91 ± 7.6"
+      }
+    },
+    {
+      "id": "pcos_fasting_glucose_spread",
+      "description": "Between-person SD of fasting plasma glucose, women with PCOS",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.5,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 65
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose 0′ OGTT', column 'PCOS (n = 65)' (SD)",
+        "quote": "Glucose 0′ OGTT (mg/dl) | 92 ± 7.5"
+      }
+    },
+    {
+      "id": "control_fasting_insulin_spread",
+      "description": "Between-person SD of fasting serum insulin, control women",
+      "marker": "insulin",
+      "statistic": "spread",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.7,
+      "unit": "μIU/ml",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 39
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin 0′ OGTT', column 'Control group (n = 39)' (SD)",
+        "quote": "Insulin 0′ OGTT (μIU/ml) | 9.4 ± 5.7"
+      }
+    },
+    {
+      "id": "pcos_fasting_insulin_spread",
+      "description": "Between-person SD of fasting serum insulin, women with PCOS",
+      "marker": "insulin",
+      "statistic": "spread",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "μIU/ml",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 65
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin 0′ OGTT', column 'PCOS (n = 65)' (SD)",
+        "quote": "Insulin 0′ OGTT (μIU/ml) | 11.4 ± 5.1*"
+      }
+    },
+    {
+      "id": "control_2h_glucose_spread",
+      "description": "Between-person SD of 2 h OGTT glucose, control women",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 21.6,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 39
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose 120′ OGTT', column 'Control group (n = 39)' (SD)",
+        "quote": "Glucose 120′ OGTT (mg/dl) | 92 ± 21.6"
+      }
+    },
+    {
+      "id": "pcos_2h_glucose_spread",
+      "description": "Between-person SD of 2 h OGTT glucose, women with PCOS",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "pcos_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 23.5,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 65
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose 120′ OGTT', column 'PCOS (n = 65)' (SD)",
+        "quote": "Glucose 120′ OGTT (mg/dl) | 97 ± 23.5"
+      }
+    },
+    {
+      "id": "control_2h_insulin_spread",
+      "description": "Between-person SD of 2 h OGTT insulin, control women",
+      "marker": "insulin",
+      "statistic": "spread",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 15.5,
+      "unit": "μIU/ml",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 39
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin 120′ OGTT', column 'Control group (n = 39)' (SD)",
+        "quote": "Insulin 120′ OGTT (μIU/ml) | 28.3 ± 15.5"
+      }
+    },
+    {
+      "id": "pcos_2h_insulin_spread",
+      "description": "Between-person SD of 2 h OGTT insulin, women with PCOS",
+      "marker": "insulin",
+      "statistic": "spread",
+      "protocols": [
+        "pcos_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 57.2,
+      "unit": "μIU/ml",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 65
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin 120′ OGTT', column 'PCOS (n = 65)' (SD)",
+        "quote": "Insulin 120′ OGTT (μIU/ml) | 54.4 ± 57.2*"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Total fat mass by group (Table 2): the printed SDs are implausibly small for between-person spread, given the BMI spread, and may be standard errors",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Visceral adipose tissue mass by group, and its correlations with lipids, glucose, insulin and insulin indices (Tables 2 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "visceral_fat_mass"
+      }
+    },
+    {
+      "what": "Arm, android and gynoid fat mass by group (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "regional_fat_mass"
+      }
+    },
+    {
+      "what": "Total and regional lean and fat-free mass by group (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "lean_mass"
+      }
+    },
+    {
+      "what": "Serum ferritin by group and its correlations with insulin, HOMA-IR, triglycerides, FAI and body composition (Table 1, Table 3, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "ferritin"
+      }
+    },
+    {
+      "what": "HOMA-IR and Matsuda index by group (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_insulin_index"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Total testosterone, SHBG and free androgen index by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "FSH, LH and prolactin by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "gonadotropins"
+      }
+    },
+    {
+      "what": "Serum TSH by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "tsh"
+      }
+    },
+    {
+      "what": "Waist and hip circumference by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_circumference"
+      }
+    }
+  ]
+}

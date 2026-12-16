@@ -1,0 +1,75 @@
+{
+  "paper": "karczewskakupczewska-2020",
+  "citation": {
+    "authors": "Karczewska-Kupczewska M, Nikołajuk A, Majewski R et al.",
+    "title": "Changes in adipose tissue lipolysis gene expression and insulin sensitivity after weight loss",
+    "journal": "Endocrine Connections",
+    "year": 2020,
+    "doi": "10.1530/ec-19-0507",
+    "pmid": "31905163",
+    "pmcid": "PMC6993275"
+  },
+  "reported": [
+    {
+      "what": "Baseline clamp M value of the pooled obese group and the normal-weight controls, per kg fat-free mass. These are the only metabolic values printed for whole groups, and the unit cannot be converted without the fat-free mass.",
+      "location": {
+        "where": "Results, 'Baseline (before dietary intervention) differences between normal-weight and obese subjects'",
+        "quote": "Obese subjects had lower baseline insulin sensitivity in comparison with normal-weight subjects (6.59 ± 2.97 vs 9.77 ± 3.36 mg/kg ffm/min, P < 0.0001)."
+      }
+    },
+    {
+      "what": "M value before and after the 12-week low-calorie diet, in subgroups defined by whether M itself improved",
+      "location": {
+        "where": "Table 2, row 'M (mg/kg ffm/min)'",
+        "quote": "M (mg/kg ffm/min) | 5.63 ± 2.49 | 8.55 ± 3.42a | 9.16 ± 3.00b | 7.19 ± 2.21a"
+      }
+    },
+    {
+      "what": "Fasting plasma glucose before and after the diet, printed only for the two subgroups split by change in M (n = 29 and n = 9), not for the pooled group",
+      "location": {
+        "where": "Table 2, row 'Fasting plasma glucose (mg/dL)'",
+        "quote": "Fasting plasma glucose (mg/dL) | 88.2 ± 4.5 | 86.1 ± 6.5 | 87.3 ± 8.2 | 86.3 ± 8.8"
+      }
+    },
+    {
+      "what": "Fasting serum insulin before and after the diet, in the same two subgroups",
+      "location": {
+        "where": "Table 2, row 'Fasting serum insulin (μIU/mL)'",
+        "quote": "Fasting serum insulin (μIU/mL) | 15.7 ± 5.9 | 10.9 ± 3.2a | 13.5 ± 5.0 | 10.3 ± 1.9a"
+      }
+    },
+    {
+      "what": "Fasting serum FFA before and after the diet, in the same two subgroups",
+      "location": {
+        "where": "Table 2, row 'Fasting serum FFA (mmol/L)'",
+        "quote": "Fasting serum FFA (mmol/L) | 0.71 ± 0.21 | 0.76 ± 0.35 | 0.58 ± 0.08 | 0.89 ± 0.26a"
+      }
+    },
+    {
+      "what": "Fasting triglycerides before and after the diet, in the same two subgroups",
+      "location": {
+        "where": "Table 2, row 'TG (mg/dL)'",
+        "quote": "TG (mg/dL) | 114 ± 58.6 | 80.2 ± 33.1a | 94.0 ± 39.7 | 72.6 ± 21.7"
+      }
+    },
+    {
+      "what": "Fat mass before and after the diet, in the same two subgroups",
+      "location": {
+        "where": "Table 2, row 'Fat mass (kg)'",
+        "quote": "Fat mass (kg) | 38.9 ± 8.4 | 29.5 ± 7.5a | 36.9 ± 6.5 | 27.5 ± 7.9a"
+      }
+    },
+    {
+      "what": "Subcutaneous adipose tissue expression of lipolysis genes at baseline, after weight loss, and its correlation with the change in M (Table 1, Figures 1-3). The model has no series for gene expression.",
+      "location": {
+        "where": "Table 1, row 'LIPE'",
+        "quote": "LIPE | 1.60 ± 0.44 | 1.05 ± 0.25a"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "unit_per_fat_free_mass"
+  },
+  "detail": "The only whole-group metabolic values are clamp M values in mg/kg fat-free mass/min, which cannot be converted, and the other metabolic rows are printed only for subgroups split by change in insulin sensitivity, with neither subgroup a healthy reference and no pooled value."
+}

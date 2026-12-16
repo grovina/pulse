@@ -1,0 +1,216 @@
+{
+  "paper": "contreras-2019",
+  "citation": {
+    "authors": "Contreras PH, Salgado AM, Bernal YA, et al.",
+    "title": "A Simple and Improved Predictor of Insulin Resistance Extracted From the Oral Glucose Tolerance Test: The I0*G60",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2019,
+    "doi": "10.1210/js.2018-00342",
+    "pmid": "31139762",
+    "pmcid": "PMC6532672"
+  },
+  "population": {
+    "n": 53,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 36.0,
+      "sd": null,
+      "min": 16.0,
+      "max": 61.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "The 53 non-insulin-resistant subjects (steady-state plasma glucose below 150 mg/dL on the pancreatic suppression test) among 90 nondiabetic people who had both that test and an OGTT, drawn from people tested for suspected insulin resistance. Age and sex are printed only for all 90 (16 to 61 years, mean 36; 69 women, 21 men). The spread printed with the mean age is unlabelled and is not used. Half of the 90 were overweight or obese; no mean BMI is printed.",
+    "traits": [
+      {
+        "name": "suspected_insulin_resistance",
+        "what": "subjects suspected of being insulin resistant",
+        "location": {
+          "where": "Materials and Methods, first paragraph",
+          "quote": "We had data from 715 PSTs done in subjects suspected of being insulin resistant."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_75g",
+      "description": "75 g oral glucose after a 12 h fast, blood drawn at 0, 30, 60, 90 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "nir_ogtt_glucose_curve",
+      "description": "Serum glucose during the 75 g OGTT in the non-insulin-resistant group, mean and SEM (SEM as labelled in the Figure 1 caption, which plots Table 2)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 89.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.2,
+            "n": 53
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 133.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.9,
+            "n": 53
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 123.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.3,
+            "n": 53
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 109.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 53
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 104.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.8,
+            "n": 53
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, row 'NIR, n = 53', columns G0 to G120 (mg/dL)",
+        "quote": "NIR, n = 53 | 89.1 ± 1.2 | 133.7 ± 3.9 | 123.0 ± 4.3 | 109.3 ± 4.0 | 104.6 ± 3.8"
+      }
+    },
+    {
+      "id": "nir_ogtt_insulin_curve",
+      "description": "Serum insulin during the 75 g OGTT in the non-insulin-resistant group, mean and SEM (SEM as labelled in the Figure 1 caption, which plots Table 2)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "unit": "μIU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 6.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 53
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 63.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7.1,
+            "n": 53
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 60.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.7,
+            "n": 53
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 48.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.4,
+            "n": 53
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 42.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.4,
+            "n": 53
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, row 'NIR, n = 53', columns I0 to I120 (μIU/mL)",
+        "quote": "NIR, n = 53 | 6.3 ± 0.5 | 63.2 ± 7.1 | 60.6 ± 5.7 | 48.6 ± 3.4 | 42.4 ± 3.4"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose and insulin OGTT curves of the 37 insulin-resistant subjects, a second group separated from the entered one only by the suppression-test result (Table 2, Figure 1)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Steady-state plasma glucose of the two groups on the octreotide pancreatic suppression test (Results, first paragraph); it also defines the groups",
+      "missing": {
+        "kind": "input",
+        "name": "octreotide_infusion"
+      }
+    },
+    {
+      "what": "Correlations across all 90 subjects of OGTT glucose and insulin values and their areas with steady-state plasma glucose (Table 3, Discussion)",
+      "missing": {
+        "kind": "marker",
+        "name": "steady_state_plasma_glucose"
+      }
+    },
+    {
+      "what": "Correlations of I0, G60 and I0*G60 with hepatic and muscle insulin resistance indices, and those indices by group (Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "ROC areas, cutoffs and diagnostic performance of OGTT values and insulin resistance predictors (Tables 3 to 8)",
+      "missing": {
+        "kind": "operator",
+        "name": "threshold_crossing"
+      }
+    }
+  ]
+}

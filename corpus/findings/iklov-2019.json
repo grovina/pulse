@@ -1,0 +1,303 @@
+{
+  "paper": "iklov-2019",
+  "citation": {
+    "authors": "Šiklová M, Krauzová E, Svobodová B, et al.",
+    "title": "Circulating Monocyte and Lymphocyte Populations in Healthy First-Degree Relatives of Type 2 Diabetic Patients at Fasting and during Short-Term Hyperinsulinemia",
+    "journal": "Mediators of Inflammation",
+    "year": 2019,
+    "doi": "10.1155/2019/1491083",
+    "pmid": "30983877",
+    "pmcid": "PMC6432732"
+  },
+  "population": {
+    "n": 38,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "38 lean, nonobese, generally healthy men without diabetes, as determined by medical history and laboratory findings. There were 19 first-degree relatives of type 2 diabetic patients and 19 controls without a family history of diabetes, matched for age and BMI. Age and BMI are given per arm."
+  },
+  "protocols": [
+    {
+      "name": "fasting_control",
+      "description": "Controls without a family history of diabetes, fasting sample at 8 am after an overnight fast, before the clamp. Age and BMI SD computed as SEM x sqrt(19) from Table 1 (36 ± 1.1 years, 24.7 ± 0.5 kg/m2).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 36.0,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.7,
+          "sd": 2.2,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      },
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasting_relatives",
+      "description": "Nondiabetic first-degree relatives of type 2 diabetic patients, fasting sample at 8 am after an overnight fast, before the clamp. Age and BMI SD computed as SEM x sqrt(19) from Table 1 (37 ± 1.3 years, 25.2 ± 0.4 kg/m2).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 37.0,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.2,
+          "sd": 1.7,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "family_history_type_2_diabetes",
+            "what": "two first-degree relatives, or one first-degree and one or more second-degree relatives, diagnosed with T2DM",
+            "location": {
+              "where": "Methods 2.1, Subjects",
+              "quote": "two first-degree relatives (parents, siblings) or one first-degree and one or more second-degree relatives (grandparents, uncle, aunt) were diagnosed with T2DM"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose, controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, column 'Controls (n = 19)'",
+        "quote": "Glucose (mmol/l) | 5.2 ± 0.1"
+      }
+    },
+    {
+      "id": "relatives_fasting_glucose",
+      "description": "Fasting plasma glucose, first-degree relatives of type 2 diabetic patients",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_relatives"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.6,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, column 'FDR (n = 19)'",
+        "quote": "Glucose (mmol/l) | 5.2 ± 0.1 | 5.6 ± 0.1"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting plasma insulin, controls",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, column 'Controls (n = 19)'",
+        "quote": "Insulin (mU/l) | 5.2 ± 0.6"
+      }
+    },
+    {
+      "id": "relatives_fasting_insulin",
+      "description": "Fasting plasma insulin, first-degree relatives of type 2 diabetic patients",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_relatives"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.4,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, column 'FDR (n = 19)'",
+        "quote": "Insulin (mU/l) | 5.2 ± 0.6 | 8.4 ± 1.1"
+      }
+    },
+    {
+      "id": "control_fasting_triglycerides",
+      "description": "Fasting plasma triglycerides, controls",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.06,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.23,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, column 'Controls (n = 19)'",
+        "quote": "TG (mmol/l) | 1.06 ± 0.23"
+      }
+    },
+    {
+      "id": "relatives_fasting_triglycerides",
+      "description": "Fasting plasma triglycerides, first-degree relatives of type 2 diabetic patients",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_relatives"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.15,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.27,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, column 'FDR (n = 19)'",
+        "quote": "TG (mmol/l) | 1.06 ± 0.23 | 1.15 ± 0.27"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose disposal per kg fat-free mass (MFFM) during the 2 h clamp at 40 mU/m2/min, both groups (Table 1); clamp plasma insulin is not reported",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Blood T lymphocyte subsets and CD4/CD8 ratio before and at the end of the clamp, both groups (Results 3.1-3.2, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "lymphocyte_subsets"
+      }
+    },
+    {
+      "what": "Blood monocyte subsets and surface marker expression before and at the end of the clamp, both groups (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "monocyte_subsets"
+      }
+    },
+    {
+      "what": "Plasma IL-4, IL-6, IL-10, IL-12, IL-17, TNF-alpha and MCP-1, basal and clamp, both groups (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "cytokines"
+      }
+    },
+    {
+      "what": "Correlations of fat mass, insulin, HOMA-IR, MFFM and IL-4 with immune cell populations (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "lymphocyte_subsets"
+      }
+    },
+    {
+      "what": "HOMA-IR, both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "HDL and total cholesterol, both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Uric acid, both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "uric_acid"
+      }
+    },
+    {
+      "what": "Fat mass as percent of body weight, both groups (Table 1); the model's fat mass is in kg",
+      "missing": {
+        "kind": "input",
+        "name": "fat_mass_in_percent"
+      }
+    },
+    {
+      "what": "Fat-free mass and waist circumference, both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    }
+  ]
+}

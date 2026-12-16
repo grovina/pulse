@@ -1,0 +1,174 @@
+{
+  "paper": "gerber-2020",
+  "citation": {
+    "authors": "Gerber M, Imboden C, Beck J, et al.",
+    "title": "Effects of Aerobic Exercise on Cortisol Stress Reactivity in Response to the Trier Social Stress Test in Inpatients with Major Depressive Disorders: A Randomized Controlled Trial",
+    "journal": "Journal of Clinical Medicine",
+    "year": 2020,
+    "doi": "10.3390/jcm9051419",
+    "pmid": "32403243",
+    "pmcid": "PMC7291068"
+  },
+  "population": {
+    "n": 25,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 38.1,
+      "sd": 12.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.7,
+      "sd": 4.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "25 psychiatric inpatients with major depressive disorder (13 women, 12 men) who completed both assessments, in two clinics in German-speaking Switzerland. Age and BMI are mean (SD) of the total sample from Table 1. Enrolment criteria: age >18 and <61 years, BMI not above 35 kg/m2, HDRS17 score at least 17, no regular vigorous exercise.",
+    "traits": [
+      {
+        "name": "major_depressive_disorder",
+        "what": "inpatients with major depressive disorder (ICD-10 F32, F33; one patient F31, bipolar)",
+        "location": {
+          "where": "Abstract",
+          "quote": "This study examines whether exercise training impacts on cortisol stress reactivity in inpatients with major depressive disorder (MDD)."
+        }
+      },
+      {
+        "name": "antidepressant_medication",
+        "what": "standard inpatient pharmacological treatment: SSRI or SNRI antidepressants, with lithium as an augmentation strategy",
+        "location": {
+          "where": "Methods 2.2, Intervention vs. Control Condition",
+          "quote": "Pharmacological treatment was limited to antidepressant treatment with selective serotonine-reuptake-inhibitors (SSRI) or selective serotonine-norepinephrine-reuptake-inhibitors (SNRI) and lithium as augmentation strategy"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_rest",
+      "description": "Resting heart rate and blood pressure at the baseline physical examination, before the intervention. The paper gives no time of day or fasting state, so a fasted morning rest is entered.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "duration_min",
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_resting_hr",
+      "description": "Resting heart rate at baseline, total sample of inpatients with major depressive disorder",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.8,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, row 'Resting heart rate (bpm)', columns Total Sample M and SD",
+        "quote": "Resting heart rate (bpm) | 75.0 | 12.8"
+      }
+    },
+    {
+      "id": "baseline_sbp",
+      "description": "Systolic blood pressure at baseline, total sample of inpatients with major depressive disorder",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 123.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 18.2,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure (mmHg)', columns Total Sample M and SD",
+        "quote": "Systolic blood pressure (mmHg) | 123.9 | 18.2"
+      }
+    },
+    {
+      "id": "baseline_dbp",
+      "description": "Diastolic blood pressure at baseline, total sample of inpatients with major depressive disorder",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.9,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure (mmHg)', columns Total Sample M and SD",
+        "quote": "Diastolic blood pressure (mmHg) | 75.9 | 9.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary free cortisol response to the Trier Social Stress Test, -5 to +60 min, intervention and control groups before and after the intervention (Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary cortisol AUC with respect to ground over the stress test (Tables 1 and 3), its associations with covariates (Table 2), the 1.6-fold rise to peak and the responder fraction",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Pre-stress salivary cortisol at -20 min, sampled in the early afternoon, by group before and after the intervention (Figure 2; Table 1 medians). Participants refrained from food for 2 h before, and earlier meals are not described.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Median and range of salivary cortisol at -20 and +20 min and of AUC (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Effect of six weeks of aerobic cycling training against stretching on cortisol reactivity (Table 3, Figure 2)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    }
+  ]
+}

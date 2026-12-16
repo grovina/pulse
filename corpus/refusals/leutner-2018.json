@@ -1,0 +1,54 @@
+{
+  "paper": "leutner-2018",
+  "citation": {
+    "authors": "Leutner M, Göbl C, Wolf P, et al.",
+    "title": "Pericardial Fat Relates to Disturbances of Glucose Metabolism in Women with the Polycystic Ovary Syndrome, but Not in Healthy Control Subjects",
+    "journal": "International Journal of Endocrinology",
+    "year": 2018,
+    "doi": "10.1155/2018/5406128",
+    "pmid": "30158974",
+    "pmcid": "PMC6109482"
+  },
+  "reported": [
+    {
+      "what": "Resting heart rate of the 20 healthy control women and of the PCOS groups, as median and interquartile range (Table 1)",
+      "location": {
+        "where": "Table 1, row 'HF (beats per minute)'; columns PCOS total, PCOS-NIH, PCOS-ROT, Controls",
+        "quote": "HF (beats per minute) | 73 (64–80) | 74 (66–85) | 72 (64–80) | 74 (63–77)"
+      }
+    },
+    {
+      "what": "Resting systolic and diastolic blood pressure by group, as median and interquartile range (Table 1; the systolic row is quoted)",
+      "location": {
+        "where": "Table 1, row 'RRsys (mmHg)'",
+        "quote": "RRsys (mmHg) | 114 (105–120) | 113 (107–121) | 115 (104–122) | 116 (111–126)"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol and triglycerides by group, as median and interquartile range (Table 1; the triglyceride row is quoted; the model has no cholesterol series)",
+      "location": {
+        "where": "Table 1, row 'Triglycerides (mg/dl)'",
+        "quote": "Triglycerides (mg/dl) | 75 (60–87)§ | 72 (59–84)§ | 84 (63–88) | 99 (78–110)"
+      }
+    },
+    {
+      "what": "HOMA-IR, Matsuda index, insulinogenic index, disposition index and OGIS from a 75 g OGTT, as median and interquartile range (Table 1; the Matsuda row is quoted). No glucose, insulin or C-peptide level from the OGTT is printed",
+      "location": {
+        "where": "Table 1, row 'Matsuda index'",
+        "quote": "Matsuda index | 5.5 (3.4–8.8)§ | 5.1 (3.6-7.1)§ | 6.2 (3.0–11.0)§ | 8.9 (5.5–13.3)"
+      }
+    },
+    {
+      "what": "Spearman correlations of pericardial fat with fasting and OGTT glucose, insulin, C-peptide, HbA1c and insulin-sensitivity indices (Table 2; the fasting glucose row is quoted). The model has no pericardial fat series, and its correlation statistic is Pearson r. Figure 1 plots individual fasting plasma glucose against pericardial fat in PCOS women and controls, but the paper prints no group mean, median or spread of fasting glucose, and none was computed here from the plotted points",
+      "location": {
+        "where": "Table 2, row 'Fasting plasma glucose'; also plotted in Figure 1",
+        "quote": "Fasting plasma glucose | 0.682 | <0.001 | 0.737 | <0.001 | 0.630 | 0.007 | 0.128 | 0.591"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every group level the paper prints, including the healthy controls' heart rate, blood pressure and triglycerides, is a median with an interquartile range, which no statistic covers, and the OGTT results appear only as derived indices and as Spearman correlations with pericardial fat."
+}

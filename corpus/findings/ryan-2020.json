@@ -1,0 +1,528 @@
+{
+  "paper": "ryan-2020",
+  "citation": {
+    "authors": "Ryan AS, Hafer-Macko C, Ortmeyer HK",
+    "title": "Insulin Resistance in Skeletal Muscle of Chronic Stroke",
+    "journal": "Brain Sciences",
+    "year": 2020,
+    "doi": "10.3390/brainsci11010020",
+    "pmid": "33375333",
+    "pmcid": "PMC7823711"
+  },
+  "population": {
+    "n": 65,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Sedentary adults: 30 with chronic ischemic stroke (18 men, 12 women) and 35 non-stroke controls (17 men, 18 women). Both groups include people with impaired glucose tolerance or type 2 diabetes. Age, BMI and VO2max are given per group on each arm (Table 1, mean ± SD). VO2 peak is from a treadmill test with open circuit spirometry (Methods 2.2: 'VO2peak (peak oxygen consumption or aerobic capacity) was measured using a continuous treadmill test protocol')."
+  },
+  "protocols": [
+    {
+      "name": "fasting_stroke",
+      "description": "Chronic stroke group, resting after a 12 h overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 60.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.6,
+          "sd": 7.5,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 20.1,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "chronic_stroke",
+            "what": "more than 6 months after ischemic stroke, with residual hemiparetic deficits",
+            "location": {
+              "where": "Methods 2.1, Subjects",
+              "quote": "with residual hemiparetic deficits > 6 months after onset of ischemic stroke participated in the study"
+            }
+          },
+          {
+            "name": "ancestry_african_american_and_white",
+            "what": "racially mixed: Caucasian and African-American, one other nationality",
+            "location": {
+              "where": "Results 3.1, Physical Characteristics",
+              "quote": "The stroke group was racially mixed with 43.3% Caucasian (n = 16), 53.3% African-American (n = 13)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasting_control",
+      "description": "Non-stroke sedentary controls, resting after a 12 h overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 62.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.5,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 23.7,
+          "sd": 5.2,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_african_american_and_white",
+            "what": "68.6% Caucasian, 28.6% African-American, one unidentified",
+            "location": {
+              "where": "Results 3.1, Physical Characteristics",
+              "quote": "Controls were 49% male, 51% female and 68.6% Caucasian (n = 24) and 28.6% African-American (n = 10)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_stroke",
+      "description": "75 g oral glucose after a 12 h overnight fast, sampled every 30 min for 2 h; stroke participants without known type 2 diabetes",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 60.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.6,
+          "sd": 7.5,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 20.1,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "chronic_stroke",
+            "what": "more than 6 months after ischemic stroke, with residual hemiparetic deficits",
+            "location": {
+              "where": "Methods 2.1, Subjects",
+              "quote": "with residual hemiparetic deficits > 6 months after onset of ischemic stroke participated in the study"
+            }
+          },
+          {
+            "name": "ancestry_african_american_and_white",
+            "what": "racially mixed: Caucasian and African-American, one other nationality",
+            "location": {
+              "where": "Results 3.1, Physical Characteristics",
+              "quote": "The stroke group was racially mixed with 43.3% Caucasian (n = 16), 53.3% African-American (n = 13)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_control",
+      "description": "75 g oral glucose after a 12 h overnight fast, sampled every 30 min for 2 h; non-stroke controls",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 62.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.5,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 23.7,
+          "sd": 5.2,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_african_american_and_white",
+            "what": "68.6% Caucasian, 28.6% African-American, one unidentified",
+            "location": {
+              "where": "Results 3.1, Physical Characteristics",
+              "quote": "Controls were 49% male, 51% female and 68.6% Caucasian (n = 24) and 28.6% African-American (n = 10)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "stroke_fasting_glucose",
+      "description": "Fasting plasma glucose, chronic stroke. n is taken as 19 (30 minus the 11 with known type 2 diabetes who did not undergo the OGTT); the table header prints n = 30 unless denoted differently in the text.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_stroke"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.99,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, column 'Stroke'",
+        "quote": "Fasting plasma glucose (mmol/L) | 5.40 ± 0.99"
+      }
+    },
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose, non-stroke controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.46,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.66,
+        "n": 35
+      },
+      "location": {
+        "where": "Table 2, column 'Controls'",
+        "quote": "Fasting plasma glucose (mmol/L) | 5.46 ± 0.66"
+      }
+    },
+    {
+      "id": "stroke_fasting_insulin",
+      "description": "Fasting plasma insulin, chronic stroke. n is taken as 19, as for fasting glucose.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_stroke"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 105,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 80,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, column 'Stroke'",
+        "quote": "Fasting plasma insulin (pmol/L) | 105 ± 80"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting plasma insulin, non-stroke controls",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 106,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 49,
+        "n": 35
+      },
+      "location": {
+        "where": "Table 2, column 'Controls'",
+        "quote": "Fasting plasma insulin (pmol/L) | 106 ± 49"
+      }
+    },
+    {
+      "id": "stroke_ogtt_glucose_auc",
+      "description": "Glucose area under the curve over the 2 h OGTT, chronic stroke without known diabetes (n = 30 - 11 = 19). The unit printed as 'mmol/L·120 min' is read as an area in mmol/L x min over 120 min. No baseline rule is stated, so it is read as the total trapezoidal area.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_stroke"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 1014,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 202,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, column 'Stroke'",
+        "quote": "Glucose AUC (mmol/L·120 min) | 1014 ± 202"
+      }
+    },
+    {
+      "id": "control_ogtt_glucose_auc",
+      "description": "Glucose area under the curve over the 2 h OGTT, controls. The unit printed as 'mmol/L·120 min' is read as an area in mmol/L x min over 120 min, taken as the total trapezoidal area.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 989,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 213,
+        "n": 35
+      },
+      "location": {
+        "where": "Table 2, column 'Controls'",
+        "quote": "Glucose AUC (mmol/L·120 min) | 989 ± 213"
+      }
+    },
+    {
+      "id": "stroke_ogtt_insulin_auc",
+      "description": "Insulin area under the curve over the 2 h OGTT, chronic stroke without known diabetes (n = 19). Read as an area in pmol/L x min over 120 min, taken as the total trapezoidal area.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_stroke"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 68928,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 58589,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, column 'Stroke'",
+        "quote": "Insulin AUC (pmol/L·120 min) | 68,928 ± 58,589"
+      }
+    },
+    {
+      "id": "control_ogtt_insulin_auc",
+      "description": "Insulin area under the curve over the 2 h OGTT, controls. Read as an area in pmol/L x min over 120 min, taken as the total trapezoidal area.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 68823,
+      "unit": "pmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 34992,
+        "n": 35
+      },
+      "location": {
+        "where": "Table 2, column 'Controls'",
+        "quote": "Insulin AUC (pmol/L·120 min) | 68,823 ± 34,992"
+      }
+    },
+    {
+      "id": "stroke_fat_mass",
+      "description": "DXA total body fat mass, all 30 stroke participants (including those with type 2 diabetes)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_stroke"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 36.1,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.8,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, column 'Stroke'",
+        "quote": "Fat mass (kg) | 36.1 ± 13.8"
+      }
+    },
+    {
+      "id": "control_fat_mass",
+      "description": "DXA total body fat mass, non-stroke controls",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 40.5,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.8,
+        "n": 35
+      },
+      "location": {
+        "where": "Table 1, column 'Controls'",
+        "quote": "Fat mass (kg) | 40.5 ± 10.8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose and insulin at 120 min of the OGTT, both groups (Table 2 rows print no unit)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Whole-body glucose utilization M during the 80 mU/m2/min hyperinsulinemic-euglycemic clamp, both groups (Table 2). Plasma insulin is printed, but no clamp glucose level or target is.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Carbohydrate oxidation and nonoxidative glucose disposal during the clamp, per kg fat-free mass (Table 2); the clamp glucose level is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Correlations of M with visceral fat, abdominal fat, sagittal diameter, IMAT and VO2peak (Results 3.5, Figures 3 and 4A); M needs the clamp, whose glucose level is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Skeletal muscle glycogen synthase activity (independent, total, fractional), basal and insulin-stimulated, in paretic, nonparetic and control muscle, and its correlation with M (Table 3, Figures 1, 2 and 4B)",
+      "missing": {
+        "kind": "marker",
+        "name": "glycogen_synthase_activity"
+      }
+    },
+    {
+      "what": "CT visceral and subcutaneous fat areas, mid-thigh muscle area, IMAT and muscle attenuation (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "regional_body_composition"
+      }
+    }
+  ]
+}

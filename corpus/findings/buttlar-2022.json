@@ -1,0 +1,287 @@
+{
+  "paper": "buttlar-2022",
+  "citation": {
+    "authors": "Buttlar B, Dieterle H, Mandryk R",
+    "title": "Revisiting the SECPT-G: A template for the group-administered socially evaluated cold-pressor test to robustly induce stress",
+    "journal": "Comprehensive Psychoneuroendocrinology",
+    "year": 2022,
+    "doi": "10.1016/j.cpnec.2022.100115",
+    "pmid": "35755207",
+    "pmcid": "PMC9216420"
+  },
+  "population": {
+    "n": 108,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 17.0,
+      "max": 37.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 18.0,
+      "max": 29.76
+    },
+    "status": "healthy",
+    "description": "Healthy adolescents and adults recruited at the University of Saskatchewan, in two experiments (analysed n = 39 and n = 69). Obesity, underweight, mental disorders, major illness and medication affecting the HPA axis were exclusion criteria. The age and BMI ranges here span both experiments. The findings come only from the two warm-water control groups (n = 19 and n = 23). Their own demographics are not printed, so each arm uses its whole experiment's values."
+  },
+  "protocols": [
+    {
+      "name": "control_exp1",
+      "description": "Experiment 1 control: seated, hand in warm water (35-37 °C) for 3 min from minute 25 to 28, with no cameras or observers. The water immersion is not entered as an input. Saliva at -25 and -1 min from onset and +1, +20, +30 and +45 min from offset (arm minutes 0, 24, 29, 48, 58, 73). No meals within 3 h before the study; the earlier food is not described.",
+      "duration_min": 74,
+      "start_hour": 16.5,
+      "meals": [],
+      "init": "norm_center",
+      "population": {
+        "age_years": {
+          "mean": null,
+          "sd": null,
+          "min": 17.0,
+          "max": 33.0
+        },
+        "bmi": {
+          "mean": null,
+          "sd": null,
+          "min": 18.0,
+          "max": 29.0
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "init"
+      ]
+    },
+    {
+      "name": "control_exp2",
+      "description": "Experiment 2 control: the same warm-water procedure with 6 participants present, 3 min from minute 25 to 28. Saliva at arm minutes 0, 24, 29, 48, 58, 73. No meals within 3 h before the study; the earlier food is not described.",
+      "duration_min": 74,
+      "start_hour": 15.5,
+      "meals": [],
+      "init": "norm_center",
+      "population": {
+        "age_years": {
+          "mean": null,
+          "sd": null,
+          "min": 17.0,
+          "max": 37.0
+        },
+        "bmi": {
+          "mean": null,
+          "sd": null,
+          "min": 18.37,
+          "max": 29.76
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "exp1_control_salivary_cortisol",
+      "description": "Free salivary cortisol in the Experiment 1 warm-water control group. Means and 95% confidence intervals were read by eye from Fig. 2a, so they are approximate (about ±0.2 nmol/L). The quote is the control group's Table 1 row, which identifies the group and its n; the curve values themselves are not printed.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "control_exp1"
+      ],
+      "unit": "nmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 2.35,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 1.75,
+            "high": 2.95,
+            "level": 95,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 24,
+          "value": 2.3,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 1.8,
+            "high": 2.8,
+            "level": 95,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 29,
+          "value": 2.15,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 1.75,
+            "high": 2.55,
+            "level": 95,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 48,
+          "value": 2.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 1.65,
+            "high": 2.35,
+            "level": 95,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 58,
+          "value": 1.75,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 1.45,
+            "high": 2.05,
+            "level": 95,
+            "n": 19
+          }
+        },
+        {
+          "t_min": 73,
+          "value": 1.65,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 1.4,
+            "high": 1.9,
+            "level": 95,
+            "n": 19
+          }
+        }
+      ],
+      "location": {
+        "where": "Fig. 2a, Control (open circles), values read from the plot, error bars are 95% CI; quoted text is Table 1, Study 1, row 'Control'",
+        "quote": "Control | 0/19 (0%) | 0/19 (0%) | −0.11 nmol/l | −3%"
+      }
+    },
+    {
+      "id": "exp2_control_salivary_cortisol",
+      "description": "Free salivary cortisol in the Experiment 2 warm-water control group. Means and 95% confidence intervals were read by eye from Fig. 4a, so they are approximate (about ±0.3 nmol/L). Some error bars overlap those of the stress groups. The quote is the control group's Table 1 row, which identifies the group and its n; the curve values themselves are not printed.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "control_exp2"
+      ],
+      "unit": "nmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.65,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 3.35,
+            "high": 5.95,
+            "level": 95,
+            "n": 23
+          }
+        },
+        {
+          "t_min": 24,
+          "value": 4.55,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 3.45,
+            "high": 5.65,
+            "level": 95,
+            "n": 23
+          }
+        },
+        {
+          "t_min": 29,
+          "value": 4.1,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 3.25,
+            "high": 4.95,
+            "level": 95,
+            "n": 23
+          }
+        },
+        {
+          "t_min": 48,
+          "value": 3.2,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 2.3,
+            "high": 4.1,
+            "level": 95,
+            "n": 23
+          }
+        },
+        {
+          "t_min": 58,
+          "value": 3.05,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 2.25,
+            "high": 3.85,
+            "level": 95,
+            "n": 23
+          }
+        },
+        {
+          "t_min": 73,
+          "value": 2.6,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 2.25,
+            "high": 2.95,
+            "level": 95,
+            "n": 23
+          }
+        }
+      ],
+      "location": {
+        "where": "Fig. 4a, Control (open circles), values read from the plot, error bars are 95% CI; quoted text is Table 1, Study 2, row 'Control'",
+        "quote": "Control | 3/23 (13%) | 2/23 (9%) | −0.36 nmol/l | −11%"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol time courses of the SECPT-G stress groups: individual observation in Experiments 1 and 2, group observation in Experiment 2 (Fig. 2a, Fig. 4a)",
+      "missing": {
+        "kind": "input",
+        "name": "cold_pressor_test"
+      }
+    },
+    {
+      "what": "Absolute and relative baseline-to-peak cortisol increase and responder rates for all groups, printed without a measure of spread (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Salivary cortisol AUCg and AUCi by condition; the time unit of the area is not printed (Fig. 2b, Fig. 4b)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase time courses (Fig. 3a, Fig. 5a)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    },
+    {
+      "what": "Subjective stress visual analogue scale time courses (Fig. 3b, Fig. 5b)",
+      "missing": {
+        "kind": "marker",
+        "name": "subjective_stress"
+      }
+    }
+  ]
+}

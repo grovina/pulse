@@ -1,0 +1,182 @@
+{
+  "paper": "bastos-2020",
+  "citation": {
+    "authors": "Bastos MAV, Bastos PRHdO, e Paez LEF et al.",
+    "title": "“Seat of the soul”? The structure and function of the pineal gland in women with alleged spirit possession—Results of two experimental studies",
+    "journal": "Brain and Behavior",
+    "year": 2020,
+    "doi": "10.1002/brb3.1693",
+    "pmid": "32506697",
+    "pmcid": "PMC7375051"
+  },
+  "population": {
+    "n": 32,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "32 adult women in Campo Grande, Brazil: 16 Spiritist mediums and 16 non-medium controls (wives of masons). Excluded: pregnancy, smoking, psychiatric illness, hypothalamic or pituitary disease, sleep disorders, chronic diseases including diabetes, and psychiatric or hormone-interfering medication. Most participants were postmenopausal (Discussion). No pooled age is printed; each arm carries its own group's age."
+  },
+  "protocols": [
+    {
+      "name": "medium_arrival_rest",
+      "description": "Mediums at their Spiritist centre on the nonstressful control night; baseline measurement 10 min after arrival, before the introduction and group reading",
+      "duration_min": 11,
+      "start_hour": 19.0,
+      "meals": [],
+      "init": "norm_center",
+      "population": {
+        "age_years": {
+          "mean": 55.4,
+          "sd": 8.9,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "spiritist_mediumship",
+            "what": "individuals participating as mediums in disobsession meetings for 3 years or more",
+            "location": {
+              "where": "Experiment 1, Methods, Participants",
+              "quote": "In the MG, only individuals participating as mediums in disobsession meetings for 3 years or more were included."
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "init"
+      ]
+    },
+    {
+      "name": "control_arrival_rest",
+      "description": "Non-medium controls at their masonic institution on the nonstressful control night; baseline measurement 10 min after arrival, before the introduction and group reading",
+      "duration_min": 11,
+      "start_hour": 19.0,
+      "meals": [],
+      "init": "norm_center",
+      "population": {
+        "age_years": {
+          "mean": 51.2,
+          "sd": 7.5,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "medium_resting_hr",
+      "description": "Evening resting heart rate (pulse oximeter) of the mediums, 10 min after arriving at the site",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "medium_arrival_rest"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 11
+      },
+      "value": 76.2,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.5,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, row 'HR – T1', column Mediums (n = 16), Mean (SD)",
+        "quote": "HR – T1 | 76.2 (12.5)"
+      }
+    },
+    {
+      "id": "control_resting_hr",
+      "description": "Evening resting heart rate (pulse oximeter) of the non-medium controls, 10 min after arriving at the site",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_arrival_rest"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 11
+      },
+      "value": 75.8,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.8,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, row 'HR – T1', column Controls (n = 16), Mean (SD)",
+        "quote": "HR – T1 | 76.2 (12.5) | 75.8 (7.8)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Heart rate at T2, T3 and T4 of the nonstressful reading task, both groups, and its fall over the task (Tables 2 and 3); the minutes of these samples depend on phase lengths that are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Heart rate and salivary cortisol of the 10 mediums during the Trier Social Stress Test, all time points (Tables 4 and 5, Figure 5)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Heart rate and salivary cortisol of the 10 mediums during the mediumistic experience, all time points (Tables 4 and 5, Figure 5)",
+      "missing": {
+        "kind": "input",
+        "name": "mediumistic_trance"
+      }
+    },
+    {
+      "what": "Salivary cortisol on the nonstressful task nights, both groups (Tables 2 to 5); the means sit at about the stated assay sensitivity, and the SDs are printed to one decimal, several as zero",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Heart rate at T1 of the 10-medium subset on the three Experiment 2 nights (Tables 4 and 5); these are the same people as the 16-medium arm entered here",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    },
+    {
+      "what": "Creatinine-corrected nocturnal urinary 6-sulfatoxymelatonin, both groups and the three conditions (Tables 2 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "urinary_6_sulfatoxymelatonin"
+      }
+    },
+    {
+      "what": "Pineal and pituitary gland volumes by MRI, both groups (Results, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "pineal_volume"
+      }
+    },
+    {
+      "what": "State anxiety (STAI-S-6) across tasks and time points (Tables 2 to 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "state_anxiety"
+      }
+    }
+  ]
+}

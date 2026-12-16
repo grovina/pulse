@@ -1,0 +1,283 @@
+{
+  "paper": "garcsdasilva-2018",
+  "citation": {
+    "authors": "Garcés Da Silva MF, Guarin YA, Carrero Y et al.",
+    "title": "Postprandial Hypertriglyceridemia Is Associated with the Variant 54 Threonine FABP2 Gene",
+    "journal": "Journal of Cardiovascular Development and Disease",
+    "year": 2018,
+    "doi": "10.3390/jcdd5030047",
+    "pmid": "30217061",
+    "pmcid": "PMC6162774"
+  },
+  "population": {
+    "n": 158,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 31.0,
+      "sd": 11.1,
+      "min": 20.0,
+      "max": 59.0
+    },
+    "bmi": {
+      "mean": 22.8,
+      "sd": 2.4,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "158 unrelated, apparently healthy, normal-weight residents of Great Caracas (96 women, 62 men), with fasting triglycerides not above 150 mg/dL and cholesterol not above 250 mg/dL. Smokers and people with chronic alcohol use, hypertension, diabetes, cardiomyopathy or inflammatory disease were excluded. Age is from Results 3.1 and Methods 2.1; BMI is the all-subjects column of Table 1. Methods 2.6 states that results are reported as mean plus or minus SD.",
+    "traits": [
+      {
+        "name": "ancestry_venezuelan_admixed",
+        "what": "admixed urban population; parents and grandparents born in Venezuela",
+        "location": {
+          "where": "Methods 2.1",
+          "quote": "DNA samples for the study were obtained from biologically unrelated individuals of admixed urban population"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting_ala54ala",
+      "description": "Fasting sample after about 14 h without food, FABP2 Ala54Ala subjects (n = 68: 62 fat tolerant plus 6 intolerant, Table 2), before the test breakfast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 14,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 22.2,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasting_thr54_carriers",
+      "description": "Fasting sample after about 14 h without food, carriers of at least one FABP2 Thr54 allele (n = 90: 61 fat tolerant plus 29 intolerant, Table 2), before the test breakfast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 14,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 23.0,
+          "sd": 2.5,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_venezuelan_admixed",
+            "what": "admixed urban population; parents and grandparents born in Venezuela",
+            "location": {
+              "where": "Methods 2.1",
+              "quote": "DNA samples for the study were obtained from biologically unrelated individuals of admixed urban population"
+            }
+          },
+          {
+            "name": "fabp2_thr54_carrier",
+            "what": "at least one Thr54 allele (Ala54Thr + Thr54Thr genotypes)",
+            "location": {
+              "where": "Results 3.3",
+              "quote": "individuals that carried at least one Thr54 allele (Ala54Thr + Thr54Thr genotypes) compared to the Ala54Ala genotype"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_tg_ala54ala",
+      "description": "Fasting plasma triglycerides, Ala54Ala subjects",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ala54ala"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.25,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.38,
+        "n": 68
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting Tg', column Ala54Ala",
+        "quote": "Fasting Tg (mmol/L) | 1.25 ± 0.38 | 1.39 ± 0.42 | p < 0.05"
+      }
+    },
+    {
+      "id": "fasting_tg_thr54_carriers",
+      "description": "Fasting plasma triglycerides, Thr54 carriers",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_thr54_carriers"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.39,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.42,
+        "n": 90
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting Tg', column Ala54Thr + Thr54Thr",
+        "quote": "Fasting Tg (mmol/L) | 1.25 ± 0.38 | 1.39 ± 0.42 | p < 0.05"
+      }
+    },
+    {
+      "id": "fasting_glucose_ala54ala",
+      "description": "Fasting glucose, Ala54Ala subjects",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ala54ala"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.85,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.38,
+        "n": 68
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting glucose', column Ala54Ala",
+        "quote": "Fasting glucose (mmol/L) | 4.85 ± 0.38 | 4.91 ± 0.49 | n.s."
+      }
+    },
+    {
+      "id": "fasting_glucose_thr54_carriers",
+      "description": "Fasting glucose, Thr54 carriers",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_thr54_carriers"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.91,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.49,
+        "n": 90
+      },
+      "location": {
+        "where": "Table 3, row 'Fasting glucose', column Ala54Thr + Thr54Thr",
+        "quote": "Fasting glucose (mmol/L) | 4.85 ± 0.38 | 4.91 ± 0.49 | n.s."
+      }
+    },
+    {
+      "id": "fasting_insulin_ala54ala",
+      "description": "Fasting insulin, Ala54Ala subjects",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ala54ala"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 62.4,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 27.2,
+        "n": 68
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin', column Ala54Ala",
+        "quote": "Insulin (pmol/L) | 62.4 ± 27.2 | 60.8 ± 28.3 | n.s."
+      }
+    },
+    {
+      "id": "fasting_insulin_thr54_carriers",
+      "description": "Fasting insulin, Thr54 carriers",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_thr54_carriers"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 60.8,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 28.3,
+        "n": 90
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin', column Ala54Thr + Thr54Thr",
+        "quote": "Insulin (pmol/L) | 62.4 ± 27.2 | 60.8 ± 28.3 | n.s."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma triglycerides 2 h and 4 h after the test breakfast and triglyceride AUC, by genotype (Table 3, Figure 2); the breakfast's fat is printed but its carbohydrate and protein are not",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "All-subjects fasting and postprandial values (Table 1), footnoted as data from the authors' earlier paper (reference 8); the same people are entered here by genotype",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    },
+    {
+      "what": "Fat-tolerant versus fat-intolerant groups (Table 1), defined by the postprandial triglyceride rise",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Total, HDL, LDL, VLDL and remnant cholesterol, apolipoproteins AI and B, and their ratios including Tg/HDL-C (Tables 1 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Partial correlations of genotype with biochemical variables and BMI, controlling for age and sex (Table 4)",
+      "missing": {
+        "kind": "operator",
+        "name": "partial_correlation"
+      }
+    }
+  ]
+}

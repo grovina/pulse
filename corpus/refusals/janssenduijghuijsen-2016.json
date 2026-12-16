@@ -1,0 +1,33 @@
+{
+  "paper": "janssenduijghuijsen-2016",
+  "citation": {
+    "authors": "JanssenDuijghuijsen LM, Mensink M, Lenaerts K et al.",
+    "title": "The effect of endurance exercise on intestinal integrity in well-trained healthy men",
+    "journal": "Physiological Reports",
+    "year": 2016,
+    "doi": "10.14814/phy2.12994",
+    "pmid": "27798350",
+    "pmcid": "PMC5099959"
+  },
+  "reported": [
+    {
+      "what": "Postprandial plasma amino acid iAUC, peak height and time-to-peak after 40 g casein, rest versus exercise (total, essential and non-essential amino acids, citrulline, alanine, arginine, taurine and others), two protocol executions",
+      "location": {
+        "where": "Results, Plasma AA profiles; Table 2",
+        "quote": "A striking effect of exercise was found on the citrulline levels after casein intake (Fig. 7D)."
+      }
+    },
+    {
+      "what": "Urinary betacasomorphin-7, lactulose/rhamnose permeability ratios, FABP2, prehaptoglobin 2, GLP2, calprotectin and DPP4 activity, rest versus exercise",
+      "location": {
+        "where": "Results, Urinary BCM7 levels and Exercise-induced intestinal damage",
+        "quote": "Urinary levels of BCM7 were increased after ingestion a single bolus of casein protein during the exercise condition compared to the resting condition"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "citrulline"
+  },
+  "detail": "Every measured outcome (plasma amino acids including citrulline, urinary BCM7, sugar-probe permeability ratios, FABP2, preHP2, GLP2, calprotectin, DPP4) is a marker the model has no series for, and the paper reports no glucose, insulin or other modelled marker, so no finding can be written."
+}

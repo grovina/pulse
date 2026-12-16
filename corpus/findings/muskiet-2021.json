@@ -1,0 +1,334 @@
+{
+  "paper": "muskiet-2021",
+  "citation": {
+    "authors": "Muskiet MHA, Tonneijck L, Smits MM et al.",
+    "title": "Postprandial renal haemodynamic effects of the dipeptidyl peptidase-4 inhibitor linagliptin versus the sulphonylurea glimepiride in adults with type 2 diabetes (RENALIS): A predefined substudy of a randomized, double-blind trial",
+    "journal": "Diabetes, Obesity & Metabolism",
+    "year": 2021,
+    "doi": "10.1111/dom.14557",
+    "pmid": "34580975",
+    "pmcid": "PMC9293357"
+  },
+  "population": {
+    "n": 23,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Twenty-three overweight Caucasian adults with type 2 diabetes on metformin monotherapy (per-protocol population: linagliptin N=10, all men; glimepiride N=13, 9 men and 4 women). Age and BMI are given per arm in the protocols (Table 1, mean ± SD). Findings use Table 1 baseline values, taken before the study drug was started.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "type 2 diabetes on metformin monotherapy",
+        "location": {
+          "where": "Methods, Trial design and population",
+          "quote": "had T2D, received metformin monotherapy"
+        }
+      },
+      {
+        "name": "ancestry_white",
+        "what": "all patients were Caucasian",
+        "location": {
+          "where": "Methods, Trial design and population",
+          "quote": "all patients were Caucasian, men or postmenopausal women"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "lina_baseline_fasted",
+      "description": "Linagliptin-group patients (all male) at baseline before study drug, resting after an overnight fast on arrival at the Clinical Research Unit, no meal yet",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 62.3,
+          "sd": 7.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.2,
+          "sd": 3.9,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "glim_baseline_fasted",
+      "description": "Glimepiride-group patients at baseline before study drug, resting after an overnight fast on arrival at the Clinical Research Unit, no meal yet",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 66.4,
+          "sd": 6.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.4,
+          "sd": 3.9,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "lina_baseline_sbp",
+      "description": "Baseline systolic blood pressure, linagliptin group, measured on arrival at the unit",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lina_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 135.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure', linagliptin column",
+        "quote": "Systolic blood pressure, mmHg | 135 ± 13"
+      }
+    },
+    {
+      "id": "lina_baseline_dbp",
+      "description": "Baseline diastolic blood pressure, linagliptin group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lina_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 81.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure', linagliptin column",
+        "quote": "Diastolic blood pressure, mmHg | 81 ± 10"
+      }
+    },
+    {
+      "id": "lina_baseline_map",
+      "description": "Baseline mean arterial pressure, linagliptin group",
+      "marker": "mean_arterial_pressure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lina_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 100.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Mean arterial pressure', linagliptin column",
+        "quote": "Mean arterial pressure, mmHg | 100 ± 9"
+      }
+    },
+    {
+      "id": "lina_baseline_hr",
+      "description": "Baseline heart rate, linagliptin group",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lina_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 61.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'Heart rate', linagliptin column",
+        "quote": "Heart rate, beats/min | 61 ± 9"
+      }
+    },
+    {
+      "id": "glim_baseline_sbp",
+      "description": "Baseline systolic blood pressure, glimepiride group, measured on arrival at the unit",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "glim_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 135.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure', glimepiride column",
+        "quote": "Systolic blood pressure, mmHg | 135 ± 13 | 135 ± 12"
+      }
+    },
+    {
+      "id": "glim_baseline_dbp",
+      "description": "Baseline diastolic blood pressure, glimepiride group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "glim_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 80.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure', glimepiride column",
+        "quote": "Diastolic blood pressure, mmHg | 81 ± 10 | 80 ± 6"
+      }
+    },
+    {
+      "id": "glim_baseline_map",
+      "description": "Baseline mean arterial pressure, glimepiride group",
+      "marker": "mean_arterial_pressure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "glim_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 100.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Mean arterial pressure', glimepiride column",
+        "quote": "Mean arterial pressure, mmHg | 100 ± 9 | 100 ± 7"
+      }
+    },
+    {
+      "id": "glim_baseline_hr",
+      "description": "Baseline heart rate, glimepiride group",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "glim_baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 65.0,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Heart rate', glimepiride column",
+        "quote": "Heart rate, beats/min | 61 ± 9 | 65 ± 10"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Postprandial GFR, ERPF, RBF, filtration fraction, glomerular pressure, afferent/efferent resistances, FENa, FEK, FEUrea, urinary pH and osmolality at baseline and week 8 (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "glomerular_filtration_rate"
+      }
+    },
+    {
+      "what": "Week-8 results on linagliptin 5 mg or glimepiride 1 mg: renal variables, HbA1c, and blood pressure at 85 min postmeal (Results; the postprandial values are not printed)",
+      "missing": {
+        "kind": "input",
+        "name": "dpp4_inhibitor_linagliptin"
+      }
+    },
+    {
+      "what": "Postprandial glucose, insulin, glucagon and intact GLP-1 curves after the 400 mL liquid meal, baseline and week 8 (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting plasma glucose, median [IQR] (Table 1) and urinary albumin-creatinine ratio",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Spearman correlations of change in filtration fraction and efferent resistance with change in MAP and glucagon (Results, Exploratory correlation analyses)",
+      "missing": {
+        "kind": "input",
+        "name": "dpp4_inhibitor_linagliptin"
+      }
+    },
+    {
+      "what": "Postprandial liquid meal (Nutridrink Yoghurt Style, 400 mL) composition is given only in Appendix S2, not in the text",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    }
+  ]
+}

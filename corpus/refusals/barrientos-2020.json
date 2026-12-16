@@ -1,0 +1,47 @@
+{
+  "paper": "barrientos-2020",
+  "citation": {
+    "authors": "Barrientos M, Tapia L, Silva JR, et al.",
+    "title": "Biological Stress Reactivity and Introspective Sensitivity: An Exploratory Study",
+    "journal": "Frontiers in Psychology",
+    "year": 2020,
+    "doi": "10.3389/fpsyg.2020.00543",
+    "pmid": "32292371",
+    "pmcid": "PMC7135889"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol at seven samples around the Trier social stress test (C0 to C6, including the pre-stress C0), for responders and non-responders, plotted with ±2 SE. The plotted levels appear to be Box-Cox transformed scores although the axis reads nmol/l: the text says all analyses after classification used normalized data, and the responders' plotted rise is far smaller than their printed raw increase. No untransformed concentration is printed for any sample.",
+      "location": {
+        "where": "Results, Biological Stress Reactivity; Figure 2A1",
+        "quote": "and their interaction on normalized saliva cortisol scores (M = 2.25; SE = 0.05 nmol/l)"
+      }
+    },
+    {
+      "what": "Baseline-to-peak salivary cortisol increase after the Trier social stress test in responders (N = 15) and non-responders (N = 12). The two groups are defined by this same measurement, no pooled value is printed, and the stressor is not a protocol input.",
+      "location": {
+        "where": "Materials and Methods, Statistical Analysis",
+        "quote": "Participants with a baseline-to-peak cortisol increase above/below 1.5 nmol/l were categorized as Responders (M = 3.89; SE = 0.25 nmol/l; range: [2.4, 6.3]; N = 15) and Non-Responders (M = −0.03; SE = 0.21 nmol/l; range: [−1.1, 1]; N = 12), respectively."
+      }
+    },
+    {
+      "what": "Area under the cortisol curve with respect to increase (AUCi), computed on the normalized scores, with the difference between responders and non-responders",
+      "location": {
+        "where": "Results, Biological Stress Reactivity",
+        "quote": "Independent t-tests on AUCi (M = −39.65; SE = 12.60 nmol/l per min) showed that the R and NR groups differed significantly in cortisol production"
+      }
+    },
+    {
+      "what": "Visual search performance (LISAS, response times, error rate) and introspective ratings (scanned items, introspective response time, confidence) one week after the stress session. The model has no series for these.",
+      "location": {
+        "where": "Results, Perceptual Performance Results",
+        "quote": "An independent analysis on mean RTs (M = 788, SE = 16.37 ms) and mean error rate (M = 0.13; SE = 0.013%) confirmed no significant differences in performance between Stress groups"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The paper gives no untransformed salivary cortisol level for any time point or for the pooled group (the curves are Box-Cox scores, and the only raw figures are increases in groups split by that same increase after a stressor the protocol cannot express), so not even the resting baseline can be entered."
+}

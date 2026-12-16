@@ -1,0 +1,47 @@
+{
+  "paper": "baliyan-2021",
+  "citation": {
+    "authors": "Baliyan S, Cimadevilla JM, de Vidania S, et al.",
+    "title": "Differential Susceptibility to the Impact of the COVID-19 Pandemic on Working Memory, Empathy, and Perceived Stress: The Role of Cortisol and Resilience",
+    "journal": "Brain Sciences",
+    "year": 2021,
+    "doi": "10.3390/brainsci11030348",
+    "pmid": "33803413",
+    "pmcid": "PMC7998983"
+  },
+  "reported": [
+    {
+      "what": "Total diurnal salivary cortisol output (AUCg), mean (SD), before the pandemic in the 45 participants who completed both sessions. The footnote gives the unit as μg/dL with no time unit and no statement that the area was divided by its span. The clock times of the waking and bedtime samples are not printed.",
+      "location": {
+        "where": "Table 1, row 'AUCg', column 'Mean (SD)'",
+        "quote": "AUCg | 3.880 (1.492)"
+      }
+    },
+    {
+      "what": "Cortisol awakening response (area with respect to increase over the samples at awakening, +30 and +45 min), mean (SD). The sampling minutes are printed, but the time unit of the area is not.",
+      "location": {
+        "where": "Table 1, row 'CAR', column 'Mean (SD)'",
+        "quote": "CAR | 0.126 (0.115)"
+      }
+    },
+    {
+      "what": "The five-sample saliva schedule behind both indices. No cortisol concentration at any single sampling time is reported in the main text, tables or figure captions.",
+      "location": {
+        "where": "Materials and Methods, 2.3 Saliva Sample Collection",
+        "quote": "Subjects collected their samples on awakening, +30 min, +45 min, 7 h after waking, and right before going to sleep and were asked to do this on a typical day."
+      }
+    },
+    {
+      "what": "Perceived stress, empathy, Corsi span and change-location scores before and during confinement, and the moderation and mediation models relating them to the cortisol indices. These are psychological and cognitive measures with no series in the model.",
+      "location": {
+        "where": "Table 2, row 'PSS: Helplessness'",
+        "quote": "PSS: Helplessness | 17.51(5.21) | 20.43 (5.30)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_not_printed"
+  },
+  "detail": "The only physiological results are two salivary cortisol areas (AUCg and CAR) printed in μg/dL with no time unit or per-span statement, so neither can be converted to an area or a level, and every other outcome is a questionnaire or cognitive score."
+}

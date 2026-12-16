@@ -1,0 +1,422 @@
+{
+  "paper": "owei-2018",
+  "citation": {
+    "authors": "Owei I, Umekwe N, Mohamed H, et al.",
+    "title": "Ethnic Disparities in Endothelial Function and Its Cardiometabolic Correlates: The Pathobiology of Prediabetes in A Biracial Cohort Study",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2018,
+    "doi": "10.3389/fendo.2018.00094",
+    "pmid": "29593654",
+    "pmcid": "PMC5859032"
+  },
+  "population": {
+    "n": 190,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 53.1,
+      "sd": 9.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.6,
+      "sd": 6.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "190 African-American (100) and European-American (90) offspring of parents with type 2 diabetes; 96 had incident prediabetes and 94 were matched participants who stayed normoglycemic. Age and BMI are mean (SD) of all 190 (Abstract). Enrolment age range for the parent study was 18-65 years. People with diabetes, major illness or medications altering weight or glucose metabolism were excluded from the parent study.",
+    "traits": [
+      {
+        "name": "parental_type_2_diabetes",
+        "what": "offspring of parents with type 2 diabetes",
+        "location": {
+          "where": "Materials and Methods, Study Subjects",
+          "quote": "We studied AA and EA male and female offspring of parents with T2D"
+        }
+      },
+      {
+        "name": "prediabetes",
+        "what": "96 of 190 had incident prediabetes, 94 maintained normoglycemia",
+        "location": {
+          "where": "Abstract",
+          "quote": "96 subjects (52 AA, 44 EA) had prediabetes and 94 subjects were normoglycemic (48 AA and 46 EA)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "african_american_fasted",
+      "description": "African-American participants at enrolment: resting fasted morning (blood pressure seated, lipid profile, DEXA)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 51.0,
+          "sd": 9.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.5,
+          "sd": 6.9,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "parental_type_2_diabetes",
+            "what": "offspring of parents with type 2 diabetes",
+            "location": {
+              "where": "Materials and Methods, Study Subjects",
+              "quote": "We studied AA and EA male and female offspring of parents with T2D"
+            }
+          },
+          {
+            "name": "prediabetes",
+            "what": "52 of 100 had prediabetes, 48 were normoglycemic",
+            "location": {
+              "where": "Abstract",
+              "quote": "96 subjects (52 AA, 44 EA) had prediabetes and 94 subjects were normoglycemic (48 AA and 46 EA)"
+            }
+          },
+          {
+            "name": "ancestry_african_american",
+            "what": "African-American (AA)",
+            "location": {
+              "where": "Abstract",
+              "quote": "in African-American (AA) and European-American (EA) offspring of parents with type 2 diabetes (T2D)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "european_american_fasted",
+      "description": "European-American participants at enrolment: resting fasted morning (blood pressure seated, lipid profile, DEXA)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 55.0,
+          "sd": 8.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.5,
+          "sd": 6.1,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "parental_type_2_diabetes",
+            "what": "offspring of parents with type 2 diabetes",
+            "location": {
+              "where": "Materials and Methods, Study Subjects",
+              "quote": "We studied AA and EA male and female offspring of parents with T2D"
+            }
+          },
+          {
+            "name": "prediabetes",
+            "what": "44 of 90 had prediabetes, 46 were normoglycemic",
+            "location": {
+              "where": "Abstract",
+              "quote": "96 subjects (52 AA, 44 EA) had prediabetes and 94 subjects were normoglycemic (48 AA and 46 EA)"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "European-American (EA)",
+            "location": {
+              "where": "Abstract",
+              "quote": "in African-American (AA) and European-American (EA) offspring of parents with type 2 diabetes (T2D)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "aa_sbp",
+      "description": "Seated systolic blood pressure, African-American participants (average of two readings)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "african_american_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 124,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.1,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'SBP (mmHg)', African-American column",
+        "quote": "SBP (mmHg) | 124 ± 14.1"
+      }
+    },
+    {
+      "id": "ea_sbp",
+      "description": "Seated systolic blood pressure, European-American participants (average of two readings)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "european_american_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 119,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.1,
+        "n": 90
+      },
+      "location": {
+        "where": "Table 1, row 'SBP (mmHg)', European-American column",
+        "quote": "SBP (mmHg) | 119 ± 11.1"
+      }
+    },
+    {
+      "id": "aa_dbp",
+      "description": "Seated diastolic blood pressure, African-American participants",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "african_american_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 77,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.9,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'DBP (mmHg)', African-American column",
+        "quote": "DBP (mmHg) | 77 ± 8.9"
+      }
+    },
+    {
+      "id": "ea_dbp",
+      "description": "Seated diastolic blood pressure, European-American participants",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "european_american_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.7,
+        "n": 90
+      },
+      "location": {
+        "where": "Table 1, row 'DBP (mmHg)', European-American column",
+        "quote": "DBP (mmHg) | 75 ± 7.7"
+      }
+    },
+    {
+      "id": "aa_triglycerides",
+      "description": "Triglycerides from the enrolment lipid profile, African-American participants (taken as fasting)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "african_american_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 81,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 38.6,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides (mg/dl)', African-American column",
+        "quote": "Triglycerides (mg/dl) | 81 ± 38.6"
+      }
+    },
+    {
+      "id": "ea_triglycerides",
+      "description": "Triglycerides from the enrolment lipid profile, European-American participants (taken as fasting)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "european_american_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 104,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 45,
+        "n": 90
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides (mg/dl)', European-American column",
+        "quote": "Triglycerides (mg/dl) | 104 ± 45"
+      }
+    },
+    {
+      "id": "aa_fat_mass",
+      "description": "DEXA total body fat mass, African-American participants",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "african_american_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 38.3,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 17.9,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'Total fat mass (kg)', African-American column",
+        "quote": "Total fat mass (kg) | 38.3 ± 17.9"
+      }
+    },
+    {
+      "id": "ea_fat_mass",
+      "description": "DEXA total body fat mass, European-American participants",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "european_american_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 32.5,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.7,
+        "n": 90
+      },
+      "location": {
+        "where": "Table 1, row 'Total fat mass (kg)', European-American column",
+        "quote": "Total fat mass (kg) | 32.5 ± 12.7"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting and 2-hour OGTT plasma glucose by ethnicity (Table 1): the sample was assembled as incident prediabetes cases plus matched normoglycemic participants, so its glucose mix was set by glucose status",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Reactive hyperemia index by glycemic status, sex and ethnicity, and the share with RHI at or below 1.68 (Abstract, Results, Table 2); Table 2 and the text print different African-American means",
+      "missing": {
+        "kind": "marker",
+        "name": "reactive_hyperemia_index"
+      }
+    },
+    {
+      "what": "Correlations of RHI with age, adiposity, blood pressure, 2-hour glucose, HDL, insulin sensitivity and resting energy expenditure, by sex and ethnicity (Results, Figures 2-4)",
+      "missing": {
+        "kind": "marker",
+        "name": "reactive_hyperemia_index"
+      }
+    },
+    {
+      "what": "Clamp insulin sensitivity, Si-clamp, by ethnicity (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Resting energy expenditure by ethnicity, printed per kg fat-free mass with no time basis (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Waist circumference by ethnicity (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_circumference"
+      }
+    },
+    {
+      "what": "Trunk fat mass by ethnicity (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "trunk_fat_mass"
+      }
+    },
+    {
+      "what": "LDL and HDL cholesterol by ethnicity (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Ankle-to-brachial index by ethnicity (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "ankle_brachial_index"
+      }
+    },
+    {
+      "what": "Age and BMI of progressors against non-progressors (Results, Cohort Description): groups defined by glycemic status",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "paper": "martinez-2022",
+  "citation": {
+    "authors": "Martinez MM, Spiliopoulos L, Salami F, et al.",
+    "title": "Heterogeneity of beta-cell function in subjects with multiple islet autoantibodies in the TEDDY family prevention study - TEFA",
+    "journal": "Clinical Diabetes and Endocrinology",
+    "year": 2022,
+    "doi": "10.1186/s40842-021-00135-6",
+    "pmid": "34983671",
+    "pmcid": "PMC8728995"
+  },
+  "reported": [
+    {
+      "what": "Fasting glucose and HbA1c at visit 1 and visit 2 in 57 subjects with two or more islet autoantibodies, shown only as boxplots (median and interquartile range) with violins and individual points; no mean or SD is printed",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "The fasting glucose was measured 10 min before the start of IvGTT at visit 1 and OGTT at visit 2."
+      }
+    },
+    {
+      "what": "OGTT glucose from -10 to 120 min, plotted as individual trajectories and violins (Figure 2A), with no mean or median curve and no error bars",
+      "location": {
+        "where": "Methods, Statistical methods",
+        "quote": "The glucose values from an OGTT were used as individual values at a given time point (− 10 to 120 min), as well as summarized as the area under the OGTT curve (AUC)."
+      }
+    },
+    {
+      "what": "HOMA2%B, HOMA2%S, HbA1c and body weight as median with interquartile range",
+      "location": {
+        "where": "Table 1, row 'HOMA2%B (median, IQR)'",
+        "quote": "HOMA2%B (median, IQR) | 91.9 (65.7, 120.6)"
+      }
+    },
+    {
+      "what": "First-phase insulin response from the IVGTT by autoantibody status, shown log2-transformed as boxplots (Figure 3) and as age- and sex-adjusted regression contrasts (Table 3)",
+      "location": {
+        "where": "Figure 3 caption",
+        "quote": "there was some evidence suggesting that FPIR is lower for those with at least one of ZnT8(Q/R/W)A present compared to those with no ZnT8(Q/R/W)A (1.74 mU/L lower (95% CI = 1.01, 2.99), p = 0.046)"
+      }
+    },
+    {
+      "what": "Age- and sex-adjusted regression slope of log2 first-phase insulin response on log2 OGTT glucose AUC",
+      "location": {
+        "where": "Results, paragraph on Fig. 2",
+        "quote": "The estimate of the linear relationship between log2-transformed FPIR as the outcome and log2-transformed OGTT glucose AUC as the predictor, adjusting for age and sex was − 1.88 (− 2.71, − 1.05)"
+      }
+    },
+    {
+      "what": "Seven-day continuous glucose monitoring per individual (24 subjects), an interstitial sensor reading",
+      "location": {
+        "where": "Figure 2C caption",
+        "quote": "In panel 2C we present the distributions of the glucose measurements obtained from the Continuous Glucose Monitor (CGM) over a 7-day period starting at visit 2."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "The group levels of quantities the model carries, such as fasting glucose, are summarised only as medians with interquartile ranges, and the OGTT is shown only as individual trajectories with no mean or spread, so no number can be entered with the available statistics."
+}

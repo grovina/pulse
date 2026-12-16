@@ -1,0 +1,105 @@
+{
+  "paper": "counts-2022",
+  "citation": {
+    "authors": "Counts CJ, Ginty AT, Larsen JM, et al.",
+    "title": "Childhood Trauma and Cortisol Reactivity: An Investigation of the Role of Task Appraisals",
+    "journal": "Frontiers in Psychology",
+    "year": 2022,
+    "doi": "10.3389/fpsyg.2022.803339",
+    "pmid": "35478771",
+    "pmcid": "PMC9035543"
+  },
+  "population": {
+    "n": 81,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 21.16,
+      "sd": 4.04,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "81 undergraduate psychology students at a US state university (61.7% female), with no health screening reported. The authors describe the sample as predominantly non-Hispanic White. Age is mean (SD) from Table 1.",
+    "traits": [
+      {
+        "name": "ancestry_non_hispanic_white",
+        "what": "predominantly non-Hispanic White college students",
+        "location": {
+          "where": "Discussion, limitations paragraph",
+          "quote": "the current sample was predominantly composed of non-Hispanic White college students"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "seated_baseline",
+      "description": "10 min of seated rest in an afternoon lab session (1 to 4 p.m.), with saliva collected during the last minute, before the Trier Social Stress Test instructions. 14:30 is the midpoint of the session block. Food intake before the visit is not reported; the hours since the last meal are filled in.",
+      "duration_min": 10,
+      "start_hour": 14.5,
+      "meals": [],
+      "prefast_hours": 2,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_salivary_cortisol",
+      "description": "Afternoon salivary cortisol in the last minute of a 10-min seated baseline, before the stressor",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "seated_baseline"
+      ],
+      "window": {
+        "start_min": 9,
+        "end_min": 10
+      },
+      "value": 0.36,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 81
+      },
+      "location": {
+        "where": "Table 1, row 'Baseline cortisol (ug/dL)', columns M and SD",
+        "quote": "Baseline cortisol (ug/dL) | 0.36 | 0.30"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol 20 min after the start of the Trier Social Stress Test, the change from baseline, the share of participants whose cortisol rose, and the between-sex comparison of reactivity (Results, Tables 1 and 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "Associations of childhood adversity and challenge or threat appraisals with cortisol change, including regressions, indirect effects and correlations (Results, Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "Between-person SD of baseline salivary cortisol (Table 1) and its correlation with age (Table 2); the admission gate found that the model's prediction of neither moves with its parameters",
+      "missing": {
+        "kind": "operator",
+        "name": "statistic_not_movable_by_model"
+      }
+    },
+    {
+      "what": "Correlation of baseline cortisol with gender (Table 2); the direction of the gender coding is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    }
+  ]
+}

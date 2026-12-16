@@ -1,0 +1,54 @@
+{
+  "paper": "baliyan-2022",
+  "citation": {
+    "authors": "Baliyan S, Cimadevilla JM, Pulopulos MM, et al.",
+    "title": "Pre-pandemic Psychobiological Features Predict Impact of COVID-19 Confinement on Loneliness",
+    "journal": "Frontiers in Psychology",
+    "year": 2022,
+    "doi": "10.3389/fpsyg.2022.874232",
+    "pmid": "35572252",
+    "pmcid": "PMC9096268"
+  },
+  "reported": [
+    {
+      "what": "Pre-pandemic diurnal salivary cortisol area under the curve with respect to ground, mean (SD), in first-year university students. It is the paper's only physiological measurement. The footnote gives its unit as μg/dL with no time unit, so the area cannot be converted.",
+      "location": {
+        "where": "Table 1, row 'AUCG', column 'Mean (SD)' (unit in the table footnote)",
+        "quote": "AUCG | 3.880 (1.492)"
+      }
+    },
+    {
+      "what": "Saliva sampling schedule behind the area: three samples after awakening, one 7 h after awakening and one before sleeping. Neither the awakening clock time nor the bedtime is printed, and no level at any single sampling time is reported.",
+      "location": {
+        "where": "Materials and Methods, Cortisol",
+        "quote": "Subjects collected five samples, at 0, 30, and 45 min after awaking, 7 h following awakening and right before sleeping."
+      }
+    },
+    {
+      "what": "Spearman correlations of cortisol AUCG with loneliness, volunteering, state empathy and extraversion scores. The model has no series for any of these partners.",
+      "location": {
+        "where": "Table 2, row 'AUC G'",
+        "quote": "AUC G | –0.065 | 0.203 | 0.181 | –0.106 | 0.047 | –0.288 | –0.225 | –0.171 | –0.125 | –0.131 | 0.165 | 0.075 | 0.273 | –0.001 | 0.321*"
+      }
+    },
+    {
+      "what": "Moderation by pre-pandemic extraversion of the association between cortisol AUCG and the change in social loneliness during home confinement (regression coefficients)",
+      "location": {
+        "where": "Results, Moderation Analyses",
+        "quote": "AUCG and pre-extraversion’s interaction significantly predicted change in social loneliness (AUCG*pre-extraversion: β = 0.52, p = 0.01)."
+      }
+    },
+    {
+      "what": "Social and family loneliness, prospective volunteering, state empathy and extraversion before and during confinement (questionnaire scores, Figure 3)",
+      "location": {
+        "where": "Results, Impact of the Pandemic and Home Confinement",
+        "quote": "Specifically, family loneliness scores increased from 12.6 to 14.1 while social loneliness scores increased from 12.8 to 14.9."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_not_printed"
+  },
+  "detail": "The only physiological number is a salivary cortisol area under the curve printed in μg/dL with no time unit and not said to be divided by its span, with no awakening or bedtime clock times and no individual sample levels, and all other results are questionnaire scores or associations with them."
+}

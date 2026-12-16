@@ -1,0 +1,411 @@
+{
+  "paper": "jerobin-2021",
+  "citation": {
+    "authors": "Jerobin J, Ramanjaneya M, Bettahi I et al.",
+    "title": "Regulation of circulating CTRP-2/CTRP-9 and GDF-8/GDF-15 by intralipids and insulin in healthy control and polycystic ovary syndrome women following chronic exercise training",
+    "journal": "Lipids in Health and Disease",
+    "year": 2021,
+    "doi": "10.1186/s12944-021-01463-3",
+    "pmid": "33874963",
+    "pmcid": "PMC8054421"
+  },
+  "population": {
+    "n": 19,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Nine healthy control women and ten women with PCOS (Rotterdam criteria), described as age and BMI matched, non-smokers, no regular medication, impaired glucose tolerance excluded by OGTT. The pooled group contains PCOS patients, so its status is unselected; the control arm is healthy (IGT excluded by OGTT). Age and BMI are given per arm (Table 1).",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "Only Caucasians were included as participants",
+        "location": {
+          "where": "Discussion, Study strength and limitations",
+          "quote": "Only Caucasians were included as participants"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "control_fasting",
+      "description": "Baseline fasted state of the healthy control women (Table 1); the time of day and fast length are not stated",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 24.8,
+          "sd": 6.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.4,
+          "sd": 5.8,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "Only Caucasians were included as participants",
+            "location": {
+              "where": "Discussion, Study strength and limitations",
+              "quote": "Only Caucasians were included as participants"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pcos_fasting",
+      "description": "Baseline fasted state of the women with PCOS (Table 1); the time of day and fast length are not stated",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 28.2,
+          "sd": 7.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.9,
+          "sd": 5.4,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "pcos",
+            "what": "polycystic ovary syndrome by Rotterdam criteria",
+            "location": {
+              "where": "Methods, Subject selection",
+              "quote": "Rotterdam criteria were used to define PCOS"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "Only Caucasians were included as participants",
+            "location": {
+              "where": "Discussion, Study strength and limitations",
+              "quote": "Only Caucasians were included as participants"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fpg",
+      "description": "Fasting plasma glucose, healthy controls (Table 1, Control column)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row FPG, Control column",
+        "quote": "FPG (mmol/L) | 4.7 ± 0.6 | 4.7 ± 0.5"
+      }
+    },
+    {
+      "id": "pcos_fpg",
+      "description": "Fasting plasma glucose, PCOS (Table 1, PCOS column)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row FPG, PCOS column",
+        "quote": "FPG (mmol/L) | 4.7 ± 0.6 | 4.7 ± 0.5"
+      }
+    },
+    {
+      "id": "control_nefa",
+      "description": "Fasting NEFA, healthy controls (Table 1)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 505.2,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 180.2,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row NEFA, Control column",
+        "quote": "NEFA (μmol/L) | 505.2 ± 180.2 | 482.9 ± 144.4"
+      }
+    },
+    {
+      "id": "pcos_nefa",
+      "description": "Fasting NEFA, PCOS (Table 1)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 482.9,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 144.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row NEFA, PCOS column",
+        "quote": "NEFA (μmol/L) | 505.2 ± 180.2 | 482.9 ± 144.4"
+      }
+    },
+    {
+      "id": "control_tg",
+      "description": "Fasting triglycerides, healthy controls (Table 1)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row Triglycerides, Control column",
+        "quote": "Triglycerides (mmol/L) | 0.8 ± 0.2 | 1.3 ± 0.8"
+      }
+    },
+    {
+      "id": "pcos_tg",
+      "description": "Fasting triglycerides, PCOS (Table 1)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.8,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row Triglycerides, PCOS column",
+        "quote": "Triglycerides (mmol/L) | 0.8 ± 0.2 | 1.3 ± 0.8"
+      }
+    },
+    {
+      "id": "control_sbp",
+      "description": "Resting systolic blood pressure, healthy controls (Table 1)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 117.3,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.2,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row SBP, Control column",
+        "quote": "SBP (mmHg) | 117.3 ± 6.2 | 118.8 ± 10.2"
+      }
+    },
+    {
+      "id": "pcos_sbp",
+      "description": "Resting systolic blood pressure, PCOS (Table 1)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 118.8,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.2,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row SBP, PCOS column",
+        "quote": "SBP (mmHg) | 117.3 ± 6.2 | 118.8 ± 10.2"
+      }
+    },
+    {
+      "id": "control_dbp",
+      "description": "Resting diastolic blood pressure, healthy controls (Table 1)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 74.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.5,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row DBP, Control column",
+        "quote": "DBP (mmHg) | 74.2 ± 8.5 | 76.2 ± 7.8"
+      }
+    },
+    {
+      "id": "pcos_dbp",
+      "description": "Resting diastolic blood pressure, PCOS (Table 1)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 76.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.8,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row DBP, PCOS column",
+        "quote": "DBP (mmHg) | 74.2 ± 8.5 | 76.2 ± 7.8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "CTRP-2, CTRP-9, GDF-8 and GDF-15 levels at 0, 3 and 5 h in the saline, intralipid and insulin studies, before and after training (Tables 2-4, Fig. 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "ctrp_gdf_adipokines"
+      }
+    },
+    {
+      "what": "Intralipid 20% infusion with heparin for 5 h, with a hyperinsulinaemic-euglycaemic clamp (insulin infusion rate only, no plasma level) in the last 2 h (Tables 2 and 4)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Intralipid infusion as an input",
+      "missing": {
+        "kind": "input",
+        "name": "intralipid_infusion"
+      }
+    },
+    {
+      "what": "Eight weeks of treadmill training at about 60% VO2max, 3 sessions per week (Table 3, Table 4)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Correlations of CTRPs and GDFs with clinical variables (Table 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "ctrp_gdf_adipokines"
+      }
+    },
+    {
+      "what": "Total cholesterol, HDL-c, LDL-c, ALT, SHBG, testosterone and free androgen index (Table 1); the model has no series for them",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol_and_sex_hormones"
+      }
+    },
+    {
+      "what": "HOMA-IR (Table 1); derived from fasting insulin, which the paper does not print",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    }
+  ]
+}

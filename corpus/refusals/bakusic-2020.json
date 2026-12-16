@@ -1,0 +1,54 @@
+{
+  "paper": "bakusic-2020",
+  "citation": {
+    "authors": "Bakusic J, Vrieze E, Ghosh M et al.",
+    "title": "Increased methylation of NR3C1 and SLC6A4 is associated with blunted cortisol reactivity to stress in major depression",
+    "journal": "Neurobiology of Stress",
+    "year": 2020,
+    "doi": "10.1016/j.ynstr.2020.100272",
+    "pmid": "33344725",
+    "pmcid": "PMC7739183"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol before the stress task (-2 min) in 58 healthy controls and in the depressed inpatients, mean ± SEM, plotted in Figure 1 only, on a y axis reading 'log Cortisol (nmol/L)' with no log base stated",
+      "location": {
+        "where": "Methods, Stress induction and cortisol measurements (values are plotted in Figure 1)",
+        "quote": "Saliva samples were collected before the task (−2 min)"
+      }
+    },
+    {
+      "what": "Salivary cortisol time course at +15, +25, +35, +45, +60 and +105 min after the Trier Social Stress Test, controls and depressed patients, on the same log scale (Figure 1)",
+      "location": {
+        "where": "Methods, Stress induction and cortisol measurements",
+        "quote": "repeatedly during the recovery period after completing the stress task (+15, +25, +35, +45, +60 and + 105 min)."
+      }
+    },
+    {
+      "what": "Cortisol area under the curve with respect to ground (AUCg) and to increase (AUCi) over the stress test, depressed patients against healthy controls",
+      "location": {
+        "where": "Results, Cortisol reactivity to stress",
+        "quote": "Depressed patients had significantly lower overall cortisol output (AUCg = 42.3 ± 25.9 nmol/L) compared to healthy controls (AUCg = 51.7 ± 22.6 nmol/L; mean difference 9.45, p = 0.029)"
+      }
+    },
+    {
+      "what": "Cortisol data were log-transformed before analysis; neither the base of the logarithm nor any concentration on the original scale is printed",
+      "location": {
+        "where": "Methods, Statistical analysis",
+        "quote": "Since cortisol data were skewed, we performed log-transformation of the data to achieve normal distribution. In order to test the effect of the group and methylation on cortisol stress reactivity over time, we used a general linear model for repeated measurements, using cortisol as the outcome variable and time (−2, 15, 25, 35, 45, 60 and 105 min) as a fixed factor"
+      }
+    },
+    {
+      "what": "Associations of NR3C1 and SLC6A4 methylation with the cortisol response to the stress test (repeated-measures models and regressions on AUC)",
+      "location": {
+        "where": "Results, Associations between methylation and cortisol reactivity",
+        "quote": "In multivariate analysis, methylation of NR3C1 and SLC6A4 (Amplicon 1) could explain 16.4% of variability in cortisol response to stress in depressed patients (R2 = 0.164, p = 0.002)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_not_printed"
+  },
+  "detail": "The only cortisol levels are on a logarithmic scale whose base the paper never states, so even the healthy controls' pre-stress sample cannot be converted to a concentration or a geometric mean; the response to the stress test would also need a psychosocial stress (TSST) input, which the protocol format does not have."
+}

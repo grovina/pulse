@@ -1,0 +1,32 @@
+{
+  "paper": "sarcone-2020",
+  "citation": {
+    "authors": "Sarcone C, Fosam A, Armiyaw AL et al.",
+    "title": "OR08-05 Sex and Ethnic Differences in Advanced Lipoprotein Profiles in South Asians, African-Americans, and Caucasians",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2020,
+    "doi": "10.1210/jendso/bvaa046.1428",
+    "pmcid": "PMC7208063"
+  },
+  "reported": [
+    {
+      "what": "Insulin sensitivity (Si, minimal model from an intravenous glucose tolerance test) compared between ethnic groups in each sex; only p-values and directions are printed, with no Si values or spread",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Ethnic differences in Si were observed in men (p=0.002) but not in women (p=0.43). SA men had a significantly lower Si than both AA and CA men (p=0.02)."
+      }
+    },
+    {
+      "what": "Lipoprotein profile by ethnicity and sex (triglycerides, TRL particle number and size, LDL particle number and size, ApoB, HDL concentration, particle number and size, ApoA-I, CETP activity); only directions of difference are printed, with no levels, spread or effect sizes",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "SA men had a significantly lower Si than both AA and CA men (p=0.02). TG concentrations and TRL particle number were significantly higher in CA men and women when compared with AA. TRLP size was not different between the ethnic groups in either sex. LDL particle number and ApoB concentration was significantly higher in SA men and women compared to AA and CA. There were no ethnic or sex differences in LDL size. HDL concentration, HDL particle number, and ApoA-I levels were not different between the groups in both sexes. However, in SA, large HDL particle number and HDL particle size was significantly lower than CA. Cholesteryl ester transfer protein (CETP) activity was significantly higher in SA men, but not women, when compared with AA and CA."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The source text is a conference abstract that prints group sizes, p-values and directions of difference but no level, spread or effect size for any marker (including triglycerides) and no table or figure, so no finding can be entered."
+}

@@ -1,0 +1,162 @@
+{
+  "paper": "carol-2021",
+  "citation": {
+    "authors": "Carol EE, Spencer RL, Mittal VA",
+    "title": "Acute Physiological and Psychological Stress Response in Youth at Clinical High-Risk for Psychosis",
+    "journal": "Frontiers in Psychiatry",
+    "year": 2021,
+    "doi": "10.3389/fpsyt.2021.641762",
+    "pmid": "33679489",
+    "pmcid": "PMC7933586"
+  },
+  "population": {
+    "n": 76,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "76 adolescents and young adults: 38 at clinical high-risk (CHR) for psychosis and 38 controls. Enrolment excluded age under 12 or over 21 years. Age, sex and status are given per arm from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "control_rest",
+      "description": "Controls in the afternoon laboratory session, from the first saliva sample (paper's -40 min, minute 0 here) through the rest period to the sample at the start of anticipation (paper's -10 min, minute 30), before the stressor",
+      "duration_min": 31,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 18.29,
+          "sd": 2.66,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "chr_rest",
+      "description": "The same pre-stressor rest period in participants at clinical high-risk for psychosis (4 of 38 on antipsychotics)",
+      "duration_min": 31,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 18.87,
+          "sd": 1.66,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "clinical_high_risk_psychosis",
+            "what": "clinical high-risk (CHR) for psychosis, meeting criteria for a psychosis-risk syndrome",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "CHR individuals met criteria for a psychosis-risk syndrome"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_resting_salivary_cortisol",
+      "description": "Afternoon salivary cortisol in controls at the paper's -10 min, before the stressor. The paper prints no value: mean and SEM were read from the Figure 2A plot, to about ±0.005 µg/dL, and the quote is the panel's caption (unit and error-bar type). n is 36 because cortisol of 2 controls was excluded.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_rest"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 0.127,
+      "unit": "ug/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 36
+      },
+      "location": {
+        "where": "Figure 2A, Control series at -10 min (value and error bar read from the plot; quote is the caption)",
+        "quote": "(A) Salivary cortisol response measured in μg/dl; −40 timepoint dropped from analysis to exclude potential confounds of travel"
+      }
+    },
+    {
+      "id": "chr_resting_salivary_cortisol",
+      "description": "Afternoon salivary cortisol in the CHR group at the paper's -10 min, before the stressor. The paper prints no value: mean and SEM were read from the Figure 2A plot, to about ±0.005 µg/dL, and the quote is the panel's caption (unit and error-bar type). n is the enrolled 38; the paper prints no CHR cortisol exclusions.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "chr_rest"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 0.187,
+      "unit": "ug/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.031,
+        "n": 38
+      },
+      "location": {
+        "where": "Figure 2A, CHR series at -10 min (value and error bar read from the plot; quote is the caption)",
+        "quote": "(A) Salivary cortisol response measured in μg/dl; −40 timepoint dropped from analysis to exclude potential confounds of travel"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol at 0, 10, 20 and 50 min in both groups, during and after the Trier Social Stress Test (Figure 2A)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary cortisol at -40 min in both groups (Figure 2A), which the authors dropped from analysis because of possible effects of travel and adjusting to the laboratory",
+      "missing": {
+        "kind": "input",
+        "name": "travel_to_laboratory"
+      }
+    },
+    {
+      "what": "Group main effect on cortisol across the stress test, CHR above control (Results)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary alpha amylase at -10, 10 and 20 min in both groups (Figure 2B)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    },
+    {
+      "what": "Subjective Units of Distress at -10, 0 and 10 min in both groups (Figure 2C)",
+      "missing": {
+        "kind": "marker",
+        "name": "subjective_distress"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "paper": "bbel-2018",
+  "citation": {
+    "authors": "Böbel TS, Hackl SB, Langgartner D, et al.",
+    "title": "Less immune activation following social stress in rural vs. urban participants raised with regular or no animal contact, respectively",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "year": 2018,
+    "doi": "10.1073/pnas.1719866115",
+    "pmid": "29712842",
+    "pmcid": "PMC5960295"
+  },
+  "reported": [
+    {
+      "what": "Plasma IL-6 at -5, 60, 90 and 120 min around the Trier social stress test in urban-raised and rural-raised healthy men, mean + SEM (Fig. 1B, readable from the plot). The -5 min baseline needs only an IL-6 series; the later points also need a psychosocial stress input.",
+      "location": {
+        "where": "Results, Effects of Upbringing and/or TSST on Systemic Immune Activation",
+        "quote": "Basal plasma IL-6 concentrations were not different between groups."
+      }
+    },
+    {
+      "what": "Viable PBMC counts per mL of blood at -5, 5, 15, 60, 90 and 120 min around the stress test, both groups, mean ± SEM (Fig. 1A)",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "Urban compared with rural upbringing in the absence or presence of animals, respectively, was associated with an exaggerated increase in (A) the number (#) of viable PBMCs per milliliter of blood and (B) plasma IL-6 concentrations in response to the TSST."
+      }
+    },
+    {
+      "what": "Ex vivo IL-6 and IL-10 secretion from isolated PBMCs, unstimulated or stimulated with LPS or Con A, at -5 and 120 min (Fig. 2)",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "IL-10 secretion was undetectable under basal conditions, but lower in both (D) LPS and (E) Con A-stimulated PBMCs from urban participants raised in the absence of animals"
+      }
+    },
+    {
+      "what": "Plasma cortisol, salivary α-amylase, mean arterial pressure and heart rate around the stress test (Fig. S2, supplementary figure not available to this reading; no values printed in the text). The series after the stressor also need a psychosocial stress input.",
+      "location": {
+        "where": "Results, Effects of Upbringing and/or TSST Exposure on Hypothalamic–Pituitary–Adrenal Axis, Sympathetic Nervous System, and Cardiovascular System",
+        "quote": "Compared with basal values, plasma cortisol concentrations were increased in both groups (both P < 0.001) at 5 min"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "interleukin_6"
+  },
+  "detail": "The only values readable from the available paper are IL-6, PBMC counts and ex vivo cytokine secretion, none of which the model has a series for, while the cortisol and cardiovascular results are only in a supplementary figure and follow a social stressor the protocol cannot express."
+}

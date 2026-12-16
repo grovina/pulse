@@ -1,0 +1,40 @@
+{
+  "paper": "ramanjaneya-2020",
+  "citation": {
+    "authors": "Ramanjaneya M, Bensila M, Bettahi I et al.",
+    "title": "Dynamic Changes in Circulating Endocrine FGF19 Subfamily and Fetuin-A in Response to Intralipid and Insulin Infusions in Healthy and PCOS Women",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2020,
+    "doi": "10.3389/fendo.2020.568500",
+    "pmid": "33101202",
+    "pmcid": "PMC7554576"
+  },
+  "reported": [
+    {
+      "what": "Plasma FGF21 (pg/ml) at 0, 60, 180, 240 and 300 min of intralipid and intralipid-plus-insulin infusion in 10 healthy women and 11 women with PCOS, with SD. FGF21 rose to 959 pg/ml in controls and 1056 pg/ml in PCOS at 300 min.",
+      "location": {
+        "where": "Results, Effects of Intralipid and Combination of Intralipid and Insulin Infusions; Table 2",
+        "quote": "Insulin infusion, added to intralipid during the last 2 h, further increased plasma FGF21 to 247% and 585% of baseline at 240 and 300 min, respectively, in control subjects"
+      }
+    },
+    {
+      "what": "Plasma FGF19, FGF23 and fetuin-A in the saline and insulin-clamp arm (Table 1) and in the intralipid arm (Table 2). Fetuin-A was higher in PCOS at baseline.",
+      "location": {
+        "where": "Results, Characteristics of the Study Subjects; Table 1",
+        "quote": "At baseline, plasma concentrations of fetuin-A were elevated in PCOS (P < 0.05) but FGF19, FGF21, FGF23 levels were similar in the PCOS and control groups"
+      }
+    },
+    {
+      "what": "M-value (clamp glucose disposal) in the saline and intralipid arms for controls and PCOS. The unit is not printed in the table.",
+      "location": {
+        "where": "Table 1, row 'M-value'",
+        "quote": "M-value | 5.0 ± 2.0"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "fgf21"
+  },
+  "detail": "Every measured outcome (FGF19, FGF21, FGF23, fetuin-A) is a marker the model has no series for. The intralipid arm needs a lipid infusion input. The clamp insulin is given only as an infusion rate (80 then 40 mU/m2/min), with no plasma insulin level. The M-value has no printed unit."
+}

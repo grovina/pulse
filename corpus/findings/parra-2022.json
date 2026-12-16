@@ -1,0 +1,146 @@
+{
+  "paper": "parra-2022",
+  "citation": {
+    "authors": "Parra LA, Helm JL, Hastings PD",
+    "title": "Adrenocortical responses of emerging adults in California in the two months following the Pulse night club massacre: Evidence for distal stress responses",
+    "journal": "Comprehensive Psychoneuroendocrinology",
+    "year": 2022,
+    "doi": "10.1016/j.cpnec.2022.100129",
+    "pmid": "35755199",
+    "pmcid": "PMC9216603"
+  },
+  "population": {
+    "n": 202,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 23.18,
+      "sd": 2.56,
+      "min": 18.0,
+      "max": 29.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "202 emerging adults in Northern California (103 female and 99 male at birth; Latinx and White; LGBQ and straight), a convenience sample with no health screening reported. Sampled 2 to 60 days after the Pulse nightclub massacre of June 12, 2016 (mean 33.78, SD 21.13 days).",
+    "traits": [
+      {
+        "name": "ancestry_latinx_and_white",
+        "what": "Latinx and White emerging adults",
+        "location": {
+          "where": "Method, Participants",
+          "quote": "including Latinx and White emerging adults who identified as LGBQ or Straight"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "bedtime_to_waking",
+      "description": "Home saliva sampling at bedtime and on waking. The arm starts at 22:42; the bedtime sample is at minute 30 (23:12, the reported mean bedtime sampling time), sleep runs from minute 31, and the waking sample is at minute 544 (07:46, the reported mean waking sampling time). The paper reports no sleep times or meals.",
+      "duration_min": 545,
+      "start_hour": 22.7,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 31,
+            "to_min": 544,
+            "level": 0.0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "sleep_wake"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "waking_salivary_cortisol",
+      "description": "Raw salivary cortisol on waking (mean sampling time 07:46), over two consecutive days. Table 1 prints no unit for this row; ug/dL is the unit the Methods give for the salivary cortisol assay.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "bedtime_to_waking"
+      ],
+      "window": {
+        "start_min": 544,
+        "end_min": 545
+      },
+      "value": 0.384,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.246,
+        "n": 202
+      },
+      "location": {
+        "where": "Table 1, row 'Raw waking cortisol', columns M and SD (unit from Method, Salivary cortisol)",
+        "quote": "Raw waking cortisol | .384 | .246 | .017 | 2.096 | 2.049"
+      }
+    },
+    {
+      "id": "bedtime_salivary_cortisol",
+      "description": "Raw salivary cortisol at bedtime (mean sampling time 23:12), over two consecutive days. Table 1 prints no unit for this row; ug/dL is the unit the Methods give for the salivary cortisol assay.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "bedtime_to_waking"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 0.089,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.113,
+        "n": 202
+      },
+      "location": {
+        "where": "Table 1, row 'Raw bedtime cortisol', columns M and SD (unit from Method, Salivary cortisol)",
+        "quote": "Raw bedtime cortisol | .089 | .113 | .002 | 1.052 | 4.299"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Effect of days since the Pulse massacre on waking cortisol intercept, diurnal slope and bedtime cortisol (Table 2, Fig. 1, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stressor"
+      }
+    },
+    {
+      "what": "Moderation of waking cortisol by daily distress, including the simple slopes at -1 SD and +1 SD (Table 2, Fig. 1a)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stressor"
+      }
+    },
+    {
+      "what": "Regression coefficients of age and other covariates on cortisol intercepts and slopes (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Between-person spread of waking and bedtime cortisol: the Table 1 SDs are used as the uncertainty of the means, but the paper does not say whether they are over per-person averages or single samples",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "SD of the per-person log10 cortisol intercepts and slopes from the multilevel model (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "model_fit_statistic"
+      }
+    }
+  ]
+}

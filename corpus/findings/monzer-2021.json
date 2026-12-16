@@ -1,0 +1,195 @@
+{
+  "paper": "monzer-2021",
+  "citation": {
+    "authors": "Monzer N, Hartmann M, Buckert M, et al.",
+    "title": "Associations of Childhood Neglect With the ACTH and Plasma Cortisol Stress Response in Patients With Type 2 Diabetes",
+    "journal": "Frontiers in Psychiatry",
+    "year": 2021,
+    "doi": "10.3389/fpsyt.2021.679693",
+    "pmid": "34220585",
+    "pmcid": "PMC8247465"
+  },
+  "population": {
+    "n": 124,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 64.4,
+      "sd": null,
+      "min": 42.0,
+      "max": 80.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "74 patients with type 2 diabetes (46 male, 28 female) and 50 healthy controls (30 male, 20 female), studied in Heidelberg. Blood data of 4 patients were excluded. The findings use the low emotional neglect subgroup of each group (43 controls, 53 patients; with the high-neglect subgroups these sum to 50 controls and 70 patients). Age and BMI for each arm are the whole group's mean (SD) from Table 1, not the subgroup's."
+  },
+  "protocols": [
+    {
+      "name": "controls_rest",
+      "description": "Healthy controls, morning, nothing but water, resting with a venous catheter and interview; T0 sample about 40 min after the catheter, before the Trier Social Stress Test (not entered)",
+      "duration_min": 41,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "healthy",
+        "age_years": {
+          "mean": 63.4,
+          "sd": 7.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.8,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "t2d_rest",
+      "description": "Patients with type 2 diabetes (medications as listed in Table 1; intake on the study morning not stated), same morning procedure; T0 sample about 40 min after the catheter, before the Trier Social Stress Test (not entered)",
+      "duration_min": 41,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "unselected",
+        "age_years": {
+          "mean": 65.1,
+          "sd": 8.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.2,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes diagnosed by a licensed physician",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "patients with type 2 diabetes had to be diagnosed with type 2 diabetes by a licensed physician"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "controls_baseline_cortisol",
+      "description": "Pre-stress (T0) plasma cortisol, healthy controls with low emotional neglect (n=43). Mean and SEM read from the plot, to about 2 ng/ml. The unit is taken from the figure axis (ng/ml); the Methods give the assay sensitivity in nmol/l.",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_rest"
+      ],
+      "window": {
+        "start_min": 40,
+        "end_min": 41
+      },
+      "value": 119.5,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 43
+      },
+      "location": {
+        "where": "Figure 3, Emotional Neglect panel, Baseline, 'Healthy controls, low neglect (n=43)'; value and error bar read from the plot",
+        "quote": "Plasma Cortisol levels before and after stress induction in patients with type 2 diabetes and healthy controls"
+      }
+    },
+    {
+      "id": "t2d_baseline_cortisol",
+      "description": "Pre-stress (T0) plasma cortisol, type 2 diabetes patients with low emotional neglect (n=53). Mean and SEM read from the plot, to about 2 ng/ml. The unit is taken from the figure axis (ng/ml); the Methods give the assay sensitivity in nmol/l.",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_rest"
+      ],
+      "window": {
+        "start_min": 40,
+        "end_min": 41
+      },
+      "value": 116.0,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.3,
+        "n": 53
+      },
+      "location": {
+        "where": "Figure 3, Emotional Neglect panel, Baseline, 'Type 2 diabetes, low neglect (n=53)'; value and error bar read from the plot",
+        "quote": "Plasma Cortisol levels before and after stress induction in patients with type 2 diabetes and healthy controls"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma cortisol immediately, 30 and 60 min after the Trier Social Stress Test, both groups (Figure 3)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "Plasma ACTH at baseline and after the stress test (Figure 2): the axis is labelled ng/ml, which is implausible for these values",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Cortisol in the high emotional neglect subgroups (Figure 3): the model cannot be told about childhood neglect",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_unmodeled_factor"
+      }
+    },
+    {
+      "what": "Cortisol split by physical neglect (Figure 3, upper panel): the same people regrouped",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_unmodeled_factor"
+      }
+    },
+    {
+      "what": "Multilevel model estimates on log-transformed ACTH and cortisol (Tables 4 and 5)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    },
+    {
+      "what": "Self-reported tension and stress appraisal ratings (Results, Figure 1, Tables 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "subjective_stress"
+      }
+    },
+    {
+      "what": "HbA1c in both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    }
+  ]
+}

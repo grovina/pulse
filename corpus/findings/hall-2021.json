@@ -1,0 +1,430 @@
+{
+  "paper": "hall-2021",
+  "citation": {
+    "authors": "Hall M, Walicka M, Panczyk M et al.",
+    "title": "Metabolic Parameters in Patients with Suspected Reactive Hypoglycemia",
+    "journal": "Journal of Personalized Medicine",
+    "year": 2021,
+    "doi": "10.3390/jpm11040276",
+    "pmid": "33916952",
+    "pmcid": "PMC8067537"
+  },
+  "population": {
+    "n": 75,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 33.8,
+      "sd": 9.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.9,
+      "sd": 4.9,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "75 non-diabetic adults admitted to a hospital in Warsaw, after excluding impaired fasting glycaemia and impaired glucose tolerance found on OGTT. There were 35 asymptomatic controls (25 women, 10 men) and 40 patients with symptoms suggesting reactive hypoglycaemia (33 women, 7 men). Age and BMI given here are the control group's (mean and SD, Results 3.1, read in the order SG vs CG); each arm carries its own."
+  },
+  "protocols": [
+    {
+      "name": "control_ogtt",
+      "description": "Control group: 75 g oral glucose in the morning after a fast of at least 8 h, sampled hourly for 5 h",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 33.8,
+          "sd": 9.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.9,
+          "sd": 4.9,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "control_fasting",
+      "description": "Control group: fasting morning sample, no food",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 33.8,
+          "sd": 9.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.9,
+          "sd": 4.9,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "symptomatic_fasting",
+      "description": "Study group (symptoms suggesting reactive hypoglycaemia), whole group: fasting morning sample, no food",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 37.0,
+          "sd": 9.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.7,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "suspected_reactive_hypoglycemia",
+            "what": "postprandial symptoms consistent with reactive hypoglycemia",
+            "location": {
+              "where": "Methods 2.1, Participants",
+              "quote": "The selection criteria for SG were an occurrence of hypoglycemic like symptoms"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_ogtt_glucose_curve",
+      "description": "Plasma glucose over the 5 h 75 g OGTT in controls. The 0 h point is the printed mean and SD. The 1 to 5 h means and 95% CIs were read from the plot (about +/- 2 mg/dL reading error).",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 86.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.2,
+            "n": 35
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 119.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 106.0,
+            "high": 132.5,
+            "level": 95,
+            "n": 35
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 97.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 89.0,
+            "high": 105.0,
+            "level": 95,
+            "n": 35
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 73.5,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 68.0,
+            "high": 79.5,
+            "level": 95,
+            "n": 35
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 75.5,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 72.5,
+            "high": 78.5,
+            "level": 95,
+            "n": 35
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 81.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 78.0,
+            "high": 84.0,
+            "level": 95,
+            "n": 35
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2, CG (green), 1-5 h read from the plot; 0 h from Results 3.2",
+        "quote": "Mean glucose value during 5-h OGTT (three-way ANOVA: F(10, 360) = 3.598, p < 0.001) [mean glucose value with a 95% confidence interval]."
+      }
+    },
+    {
+      "id": "control_ogtt_insulin_curve",
+      "description": "Serum insulin over the 5 h 75 g OGTT in controls. The 0 h point is the printed mean and SD. The 1 to 5 h means and 95% CIs were read from the plot (about +/- 2 uIU/mL reading error). The figure axis prints 'IU/ml'; the text gives the same values in uIU/mL.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "unit": "uIU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 9.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.8,
+            "n": 35
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 63.5,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 49.5,
+            "high": 77.5,
+            "level": 95,
+            "n": 35
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 49.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 36.0,
+            "high": 62.5,
+            "level": 95,
+            "n": 35
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 21.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 14.0,
+            "high": 28.0,
+            "level": 95,
+            "n": 35
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 10.5,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 7.0,
+            "high": 14.0,
+            "level": 95,
+            "n": 35
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 7.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 5.3,
+            "high": 8.8,
+            "level": 95,
+            "n": 35
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3, CG (green), 1-5 h read from the plot; 0 h from Results 3.3",
+        "quote": "Mean insulin values during 5-h OGTT (three-way ANOVA: F(10, 360) = 1.290, p = 0.234) [mean insulin value with a 95% confidence interval]."
+      }
+    },
+    {
+      "id": "control_fasting_triglycerides",
+      "description": "Fasting triglycerides in controls (mean, SD)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 85.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 41.2,
+        "n": 35
+      },
+      "location": {
+        "where": "Table 1, row TG, column Control Group",
+        "quote": "TG | 89.3 ± 36.6 | 85.1 ± 41.2"
+      }
+    },
+    {
+      "id": "symptomatic_fasting_glucose",
+      "description": "Fasting glucose in the whole study group (mean, SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "symptomatic_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 85.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.6,
+        "n": 40
+      },
+      "location": {
+        "where": "Results 3.2",
+        "quote": "mean fasting glucose concentration in SG and CG (85.0 ± 6.6 mg/dL vs. 86.6 ± 5.2 mg/dL)"
+      }
+    },
+    {
+      "id": "symptomatic_fasting_insulin",
+      "description": "Fasting insulin in the whole study group (mean, SD). The unit is printed as 'lU/mL' here, a rendering of the uIU/mL used elsewhere in the paper.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "symptomatic_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.9,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.5,
+        "n": 40
+      },
+      "location": {
+        "where": "Results 3.3",
+        "quote": "mean fasting insulin concentration in the SG (7.9 ± 3.5 lU/mL) compared to CG (9.5 ± 5.8 lU/mL)"
+      }
+    },
+    {
+      "id": "symptomatic_fasting_triglycerides",
+      "description": "Fasting triglycerides in the whole study group (mean, SD)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "symptomatic_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.3,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 36.6,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row TG, column Study Group",
+        "quote": "TG | 89.3 ± 36.6 | 85.1 ± 41.2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "OGTT glucose and insulin curves and 1 h and 2 h means of the subgroups with and without reactive hypoglycaemia (Figures 2 and 3, Results 3.5); the subgroups were defined by OGTT glucose nadir",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Fasting glucose, insulin, HOMA-IR and triglycerides of the subgroups with and without reactive hypoglycaemia (Results 3.2-3.4, Table 1)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Mixed meal test glucose at the time of symptoms (Results 3.7): meal grams of macronutrients and energy are not printed (only food weights and energy percentages)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Total, LDL and HDL cholesterol and TG/HDL ratio (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Frequencies of hypoglycaemia, symptoms, insulin resistance and hyperinsulinaemia, and ROC areas, cut-offs, sensitivity and specificity (Results 3.4-3.8)",
+      "missing": {
+        "kind": "operator",
+        "name": "threshold_crossing"
+      }
+    }
+  ]
+}

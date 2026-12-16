@@ -1,0 +1,47 @@
+{
+  "paper": "johnson-2017",
+  "citation": {
+    "authors": "Johnson MM, Deardorff J, Parra K, et al.",
+    "title": "A Modified Trier Social Stress Test for Vulnerable Mexican American Adolescents",
+    "journal": "Journal of Visualized Experiments : JoVE",
+    "year": 2017,
+    "doi": "10.3791/55393",
+    "pmid": "28715387",
+    "pmcid": "PMC5612053"
+  },
+  "reported": [
+    {
+      "what": "Pre-stress salivary cortisol after a seated rest of at least 10 min (arrival 4:30-5:00 PM), mean and SD (Table 2; the table cells are not in the supplied text). This baseline sample needs no stress input and could be entered if its value, unit and n were available.",
+      "location": {
+        "where": "Representative Results, Table 2 caption",
+        "quote": "Table 2: Mean Cortisol Concentrations and Standard Deviations. Cortisol increased from samples 1-3, and then declined by sample 4."
+      }
+    },
+    {
+      "what": "Salivary cortisol at 15, 30 and 45 min after onset of the modified Trier Social Stress Test, means with SDs (Table 2 and Figure 1; no values in the supplied text, and the attached image is a thumbnail of a person providing a sample, not the plot). These samples also need a psychosocial stress input.",
+      "location": {
+        "where": "Representative Results, Figure 1 caption",
+        "quote": "Figure 1: Cortisol Reactivity to the TSST. Cortisol reactivity means plotted with standard deviations."
+      }
+    },
+    {
+      "what": "Paired changes in cortisol between samples, in µg/dL with SD of the change (Table 3; the table cells are not in the supplied text). These also need a psychosocial stress input.",
+      "location": {
+        "where": "Representative Results, Table 3 caption",
+        "quote": "Table 3: Paired Samples t-tests. Compares samples to one another in cortisol concentration (µg/dL) and standard deviations (SD) for cortisol change."
+      }
+    },
+    {
+      "what": "Standardized effect size for the change from pre-stress to 30 min after stressor onset. It has no concentration or uncertainty, and it follows a psychosocial stressor.",
+      "location": {
+        "where": "Representative Results, paragraph 3",
+        "quote": "The greatest change in cortisol occurred when comparing the pre-stress cortisol concentration to the 30 min post-stressor concentration, consistent with prior research (Cohen's d = .80)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The supplied text gives only the captions of Tables 2 and 3 and no readable Figure 1, so no cortisol value is available to enter, including the pre-stress baseline; if the published Table 2 is retrieved, this paper should be read again (baseline as a finding, post-stress samples left out for a psychosocial_stress input, and the analysed n checked, since the abstract describes a pilot of 50 while the Results say 264 adolescents completed the test)."
+}

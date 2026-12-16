@@ -1,0 +1,796 @@
+{
+  "paper": "miao-2020",
+  "citation": {
+    "authors": "Miao T, Huang B, He N et al.",
+    "title": "Decreased Plasma Maresin 1 Concentration Is Associated with Diabetic Foot Ulcer",
+    "journal": "Mediators of Inflammation",
+    "year": 2020,
+    "doi": "10.1155/2020/4539035",
+    "pmid": "32377160",
+    "pmcid": "PMC7182968"
+  },
+  "population": {
+    "n": 96,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 54.2,
+      "sd": 11.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "96 adults (34 men, 62 women): 43 healthy subjects with normal glucose tolerance (NC), 40 with newly diagnosed type 2 diabetes without foot ulcer (T2DM) and 13 with diabetic foot ulcer (DFU). Each arm carries its own group's age and BMI (mean and SD, Table 1). The DFU group includes insulin-treated and oral-drug-treated patients."
+  },
+  "protocols": [
+    {
+      "name": "nc_fasted",
+      "description": "Healthy controls (NC, n=43, 12 men and 31 women), rested and fasted overnight: fasting bloods and seated blood pressure",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "healthy",
+        "age_years": {
+          "mean": 52.98,
+          "sd": 11.79,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 21.85,
+          "sd": 3.41,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "nc_ogtt",
+      "description": "Healthy controls: 75 g glucose solution drunk within 5 min after an 8 to 10 h fast, sampled at 0 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "healthy",
+        "age_years": {
+          "mean": 52.98,
+          "sd": 11.79,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 21.85,
+          "sd": 3.41,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "t2dm_fasted",
+      "description": "Newly diagnosed type 2 diabetes without foot ulcer (n=40), rested and fasted overnight: fasting bloods and seated blood pressure",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "unselected",
+        "age_years": {
+          "mean": 54.58,
+          "sd": 9.73,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.8,
+          "sd": 2.95,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "newly diagnosed T2DM (without foot ulcer)",
+            "location": {
+              "where": "Methods 2.1, Subjects",
+              "quote": "40 patients with newly diagnosed T2DM (without foot ulcer)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "t2dm_ogtt",
+      "description": "Newly diagnosed type 2 diabetes: 75 g glucose solution drunk within 5 min after an 8 to 10 h fast, sampled at 0 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "unselected",
+        "age_years": {
+          "mean": 54.58,
+          "sd": 9.73,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.8,
+          "sd": 2.95,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "newly diagnosed T2DM (without foot ulcer)",
+            "location": {
+              "where": "Methods 2.1, Subjects",
+              "quote": "40 patients with newly diagnosed T2DM (without foot ulcer)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "dfu_fasted",
+      "description": "Type 2 diabetes with foot ulcer (n=13, 8 men and 5 women; 8 on insulin, 5 on oral antidiabetic drugs), rested and fasted overnight: fasting bloods and seated blood pressure",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "unselected",
+        "age_years": {
+          "mean": 56.62,
+          "sd": 10.11,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.56,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetic patients with diabetic foot ulcer",
+            "location": {
+              "where": "Abstract",
+              "quote": "type 2 diabetic patients with or without diabetic foot ulcer"
+            }
+          },
+          {
+            "name": "diabetic_foot_ulcer",
+            "what": "DFU patients, SINBAD score 2 to 4",
+            "location": {
+              "where": "Methods 2.1, Subjects",
+              "quote": "13 DFU patients (SINBAD score ranging from 2 to 4)"
+            }
+          },
+          {
+            "name": "insulin_treatment",
+            "what": "8 of 13 (61.54%) on insulin treatment",
+            "location": {
+              "where": "Table 1, row 'Insulin treatment', DFU column",
+              "quote": "Insulin treatment (/%) | 0 | 0 | 8/61.54"
+            }
+          },
+          {
+            "name": "oral_antidiabetic_treatment",
+            "what": "5 of 13 (38.46%) on oral antidiabetic drugs",
+            "location": {
+              "where": "Table 1, row 'OAD treatment', DFU column",
+              "quote": "OAD treatment (/%) | 0 | 0 | 5/38.46"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "dfu_ogtt",
+      "description": "Type 2 diabetes with foot ulcer: 75 g glucose solution drunk within 5 min after an 8 to 10 h fast, sampled at 0 and 120 min (the paper does not say how insulin or oral drugs were handled on the test day)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "unselected",
+        "age_years": {
+          "mean": 56.62,
+          "sd": 10.11,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.56,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetic patients with diabetic foot ulcer",
+            "location": {
+              "where": "Abstract",
+              "quote": "type 2 diabetic patients with or without diabetic foot ulcer"
+            }
+          },
+          {
+            "name": "diabetic_foot_ulcer",
+            "what": "DFU patients, SINBAD score 2 to 4",
+            "location": {
+              "where": "Methods 2.1, Subjects",
+              "quote": "13 DFU patients (SINBAD score ranging from 2 to 4)"
+            }
+          },
+          {
+            "name": "insulin_treatment",
+            "what": "8 of 13 (61.54%) on insulin treatment",
+            "location": {
+              "where": "Table 1, row 'Insulin treatment', DFU column",
+              "quote": "Insulin treatment (/%) | 0 | 0 | 8/61.54"
+            }
+          },
+          {
+            "name": "oral_antidiabetic_treatment",
+            "what": "5 of 13 (38.46%) on oral antidiabetic drugs",
+            "location": {
+              "where": "Table 1, row 'OAD treatment', DFU column",
+              "quote": "OAD treatment (/%) | 0 | 0 | 5/38.46"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "nc_fasting_glucose",
+      "description": "Fasting plasma glucose, healthy controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nc_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.16,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.35,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 1, row 'FPG', NC column",
+        "quote": "FPG (mmol/L) | 5.16 + 0.35 | 7.67 + 0.26b | 9.17 + 2.38bd"
+      }
+    },
+    {
+      "id": "t2dm_fasting_glucose",
+      "description": "Fasting plasma glucose, newly diagnosed type 2 diabetes (the SD is entered as printed)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2dm_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.67,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.26,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row 'FPG', T2DM column",
+        "quote": "FPG (mmol/L) | 5.16 + 0.35 | 7.67 + 0.26b | 9.17 + 2.38bd"
+      }
+    },
+    {
+      "id": "dfu_fasting_glucose",
+      "description": "Fasting plasma glucose, diabetic foot ulcer",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "dfu_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.17,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.38,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'FPG', DFU column",
+        "quote": "FPG (mmol/L) | 5.16 + 0.35 | 7.67 + 0.26b | 9.17 + 2.38bd"
+      }
+    },
+    {
+      "id": "nc_ogtt_glucose_120",
+      "description": "Plasma glucose 120 min after 75 g oral glucose, healthy controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nc_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 4.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 1, row '2hPG', NC column",
+        "quote": "2hPG (mmol/L) | 4.70 + 0.60 | 7.92 + 1.15b | 10.43 + 3.03bd"
+      }
+    },
+    {
+      "id": "t2dm_ogtt_glucose_120",
+      "description": "Plasma glucose 120 min after 75 g oral glucose, newly diagnosed type 2 diabetes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2dm_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 7.92,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.15,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row '2hPG', T2DM column",
+        "quote": "2hPG (mmol/L) | 4.70 + 0.60 | 7.92 + 1.15b | 10.43 + 3.03bd"
+      }
+    },
+    {
+      "id": "dfu_ogtt_glucose_120",
+      "description": "Plasma glucose 120 min after 75 g oral glucose, diabetic foot ulcer",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "dfu_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 10.43,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.03,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row '2hPG', DFU column",
+        "quote": "2hPG (mmol/L) | 4.70 + 0.60 | 7.92 + 1.15b | 10.43 + 3.03bd"
+      }
+    },
+    {
+      "id": "nc_fasting_insulin",
+      "description": "Fasting serum insulin, healthy controls",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nc_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.75,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.89,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 1, row 'FINS', NC column",
+        "quote": "FINS (mU/L) | 5.75 + 3.89 | 6.97 + 3.77 | 8.27 + 5.49a"
+      }
+    },
+    {
+      "id": "t2dm_fasting_insulin",
+      "description": "Fasting serum insulin, newly diagnosed type 2 diabetes",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2dm_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.97,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.77,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row 'FINS', T2DM column",
+        "quote": "FINS (mU/L) | 5.75 + 3.89 | 6.97 + 3.77 | 8.27 + 5.49a"
+      }
+    },
+    {
+      "id": "dfu_fasting_insulin",
+      "description": "Fasting serum insulin, diabetic foot ulcer (8 of 13 on insulin treatment)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "dfu_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.27,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.49,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'FINS', DFU column",
+        "quote": "FINS (mU/L) | 5.75 + 3.89 | 6.97 + 3.77 | 8.27 + 5.49a"
+      }
+    },
+    {
+      "id": "nc_fasting_triglycerides",
+      "description": "Fasting triglycerides, healthy controls",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nc_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.23,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.52,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 1, row 'TG', NC column",
+        "quote": "TG (mmol/L) | 1.23 + 0.52 | 1.95 + 1.41b | 1.45 + 0.52"
+      }
+    },
+    {
+      "id": "t2dm_fasting_triglycerides",
+      "description": "Fasting triglycerides, newly diagnosed type 2 diabetes",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2dm_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.95,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.41,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row 'TG', T2DM column",
+        "quote": "TG (mmol/L) | 1.23 + 0.52 | 1.95 + 1.41b | 1.45 + 0.52"
+      }
+    },
+    {
+      "id": "dfu_fasting_triglycerides",
+      "description": "Fasting triglycerides, diabetic foot ulcer",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "dfu_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.45,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.52,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'TG', DFU column",
+        "quote": "TG (mmol/L) | 1.23 + 0.52 | 1.95 + 1.41b | 1.45 + 0.52"
+      }
+    },
+    {
+      "id": "nc_sbp",
+      "description": "Seated systolic blood pressure, healthy controls",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nc_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 121.63,
+      "unit": "mm hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.72,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 1, row 'SBP', NC column",
+        "quote": "SBP (mm hg) | 121.63 + 13.72 | 125.83 + 13.93 | 130.08 + 15.06"
+      }
+    },
+    {
+      "id": "t2dm_sbp",
+      "description": "Seated systolic blood pressure, newly diagnosed type 2 diabetes",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2dm_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 125.83,
+      "unit": "mm hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.93,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row 'SBP', T2DM column",
+        "quote": "SBP (mm hg) | 121.63 + 13.72 | 125.83 + 13.93 | 130.08 + 15.06"
+      }
+    },
+    {
+      "id": "dfu_sbp",
+      "description": "Seated systolic blood pressure, diabetic foot ulcer",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "dfu_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 130.08,
+      "unit": "mm hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.06,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'SBP', DFU column",
+        "quote": "SBP (mm hg) | 121.63 + 13.72 | 125.83 + 13.93 | 130.08 + 15.06"
+      }
+    },
+    {
+      "id": "nc_dbp",
+      "description": "Seated diastolic blood pressure, healthy controls",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nc_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 76.17,
+      "unit": "mm hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.2,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 1, row 'DBP', NC column",
+        "quote": "DBP (mm hg) | 76.17 + 9.20 | 76.30 + 9.43 | 85.38 + 9.35bd"
+      }
+    },
+    {
+      "id": "t2dm_dbp",
+      "description": "Seated diastolic blood pressure, newly diagnosed type 2 diabetes",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2dm_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 76.3,
+      "unit": "mm hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.43,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row 'DBP', T2DM column",
+        "quote": "DBP (mm hg) | 76.17 + 9.20 | 76.30 + 9.43 | 85.38 + 9.35bd"
+      }
+    },
+    {
+      "id": "dfu_dbp",
+      "description": "Seated diastolic blood pressure, diabetic foot ulcer",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "dfu_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 85.38,
+      "unit": "mm hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.35,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'DBP', DFU column",
+        "quote": "DBP (mm hg) | 76.17 + 9.20 | 76.30 + 9.43 | 85.38 + 9.35bd"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "IVGTT acute insulin response (mean insulin at 3 and 5 min) and first-phase 0-10 min insulin AUC for all three groups (Table 1); no unit is printed for either",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "IVGTT glucose and insulin at 0, 3, 5, 8 and 10 min, and OGTT insulin at 120 min (Methods 2.3 and 2.4)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "HOMA-IR and HOMA-beta for all three groups (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "homa_index"
+      }
+    },
+    {
+      "what": "HbA1c for all three groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol for all three groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "hsCRP for all three groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_reactive_protein"
+      }
+    },
+    {
+      "what": "Waist circumference and waist-to-hip ratio for all three groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_circumference"
+      }
+    },
+    {
+      "what": "Plasma maresin 1 by group and sex, its correlations with clinical variables and its odds ratios (Figure 1, Table 2, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "maresin_1"
+      }
+    }
+  ]
+}

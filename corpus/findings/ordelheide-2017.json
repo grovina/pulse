@@ -1,0 +1,251 @@
+{
+  "paper": "ordelheide-2017",
+  "citation": {
+    "authors": "Ordelheide AM, Böhm A, Kempe-Teufel D, et al.",
+    "title": "Common variation in the sodium/glucose cotransporter 2 gene SLC5A2 does neither affect fasting nor glucose-suppressed plasma glucagon concentrations",
+    "journal": "PLoS ONE",
+    "year": 2017,
+    "doi": "10.1371/journal.pone.0177148",
+    "pmid": "28472182",
+    "pmcid": "PMC5417681"
+  },
+  "population": {
+    "n": 375,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 37.9,
+      "sd": 12.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.5,
+      "sd": 6.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "375 non-diabetic adults (254 women, 121 men) at increased risk of type 2 diabetes from the Tübingen Family study: 277 NGT, 34 IFG, 42 IGT, 22 IFG+IGT. Four were on anti-hyperlipidaemic medication. Age and BMI are mean (SD) from Table 1.",
+    "traits": [
+      {
+        "name": "increased_type_2_diabetes_risk",
+        "what": "family history of type-2 diabetes, BMI >= 27 kg/m2, impaired fasting glycemia and/or previous gestational diabetes",
+        "location": {
+          "where": "Materials and methods, Study population",
+          "quote": "non-diabetic individuals at increased risk for type-2 diabetes, having a family history of type-2 diabetes, a body mass index (BMI) ≥ 27 kg/m2, impaired fasting glycemia, and/or previous gestational diabetes"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "Standardised 75 g oral glucose tolerance test after a 10 h overnight fast, venous samples at 0, 30, 60, 90 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_0_120",
+      "description": "Plasma glucose fasting and 120 min after 75 g oral glucose",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.52,
+            "n": 375
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.17,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.55,
+            "n": 375
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, rows 'Glucose, fasting' and 'Glucose, 120 min OGTT'",
+        "quote": "Glucose, fasting (mmol/L) | 5.10 ± 0.52 ; Glucose, 120 min OGTT (mmol/L) | 6.17 ± 1.55"
+      }
+    },
+    {
+      "id": "ogtt_insulin_0_120",
+      "description": "Serum insulin fasting and 120 min after 75 g oral glucose",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 64.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 52.4,
+            "n": 375
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 423,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 384,
+            "n": 375
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, rows 'Insulin, fasting' and 'Insulin, 120 min OGTT'",
+        "quote": "Insulin, fasting (pmol/L) | 64.3 ± 52.4 ; Insulin, 120 min OGTT (pmol/L) | 423 ± 384"
+      }
+    },
+    {
+      "id": "ogtt_glucose_auc",
+      "description": "Trapezoidal area under the glucose curve, 0 to 120 min. Table 1 prints the unit as mmol/L; the Methods formula weights each 30 min interval by 0.5, so the area is in mmol/L x h.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 14.3,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.9,
+        "n": 375
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose, AUC 0–120 min OGTT'; formula in Methods, Calculations",
+        "quote": "Glucose, AUC 0–120 min OGTT (mmol/L) | 14.3 ± 2.9"
+      }
+    },
+    {
+      "id": "ogtt_insulin_auc",
+      "description": "Trapezoidal area under the insulin curve, 0 to 120 min. Table 1 prints the unit as pmol/L; the Methods formula weights each 30 min interval by 0.5, so the area is in pmol/L x h.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 904,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 667,
+        "n": 375
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin, AUC 0–120 min OGTT'; formula in Methods, Calculations",
+        "quote": "Insulin, AUC 0–120 min OGTT (pmol/L) | 904 ± 667"
+      }
+    },
+    {
+      "id": "ogtt_glucagon_120_over_fasting",
+      "description": "Plasma glucagon at 120 min divided by fasting: 53.6 / 66.2 = 0.8097. SE = r x sqrt((18.7/sqrt(375)/53.6)^2 + (24.6/sqrt(375)/66.2)^2) = 0.0213, taking the two as independent, which overstates the error of a paired design. This is a ratio of means, not the per-person fold-change.",
+      "marker": "glucagon",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.8097,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.0213,
+        "n": 375
+      },
+      "location": {
+        "where": "Table 1, rows 'Glucagon, fasting' and 'Glucagon, 120 min OGTT' (ratio derived)",
+        "quote": "Glucagon, fasting (pmol/L) | 66.2 ± 24.6 ; Glucagon, 120 min OGTT (pmol/L) | 53.6 ± 18.7"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Absolute plasma glucagon levels, fasting and 120 min (Table 1). The printed pmol/L values convert to several times usual fasting glucagon, so the unit is suspect; only their ratio is entered.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Inverse area under the glucagon curve (Tables 1 and 2), computed by the authors' own formula on absolute differences",
+      "missing": {
+        "kind": "operator",
+        "name": "inverse_area_under_curve"
+      }
+    },
+    {
+      "what": "Pooled plasma glucagon at 30, 60 and 90 min for the whole study population (only printed by genotype, Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Glucagon time course, inverse AUC and fold-change by genotype of four SLC5A2 SNPs (Table 2): the same 375 subjects re-split once per SNP, so entering them would count these people repeatedly",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_pooled_arm"
+      }
+    },
+    {
+      "what": "Body fat content in percent (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    }
+  ]
+}

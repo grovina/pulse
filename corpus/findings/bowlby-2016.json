@@ -1,0 +1,368 @@
+{
+  "paper": "bowlby-2016",
+  "citation": {
+    "authors": "Bowlby W, Zelnick LR, Henry C et al.",
+    "title": "Physical activity and metabolic health in chronic kidney disease: a cross-sectional study",
+    "journal": "BMC Nephrology",
+    "year": 2016,
+    "doi": "10.1186/s12882-016-0400-x",
+    "pmid": "27876008",
+    "pmcid": "PMC5120456"
+  },
+  "population": {
+    "n": 76,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 62.6,
+      "sd": 12.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "SUGAR study, Seattle: 47 people with non-diabetic CKD (eGFR <60) not on dialysis and 29 controls without kidney disease; 44.7% female. The mean age of 62.6 years is printed for all 76. The age SD is not printed for the pooled group; 12.2 was computed from the three activity tertiles in Table 1 (n 25, 25, 26; 69.5 (10.5), 63.0 (12.5), 58.1 (11.2)) and only shapes the virtual people. Age is not given by CKD status in the main text. Race is given for all 76 only.",
+    "traits": [
+      {
+        "name": "ancestry_white_african_american_and_asian",
+        "what": "self-reported race: mostly white, black 14.5%, Asian or Pacific Islander 5.3%",
+        "location": {
+          "where": "Results, paragraph 1",
+          "quote": "race was self-reported as black for 14.5% and Asian or Pacific Islander for 5.3%"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "control_fasted",
+      "description": "Controls without kidney disease, resting on the morning of the clamp after an overnight fast, before any infusion",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 28.0,
+          "sd": 6.8,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_white_african_american_and_asian",
+            "what": "self-reported race of the whole study group: mostly white, black 14.5%, Asian or Pacific Islander 5.3%",
+            "location": {
+              "where": "Results, paragraph 1",
+              "quote": "race was self-reported as black for 14.5% and Asian or Pacific Islander for 5.3%"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ckd_fasted",
+      "description": "Participants with non-diabetic CKD, resting on the morning of the clamp after an overnight fast, before any infusion",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 30.0,
+          "sd": 5.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "chronic_kidney_disease",
+            "what": "non-diabetic CKD, estimated GFR <60 mL/min/1.73 m2, not treated with dialysis",
+            "location": {
+              "where": "Methods, Study population",
+              "quote": "SUGAR enrolled 59 participants with non-diabetic stage 3–5 CKD (estimated glomerular filtration rate <60 mL/min/1.73 m2 not treated with dialysis)"
+            }
+          },
+          {
+            "name": "ancestry_white_african_american_and_asian",
+            "what": "self-reported race of the whole study group: mostly white, black 14.5%, Asian or Pacific Islander 5.3%",
+            "location": {
+              "where": "Results, paragraph 1",
+              "quote": "race was self-reported as black for 14.5% and Asian or Pacific Islander for 5.3%"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_triglycerides",
+      "description": "Serum triglycerides in controls (the time of the draw is not stated for lipids; entered as fasting)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 99.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 66.8,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 4, row 'Triglycerides (mg/dL)', column Non CKD Mean (SD)",
+        "quote": "Triglycerides (mg/dL) | 153.2 (91.6) | −39.8 (−90.3, 10.8) | 99.6 (66.8)"
+      }
+    },
+    {
+      "id": "ckd_triglycerides",
+      "description": "Serum triglycerides in participants with CKD (the time of the draw is not stated for lipids; entered as fasting)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ckd_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 153.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 91.6,
+        "n": 47
+      },
+      "location": {
+        "where": "Table 4, row 'Triglycerides (mg/dL)', column CKD Mean (SD)",
+        "quote": "Triglycerides (mg/dL) | 153.2 (91.6)"
+      }
+    },
+    {
+      "id": "control_sbp",
+      "description": "Seated systolic blood pressure in controls, averaged over two visits (before the clamp and about a week later)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 122.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.9,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 4, row 'Systolic BP (mmHg)', column Non CKD Mean (SD)",
+        "quote": "Systolic BP (mmHg) | 134.5 (14.3) | −0.2 (−6.3, 6.0) | 122.6 (13.9)"
+      }
+    },
+    {
+      "id": "ckd_sbp",
+      "description": "Seated systolic blood pressure in participants with CKD, averaged over two visits",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ckd_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 134.5,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.3,
+        "n": 47
+      },
+      "location": {
+        "where": "Table 4, row 'Systolic BP (mmHg)', column CKD Mean (SD)",
+        "quote": "Systolic BP (mmHg) | 134.5 (14.3)"
+      }
+    },
+    {
+      "id": "control_dbp",
+      "description": "Seated diastolic blood pressure in controls, averaged over two visits",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 76.4,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.1,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 4, row 'Diastolic BP (mmHg)', column Non CKD Mean (SD)",
+        "quote": "Diastolic BP (mmHg) | 79.6 (9.5) | 1.3 (−2.4, 5.1) | 76.4 (10.1)"
+      }
+    },
+    {
+      "id": "ckd_dbp",
+      "description": "Seated diastolic blood pressure in participants with CKD, averaged over two visits",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ckd_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 79.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.5,
+        "n": 47
+      },
+      "location": {
+        "where": "Table 4, row 'Diastolic BP (mmHg)', column CKD Mean (SD)",
+        "quote": "Diastolic BP (mmHg) | 79.6 (9.5)"
+      }
+    },
+    {
+      "id": "control_fat_mass",
+      "description": "DXA fat mass in controls. Four of the 76 participants lacked fat mass, and the paper does not say in which group; n is the group size",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 29.4,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.8,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 4, row 'Fat mass (kg)', column Non CKD Mean (SD)",
+        "quote": "Fat mass (kg) | 32.0 (11.4) | −4.9 (−10.2, 0.4) | 29.4 (14.8)"
+      }
+    },
+    {
+      "id": "ckd_fat_mass",
+      "description": "DXA fat mass in participants with CKD. Four of the 76 participants lacked fat mass, and the paper does not say in which group; n is the group size",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ckd_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 32.0,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.4,
+        "n": 47
+      },
+      "location": {
+        "where": "Table 4, row 'Fat mass (kg)', column CKD Mean (SD)",
+        "quote": "Fat mass (kg) | 32.0 (11.4)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Clamp insulin sensitivity index, (mg/min)/(μU/mL), by CKD status and activity tertile (Tables 2 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "The hyperinsulinemic-euglycemic clamp itself: only the insulin infusion rate is given, and no steady-state plasma insulin or glucose infusion rate is printed (Methods)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Fasting glucose and fasting insulin, printed only by physical activity tertile (Table 2), with no pooled or CKD-status values in the main text",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Fat mass, BMI, blood pressure and median triglycerides by physical activity tertile (Tables 1 and 2)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "HOMA-IR by activity tertile (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "HDL cholesterol by CKD status and activity tertile (Tables 2 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "hdl_cholesterol"
+      }
+    },
+    {
+      "what": "High sensitivity CRP, geometric means by CKD status and medians by tertile (Tables 2 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "crp"
+      }
+    },
+    {
+      "what": "Differences in metabolic outcomes per doubling of accelerometry counts per minute, with interaction by CKD status (Tables 3 and 4, Figure 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Accelerometry counts per minute, active time and activity score over 7 days by CKD status (Abstract, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "physical_activity_counts"
+      }
+    }
+  ]
+}

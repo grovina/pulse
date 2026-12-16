@@ -1,0 +1,369 @@
+{
+  "paper": "yamasaki-2020",
+  "citation": {
+    "authors": "Yamasaki N, Tamura Y, Takeno K, et al.",
+    "title": "Both higher fitness level and higher current physical activity level may be required for intramyocellular lipid accumulation in non-athlete men",
+    "journal": "Scientific Reports",
+    "year": 2020,
+    "doi": "10.1038/s41598-020-61080-5",
+    "pmid": "32139784",
+    "pmcid": "PMC7057967"
+  },
+  "population": {
+    "n": 61,
+    "sex": "male",
+    "age_years": null,
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 23.0,
+      "max": 25.0
+    },
+    "status": "unselected",
+    "description": "61 non-diabetic, non-athlete Japanese men selected for BMI 23 to <25 kg/m2; enrolment age 30 to 50 years. The top-level BMI range is the selection criterion, as no pooled mean is printed. Each arm carries its own group's printed age, BMI and VO2peak. VO2peak is from an incremental cycling ramp test with expiratory gas analysis (Methods: 'ramp loading (15 W/min) until subjective exhaustion').",
+    "traits": [
+      {
+        "name": "ancestry_japanese",
+        "what": "Japanese men",
+        "location": {
+          "where": "Results, paragraph 1",
+          "quote": "The study subjects were 61 non-athlete Japanese men with BMI between 23 and 25 kg/m2."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_low_vo2peak",
+      "description": "Overnight-fasted resting sample, group with VO2peak below the median and soleus IMCL below the median (Table 1, n=14)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 44.9,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.2,
+          "sd": 0.5,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 26.4,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_high_vo2peak",
+      "description": "Overnight-fasted resting sample, group with VO2peak above the median and soleus IMCL below the median (Table 1, n=16)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 39.5,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.1,
+          "sd": 0.4,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 37.3,
+          "sd": 5.6,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "low_vo2peak_fasting_glucose",
+      "description": "Fasting plasma glucose, low VO2peak and low soleus IMCL group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_low_vo2peak"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 96.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.1,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, column 'Low VO2peak Low IMCL (n = 14)'",
+        "quote": "Fasting plasma glucose (mg/dL) | 96.1 ± 8.1"
+      }
+    },
+    {
+      "id": "high_vo2peak_fasting_glucose",
+      "description": "Fasting plasma glucose, high VO2peak and low soleus IMCL group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_high_vo2peak"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 93.3,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.1,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, column 'High VO2peak Low IMCL (n = 16)'",
+        "quote": "Fasting plasma glucose (mg/dL) | 93.3 ± 6.1"
+      }
+    },
+    {
+      "id": "low_vo2peak_fasting_insulin",
+      "description": "Fasting serum insulin, low VO2peak and low soleus IMCL group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_low_vo2peak"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.9,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.7,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, column 'Low VO2peak Low IMCL (n = 14)'",
+        "quote": "Fasting serum insulin (μU/mL) | 5.9 ± 2.7"
+      }
+    },
+    {
+      "id": "high_vo2peak_fasting_insulin",
+      "description": "Fasting serum insulin, high VO2peak and low soleus IMCL group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_high_vo2peak"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.7,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.2,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, column 'High VO2peak Low IMCL (n = 16)'",
+        "quote": "Fasting serum insulin (μU/mL) | 4.7 ± 2.2"
+      }
+    },
+    {
+      "id": "low_vo2peak_fasting_ffa",
+      "description": "Fasting free fatty acids, low VO2peak and low soleus IMCL group",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_low_vo2peak"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 427.9,
+      "unit": "μEq/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 113.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, column 'Low VO2peak Low IMCL (n = 14)'",
+        "quote": "Free fatty acids (μEq/L) | 427.9 ± 113.0"
+      }
+    },
+    {
+      "id": "high_vo2peak_fasting_ffa",
+      "description": "Fasting free fatty acids, high VO2peak and low soleus IMCL group",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_high_vo2peak"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 377.1,
+      "unit": "μEq/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 87.6,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, column 'High VO2peak Low IMCL (n = 16)'",
+        "quote": "Free fatty acids (μEq/L) | 377.1 ± 87.6"
+      }
+    },
+    {
+      "id": "low_vo2peak_fasting_triglycerides",
+      "description": "Fasting triglycerides, low VO2peak and low soleus IMCL group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_low_vo2peak"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 134.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 86.6,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, column 'Low VO2peak Low IMCL (n = 14)'",
+        "quote": "Triglycerides (mg/dL) | 134.4 ± 86.6"
+      }
+    },
+    {
+      "id": "high_vo2peak_fasting_triglycerides",
+      "description": "Fasting triglycerides, high VO2peak and low soleus IMCL group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_high_vo2peak"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 101.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 98.5,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, column 'High VO2peak Low IMCL (n = 16)'",
+        "quote": "Triglycerides (mg/dL) | 101.9 ± 98.5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucose, insulin, FFA and triglycerides of the two high soleus IMCL groups (Table 1). The model cannot be told IMCL, so only the low-IMCL group at each VO2peak level is entered.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Two-step hyperinsulinemic-euglycemic clamp indices: EGP suppression/SSSI, Rd/SSSI and FFA suppression/insulin (Tables 1 and 2). Only insulin infusion rates are given; steady-state serum insulin is not printed.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "IMCL in soleus and tibialis anterior, and its correlation with VO2peak (Tables 1 and 2, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "intramyocellular_lipid"
+      }
+    },
+    {
+      "what": "Intrahepatic lipid percentage (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "intrahepatic_lipid"
+      }
+    },
+    {
+      "what": "Abdominal visceral and subcutaneous fat areas (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "visceral_fat_area"
+      }
+    },
+    {
+      "what": "Total body fat as a percentage of body mass (Table 1); body weight is not printed, so it cannot be given as fat mass in kg",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "HDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hdl_cholesterol"
+      }
+    },
+    {
+      "what": "Total adiponectin (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Log C-reactive protein (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_reactive_protein"
+      }
+    },
+    {
+      "what": "Habitual physical activity in METs·h/day (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "habitual_physical_activity"
+      }
+    }
+  ]
+}

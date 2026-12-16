@@ -1,0 +1,306 @@
+{
+  "paper": "oh-2019",
+  "citation": {
+    "authors": "Oh TJ, Kim YG, Kang S et al.",
+    "title": "Oral Glucose Tolerance Testing Allows Better Prediction of Diabetes in Women with a History of Gestational Diabetes Mellitus",
+    "journal": "Diabetes & Metabolism Journal",
+    "year": 2019,
+    "doi": "10.4093/dmj.2018.0086",
+    "pmid": "30604595",
+    "pmcid": "PMC6581542"
+  },
+  "population": {
+    "n": 108,
+    "sex": "female",
+    "age_years": {
+      "mean": 33.5,
+      "sd": 3.7,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.5,
+      "sd": 2.9,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Korean women with previous gestational diabetes, examined 12 months after delivery, who had not developed diabetes at the 3-year follow-up (Table 2, 'Nondiabetes' column, n=108). Some had impaired fasting glucose and/or impaired glucose tolerance at baseline (Table 2: 30%). The paper reports no pooled values. The women who progressed to diabetes are left out.",
+    "traits": [
+      {
+        "name": "history_of_gestational_diabetes",
+        "what": "previous gestational diabetes mellitus",
+        "location": {
+          "where": "Methods, Study protocol",
+          "quote": "We conducted a prospective cohort study of subjects who were diagnosed with GDM according to the definition of the 4th International Workshop and Conference on GDM"
+        }
+      },
+      {
+        "name": "ancestry_korean",
+        "what": "Korean women",
+        "location": {
+          "where": "Discussion, last paragraph",
+          "quote": "we identified a crucial role of β-cell dysfunction in the development of diabetes in Korean women with previous GDM"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "75 g oral glucose tolerance test after an overnight fast, 12 months postpartum. A 30 min fasted run-in precedes the load at minute 30; the 2 h sample is at minute 150.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ivgtt",
+      "description": "Frequently sampled IV glucose tolerance test after an overnight fast: 0.3 g/kg glucose over 60 s at minute 30. Baseline samples at -30, -15 and -1 min fall in the run-in. The arm ends 10 min after the bolus, before the insulin injection at 20 min, which is not entered.",
+      "duration_min": 41,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "glucose_bolus": {
+        "dose_g_per_kg": 0.3,
+        "start_min": 30,
+        "over_min": 1
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose at the baseline examination, women who did not progress to diabetes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 92.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.1,
+        "n": 108
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose, mg/dL', column 'Nondiabetes (n=108)'",
+        "quote": "Fasting glucose, mg/dL | 102.4±13.0 | 92.1±11.1"
+      }
+    },
+    {
+      "id": "ogtt_glucose_2h",
+      "description": "Plasma glucose 2 h after the 75 g oral glucose load",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 125.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 27.3,
+        "n": 108
+      },
+      "location": {
+        "where": "Table 2, row '2-hr glucose, mg/dL', column 'Nondiabetes (n=108)'",
+        "quote": "2-hr glucose, mg/dL | 144.8±31.4 | 125.1±27.3"
+      }
+    },
+    {
+      "id": "ivgtt_acute_insulin_response",
+      "description": "Acute insulin response to IV glucose (AIRg), entered as the incremental insulin area over 0 to 10 min, as its printed unit (μU/mL×min) indicates. The Methods text calls it the 'mean increment above baseline' in the first 10 minutes, which disagrees with that unit. The paper does not say how areas below baseline were treated. n is the column's n; the paper prints no separate n for the FSIVGTT variables.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "ivgtt"
+      ],
+      "times": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        40
+      ],
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "below_baseline": "unstated",
+      "value": 302.9,
+      "unit": "μU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 193.4,
+        "n": 108
+      },
+      "location": {
+        "where": "Table 2, row 'AIRg, μU/mL×min', column 'Nondiabetes (n=108)'",
+        "quote": "AIRg, μU/mL×min | 160.7±143.7 | 302.9±193.4"
+      }
+    },
+    {
+      "id": "fasting_triglycerides",
+      "description": "Serum triglyceride at the baseline examination, entered as a fasting value",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 115.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 73.0,
+        "n": 108
+      },
+      "location": {
+        "where": "Table 2, row 'Triglyceride, mg/dL', column 'Nondiabetes (n=108)'",
+        "quote": "Triglyceride, mg/dL | 125±83 | 115±73"
+      }
+    },
+    {
+      "id": "resting_sbp",
+      "description": "Systolic blood pressure at the baseline examination",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 112.0,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.0,
+        "n": 108
+      },
+      "location": {
+        "where": "Table 2, row 'Systolic blood pressure, mm Hg', column 'Nondiabetes (n=108)'",
+        "quote": "Systolic blood pressure, mm Hg | 111±8 | 112±13"
+      }
+    },
+    {
+      "id": "resting_dbp",
+      "description": "Diastolic blood pressure at the baseline examination",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 72.0,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 108
+      },
+      "location": {
+        "where": "Table 2, row 'Diastolic blood pressure, mm Hg', column 'Nondiabetes (n=108)'",
+        "quote": "Diastolic blood pressure, mm Hg | 71±8 | 72±8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All baseline values of the women who later progressed to diabetes (Table 2, 'Diabetes' column); the groups are split by later glycaemic outcome",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Fasting insulin (Table 2), printed in mU/mL, which gives an implausible level",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Total cholesterol and HDL cholesterol (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "HOMA-IR, HOMA-β, Matsuda index, IGI30 and OGTT disposition index (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "Minimal-model insulin sensitivity index and FSIVGTT disposition index (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "minimal_model_parameter"
+      }
+    },
+    {
+      "what": "Spearman correlations between OGTT and FSIVGTT indices and glucose levels (Table 1, Discussion)",
+      "missing": {
+        "kind": "operator",
+        "name": "spearman_correlation"
+      }
+    },
+    {
+      "what": "Odds ratios for progression to diabetes (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "odds_ratio"
+      }
+    },
+    {
+      "what": "BMI at last follow-up, postpartum weight change and diabetes incidence over years of follow-up (Table 2, Results)",
+      "missing": {
+        "kind": "timescale",
+        "name": "years_of_follow_up"
+      }
+    }
+  ]
+}

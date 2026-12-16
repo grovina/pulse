@@ -1,0 +1,61 @@
+{
+  "paper": "aono-2018",
+  "citation": {
+    "authors": "Aono D, Oka R, Kometani M, et al.",
+    "title": "Insulin Secretion and Risk for Future Diabetes in Subjects with a Nonpositive Insulinogenic Index",
+    "journal": "Journal of Diabetes Research",
+    "year": 2018,
+    "doi": "10.1155/2018/5107589",
+    "pmid": "29765987",
+    "pmcid": "PMC5885485"
+  },
+  "reported": [
+    {
+      "what": "Fasting, 30, 60 and 120 min plasma glucose on a 75 g OGTT, as 25th/50th/75th percentiles in four groups split by insulinogenic index (Table 2)",
+      "location": {
+        "where": "Table 2, row 'Fasting plasma glucose (mg/dL)', columns II ≥ 0.4, II < 0.4, ΔGlu0–30 ≤ 0, ΔIns0–30 ≤ 0",
+        "quote": "Fasting plasma glucose (mg/dL) | 92/96/101 | 94/99/106∗ | 88/91/95∗† | 92/98/108‡"
+      }
+    },
+    {
+      "what": "Fasting, 30 and 120 min insulin on the OGTT, as 25th/50th/75th percentiles in the same four groups (Table 2)",
+      "location": {
+        "where": "Table 2, row '30 min insulin (μIU/mL)'",
+        "quote": "30 min insulin (μIU/mL) | 29.2/40.2/58.3 | 13.7/19.1/24.1∗ | 13.7/20.1/32.9∗ | 0.8/1.4/2.1∗†‡"
+      }
+    },
+    {
+      "what": "Median glucose and insulin curves over the OGTT by insulinogenic index group, with no spread drawn (Figure 1)",
+      "location": {
+        "where": "Results, paragraph 1 (text describing Figure 1)",
+        "quote": "As shown in Figure 1, subjects with ΔIns0–30 ≤ 0 increased their insulin concentrations at 120 min from 30 min, while those with ΔGlu0–30 ≤ 0 got to return their insulin concentrations at 120 min."
+      }
+    },
+    {
+      "what": "Insulin area under the curve to 120 min, as means (95% CI) adjusted for BMI, age and gender, in six groups split by glucose tolerance and insulinogenic index; the unit is printed without a per-volume term (Table 1)",
+      "location": {
+        "where": "Table 1, row 'AUC (Ins120) (nmol∗min)'",
+        "quote": "AUC (Ins120) (nmol∗min) | 28.4 (27.3–29.7)† | 17.0 (15.2–18.8)∗† | 34.5 (33.0–36.1)∗ | 19.4 (17.9–20.9)∗† | 20.0 (15.9–24.1)∗† | 10.4 (5.6–15.3)∗†"
+      }
+    },
+    {
+      "what": "Other OGTT-derived secretion and sensitivity indices (insulinogenic index, insulin-to-glucose area ratios, Stumvoll first and second phase, Matsuda ISI, HOMA-IR) by group (Table 1)",
+      "location": {
+        "where": "Table 1, row 'First-phase Stumvoll (pmol/L, mmol/L)'",
+        "quote": "First-phase Stumvoll (pmol/L, mmol/L) | 945 (918–972)† | 464 (423–506)∗† | 853 (818–888)∗ | 276 (243–309)∗† | 1156 (1062–1251)∗† | 232 (121–343)∗†"
+      }
+    },
+    {
+      "what": "Incidence of diabetes and impaired glucose tolerance over follow-up by insulinogenic index group (Figures 2 and 3)",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "In subjects with ΔGlu0–30 ≤ 0, there was no progression to diabetes nor to IGT during a mean follow-up period of 5.6 years"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "population",
+    "name": "group_split_by_measurement"
+  },
+  "detail": "All glucose and insulin results are for groups chosen by the insulinogenic index (computed from those same measurements), with no pooled value; Table 2 and Figure 1 are also medians, and the Table 1 insulin area has an incompletely printed unit."
+}

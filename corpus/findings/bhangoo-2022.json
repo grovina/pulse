@@ -1,0 +1,320 @@
+{
+  "paper": "bhangoo-2022",
+  "citation": {
+    "authors": "Bhangoo A, Gupta R, Shelov SP et al.",
+    "title": "Fasting Serum IGFBP-1 as a Marker of Insulin Resistance in Diverse School Age Groups",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2022,
+    "doi": "10.3389/fendo.2022.840361",
+    "pmid": "35586622",
+    "pmcid": "PMC9108162"
+  },
+  "population": {
+    "n": 98,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 12.5,
+      "sd": 0.96,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.7,
+      "sd": 4.9,
+      "min": 13.8,
+      "max": 36.8
+    },
+    "status": "unselected",
+    "description": "98 New York City middle-school students (57 males, 41 females) of diverse ethnic and racial backgrounds. Pubertal stage was not assessed. The substudy sample was picked from 619 children by rank of HOMA and GDI within each ethnic group, and subjects with fasting insulin above 40 mIU/ml or high inflammatory markers were excluded. The abstract gives ages 11-15 and the Methods 11-14, so no observed age limits are entered.",
+    "traits": [
+      {
+        "name": "ancestry_african_american_hispanic_white_and_asian",
+        "what": "African American, Caucasian, Hispanic, and Asian American (East and South Asian), by self-identification",
+        "location": {
+          "where": "Materials and Methods, Subjects",
+          "quote": "divided into 4 groups based on self-identification of ethnicity/race: African American, Caucasian, Hispanic, and Asian American"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting_bmi_z_under_1",
+      "description": "Fasting blood sample between 8 and 10 a.m., before the IVGTT glucose; children with BMI z-score below 1",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 12.5,
+          "sd": 0.97,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 19.8,
+          "sd": 2.3,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_bmi_z_1_to_2",
+      "description": "Fasting blood sample between 8 and 10 a.m., before the IVGTT glucose; children with BMI z-score 1 to 2",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 12.7,
+          "sd": 1.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.8,
+          "sd": 0.9,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_bmi_z_over_2",
+      "description": "Fasting blood sample between 8 and 10 a.m., before the IVGTT glucose; children with BMI z-score above 2",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 12.5,
+          "sd": 0.85,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.7,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_bmi_z_under_1",
+      "description": "Fasting glucose, BMI z-score below 1. The sample was picked partly by HOMA rank, which includes glucose.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_bmi_z_under_1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 92.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.1,
+        "n": 64
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mg/dL)', column 'BMI Z-score < 1 SDS'",
+        "quote": "Glucose (mg/dL) | 92.8 ± 7.1"
+      }
+    },
+    {
+      "id": "fasting_glucose_bmi_z_1_to_2",
+      "description": "Fasting glucose, BMI z-score 1 to 2. The sample was picked partly by HOMA rank, which includes glucose.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_bmi_z_1_to_2"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 92.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.3,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mg/dL)', column 'BMI Z-score 1-2 SDS'",
+        "quote": "Glucose (mg/dL) | 92.9 ± 5.3"
+      }
+    },
+    {
+      "id": "fasting_glucose_bmi_z_over_2",
+      "description": "Fasting glucose, BMI z-score above 2. The sample was picked partly by HOMA rank, which includes glucose.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_bmi_z_over_2"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 92.3,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.7,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mg/dL)', column 'BMI Z-score > 2 SDS'",
+        "quote": "Glucose (mg/dL) | 92.3 ± 6.7"
+      }
+    },
+    {
+      "id": "fasting_tg_bmi_z_under_1",
+      "description": "Fasting triglycerides, BMI z-score below 1",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_bmi_z_under_1"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 67,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 32,
+        "n": 64
+      },
+      "location": {
+        "where": "Table 1, row 'TG (mg/dL)', column 'BMI Z-score < 1 SDS'",
+        "quote": "TG (mg/dL) | 67 ± 32"
+      }
+    },
+    {
+      "id": "fasting_tg_bmi_z_1_to_2",
+      "description": "Fasting triglycerides, BMI z-score 1 to 2",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_bmi_z_1_to_2"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 78,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 21,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row 'TG (mg/dL)', column 'BMI Z-score 1-2 SDS'",
+        "quote": "TG (mg/dL) | 78 ± 21"
+      }
+    },
+    {
+      "id": "fasting_tg_bmi_z_over_2",
+      "description": "Fasting triglycerides, BMI z-score above 2",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_bmi_z_over_2"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 104,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 56,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, row 'TG (mg/dL)', column 'BMI Z-score > 2 SDS'",
+        "quote": "TG (mg/dL) | 104 ± 56"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting insulin, HOMA and QUICKI by BMI z-score group (Table 1); the sample was picked by HOMA rank and insulin above 40 mIU/ml was excluded",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Acute insulin response to the 0.5 g/kg IV glucose bolus and glucose disposal index (Table 1); the sample was picked by GDI rank",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "IGFBP-1 by BMI z-score group (Table 1), its correlations (Tables 2 and 3, Figures 2-4) and ROC curve (Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "igfbp1"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol and lipid ratios by group and by sex (Table 1, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Adiponectin by group and by sex (Table 1, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "RBP4, TNF-alpha, CRP and IL-6 by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_markers"
+      }
+    },
+    {
+      "what": "Body fat percentage and waist circumference by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    }
+  ]
+}

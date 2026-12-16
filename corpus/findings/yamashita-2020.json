@@ -1,0 +1,317 @@
+{
+  "paper": "yamashita-2020",
+  "citation": {
+    "authors": "Yamashita H, Yasuhi I, Koga M, et al.",
+    "title": "Fetal sex and maternal insulin resistance during mid-pregnancy: a retrospective cohort study",
+    "journal": "BMC Pregnancy and Childbirth",
+    "year": 2020,
+    "doi": "10.1186/s12884-020-03242-x",
+    "pmid": "32972384",
+    "pmcid": "PMC7513312"
+  },
+  "population": {
+    "n": 617,
+    "sex": "female",
+    "age_years": {
+      "mean": 32.4,
+      "sd": 4.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.6,
+      "sd": 4.5,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "617 Japanese women with singleton pregnancies who had a 75 g OGTT at 24-34 weeks (29.0 ± 2.5) after a positive diabetic screen (50 g glucose challenge of 135 mg/dL or more, or risk factors). 258 (42%) were diagnosed with gestational diabetes; overt diabetes was excluded. BMI is pre-pregnancy BMI.",
+    "traits": [
+      {
+        "name": "pregnancy",
+        "what": "singleton pregnancy, OGTT at 24-34 weeks of gestation",
+        "location": {
+          "where": "Methods",
+          "quote": "singleton pregnant women who underwent a 75 g oral glucose tolerance test (OGTT) at 24–34 weeks of gestation"
+        }
+      },
+      {
+        "name": "positive_gestational_diabetes_screen",
+        "what": "referred for a diagnostic OGTT because of a positive diabetic screen or risk factors",
+        "location": {
+          "where": "Methods",
+          "quote": "because of a positive diabetic screen"
+        }
+      },
+      {
+        "name": "ancestry_japanese",
+        "what": "only women of Japanese ethnicity",
+        "location": {
+          "where": "Discussion",
+          "quote": "we only included women of Japanese ethnicity"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_male_fetus",
+      "description": "75 g OGTT at 24-34 weeks in women carrying a male fetus (n=338)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 32.5,
+          "sd": 4.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.5,
+          "sd": 4.2,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "pregnancy",
+            "what": "singleton pregnancy, OGTT at 24-34 weeks of gestation",
+            "location": {
+              "where": "Methods",
+              "quote": "singleton pregnant women who underwent a 75 g oral glucose tolerance test (OGTT) at 24–34 weeks of gestation"
+            }
+          },
+          {
+            "name": "positive_gestational_diabetes_screen",
+            "what": "referred for a diagnostic OGTT because of a positive diabetic screen or risk factors",
+            "location": {
+              "where": "Methods",
+              "quote": "because of a positive diabetic screen"
+            }
+          },
+          {
+            "name": "ancestry_japanese",
+            "what": "only women of Japanese ethnicity",
+            "location": {
+              "where": "Discussion",
+              "quote": "we only included women of Japanese ethnicity"
+            }
+          },
+          {
+            "name": "male_fetus",
+            "what": "carrying a male fetus",
+            "location": {
+              "where": "Results",
+              "quote": "338 (54.8%) women carrying a male fetus"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_female_fetus",
+      "description": "75 g OGTT at 24-34 weeks in women carrying a female fetus (n=279)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 32.4,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.7,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "pregnancy",
+            "what": "singleton pregnancy, OGTT at 24-34 weeks of gestation",
+            "location": {
+              "where": "Methods",
+              "quote": "singleton pregnant women who underwent a 75 g oral glucose tolerance test (OGTT) at 24–34 weeks of gestation"
+            }
+          },
+          {
+            "name": "positive_gestational_diabetes_screen",
+            "what": "referred for a diagnostic OGTT because of a positive diabetic screen or risk factors",
+            "location": {
+              "where": "Methods",
+              "quote": "because of a positive diabetic screen"
+            }
+          },
+          {
+            "name": "ancestry_japanese",
+            "what": "only women of Japanese ethnicity",
+            "location": {
+              "where": "Discussion",
+              "quote": "we only included women of Japanese ethnicity"
+            }
+          },
+          {
+            "name": "female_fetus",
+            "what": "carrying a female fetus",
+            "location": {
+              "where": "Results",
+              "quote": "279 (45.2%) women carrying a female fetus"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve_male_fetus",
+      "description": "Plasma glucose at fasting, 1 h and 2 h of the 75 g OGTT, women carrying a male fetus",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_male_fetus"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 81.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.6,
+            "n": 338
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 155.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 31.2,
+            "n": 338
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 132.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 28.4,
+            "n": 338
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column 'Male group (n = 338)', rows FPG, 1hr-PG, 2hr-PG",
+        "quote": "FPG (mg/dl) | 81.3 ± 8.6 ; 1hr-PG (mg/dl) | 155.3 ± 31.2 ; 2hr-PG (mg/dl) | 132.9 ± 28.4"
+      }
+    },
+    {
+      "id": "ogtt_glucose_curve_female_fetus",
+      "description": "Plasma glucose at fasting, 1 h and 2 h of the 75 g OGTT, women carrying a female fetus",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_female_fetus"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 81.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 7.6,
+            "n": 279
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 158.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 29.7,
+            "n": 279
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 133.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 28.5,
+            "n": 279
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column 'Female group (n = 279)', rows FPG, 1hr-PG, 2hr-PG",
+        "quote": "FPG (mg/dl) | 81.6 ± 7.6 ; 1hr-PG (mg/dl) | 158.5 ± 29.7 ; 2hr-PG (mg/dl) | 133.5 ± 28.5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Serum insulin at fasting, 1 h and 2 h of the OGTT by fetal sex, printed as median and quartile range (Tables 1 and 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Total and incremental insulin areas under the curve by fetal sex, printed as median and quartile range (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "HOMA-IR, IsOGTT, HOMA-beta and insulinogenic index by fetal sex, printed as median and quartile range (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "30-minute plasma glucose and insulin of the OGTT, which the Methods say were obtained",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "HbA1c by fetal sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    }
+  ]
+}

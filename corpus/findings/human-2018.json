@@ -1,0 +1,99 @@
+{
+  "paper": "human-2018",
+  "citation": {
+    "authors": "Human R, Henry M, Jacobs WJ et al.",
+    "title": "Elevated Cortisol Leaves Working Memory Unaffected in Both Men and Women",
+    "journal": "Frontiers in Human Neuroscience",
+    "year": 2018,
+    "doi": "10.3389/fnhum.2018.00299",
+    "pmid": "30087603",
+    "pmcid": "PMC6066520"
+  },
+  "population": {
+    "n": 76,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 19.33,
+      "sd": 1.51,
+      "min": 18.0,
+      "max": 25.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Final sample of 38 men and 38 women, South African undergraduates, called healthy adults in the Discussion. Women had regular cycles, used no oral contraceptives and were to be tested in the late luteal phase. People using any steroid medication were asked not to apply. Age mean, SD and range are those printed for the recruited students (45 men, 57 women), a larger group than the final sample.",
+    "traits": [
+      {
+        "name": "ancestry_white_black_african_colored_and_indian_asian",
+        "what": "32 white, 22 black African, and 22 colored (mixed ancestry) or Indian/Asian individuals",
+        "location": {
+          "where": "Discussion, On Failures to Systematically Replicate",
+          "quote": "the final sample in the present study comprised 32 white, 22 black African, and 22 colored (mixed ancestry) or Indian/Asian individuals"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "afternoon_baseline",
+      "description": "Baseline saliva sample shortly after arriving at the laboratory at 16:00 or 18:00 (entered as 17:00), before the stress or relaxation manipulation; no food or drink for the 2 h before the session",
+      "duration_min": 30,
+      "start_hour": 17.0,
+      "meals": [],
+      "prefast_hours": 2,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_salivary_cortisol_afternoon",
+      "description": "Baseline salivary cortisol in the whole sample, late afternoon (arrival at 16:00 or 18:00). Values measured below 0.50 nmol/l were set to 0.45 nmol/l, and one participant with an unusual baseline was excluded. The text does not label the ±; it is read as SD, as Table 3 labels the group baseline values that this pools.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "afternoon_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.92,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.2,
+        "n": 76
+      },
+      "location": {
+        "where": "Discussion, On Failures to Systematically Replicate",
+        "quote": "The average baseline cortisol level in our sample was 1.92 (± 2.20) nmol/l."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol response to the Trier Social Stress Test against relaxation, 5 and 45 min after the manipulation (Table 3, Figure 2, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Salivary cortisol at baseline, 5 min and 45 min by sex and by whether cortisol rose from baseline (Table 3, Figure 2), and the post-manipulation level and increase in the elevated-cortisol groups (Discussion)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Numbers of men and women whose cortisol rose in the stress and relaxation conditions (Results)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    }
+  ]
+}

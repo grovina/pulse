@@ -1,0 +1,54 @@
+{
+  "paper": "jurkiewicz-2021",
+  "citation": {
+    "authors": "Jurkiewicz MM, Mueller-Alcazar A, Moser DA et al.",
+    "title": "Integrated microRNA and mRNA gene expression in peripheral blood mononuclear cells in response to acute psychosocial stress: a repeated-measures within-subject pilot study",
+    "journal": "BMC Research Notes",
+    "year": 2021,
+    "doi": "10.1186/s13104-021-05635-3",
+    "pmid": "34082815",
+    "pmcid": "PMC8176593"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol rise from 2 min before the Trier Social Stress Test to the post-stressor peak in the 33 participants classed as responders (rise of at least 1.5 nmol/l). The group was chosen by this measurement.",
+      "location": {
+        "where": "Methods, Biological measures: cortisol",
+        "quote": "those participants who showed a cortisol increase of at least 1.5 nmol/l from baseline were assigned in the “Cortisol Responder” group (n = 33, mean cortisol increase of 8.55 nmol/l (± 5.63)"
+      }
+    },
+    {
+      "what": "The same cortisol change in the 22 participants classed as non-responders, a group also chosen by this measurement. No value for all 55 participants together is printed.",
+      "location": {
+        "where": "Methods, Biological measures: cortisol",
+        "quote": "those who did not show an increase of at least 1.5 nmol/l from baseline were placed in the “Cortisol Non-Responder” group (N = 22, mean cortisol increase of − 3.889 nmol/l (± 6.45)"
+      }
+    },
+    {
+      "what": "Cortisol response in the 12 responders profiled by microarray, a subset of the responder group",
+      "location": {
+        "where": "Table 1, row 'Cortisol response (in nmol/l)', column 'Cortisol responders profiled by microarray'",
+        "quote": "Cortisol response (in nmol/l) | 13.60 (5.77)"
+      }
+    },
+    {
+      "what": "Fold changes of mRNA transcripts in peripheral blood mononuclear cells between baseline, 45 min and 105 min after the stressor, in the 12 profiled responders (Table 2)",
+      "location": {
+        "where": "Table 2, row 'RNU6-82P'",
+        "quote": "RNU6-82P | RNA, U6 small nuclear 82, pseudogene | 1.5 | 1.2 | − 1.2"
+      }
+    },
+    {
+      "what": "Fold changes of microRNAs in peripheral blood mononuclear cells over the same contrasts, in the 12 profiled responders (Table 3)",
+      "location": {
+        "where": "Table 3, row 'miR-92a-2'",
+        "quote": "miR-92a-2 | − 1.2 | 1.0 | 1.2"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress"
+  },
+  "detail": "The model has no input for the Trier Social Stress Test, and nothing else can be entered either: every printed cortisol change belongs to a group selected by that same cortisol response, no baseline cortisol level is printed, and the model has no series for gene or microRNA expression."
+}

@@ -1,0 +1,250 @@
+{
+  "paper": "memelink-2020",
+  "citation": {
+    "authors": "Memelink RG, Pasman WJ, Bongers A, et al.",
+    "title": "Effect of an Enriched Protein Drink on Muscle Mass and Glycemic Control during Combined Lifestyle Intervention in Older Adults with Obesity and Type 2 Diabetes: A Double-Blind RCT",
+    "journal": "Nutrients",
+    "year": 2020,
+    "doi": "10.3390/nu13010064",
+    "pmid": "33379181",
+    "pmcid": "PMC7823734"
+  },
+  "population": {
+    "n": 123,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 65.8,
+      "sd": 6.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 33.5,
+      "sd": 4.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Dutch adults aged 55 or over with obesity and type 2 (pre-)diabetes; insulin users were excluded; 123 were randomised. Findings are the pre-intervention values of the control group (n=61, 38 men), so age and BMI are that group's (Table 1, mean ± SD). Of 15 participants included as pre-diabetic, 11 were classified as having type 2 diabetes from baseline measurements.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "older adults with obesity and type 2 (pre-)diabetes",
+        "location": {
+          "where": "Methods 2.1, Subjects",
+          "quote": "Older adults (≥55 years) with obesity and type 2 (pre-)diabetes were recruited from the Dutch population"
+        }
+      },
+      {
+        "name": "diabetes_medication",
+        "what": "control group: 90% used diabetes medication (metformin 85%, sulfonylurea derivatives 38%)",
+        "location": {
+          "where": "Table 1, row 'Use of diabetes medication', control group column",
+          "quote": "Use of diabetes medication, n (%) | 62 | 53 (86) | 61 | 55 (90)"
+        }
+      },
+      {
+        "name": "ancestry_white",
+        "what": "Caucasian origin: 86% test group, 85% control group",
+        "location": {
+          "where": "Table 1, row 'Origin, % Caucasian'",
+          "quote": "Origin, % Caucasian | 62 | 86 | 61 | 85"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_ogtt",
+      "description": "Pre-intervention 75 g OGTT (300 mL glucose solution) after an overnight fast, control group. A 30 min fasted run-in precedes the load at minute 30, so minute 150 is the 2 h sample. Usual diabetes medication is not entered, and the paper does not say whether it was withheld for the test.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "300 mL 75 g glucose solution"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_baseline_fasting_glucose",
+      "description": "Fasting plasma glucose before the intervention, control group (observed mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.24,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.9,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose, mmol/L', control group column",
+        "quote": "Fasting glucose, mmol/L | 57 | 8.25 ± 1.76 | 58 | 8.24 ± 1.90"
+      }
+    },
+    {
+      "id": "control_baseline_fasting_insulin",
+      "description": "Fasting plasma insulin before the intervention, control group (observed mean ± SD)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 102.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 41.5,
+        "n": 59
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin, pmol/L', control group column",
+        "quote": "Fasting insulin, pmol/L | 60 | 116.1 ± 73.2 | 59 | 102.0 ± 41.5"
+      }
+    },
+    {
+      "id": "control_baseline_2h_glucose",
+      "description": "2 h plasma glucose in the pre-intervention OGTT, control group (estimated marginal mean ± SE from the mixed model, adjusted for sex and sulfonylurea use)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 15.61,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.44,
+        "n": 57
+      },
+      "location": {
+        "where": "Table 2, '2h plasma glucose, mmol/L', row 'Baseline (n)', Control Group column",
+        "quote": "Baseline (n) | 15.82 ± 0.45 (57) | 15.61 ± 0.44 (57)"
+      }
+    },
+    {
+      "id": "control_baseline_fat_mass",
+      "description": "DXA total fat mass before the intervention, control group (estimated marginal mean ± SE, modified intention-to-treat set)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 35.24,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.13,
+        "n": 61
+      },
+      "location": {
+        "where": "Table 2, 'Fat mass, kg', row 'Baseline (n)', Control Group column",
+        "quote": "Baseline (n) | 34.30 ± 1.17 (60) | 35.24 ± 1.13 (61)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Baseline values of the test group (fasting glucose, fasting insulin, 2 h glucose, fat mass; Tables 1 and 2). It is a second randomised group under the same pre-intervention protocol, and the paper prints no pooled value.",
+      "missing": {
+        "kind": "population",
+        "name": "randomised_arms_same_baseline"
+      }
+    },
+    {
+      "what": "13-week changes and between-group effects with the enriched whey drink or control drink, hypocaloric diet and exercise (fasting and 2 h glucose, fasting insulin, fat mass; Table 2 and Results 3.3)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Plasma glucose and insulin at 30, 60 and 90 min, and 2 h insulin, in the OGTT (sampled per Methods 2.7 but not reported)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "HbA1c at baseline and its change (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "HOMA-IR and Matsuda index at baseline and their changes (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Leg muscle mass, appendicular muscle mass, total lean mass and skeletal muscle mass index (Tables 1 and 2, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "lean_mass"
+      }
+    },
+    {
+      "what": "Body weight, BMI change, waist circumference and visceral adipose tissue area (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_weight"
+      }
+    },
+    {
+      "what": "VO2peak in L/min from a steep ramp test (Table 2); it is a peak capacity, not an uptake during a described arm",
+      "missing": {
+        "kind": "marker",
+        "name": "vo2peak"
+      }
+    },
+    {
+      "what": "Leg press strength, knee extension power, handgrip strength, walk and gait speed, chair stand time (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_strength"
+      }
+    },
+    {
+      "what": "Serum calcidiol at baseline and its change (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "vitamin_d"
+      }
+    }
+  ]
+}

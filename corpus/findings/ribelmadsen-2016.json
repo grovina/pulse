@@ -1,0 +1,299 @@
+{
+  "paper": "ribelmadsen-2016",
+  "citation": {
+    "authors": "Ribel-Madsen A, Hellgren LI, Brøns C, et al.",
+    "title": "Plasma amino acid levels are elevated in young, healthy low birth weight men exposed to short-term high-fat overfeeding",
+    "journal": "Physiological Reports",
+    "year": 2016,
+    "doi": "10.14814/phy2.13044",
+    "pmid": "27956466",
+    "pmcid": "PMC5260087"
+  },
+  "population": {
+    "n": 43,
+    "sex": "male",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 23.0,
+      "max": 27.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Young healthy Danish men recruited by birth weight: 25 with normal birth weight (NBW) and 18 with low birth weight (LBW) were included. The age range is the one printed for the recruited men. BMI is given per group (Table 1) on each protocol. The Results describe Table 1 as a selection of previously published findings (Brons et al. and Ribel-Madsen et al.), so each measure for these men should be kept in one corpus file only.",
+    "traits": [
+      {
+        "name": "ancestry_danish",
+        "what": "recruited from the Danish National Birth Registry, born in Copenhagen",
+        "location": {
+          "where": "Materials and Methods, Study population",
+          "quote": "healthy men were recruited from the Danish National Birth Registry according to birth weight"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "nbw_control_fasting",
+      "description": "NBW men, fasting sample before the clamp on the third study day of the weight-maintaining control diet, after an overnight fast from 22:00 to 07:00",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "prefast_hours": 9,
+      "meals": [],
+      "population": {
+        "bmi": {
+          "mean": 23.3,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "lbw_control_fasting",
+      "description": "LBW men, fasting sample before the clamp on the third study day of the weight-maintaining control diet, after an overnight fast from 22:00 to 07:00",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "prefast_hours": 9,
+      "meals": [],
+      "population": {
+        "bmi": {
+          "mean": 24.6,
+          "sd": 3.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "birth_weight_class",
+            "what": "low birth weight, 0-10th percentile (2717 ± 268 g), born at term",
+            "location": {
+              "where": "Materials and Methods, Study population",
+              "quote": "LBW, which was defined as a birth weight within the 0–10th percentile range (2717 ± 268 g)"
+            }
+          },
+          {
+            "name": "ancestry_danish",
+            "what": "recruited from the Danish National Birth Registry, born in Copenhagen",
+            "location": {
+              "where": "Materials and Methods, Study population",
+              "quote": "healthy men were recruited from the Danish National Birth Registry according to birth weight"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "nbw_fasting_glucose",
+      "description": "Fasting blood glucose in NBW men after the control diet",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nbw_control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.59,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.47,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, Clamp Basal, row 'B-Glucose (mmol/L)', NBW column C",
+        "quote": "B‐Glucose (mmol/L) | 4.59 ± 0.47"
+      }
+    },
+    {
+      "id": "lbw_fasting_glucose",
+      "description": "Fasting blood glucose in LBW men after the control diet",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lbw_control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.97,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.48,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Clamp Basal, row 'B-Glucose (mmol/L)', LBW column C",
+        "quote": "B‐Glucose (mmol/L) | 4.97 ± 0.48"
+      }
+    },
+    {
+      "id": "nbw_fasting_insulin",
+      "description": "Fasting serum insulin in NBW men after the control diet",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nbw_control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 30.2,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.7,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, Clamp Basal, row 'S-Insulin (pmol/L)', NBW column C",
+        "quote": "S‐Insulin (pmol/L) | 30.2 ± 14.7"
+      }
+    },
+    {
+      "id": "lbw_fasting_insulin",
+      "description": "Fasting serum insulin in LBW men after the control diet",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lbw_control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 41.7,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.6,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Clamp Basal, row 'S-Insulin (pmol/L)', LBW column C",
+        "quote": "S‐Insulin (pmol/L) | 41.7 ± 14.6"
+      }
+    },
+    {
+      "id": "nbw_fasting_ffa",
+      "description": "Fasting plasma NEFA in NBW men after the control diet",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nbw_control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 334,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 136,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, Clamp Basal, row 'P-NEFA (μmol/L)', NBW column C",
+        "quote": "P‐NEFA (μmol/L) | 334 ± 136"
+      }
+    },
+    {
+      "id": "lbw_fasting_ffa",
+      "description": "Fasting plasma NEFA in LBW men after the control diet",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lbw_control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 406,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 200,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Clamp Basal, row 'P-NEFA (μmol/L)', LBW column C",
+        "quote": "P‐NEFA (μmol/L) | 406 ± 200"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucose, insulin and NEFA after the 5-day high-fat, high-calorie diet, both groups (Table 1, column O); daily energy and macronutrient shares are given, but meal times are not",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Fasting plasma levels of 15 individual or pooled amino acids, their totals and relative fractions, both groups and diets (Tables 2 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "amino_acids"
+      }
+    },
+    {
+      "what": "Fasting plasma acetylcarnitine (Table 1, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "acetylcarnitine"
+      }
+    },
+    {
+      "what": "Basal hepatic glucose production and hepatic insulin resistance, per kg fat-free mass (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Clamp M-value per kg fat-free mass (Table 1); the clamp's plasma insulin level is not printed in this paper",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Insulin-stimulated P-NEFA during the clamp (Table 1); the clamp insulin level needed to enter the clamp is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "IVGTT first-phase insulin response and hepatic and peripheral disposition indices (Table 1); the glucose dose and sampling times are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Regression associations of amino acid levels with glucose, insulin, hepatic glucose production and M-value, given only as slope signs and P values (Table 3, Figures 3 and 4)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    }
+  ]
+}

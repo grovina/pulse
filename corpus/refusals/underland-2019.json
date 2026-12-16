@@ -1,0 +1,46 @@
+{
+  "paper": "underland-2019",
+  "citation": {
+    "authors": "Underland L, Kenigsberg L, Arens R et al.",
+    "title": "3199 Effect of OSAS on Insulin Sensitivity and Cardiovascular Risk in PCOS Adolescents",
+    "journal": "Journal of Clinical and Translational Science",
+    "year": 2019,
+    "doi": "10.1017/cts.2019.96",
+    "pmcid": "PMC6799495"
+  },
+  "reported": [
+    {
+      "what": "Insulin sensitivity index (M/I) from the hyperinsulinemic euglycemic clamp, obese PCOS against controls. It is printed with a p value only, with no spread and no unit.",
+      "location": {
+        "where": "Abstract, Results/Anticipated Results",
+        "quote": "M/I was only statistically significantly different between obese PCOS subjects vs control (0.056 vs 0.17, p=0.0061)."
+      }
+    },
+    {
+      "what": "Clamp glucose infusion rate (GIR), obese PCOS against lean PCOS. It has no spread and no unit. The sentence says GIR was higher in the obese group, but the numbers, read in the order the groups are named, give the obese group the lower value.",
+      "location": {
+        "where": "Abstract, Results/Anticipated Results",
+        "quote": "GIR was higher in the obese PCOS group compared to the lean PCOS group (2.48 vs 6.79, p=0.0001)."
+      }
+    },
+    {
+      "what": "Clamp glucose infusion rate (GIR), lean PCOS against controls. It has no spread and no unit.",
+      "location": {
+        "where": "Abstract, Results/Anticipated Results",
+        "quote": "There were no differences in GIR between the lean PCOS subjects and control (6.79 vs 9.08, p=0.30)."
+      }
+    },
+    {
+      "what": "Number of obese PCOS subjects with obstructive sleep apnea on polysomnography. This is a prevalence count, not a physiological series.",
+      "location": {
+        "where": "Abstract, Results/Anticipated Results",
+        "quote": "8 of the obese subjects had OSA."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The available text is an abstract whose clamp results (M/I and GIR, by group) have no SD, SEM, interval or range and no units, and it reports no clamp insulin or glucose levels, baseline values or plots, so no arm can be entered."
+}

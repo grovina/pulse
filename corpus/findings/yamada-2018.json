@@ -1,0 +1,211 @@
+{
+  "paper": "yamada-2018",
+  "citation": {
+    "authors": "Yamada H, Kusaka I, Saikawa R, et al.",
+    "title": "Relationship Between Angiopoietin-Like Protein 8 and Fasting Serum Triglyceride Level",
+    "journal": "Journal of Clinical Medicine Research",
+    "year": 2018,
+    "doi": "10.14740/jocmr3286w",
+    "pmid": "29317958",
+    "pmcid": "PMC5755652"
+  },
+  "population": {
+    "n": 30,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": {
+      "mean": 23.2,
+      "sd": 2.7,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Thirty healthy Japanese adult volunteers (25 men, 5 women), on no medication, with no significant past medical history and no abnormal glucose tolerance on the 75 g OGTT. Age is printed only as a median with an interquartile range, 51 (44 - 56) years, so age_years is null. BMI is mean ± SD.",
+    "traits": [
+      {
+        "name": "ancestry_japanese",
+        "what": "healthy Japanese adult volunteers",
+        "location": {
+          "where": "Methods",
+          "quote": "We enrolled 30 healthy Japanese adult volunteers (25 men and five women)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "75 g oral glucose tolerance test in the morning after 9 h of fasting; samples at 0, 60 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 9,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Plasma glucose fasting and at 60 and 120 min of the 75 g OGTT, mean and SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 97.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 6.0,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 121.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 29.0,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 108.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 21.0,
+            "n": 30
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column 'Mean ± SD or median', rows FPG, PG60 and PG120",
+        "quote": "FPG (mg/dL) | 97 ± 6 ; PG60 (mg/dL) | 121 ± 29 ; PG120 (mg/dL) | 108 ± 21"
+      }
+    },
+    {
+      "id": "ogtt_glucose_60_spread",
+      "description": "Between-person SD of plasma glucose at 60 min of the OGTT",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 29.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row PG60, column 'Mean ± SD or median'",
+        "quote": "PG60 (mg/dL) | 121 ± 29"
+      }
+    },
+    {
+      "id": "ogtt_glucose_120_spread",
+      "description": "Between-person SD of plasma glucose at 120 min of the OGTT",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 21.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 30
+      },
+      "location": {
+        "where": "Table 1, row PG120, column 'Mean ± SD or median'",
+        "quote": "PG120 (mg/dL) | 108 ± 21"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Serum insulin fasting and at 60 and 120 min of the OGTT, median with interquartile range (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Fasting serum triglycerides, median with interquartile range (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Fasting leptin, median with interquartile range, in a printed unit of pg/mL (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Serum ANGPTL8, its sex comparison and its correlations with clinical parameters (Results, Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "angptl8"
+      }
+    },
+    {
+      "what": "Serum lipoprotein lipase (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "lipoprotein_lipase"
+      }
+    },
+    {
+      "what": "Total cholesterol and HDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "HbA1c (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Adiponectin (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "TNF-α and C-reactive protein (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_markers"
+      }
+    }
+  ]
+}

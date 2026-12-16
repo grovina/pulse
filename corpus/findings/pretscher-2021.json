@@ -1,0 +1,148 @@
+{
+  "paper": "pretscher-2021",
+  "citation": {
+    "authors": "Pretscher A, Kauzner S, Rohleder N, et al.",
+    "title": "Associations between social burden, perceived stress, and diurnal cortisol profiles in older adults: implications for cognitive aging",
+    "journal": "European Journal of Ageing",
+    "year": 2021,
+    "doi": "10.1007/s10433-021-00616-8",
+    "pmid": "34786017",
+    "pmcid": "PMC8563879"
+  },
+  "population": {
+    "n": 83,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 74.0,
+      "sd": 5.7,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.5,
+      "sd": 4.1,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "83 retired older adults (38 male) in Erlangen, Germany. Enrolment was at age 64 years or older. The youngest observed age is not printed; the oldest is given only in passing (Results: 'the participants in our study were up to 87 years old'), so no observed range is entered. Cognitively healthy by MMSE. People taking glucocorticoids were excluded. 29 took thyroid medication, 18 a beta-blocker and 3 hormonal drugs."
+  },
+  "protocols": [
+    {
+      "name": "night_to_awakening",
+      "description": "A night's sleep at home, ending with the saliva sample taken immediately after awakening. Printed wake times ranged from 5:30 to 9:00; 07:00 is used.",
+      "duration_min": 481,
+      "start_hour": 23.0,
+      "prefast_hours": 2,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 480,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours",
+        "sleep_wake"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "awakening_salivary_cortisol",
+      "description": "Salivary cortisol immediately after awakening, averaged over two consecutive days",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "night_to_awakening"
+      ],
+      "window": {
+        "start_min": 480,
+        "end_min": 481
+      },
+      "value": 9.2,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.2,
+        "n": 83
+      },
+      "location": {
+        "where": "Table 1, row 'Cortisol t0 (nmol/l)', columns Mean and Standard deviation",
+        "quote": "Cortisol t0 (nmol/l) | 9.2 | 3.2"
+      }
+    },
+    {
+      "id": "awakening_salivary_cortisol_spread",
+      "description": "Between-person SD of salivary cortisol immediately after awakening, each person's value averaged over two consecutive days",
+      "marker": "salivary_cortisol",
+      "statistic": "spread",
+      "protocols": [
+        "night_to_awakening"
+      ],
+      "window": {
+        "start_min": 480,
+        "end_min": 481
+      },
+      "value": 3.2,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 83
+      },
+      "location": {
+        "where": "Table 1, row 'Cortisol t0 (nmol/l)', column Standard deviation",
+        "quote": "Cortisol t0 (nmol/l) | 9.2 | 3.2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol before lunch, in the afternoon before dinner and at bedtime (Table 1, t1 to t3; Figure 3a). These follow daytime meals that the paper does not describe.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Total diurnal cortisol output (AUCg) and diurnal cortisol slope (Table 1). Both span the day, whose meals are not described; the individual sampling times also varied.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Partial correlations of cortisol AUCg and slope with age and with each other, adjusted for sex, BMI and relationship status (Table 2, Figure 3h). They rest on the same undescribed day.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Partial correlations of cortisol AUCg and slope with perceived stress and social burden (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Stroop and Trail-Making Test times, with their associations with age and cortisol, including the mediation and moderation models (Tables 1 to 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "cognitive_performance"
+      }
+    },
+    {
+      "what": "Perceived Stress Scale and social burden scores (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "perceived_stress"
+      }
+    }
+  ]
+}

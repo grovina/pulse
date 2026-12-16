@@ -1,0 +1,265 @@
+{
+  "paper": "randrianarisoa-2020",
+  "citation": {
+    "authors": "Randrianarisoa E, Lehn-Stefan A, Hieronimus A, et al.",
+    "title": "Reduced insulin clearance is linked to subclinical atherosclerosis in individuals at risk for type 2 diabetes mellitus",
+    "journal": "Scientific Reports",
+    "year": 2020,
+    "doi": "10.1038/s41598-020-80581-x",
+    "pmid": "33384433",
+    "pmcid": "PMC7775444"
+  },
+  "population": {
+    "n": 667,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 44.1,
+      "sd": 12.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.6,
+      "sd": 5.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "667 adults (417 women, 250 men) from the Tübingen Lifestyle Intervention Program, at increased risk for type 2 diabetes and free of known diabetes and macrovascular disease. Glucose tolerance on the study OGTT (Table 1): 421 NGT, 88 IFG, 67 IGT, 60 IFG+IGT, 31 newly diagnosed diabetes. Age and BMI are mean ± SD from Table 1.",
+    "traits": [
+      {
+        "name": "type_2_diabetes_risk",
+        "what": "increased risk for type 2 diabetes: family history, BMI greater than 27, or previous impaired glucose tolerance or gestational diabetes",
+        "location": {
+          "where": "Methods, Participants and study design",
+          "quote": "Individuals were included in the study when they fulfilled at least one of the following criteria: a family history of type 2 diabetes mellitus, a body mass index (BMI) of greater than 27, and a previous diagnosis of impaired glucose tolerance or gestational diabetes."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "75 g oral glucose after a 10 h overnight fast, preceded by a 30 min fasted run-in for the baseline values. The load is at minute 30 and the 2 h sample at minute 150.",
+      "duration_min": 151,
+      "start_hour": 7.5,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose before the 75 g OGTT",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 667
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting blood glucose (mmol/l)', column Total",
+        "quote": "Fasting blood glucose (mmol/l) | 5.3 ± 0.6"
+      }
+    },
+    {
+      "id": "ogtt_glucose_2h",
+      "description": "Plasma glucose 2 h after the 75 g glucose load",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 7.0,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.0,
+        "n": 667
+      },
+      "location": {
+        "where": "Table 1, row '2 h glucose-stimulated glucose (mmol/l)', column Total",
+        "quote": "2 h glucose-stimulated glucose (mmol/l) | 7.0 ± 2.0"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting plasma insulin before the 75 g OGTT (arithmetic mean as printed)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 55.7,
+      "unit": "pmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 38.1,
+        "n": 667
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (pmol/l)', column Total",
+        "quote": "Fasting insulin (pmol/l) | 55.7 ± 38.1"
+      }
+    },
+    {
+      "id": "fasting_triglycerides",
+      "description": "Fasting plasma triglycerides",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.5,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.0,
+        "n": 667
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides (mmol/l)', column Total",
+        "quote": "Triglycerides (mmol/l) | 1.5 ± 1.0"
+      }
+    },
+    {
+      "id": "resting_sbp",
+      "description": "Systolic blood pressure after 10 min sitting rest (time of day relative to the OGTT not stated; entered in the fasted run-in)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 127.5,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 17.7,
+        "n": 667
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure (mmHg)', column Total",
+        "quote": "Systolic blood pressure (mmHg) | 127.5 ± 17.7"
+      }
+    },
+    {
+      "id": "resting_dbp",
+      "description": "Diastolic blood pressure after 10 min sitting rest (time of day relative to the OGTT not stated; entered in the fasted run-in)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 79.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.4,
+        "n": 667
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure (mmHg)', column Total",
+        "quote": "Diastolic blood pressure (mmHg) | 79.9 ± 11.4"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting insulin clearance (C-peptide0/Insulin0) and glucose-stimulated insulin clearance (AUC C-peptide / AUC insulin, 0-120 min), Table 1. These are ratio indices, not a clearance in volume per time, and the fasting one is printed with the unit pmol/l.",
+      "missing": {
+        "kind": "operator",
+        "name": "marker_ratio_index"
+      }
+    },
+    {
+      "what": "oGTT-derived Matsuda insulin sensitivity index (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Fasting proinsulin (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "proinsulin"
+      }
+    },
+    {
+      "what": "HbA1c (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Total, LDL and HDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Liver fat content by 1H-MRS in a subgroup (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "liver_fat"
+      }
+    },
+    {
+      "what": "Carotid intima-media thickness, its univariate and multivariate associations and subgroup analyses (Tables 1-5, Figures 1-2)",
+      "missing": {
+        "kind": "marker",
+        "name": "carotid_intima_media_thickness"
+      }
+    },
+    {
+      "what": "Plasma glucose, insulin and C-peptide at 30, 60 and 90 min of the OGTT, and insulin and C-peptide at 120 min (sampled or used in indices, not reported)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

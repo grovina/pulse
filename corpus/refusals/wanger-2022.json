@@ -1,0 +1,82 @@
+{
+  "paper": "wanger-2022",
+  "citation": {
+    "authors": "Wanger L, Gar C, Rippl M, et al.",
+    "title": "Function outperforms morphology in the assessment of muscular contribution to insulin sensitivity in premenopausal women",
+    "journal": "Diabetes & Vascular Disease Research",
+    "year": 2022,
+    "doi": "10.1177/14791641211070281",
+    "pmid": "35358403",
+    "pmcid": "PMC8977731"
+  },
+  "reported": [
+    {
+      "what": "Plasma glucose and serum insulin were sampled five times in a 75 g OGTT, but no glucose or insulin value, fasting or during the test, is printed in the text, tables or figure",
+      "location": {
+        "where": "Material and methods, Clinical study procedures, glucose tolerance testing, and euglycemic clamp",
+        "quote": "all participants completed a five-point OGTT with 75 g of oral glucose and measurements of plasma glucose"
+      }
+    },
+    {
+      "what": "Matsuda insulin sensitivity index, median with quartiles, in the whole cohort (n=144); a composite index of glucose and insulin, not a marker series",
+      "location": {
+        "where": "Table 1, row 'ISI'",
+        "quote": "ISI | 5.8 (3.5–7.8)"
+      }
+    },
+    {
+      "what": "Clamp M-value divided by fat-free mass and steady-state insulin, median with quartiles (n=30); the clamp's insulin and glucose levels and its glucose infusion rate are not printed",
+      "location": {
+        "where": "Table 1, row 'M/(ffm*I)'",
+        "quote": "M/(ffm*I) (n=30) | 137.8 (96.4–173.5)"
+      }
+    },
+    {
+      "what": "Peak oxygen uptake (the modelled vo2 series) in a cycle ergometer ramp test to exhaustion, median with quartiles; no statistic takes a median with an IQR, and each person's bout ran to an individual workload",
+      "location": {
+        "where": "Table 1, row 'VO2peak, ml/min'",
+        "quote": "VO2peak, ml/min | 1852 (1664–2080)"
+      }
+    },
+    {
+      "what": "Peak oxygen uptake per kg body mass, median with quartiles; a median with an IQR cannot fill the population's vo2max field",
+      "location": {
+        "where": "Table 1, row 'VO2peak/kg, ml/kg/min'",
+        "quote": "VO2peak/kg, ml/kg/min | 27.6 (23.1–31.2)"
+      }
+    },
+    {
+      "what": "Maximum workload in the ramp test, median with quartiles",
+      "location": {
+        "where": "Table 1, row 'Wmax, W'",
+        "quote": "Wmax, W | 130.6 (111.0–148.5)"
+      }
+    },
+    {
+      "what": "Standardized regression coefficients of muscle volume, IMCL, Wmax, VO2peak and BMI against log insulin sensitivity index, adjusted for age and time since delivery; these are not Pearson correlations of a modelled marker",
+      "location": {
+        "where": "Table 2, univariate row 'W max'",
+        "quote": "W max | 0.134 | 0.390 | <.001"
+      }
+    },
+    {
+      "what": "The same regressions against the clamp-derived M/(ffm*I) in the subgroup",
+      "location": {
+        "where": "Table 3, univariate row 'W max'",
+        "quote": "W max | 0.236 | 0.524 | 0.004"
+      }
+    },
+    {
+      "what": "Scatter plots of observed log ISI and M/(ffm*I) against regression-predicted values (Figure 1a-d); they show no time course or level of a modelled marker",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "Graphical representation of the most important linear regression models from Tables 2 and 3."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "No OGTT or clamp glucose or insulin value or time course is printed (Supplementary Table s1 was not in the packet), and what remains are medians with quartiles of composite sensitivity indices and exercise-test maxima (including VO2peak) and regression coefficients, so nothing can be entered."
+}

@@ -1,0 +1,762 @@
+{
+  "paper": "umaracdumanovi-2022",
+  "citation": {
+    "authors": "Šumarac-Dumanović M, Stamenković-Pejković D, Jeremić D, et al.",
+    "title": "Age, Body Mass Index, and Waist-to-Hip Ratio Related Changes in Insulin Secretion and Insulin Sensitivity in Women with Polycystic Ovary Syndrome: Minimal Model Analyses",
+    "journal": "International Journal of Endocrinology",
+    "year": 2022,
+    "doi": "10.1155/2022/6630498",
+    "pmid": "35646110",
+    "pmcid": "PMC9132706"
+  },
+  "population": {
+    "n": 155,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "114 young women with PCOS (Rotterdam criteria) and 41 age- and BMI-matched control women with normal glucose tolerance. Age and BMI are given per arm; their SDs are computed as SEM x sqrt(n) from Table 1. PCOS women were studied in the follicular phase or after more than three months of amenorrhoea, controls in the follicular phase. Tests were performed after 3 days on a 300 g/day carbohydrate diet."
+  },
+  "protocols": [
+    {
+      "name": "controls_fasted",
+      "description": "Control women, resting and fasting values with no load",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 26.6,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.55,
+          "sd": 8.64,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "pcos_fasted",
+      "description": "Women with PCOS, resting and fasting values with no load",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 24.88,
+          "sd": 6.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.8,
+          "sd": 7.15,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "polycystic_ovary_syndrome",
+            "what": "PCOS by the Rotterdam workshop criteria",
+            "location": {
+              "where": "Methods 2.1, Subjects",
+              "quote": "PCOS was diagnosed according to the Rotterdam workshop criteria"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "controls_ogtt",
+      "description": "Control women, 75 g oral glucose after a 10 h fast, sampled every 30 min for 2 h",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 26.6,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.55,
+          "sd": 8.64,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "pcos_ogtt",
+      "description": "Women with PCOS, 75 g oral glucose after a 10 h fast, sampled every 30 min for 2 h",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 24.88,
+          "sd": 6.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.8,
+          "sd": 7.15,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "polycystic_ovary_syndrome",
+            "what": "PCOS by the Rotterdam workshop criteria",
+            "location": {
+              "where": "Methods 2.1, Subjects",
+              "quote": "PCOS was diagnosed according to the Rotterdam workshop criteria"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "controls_ivgtt",
+      "description": "Control women, IV glucose 300 mg/kg over 1 min at minute 15, after baseline samples; the arm ends 10 min after the bolus, before the insulin injection at 20 min",
+      "duration_min": 26,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "glucose_bolus": {
+        "dose_g_per_kg": 0.3,
+        "start_min": 15,
+        "over_min": 1
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 26.6,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.55,
+          "sd": 8.64,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "pcos_ivgtt",
+      "description": "Women with PCOS, IV glucose 300 mg/kg over 1 min at minute 15, after baseline samples; the arm ends 10 min after the bolus, before the insulin injection at 20 min",
+      "duration_min": 26,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "glucose_bolus": {
+        "dose_g_per_kg": 0.3,
+        "start_min": 15,
+        "over_min": 1
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 24.88,
+          "sd": 6.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.8,
+          "sd": 7.15,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "polycystic_ovary_syndrome",
+            "what": "PCOS by the Rotterdam workshop criteria",
+            "location": {
+              "where": "Methods 2.1, Subjects",
+              "quote": "PCOS was diagnosed according to the Rotterdam workshop criteria"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "controls_fasting_glucose",
+      "description": "Fasting plasma glucose, controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.37,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.089,
+        "n": 41
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose', Controls",
+        "quote": "Fasting glucose (mmol/L) | 4.42 ± 0.06 | 4.37 ± 0.089"
+      }
+    },
+    {
+      "id": "pcos_fasting_glucose",
+      "description": "Fasting plasma glucose, PCOS",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.42,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.06,
+        "n": 114
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose', PCOS",
+        "quote": "Fasting glucose (mmol/L) | 4.42 ± 0.06 | 4.37 ± 0.089"
+      }
+    },
+    {
+      "id": "controls_fasting_insulin",
+      "description": "Fasting plasma insulin, controls",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.34,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.47,
+        "n": 41
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting insulin', Controls",
+        "quote": "Fasting insulin (mU/L) | 16.35 ± 0.99 | 12.34 ± 1.47"
+      }
+    },
+    {
+      "id": "pcos_fasting_insulin",
+      "description": "Fasting plasma insulin, PCOS",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 16.35,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.99,
+        "n": 114
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting insulin', PCOS",
+        "quote": "Fasting insulin (mU/L) | 16.35 ± 0.99 | 12.34 ± 1.47"
+      }
+    },
+    {
+      "id": "controls_sbp",
+      "description": "Systolic blood pressure, controls",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 126.39,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.3,
+        "n": 41
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic BP', Controls",
+        "quote": "Systolic BP (mmHg) | 125.12 ± 1.13 | 126.39 ± 2.30"
+      }
+    },
+    {
+      "id": "pcos_sbp",
+      "description": "Systolic blood pressure, PCOS",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 125.12,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.13,
+        "n": 114
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic BP', PCOS",
+        "quote": "Systolic BP (mmHg) | 125.12 ± 1.13 | 126.39 ± 2.30"
+      }
+    },
+    {
+      "id": "controls_dbp",
+      "description": "Diastolic blood pressure, controls",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 82.92,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.85,
+        "n": 41
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic BP', Controls",
+        "quote": "Diastolic BP (mmHg) | 80.61 ± 0.93 | 82.92 ± 1.85"
+      }
+    },
+    {
+      "id": "pcos_dbp",
+      "description": "Diastolic blood pressure, PCOS",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 80.61,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.93,
+        "n": 114
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic BP', PCOS",
+        "quote": "Diastolic BP (mmHg) | 80.61 ± 0.93 | 82.92 ± 1.85"
+      }
+    },
+    {
+      "id": "controls_ogtt_glucose_120",
+      "description": "Plasma glucose 120 min after 75 g oral glucose, controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 4.72,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.17,
+        "n": 41
+      },
+      "location": {
+        "where": "Table 2, row 'Plasma glucose at 120 min of OGTT', Controls",
+        "quote": "Plasma glucose at 120 min of OGTT (mmol/L) | 5.29 ± 0.10 | 4.72 ± 0.17"
+      }
+    },
+    {
+      "id": "pcos_ogtt_glucose_120",
+      "description": "Plasma glucose 120 min after 75 g oral glucose, PCOS",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 5.29,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 114
+      },
+      "location": {
+        "where": "Table 2, row 'Plasma glucose at 120 min of OGTT', PCOS",
+        "quote": "Plasma glucose at 120 min of OGTT (mmol/L) | 5.29 ± 0.10 | 4.72 ± 0.17"
+      }
+    },
+    {
+      "id": "controls_ogtt_insulin_120",
+      "description": "Plasma insulin 120 min after 75 g oral glucose, controls",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 52.07,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.69,
+        "n": 41
+      },
+      "location": {
+        "where": "Table 2, row 'Plasma insulin at 120 min of OGTT', Controls",
+        "quote": "Plasma insulin at 120 min of OGTT (mU/L) | 78.52 ± 5.93 | 52.07 ± 8.69"
+      }
+    },
+    {
+      "id": "pcos_ogtt_insulin_120",
+      "description": "Plasma insulin 120 min after 75 g oral glucose, PCOS",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 78.52,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.93,
+        "n": 114
+      },
+      "location": {
+        "where": "Table 2, row 'Plasma insulin at 120 min of OGTT', PCOS",
+        "quote": "Plasma insulin at 120 min of OGTT (mU/L) | 78.52 ± 5.93 | 52.07 ± 8.69"
+      }
+    },
+    {
+      "id": "controls_ogtt_glucose_auc",
+      "description": "Trapezoidal glucose area 0-120 min, controls. The paper prints 'mmol/L/120 min', read as mmol/L x min over the 120 min span.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "controls_ogtt"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 699.4,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 24.81,
+        "n": 41
+      },
+      "location": {
+        "where": "Results 3.2 and Table 2, row 'Area under glucose curve', Controls",
+        "quote": "729.47 ± 13.43 vs. 699.40 ± 24.81 mmol/L/120 min"
+      }
+    },
+    {
+      "id": "pcos_ogtt_glucose_auc",
+      "description": "Trapezoidal glucose area 0-120 min, PCOS. The paper prints 'mmol/L/120 min', read as mmol/L x min over the 120 min span.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "pcos_ogtt"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 729.47,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 13.43,
+        "n": 114
+      },
+      "location": {
+        "where": "Results 3.2 and Table 2, row 'Area under glucose curve', PCOS",
+        "quote": "729.47 ± 13.43 vs. 699.40 ± 24.81 mmol/L/120 min"
+      }
+    },
+    {
+      "id": "controls_ogtt_insulin_auc",
+      "description": "Trapezoidal insulin area 0-120 min, controls. The paper prints 'mU/L/120 min', read as mU/L x min over the 120 min span.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "controls_ogtt"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 7816.08,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 892.38,
+        "n": 41
+      },
+      "location": {
+        "where": "Results 3.2 and Table 2, row 'Area under insulin curve', Controls",
+        "quote": "9931.62 ± 594.49 vs. 7816.08 ± 892.38 mU/L/120 min"
+      }
+    },
+    {
+      "id": "pcos_ogtt_insulin_auc",
+      "description": "Trapezoidal insulin area 0-120 min, PCOS. The paper prints 'mU/L/120 min', read as mU/L x min over the 120 min span.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "pcos_ogtt"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 9931.62,
+      "unit": "mU/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 594.49,
+        "n": 114
+      },
+      "location": {
+        "where": "Results 3.2 and Table 2, row 'Area under insulin curve', PCOS",
+        "quote": "9931.62 ± 594.49 vs. 7816.08 ± 892.38 mU/L/120 min"
+      }
+    },
+    {
+      "id": "controls_ivgtt_airg",
+      "description": "Acute insulin response: mean insulin rise over 2-10 min after IV glucose, controls (Methods 2.3 definition). The unit mU/L is printed on the Figure 5 axis. The abstract prints a different value (63.4 ± 4.6); Table 2 is used.",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "controls_ivgtt"
+      ],
+      "window": {
+        "start_min": 17,
+        "end_min": 26
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 65.69,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.28,
+        "n": 41
+      },
+      "location": {
+        "where": "Table 2, row 'AIR', Controls; unit from Figure 5 axis 'AIR (mU/L)'",
+        "quote": "AIR (acute insulin response, minimal model analysis) | 76.29 ± 4.56 | 65.69 ± 3.28"
+      }
+    },
+    {
+      "id": "pcos_ivgtt_airg",
+      "description": "Acute insulin response: mean insulin rise over 2-10 min after IV glucose, PCOS (Methods 2.3 definition). The unit mU/L is printed on the Figure 5 axis. The abstract prints a different value (75.1 ± 4.6); Table 2 is used.",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "pcos_ivgtt"
+      ],
+      "window": {
+        "start_min": 17,
+        "end_min": 26
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 76.29,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.56,
+        "n": 114
+      },
+      "location": {
+        "where": "Table 2, row 'AIR', PCOS; unit from Figure 5 axis 'AIR (mU/L)'",
+        "quote": "AIR (acute insulin response, minimal model analysis) | 76.29 ± 4.56 | 65.69 ± 3.28"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Nonobese and overweight/obese subgroups of PCOS and controls (Table 3, Figures 1-6): subgroup BMI, age and n are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Age under 25 and 25 or over subgroups of PCOS and controls (Table 4, Figure 7): subgroup age, BMI and n are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Minimal-model insulin sensitivity Si and its correlations with BMI and WHR (Abstract, Tables 2-4, Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Disposition index Si x AIRG (Tables 2-4, Figure 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "disposition_index"
+      }
+    },
+    {
+      "what": "Correlations of AIRG with BMI, WHR and age (Abstract): AIRG is a change from baseline, and the correlation statistic takes a window mean",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_of_change"
+      }
+    },
+    {
+      "what": "IV glucose tolerance constant Kg (Results 3.3)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Total testosterone (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "Waist-to-hip ratio (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_to_hip_ratio"
+      }
+    },
+    {
+      "what": "Regression relationships of 2 h glucose, fasting and 2 h insulin with BMI, WHR and age (Figures 1-3), and best-subset regression of BMI and WHR (Table 5)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression"
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "paper": "zhang-2019",
+  "citation": {
+    "authors": "Zhang Q, Ma J, Nater UM",
+    "title": "How Cortisol Reactivity Influences Prosocial Decision-Making: The Moderating Role of Sex and Empathic Concern",
+    "journal": "Frontiers in Human Neuroscience",
+    "year": 2019,
+    "doi": "10.3389/fnhum.2019.00415",
+    "pmid": "32038194",
+    "pmcid": "PMC6988811"
+  },
+  "population": {
+    "n": 30,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.93,
+      "sd": 2.91,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.97,
+      "sd": 2.61,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Control group of the study: 30 medically healthy University of Marburg students (20 women, 10 men), age and BMI mean (SD) from Table 1. Enrolment criteria: age 18 to 35, BMI not above 30 kg/m2, smoking not above 5 cigarettes a day, no chronic physical illness, no medication targeting the HPA axis. The paper says most female students of this age were using oral contraceptives; it gives no count and did not take contraceptives or menstrual cycle into account."
+  },
+  "protocols": [
+    {
+      "name": "tsstg_control",
+      "description": "Arrival at 12:00, seated rest and reading of game instructions, then the TSST-G control task without social-evaluative threat (10 min silent reading, reading aloud in a quiet voice, easy counting), then computer decision games and rest to 14:05. Minute 45 is the paper's time 0 (12:45). No food in the 60 min before arrival at least; the earlier meals are not reported.",
+      "duration_min": 126,
+      "start_hour": 12.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "meals",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_salivary_cortisol_curve",
+      "description": "Free salivary cortisol in the control condition at -25, 0, +10, +20, +35, +50 and +80 min relative to the start of the control task (minutes 20, 45, 55, 65, 80, 95 and 125 of the arm). Means and SEM read by eye from the plot, so each carries a reading error of a few tenths of nmol/L.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "tsstg_control"
+      ],
+      "unit": "nmol/l",
+      "points": [
+        {
+          "t_min": 20,
+          "value": 5.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.75,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 5.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.65,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 55,
+          "value": 5.35,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.75,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 65,
+          "value": 6.15,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.6,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 80,
+          "value": 6.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 95,
+          "value": 6.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.35,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 125,
+          "value": 5.75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.9,
+            "n": 30
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2B, dashed line (TSST-G control condition), values and SEM bars read from the plot",
+        "quote": "Participants’ (A) mean level of subjective stress, (B) mean level of salivary cortisol. Time 0 was the start of the Trier Social Stress Test for Groups (TSST-G; von Dawans et al., 2011). Error bars indicate standard errors of the mean."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol time course of the stress group (n = 31) under the TSST-G (Figure 2B, solid line), including its pre-stressor samples, which come from a separately randomised group given the same inputs as the control arm up to that point",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Stress against control effects on cortisol (condition and condition x time ANCOVA, delta cortisol t6 minus t1; Results, Manipulation Check)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Subjective stress on a 100 mm visual analog scale at eight times, both groups (Figure 2A)",
+      "missing": {
+        "kind": "marker",
+        "name": "subjective_stress"
+      }
+    },
+    {
+      "what": "Associations of delta cortisol, sex and empathic concern with dictator game, ultimatum game and third-party compensation behaviour (Tables 2 to 5, Figures 3 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "prosocial_behaviour"
+      }
+    }
+  ]
+}

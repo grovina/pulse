@@ -1,0 +1,75 @@
+{
+  "paper": "szczerbinski-2019",
+  "citation": {
+    "authors": "Szczerbinski L, Taylor MA, Citko A et al.",
+    "title": "Clusters of Glycemic Response to Oral Glucose Tolerance Tests Explain Multivariate Metabolic and Anthropometric Outcomes of Bariatric Surgery in Obese Patients",
+    "journal": "Journal of Clinical Medicine",
+    "year": 2019,
+    "doi": "10.3390/jcm8081091",
+    "pmid": "31344893",
+    "pmcid": "PMC6723855"
+  },
+  "reported": [
+    {
+      "what": "Fasting glucose before surgery in obese sleeve gastrectomy candidates, as median (IQR) for each of four OGTT glucose clusters, with no pooled value",
+      "location": {
+        "where": "Table 2, row 'Fasting glucose, mmol/L' (Clusters 1-4)",
+        "quote": "Fasting glucose, mmol/L | 5.52 (5.31–6.10) | 5.88 (5.66–6.04) | 6.32 (5.93–6.90) | 6.90 (6.36–7.99)"
+      }
+    },
+    {
+      "what": "Fasting insulin before surgery, as median (IQR) by OGTT cluster",
+      "location": {
+        "where": "Table 2, row 'Fasting insulin, pmol/L' (Clusters 1-4)",
+        "quote": "Fasting insulin, pmol/L | 244.45 (172.63–306.44) | 138.04 (109.70–186.04) | 210.72 (171.69–322.80) | 247.89 (174.42–354.37)"
+      }
+    },
+    {
+      "what": "Mean glucose during the 75 g OGTT (0, 30, 60, 120 min), as median (IQR) by cluster; the clusters were formed from these glucose curves",
+      "location": {
+        "where": "Table 2, row 'Mean glucose concentration during OGTT, mmol/L' (Clusters 1-4)",
+        "quote": "Mean glucose concentration during OGTT, mmol/L | 6.27 (6.11–6.54) | 7.63 (7.27–7.92) | 8.76 (8.11–9.83) | 10.81 (9.44–12.11)"
+      }
+    },
+    {
+      "what": "Mean insulin during the OGTT, as median (IQR) by cluster",
+      "location": {
+        "where": "Table 2, row 'Mean insulin concentration during OGTT, pmol/L' (Clusters 1-4)",
+        "quote": "Mean insulin concentration during OGTT, pmol/L | 711.18 (692.38–920.26) | 614.89 (479.00–801.80) | 883.67 (563.16–1145.77) | 844.49 (588.70–1142.40)"
+      }
+    },
+    {
+      "what": "Triglycerides before surgery, as median (IQR) by cluster; the other lipids, liver enzymes, C-reactive protein, HbA1c, body composition, activity and energy intake are reported in the same form",
+      "location": {
+        "where": "Table 2, row 'Triglycerides, mmol/L' (Clusters 1-4)",
+        "quote": "Triglycerides, mmol/L | 1.08 (0.83–1.37) | 1.35 (0.98–1.78) | 1.68 (1.27–2.00) | 1.61 (1.2–2.54)"
+      }
+    },
+    {
+      "what": "Baseline OGTT glucose trajectories of the four clusters, drawn as third-order polynomial smooths with 95% confidence bands; each group was defined by the plotted measurement",
+      "location": {
+        "where": "Figure 2a caption",
+        "quote": "Baseline latent OGTT glucose response trajectories fit with a third-order polynomial smoothing function. The shaded area represents 95% confidence intervals."
+      }
+    },
+    {
+      "what": "Whole-cohort baseline age, BMI, activity and diet, given only as median (IQR)",
+      "location": {
+        "where": "Results 3.1",
+        "quote": "The median age (IQR) was 46 years (38–54 years) and median BMI at baseline was 45.1 kg/m2 (41.7–49.7 kg/m2)."
+      }
+    },
+    {
+      "what": "Changes from baseline to 12 months after sleeve gastrectomy, given as percentages of model-adjusted means without a printed uncertainty; the surgery is also not an input a protocol can express",
+      "location": {
+        "where": "Results 3.4",
+        "quote": "ranging from a 7.2% reduction in waist-to-hip ratio to a 56.0% decrease in visceral adipose tissue mass"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every baseline physiological level is printed only as a median (IQR), split into OGTT glucose clusters with no pooled marker values (so the cluster glucose values are also selected by the measurement itself), while the plotted curves are smoothed fits for those same selected groups and the post-surgery changes carry no printed uncertainty."
+}

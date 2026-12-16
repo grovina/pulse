@@ -1,0 +1,168 @@
+{
+  "paper": "livadas-2022",
+  "citation": {
+    "authors": "Livadas S, Bothou C, Kuliczkowska-Płaksej J, et al.",
+    "title": "Can dysglycemia in OGTT be predicted by baseline parameters in patients with PCOS?",
+    "journal": "Endocrine Connections",
+    "year": 2022,
+    "doi": "10.1530/ec-21-0358",
+    "pmid": "35258478",
+    "pmcid": "PMC9066574"
+  },
+  "population": {
+    "n": 1614,
+    "sex": "female",
+    "age_years": {
+      "mean": 25.14,
+      "sd": 5.56,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.34,
+      "sd": 7.09,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "1614 Caucasian women with PCOS (Rotterdam criteria) from six centres in Greece, Serbia, Poland and Bulgaria, including those found to have IFG, IGT or T2DM. Age and BMI are the PCOS column of Table 1. The paper does not label its '±'. It is read here as SD, only to shape the virtual people, because a standard error of that size with n = 1614 would imply an impossible spread. No level with that unlabelled '±' is entered as a finding.",
+    "traits": [
+      {
+        "name": "polycystic_ovary_syndrome",
+        "what": "PCOS diagnosed by the Rotterdam criteria",
+        "location": {
+          "where": "Research design and methods, Subjects",
+          "quote": "Diagnosis of PCOS was based on the Rotterdam criteria."
+        }
+      },
+      {
+        "name": "ancestry_white",
+        "what": "women of Caucasian origin from Europe",
+        "location": {
+          "where": "Introduction, last paragraph",
+          "quote": "this is the largest cohort of women of Caucasian origin from Europe recruited for the purpose of evaluating glycemic status in PCOS"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_pcos",
+      "description": "75 g anhydrous glucose in water in the morning after an overnight fast, sampled to 120 min, in women with PCOS",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "pcos_glucose_120_bmi_correlation",
+      "description": "Correlation across women with PCOS of 2-hour OGTT glucose with BMI (entered as the adiposity factor). The Methods say correlations used Pearson's or Spearman's coefficient and do not say which applies to this r. The n is the whole PCOS group; no separate n is printed for the correlation.",
+      "marker": "glucose",
+      "statistic": "correlation",
+      "partner": "adiposity",
+      "protocols": [
+        "ogtt_pcos"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 0.215,
+      "unit": "r",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 1614
+      },
+      "location": {
+        "where": "Results, univariate analysis of glucose values post OGTT load",
+        "quote": "the univariate analysis demonstrated a significant positive association with BMI (r = 0.215, P < 0.001)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting and 120-min glucose means in PCOS women and controls, by glycaemic status, age group and BMI group (Tables 1-4); the '±' is not labelled SD or SEM",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Fasting triglycerides in PCOS women and controls and in the PCOS subgroups (Tables 1-4); the '±' is not labelled SD or SEM",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Fasting insulin (Tables 1-4), printed as pmol/L with values that agree with the paper's HOMA-IR only if they are mIU/L; the '±' is also unlabelled",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Correlations of 120-min glucose with fasting glucose, fasting insulin and triglycerides (Results, univariate analysis)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_across_windows"
+      }
+    },
+    {
+      "what": "Correlations of 120-min glucose with HOMA-IR and FAI (Results, univariate analysis)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_with_derived_index"
+      }
+    },
+    {
+      "what": "Correlation of 120-min glucose with waist-to-hip ratio (Results, univariate analysis)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_to_hip_ratio"
+      }
+    },
+    {
+      "what": "HbA1c levels and their correlation with 120-min glucose (Results, Tables 2-4)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Total, LDL and HDL cholesterol levels and their correlations with 120-min glucose (Tables 1-4, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Testosterone, SHBG, DHEAS, androstenedione, LH, FSH and estradiol levels, and the testosterone and SHBG correlations (Tables 1-4, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "sex_hormones"
+      }
+    },
+    {
+      "what": "Prevalence of IFG, IGT and T2DM in PCOS women and controls, by age and BMI (Tables 1, 3 and 4, Figures 1 and 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "threshold_crossing"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "paper": "vondawans-2020",
+  "citation": {
+    "authors": "von Dawans B, Spenthof I, Zimmer P, et al.",
+    "title": "Acute Psychosocial Stress Modulates the Detection Sensitivity for Facial Emotions",
+    "journal": "Experimental Psychology",
+    "year": 2020,
+    "doi": "10.1027/1618-3169/a000473",
+    "pmid": "32729401",
+    "pmcid": "PMC8865615"
+  },
+  "reported": [
+    {
+      "what": "Free salivary cortisol at nine times (-30 to +80 min) in the non-stressful control condition (n = 26; sessions from 5 p.m.), plotted only in Figure 2c. The axes are legible, but the error bars are not identified as SD, SEM or CI in the figure, caption, methods or text.",
+      "location": {
+        "where": "Method, Saliva Sampling and Analyses; plotted in Figure 2c",
+        "quote": "At nine time points (−30, −10, 0, +12, +20, +30, +40, +50, and +80 min; see Figure 1), saliva samples were collected using Salivettes (Sarstedt, Nümbrecht, Germany)."
+      }
+    },
+    {
+      "what": "Free salivary cortisol at the same nine times in the Trier Social Stress Test for Groups condition (n = 28), plotted only in Figure 2c with unlabelled error bars. The psychosocial stressor is also an input the protocol cannot express.",
+      "location": {
+        "where": "Method, Experimental Protocol; Figure 2c",
+        "quote": "Participants were randomly allocated to one of two experimental conditions: the TSST-G (n = 28) or a nonstressful control condition (n = 26; von Dawans, Kirschbaum, & Heinrichs, 2011)."
+      }
+    },
+    {
+      "what": "Salivary alpha amylase time course in both groups, plotted only in Figure 2d with unlabelled error bars. The model has no alpha amylase series.",
+      "location": {
+        "where": "Method, Saliva Sampling and Analyses; Figure 2d",
+        "quote": "Samples were stored at −20 °C until biochemical analysis that measured concentrations of free salivary cortisol and alpha amylase."
+      }
+    },
+    {
+      "what": "Visual analog ratings of stress and anxiety (Figure 2a and 2b), emotion detection (d' and c, Figure 3) and dot-probe attentional bias (Figure 4). These are psychological outcomes with no model series.",
+      "location": {
+        "where": "Method, Questionnaires",
+        "quote": "visual analog scales (VAS) were given to participants at six time points (−30, 0, +12, +20, +50, +80; see Figure 1)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "Salivary cortisol, including the control arm, is the measurement the model could take, but it appears only in Figure 2c with error bars the paper never identifies, and no physiological value with a stated spread is printed in the text or tables."
+}

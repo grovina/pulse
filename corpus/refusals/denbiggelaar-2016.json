@@ -1,0 +1,75 @@
+{
+  "paper": "denbiggelaar-2016",
+  "citation": {
+    "authors": "den Biggelaar LJCJ, Sep SJS, Eussen SJPM, et al.",
+    "title": "Discriminatory ability of simple OGTT-based beta cell function indices for prediction of prediabetes and type 2 diabetes: the CODAM study",
+    "journal": "Diabetologia",
+    "year": 2016,
+    "doi": "10.1007/s00125-016-4165-3",
+    "pmid": "27933333",
+    "pmcid": "PMC6518926"
+  },
+  "reported": [
+    {
+      "what": "Fasting plasma glucose by baseline glucose metabolism status (NGM n=294, prediabetes n=122, newly diagnosed type 2 diabetes n=60), as median (IQR)",
+      "location": {
+        "where": "Table 2, row 'Fasting glucose (mmol/l)'",
+        "quote": "Fasting glucose (mmol/l) | 5.27 (5.00, 5.53) | 6.00 (5.54, 6.30) | 7.14 (6.81, 7.95)"
+      }
+    },
+    {
+      "what": "2 h plasma glucose after a 75 g OGTT in the three groups, as median (IQR)",
+      "location": {
+        "where": "Table 2, row '2 h glucose (mmol/l)'",
+        "quote": "2 h glucose (mmol/l) | 5.65 (4.65, 6.54) | 8.79 (7.82, 9.90) | 12.3 (11.1, 14.7)"
+      }
+    },
+    {
+      "what": "Fasting plasma insulin in the three groups, as median (IQR)",
+      "location": {
+        "where": "Table 2, row 'Fasting insulin (pmol/l)'",
+        "quote": "Fasting insulin (pmol/l) | 61.2 (45.2, 87.4) | 78.8 (51.4, 133) | 110 (66.1, 159)"
+      }
+    },
+    {
+      "what": "2 h plasma insulin after the OGTT in the three groups, as median (IQR)",
+      "location": {
+        "where": "Table 2, row '2 h insulin (pmol/l)'",
+        "quote": "2 h insulin (pmol/l) | 352 (211, 589) | 664 (424, 1176) | 744 (489, 1017)"
+      }
+    },
+    {
+      "what": "Resting systolic and diastolic blood pressure in the three groups, as median (IQR)",
+      "location": {
+        "where": "Table 2, row 'Systolic BP (mmHg)' (diastolic is the next row)",
+        "quote": "Systolic BP (mmHg) | 133 (122, 146) | 141 (132, 155) | 145 (136, 158)"
+      }
+    },
+    {
+      "what": "Fasting triacylglycerol and NEFA in the three groups, as median (IQR)",
+      "location": {
+        "where": "Table 2, row 'NEFA (mmol/l)' (triacylglycerol is in the same table)",
+        "quote": "NEFA (mmol/l) | 0.49 (0.38, 0.57) | 0.53 (0.43, 0.64) | 0.55 (0.45, 0.70)"
+      }
+    },
+    {
+      "what": "20 OGTT-based beta cell function indices by glucose metabolism status, as median (IQR)",
+      "location": {
+        "where": "Table 3, row 'ΔCP30/ΔG30 ratio'",
+        "quote": "ΔCP30/ΔG30 ratio | 0.49 (0.33, 0.66) | 0.30 (0.23, 0.42)* | 0.19 (0.15, 0.26)†§"
+      }
+    },
+    {
+      "what": "ROC AUCs (95% CI) of the beta cell function indices for incident prediabetes and type 2 diabetes over a median of 7 years",
+      "location": {
+        "where": "Table 4, row 'ΔCP30/ΔG30 ratio'",
+        "quote": "ΔCP30/ΔG30 ratio | 81 (75, 86) | 1 | 84 (75, 93) | 1 | 62 (54, 70) | 2–3"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every measured level (glucose, insulin, blood pressure, lipids, NEFA, beta cell indices) is printed only as a median with an interquartile range, and the other results are ROC AUCs for predicting disease, so no statistic in the contract can hold any of them; the 30 and 60 min OGTT samples are not reported as levels."
+}

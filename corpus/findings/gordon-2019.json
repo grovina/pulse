@@ -1,0 +1,175 @@
+{
+  "paper": "gordon-2019",
+  "citation": {
+    "authors": "Gordon JL, Peltier A, Grummisch JA et al.",
+    "title": "Estradiol Fluctuation, Sensitivity to Stress, and Depressive Symptoms in the Menopause Transition: A Pilot Study",
+    "journal": "Frontiers in Psychology",
+    "year": 2019,
+    "doi": "10.3389/fpsyg.2019.01319",
+    "pmid": "31244722",
+    "pmcid": "PMC6581734"
+  },
+  "population": {
+    "n": 15,
+    "sex": "female",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 45.0,
+      "max": 54.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Fifteen medically healthy, euthymic perimenopausal women (STRAW+10) without diagnosed cardiovascular disease or hypertension; all but one Caucasian. The age range is the one printed in Results ('The ages ranged from 45 to 54 years'). Table 1 also lists one age of 44.",
+    "traits": [
+      {
+        "name": "perimenopause",
+        "what": "perimenopausal according to STRAW+10 (early or late menopause transition)",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "Fifteen medically healthy women were recruited who were aged 45–55 years and perimenopausal according to the Stages of Reproductive Aging Workshop (STRAW +10) criteria"
+        }
+      },
+      {
+        "name": "ancestry_white",
+        "what": "all but one woman was Caucasian",
+        "location": {
+          "where": "Results, Participant Characteristics",
+          "quote": "All but one woman was Caucasian and all were high school graduates"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "afternoon_rest",
+      "description": "30 min seated rest reading magazines before the first Trier Social Stress Test (week 4). Sessions began between 14:00 and 17:00. The stress test itself is not simulated. Food intake before the session is not reported.",
+      "duration_min": 31,
+      "start_hour": 15.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "rest_hr_week4",
+      "description": "Resting heart rate in the baseline period before the week 4 stress test (samples at minutes 20 to 28). Read from the plot, with a generous standard error.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "afternoon_rest"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 29
+      },
+      "value": 72.5,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.5,
+        "n": 15
+      },
+      "location": {
+        "where": "Figure 3, Heart Rate panel, 'Base', Week 4 (dashed line); value and SE bar read from the plot",
+        "quote": "Cardiovascular, cortisol, subjective stress responses to stress testing, and administered at weeks 4, 8, and 12. Standard error bars shown."
+      }
+    },
+    {
+      "id": "rest_sbp_week4",
+      "description": "Resting systolic blood pressure in the baseline period before the week 4 stress test (samples at minutes 20 to 28). Read from the plot. n is 14 because one woman's first-session blood pressure was excluded.",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "afternoon_rest"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 29
+      },
+      "value": 126.5,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Figure 3, Systolic blood pressure panel, 'Base', Week 4 (dashed line); value and SE bar read from the plot",
+        "quote": "Cardiovascular, cortisol, subjective stress responses to stress testing, and administered at weeks 4, 8, and 12. Standard error bars shown."
+      }
+    },
+    {
+      "id": "rest_salivary_cortisol_week4",
+      "description": "Salivary cortisol at the end of the 30 min rest before the week 4 stress test. Read from the plot.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "afternoon_rest"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 0.113,
+      "unit": "ug/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.022,
+        "n": 15
+      },
+      "location": {
+        "where": "Figure 3, Cortisol panel, 'Baseline', Week 4 (dashed line); value and SE bar read from the plot",
+        "quote": "Cardiovascular, cortisol, subjective stress responses to stress testing, and administered at weeks 4, 8, and 12. Standard error bars shown."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Heart rate, systolic blood pressure and salivary cortisol during preparation, speech, arithmetic and recovery of the Trier Social Stress Test (Figure 3)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "Resting baseline heart rate, systolic blood pressure and salivary cortisol at the week 8 and week 12 sessions (Figure 3): repeat visits of the same women",
+      "missing": {
+        "kind": "operator",
+        "name": "repeated_visit"
+      }
+    },
+    {
+      "what": "Diastolic blood pressure, and heart rate, during stress testing in the bottom and top tertiles of E1G fluctuation (Figures 4 and 5): no pooled diastolic value is given",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Regression coefficients of E1G fluctuation and weekly E1G change on heart rate, blood pressure, cortisol and emotion ratings (Results, Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Urinary estrone-3-glucuronide and pregnanediol glucuronide minimum, maximum and SD per woman (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "urinary_estrone_glucuronide"
+      }
+    },
+    {
+      "what": "Subjective stress, anger, sadness and rejection ratings, PANAS-X affect and CES-D scores (Figures 3, 6 and 7)",
+      "missing": {
+        "kind": "marker",
+        "name": "mood_rating"
+      }
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "paper": "rebelos-2018",
+  "citation": {
+    "authors": "Rebelos E, Immonen H, Bucci M et al.",
+    "title": "Brain glucose uptake is associated with endogenous glucose production in obese patients before and after bariatric surgery and predicts metabolic outcome at follow-up",
+    "journal": "Diabetes, Obesity & Metabolism",
+    "year": 2018,
+    "doi": "10.1111/dom.13501",
+    "pmid": "30098134",
+    "pmcid": "PMC6586041"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 46.0,
+      "sd": 9.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Twenty morbidly obese participants before bariatric surgery (1 man, 19 women; 4 NGT, 10 IGT, 6 T2D on metformin only; Table 1). Lean controls (n=12) and the post-surgery obese group (n=16) are given as per-arm overrides. BMI is reported only as median [IQR], so it is left null."
+  },
+  "protocols": [
+    {
+      "name": "fasting_obese_pre",
+      "description": "Morning fasting blood sample after a 12 h fast in obese participants before surgery",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_lean",
+      "description": "Morning fasting blood sample after a 12 h fast in lean healthy controls",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 43.0,
+          "sd": 11.0,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "fasting_obese_post",
+      "description": "Morning fasting blood sample after a 12 h fast in obese participants 6 months after bariatric surgery",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 47.0,
+          "sd": 9.0,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_obese_pre",
+      "description": "Fasting plasma glucose, obese participants before surgery",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_obese_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.8,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose, mmol/L', column Obese participants: pre-surgery",
+        "quote": "Fasting plasma glucose, mmol/L | 5.5 ± 0.4 | 6.2 ± 0.8 | 5.4 ± 0.5"
+      }
+    },
+    {
+      "id": "fasting_glucose_lean",
+      "description": "Fasting plasma glucose, lean controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_lean"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose, mmol/L', column Controls",
+        "quote": "Fasting plasma glucose, mmol/L | 5.5 ± 0.4 | 6.2 ± 0.8 | 5.4 ± 0.5"
+      }
+    },
+    {
+      "id": "fasting_glucose_obese_post",
+      "description": "Fasting plasma glucose, obese participants 6 months after surgery",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_obese_post"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose, mmol/L', column Obese participants: post-surgery",
+        "quote": "Fasting plasma glucose, mmol/L | 5.5 ± 0.4 | 6.2 ± 0.8 | 5.4 ± 0.5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Brain glucose uptake (FDG-PET) fasting and during the clamp, and its correlation with EGP, inflammatory markers and amino acids (Results, Figures 1-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "brain_glucose_uptake"
+      }
+    },
+    {
+      "what": "Fasting and clamp EGP, M-value, leptin, IL-6, hsCRP, BMI and body weight, all reported as median [IQR] (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Euglycaemic hyperinsulinaemic clamp (40 mU/m2/min) steady-state insulin 392 ± 94 / 518 ± 190 / 467 ± 76 pmol/L; the clamp is not entered because the arms are defined by brain FDG-PET timing, and the glucose target of 5 mmol/L is given only as a median in Table 1",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Fasting HbA1c, lipids, liver enzymes and insulin clearance (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Correlation of BGU with EGP (r = 0.60 obese, r = -0.1 lean), and with fasting glucose change at 2 and 3 years",
+      "missing": {
+        "kind": "marker",
+        "name": "brain_glucose_uptake"
+      }
+    }
+  ]
+}

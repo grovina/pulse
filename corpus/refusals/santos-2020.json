@@ -1,0 +1,75 @@
+{
+  "paper": "santos-2020",
+  "citation": {
+    "authors": "Santos JL, Krause BJ, Cataldo LR, et al.",
+    "title": "PPARGC1A Gene Promoter Methylation as a Biomarker of Insulin Secretion and Sensitivity in Response to Glucose Challenges",
+    "journal": "Nutrients",
+    "year": 2020,
+    "doi": "10.3390/nu12092790",
+    "pmid": "32933059",
+    "pmcid": "PMC7551463"
+  },
+  "reported": [
+    {
+      "what": "Matsuda composite insulin sensitivity index from a 75 g OGTT in 57 non-obese, non-diabetic Chilean women (mean and SD). The OGTT sampled at -15, -5, 15, 30, 60, 90 and 120 min, but the glucose and insulin values behind the index are not printed.",
+      "location": {
+        "where": "Table 1, row 'OGTT-based Matsuda-ISICOMP index', column 'Mean ± Standard Deviation'",
+        "quote": "OGTT-based Matsuda-ISICOMP index | 5.7 ± 3.0"
+      }
+    },
+    {
+      "what": "HOMA-S index from fasting glucose and insulin, averaged over the second and third visits. The fasting glucose and insulin values themselves are not printed.",
+      "location": {
+        "where": "Table 1, row 'HOMA-S index'",
+        "quote": "HOMA-S index | 77.9 ± 44.0"
+      }
+    },
+    {
+      "what": "Insulinogenic index at 30 min of the OGTT; no unit is printed",
+      "location": {
+        "where": "Table 1, row 'OGTT-based insulinogenic index'",
+        "quote": "OGTT-based insulinogenic index | 0.43 ± 0.22"
+      }
+    },
+    {
+      "what": "C-peptidogenic index at 30 min of the OGTT; no unit is printed, and the C-peptide levels are not reported",
+      "location": {
+        "where": "Table 1, row 'OGTT-based C-peptidogenic index'",
+        "quote": "OGTT-based C-peptidogenic index | 0.31 ± 1.34"
+      }
+    },
+    {
+      "what": "Oral disposition indexes from the OGTT, using C-peptide and using insulin",
+      "location": {
+        "where": "Table 1, row 'OGTT-based Disposition Index (ODI using insulin)'",
+        "quote": "OGTT-based Disposition Index (ODI using insulin) | 3.06 ± 1.14"
+      }
+    },
+    {
+      "what": "Acute insulin release (area under the plasma insulin curve) after a 0.3 g/kg IV glucose load; neither the area's unit nor its time unit is printed",
+      "location": {
+        "where": "Table 1, row 'IVGTT-based AIR Index'",
+        "quote": "IVGTT-based AIR Index | 59.7 ± 33.62"
+      }
+    },
+    {
+      "what": "Calculated sensitivity index (CSi) and the IVGTT disposition index; no units are printed",
+      "location": {
+        "where": "Table 1, row 'IVGTT-based CSi Index'",
+        "quote": "IVGTT-based CSi Index | 6.46 ± 4.01"
+      }
+    },
+    {
+      "what": "Spearman correlation of leukocyte PPARGC1A methylation at CpG -783 with the Matsuda index. Methylation is not something the model carries.",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "with the Matsuda-ISICOMP index (rho = 0.31; p = 0.02)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "matsuda_index"
+  },
+  "detail": "The paper prints no glucose, insulin, C-peptide or other marker level from either glucose challenge, only derived indexes and DNA methylation, so entering its OGTT result would need a statistic that computes the Matsuda composite index from the model's glucose and insulin curves."
+}

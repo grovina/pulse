@@ -1,0 +1,47 @@
+{
+  "paper": "dumont-2020",
+  "citation": {
+    "authors": "Dumont L, Marin MF, Lupien SJ et al.",
+    "title": "Sex Differences in Work-Stress Memory Bias and Stress Hormones",
+    "journal": "Brain Sciences",
+    "year": 2020,
+    "doi": "10.3390/brainsci10070432",
+    "pmid": "32650392",
+    "pmcid": "PMC7408118"
+  },
+  "reported": [
+    {
+      "what": "Diurnal salivary cortisol in men and women at awakening, 30 min later, 2 PM, 4 PM and bedtime, averaged over two workdays (Figure 1B); plotted with error bars that are not identified as SD, SEM or CI",
+      "location": {
+        "where": "Methods 2.3, Protocol (sampling times of the values plotted in Figure 1B)",
+        "quote": "samples were taken upon awakening, 30 min later, at 2 PM, at 4 PM and upon going to bed."
+      }
+    },
+    {
+      "what": "Salivary cortisol in men and women, six samples 10 min apart around the Trier Social Stress Test (Figure 1A); error bars not identified, and the psychosocial stressor is also an input the protocol cannot express",
+      "location": {
+        "where": "Figure 1 caption, panel A",
+        "quote": "Panel (A) shows samples taken during the laboratory visit, each 10 min, with the TSST procedure occurring between 30 and 40 min."
+      }
+    },
+    {
+      "what": "Sex and time effects on cortisol over the TSST session, reported as F tests and directions, with no printed cortisol values or spread",
+      "location": {
+        "where": "Results 3.1, Preliminary Analysis",
+        "quote": "there were expected effects of time (F(5, 995) = 4.313; p = 0.001) and sex (F(1, 199) = 6.092; p = 0.014), but no interaction effect"
+      }
+    },
+    {
+      "what": "Pearson correlations of word recall with reactive (AUCi) and diurnal (AUCg) cortisol, by sex (Table 3); word recall is neither a marker nor a person factor",
+      "location": {
+        "where": "Table 3, row 'Immediate Recall, Work-Stress'",
+        "quote": "Immediate Recall | Work-Stress | −0.103 | 0.435 | 0.015 | 0.861 | −0.060 | 0.675 | −0.069 | 0.427"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The only cortisol values are plotted in Figure 1 with error bars that neither the caption, the methods nor the text identifies, so no curve can be entered with a stated kind of uncertainty."
+}

@@ -1,0 +1,46 @@
+{
+  "paper": "poon-2021",
+  "citation": {
+    "authors": "Poon SWy, Tung JYl",
+    "title": "Clinical Utility of 30-Min Postload Plasma Glucose in Paediatric Obesity",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2021,
+    "doi": "10.1210/jendso/bvab048.919",
+    "pmcid": "PMC8089753"
+  },
+  "reported": [
+    {
+      "what": "30-min plasma glucose during the OGTT in the abnormal and normal OGTT groups, given as two group values with a p value and no SD, SEM, CI or range (the groups are also split by the OGTT result itself)",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "30-minute PG was statistically higher in the abnormal OGTT group compared to the normal OGTT group (9.6 vs 7.9 mmol/L, p=0.001)."
+      }
+    },
+    {
+      "what": "Insulinogenic index in the abnormal and normal OGTT groups, given with no spread and no unit; the fasting glucose and the fasting and 30-min insulin values are not printed",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "IGI was statistically lower in the abnormal OGTT group compared to the normal group (262.1 vs 377.2, p=0003)."
+      }
+    },
+    {
+      "what": "Share of the cohort with an abnormal OGTT, prediabetes and diabetes",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Sixty subjects (18.1%) had abnormal OGTT – out of which 47 (14.2%) and 13 (3.9%) had prediabetes and diabetes range of glycaemic response respectively."
+      }
+    },
+    {
+      "what": "30-min plasma glucose cutoff for predicting an abnormal OGTT, with its ROC AUC, sensitivity and specificity",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "30-min PG ≥ 9.2 mmol/L predicts abnormal OGTT with best combination of sensitivity and specficity (AUC 0.77, sensitivty 62.1%, specificity 83.7%)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The text supplied is a conference abstract whose only glucose and insulin-derived results are subgroup values with no measure of spread, with no pooled, fasting or 2-hour values to enter instead, and the rest are prevalences and a diagnostic cutoff; it also prints no OGTT glucose dose."
+}

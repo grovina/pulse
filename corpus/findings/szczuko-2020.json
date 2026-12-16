@@ -1,0 +1,355 @@
+{
+  "paper": "szczuko-2020",
+  "citation": {
+    "authors": "Szczuko M, Kikut J, Maciejewska D, et al.",
+    "title": "The Associations of SCFA with Anthropometric Parameters and Carbohydrate Metabolism in Pregnant Women",
+    "journal": "International Journal of Molecular Sciences",
+    "year": 2020,
+    "doi": "10.3390/ijms21239212",
+    "pmid": "33287163",
+    "pmcid": "PMC7731050"
+  },
+  "population": {
+    "n": 90,
+    "sex": "female",
+    "age_years": {
+      "mean": 32.17,
+      "sd": 5.32,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 31.36,
+      "sd": 7.53,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "90 Caucasian pregnant women, included from the 10th week of gestation (Table 6: week 20.64 ± 7.73). They were split by pre-pregnancy BMI into an overweight/obese group (OW, n=48) and a normal-weight control group (CG, n=42). BMI here and in the arms is the printed BMI during pregnancy. Twin pregnancy, active infection and neoplastic disease were excluded. No participant took metformin or insulin. Only the group values of Table 7 are entered; the pooled Table 6 values describe the same people. The two tables do not fully agree (the pooled means of age, fasting glucose and fasting insulin differ from the n-weighted group means).",
+    "traits": [
+      {
+        "name": "pregnancy",
+        "what": "pregnant women, from the 10th week of gestation; week of gestation 20.64 ± 7.73",
+        "location": {
+          "where": "Materials and Methods, 4.1 Study Group",
+          "quote": "women from the 10th week of gestation were included in the study"
+        }
+      },
+      {
+        "name": "ancestry_white",
+        "what": "Caucasian women",
+        "location": {
+          "where": "Materials and Methods, 4.1 Study Group",
+          "quote": "The study group consisted of 90 Caucasian women, mean age 32.17 ± 5.32 years."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting_ow",
+      "description": "Morning venous sample after a 10-12 h fast, overweight/obese group (n=48)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 11,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 30.26,
+          "sd": 5.21,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 35.21,
+          "sd": 8.78,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_cg",
+      "description": "Morning venous sample after a 10-12 h fast, group with normal pre-pregnancy BMI (n=42)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 11,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 32.34,
+          "sd": 5.14,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.17,
+          "sd": 6.18,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ogtt_ow",
+      "description": "75 g oral glucose after an overnight fast, overweight/obese OGTT subset (n=20: 11 normal glucose tolerant, 3 IGT, 1 IFG, 5 IFG and IGT). Age and BMI are those of the whole OW group.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 11,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "population": {
+        "age_years": {
+          "mean": 30.26,
+          "sd": 5.21,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 35.21,
+          "sd": 8.78,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt_cg",
+      "description": "75 g oral glucose after an overnight fast, control OGTT subset (n=15, all normal glucose tolerant). Age and BMI are those of the whole control group.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 11,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "population": {
+        "age_years": {
+          "mean": 32.34,
+          "sd": 5.14,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.17,
+          "sd": 6.18,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_ow",
+      "description": "Fasting blood glucose in overweight/obese pregnant women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ow"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 92.36,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 20.57,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 7, row 'Fasting glucose (mg/dL)', column OW",
+        "quote": "Fasting glucose (mg/dL) | 92.36 ± 20.57"
+      }
+    },
+    {
+      "id": "fasting_glucose_cg",
+      "description": "Fasting blood glucose in pregnant women with normal pre-pregnancy BMI",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_cg"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 82.91,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.01,
+        "n": 42
+      },
+      "location": {
+        "where": "Table 7, row 'Fasting glucose (mg/dL)', column CG",
+        "quote": "Fasting glucose (mg/dL) | 92.36 ± 20.57 | 82.91 ± 11.01"
+      }
+    },
+    {
+      "id": "ogtt_60_glucose_ow",
+      "description": "Glucose 60 min after 75 g oral glucose, overweight/obese pregnant women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ow"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 136.01,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 29.22,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 7, row 'OGTT at 60 min (mg/dL)', column OW",
+        "quote": "OGTT at 60 min (mg/dL) | 136.01 ± 29.22"
+      }
+    },
+    {
+      "id": "ogtt_120_glucose_ow",
+      "description": "Glucose 120 min after 75 g oral glucose, overweight/obese pregnant women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_ow"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 117.59,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 34.17,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 7, row 'OGTT at 120 min (mg/dL)', column OW",
+        "quote": "OGTT at 120 min (mg/dL) | 117.59 ± 34.17"
+      }
+    },
+    {
+      "id": "ogtt_60_glucose_cg",
+      "description": "Glucose 60 min after 75 g oral glucose, pregnant women with normal pre-pregnancy BMI",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_cg"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 126.51,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 27.03,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 7, row 'OGTT at 60 min (mg/dL)', column CG",
+        "quote": "OGTT at 60 min (mg/dL) | 136.01 ± 29.22 | 126.51 ± 27.03"
+      }
+    },
+    {
+      "id": "ogtt_120_glucose_cg",
+      "description": "Glucose 120 min after 75 g oral glucose, pregnant women with normal pre-pregnancy BMI",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_cg"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 114.43,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 23.99,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 7, row 'OGTT at 120 min (mg/dL)', column CG",
+        "quote": "OGTT at 120 min (mg/dL) | 117.59 ± 34.17 | 114.43 ± 23.99"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting insulin, total and by group (Tables 6 and 7), printed in mU/mL, which read literally is implausible",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "HbA1c, total and by group (Tables 6 and 7)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Stool short-chain fatty acid proportions, total and by group (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "fecal_scfa"
+      }
+    },
+    {
+      "what": "Correlations of stool SCFA proportions with glucose, insulin, HbA1c and anthropometry (Tables 3-5)",
+      "missing": {
+        "kind": "marker",
+        "name": "fecal_scfa"
+      }
+    },
+    {
+      "what": "Body weight before and during pregnancy and pregnancy weight gain (Tables 6 and 7)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_weight"
+      }
+    }
+  ]
+}

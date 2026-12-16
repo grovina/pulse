@@ -1,0 +1,47 @@
+{
+  "paper": "duan-2019",
+  "citation": {
+    "authors": "Duan H, Wang X, Wang Z, et al.",
+    "title": "Acute Stress Shapes Creative Cognition in Trait Anxiety",
+    "journal": "Frontiers in Psychology",
+    "year": 2019,
+    "doi": "10.3389/fpsyg.2019.01517",
+    "pmid": "31440176",
+    "pmcid": "PMC6694741"
+  },
+  "reported": [
+    {
+      "what": "Baseline (T1) salivary cortisol in the high and low trait anxiety groups, plotted only (Figure 2 caption; the plot is in the image at the Figure 3 position). T1 is each person's lower of the arrival and post-rest samples, taken after food the paper does not describe.",
+      "location": {
+        "where": "Materials and Methods, Physiological Measures",
+        "quote": "the lower of the two samples between the first sample and the second sample was chosen as the baseline (T1)"
+      }
+    },
+    {
+      "what": "The pre-session state: participants were advised to take no food or drink except water for 3 h, and the earlier food is not described",
+      "location": {
+        "where": "Materials and Methods, Subjects",
+        "quote": "participants were advised to refrain from physical exercise and consumption of food and drinks, except water, 3 h before the test sessions began"
+      }
+    },
+    {
+      "what": "Salivary cortisol averaged over T1 to T4 by trait anxiety group, spanning the Trier Social Stress Test and cognitive tasks (the stress itself is an input the model lacks: psychosocial_stress)",
+      "location": {
+        "where": "Results, Physiological Results",
+        "quote": "The HTA group (M = 7.45, SD = 2.23) was lower than the LTA (M = 8.36, SD = 1.77) group in salivary cortisol."
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase by group over T1 to T4 (the model has no series for it)",
+      "location": {
+        "where": "Results, Physiological Results",
+        "quote": "The HTA group (M = 133.34, SD = 42.77) was lower than the LTA group (M = 164.27, SD = 26.61) in salivary alpha amylase."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "Every saliva sample follows food the paper does not describe (only a 3 h abstention was advised), so the subjects' state cannot be written; in addition, the baseline is a lower-of-two-samples value and the later samples follow a psychosocial stressor the protocol cannot express."
+}

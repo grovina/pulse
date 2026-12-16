@@ -1,0 +1,490 @@
+{
+  "paper": "saikia-2021",
+  "citation": {
+    "authors": "Saikia UK, Jabbar PK, Das DV",
+    "title": "Sex Hormone-Binding Globulins and Testosterone Levels as a Risk Marker for Type 2 Diabetes Mellitus among Postmenopausal Women",
+    "journal": "Journal of Mid-Life Health",
+    "year": 2021,
+    "doi": "10.4103/jmh.jmh_142_20",
+    "pmid": "34526751",
+    "pmcid": "PMC8409708"
+  },
+  "population": {
+    "n": 186,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Postmenopausal women studied in Guwahati, Assam, India: 100 with type 2 diabetes and 86 age- and BMI-matched controls the paper calls healthy. Age and BMI are given per arm in the protocols (Table 1, mean and SD). The control age is 63.05 ± 5.24 in Table 1 but 65.03 ± 5.24 in the Results text; the table value is used. The controls are entered as unselected because the Discussion calls all the women obese by the paper's BMI > 25 criterion and no glucose-tolerance screening of the controls is described.",
+    "traits": [
+      {
+        "name": "postmenopausal",
+        "what": "natural menopause, cessation of menses for more than 12 months",
+        "location": {
+          "where": "Subjects and Methods",
+          "quote": "PM state was defined as cessation of menses for more than 12 months in the presence of natural menopause."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "control_ogtt",
+      "description": "Healthy postmenopausal controls: 30 min fasted run-in, then 75 g oral glucose, with plasma glucose 2 h later",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 63.05,
+          "sd": 5.24,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.36,
+          "sd": 4.1,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "postmenopausal",
+            "what": "natural menopause, cessation of menses for more than 12 months",
+            "location": {
+              "where": "Subjects and Methods",
+              "quote": "PM state was defined as cessation of menses for more than 12 months in the presence of natural menopause."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "diabetes_ogtt",
+      "description": "Postmenopausal women with type 2 diabetes (some on oral anti-diabetic and antihypertensive drugs): 30 min fasted run-in, then 75 g oral glucose, with plasma glucose 2 h later",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 64.27,
+          "sd": 5.81,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.98,
+          "sd": 3.86,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes, mean duration 6.6 years; 32 of 100 on anti-diabetic medication",
+            "location": {
+              "where": "Results, paragraph 1",
+              "quote": "Thirty-two cases of PM women with diabetes mellitus were on anti-diabetic medications"
+            }
+          },
+          {
+            "name": "postmenopausal",
+            "what": "natural menopause, cessation of menses for more than 12 months",
+            "location": {
+              "where": "Subjects and Methods",
+              "quote": "PM state was defined as cessation of menses for more than 12 months in the presence of natural menopause."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose, healthy postmenopausal controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 78.32,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.2,
+        "n": 86
+      },
+      "location": {
+        "where": "Table 1, row 'FPG', column Control (n=86)",
+        "quote": "FPG (mg/dl) | 78.32±8.2"
+      }
+    },
+    {
+      "id": "control_2h_glucose",
+      "description": "Plasma glucose 2 h after 75 g oral glucose, healthy postmenopausal controls (the paper's PPPG). The printed SD is unusually narrow for an OGTT and is entered as printed",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 124,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.26,
+        "n": 86
+      },
+      "location": {
+        "where": "Table 1, row 'PPPG', column Control (n=86)",
+        "quote": "PPPG (mg/dl) | 248.75±11.38 | 124±9.26"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting serum insulin, healthy postmenopausal controls (unit printed as 'microunits/ml', written here as uU/mL)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.5,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.2,
+        "n": 86
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin levels', column Control (n=86)",
+        "quote": "Fasting insulin levels (microunits/ml) | 14±4.8 | 4.5±2.2"
+      }
+    },
+    {
+      "id": "control_fasting_triglycerides",
+      "description": "Fasting triglycerides, healthy postmenopausal controls",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 122.92,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 50.1,
+        "n": 86
+      },
+      "location": {
+        "where": "Table 1, row 'TG', column Control (n=86)",
+        "quote": "TG (mg/dl) | 221.5±88.60 | 122.92±50.1"
+      }
+    },
+    {
+      "id": "control_sbp",
+      "description": "Systolic blood pressure, healthy postmenopausal controls (time of measurement not stated)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 120.38,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.1,
+        "n": 86
+      },
+      "location": {
+        "where": "Table 1, row 'SBP', column Control (n=86)",
+        "quote": "SBP (mm Hg) | 140.65±8.2 | 120.38±10.1"
+      }
+    },
+    {
+      "id": "control_dbp",
+      "description": "Diastolic blood pressure, healthy postmenopausal controls (time of measurement not stated)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 82.1,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.2,
+        "n": 86
+      },
+      "location": {
+        "where": "Table 1, row 'DBP', column Control (n=86)",
+        "quote": "DBP (mm Hg) | 96.5±9.88 | 82.1±4.2"
+      }
+    },
+    {
+      "id": "diabetes_fasting_glucose",
+      "description": "Fasting plasma glucose, postmenopausal women with type 2 diabetes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "diabetes_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 130.52,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.32,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'FPG', column Cases (n=100)",
+        "quote": "FPG (mg/dl) | 130.52±14.32"
+      }
+    },
+    {
+      "id": "diabetes_2h_glucose",
+      "description": "Plasma glucose 2 h after 75 g oral glucose, postmenopausal women with type 2 diabetes (the paper's PPPG). The printed SD is unusually narrow for an OGTT and is entered as printed",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "diabetes_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 248.75,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.38,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'PPPG', column Cases (n=100)",
+        "quote": "PPPG (mg/dl) | 248.75±11.38"
+      }
+    },
+    {
+      "id": "diabetes_fasting_insulin",
+      "description": "Fasting serum insulin, postmenopausal women with type 2 diabetes (unit printed as 'microunits/ml', written here as uU/mL)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "diabetes_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 14,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.8,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin levels', column Cases (n=100)",
+        "quote": "Fasting insulin levels (microunits/ml) | 14±4.8"
+      }
+    },
+    {
+      "id": "diabetes_fasting_triglycerides",
+      "description": "Fasting triglycerides, postmenopausal women with type 2 diabetes",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "diabetes_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 221.5,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 88.6,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'TG', column Cases (n=100)",
+        "quote": "TG (mg/dl) | 221.5±88.60"
+      }
+    },
+    {
+      "id": "diabetes_sbp",
+      "description": "Systolic blood pressure, postmenopausal women with type 2 diabetes, some on antihypertensives (time of measurement not stated)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "diabetes_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 140.65,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.2,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'SBP', column Cases (n=100)",
+        "quote": "SBP (mm Hg) | 140.65±8.2"
+      }
+    },
+    {
+      "id": "diabetes_dbp",
+      "description": "Diastolic blood pressure, postmenopausal women with type 2 diabetes, some on antihypertensives (time of measurement not stated)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "diabetes_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 96.5,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.88,
+        "n": 100
+      },
+      "location": {
+        "where": "Table 1, row 'DBP', column Cases (n=100)",
+        "quote": "DBP (mm Hg) | 96.5±9.88"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "total testosterone, free testosterone index and E2/T ratio in both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "serum estradiol in both groups (Table 1) and its correlations among cases (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "estradiol"
+      }
+    },
+    {
+      "what": "SHBG in both groups (Table 1) and its correlations among cases (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "shbg"
+      }
+    },
+    {
+      "what": "correlations of testosterone and free testosterone index with glucose, insulin, HbA1c, hs-CRP, waist measures and HOMA-IR among cases (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "HbA1c in both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "total, LDL and HDL cholesterol in both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "high-sensitivity C-reactive protein in both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "crp"
+      }
+    },
+    {
+      "what": "waist circumference and waist-hip ratio in both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_circumference"
+      }
+    },
+    {
+      "what": "HOMA-IR in both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "multivariable odds ratios of type 2 diabetes for estradiol, testosterone and SHBG (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "odds_ratio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "paper": "urizar-2020",
+  "citation": {
+    "authors": "Urizar GG, Hernandez HS, Rayo J, et al.",
+    "title": "Validation of an Electrochemical Sensor to Detect Cortisol Responses to the Trier Social Stress Test",
+    "journal": "Neurobiology of Stress",
+    "year": 2020,
+    "doi": "10.1016/j.ynstr.2020.100263",
+    "pmid": "33344716",
+    "pmcid": "PMC7739168"
+  },
+  "reported": [
+    {
+      "what": "Pre-stressor salivary cortisol in the whole sample (110 young adults, sampled in the initial rest period between 12pm and 6pm). The mean is printed in the text with no SD, SEM or interval.",
+      "location": {
+        "where": "Results, Response to TSST",
+        "quote": "greatest cortisol reactivity occurring from timepoint 1 (baseline rest period; MCORT = 5.04 nmol/L) to timepoint 2 (1 min post TSST; MCORT = 7.07 nmol/L)"
+      }
+    },
+    {
+      "what": "Salivary cortisol at baseline and 1, 15, 30 and 45 min after the Trier Social Stress Test, by gender, by depression group and by both (Figure 3a-d). The points and error bars can be read from the plot, but neither the caption nor the text says what the bars are (SD, SEM or CI), so the pre-stressor points cannot be entered either.",
+      "location": {
+        "where": "Method, Procedures (sampling times of the curves plotted in Figure 3)",
+        "quote": "Throughout the 45-min recovery period, three additional saliva samples were collected at 15, 30, and 45 min after the TSST."
+      }
+    },
+    {
+      "what": "Salivary cortisol recovery 45 min after the Trier Social Stress Test in the whole sample. It is a mean with no uncertainty, and it follows a psychosocial stressor that a protocol cannot express.",
+      "location": {
+        "where": "Results, Response to TSST",
+        "quote": "the greatest cortisol recovery occurred from timepoint 2 (1 min post TSST; MCORT = 7.07 nmol/L) to timepoint 5 (45 min post TSST; MCORT = 4.89 nmol/L)"
+      }
+    },
+    {
+      "what": "Agreement between the electrochemical sensor and ELISA for salivary cortisol in 19 participants (Pearson r, Cronbach's alpha, intraclass and concordance correlations, Bland-Altman limits; Figures 4-5). These compare two assays, not a physiological quantity.",
+      "location": {
+        "where": "Results, Comparison of the ELISA and the cortisol sensor",
+        "quote": "Pearson correlation analysis showed that the association between the cortisol values from the ELISA and those from the cortisol sensor was strong, r = 0.98, p < .001."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The pre-stressor cortisol levels could be entered without any stressor input, but the Figure 3 error bars are not identified as SD, SEM or CI and the text means have no uncertainty; the post-stressor time course would also need a psychosocial stress input (Trier Social Stress Test) that a protocol cannot express."
+}

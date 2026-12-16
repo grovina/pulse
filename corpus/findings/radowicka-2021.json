@@ -1,0 +1,178 @@
+{
+  "paper": "radowicka-2021",
+  "citation": {
+    "authors": "Radowicka M, Pietrzak B, Wielgoś M",
+    "title": "Diurnal Cortisol Rhythm in Female Flight Attendants",
+    "journal": "International Journal of Environmental Research and Public Health",
+    "year": 2021,
+    "doi": "10.3390/ijerph18168395",
+    "pmid": "34444144",
+    "pmcid": "PMC8391429"
+  },
+  "population": {
+    "n": 43,
+    "sex": "female",
+    "age_years": {
+      "mean": 34.7,
+      "sd": 4.41,
+      "min": 25.0,
+      "max": 43.0
+    },
+    "bmi": {
+      "mean": 22.4,
+      "sd": 2.71,
+      "min": 17.5,
+      "max": 29.0
+    },
+    "status": "unselected",
+    "description": "Study group (I): 43 Polish female flight attendants of reproductive age working under a night shift system, within one time zone (n=17) or on long-distance flights (n=26). No hormonal drugs for 6 months before the study. Age and BMI are from Table 1.",
+    "traits": [
+      {
+        "name": "night_shift_work",
+        "what": "female flight attendants who worked under the night shift system",
+        "location": {
+          "where": "Material and Methods, 2.1 Study Design",
+          "quote": "who were of reproductive age, and who worked under the night shift system"
+        }
+      },
+      {
+        "name": "ancestry_polish",
+        "what": "Polish women",
+        "location": {
+          "where": "Material and Methods, 2.1 Study Design",
+          "quote": "The cross-sectional study covered 103 Polish women aged 23–46."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "morning_profile",
+      "description": "Flight attendants sampled at 06:00 and 08:00 in the first phase of the cycle, after a night's sleep and not directly after a night shift. No food is reported; the arm is entered as an overnight fast with no meal.",
+      "duration_min": 121,
+      "start_hour": 6.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "meals",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "morning_cortisol_curve",
+      "description": "Serum cortisol at 06:00 and 08:00 in the whole study group, mean and SD. The SDs are large relative to the means (the printed ranges reach above 100 µg/dL), so the distribution is skewed.",
+      "marker": "cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "morning_profile"
+      ],
+      "unit": "µg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 14.37,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 14.7,
+            "n": 43
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 14.35,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 22.2,
+            "n": 43
+          }
+        }
+      ],
+      "location": {
+        "where": "Results 3.2, Cortisol Secretion (also Figure 2, group I)",
+        "quote": "the mean concentration at 06:00 was 14.37 ± 14.7 µg/dL; at 08:00, 14.35 ± 22.2 µg/dL"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Study group cortisol at 21:00 and 22:00 (Results 3.2, Figure 2): the meals eaten during the day before these samples are not reported",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Cortisol profiles of subgroups Ia (within one time zone) and Ib (long-distance) at all four times (Results 3.2, Figure 2): split by flight route, which the model cannot be told",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Cortisol profiles by seniority and by monthly flying hours (Figures 4 and 5): means without spread, in groups split by work history",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Control group first-phase cortisol, mean and SD (Results 3.2, Figure 3): the clock time of the sample is not stated",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Rank correlations of 06:00 cortisol with length of service and flying hours (Results 3.2): coefficients are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Testosterone in study, control and sub-groups (Results 3.3)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "Second-phase progesterone and the share of women above the ovulation threshold (Results 3.4)",
+      "missing": {
+        "kind": "marker",
+        "name": "progesterone"
+      }
+    },
+    {
+      "what": "17-hydroxyprogesterone in study, control and sub-groups (Results 3.5)",
+      "missing": {
+        "kind": "marker",
+        "name": "hydroxyprogesterone"
+      }
+    },
+    {
+      "what": "Estradiol in all groups (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "estradiol"
+      }
+    },
+    {
+      "what": "SHBG in all groups (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "shbg"
+      }
+    },
+    {
+      "what": "Androstenedione in all groups (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "androstenedione"
+      }
+    }
+  ]
+}

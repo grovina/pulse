@@ -1,0 +1,61 @@
+{
+  "paper": "bruhn-2021",
+  "citation": {
+    "authors": "Bruhn L, Kjøbsted R, Quist JS, et al.",
+    "title": "Effect of exercise training on skeletal muscle protein expression in relation to insulin sensitivity: Per‐protocol analysis of a randomized controlled trial (GO‐ACTIWE)",
+    "journal": "Physiological Reports",
+    "year": 2021,
+    "doi": "10.14814/phy2.14850",
+    "pmid": "34042297",
+    "pmcid": "PMC8157763"
+  },
+  "reported": [
+    {
+      "what": "Baseline fasting plasma glucose in the four groups (CON, BIKE, MOD, VIG) of physically inactive adults with overweight or obesity, printed only as median with 25th and 75th percentiles",
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose (mmol/L)', columns CON, BIKE, MOD, VIG",
+        "quote": "Fasting plasma glucose (mmol/L) | 5.3 (4.9; 5.6) | 5.2 (5.0; 5.6) | 5.2 (5.0; 5.5) | 5.4 (5.1; 5.7)"
+      }
+    },
+    {
+      "what": "Baseline VO2peak in mL/min by group, median with 25th and 75th percentiles",
+      "location": {
+        "where": "Table 1, row 'VO2peak (ml/min)', columns CON, BIKE, MOD, VIG",
+        "quote": "VO2peak (ml/min) | 3068 (2117; 3543) | 2759 (2252; 3158) | 2828 (2297; 3183) | 2810 (2440; 3130)"
+      }
+    },
+    {
+      "what": "Baseline clamp insulin sensitivity (glucose infusion rate divided by insulin level) by group, median with 25th and 75th percentiles. The glucose infusion rate and clamp insulin levels are not printed separately, so the clamp (40 mU/m2/min infusion) cannot be entered either",
+      "location": {
+        "where": "Table 1, row 'Insulin sensitivity (mg/min/pM)'",
+        "quote": "Insulin sensitivity (mg/min/pM) | 0.67 (0.49; 0.82) | 0.66 (0.47; 0.98) | 0.66 (0.52; 0.75)* | 0.63 (0.47; 0.96)"
+      }
+    },
+    {
+      "what": "Change in insulin sensitivity after 6 months of bike commuting, moderate or vigorous exercise, relative to control (percent, 95% CI), and the 3-month changes (Table 3, Figure 1)",
+      "location": {
+        "where": "Results, Insulin sensitivity",
+        "quote": "At 6 months, insulin sensitivity was increased in all intervention groups (BIKE: 29%, MOD: 27%, VIG: 35%) compared with CON"
+      }
+    },
+    {
+      "what": "Changes in body weight and in cardiorespiratory fitness (mL/min/kg) at 3 and 6 months relative to control, after months of exercise training",
+      "location": {
+        "where": "Table 3, row 'Cardiorespiratory fitness (ml/min/kg)', 6 months",
+        "quote": "6 months | 5.1 (2; 8.2) | 0.001 | 3.4 (0.7; 6.1) | 0.014 | 6.3 (3.4; 9.2) | <0.001"
+      }
+    },
+    {
+      "what": "Skeletal muscle expression of IR, Akt2, AMPKα2, TBC1D4, GLUT4, HKII, GS and PDH at baseline, 3 and 6 months, and its association with insulin sensitivity (Table 4, Figures 2 and 3)",
+      "location": {
+        "where": "Results, Associations between protein expression and insulin sensitivity",
+        "quote": "Out of the eight proteins investigated the expression of GLUT4 (standardized beta 8.3%, 95% CI 0.4; 16.8, p = 0.039) and PDH (standardized beta 7.6%, 95% CI 0.1; 15.6, p = 0.046) were associated with insulin sensitivity"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "The one baseline quantity the model carries and could be given without further inputs, fasting plasma glucose, is printed only as a median with 25th and 75th percentiles; the main results also depend on months of exercise training, muscle protein expression the model has no series for, and a clamp whose insulin levels and glucose infusion rate are not printed."
+}

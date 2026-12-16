@@ -1,0 +1,61 @@
+{
+  "paper": "rossi-2022",
+  "citation": {
+    "authors": "Rossi A, Venema A, Haarsma P, et al.",
+    "title": "A Prospective Study on Continuous Glucose Monitoring in Glycogen Storage Disease Type Ia: Toward Glycemic Targets",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2022,
+    "doi": "10.1210/clinem/dgac411",
+    "pmid": "35786777",
+    "pmcid": "PMC9387687"
+  },
+  "reported": [
+    {
+      "what": "Mean 24-hour sensor (CGM) glucose with 95% CI in 10 patients with glycogen storage disease type Ia and 10 matched healthy volunteers, in free living on their usual diet",
+      "location": {
+        "where": "Results, Descriptive Measures",
+        "quote": "Mean 24-hour CGM values for patients with GSDIa and healthy volunteers were 6.1 mmol/L (95% CI: 5.2-7.1; n = 25 504) and 5.9 mmol/L (95% CI: 5.2-6.6; n = 27 153), respectively."
+      }
+    },
+    {
+      "what": "Healthy volunteers' 24-hour sensor glucose median, minimum, maximum, SD, variance and CV (the same measures are given overnight and for the patients)",
+      "location": {
+        "where": "Table 2, group 'Healthy volunteers', row '24 hours'",
+        "quote": "24 hours | 27 153 | 96 | 5.7 (5.4-6.0) | 2.8 (2.4-3.2) | 10.4 (9.9-10.9) | 1.0 (0.9-1.1) | 1.0 (0.8-1.1) | 16.5 (15.8-17.2)"
+      }
+    },
+    {
+      "what": "Healthy volunteers' percentage of time below, in and above range from the sensor, over 24 hours (also given overnight and for the patients)",
+      "location": {
+        "where": "Table 3, group 'Healthy volunteers', row '24 hours'",
+        "quote": "24 hours | 27 153 | 96 | 0.2 (0.0-0.2) | 0.7 (0.3-1.1) | 92.6 (89.4-96.6) | 98.8 (98.6-99.4) | 6.4 (2.2-10.2) | 0.2 (0.1-0.3)"
+      }
+    },
+    {
+      "what": "Overnight (1:00 to 5:00) sensor glucose time course, mean and 95% CI, patients against healthy volunteers (also participant 007 against the other patients, Figure 3)",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Overnight continuous glucose monitoring (CGM) values in all glycogen storage disease type Ia patients (dark grey) and healthy volunteers (light grey). Mean (thick line) and 95%CI (shaded area) are shown."
+      }
+    },
+    {
+      "what": "Capillary blood glucose measured before breakfast and after lunch, reported only as its difference from the paired sensor reading (Bland-Altman), with no capillary level for any group",
+      "location": {
+        "where": "Results, Comparison between CBG vs CGM",
+        "quote": "mean glucose difference: −0.85 ± 0.87 mmol/L, with 95% limits of agreement from −2.6 mmol/L to 0.9 mmol/L"
+      }
+    },
+    {
+      "what": "Preprandial capillary glucose as a within-person range for three selected patients (007, 015, 020), with their triglycerides and uric acid",
+      "location": {
+        "where": "Table 4, row '007'",
+        "quote": "007 | 3.7-6.3 | +1.5 | 3.4 | 0.52"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "interstitial_glucose"
+  },
+  "detail": "Every group-level glucose value, in patients and healthy volunteers alike, is a sensor (interstitial) reading that cannot be entered as blood glucose, and no capillary blood glucose level is reported for any group; the free-living diet was also not systematically recorded, and the patients would need a glycogen storage disease type Ia trait."
+}

@@ -1,0 +1,47 @@
+{
+  "paper": "markoska-2017",
+  "citation": {
+    "authors": "Markoska A, Valaiyapathi R, Thorn C, et al.",
+    "title": "Urinary C peptide creatinine ratio in pregnant women with normal glucose tolerance and type 1 diabetes: evidence for insulin secretion",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2017,
+    "doi": "10.1136/bmjdrc-2016-000313",
+    "pmid": "28090333",
+    "pmcid": "PMC5223643"
+  },
+  "reported": [
+    {
+      "what": "Serum C-peptide at 0 and 120 min of a 75 g OGTT in 90 glucose-tolerant women at 28 weeks of gestation, as median and 25th-75th range only",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "The 0 and 120 min serum C peptideOGTT median (25th–75th range) was 483 (381–599) and 2254 (1759–2781) pmol/L, respectively."
+      }
+    },
+    {
+      "what": "Urinary C-peptide to creatinine ratio at 0 and 120 min of the OGTT in the glucose-tolerant women, as median and 25th-75th range",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "The UCPCROGTT at 0 and 120 min median (25th–75th range) were 2796 (1969–3983) and 12 304 (8621–20 733) pmol/mmol, respectively."
+      }
+    },
+    {
+      "what": "Spearman correlation between urinary C-peptide creatinine ratio and serum C-peptide at 0 and 120 min (Figure 1A, B)",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "The UCPCROGTT and serum C peptideOGTT were significantly correlated at 0 and 120 min, rs 0.675, 0.541 (p<0.0001), respectively"
+      }
+    },
+    {
+      "what": "Non-fasting spot urinary C-peptide creatinine ratio on two occasions in 7 pregnant women with longstanding type 1 diabetes (Figure 1C), printed in Results as median (25th-75th range); the Abstract instead gives a median (range) with a different first-sample value",
+      "location": {
+        "where": "Results, paragraph 5",
+        "quote": "All seven women with type 1 diabetes had detectable postprandial UCPCR in the first and second undiluted urine samples, median (25th–75th range) 173 (5.4–1014) and 650 (27.5–2250) pmol/mmol."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Serum C-peptide during the OGTT, the only reported result for a marker the model carries, is printed only as a median with a 25th-75th range, which no statistic can express; the other results concern urinary C-peptide to creatinine ratio, which the model has no series for, or come from unstandardised non-fasting spot urine samples."
+}

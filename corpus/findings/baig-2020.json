@@ -1,0 +1,301 @@
+{
+  "paper": "baig-2020",
+  "citation": {
+    "authors": "Baig S, Shabeer M, Parvaresh Rizi E et al.",
+    "title": "Heredity of type 2 diabetes confers increased susceptibility to oxidative stress and inflammation",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2020,
+    "doi": "10.1136/bmjdrc-2019-000945",
+    "pmid": "32049633",
+    "pmcid": "PMC7039582"
+  },
+  "population": {
+    "n": 18,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Normoglycemic (fasting glucose <5.6 mmol/L), otherwise healthy Chinese men with (n=9) or without (n=9) a first-degree relative with type 2 diabetes. Enrolment criteria were age 21-40 years and BMI 23.0-27.5 kg/m2. The groups were matched one to one for BMI and HOMA-IR. Age and BMI are given per arm in the protocols.",
+    "traits": [
+      {
+        "name": "ancestry_chinese",
+        "what": "Chinese men",
+        "location": {
+          "where": "Research design and methods, Participants",
+          "quote": "We studied normoglycemic (fasting blood glucose <5.6 mmol/L) Chinese men with (n=9) or without (n=9) a first-degree relative with type 2 diabetes"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fdrt_fasting",
+      "description": "Fasting sample after an overnight fast in men with a first-degree relative with type 2 diabetes. Age and BMI SD computed from the printed SEM x sqrt(9): age 29.3 (2.50), BMI 25.7 (0.50).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 29.3,
+          "sd": 7.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.7,
+          "sd": 1.5,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese men",
+            "location": {
+              "where": "Research design and methods, Participants",
+              "quote": "We studied normoglycemic (fasting blood glucose <5.6 mmol/L) Chinese men with (n=9) or without (n=9) a first-degree relative with type 2 diabetes"
+            }
+          },
+          {
+            "name": "family_history_type_2_diabetes",
+            "what": "a first-degree relative with type 2 diabetes",
+            "location": {
+              "where": "Research design and methods, Participants",
+              "quote": "with (n=9) or without (n=9) a first-degree relative with type 2 diabetes"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "control_fasting",
+      "description": "Fasting sample after an overnight fast in men without a first-degree relative with type 2 diabetes. Age and BMI SD computed from the printed SEM x sqrt(9): age 32.7 (2.90), BMI 24.8 (0.50).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "population": {
+        "age_years": {
+          "mean": 32.7,
+          "sd": 8.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.8,
+          "sd": 1.5,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fdrt_fasting_glucose",
+      "description": "Fasting blood glucose, men with a family history of type 2 diabetes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fdrt_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.96,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.14,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column FDRT (n=9)",
+        "quote": "Fasting blood glucose (mmol/L) | 4.96 (0.14)"
+      }
+    },
+    {
+      "id": "fdrt_fasting_insulin",
+      "description": "Fasting serum insulin, men with a family history of type 2 diabetes",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fdrt_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.68,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.2,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column FDRT (n=9)",
+        "quote": "Fasting serum insulin (mU/L) | 8.68 (1.20)"
+      }
+    },
+    {
+      "id": "fdrt_fasting_triglycerides",
+      "description": "Fasting triglyceride, men with a family history of type 2 diabetes",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fdrt_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.87,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column FDRT (n=9)",
+        "quote": "Fasting triglyceride (mmol/L) | 0.87 (0.10)"
+      }
+    },
+    {
+      "id": "control_fasting_triglycerides",
+      "description": "Fasting triglyceride, men without a family history of type 2 diabetes",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.17,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Non-FDRT (n=9)",
+        "quote": "Fasting triglyceride (mmol/L) | 0.87 (0.10) | 1.00 (0.17)"
+      }
+    },
+    {
+      "id": "fdrt_fasting_ffa",
+      "description": "Fasting non-esterified fatty acids, men with a family history of type 2 diabetes",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fdrt_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.78,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.27,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column FDRT (n=9)",
+        "quote": "Fasting NEFA (mmol/L) | 0.78 (0.27)"
+      }
+    },
+    {
+      "id": "control_fasting_ffa",
+      "description": "Fasting non-esterified fatty acids, men without a family history of type 2 diabetes",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.52,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, column Non-FDRT (n=9)",
+        "quote": "Fasting NEFA (mmol/L) | 0.78 (0.27) | 0.52 (0.08)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucose and insulin of the non-FDRT controls (Table 1): controls were matched one to one on HOMA-IR, which is computed from these two measurements (Methods, Participants)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Glucose, insulin, triglyceride and NEFA time courses and incremental areas over 0-360 min after the ~600 kcal Ensure Plus drink, both groups (only in online supplementary table 1 and database 1, not in the text supplied)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Fasting total, LDL and HDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Fold changes in oxidative stress and inflammatory gene expression in mononuclear cells at 2 and 6 h after the meal (Tables 2 and 3, Figures 1 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "gene_expression"
+      }
+    },
+    {
+      "what": "Plasma IL-6 changes at 2 and 6 h after the meal (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "interleukin_6"
+      }
+    },
+    {
+      "what": "Plasma and urinary F2-isoprostanes, fasting and 360 min (online supplement only)",
+      "missing": {
+        "kind": "marker",
+        "name": "f2_isoprostanes"
+      }
+    },
+    {
+      "what": "In vitro insulin stimulation of cultured myotubes and adipocytes: NRF2 and NF-kB protein, gene expression, glutathione (Figure 2 and online supplement)",
+      "missing": {
+        "kind": "input",
+        "name": "in_vitro_cell_stimulation"
+      }
+    }
+  ]
+}

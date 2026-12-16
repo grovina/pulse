@@ -1,0 +1,185 @@
+{
+  "paper": "daniele-2017",
+  "citation": {
+    "authors": "Daniele G, Winnier D, Mari A, et al.",
+    "title": "The potential role of the osteopontin–osteocalcin–osteoprotegerin triad in the pathogenesis of prediabetes in humans",
+    "journal": "Acta Diabetologica",
+    "year": 2017,
+    "doi": "10.1007/s00592-017-1065-z",
+    "pmid": "29151224",
+    "pmcid": "PMC5816090"
+  },
+  "population": {
+    "n": 122,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "43 individuals with normal glucose tolerance (NGT) and 79 with impaired glucose regulation (IGR: IFG, IGT or both), classified by 75 g OGTT. Age and sex counts are in a supplementary table that is not in the text. BMI is given per group and entered on each arm."
+  },
+  "protocols": [
+    {
+      "name": "fasting_ngt",
+      "description": "Morning fasting sample after a 10-12 h overnight fast, normal glucose tolerance group (n = 43). 11 h is entered as the middle of the printed range.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 11,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "healthy",
+        "bmi": {
+          "mean": 31.1,
+          "sd": 7.21,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      }
+    },
+    {
+      "name": "fasting_igr",
+      "description": "Morning fasting sample after a 10-12 h overnight fast, impaired glucose regulation group (n = 79). 11 h is entered as the middle of the printed range. BMI SD is computed from the printed 31.9 ± 1.2 (SEM, as stated in the statistics section) x sqrt(79); the NGT arm likewise uses 1.1 x sqrt(43).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 11,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "status": "unselected",
+        "bmi": {
+          "mean": 31.9,
+          "sd": 10.67,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "prediabetes",
+            "what": "impaired glucose regulation (IGR), including IFG, IGT and IFG-IGT",
+            "location": {
+              "where": "Abstract",
+              "quote": "individuals (n = 79) with impaired glucose regulation (IGR) (BMI = 31.9 ± 1.2 kg/m2) including subjects with IFG, IGT, and IFG-IGT"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_leptin_ngt",
+      "description": "Fasting serum leptin, normal glucose tolerance (BMI 31.1 kg/m2)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 22.6,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.7,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 1, row 'Leptin (ng/mL)', column NGT (n = 43)",
+        "quote": "Leptin (ng/mL) | 22.6 ± 2.7*"
+      }
+    },
+    {
+      "id": "fasting_leptin_igr",
+      "description": "Fasting serum leptin, impaired glucose regulation (BMI 31.9 kg/m2)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_igr"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 29.5,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.7,
+        "n": 79
+      },
+      "location": {
+        "where": "Table 1, row 'Leptin (ng/mL)', column IGR (n = 79)",
+        "quote": "Leptin (ng/mL) | 22.6 ± 2.7* | 29.5 ± 2.7*"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting leptin in the IFG, IGT and IFG-IGT subgroups (Table 1); these people are already in the pooled IGR arm",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Fasting leptin in the clamp subgroup, all groups (Table 1, lower part); these people are a subset of the groups already entered",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    },
+    {
+      "what": "Serum osteopontin by group, and its correlations with glucose, HbA1c, insulin, OGIS, glucose disposal, leptin, adiponectin, PTH and bone density (Table 1, Figures 1 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "osteopontin"
+      }
+    },
+    {
+      "what": "Total osteocalcin by group, and its correlations with 2 h glucose, insulin, FFA, leptin, adiponectin and body composition (Table 1, Figures 2 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "osteocalcin"
+      }
+    },
+    {
+      "what": "Osteoprotegerin by group, and its correlations with glucose disposal, fasting endogenous glucose production and hepatic insulin resistance (Table 1, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "osteoprotegerin"
+      }
+    },
+    {
+      "what": "Parathyroid hormone by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "parathyroid_hormone"
+      }
+    },
+    {
+      "what": "Adiponectin by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Baseline characteristics, OGTT and clamp results and beta-cell function indices, which are in supplementary tables and figures only",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

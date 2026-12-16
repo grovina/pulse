@@ -1,0 +1,394 @@
+{
+  "paper": "harari-2020",
+  "citation": {
+    "authors": "Harari A, Coster ACF, Jenkins A, et al.",
+    "title": "Obesity and Insulin Resistance Are Inversely Associated with Serum and Adipose Tissue Carotenoid Concentrations in Adults",
+    "journal": "The Journal of Nutrition",
+    "year": 2020,
+    "doi": "10.1093/jn/nxz184",
+    "pmid": "31504714",
+    "pmcid": "PMC6946897"
+  },
+  "population": {
+    "n": 80,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 51.4,
+      "sd": 9.84,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 18.5,
+      "max": 48.5
+    },
+    "status": "unselected",
+    "description": "80 Caucasian adults (31 men, 49 women) without diabetes (excluded by 75 g OGTT), pooled from two Sydney cohorts, with a relatively sedentary lifestyle (moderate or high intensity exercise under 150 min per week). Age SD is computed from the printed mean ± SEM (51.4 ± 1.1 y, n=80). The BMI range spans cohort 1 (18.5 to 35.6) and cohort 2 (30.1 to 48.5).",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "Caucasian",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "All participants were Caucasian."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "rest_nonobese",
+      "description": "BMI <=30 group (2 men, 12 women), fasted resting measurements in the early morning after an overnight fast; the BMI upper bound is the group cut, not an observed maximum",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 55.4,
+          "sd": 8.98,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": null,
+          "sd": null,
+          "min": 18.5,
+          "max": 30.0
+        }
+      }
+    },
+    {
+      "name": "rest_obese",
+      "description": "BMI >30 group (29 men, 37 women), fasted resting measurements in the early morning after an overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 50.9,
+          "sd": 11.37,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": null,
+          "sd": null,
+          "min": 30.1,
+          "max": 48.5
+        }
+      }
+    },
+    {
+      "name": "ogtt_nonobese",
+      "description": "BMI <=30 group, 75 g oral glucose tolerance test after an overnight fast, sampled to 2 h; the BMI upper bound is the group cut, not an observed maximum",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 55.4,
+          "sd": 8.98,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": null,
+          "sd": null,
+          "min": 18.5,
+          "max": 30.0
+        }
+      }
+    },
+    {
+      "name": "ogtt_obese",
+      "description": "BMI >30 group, 75 g oral glucose tolerance test after an overnight fast, sampled to 2 h",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 50.9,
+          "sd": 11.37,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": null,
+          "sd": null,
+          "min": 30.1,
+          "max": 48.5
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_nonobese",
+      "description": "Glucose at fasting, 1 h and 2 h of the 75 g OGTT, BMI <=30. Methods state that glucose was measured in whole blood (YSI 2300), so values may read lower than plasma glucose. The fasting point is the Table 1 fasting glucose. The n is the column n; fasting glucose was available on 76 of 80 overall.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_nonobese"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 6.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 14
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 14
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column BMI ≤30 kg/m2",
+        "quote": "Fasting blood glucose, mmol/L | 4.7 ± 0.1 ; Glucose: 1-h OGTT, mmol/L | 6.9 ± 0.3 ; Glucose: 2-h OGTT, mmol/L | 5.6 ± 0.2"
+      }
+    },
+    {
+      "id": "ogtt_glucose_obese",
+      "description": "Glucose at fasting, 1 h and 2 h of the 75 g OGTT, BMI >30. Methods state that glucose was measured in whole blood (YSI 2300), so values may read lower than plasma glucose. The fasting point is the Table 1 fasting glucose. The n is the column n; fasting glucose was available on 76 of 80 overall.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_obese"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.1,
+            "n": 66
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 7.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 66
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.2,
+            "n": 66
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column BMI >30 kg/m2",
+        "quote": "Fasting blood glucose, mmol/L | 4.8 ± 0.1 ; Glucose: 1-h OGTT, mmol/L | 7.8 ± 0.3 ; Glucose: 2-h OGTT, mmol/L | 6.3 ± 0.2"
+      }
+    },
+    {
+      "id": "fasting_dbp_nonobese",
+      "description": "Resting diastolic blood pressure after an overnight fast, BMI <=30",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_nonobese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, column BMI ≤30 kg/m2",
+        "quote": "Diastolic blood pressure, mm Hg | 75 ± 3"
+      }
+    },
+    {
+      "id": "fasting_dbp_obese",
+      "description": "Resting diastolic blood pressure after an overnight fast, BMI >30",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 83,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1,
+        "n": 66
+      },
+      "location": {
+        "where": "Table 1, column BMI >30 kg/m2",
+        "quote": "Diastolic blood pressure, mm Hg | 83 ± 1"
+      }
+    },
+    {
+      "id": "fasting_triglycerides_nonobese",
+      "description": "Fasting serum triglycerides, BMI <=30. The n is the column n; lipids were available on 79 of 80 overall.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_nonobese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 1, column BMI ≤30 kg/m2",
+        "quote": "Triglycerides, mmol/L | 1.1 ± 0.2"
+      }
+    },
+    {
+      "id": "fasting_triglycerides_obese",
+      "description": "Fasting serum triglycerides, BMI >30. The n is the column n; lipids were available on 79 of 80 overall.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rest_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 66
+      },
+      "location": {
+        "where": "Table 1, column BMI >30 kg/m2",
+        "quote": "Triglycerides, mmol/L | 1.0 ± 0.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting serum insulin, HOMA-IR and systolic blood pressure by BMI group, printed as median (IQR) (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol by BMI group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Total body fat (%) and central body fat (kg) by BMI group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    },
+    {
+      "what": "Serum retinol and carotenoid concentrations by BMI group, and adipose tissue carotenoids (Figures 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "carotenoids"
+      }
+    },
+    {
+      "what": "Correlations of serum and adipose carotenoids and retinol with metabolic markers, clamp insulin resistance measures, anthropometry and diet (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "carotenoids"
+      }
+    },
+    {
+      "what": "Two-step clamp measures in cohort 2 (basal EGP, M-value, NEFA suppression): values are not printed, only their correlations",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

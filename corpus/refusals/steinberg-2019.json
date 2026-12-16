@@ -1,0 +1,54 @@
+{
+  "paper": "steinberg-2019",
+  "citation": {
+    "authors": "Steinberg LJ, Rubin-Falcone H, Galfalvy HC et al.",
+    "title": "Cortisol Stress Response and in Vivo PET Imaging of Human Brain Serotonin 1A Receptor Binding",
+    "journal": "International Journal of Neuropsychopharmacology",
+    "year": 2019,
+    "doi": "10.1093/ijnp/pyz009",
+    "pmid": "30927011",
+    "pmcid": "PMC6499240"
+  },
+  "reported": [
+    {
+      "what": "Blood cortisol after radial artery catheter insertion (21 healthy volunteers, 13 with MDD): only the group comparison statistic is printed, with no concentration",
+      "location": {
+        "where": "Results, Cortisol Stress Response in Healthy Volunteer and Major Depression Groups",
+        "quote": "There was no statistically significant difference in blood cortisol levels measured following radial artery catheter placement between control and MDD groups when covarying for age, sex, and blood sample time of day (F = 3.70; df = 1,31; P = .064)."
+      }
+    },
+    {
+      "what": "Salivary cortisol before and after the Trier Social Stress Test (10 healthy volunteers, 29 with MDD): only group comparison statistics are printed, with no baseline level, response size or time course",
+      "location": {
+        "where": "Results, Cortisol Stress Response in Healthy Volunteer and Major Depression Groups",
+        "quote": "Salivary baseline cortisol and cortisol response during the TSST also did not differ significantly between control and MDD groups when covarying for age, sex, time of day, and the sex by time interaction (F = 0.91; df = 1,33; P = .348, baseline cortisol: F = 2.51; df = 1,34; P = .122)."
+      }
+    },
+    {
+      "what": "Association of the salivary cortisol response during the TSST with [11C]WAY-100635 binding, plotted as residuals after adjustment",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Shown here are the residual values for [11C]WAY-100635 BPF in a single region of interest (ROI), the anterior cingulate (ACN), and corresponding residual values for cortisol response after controlling for age, sex, and diagnosis."
+      }
+    },
+    {
+      "what": "Association of blood cortisol drawn before the PET scan with [11C]WAY-100635 binding across brain regions",
+      "location": {
+        "where": "Results, Cortisol Stress Response and Brain [11C]WAY-100635 BPF",
+        "quote": "was positively related with blood cortisol levels drawn immediately prior to the scan, after accounting for age, sex, and diagnosis (F = 6.40; df = 1,29; P = .017)."
+      }
+    },
+    {
+      "what": "Lack of relationship between cortisol and depression severity within the MDD group, reported as F statistics",
+      "location": {
+        "where": "Results, Cortisol Stress Response and Depression Severity",
+        "quote": "Within the MDD sample, we did not find a relationship between PET scan blood cortisol levels and the BDI score (F = 0.485; df = 1,8; P = .506)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The paper gives no cortisol level, change or spread for any group or time point, only test statistics and residualized scatter plots against serotonin 1A receptor binding, so there is no number to enter."
+}

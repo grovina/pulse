@@ -1,0 +1,126 @@
+{
+  "paper": "ronaldson-2018",
+  "citation": {
+    "authors": "Ronaldson A, Carvalho LA, Kostich K et al.",
+    "title": "The effects of six-day SSRI administration on diurnal cortisol secretion in healthy volunteers",
+    "journal": "Psychopharmacology",
+    "year": 2018,
+    "doi": "10.1007/s00213-018-5050-1",
+    "pmid": "30283981",
+    "pmcid": "PMC6267127"
+  },
+  "population": {
+    "n": 32,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 22.22,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.2,
+      "sd": 4.01,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Placebo arm (n = 32, 23 women) of healthy volunteers recruited from UCL campus, aged 18-33 years. Age and BMI are the placebo-group means and SDs from Table 1. Cortisol analyses used fewer participants because of missing samples."
+  },
+  "protocols": [
+    {
+      "name": "placebo_waking",
+      "description": "Placebo arm (6 days of placebo capsules after breakfast), home saliva samples on a weekday: on waking (minute 0) and 30 min after waking. The clock time of waking is not printed, so 07:00 is assumed.",
+      "duration_min": 61,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_car",
+      "description": "Cortisol awakening response in the placebo group: salivary cortisol 30 min after waking minus the waking sample. The paper computes it as the +30 min value minus the waking value, excluding people with a >15 min delay. The n for this analysis (52 across both groups) is not split by arm, so n = 32 is the arm size and is an upper bound.",
+      "marker": "salivary_cortisol",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "placebo_waking"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 13.07,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.85,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 2, row 'CAR (nmol/L) (n = 52)', Placebo column (Mean ± SD)",
+        "quote": "CAR (nmol/L) (n = 52) | 7.63 ± 12.26 | 13.07 ± 14.85"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Escitalopram 10 mg/day for six days: all escitalopram-arm cortisol values and the escitalopram-versus-placebo differences (Table 2, Results, Fig. 1)",
+      "missing": {
+        "kind": "input",
+        "name": "escitalopram"
+      }
+    },
+    {
+      "what": "Placebo waking cortisol (18.67 ± 13.34 nmol/L), a minute-0-only value with no later point to anchor it (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Bedtime and average evening cortisol: the bedtime clock time is not printed (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Cortisol AUC with respect to ground (Table 2): the sampling times depend on each person's waking time and are not printed, and the time unit is not given",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Cortisol slope across the day (nmol/L/min), by regression on sample time (Table 2 and Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Mean diurnal cortisol curves by sex and drug at 7 sampling times (Fig. 1), with SEM bars",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Sex-specific placebo cortisol values (women: waking 18.57 ± 13.31 nmol/L, slope 0.014 ± 0.023 nmol/L/min)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    }
+  ]
+}

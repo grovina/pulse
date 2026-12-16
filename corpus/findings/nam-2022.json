@@ -1,0 +1,270 @@
+{
+  "paper": "nam-2022",
+  "citation": {
+    "authors": "Nam S, Jeon S, Lee SJ, et al.",
+    "title": "Real-time racial discrimination, affective states, salivary cortisol and alpha-amylase in Black adults",
+    "journal": "PLoS ONE",
+    "year": 2022,
+    "doi": "10.1371/journal.pone.0273081",
+    "pmid": "36103465",
+    "pmcid": "PMC9473392"
+  },
+  "population": {
+    "n": 12,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 43.4,
+      "sd": 7.7,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 34.1,
+      "sd": 11.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twelve employed Black or African American adults (8 women), non-shift workers, without serious acute or terminal illness and not on corticosteroids. Enrolment age was 30 to 55 years. The paper calls them healthy, but mean BMI is high and glucose tolerance was not tested. Mean CES-D was 21 and about 66% scored 16 or higher. Table 1 prints BMI as 34.1 and the text as 34.19. Age and BMI are for all 12 and are not reported by sex.",
+    "traits": [
+      {
+        "name": "ancestry_african_american",
+        "what": "self-reported African American or Black",
+        "location": {
+          "where": "Methods, Participants and recruitment",
+          "quote": "self-reported African American or Black"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "waking_men",
+      "description": "Men: the last hour of the night, then a saliva sample on waking at home",
+      "duration_min": 61,
+      "start_hour": 6.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 0
+          }
+        ]
+      },
+      "population": {
+        "sex": "male"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours",
+        "sleep_wake"
+      ]
+    },
+    {
+      "name": "waking_women",
+      "description": "Women: the last hour of the night, then a saliva sample on waking at home",
+      "duration_min": 61,
+      "start_hour": 6.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 0
+          }
+        ]
+      },
+      "population": {
+        "sex": "female"
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours",
+        "sleep_wake"
+      ]
+    },
+    {
+      "name": "resting_baseline",
+      "description": "Baseline visit: blood pressure after five minutes of rest, mean of two readings; the time of day and fasting state are not printed",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "waking_salivary_cortisol_men",
+      "description": "Salivary cortisol on waking in men (n = 4, from 12 participants of whom 8 were women), taken as each person's average over the collection days. The table prints no unit; ug/dL is the unit the Results give for the same salivary cortisol assay.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "waking_men"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 0.36,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.18,
+        "n": 4
+      },
+      "location": {
+        "where": "Table 3, row 'Male', column 'Cortisol At wakening', Mean (SD)",
+        "quote": "Male | 0.50 (0.79) | 25.0 (10.1) | 3.55 (1.98) | 0.36 (0.18)"
+      }
+    },
+    {
+      "id": "waking_salivary_cortisol_women",
+      "description": "Salivary cortisol on waking in women (n = 8), taken as each person's average over the collection days. The table prints no unit; ug/dL is the unit the Results give for the same salivary cortisol assay.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "waking_women"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 0.41,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.18,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row 'Female', column 'Cortisol At wakening', Mean (SD)",
+        "quote": "Female | 0.88 (1.33) | 50.4 (21.6) | 3.95 (1.56) | 0.41 (0.18)"
+      }
+    },
+    {
+      "id": "resting_sbp",
+      "description": "Resting systolic blood pressure at the baseline visit, all 12 participants",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "resting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 123.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16.1,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Blood pressure, systolic (mmHg)', columns Mean and SD",
+        "quote": "Blood pressure, systolic (mmHg) | 123.0 | 16.1"
+      }
+    },
+    {
+      "id": "resting_dbp",
+      "description": "Resting diastolic blood pressure at the baseline visit, all 12 participants",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "resting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 82.5,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Blood pressure, diastolic (mmHg)', columns Mean and SD",
+        "quote": "Blood pressure, diastolic (mmHg) | 82.5 | 13.0"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol at wake, wake plus 30 min, before dinner and at bedtime, split by previous-day racial discrimination and by same-day microaggressions (Figure 1); the error bars are not identified as SD, SEM or CI",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Cortisol AUCg by sex (Table 3); the unit, time unit and clock times of the samples are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Cortisol awakening response and diurnal slope by sex (Table 3); no unit is printed, and the sign convention in the Methods does not clearly match the printed values",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Mean salivary cortisol over all samples (Results); it pools four times of day over several days, and its SD is not identified as between-person",
+      "missing": {
+        "kind": "operator",
+        "name": "mean_over_discrete_times"
+      }
+    },
+    {
+      "what": "Salivary alpha-amylase level, AUCg, awakening response and diurnal slope (Results, Tables 2, 3 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "salivary_alpha_amylase"
+      }
+    },
+    {
+      "what": "Within-person multilevel coefficients of racial discrimination, microaggressions and negative affect on cortisol indexes (Table 4)",
+      "missing": {
+        "kind": "input",
+        "name": "psychological_stress"
+      }
+    },
+    {
+      "what": "Intraclass correlations of the cortisol indexes (Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "intraclass_correlation"
+      }
+    },
+    {
+      "what": "Spearman correlations of cortisol indexes with age, BMI, blood pressure, body fat and questionnaire scores (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "spearman_correlation"
+      }
+    },
+    {
+      "what": "Total body fat percentage (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    }
+  ]
+}

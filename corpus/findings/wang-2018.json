@@ -1,0 +1,591 @@
+{
+  "paper": "wang-2018",
+  "citation": {
+    "authors": "Wang Y, Qu H, Xiong X, et al.",
+    "title": "Plasma Asprosin Concentrations Are Increased in Individuals with Glucose Dysregulation and Correlated with Insulin Resistance and First-Phase Insulin Secretion",
+    "journal": "Mediators of Inflammation",
+    "year": 2018,
+    "doi": "10.1155/2018/9471583",
+    "pmid": "29743813",
+    "pmcid": "PMC5883982"
+  },
+  "population": {
+    "n": 143,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 27.0,
+      "max": 75.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "143 Chinese adults aged 27 to 75 years in three groups: normal glucose regulation (NGR, n=52, 17 M / 35 F), impaired glucose regulation (IGR, n=40, 15 M / 25 F) and newly diagnosed type 2 diabetes (nT2DM, n=51, 27 M / 24 F). Smokers, drinkers, people previously diagnosed with IGR or diabetes, and people with inflammatory, hepatic, renal or cardiovascular disease or sustained hypertension were excluded.",
+    "traits": [
+      {
+        "name": "ancestry_chinese",
+        "what": "Chinese subjects",
+        "location": {
+          "where": "Methods 2.1, Study Subjects",
+          "quote": "One hundred and forty-three Chinese subjects aged 27 to 75 years were recruited in our study."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ngr_fasting",
+      "description": "Normal glucose regulation group, morning sample and measurements after an 8-hour overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 8,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 54.73,
+          "sd": 11.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.76,
+          "sd": 3.61,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese subjects",
+            "location": {
+              "where": "Methods 2.1, Study Subjects",
+              "quote": "One hundred and forty-three Chinese subjects aged 27 to 75 years were recruited in our study."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "igr_fasting",
+      "description": "Impaired glucose regulation group (IFG or IGT), morning sample and measurements after an 8-hour overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 8,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 54.0,
+          "sd": 9.62,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.86,
+          "sd": 3.08,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese subjects",
+            "location": {
+              "where": "Methods 2.1, Study Subjects",
+              "quote": "One hundred and forty-three Chinese subjects aged 27 to 75 years were recruited in our study."
+            }
+          },
+          {
+            "name": "prediabetes",
+            "what": "impaired glucose regulation (IFG or IGT, WHO 1998)",
+            "location": {
+              "where": "Methods 2.1, Study Subjects",
+              "quote": "for IGR, FPG ≥ 6.1 mmol/L and ≤7.0 mmol/L and 2hPG < 7.8 mmol/L (IFG) or FPG < 7.0 mmol/L and 2hPG ≥ 7.8 mmol/L and ≤11.1 mmol/L (IGT)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "t2dm_fasting",
+      "description": "Newly diagnosed type 2 diabetes group, morning sample and measurements after an 8-hour overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 8,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 53.73,
+          "sd": 10.06,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.73,
+          "sd": 3.55,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "ancestry_chinese",
+            "what": "Chinese subjects",
+            "location": {
+              "where": "Methods 2.1, Study Subjects",
+              "quote": "One hundred and forty-three Chinese subjects aged 27 to 75 years were recruited in our study."
+            }
+          },
+          {
+            "name": "type_2_diabetes",
+            "what": "newly diagnosed type 2 diabetes (WHO 1998)",
+            "location": {
+              "where": "Abstract",
+              "quote": "normal glucose regulation (NGR, n = 52), IGR (n = 40), and nT2DM group (n = 51)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ngr_fasting_glucose",
+      "description": "Fasting plasma glucose, NGR group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.19,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.34,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, column NGR",
+        "quote": "FPG (mmol/L) | 5.19 ± 0.34"
+      }
+    },
+    {
+      "id": "igr_fasting_glucose",
+      "description": "Fasting plasma glucose, IGR group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.68,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.25,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, column IGR",
+        "quote": "FPG (mmol/L) | 5.19 ± 0.34 | 6.68 ± 0.25b"
+      }
+    },
+    {
+      "id": "t2dm_fasting_glucose",
+      "description": "Fasting plasma glucose, newly diagnosed type 2 diabetes group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2dm_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.27,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.92,
+        "n": 51
+      },
+      "location": {
+        "where": "Table 1, column nT2DM",
+        "quote": "FPG (mmol/L) | 5.19 ± 0.34 | 6.68 ± 0.25b | 8.27 ± 1.92bd"
+      }
+    },
+    {
+      "id": "ngr_fasting_insulin",
+      "description": "Fasting serum insulin (RIA), NGR group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.92,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.59,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, column NGR",
+        "quote": "FINS (mU/L) | 5.92 ± 3.59"
+      }
+    },
+    {
+      "id": "igr_fasting_insulin",
+      "description": "Fasting serum insulin (RIA), IGR group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.18,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.79,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, column IGR",
+        "quote": "FINS (mU/L) | 5.92 ± 3.59 | 7.18 ± 3.79"
+      }
+    },
+    {
+      "id": "t2dm_fasting_insulin",
+      "description": "Fasting serum insulin (RIA), newly diagnosed type 2 diabetes group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2dm_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.25,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.14,
+        "n": 51
+      },
+      "location": {
+        "where": "Table 1, column nT2DM",
+        "quote": "FINS (mU/L) | 5.92 ± 3.59 | 7.18 ± 3.79 | 8.25 ± 4.14b"
+      }
+    },
+    {
+      "id": "ngr_sbp",
+      "description": "Systolic blood pressure, NGR group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 120.98,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.04,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, column NGR",
+        "quote": "SBP (mmHg) | 120.98 ± 14.04"
+      }
+    },
+    {
+      "id": "igr_sbp",
+      "description": "Systolic blood pressure, IGR group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 125.03,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.76,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, column IGR",
+        "quote": "SBP (mmHg) | 120.98 ± 14.04 | 125.03 ± 12.76"
+      }
+    },
+    {
+      "id": "t2dm_sbp",
+      "description": "Systolic blood pressure, newly diagnosed type 2 diabetes group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2dm_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 126.75,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.71,
+        "n": 51
+      },
+      "location": {
+        "where": "Table 1, column nT2DM",
+        "quote": "SBP (mmHg) | 120.98 ± 14.04 | 125.03 ± 12.76 | 126.75 ± 13.71a"
+      }
+    },
+    {
+      "id": "ngr_dbp",
+      "description": "Diastolic blood pressure, NGR group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.42,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.36,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, column NGR",
+        "quote": "DBP (mmHg) | 75.42 ± 9.36"
+      }
+    },
+    {
+      "id": "igr_dbp",
+      "description": "Diastolic blood pressure, IGR group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.75,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.14,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, column IGR",
+        "quote": "DBP (mmHg) | 75.42 ± 9.36 | 75.75 ± 9.14"
+      }
+    },
+    {
+      "id": "t2dm_dbp",
+      "description": "Diastolic blood pressure, newly diagnosed type 2 diabetes group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2dm_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 79.1,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.51,
+        "n": 51
+      },
+      "location": {
+        "where": "Table 1, column nT2DM",
+        "quote": "DBP (mmHg) | 75.42 ± 9.36 | 75.75 ± 9.14 | 79.10 ± 11.51a"
+      }
+    },
+    {
+      "id": "ngr_triglycerides",
+      "description": "Fasting triglycerides, NGR group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ngr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, column NGR",
+        "quote": "TG (mmol/L) | 1.20 ± 0.50"
+      }
+    },
+    {
+      "id": "igr_triglycerides",
+      "description": "Fasting triglycerides, IGR group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igr_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.98,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.4,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, column IGR",
+        "quote": "TG (mmol/L) | 1.20 ± 0.50 | 1.98 ± 1.40b"
+      }
+    },
+    {
+      "id": "t2dm_triglycerides",
+      "description": "Fasting triglycerides, newly diagnosed type 2 diabetes group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2dm_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.06,
+        "n": 51
+      },
+      "location": {
+        "where": "Table 1, column nT2DM",
+        "quote": "TG (mmol/L) | 1.20 ± 0.50 | 1.98 ± 1.40b | 1.90 ± 1.06b"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "First-phase insulin AUC (0-10 min) and acute insulin response after the 0.3 g/kg IVGTT, by group (Table 1). No unit is printed for either, and the NGR values disagree more than two-fold with the insulin curve in Figure 2b",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Insulin curve at 0, 3, 5, 8 and 10 min of the IVGTT, by group (Figure 2b). The error bars are not labelled in the figure or caption, and the curve disagrees with the acute insulin response and AUC in Table 1",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "2 h postchallenge plasma glucose by group (Table 1); the challenge load is not stated",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Plasma asprosin, fasting by group (Table 1) and during the IVGTT with its first-phase area (Figure 2a, Results 3.3)",
+      "missing": {
+        "kind": "marker",
+        "name": "asprosin"
+      }
+    },
+    {
+      "what": "Spearman correlations of asprosin with metabolic variables (Table 2, Figure 1) and logistic regression odds ratios (Results 3.3)",
+      "missing": {
+        "kind": "marker",
+        "name": "asprosin"
+      }
+    },
+    {
+      "what": "HbA1c by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "High-sensitivity C-reactive protein by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "crp"
+      }
+    },
+    {
+      "what": "Waist circumference and waist-hip ratio by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_circumference"
+      }
+    }
+  ]
+}

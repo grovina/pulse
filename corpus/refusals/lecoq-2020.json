@@ -1,0 +1,53 @@
+{
+  "paper": "lecoq-2020",
+  "citation": {
+    "authors": "Lecoq AL, Trabado S, Schilbach K, et al.",
+    "title": "SUN-336 Obesity and Impaired Glucose Metabolism in Adult Patients with X-Linked Hypophosphatemia",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2020,
+    "doi": "10.1210/jendso/bvaa046.1355",
+    "pmcid": "PMC7207690"
+  },
+  "reported": [
+    {
+      "what": "Number of XLH patients and matched controls who were glucose intolerant or diabetic on a 75 g OGTT; a proportion, with no plasma glucose values",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Twelve (13%) out of 90 patients with available OGTT were glucose intolerant or diabetic compared to ten (12%) of the 82 matched controls (P=0.995)."
+      }
+    },
+    {
+      "what": "Number of adult XLH patients with decreased insulin sensitivity by HOMA-IR, with no HOMA-IR, fasting glucose or fasting insulin values; the OGTT insulin and glucose curves in patients and matched controls are announced as a planned analysis and not reported",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Decreased insulin sensitivity assessed by HOMA-IR was found in fourteen (15.6%) adult XLH patients. Comparison of insulin and glucose curves obtained during the OGTT in patients and matched controls are planned to analyze insulin sensitivity in both populations."
+      }
+    },
+    {
+      "what": "Median age and median BMI of the patients, with ranges; these describe who was recruited",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Median age at evaluation was 35.5 years (range 16.9-74.2) and median BMI was 25 kg/m2 (range 18-48)."
+      }
+    },
+    {
+      "what": "Numbers of overweight and obese patients, and the excess over the general French population; prevalences",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "We observed an excess of overweight and obesity (+20%, 95% CI [+6; +33], P=0.013) in comparison to general population"
+      }
+    },
+    {
+      "what": "Number of patients treated for diabetes; a prevalence",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Three (2.8%) out of the 107 patients were treated for diabetes which did not differ from the expected frequency of type 2 diabetes of 5% in the French population."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "This conference abstract reports only prevalences and participant descriptors, and prints no glucose, insulin or HOMA-IR level for patients or controls, so there is no marker value to enter."
+}

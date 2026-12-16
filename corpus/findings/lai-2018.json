@@ -1,0 +1,140 @@
+{
+  "paper": "lai-2018",
+  "citation": {
+    "authors": "Lai JCL, Leung MOY, Lee DYH, et al.",
+    "title": "Loneliness and Diurnal Salivary Cortisol in Emerging Adults",
+    "journal": "International Journal of Molecular Sciences",
+    "year": 2018,
+    "doi": "10.3390/ijms19071944",
+    "pmid": "29970811",
+    "pmcid": "PMC6073375"
+  },
+  "population": {
+    "n": 51,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 20.9,
+      "sd": 1.88,
+      "min": 18.0,
+      "max": 29.0
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "51 ethnic Chinese undergraduates in Hong Kong (28 female), described by the authors as a young healthy sample: no known psychiatric or cardiovascular diagnosis, no medication affecting cortisol, no habitual smoking, no oral contraceptives. Observed age range from Table 1.",
+    "traits": [
+      {
+        "name": "ancestry_chinese",
+        "what": "all ethnic Chinese undergraduates",
+        "location": {
+          "where": "4.1. Participants",
+          "quote": "were all ethnic Chinese undergraduates studying at a university in Hong Kong"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "awakening",
+      "description": "A night's sleep, then waking at the group's mean waking time of 09:28 (Table 1) and saliva at waking (minute 480) and 30 min later (minute 510). Sleep onset at 01:28 is derived as 09:28 minus (24 h - 16 h), using the paper's average of 16 h from waking to bedtime. No food is entered: eating was not allowed in the hour before each collection.",
+      "duration_min": 511,
+      "start_hour": 1.4667,
+      "prefast_hours": 4,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 480,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours",
+        "sleep_wake"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "awakening_salivary_cortisol",
+      "description": "Salivary cortisol at waking and 30 min after waking on a weekday, whole sample, mean and SEM. The paper imputed missing values (24 of 306 across all sampling times) and winsorized at 0.2 nmol/L.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "awakening"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 480,
+          "value": 7.91,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.89,
+            "n": 51
+          }
+        },
+        {
+          "t_min": 510,
+          "value": 12.78,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.97,
+            "n": 51
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, rows 'Cortisol level: waking' and 'Cortisol level: 30 min post-waking', column M (SEM)",
+        "quote": "Cortisol level: waking | 7.91 (0.89) ; Cortisol level: 30 min post-waking | 12.78 (0.97)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol at 3, 6 and 12 h after waking and at bedtime (Table 1): the participants' meals during the day are not reported",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Area under the cortisol curve with respect to ground over the day (Table 1): it spans the daytime samples, whose meals are not reported, and its time unit is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Diurnal slope from waking to bedtime (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Cortisol awakening response as the mean of each person's percentage increase from waking to 30 min (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "mean_of_individual_percent_change"
+      }
+    },
+    {
+      "what": "Waking and bedtime cortisol in lonely and non-lonely participants (Table 4): the model cannot be told loneliness",
+      "missing": {
+        "kind": "input",
+        "name": "loneliness"
+      }
+    },
+    {
+      "what": "Correlations and regression coefficients of loneliness and depression with the cortisol indices (Tables 2 and 3)",
+      "missing": {
+        "kind": "input",
+        "name": "loneliness"
+      }
+    }
+  ]
+}

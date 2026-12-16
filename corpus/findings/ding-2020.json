@@ -1,0 +1,272 @@
+{
+  "paper": "ding-2020",
+  "citation": {
+    "authors": "Ding C, Chan Z, Chooi YC, et al.",
+    "title": "Association between Serum Vitamin D Metabolites and Metabolic Function in Healthy Asian Adults",
+    "journal": "Nutrients",
+    "year": 2020,
+    "doi": "10.3390/nu12123706",
+    "pmid": "33266123",
+    "pmcid": "PMC7760638"
+  },
+  "population": {
+    "n": 65,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 41.3,
+      "sd": 15.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.1,
+      "sd": 1.3,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 31.1,
+      "sd": 9.8,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Lean, apparently healthy Asian adults in Singapore with non-diabetic fasting glucose and HbA1c at screening; 65 were analysed. Enrolment criteria were age 21-65 years and BMI < 25 kg/m2. The findings are from the high vitamin D metabolite (VDM) index group (n = 17), matched for age, sex, BMI and serum 25(OH)D3 to a low-index group of 9 males and 8 females. Age, BMI and VO2max are that group's mean and SD from Table 2. VO2max comes from a graded exercise test: Methods 2.2, 'maximum oxygen uptake (VO2max) (graded exercise test on a cycloergometer)'.",
+    "traits": [
+      {
+        "name": "ancestry_asian",
+        "what": "Asian",
+        "location": {
+          "where": "Methods 2.1, Subjects",
+          "quote": "Seventy-six lean and apparently healthy Asian subjects"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "overnight_fast",
+      "description": "Morning fasting measurements after an overnight fast, high VDM index group",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose, high VDM index group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fast"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 87.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.6,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting plasma glucose', column High VDM Index",
+        "quote": "Fasting plasma glucose (mg/dL) | 87.8 ± 10.6"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting plasma insulin, high VDM index group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fast"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.2,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.4,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting plasma insulin', column High VDM Index",
+        "quote": "Fasting plasma insulin (mU/L) | 4.2 ± 2.4"
+      }
+    },
+    {
+      "id": "fasting_ffa",
+      "description": "Fasting serum free fatty acids, high VDM index group",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fast"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.36,
+      "unit": "mEq/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.15,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting free fatty acids', column High VDM Index",
+        "quote": "Fasting free fatty acids (mEq/L) | 0.36 ± 0.15"
+      }
+    },
+    {
+      "id": "fasting_triglycerides",
+      "description": "Plasma triglycerides, high VDM index group; Table 2 does not say when the sample was drawn, entered on the fasted morning",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fast"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.26,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Triglyceride', column High VDM Index",
+        "quote": "Triglyceride (mmol/L) | 0.80 ± 0.26"
+      }
+    },
+    {
+      "id": "resting_sbp",
+      "description": "Systolic blood pressure, high VDM index group; measurement time not stated",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fast"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 124,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Systolic blood pressure', column High VDM Index",
+        "quote": "Systolic blood pressure (mmHg) | 124 ± 11"
+      }
+    },
+    {
+      "id": "resting_dbp",
+      "description": "Diastolic blood pressure, high VDM index group; measurement time not stated",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fast"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 77,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 2, row 'Diastolic blood pressure', column High VDM Index",
+        "quote": "Diastolic blood pressure (mmHg) | 77 ± 10"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Low VDM index group values in Table 2 (fasting glucose, insulin, FFA, triglycerides, blood pressure), a group separated from the entered one only by vitamin D metabolites",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Insulin sensitivity (M/I) from the 4 h hyperinsulinemic-euglycemic clamp by VDM group (Figure 2a); the clamp's plasma insulin, glucose target and infusion rate are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Static, dynamic and total disposition index and insulin secretion from the 3 h mixed meal test (Figure 2b-d, Methods); the meal's composition is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Correlations of the VDM index with body composition, blood pressure, lipids, VO2max, insulin sensitivity and disposition index in all 65 subjects (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "vitamin_d_metabolites"
+      }
+    },
+    {
+      "what": "Serum 25(OH)D3, 24,25(OH)2D3, 1,25(OH)2D3 and the VDM index, their sex difference and intercorrelations (Table 2, Results 3.1, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "vitamin_d_metabolites"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "HbA1c (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Intrahepatic triglyceride content (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "intrahepatic_triglyceride"
+      }
+    },
+    {
+      "what": "Percent body fat, subcutaneous and visceral adipose tissue volume, and waist circumference (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "paper": "wang-2022",
+  "citation": {
+    "authors": "Wang Y, Zhou Y, Ding J et al.",
+    "title": "Pharmacokinetic and pharmacodynamic similarity evaluation between an insulin glargine biosimilar product and Lantus® in healthy subjects: Pharmacokinetic parameters of both parent insulin glargine and M1 were used as endpoints",
+    "journal": "Frontiers in Pharmacology",
+    "year": 2022,
+    "doi": "10.3389/fphar.2022.962201",
+    "pmid": "36091767",
+    "pmcid": "PMC9459017"
+  },
+  "reported": [
+    {
+      "what": "Plasma parent insulin glargine (34 subjects) and M1 (38 subjects) PK parameters (AUC, Cmax, Tmax) after a single 0.4 U/kg subcutaneous dose, test biosimilar versus Lantus, in healthy men (Table 1, Figures 1B and 1C)",
+      "location": {
+        "where": "Results 3.3 Pharmacokinetics",
+        "quote": "The PK comparison of the parent insulin glargine was based on the results of these 34 subjects."
+      }
+    },
+    {
+      "what": "Glucose infusion rate PD endpoints (AUCGIR 0-24 h, GIRmax, AUCGIR 0-12 h and 12-24 h, time to GIRmax) and GIR time profiles during a 24 h euglycemic clamp after the glargine dose (Table 1, Figure 1D)",
+      "location": {
+        "where": "Results 3.4 Pharmacodynamics",
+        "quote": "The ratios of geometric means were 105.41, 105.00, 100.52, and 105.91 for AUCGIR(0–24 h), GIRmax, AUCGIR(0–12 h), and AUCGIR(12–24 h), respectively"
+      }
+    },
+    {
+      "what": "Mean plasma C-peptide profiles from the pre-dose sample to 24 h (Figure 1A only); the post-dose values follow the glargine injection, and the pre-dose value is figure-only with error bars of unstated kind",
+      "location": {
+        "where": "Results 3.2 Quality of the clamps",
+        "quote": "Similar mean plasma C-peptide profiles were observed following the administration of the test and reference drug (Figure 1A)."
+      }
+    },
+    {
+      "what": "C-peptide reduction ratios during the clamp after each glargine formulation",
+      "location": {
+        "where": "Results 3.2 Quality of the clamps",
+        "quote": "56.5% ± 14.1% for the test drug; 57.5% ± 14.4% for the reference drug"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "subcutaneous_insulin_glargine_injection"
+  },
+  "detail": "Every post-dose result follows a subcutaneous dose of a long-acting insulin analogue (insulin glargine), which the protocol inputs cannot express, and there is no placebo or untreated arm; the only pre-dose measurement shown, C-peptide in Figure 1A, has error bars of unstated kind and so cannot be entered on its own."
+}

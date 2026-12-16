@@ -1,0 +1,54 @@
+{
+  "paper": "aleknaviciute-2018",
+  "citation": {
+    "authors": "Aleknaviciute J, Tulen JHM, de Rijke YB et al.",
+    "title": "The 5-HTTLPR genotype, early life adversity and cortisol responsivity to psychosocial stress in women",
+    "journal": "BJPsych Open",
+    "year": 2018,
+    "doi": "10.1192/bjo.2018.23",
+    "pmid": "29988976",
+    "pmcid": "PMC6034461"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol response to the Trier Social Stress Test (peak minus baseline) by 5-HTTLPR genotype (LL, SL, SS), mean with SEM, plotted in nmol/L (Figure 1)",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "Mean (±s.e.m.) salivary cortisol response to the Trier Social Stress Test (computed by subtracting the baseline measurement time point from the peak value 15 minutes post-stress) as a function of 5-HTTLPR genotype in female participants"
+      }
+    },
+    {
+      "what": "Cortisol response to the stress test by genotype in healthy controls (Table 2, row HC); the other psychopathology rows (Cluster C, BPD) are also responses to the same test",
+      "location": {
+        "where": "Table 2, row 'HC', columns LL, SL, SS",
+        "quote": "HC | 9.40 (2.12) | 5.72 (1.20) | 4.22 (2.29)"
+      }
+    },
+    {
+      "what": "Cortisol response to the stress test by genotype in women not using oral contraceptives (Table 2, row Non-users)",
+      "location": {
+        "where": "Table 2, row 'Non-users', columns LL, SL, SS",
+        "quote": "Non-users | 9.80 (1.85) | 6.17 (1.27) | 6.76 (1.89)"
+      }
+    },
+    {
+      "what": "Cortisol response to the stress test by genotype in oral contraceptive users (Table 2, row Users)",
+      "location": {
+        "where": "Table 2, row 'Users', columns LL, SL, SS",
+        "quote": "Users | 5.45 (1.53) | 2.66 (0.88) | 2.74 (1.24)"
+      }
+    },
+    {
+      "what": "Individual cortisol responses plotted against Childhood Trauma Questionnaire total score, by genotype (Figure 2)",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "No significant associations were observed between cortisol response and CTQ for any 5-HTTLPR genotype."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress"
+  },
+  "detail": "Every cortisol number the paper reports is a response to the Trier Social Stress Test, which the protocol has no input for, and no baseline cortisol level or unstressed control arm is printed or plotted that could be entered without it."
+}

@@ -1,0 +1,256 @@
+{
+  "paper": "mcgill-2019",
+  "citation": {
+    "authors": "McGill JB, Johnson M, Hurst S et al.",
+    "title": "Low dose chloroquine decreases insulin resistance in human metabolic syndrome but does not reduce carotid intima-media thickness",
+    "journal": "Diabetology & Metabolic Syndrome",
+    "year": 2019,
+    "doi": "10.1186/s13098-019-0456-4",
+    "pmid": "31384309",
+    "pmcid": "PMC6664523"
+  },
+  "population": {
+    "n": 25,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": {
+      "mean": 35.0,
+      "sd": 4.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Trial 1 (dose escalation): 25 non-diabetic adults aged 18-60 with the metabolic syndrome (18 women, 7 men; 2 Black, 23 non-Hispanic white). Age is not printed for this group. BMI is mean (SD) from Table 1. Only the placebo limb is entered.",
+    "traits": [
+      {
+        "name": "metabolic_syndrome",
+        "what": "at least 3 components of the metabolic syndrome, no diabetes",
+        "location": {
+          "where": "Methods, Subjects and trial design",
+          "quote": "who had at least 3 of the components of the metabolic syndrome"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "placebo_ogtt",
+      "description": "Placebo limb of Trial 1: 75 g oral glucose after an overnight fast, samples at 0, 30, 60, 90, 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "placebo_fasted",
+      "description": "Placebo limb of Trial 1: fasting morning sample after an overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_ogtt_glucose_auc",
+      "description": "Total glucose area under the curve in the OGTT, placebo limb, trapezoid on the 0, 30, 60, 90, 120 min samples; baseline handling not stated, so read as the total area",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "placebo_ogtt"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 16.93,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.05,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row 'OGTT AUC (mmol/L/h)', Placebo column",
+        "quote": "OGTT AUC (mmol/L/h) | 16.93 ± 3.05"
+      }
+    },
+    {
+      "id": "placebo_fasting_glucose",
+      "description": "Fasting glucose on the OGTT day, placebo limb",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.49,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.57,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose OGTT', Placebo column",
+        "quote": "Fasting glucose OGTT | 5.49 ± 0.57"
+      }
+    },
+    {
+      "id": "placebo_fasting_insulin",
+      "description": "Insulin, placebo limb. Table 2 does not state the sampling state; read as fasting",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 153.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 94.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row 'Insulin (pmol/L)', Placebo column",
+        "quote": "Insulin (pmol/L) | 153 ± 94"
+      }
+    },
+    {
+      "id": "placebo_fasting_cpeptide",
+      "description": "C-peptide, placebo limb. Table 2 does not state the sampling state; read as fasting",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.16,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.44,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row 'C peptide (nmol/L)', Placebo column",
+        "quote": "C peptide (nmol/L) | 1.16 ± 0.44"
+      }
+    },
+    {
+      "id": "placebo_fasting_glucagon",
+      "description": "Glucagon, placebo limb. Table 2 does not state the sampling state; read as fasting",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 110.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 41.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row 'Glucagon (pg/mL)', Placebo column",
+        "quote": "Glucagon (pg/mL) | 110 ± 41"
+      }
+    },
+    {
+      "id": "placebo_fasting_nefa",
+      "description": "NEFA, placebo limb. Table 2 does not state the sampling state; read as fasting",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.56,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.15,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row 'NEFA (mmol/L)', Placebo column",
+        "quote": "NEFA (mmol/L) | 0.56 ± 0.15"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Chloroquine arms (80 mg/week, 80 mg/day, 250 mg/day) of Table 2 and Figure 2: glucose, OGTT AUC, insulin, C-peptide, lipids, hepatic glucose production",
+      "missing": {
+        "kind": "input",
+        "name": "chloroquine"
+      }
+    },
+    {
+      "what": "Two-step hyperinsulinemic-euglycemic clamp glucose disposal and hepatic glucose production per limb (Figure 2b-d), plotted only, with insulin given as infusion rates",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Ambulatory SBP, DBP, MAP and overnight dip, placebo limb (Table 2); the 24 h, day or night span is not stated",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Trial 2 one-year placebo vs chloroquine (Tables 3-4, Figures 4-6): weeks to years of drug treatment, CIMT, MRI, JNK, oxysterol",
+      "missing": {
+        "kind": "timescale",
+        "name": "months_of_drug_treatment"
+      }
+    },
+    {
+      "what": "Leptin, TNFa, IL-6, CRP, fibrinogen, Lp(a), adiponectin, iron and ferritin (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_and_iron_markers"
+      }
+    }
+  ]
+}

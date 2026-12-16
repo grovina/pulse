@@ -1,0 +1,280 @@
+{
+  "paper": "rietjens-2020",
+  "citation": {
+    "authors": "Rietjens G, Most J, Joris PJ, et al.",
+    "title": "Energy Expenditure and Changes in Body Composition During Submarine Deployment—An Observational Study “DasBoost 2-2017”",
+    "journal": "Nutrients",
+    "year": 2020,
+    "doi": "10.3390/nu12010226",
+    "pmid": "31952273",
+    "pmcid": "PMC7019715"
+  },
+  "population": {
+    "n": 13,
+    "sex": "male",
+    "age_years": {
+      "mean": 27.8,
+      "sd": 5.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.8,
+      "sd": 3.7,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "13 male Dutch submarine soldiers, described in the Abstract as 'healthy, non-obese volunteers'. Age and BMI are the printed mean ± SD (Results 3.1; Methods 2.4: data are mean ± SD). Blood pressure was available for 9 of them (Table 1 footnote)."
+  },
+  "protocols": [
+    {
+      "name": "predeployment_fasting",
+      "description": "Week 0, before the submarine deployment: fasting blood sample after an overnight fast, and resting blood pressure (seated upright/supine after at least 5 min of rest)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "pre_fasting_glucose",
+      "description": "Fasting plasma glucose before deployment",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "predeployment_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose, mmol/L', column Pre",
+        "quote": "Glucose, mmol/L | 5.4 ± 0.4"
+      }
+    },
+    {
+      "id": "pre_fasting_insulin",
+      "description": "Fasting serum insulin before deployment",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "predeployment_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.8,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin, mU/L', column Pre",
+        "quote": "Insulin, mU/L | 5.0 ± 4.8"
+      }
+    },
+    {
+      "id": "pre_fasting_triglycerides",
+      "description": "Fasting triglycerides before deployment",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "predeployment_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides, mmol/L', column Pre",
+        "quote": "Triglycerides, mmol/L | 1.2 ± 0.5"
+      }
+    },
+    {
+      "id": "pre_fasting_ffa",
+      "description": "Fasting free fatty acids before deployment",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "predeployment_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Free fatty acids, mmol/L', column Pre",
+        "quote": "Free fatty acids, mmol/L | 0.3 ± 0.2"
+      }
+    },
+    {
+      "id": "pre_resting_sbp",
+      "description": "Resting systolic blood pressure before deployment",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "predeployment_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 123.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.7,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure, mmHg', column Pre",
+        "quote": "Systolic blood pressure, mmHg | 123.0 ± 8.7"
+      }
+    },
+    {
+      "id": "pre_resting_dbp",
+      "description": "Resting diastolic blood pressure before deployment",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "predeployment_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.5,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure, mmHg', column Pre",
+        "quote": "Diastolic blood pressure, mmHg | 75.2 ± 6.5"
+      }
+    },
+    {
+      "id": "pre_resting_map",
+      "description": "Resting mean arterial pressure before deployment, calculated by the authors as (2 x DBP + SBP)/3",
+      "marker": "mean_arterial_pressure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "predeployment_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.4,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Mean arterial blood pressure, mmHg', column Pre",
+        "quote": "Mean arterial blood pressure, mmHg | 91.2 ± 4.4"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Post-deployment values and pre-to-post changes in glucose, insulin, triglycerides, free fatty acids and blood pressures (Table 1)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_deployment"
+      }
+    },
+    {
+      "what": "Changes in body weight, fat mass, fat-free mass and skinfolds over deployment (Results 3.2, Figure 1)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_deployment"
+      }
+    },
+    {
+      "what": "Total daily energy expenditure by doubly labelled water, physical activity level, energy intake and energy balance during deployment (Results 3.2); meals and activity are not given in a form that can be entered",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Pre-deployment fat mass as a percentage of body weight (Results 3.2); the pre-deployment mean in kg is not printed, only individual points are plotted (Figure 1D)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Regressions of fat-free mass change and energy expenditure on physical activity and body composition (Results 3.3, Figure 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "HOMA-IR and HOMA-beta (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol and 10-year CVD risk (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Plasma and urinary vitamins, minerals, electrolytes, parathyroid hormone, alkaline phosphatase, ferritin, urea, creatinine and osmolality (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "micronutrients_and_electrolytes"
+      }
+    },
+    {
+      "what": "Haemoglobin and haematocrit (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "haematocrit"
+      }
+    }
+  ]
+}

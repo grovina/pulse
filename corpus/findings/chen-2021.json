@@ -1,0 +1,305 @@
+{
+  "paper": "chen-2021",
+  "citation": {
+    "authors": "Chen CN, Hsu KJ, Chien KY, et al.",
+    "title": "Effects of Combined High-Protein Diet and Exercise Intervention on Cardiometabolic Health in Middle-Aged Obese Adults: A Randomized Controlled Trial",
+    "journal": "Frontiers in Cardiovascular Medicine",
+    "year": 2021,
+    "doi": "10.3389/fcvm.2021.705282",
+    "pmid": "34485407",
+    "pmcid": "PMC8415300"
+  },
+  "population": {
+    "n": 69,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 58.3,
+      "sd": 4.15,
+      "min": 50.0,
+      "max": 64.0
+    },
+    "bmi": {
+      "mean": 27.7,
+      "sd": 3.32,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "69 middle-aged adults with obesity (63 female, 6 male), randomised to three groups; baseline values only are used. Age and BMI SDs are computed from the printed SEs (0.5 and 0.4) with n = 69. About 1/3 had hypertension and 1/5 type 2 diabetes; dyslipidemia was 9%, 9% and 35% in the C, E and EP groups. The OGTT was done only in participants without diabetes mellitus.",
+    "traits": [
+      {
+        "name": "hypertension",
+        "what": "about 1/3 of participants had hypertension",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "The prevalence of hypertension and type 2 diabetes mellitus (T2DM) was similar among the 3 groups (~1/3 hypertension, and 1/5 T2DM)."
+        }
+      },
+      {
+        "name": "dyslipidemia",
+        "what": "dyslipidemia in 35% of the EP group and 9% of the C and E groups",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "Participants in the EP group had a 4 times higher prevalence of dyslipidemia (35%) than participants in the C (9%) and E groups (9%)."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasting",
+      "description": "Pre-intervention fasting blood draw at 08:00 after a 12 h overnight fast, all randomised participants; also carries the baseline DXA fat mass",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "about 1/5 of participants had type 2 diabetes mellitus",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "The prevalence of hypertension and type 2 diabetes mellitus (T2DM) was similar among the 3 groups (~1/3 hypertension, and 1/5 T2DM)."
+            }
+          },
+          {
+            "name": "hypertension",
+            "what": "about 1/3 of participants had hypertension",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "The prevalence of hypertension and type 2 diabetes mellitus (T2DM) was similar among the 3 groups (~1/3 hypertension, and 1/5 T2DM)."
+            }
+          },
+          {
+            "name": "dyslipidemia",
+            "what": "dyslipidemia in 35% of the EP group and 9% of the C and E groups",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Participants in the EP group had a 4 times higher prevalence of dyslipidemia (35%) than participants in the C (9%) and E groups (9%)."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "baseline_ogtt",
+      "description": "Pre-intervention 75 g OGTT in 300 ml water after an overnight fast, participants without diabetes; a 30 min fasting run-in precedes the load at minute 30, and the last sample is 120 min after it",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose in 300 ml water"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Fasting plasma glucose before the intervention, printed as the average of all participants. It is placed in the non-diabetic OGTT arm by inference: it matches the group means in Table 2 (OGTT variables). n = 69 is taken from 'all participants'; the number actually measured may be smaller.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 94.2,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.3,
+        "n": 69
+      },
+      "location": {
+        "where": "Results, Basic Characteristics of Participants",
+        "quote": "Overall, the average fasting glucose, fasting insulin, and ISI0,120 of all participants was 94.2 ± 1.3 mg/dl, 13.4 ± 0.9 μIU/ml, and 19.9 ± 1.2, respectively."
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Fasting serum insulin before the intervention, printed as the average of all participants. It is placed in the non-diabetic OGTT arm by inference from Table 2 (OGTT variables). n = 69 is taken from 'all participants'; the number actually measured may be smaller.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13.4,
+      "unit": "μIU/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 69
+      },
+      "location": {
+        "where": "Results, Basic Characteristics of Participants",
+        "quote": "Overall, the average fasting glucose, fasting insulin, and ISI0,120 of all participants was 94.2 ± 1.3 mg/dl, 13.4 ± 0.9 μIU/ml, and 19.9 ± 1.2, respectively."
+      }
+    },
+    {
+      "id": "baseline_ogtt_2h_glucose_control",
+      "description": "Plasma glucose 120 min after the 75 g load, control group before the intervention. No pooled value is printed, so the control group is used. n is the randomised group size; the number without diabetes who had the OGTT is not printed.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 186.5,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 21.6,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, row '2-h glucose (mg/dl)', column C Pre",
+        "quote": "2-h glucose (mg/dl) | 186.5 ± 21.6"
+      }
+    },
+    {
+      "id": "baseline_fasting_triglycerides",
+      "description": "Fasting serum triglycerides before the intervention, all participants",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 111.8,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.8,
+        "n": 69
+      },
+      "location": {
+        "where": "Results, Basic Characteristics of Participants",
+        "quote": "The average CHOL, TG, HDL, and LDL of all participants was 201.8 ± 4.2, 111.8 ± 7.8, 55.2 ± 1.4, and 123.0 ± 4.1 mg/dl, respectively."
+      }
+    },
+    {
+      "id": "baseline_fat_mass_control",
+      "description": "Total body fat mass by DXA, control group before the intervention (no pooled mass is printed)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 27.7,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 1, row 'TBF (kg)', column C Pre",
+        "quote": "TBF (kg) | 27.7 ± 1.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose and insulin AUCs of the OGTT (Table 2), printed without any unit",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Post-intervention and change values for fasting glucose and insulin, 2-h glucose, AUCs, lipids and fat mass after 12 weeks of exercise with or without a high-protein diet (Tables 1-2, Figures 3 and 5)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Baseline 2-h glucose and fat mass of the E and EP groups (Tables 1-2): randomised groups the model cannot tell apart from the control group; 2-h glucose differed between E and EP at baseline",
+      "missing": {
+        "kind": "population",
+        "name": "randomised_arms_indistinguishable"
+      }
+    },
+    {
+      "what": "Insulin sensitivity index ISI0,120, pooled and by group (Results, Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol and their ratios (Results, Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "C-reactive protein (Results, Figure 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_reactive_protein"
+      }
+    },
+    {
+      "what": "Red blood cell superoxide dismutase activity (Results, Figure 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "superoxide_dismutase"
+      }
+    },
+    {
+      "what": "Distribution of insulin peak time (30, 60, 120 min) by group (Figure 4)",
+      "missing": {
+        "kind": "operator",
+        "name": "proportion_of_people"
+      }
+    },
+    {
+      "what": "Heart rate during the high-intensity intervals, as a percentage of an HRpeak that is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Correlations of daily protein intake during the intervention with body weight, BMI and fat mass",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "paper": "allen-2019",
+  "citation": {
+    "authors": "Allen JO",
+    "title": "DETERIORATING HEALTH AMONG OLDER ADULTS AND CORTISOL: LONGITUDINAL EVIDENCE FROM THE MIDUS STUDY",
+    "journal": "Innovation in Aging",
+    "year": 2019,
+    "doi": "10.1093/geroni/igz038.955",
+    "pmcid": "PMC6844755"
+  },
+  "reported": [
+    {
+      "what": "Diurnal salivary cortisol (4 samples per day for 4 days) in 1,336 MIDUS II participants. No cortisol concentration, slope, sampling clock time or uncertainty is printed.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Analysis was restricted to 1,336 participants who provided salivary cortisol (4 samples/day for 4 days) and health data in MIDUS II (2004-2009)"
+      }
+    },
+    {
+      "what": "Associations of diurnal cortisol patterns with later physical health deterioration (self-rated health, functional limitations, new chronic conditions), and no association with change in mental health (depressive symptomology). No effect size, statistic or uncertainty is printed; the numbers in the quote describe the sample.",
+      "location": {
+        "where": "Abstract",
+        "quote": "(mean age=56, 45% male, 94% White). We simultaneous modeled multiple measures of diurnal cortisol patterns and their relationships to changes in mental (depressive symptomology) and physical (self-rated physical health, functional limitations, and number of new chronic health conditions) health from MIDUS II to III. All indicators of physical health deterioration were associated with cortisol, though not all measures demonstrated relationships in the expected direction. Mental health change over time was unrelated to cortisol."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The text provided is only a conference abstract, which prints no cortisol values, association statistics or uncertainties (only sample size, sampling schedule, study years and demographics), so there is no number to enter as a finding."
+}

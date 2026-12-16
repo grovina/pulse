@@ -1,0 +1,46 @@
+{
+  "paper": "hoyos-2019",
+  "citation": {
+    "authors": "Hoyos L, Leung K, Grogan T et al.",
+    "title": "MON-223 Adipose Insulin Resistance in Normal-Weight Women with Polycystic Ovary Syndrome",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2019,
+    "doi": "10.1210/js.2019-mon-223",
+    "pmcid": "PMC6550739"
+  },
+  "reported": [
+    {
+      "what": "Serum LH, androstenedione, total and free testosterone higher in 10 normal-weight women with PCOS than in 18 controls; no group values printed, only P<0.05",
+      "location": {
+        "where": "Abstract",
+        "quote": "PCOS women exhibited greater serum LH, androstenedione (A4), total testosterone (T) and free (f) T levels than controls (P<0.05, all parameters)"
+      }
+    },
+    {
+      "what": "Trends for higher abdominal adiposity and serum triglycerides in PCOS, with low-normal insulin sensitivity; no values printed",
+      "location": {
+        "where": "Abstract",
+        "quote": "demonstrated trends for increased abdominal adiposity (P=0.06) and serum triglyceride (TG) levels (P=0.09) with low-normal Si values"
+      }
+    },
+    {
+      "what": "Adipose insulin resistance (fasting FFA times insulin) higher in PCOS; only a discrimination cut-off with its specificity, sensitivity and ROC area is printed, not either group's level",
+      "location": {
+        "where": "Abstract",
+        "quote": "PCOS women also had greater (P=0.007) adipose-IR than controls, with a value of 29 pM/L*mM/L providing 94% specificity (95% CI 84%-100%) and 80% sensitivity (95% CI 55%-100%)"
+      }
+    },
+    {
+      "what": "Associations of adipose-IR with insulin sensitivity, androgens, fasting triglycerides, acute insulin response and small adipocyte share in all women; only P values, no correlation coefficients",
+      "location": {
+        "where": "Abstract",
+        "quote": "In all women combined, adipose-IR negatively correlated with Si (P=0.01) and positively correlated with serum A4 (P=0.002), total T (P=0.004), fT (P=0.001) and fasting TG (P=0.001) levels"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The paper text is a conference abstract that prints no group level, spread or correlation coefficient for glucose, insulin, FFA, triglycerides or any other marker, only P values and a diagnostic cut-off with its classification performance, so there is no number to enter for either the control or the PCOS group."
+}

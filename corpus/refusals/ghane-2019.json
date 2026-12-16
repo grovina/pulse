@@ -1,0 +1,39 @@
+{
+  "paper": "ghane-2019",
+  "citation": {
+    "authors": "Ghane N, Broadney M, Trenschel R, et al.",
+    "title": "SAT-251 Acute Sleep Change, Laboratory Meal Energy Intake, and Insulin Sensitivity in Children",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2019,
+    "doi": "10.1210/js.2019-sat-251",
+    "pmcid": "PMC6552053"
+  },
+  "reported": [
+    {
+      "what": "Insulin area under the curve during an oral glucose tolerance test (1.75 g/kg, max 75 g), reported only as a regression association with acute sleep change; no insulin level, area, sampling time or spread is printed",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "greater sleep deficit was associated with increased insulin AUC during the OGTT (p=0.001)"
+      }
+    },
+    {
+      "what": "Total energy intake at an ad libitum lunch after the OGTT, reported only as not significantly associated with acute sleep change; no intake value is printed",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "acute change in sleep (mean of 27.5 minutes less than average) was not significantly associated with total EI (p=0.58)"
+      }
+    },
+    {
+      "what": "Correlations of the carbohydrate and fat shares of ad libitum energy intake with acute sleep change; food choice is not a model series, and sleep change is neither a marker nor a person factor",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "the %CHO trended toward a significant negative correlation (r=-0.47, p=0.05) and %fat was positively associated (r=0.50, p=0.036) with acute change in sleep"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "This conference abstract prints no glucose or insulin value, group level or spread for any arm or baseline, only p values and correlations between acute sleep change and outcomes, so there is no number to enter."
+}

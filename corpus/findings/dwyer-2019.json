@@ -1,0 +1,197 @@
+{
+  "paper": "dwyer-2019",
+  "citation": {
+    "authors": "Dwyer RT, Gifford RH, Bess FH, et al.",
+    "title": "Diurnal Cortisol Levels and Subjective Ratings of Effort and Fatigue in Adult Cochlear Implant Users: A Pilot Study",
+    "journal": "American Journal of Audiology",
+    "year": 2019,
+    "doi": "10.1044/2019_aja-19-0009",
+    "pmid": "31430174",
+    "pmcid": "PMC6808310"
+  },
+  "population": {
+    "n": 16,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 22.0,
+      "max": 32.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Sixteen audiology (AuD) students: eight with long-standing severe-to-profound sensorineural hearing loss and eight matched controls without hearing loss, with seven women and one man in each group. People with chronic conditions affecting stress or fatigue, or taking medications affecting the HPA axis (including corticosteroids), were excluded. The paper does not call them healthy. The age limits are the youngest and oldest observed across both groups."
+  },
+  "protocols": [
+    {
+      "name": "waking_control",
+      "description": "Controls without hearing loss, saliva on waking (T0, minute 60) and 30-45 min later (T1, entered at the midpoint, minute 98). The night before is slept; the clock time of waking (07:00) is assumed.",
+      "duration_min": 99,
+      "start_hour": 6.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours",
+        "sleep_wake"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 24.0,
+          "sd": null,
+          "min": 22.0,
+          "max": 31.0
+        },
+        "status": "unselected",
+        "traits": []
+      }
+    },
+    {
+      "name": "waking_hearing_loss",
+      "description": "Adults with severe-to-profound hearing loss, saliva on waking (T0, minute 60) and 30-45 min later (T1, entered at the midpoint, minute 98). The night before is slept; the clock time of waking (07:00) is assumed.",
+      "duration_min": 99,
+      "start_hour": 6.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours",
+        "sleep_wake"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 24.25,
+          "sd": null,
+          "min": 23.0,
+          "max": 32.0
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "severe_hearing_loss",
+            "what": "long-standing severe-to-profound sensorineural hearing loss (cochlear implant or hearing aid users)",
+            "location": {
+              "where": "Method, Participants",
+              "quote": "Eight participants (seven women, one man) had long-standing severe-to-profound sensorineural hearing losses"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_cortisol_awakening",
+      "description": "Salivary cortisol on waking and 30-45 min later in controls, averaged over two days. Read from the individual points in Figure 1B: the mean and between-person SD of the eight plotted values, with a reading error of about 0.5 nmol/L per point. The text prints 12.2 nmol/L for control awakening cortisol. That disagrees with the plotted points and dashed group mean (about 11.1), and with the printed pooled awakening mean of about 10.0 given 8.9 in the other group. The plotted value is entered.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "waking_control"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 11.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.5,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 98,
+          "value": 16.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.1,
+            "n": 8
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B (read from the plot: individual points at T0 and T1)",
+        "quote": "Individual salivary cortisol levels (in nmol/L) as a function of sample time (T0, T1, T2) for (A) individuals with hearing loss (HL) and (B) normal hearing controls (NH)."
+      }
+    },
+    {
+      "id": "hearing_loss_cortisol_awakening",
+      "description": "Salivary cortisol on waking and 30-45 min later in adults with hearing loss, averaged over two days. The waking mean (8.9) is printed in the text. The T1 mean and both between-person SDs were computed from the eight individual points read from Figure 1A, with a reading error of about 0.5 nmol/L per point.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "waking_hearing_loss"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 60,
+          "value": 8.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.1,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 98,
+          "value": 14.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.6,
+            "n": 8
+          }
+        }
+      ],
+      "location": {
+        "where": "Results, Salivary Cortisol Levels (T0 mean); Figure 1A (T1 mean and SDs, read from the plot)",
+        "quote": "we compared the Day 1 and Day 2 salivary cortisol levels obtained upon awakening from our college-age AHL (8.9 nmol/L) to our control group (12.2 nmol/L)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol 12 h after waking (T2) in both groups (Figure 1). The day's meals and activity before the sample are not reported.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Area under the salivary cortisol curve over T0, T1 and T2 for each group (Results). It spans the unreported day and is printed without a spread.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Salivary cortisol within 10 min after a lecture of at least 60 min, both groups (Results). The clock time and preceding meals are not given, and no spread is printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    }
+  ]
+}

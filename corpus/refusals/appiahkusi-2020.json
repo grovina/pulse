@@ -1,0 +1,40 @@
+{
+  "paper": "appiahkusi-2020",
+  "citation": {
+    "authors": "Appiah-Kusi E, Petros N, Wilson R et al.",
+    "title": "Effects of short-term cannabidiol treatment on response to social stress in subjects at clinical high risk of developing psychosis",
+    "journal": "Psychopharmacology",
+    "year": 2020,
+    "doi": "10.1007/s00213-019-05442-6",
+    "pmid": "31915861",
+    "pmcid": "PMC7113209"
+  },
+  "reported": [
+    {
+      "what": "Serum cortisol at baseline (-60 min) and at 0, +10 and +20 min after the Trier Social Stress Test, in healthy controls, CHR placebo and CHR CBD (600 mg/day for 7 days). Table 2 prints means and SDs. The cortisol rise after the test is the effect of psychosocial stress.",
+      "location": {
+        "where": "Table 2, Cortisol levels (nmol/L), Healthy control row",
+        "quote": "Healthy control | NA | NA | 369.92 | 162.29 | 447 | 178.34 | 420.72 | 175.83 | 390.8 | 171.31"
+      }
+    },
+    {
+      "what": "Cortisol reactivity (0 min minus baseline) by group: HC +77.08, CHR-P -40.59, CHR-CBD -23.67 nmol/L",
+      "location": {
+        "where": "Results, Cortisol reactions to TSST",
+        "quote": "in HC (M = 77.08 nmol/L, s.d. = 122.54) compared with CHR-P (M = − 40.59 nmol/L, s.d. = 136.98)"
+      }
+    },
+    {
+      "what": "The only cortisol sample taken before the stressor (baseline, -60 min) was drawn about 1.5 h after a breakfast whose content is not given. It is not a fasting sample and cannot be entered.",
+      "location": {
+        "where": "Methods, Procedure",
+        "quote": "after eating their breakfast at approximately 8.30 am"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress"
+  },
+  "detail": "Every stressed cortisol value depends on the Trier Social Stress Test, which the protocol cannot express. The pre-stress baseline follows a breakfast with no printed grams, so it cannot be entered as a fasted or fed arm."
+}

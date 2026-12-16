@@ -1,0 +1,330 @@
+{
+  "paper": "schleger-2018",
+  "citation": {
+    "authors": "Schleger F, Linder K, Walter L, et al.",
+    "title": "Family History of Diabetes Is Associated With Delayed Fetal Postprandial Brain Activity",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2018,
+    "doi": "10.3389/fendo.2018.00673",
+    "pmid": "30524370",
+    "pmcid": "PMC6256935"
+  },
+  "population": {
+    "n": 52,
+    "sex": "female",
+    "age_years": {
+      "mean": 31.0,
+      "sd": 5.0,
+      "min": 22.0,
+      "max": 45.0
+    },
+    "bmi": {
+      "mean": 22.3,
+      "sd": 2.1,
+      "min": 19.0,
+      "max": 27.1
+    },
+    "status": "healthy",
+    "description": "52 metabolically healthy pregnant women without gestational diabetes, uncomplicated singleton pregnancies, gestational age 30 (SD 2) weeks. Age and BMI are from Table 1; BMI is the value before pregnancy, not at the time of the test. 37 had no family history of diabetes and 15 had at least one first- or second-degree relative with diabetes.",
+    "traits": [
+      {
+        "name": "pregnancy",
+        "what": "pregnant, gestational age 30 (SD 2) weeks",
+        "location": {
+          "where": "Materials and methods, Participants",
+          "quote": "A 75 g oGTT was administered to healthy pregnant women with uncomplicated singleton pregnancies."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_fhd_negative",
+      "description": "75 g oral glucose after an overnight fast of at least 5 h, pregnant women without a family history of diabetes; blood at 0, 60 and 120 min, each draw preceded by a fetal MEG recording with auditory tones",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose solution"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 32.0,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.3,
+          "sd": 2.1,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "pregnancy",
+            "what": "pregnant, gestational age 30 (SD 2) weeks",
+            "location": {
+              "where": "Materials and methods, Participants",
+              "quote": "A 75 g oGTT was administered to healthy pregnant women with uncomplicated singleton pregnancies."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_fhd_positive",
+      "description": "The same 75 g OGTT in pregnant women with a family history of diabetes (11 with second-degree relatives only, 4 with at least one first-degree relative)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "75 g glucose solution"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 30.0,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.4,
+          "sd": 2.2,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "pregnancy",
+            "what": "pregnant, gestational age 30 (SD 2) weeks",
+            "location": {
+              "where": "Materials and methods, Participants",
+              "quote": "A 75 g oGTT was administered to healthy pregnant women with uncomplicated singleton pregnancies."
+            }
+          },
+          {
+            "name": "family_history_type_2_diabetes",
+            "what": "at least one first- or second-degree relative with diabetes",
+            "location": {
+              "where": "Abstract, Methods",
+              "quote": "15 with a positive FHD (at least one first- or second-degree relative)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "glucose_curve_fhd_negative",
+      "description": "Maternal plasma glucose during the 75 g OGTT, no family history of diabetes",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_fhd_negative"
+      ],
+      "unit": "mmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.41,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.27,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 7.43,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.24,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.01,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.07,
+            "n": 37
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, FHD– columns (Mean, SD)",
+        "quote": "Blood glucose (mmol/l) 0 min | 4.41 | 0.27 ; Blood glucose (mmol/l) 60 min | 7.43 | 1.24 ; Blood glucose (mmol/l) 120 min | 6.01 | 1.07"
+      }
+    },
+    {
+      "id": "glucose_curve_fhd_positive",
+      "description": "Maternal plasma glucose during the 75 g OGTT, positive family history of diabetes",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_fhd_positive"
+      ],
+      "unit": "mmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.35,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.36,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 7.07,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.28,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.11,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.05,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, FHD+ columns (Mean, SD)",
+        "quote": "Blood glucose (mmol/l) 0 min | 4.41 | 0.27 | 4.35 | 0.36 ; Blood glucose (mmol/l) 60 min | 7.43 | 1.24 | 7.07 | 1.28 ; Blood glucose (mmol/l) 120 min | 6.01 | 1.07 | 6.11 | 1.05"
+      }
+    },
+    {
+      "id": "insulin_curve_fhd_negative",
+      "description": "Maternal plasma insulin during the 75 g OGTT, no family history of diabetes. The paper reports one missing 60 min insulin value, replaced by the series mean, without naming its group.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_fhd_negative"
+      ],
+      "unit": "pmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 68,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 27,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 994,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 475,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 698,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 504,
+            "n": 37
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, FHD– columns (Mean, SD)",
+        "quote": "Plasma insulin (pmol/l) 0 min | 68 | 27 ; Plasma insulin (pmol/l) 60 min | 994 | 475 ; Plasma insulin (pmol/l) 120 min | 698 | 504"
+      }
+    },
+    {
+      "id": "insulin_curve_fhd_positive",
+      "description": "Maternal plasma insulin during the 75 g OGTT, positive family history of diabetes. The paper reports one missing 60 min insulin value, replaced by the series mean, without naming its group.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_fhd_positive"
+      ],
+      "unit": "pmol/l",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 63,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 24,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 669,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 335,
+            "n": 15
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 485,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 168,
+            "n": 15
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, FHD+ columns (Mean, SD)",
+        "quote": "Plasma insulin (pmol/l) 0 min | 68 | 27 | 63 | 24 ; Plasma insulin (pmol/l) 60 min | 994 | 475 | 669 | 335 ; Plasma insulin (pmol/l) 120 min | 698 | 504 | 485 | 168"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fetal auditory event-related response latency at 0, 60 and 120 min, by family history (Table 3, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "fetal_auditory_response_latency"
+      }
+    },
+    {
+      "what": "Maternal insulin sensitivity index computed from a formula on fasting insulin, 120 min insulin and 120 min glucose, by family history (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    }
+  ]
+}

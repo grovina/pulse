@@ -1,0 +1,82 @@
+{
+  "paper": "ajabnoor-2017",
+  "citation": {
+    "authors": "Ajabnoor GMA, Bahijri S, Shaik NA et al.",
+    "title": "Ramadan fasting in Saudi Arabia is associated with altered expression of CLOCK, DUSP and IL-1alpha genes, as well as changes in cardiometabolic risk factors",
+    "journal": "PLoS ONE",
+    "year": 2017,
+    "doi": "10.1371/journal.pone.0174342",
+    "pmid": "28384165",
+    "pmcid": "PMC5401765"
+  },
+  "reported": [
+    {
+      "what": "Serum adiponectin, morning, before Ramadan (Shaaban) and in Ramadan, mean and SEM (Table 2). The unit is printed as μmol/ml, which is implausible for adiponectin, so the values cannot be entered as printed.",
+      "location": {
+        "where": "Table 2, row 'Adiponectin* (μmol/ml)', AM, columns Shaaban and Ramadan",
+        "quote": "Adiponectin* (μmol/ml) | AM | 11.62±0.80 | 0.001 | 8.80±0.57"
+      }
+    },
+    {
+      "what": "Serum adiponectin, evening sample twelve hours later, in both months (Table 2), with the same implausible printed unit",
+      "location": {
+        "where": "Table 2, row 'Adiponectin* (μmol/ml)', PM, columns Shaaban and Ramadan",
+        "quote": "PM | 8.61±0.67 | 0.001 | 9.28±0.78"
+      }
+    },
+    {
+      "what": "High-sensitivity CRP, morning (fasted) and evening (after meals), in both months, mean and SEM in mg/L (Table 2)",
+      "location": {
+        "where": "Table 2, row 'hsCRP (mg/L)', AM, columns Shaaban and Ramadan",
+        "quote": "hsCRP⃰ (mg/L) | AM | 1.68±0.47 | 0.008 | 0.97±0.22"
+      }
+    },
+    {
+      "what": "Serum gamma-glutamyl transferase, morning, in both months (Table 2)",
+      "location": {
+        "where": "Table 2, row 'GGT (U/L)', AM, columns Shaaban and Ramadan",
+        "quote": "GGT⃰ (U/L) | AM | 27.6±4.3 |  | 22.9±3.9"
+      }
+    },
+    {
+      "what": "LDL-c/HDL-c ratio, morning, in both months (Table 2). The separate cholesterol and triglyceride concentrations are not printed.",
+      "location": {
+        "where": "Table 2, row 'LDL-c/ HDL-c', AM",
+        "quote": "LDL-c/ HDL-c | AM | 2.50 ± 0.125 |  | 2.78 ± 0.125"
+      }
+    },
+    {
+      "what": "Atherogenic index, log(TG/HDL-C), morning, in both months (Table 2)",
+      "location": {
+        "where": "Table 2, row 'Atherogenic index (AI)', AM",
+        "quote": "Atherogenic index (AI) | AM | -0.204 ±0.047 |  | 0.010 ±0.044"
+      }
+    },
+    {
+      "what": "Leukocyte CLOCK mRNA expression, morning and evening, in both months (Table 3, Fig 1A)",
+      "location": {
+        "where": "Table 3, row 'CLOCK', AM",
+        "quote": "CLOCK | AM | 0.5811±0.17190 | 0.015 | 0.0306 ±0.00702"
+      }
+    },
+    {
+      "what": "Leukocyte IL-1 mRNA expression, morning and evening, in both months (Table 3, Fig 1B)",
+      "location": {
+        "where": "Table 3, row 'IL-1', AM",
+        "quote": "IL-1 | AM | 6.2825 ±1.91581 | 0.011 | 0.0706 ±0.01725"
+      }
+    },
+    {
+      "what": "Leukocyte DUSP1 mRNA expression, morning and evening, in both months (Table 3, Fig 1C). The methods say blood for RNA came from 10 subjects, while the Fig 1 caption says N = 23.",
+      "location": {
+        "where": "Table 3, row 'DUSP1', AM",
+        "quote": "DUSP1 | AM | 6.4428 ±2.05352 | 0.034 | 45.3719 ±9.17392"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "c_reactive_protein"
+  },
+  "detail": "Every number this paper prints is for something the model has no series for (adiponectin, hsCRP, GGT, lipid ratios and leukocyte gene expression), with no cortisol, insulin or lipid concentration printed, and a C-reactive protein series would allow the fasted morning hsCRP value before Ramadan to be entered."
+}

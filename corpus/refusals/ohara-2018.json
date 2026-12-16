@@ -1,0 +1,40 @@
+{
+  "paper": "ohara-2018",
+  "citation": {
+    "authors": "Ohara K, Misaizu A, Kaneko Y et al.",
+    "title": "β-Eudesmol, an Oxygenized Sesquiterpene, Reduces the Increase in Saliva 3-Methoxy-4-Hydroxyphenylglycol After the “Trier Social Stress Test” in Healthy Humans: A Randomized, Double-Blind, Placebo-Controlled Cross-Over Study",
+    "journal": "Nutrients",
+    "year": 2018,
+    "doi": "10.3390/nu11010009",
+    "pmid": "30577513",
+    "pmcid": "PMC6356403"
+  },
+  "reported": [
+    {
+      "what": "Saliva MHPG (ng/mL) at -5, 15, 25 and 35 min around the TSST, with β-Eudesmol versus placebo, and its AUC. The values appear only in Figure 3A and 3B. The model has no MHPG series.",
+      "location": {
+        "where": "Figure 3 caption, panel A",
+        "quote": "Saliva MHPG levels were measured at −5, 15, 25, and 35 min."
+      }
+    },
+    {
+      "what": "Saliva cortisol at -60 to 135 min around the TSST in both arms, and its AUC. The values appear only in Figure 3C/3D, and the stressor cannot be written as a protocol input.",
+      "location": {
+        "where": "Results 3.2 Primary Endpoint, Figure 3C/3D",
+        "quote": "Saliva cortisol was significantly increased in both groups just after the TSST, and at 10 and 20 min rest (35 min and 45 min in Figure 3C) when compared with −5 min."
+      }
+    },
+    {
+      "what": "State anxiety and Dundee Stress State Questionnaire scores. These are questionnaire scores far from the physiology the model covers.",
+      "location": {
+        "where": "Table 3, State Anxiety row",
+        "quote": "State Anxiety | Active Placebo | 47.0 (1.2) 46.7 (1.3)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_test"
+  },
+  "detail": "Every measurement in the paper is taken around the Trier Social Stress Test, a mental stressor the protocol cannot express, and the primary marker, saliva MHPG, has no series in the model."
+}

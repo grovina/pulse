@@ -1,0 +1,375 @@
+{
+  "paper": "stefanowicz-2018",
+  "citation": {
+    "authors": "Stefanowicz M, Nikołajuk A, Matulewicz N et al.",
+    "title": "Adipose tissue, but not skeletal muscle, sirtuin 1 expression is decreased in obesity and related to insulin sensitivity",
+    "journal": "Endocrine",
+    "year": 2018,
+    "doi": "10.1007/s12020-018-1544-1",
+    "pmid": "29417372",
+    "pmcid": "PMC5893655"
+  },
+  "population": {
+    "n": 117,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.2,
+      "sd": 2.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.5,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "117 healthy young men aged 18 to 35 years (60 normal-weight, 42 overweight, 15 obese), all with normal glucose tolerance by WHO criteria. The pooled age and BMI means and SDs are computed from the Table 1 group means, SDs and n (within-group plus between-group variance). Each finding uses its own group's printed age and BMI in the protocol override."
+  },
+  "protocols": [
+    {
+      "name": "fasted_normal_weight",
+      "description": "Normal-weight group, overnight-fasted baseline sample before the biopsy and clamp (the clamp is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 22.8,
+          "sd": 2.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.6,
+          "sd": 1.7,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_overweight",
+      "description": "Overweight group, overnight-fasted baseline sample before the biopsy and clamp (the clamp is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 23.4,
+          "sd": 2.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 26.9,
+          "sd": 1.5,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_obese",
+      "description": "Obese group, overnight-fasted baseline sample before the biopsy and clamp (the clamp is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 24.5,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.2,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_normal_weight",
+      "description": "Fasting glucose, normal-weight group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_normal_weight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 86.2,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.1,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', normal-weight column",
+        "quote": "Fasting glucose (mg/dl) | 86.2 ± 8.1"
+      }
+    },
+    {
+      "id": "fasting_glucose_overweight",
+      "description": "Fasting glucose, overweight group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_overweight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 87.9,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 42
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', overweight column",
+        "quote": "Fasting glucose (mg/dl) | 86.2 ± 8.1 | 87.9 ± 9.0"
+      }
+    },
+    {
+      "id": "fasting_glucose_obese",
+      "description": "Fasting glucose, obese group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 87.6,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.7,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', obesity column",
+        "quote": "Fasting glucose (mg/dl) | 86.2 ± 8.1 | 87.9 ± 9.0 | 87.6 ± 8.7"
+      }
+    },
+    {
+      "id": "fasting_insulin_normal_weight",
+      "description": "Fasting serum insulin, normal-weight group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_normal_weight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.5,
+      "unit": "uIU/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.9,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', normal-weight column",
+        "quote": "Fasting insulin (μIU/ml) | 9.5 ± 4.9"
+      }
+    },
+    {
+      "id": "fasting_insulin_overweight",
+      "description": "Fasting serum insulin, overweight group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_overweight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.9,
+      "unit": "uIU/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.8,
+        "n": 42
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', overweight column",
+        "quote": "Fasting insulin (μIU/ml) | 9.5 ± 4.9 | 12.9 ± 6.8"
+      }
+    },
+    {
+      "id": "fasting_insulin_obese",
+      "description": "Fasting serum insulin, obese group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 15.8,
+      "unit": "uIU/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.1,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', obesity column",
+        "quote": "Fasting insulin (μIU/ml) | 9.5 ± 4.9 | 12.9 ± 6.8 | 15.8 ± 5.1"
+      }
+    },
+    {
+      "id": "fasting_tg_normal_weight",
+      "description": "Fasting serum triglycerides, normal-weight group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_normal_weight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 81.2,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 31.4,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides', normal-weight column",
+        "quote": "Triglycerides (mg/dl) | 81.2 ± 31.4"
+      }
+    },
+    {
+      "id": "fasting_tg_overweight",
+      "description": "Fasting serum triglycerides, overweight group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_overweight"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 102.6,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 55.2,
+        "n": 42
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides', overweight column",
+        "quote": "Triglycerides (mg/dl) | 81.2 ± 31.4 | 102.6 ± 55.2"
+      }
+    },
+    {
+      "id": "fasting_tg_obese",
+      "description": "Fasting serum triglycerides, obese group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_obese"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 118.7,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 60.8,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides', obesity column",
+        "quote": "Triglycerides (mg/dl) | 81.2 ± 31.4 | 102.6 ± 55.2 | 118.7 ± 60.8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Clamp insulin sensitivity M value (mg/kg FFM/min) by group (Table 1). The unit is per kg of fat-free mass and is not in the unit table.",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "SIRT1, SLC2A4, IL18, CCL2, IKBKB, ADIPOQ and PGC1A mRNA and SIRT1 protein expression in adipose tissue and muscle (Figures 1, 2, 4 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "sirt1_expression"
+      }
+    },
+    {
+      "what": "6 h hyperinsulinemic clamp with and without Intralipid/heparin infusion (n = 20), including the FFA rise and the fall in insulin sensitivity (Results)",
+      "missing": {
+        "kind": "input",
+        "name": "intralipid_heparin_infusion"
+      }
+    },
+    {
+      "what": "Cholesterol (total, HDL and LDL) by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Body fat percentage by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percent"
+      }
+    },
+    {
+      "what": "Correlations of tissue SIRT1 with M, BMI and SLC2A4 (Figure 3, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "sirt1_expression"
+      }
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "paper": "bravo-2017",
+  "citation": {
+    "authors": "Bravo C, Cataldo LR, Galgani J, et al.",
+    "title": "Leptin/Adiponectin Ratios Using Either Total Or High-Molecular-Weight Adiponectin as Biomarkers of Systemic Insulin Sensitivity in Normoglycemic Women",
+    "journal": "Journal of Diabetes Research",
+    "year": 2017,
+    "doi": "10.1155/2017/9031079",
+    "pmid": "28626772",
+    "pmcid": "PMC5463152"
+  },
+  "population": {
+    "n": 58,
+    "sex": "female",
+    "age_years": {
+      "mean": 26.9,
+      "sd": 6.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.6,
+      "sd": 3.1,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "58 Chilean normoglycemic women volunteers without family history of diabetes. Subjects with diabetes, glucose intolerance, dyslipidemia or pregnancy were excluded. Age and BMI are mean (SD) from Table 1; the abstract and Methods print a BMI SD of 3.2.",
+    "traits": [
+      {
+        "name": "ancestry_chilean",
+        "what": "Chilean",
+        "location": {
+          "where": "Methods 2.1, Study Design and Subjects",
+          "quote": "A cross-sectional study was performed in 58 Chilean normoglycemic woman volunteers"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "overnight_fasted",
+      "description": "Resting fasted measurements in the morning. Table 1 values come from the first visit. Leptin was measured in the fasting (-15 min) sample before the OGTT, which followed 8-12 h of fasting.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 79.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.3,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 1, column 'Mean ± SD'",
+        "quote": "Fasting glucose (mg/dL) | 79.7 ± 5.3"
+      }
+    },
+    {
+      "id": "fasting_insulin",
+      "description": "Fasting plasma insulin",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.4,
+      "unit": "μIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.6,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 1, column 'Mean ± SD'",
+        "quote": "Fasting insulin (μIU/mL) | 8.4 ± 3.6"
+      }
+    },
+    {
+      "id": "fasting_triglycerides",
+      "description": "Triglycerides at the first visit, taken as fasting",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 106.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 60.8,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 1, column 'Mean ± SD'",
+        "quote": "Triglycerides (mg/dL) | 106.7 ± 60.8"
+      }
+    },
+    {
+      "id": "resting_sbp",
+      "description": "Systolic arterial pressure at the first visit",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 111.8,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.8,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 1, column 'Mean ± SD'",
+        "quote": "Systolic arterial pressure (mmHg) | 111.8 ± 9.8"
+      }
+    },
+    {
+      "id": "resting_dbp",
+      "description": "Diastolic blood pressure at the first visit",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 70.5,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.1,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 1, column 'Mean ± SD'",
+        "quote": "Diastolic blood pressure (mmHg) | 70.5 ± 8.1"
+      }
+    },
+    {
+      "id": "fasting_leptin",
+      "description": "Fasting plasma leptin (radioimmunoassay), from the -15 min sample before the OGTT",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overnight_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 18.4,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.3,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 2, row 'Leptin (ng/mL)', column 'Mean ± SD'",
+        "quote": "Leptin (ng/mL) | 18.4 ± 9.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Total and high-molecular-weight adiponectin concentrations, the leptin/adiponectin ratios and their correlation with each other (Table 2, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Total and HDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Associations of leptin/adiponectin ratios with HOMA-S, Matsuda index and CSi: correlations, regression slopes by thirds and ROC comparisons (Abstract, Figures 3-6, supplement)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Glucose and insulin samples during the 75 g OGTT (Methods 2.1); no values or curves are reported",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Glucose and insulin samples during the 0.3 g/kg IVGTT (Methods 2.1); no values or curves are reported",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

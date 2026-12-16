@@ -1,0 +1,292 @@
+{
+  "paper": "kabadi-2017",
+  "citation": {
+    "authors": "Kabadi UM",
+    "title": "Major Pathophysiology in Prediabetes and Type 2 Diabetes: Decreased Insulin in Lean and Insulin Resistance in Obese",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2017,
+    "doi": "10.1210/js.2016-1116",
+    "pmid": "29264527",
+    "pmcid": "PMC5686647"
+  },
+  "population": {
+    "n": 120,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 51.0,
+      "sd": null,
+      "min": 36.0,
+      "max": 75.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "120 non-Asian subjects (75 men, 45 women) in six groups: lean (BMI < 27) and obese (BMI >= 27), each with normal glucose tolerance, prediabetes or new-onset type 2 diabetes, classed by fasting glucose and HbA1c (ADA criteria). Stable treated disorders such as hypertension were allowed. Age is for all 120. The three arms entered are the lean groups. The paper does not print group sizes: the findings use n = 20, computed as 120 subjects / 6 groups."
+  },
+  "protocols": [
+    {
+      "name": "fasting_lean_normal",
+      "description": "Fasting sample after an 8 to 10 h overnight fast, before the OGTT, lean (BMI < 27) with normal glucose tolerance",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 9,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "fasting_lean_prediabetes",
+      "description": "Fasting sample after an 8 to 10 h overnight fast, before the OGTT, lean (BMI < 27) with prediabetes",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 9,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "prediabetes",
+            "what": "PreDM of recent onset, before treatment",
+            "location": {
+              "where": "1. Subjects and Methods",
+              "quote": "Subjects with PreDM and DM2 of recent onset prior to initiation of treatment referred to endocrinology clinic"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasting_lean_diabetes",
+      "description": "Fasting sample after an 8 to 10 h overnight fast, before the OGTT, lean (BMI < 27) with new-onset type 2 diabetes",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 9,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "DM2 of recent onset, before treatment",
+            "location": {
+              "where": "1. Subjects and Methods",
+              "quote": "Subjects with PreDM and DM2 of recent onset prior to initiation of treatment referred to endocrinology clinic"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "lean_normal_fasting_glucose",
+      "description": "Fasting plasma glucose, lean normal. The table prints the unit as 'mm/L', read as mmol/L. n = 20 is 120/6.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_lean_normal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row LN, columns Insulin and Glucose (mm/L)",
+        "quote": "LN | 7 ± 1 | 5.0 ± 0.3"
+      }
+    },
+    {
+      "id": "lean_prediabetes_fasting_glucose",
+      "description": "Fasting plasma glucose, lean prediabetes. The table prints the unit as 'mm/L', read as mmol/L. n = 20 is 120/6.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_lean_prediabetes"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row LPreDM, columns Insulin and Glucose (mm/L)",
+        "quote": "LPreDM | 7 ± 1 | 6.6 ± 0.5"
+      }
+    },
+    {
+      "id": "lean_diabetes_fasting_glucose",
+      "description": "Fasting plasma glucose, lean type 2 diabetes. The table prints the unit as 'mm/L', read as mmol/L. n = 20 is 120/6.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_lean_diabetes"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.3,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row LDM2, columns Insulin and Glucose (mm/L)",
+        "quote": "LDM2 | 6 ± 1 | 11.6 ± 2.3"
+      }
+    },
+    {
+      "id": "lean_normal_fasting_insulin",
+      "description": "Fasting plasma insulin, lean normal. n = 20 is 120/6.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_lean_normal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row LN, column Insulin (µU/mL)",
+        "quote": "LN | 7 ± 1"
+      }
+    },
+    {
+      "id": "lean_prediabetes_fasting_insulin",
+      "description": "Fasting plasma insulin, lean prediabetes. n = 20 is 120/6.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_lean_prediabetes"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row LPreDM, column Insulin (µU/mL)",
+        "quote": "LPreDM | 7 ± 1"
+      }
+    },
+    {
+      "id": "lean_diabetes_fasting_insulin",
+      "description": "Fasting plasma insulin, lean type 2 diabetes. n = 20 is 120/6.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_lean_diabetes"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row LDM2, column Insulin (µU/mL)",
+        "quote": "LDM2 | 6 ± 1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Post-load glucose and insulin of the lean groups at 15 to 120 min (Figures 1 and 2): the plotted error bars are constant along each line and equal the standard error of that line's time-point means, not a between-subject SEM, and no table gives a per-time uncertainty",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "First-phase rises in insulin and glucose above fasting (Table 2): the sampling time is defined inconsistently (peak of glucose or of insulin) and the glucose rises do not all match Figure 2",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Glucose and insulin OGTT curves and fasting values of the three obese groups (Figures 1 and 2, Table 1). They differ from the lean arms by BMI, and the paper prints only the cut-off (>= 27), with no range, mean or SD for any group",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "I/G, delta I/delta G and CRI/CRG indices of insulin secretion (Tables 1-3)",
+      "missing": {
+        "kind": "operator",
+        "name": "ratio_of_markers"
+      }
+    },
+    {
+      "what": "I x G, delta I x delta G and CRI x CRG indices of insulin resistance (Tables 1-3)",
+      "missing": {
+        "kind": "operator",
+        "name": "product_of_markers"
+      }
+    },
+    {
+      "what": "Cumulative responses CRI and CRG, the sum of differences above fasting over the sampled times (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "sum_of_increments"
+      }
+    },
+    {
+      "what": "Percent fall in secretion indices and percent rise in resistance indices from normal (Table 4)",
+      "missing": {
+        "kind": "operator",
+        "name": "percent_change_of_index"
+      }
+    }
+  ]
+}

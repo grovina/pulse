@@ -1,0 +1,124 @@
+{
+  "paper": "vors-2018",
+  "citation": {
+    "authors": "Vors O, Marqueste T, Mascret N",
+    "title": "The Trier Social Stress Test and the Trier Social Stress Test for groups: Qualitative investigations",
+    "journal": "PLoS ONE",
+    "year": 2018,
+    "doi": "10.1371/journal.pone.0195722",
+    "pmid": "29641572",
+    "pmcid": "PMC5895062"
+  },
+  "population": {
+    "n": 18,
+    "sex": "male",
+    "age_years": {
+      "mean": 20.22,
+      "sd": 2.41,
+      "min": 18.0,
+      "max": 24.0
+    },
+    "bmi": {
+      "mean": 23.71,
+      "sd": 2.4,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Eighteen young men, randomized nine to the TSST and nine to the TSST-G. Screened for chronic stress, psychological distress, reported medical illness, history of endocrine disorder, medication intake, drug abuse, smoking more than five cigarettes a day and drinking more than two glasses of alcohol a day. Age and BMI are for all 18 together."
+  },
+  "protocols": [
+    {
+      "name": "tsst_prestress",
+      "description": "Saliva sample before the individual TSST. Sessions ran between 10:30 and 17:00, so the sample is read as the mean over that span (390 min). Eating was not allowed from one hour before; no meal is described, so none is entered. The stressor is not entered.",
+      "duration_min": 390,
+      "start_hour": 10.5,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals"
+      ]
+    },
+    {
+      "name": "tsstg_prestress",
+      "description": "Saliva sample before the group TSST. Sessions started between 14:00 and 17:00, so the sample is read as the mean over that span (180 min). No meal is described, so none is entered. The stressor is not entered.",
+      "duration_min": 180,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "prestress_salivary_cortisol_tsst",
+      "description": "Salivary cortisol before the TSST (9 men), sampled in sessions held between 10:30 and 17:00",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "tsst_prestress"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 390
+      },
+      "value": 7.83,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.55,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Salivary cortisol (nmol/L)', column TSST Pre-stress (M and SD)",
+        "quote": "Salivary cortisol (nmol/L) | 7.83 ± 1.55 | 11.24 ± 2.97 | 7.73 ± 4.47 | 11.45 ± 7.02"
+      }
+    },
+    {
+      "id": "prestress_salivary_cortisol_tsstg",
+      "description": "Salivary cortisol before the TSST-G (9 men), sampled in afternoon sessions starting between 14:00 and 17:00",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "tsstg_prestress"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 180
+      },
+      "value": 7.73,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.47,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 1, row 'Salivary cortisol (nmol/L)', column TSST-G Pre-stress (M and SD)",
+        "quote": "Salivary cortisol (nmol/L) | 7.83 ± 1.55 | 11.24 ± 2.97 | 7.73 ± 4.47 | 11.45 ± 7.02"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol one minute after the TSST and after the TSST-G (Table 1, Post-stress columns)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Pre-stress to post-stress change in salivary cortisol for the TSST and the TSST-G (Table 2, paired t tests and Cohen's d)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    }
+  ]
+}

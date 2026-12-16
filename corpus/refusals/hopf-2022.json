@@ -1,0 +1,68 @@
+{
+  "paper": "hopf-2022",
+  "citation": {
+    "authors": "Hopf D, Schneider E, Aguilar-Raab C, et al.",
+    "title": "Loneliness and diurnal cortisol levels during COVID-19 lockdown: the roles of living situation, relationship status and relationship quality",
+    "journal": "Scientific Reports",
+    "year": 2022,
+    "doi": "10.1038/s41598-022-19224-2",
+    "pmid": "36064567",
+    "pmcid": "PMC9443629"
+  },
+  "reported": [
+    {
+      "what": "Mean salivary cortisol of the whole momentary-assessment sample, with its SD. It averages six samples a day on two days, timed from each person's waking (0, 30 and 45 min, 2.5 h, 8 h) and at bedtime.",
+      "location": {
+        "where": "Results, Association of relationship status and living situation with cortisol in every-day life (Hypothesis 3)",
+        "quote": "Mean cortisol levels in the entire EMA-sample were M = 8.6 ng/mL (SD = 2.22)."
+      }
+    },
+    {
+      "what": "The sampling schedule behind every cortisol value. Three of the six samples fall in the first 45 minutes after waking, and no clock time is given for waking or for the bedtime sample.",
+      "location": {
+        "where": "Methods, Salivary cortisol",
+        "quote": "Samples were taken at six time-points on two consecutive days: directly after awakening, 30 min, 45 min, 2½ h and 8 h after awakening and immediately before going to sleep."
+      }
+    },
+    {
+      "what": "Mean salivary cortisol of participants in a relationship. The groups are split by relationship status, which the model cannot be told about.",
+      "location": {
+        "where": "Table 5, row 'In a relationship', columns M and SD (ng/mL)",
+        "quote": "In a relationship | 8.44 | 6.13"
+      }
+    },
+    {
+      "what": "Mean salivary cortisol of single participants",
+      "location": {
+        "where": "Table 5, row 'Single', columns M and SD (ng/mL)",
+        "quote": "Single | 8.98 | 6.31"
+      }
+    },
+    {
+      "what": "Mean salivary cortisol of participants living alone. The groups are split by living situation, which the model cannot be told about.",
+      "location": {
+        "where": "Table 5, row 'Living alone', columns M and SD (ng/mL)",
+        "quote": "Living alone | 8.64 | 2.31"
+      }
+    },
+    {
+      "what": "Mean salivary cortisol of participants living with others",
+      "location": {
+        "where": "Table 5, row 'Living with others', columns M and SD (ng/mL)",
+        "quote": "Living with others | 8.61 | 2.19"
+      }
+    },
+    {
+      "what": "Multilevel-model interaction of relationship status with momentary loneliness on log cortisol. It is a regression coefficient that depends on loneliness, which the model has no input for.",
+      "location": {
+        "where": "Results, Hypotheses 4 and 5",
+        "quote": "we observed a significant interaction between relationship status and momentary loneliness levels (b = − .004, t(1487) = − 2.88, p = .004)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "mean_of_sample_times"
+  },
+  "detail": "The only cortisol level for a group the model can represent is an average over six discrete, mostly early-morning samples; no statistic expresses this, and a time average over the waking day would be a different, generally lower number."
+}
