@@ -1,0 +1,68 @@
+{
+  "paper": "yeow-2015",
+  "citation": {
+    "authors": "Yeow TP, Lim SL, Hor CP, et al.",
+    "title": "Impact of Vitamin D Replacement on Markers of Glucose Metabolism and Cardio-Metabolic Risk in Women with Former Gestational Diabetes—A Double-Blind, Randomized Controlled Trial",
+    "journal": "PLoS ONE",
+    "year": 2015,
+    "doi": "10.1371/journal.pone.0129017",
+    "pmid": "26057782",
+    "pmcid": "PMC4461258"
+  },
+  "reported": [
+    {
+      "what": "Statistical reporting rule: every clinical and biochemical continuous variable is given as a median with 25th and 75th percentiles. Only post-partum duration is given as mean and SD.",
+      "location": {
+        "where": "Materials and Methods, Sample size and statistical analyses",
+        "quote": "The non-normally distributed continuous variables were reported in median (25th, 75th percentiles) while the only normally distributed continuous variable, post-partum duration, was reported in mean ± standard deviation."
+      }
+    },
+    {
+      "what": "Baseline fasting glucose before any supplement, vitamin D and placebo groups (Table 1), in women with former gestational diabetes",
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/L)', columns Vitamin D group and Placebo group",
+        "quote": "Fasting glucose (mmol/L) | 4.8 (4.35, 5.15) | 4.8 (4.50, 4.90)"
+      }
+    },
+    {
+      "what": "Baseline 75 g OGTT 2-hour glucose, both groups (Table 1)",
+      "location": {
+        "where": "Table 1, row '2-hour glucose (mmol/L)', columns Vitamin D group and Placebo group",
+        "quote": "2-hour glucose (mmol/L) | 6.7 (5.45, 8.30) | 5.7 (4.60, 6.95)"
+      }
+    },
+    {
+      "what": "Baseline fasting insulin, both groups (Table 1). Fasting C-peptide, blood pressure, pulse rate, BMI and lipids in the same table are also medians with percentiles.",
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (pmol/L)', columns Vitamin D group and Placebo group",
+        "quote": "Fasting insulin (pmol/L) | 79.2 (53.10, 111.00) | 81.0 (56.70, 116.40)"
+      }
+    },
+    {
+      "what": "OGTT glucose curves (0, 30, 60, 90, 120 min), baseline and 6 months, both groups. The plot shows group medians only, with no error bars.",
+      "location": {
+        "where": "Figure 3 caption",
+        "quote": "Changes in median serum glucose levels throughout 2-hour OGTT at baseline and post intervention among women with former GDM in both groups."
+      }
+    },
+    {
+      "what": "OGTT insulin curves (0, 60, 90, 120 min), baseline and 6 months, both groups. The plot shows group medians only, with no error bars.",
+      "location": {
+        "where": "Figure 4 caption",
+        "quote": "Changes in median serum insulin levels throughout 2-hour OGTT at baseline and post intervention among women with former GDM in both groups."
+      }
+    },
+    {
+      "what": "OGTT glucose, insulin and C-peptide areas and incremental areas, insulin sensitivity and beta-cell indices, and HbA1c, before and after supplementation (Table 2), all as medians with percentiles",
+      "location": {
+        "where": "Table 2, row 'AUC glucose (mmol/L)', Baseline, both groups",
+        "quote": "871.5 (773.25, 1095.00)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every physiological number in every arm, at baseline and at 6 months, is a group median (with 25th and 75th percentiles in the tables, and no spread in Figures 3 and 4). The statistics cover no medians, so nothing can be entered without passing a median off as a mean."
+}

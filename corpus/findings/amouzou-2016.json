@@ -1,0 +1,523 @@
+{
+  "paper": "amouzou-2016",
+  "citation": {
+    "authors": "Amouzou C, Breuker C, Fabre O et al.",
+    "title": "Skeletal Muscle Insulin Resistance and Absence of Inflammation Characterize Insulin-Resistant Grade I Obese Women",
+    "journal": "PLoS ONE",
+    "year": 2016,
+    "doi": "10.1371/journal.pone.0154119",
+    "pmid": "27111539",
+    "pmcid": "PMC4844150"
+  },
+  "population": {
+    "n": 30,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "30 post-menopausal women aged 50 to 64 years by enrolment: 10 normal-weight controls (CT) and 20 with grade I obesity, split by HOMA-IR into insulin-sensitive (OIS, n=11) and insulin-resistant (OIR, n=9). Stable weight, no personal or familial history of diabetes, no inflammatory pathology, non-smokers, no treatment affecting insulin sensitivity. Age and BMI are given per arm (mean and SD, Table 1).",
+    "traits": [
+      {
+        "name": "postmenopausal",
+        "what": "post-menopausal women",
+        "location": {
+          "where": "Abstract",
+          "quote": "30 post-menopausal women were classified as normal-weight insulin-sensitive"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting_ct",
+      "description": "Fasting resting measurements in the normal-weight controls",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 55.6,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.3,
+          "sd": 1.9,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "fasting_ois",
+      "description": "Fasting resting measurements in the obese insulin-sensitive women (HOMA-IR below 2.7)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 58.0,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.0,
+          "sd": 1.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "postmenopausal",
+            "what": "post-menopausal women",
+            "location": {
+              "where": "Abstract",
+              "quote": "30 post-menopausal women were classified as normal-weight insulin-sensitive"
+            }
+          },
+          {
+            "name": "insulin_sensitive_by_homa_ir",
+            "what": "obese, insulin-sensitive (HOMAIR<2.7)",
+            "location": {
+              "where": "Materials and Methods, Study population",
+              "quote": "in order to classify the subjects in CT, OIS (HOMAIR<2.7) and OIR (HOMAIR>2.7) groups"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ct_fasting_glucose",
+      "description": "Fasting plasma glucose, normal-weight controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ct"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column CT (n = 10)",
+        "quote": "Fasting glycaemia (mmol/L) | 5.0 ± 0.6"
+      }
+    },
+    {
+      "id": "ct_fasting_insulin",
+      "description": "Fasting plasma insulin, normal-weight controls (all 10 recruited normal-weight women)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ct"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "μIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.7,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column CT (n = 10)",
+        "quote": "Fasting insulinemia (μIU/mL) | 4.9 ± 1.7"
+      }
+    },
+    {
+      "id": "ct_sbp",
+      "description": "Resting systolic blood pressure after 15 min rest, controls",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ct"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 116.7,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.7,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column CT (n = 10)",
+        "quote": "Systolic blood pressure (mmHg) | 116.7 ± 14.7"
+      }
+    },
+    {
+      "id": "ois_sbp",
+      "description": "Resting systolic blood pressure after 15 min rest, obese insulin-sensitive",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ois"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 130.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 19.3,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, column OIS (n = 11)",
+        "quote": "Systolic blood pressure (mmHg) | 130.6 ± 19.3"
+      }
+    },
+    {
+      "id": "ct_dbp",
+      "description": "Resting diastolic blood pressure after 15 min rest, controls",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ct"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 66.5,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.6,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column CT (n = 10)",
+        "quote": "Diastolic blood pressure (mmHg) | 66.5 ± 11.6"
+      }
+    },
+    {
+      "id": "ois_dbp",
+      "description": "Resting diastolic blood pressure after 15 min rest, obese insulin-sensitive",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ois"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.5,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.6,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, column OIS (n = 11)",
+        "quote": "Diastolic blood pressure (mmHg) | 75.5 ± 12.6"
+      }
+    },
+    {
+      "id": "ct_triglycerides",
+      "description": "Fasting triglycerides, controls",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ct"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column CT (n = 10)",
+        "quote": "Triglycerides (mmol/L) | 0.8 ± 0.2"
+      }
+    },
+    {
+      "id": "ois_triglycerides",
+      "description": "Fasting triglycerides, obese insulin-sensitive",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ois"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, column OIS (n = 11)",
+        "quote": "Triglycerides (mmol/L) | 1.2 ± 0.4"
+      }
+    },
+    {
+      "id": "ct_nefa",
+      "description": "Fasting plasma non-esterified fatty acids, controls",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ct"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.76,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.44,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, column CT (n = 10)",
+        "quote": "NEFA (mmol/L) | 0.76 ± 0.44"
+      }
+    },
+    {
+      "id": "ois_nefa",
+      "description": "Fasting plasma non-esterified fatty acids, obese insulin-sensitive",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ois"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.64,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.14,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, column OIS (n = 11)",
+        "quote": "NEFA (mmol/L) | 0.64 ± 0.14"
+      }
+    },
+    {
+      "id": "ct_leptin",
+      "description": "Fasting plasma leptin, controls",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ct"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 14.7,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.6,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, column CT (n = 10)",
+        "quote": "Leptin (ng/mL) | 14.7 ± 10.6"
+      }
+    },
+    {
+      "id": "ois_leptin",
+      "description": "Fasting plasma leptin, obese insulin-sensitive",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ois"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 44.6,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.7,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, column OIS (n = 11)",
+        "quote": "Leptin (ng/mL) | 44.6 ± 13.7"
+      }
+    },
+    {
+      "id": "ct_fat_mass",
+      "description": "Total fat mass by dual-energy X-ray absorptiometry, controls",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ct"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 20.4,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.9,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, column CT (n = 10)",
+        "quote": "Total fat mass (kg) | 20.4 ± 3.9"
+      }
+    },
+    {
+      "id": "ois_fat_mass",
+      "description": "Total fat mass by dual-energy X-ray absorptiometry, obese insulin-sensitive",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_ois"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 36.3,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.3,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 1, column OIS (n = 11)",
+        "quote": "Total fat mass (kg) | 36.3 ± 4.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucose, fasting insulin and HOMA-IR of the obese insulin-sensitive group (Table 1), which HOMA-IR was used to select",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "All measurements of the obese insulin-resistant group (Tables 1 and 2): it is separated from the other obese group only by HOMA-IR, and no pooled obese values are printed",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Glucose infusion rate per kg lean mass in the hyperinsulinemic-euglycemic clamp (Table 1); only the insulin infusion rate is given, with no measured clamp insulin or glucose",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Fasting total ghrelin-type levels (Table 2), assay form not stated",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Plasma adiponectin and resistin (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "hs-CRP, plasma cytokines, LPS, sCD14, LBP and fetuin-A (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_markers"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "HbA1c (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Calorie, protein, fat and carbohydrate intake from three-day dietary records (Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "dietary_intake"
+      }
+    },
+    {
+      "what": "Muscle and adipose tissue P-Akt/Akt, IkBa, macrophage counts, adipocyte size and mRNA expression (Figures 2-5)",
+      "missing": {
+        "kind": "marker",
+        "name": "tissue_insulin_signaling"
+      }
+    },
+    {
+      "what": "Spearman correlations among HOMA-IR, GIR, waist, hs-CRP, BMI and tissue measures (Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "spearman_correlation"
+      }
+    }
+  ]
+}

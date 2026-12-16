@@ -1,0 +1,40 @@
+{
+  "paper": "schreier-2015",
+  "citation": {
+    "authors": "Schreier HM, Hsu HH, Amarasiriwardena C et al.",
+    "title": "Mercury and psychosocial stress exposure interact to predict maternal diurnal cortisol during pregnancy",
+    "journal": "Environmental Health",
+    "year": 2015,
+    "doi": "10.1186/s12940-015-0016-9",
+    "pmid": "25889585",
+    "pmcid": "PMC4377006"
+  },
+  "reported": [
+    {
+      "what": "Hg x life-stress interaction regression coefficients for diurnal cortisol slope and for cortisol at collection times 1 and 2. These are adjusted regression betas on log-transformed cortisol, not a cortisol level or a statistic the model can compute.",
+      "location": {
+        "where": "Results, Interaction effects of Hg and psychosocial stress",
+        "quote": "There was a significant Hg x negative life events interaction effect on maternal cortisol slope (interaction B = .006, SE = .003, p = .033)"
+      }
+    },
+    {
+      "what": "Predicted log(cortisol) curves over time since waking for four Hg-by-stress groups. They come from a functional mixed model and are plotted with no error bars. Cortisol is log-transformed and the unit of the plotted axis is not printed.",
+      "location": {
+        "where": "Statistical analyses and Figure 1 caption",
+        "quote": "Predicted diurnal cortisol profile (log(cortisol) over time (hours)) using FMPS for each group was plotted in Figure 1."
+      }
+    },
+    {
+      "what": "Whole-cohort log-transformed cortisol AUC. The paper labels it nmol/L (log), but it is a mean of per-person logged values, so it is not a level the model can score.",
+      "location": {
+        "where": "Table 1, row 'Cortisol AUC (nmol/L; log)'",
+        "quote": "Cortisol AUC (nmol/L; log) | 13.93 (±2.48)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "regression_coefficient"
+  },
+  "detail": "The paper's main results are adjusted regression and interaction coefficients on log-transformed cortisol, and its only curves are model-predicted log values with no error bars, so no cortisol level with a stated spread can be entered."
+}

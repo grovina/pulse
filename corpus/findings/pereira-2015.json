@@ -1,0 +1,307 @@
+{
+  "paper": "pereira-2015",
+  "citation": {
+    "authors": "Pereira RI, Low Wang CC, Wolfe P, et al.",
+    "title": "Associations of Adiponectin with Adiposity, Insulin Sensitivity, and Diet in Young, Healthy, Mexican Americans and Non-Latino White Adults",
+    "journal": "International Journal of Environmental Research and Public Health",
+    "year": 2015,
+    "doi": "10.3390/ijerph13010054",
+    "pmid": "26703682",
+    "pmcid": "PMC4730445"
+  },
+  "population": {
+    "n": 42,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 34.5,
+      "sd": 9.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.4,
+      "sd": 3.9,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Healthy Mexican American and non-Latino white adults in Colorado (28 women, 14 men; Table 1, combined column). Enrolment criteria were age 18-60 years, BMI 20-35 kg/m2 and no evidence of diabetes (medical history and screening fasting glucose <126 mg/dL). 43 were studied and one with undetectable adiponectin was excluded."
+  },
+  "protocols": [
+    {
+      "name": "fasting_mexican_american",
+      "description": "Fasting blood draw at the final study visit, Mexican American group (n = 16), before the IVGTT",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 35.0,
+          "sd": 6.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.9,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_mexican_american",
+            "what": "Mexican Americans with at least three grandparents born in Mexico",
+            "location": {
+              "where": "Methods 2.1, Study Population",
+              "quote": "Eligible Mexican American participants reported having at least three grandparents who were born in Mexico"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasting_non_latino_white",
+      "description": "Fasting blood draw at the final study visit, non-Latino white group (n = 26), before the IVGTT",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 34.2,
+          "sd": 10.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.5,
+          "sd": 3.9,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_non_hispanic_white",
+            "what": "non-Latino white participants with no grandparents of Latino descent",
+            "location": {
+              "where": "Methods 2.1, Study Population",
+              "quote": "non-Latino white participants denied having any grandparents of Latino descent"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_mexican_american",
+      "description": "Fasting plasma glucose, Mexican American adults",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_mexican_american"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/L)', column 'Mexican American (n = 16)'",
+        "quote": "Fasting glucose (mmol/L) | 5.1 ± 0.3"
+      }
+    },
+    {
+      "id": "fasting_glucose_non_latino_white",
+      "description": "Fasting plasma glucose, non-Latino white adults",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_non_latino_white"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 26
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/L)', column 'Non-Latino White (n = 26)'",
+        "quote": "Fasting glucose (mmol/L) | 4.9 ± 0.4"
+      }
+    },
+    {
+      "id": "fasting_insulin_mexican_american",
+      "description": "Fasting plasma insulin (RIA), Mexican American adults",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_mexican_american"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 120.1,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 77.8,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (pmol/L)', column 'Mexican American (n = 16)'",
+        "quote": "Fasting insulin (pmol/L) | 120.1 ± 77.8"
+      }
+    },
+    {
+      "id": "fasting_insulin_non_latino_white",
+      "description": "Fasting plasma insulin (RIA), non-Latino white adults",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_non_latino_white"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 78.5,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 43.8,
+        "n": 26
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (pmol/L)', column 'Non-Latino White (n = 26)'",
+        "quote": "Fasting insulin (pmol/L) | 78.5 ± 43.8"
+      }
+    },
+    {
+      "id": "fasting_leptin_mexican_american",
+      "description": "Leptin, Mexican American adults. Table 1 does not state the sampling state or assay; entered on the fasted study-visit morning.",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_mexican_american"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 15.2,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.2,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 1, row 'Leptin (ng/mL)', column 'Mexican American (n = 16)'",
+        "quote": "Leptin (ng/mL) | 15.2 ± 11.2"
+      }
+    },
+    {
+      "id": "fasting_leptin_non_latino_white",
+      "description": "Leptin, non-Latino white adults. Table 1 does not state the sampling state or assay; entered on the fasted study-visit morning.",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_non_latino_white"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.2,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.2,
+        "n": 26
+      },
+      "location": {
+        "where": "Table 1, row 'Leptin (ng/mL)', column 'Non-Latino White (n = 26)'",
+        "quote": "Leptin (ng/mL) | 12.2 ± 10.2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma total adiponectin by ethnicity and sex, its ANCOVA estimates, and its associations with BMI, insulin sensitivity and diet (Tables 1-2, Results, Figures 1-2)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Acute insulin response from the frequently sampled IVGTT (Table 1); the glucose dose and sampling schedule are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Insulin sensitivity (Si) and disposition index from MINMOD, and HOMA2-IR (Table 1): statistics of model fits or calculators",
+      "missing": {
+        "kind": "operator",
+        "name": "model_derived_index"
+      }
+    },
+    {
+      "what": "Association of BMI with insulin sensitivity in each ethnic group, reported as R2 (Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "model_derived_index"
+      }
+    },
+    {
+      "what": "C-reactive protein by ethnicity (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "c_reactive_protein"
+      }
+    },
+    {
+      "what": "Waist circumference, visceral and subcutaneous adipose area, their ratio and lean mass (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_composition"
+      }
+    },
+    {
+      "what": "Self-reported habitual diet by ethnicity (Table 3), a description of intake and not a protocol meal",
+      "missing": {
+        "kind": "marker",
+        "name": "habitual_dietary_intake"
+      }
+    }
+  ]
+}

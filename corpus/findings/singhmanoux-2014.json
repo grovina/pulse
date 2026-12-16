@@ -1,0 +1,142 @@
+{
+  "paper": "singhmanoux-2014",
+  "citation": {
+    "authors": "Singh-Manoux A, Dugravot A, Elbaz A, et al.",
+    "title": "No evidence of a longitudinal association between diurnal cortisol patterns and cognition",
+    "journal": "Neurobiology of Aging",
+    "year": 2014,
+    "doi": "10.1016/j.neurobiolaging.2014.03.015",
+    "pmid": "24735831",
+    "pmcid": "PMC4099515"
+  },
+  "population": {
+    "n": 2541,
+    "sex": "male",
+    "age_years": {
+      "mean": 60.8,
+      "sd": 5.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "The 2541 men of the Whitehall II analytic sample (British civil service cohort) with salivary cortisol and cognitive data; the full sample was 3229 (79% men). People taking corticosteroids or female sex hormones, with cortisol values beyond 3 SD or with incomplete cortisol data were excluded. Age is mean (SD) for men from Table 1.",
+    "traits": [
+      {
+        "name": "ancestry_white",
+        "what": "95.0% white (men)",
+        "location": {
+          "where": "Table 1, row 'White, %', column Men",
+          "quote": "White, % | 95.0"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "awakening",
+      "description": "A normal weekday at home: saliva at waking and 30 minutes later. The arm starts asleep one hour before an assumed 07:00 waking (minute 60). The paper reports no meals; participants were told not to eat or drink for 15 minutes before each sample, and none is entered.",
+      "duration_min": 91,
+      "start_hour": 6.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "prefast_hours",
+        "sleep_wake"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "car_men",
+      "description": "Cortisol awakening response in men, 2002/2004: salivary cortisol 30 minutes after waking minus the waking sample",
+      "marker": "salivary_cortisol",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "awakening"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "baseline_window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 7.09,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.19,
+        "n": 2541
+      },
+      "location": {
+        "where": "Table 1, row 'CAR (nmol/L), M (SD)', column Men",
+        "quote": "CAR (nmol/L), M (SD) | 7.09 (11.19)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Cortisol awakening response in women (Table 1): the printed SD is far smaller than the men's and than the spread implied by the CAR tertile means in Table 2, so the cell appears unreliable",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Waking and bedtime cortisol by sex (Table 1): both carry a footnote marker whose text is not given, and these skewed variables were log transformed, so it is unclear whether the printed mean (SD) is arithmetic or geometric",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Mean cortisol over the day, area under the curve divided by the time from first to last sample, by sex (Table 1): the bedtime sampling time is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Diurnal slope of log cortisol against sample time, by sex (Table 1) and at both assessments (Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Mean waking, awakening response, mean and bedtime cortisol in 2002/2004 and 2007/2009 (Results), printed without a spread",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Cortisol means and SDs within tertiles, and tertiles of change between assessments (Tables 2 to 4)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Memory, reasoning and verbal fluency scores, and their regression on cortisol measures and APOE genotype (Tables 1 to 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "cognitive_performance"
+      }
+    }
+  ]
+}

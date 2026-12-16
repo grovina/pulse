@@ -1,0 +1,288 @@
+{
+  "paper": "kakuda-2013",
+  "citation": {
+    "authors": "Kakuda H, Kobayashi J, Nakato M et al.",
+    "title": "Short-Term Effect of Pitavastatin Treatment on Glucose and Lipid Metabolism and Oxidative Stress in Fasting and Postprandial State Using a Test Meal in Japanese Men",
+    "journal": "Cholesterol",
+    "year": 2013,
+    "doi": "10.1155/2013/314170",
+    "pmid": "24386561",
+    "pmcid": "PMC3872376"
+  },
+  "population": {
+    "n": 10,
+    "sex": "male",
+    "age_years": {
+      "mean": 33.9,
+      "sd": 10.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.0,
+      "sd": 8.3,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Ten Japanese men who had not received medication, studied before pitavastatin. Age and BMI are the mean ± SD of Methods 2.1. Table 1 gives a median BMI of 23.4 (IQR 21.3-29.2) for the same men. The Discussion calls them men with abdominal obesity; no screening for health or glucose tolerance is reported.",
+    "traits": [
+      {
+        "name": "ancestry_japanese",
+        "what": "Japanese men",
+        "location": {
+          "where": "Methods 2.1, Study Subjects",
+          "quote": "Japanese men, who agreed to undergo pitavastatin treatment and mixed meal test, were involved in this study"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "test_meal_week0",
+      "description": "JANEF E460F18 test meal (460 kcal; carbohydrate 56.5 g, protein 18 g, lipids 18 g) taken with 120 mL water over 10 min, after no food since 8 pm the day before; before any pitavastatin. Blood at 0, 60 and 120 min.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 56.5,
+          "fat_g": 18.0,
+          "protein_g": 18.0,
+          "food": "JANEF E460F18 test meal"
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted_week0",
+      "description": "The fasting sample before pitavastatin, after no food since 8 pm the day before; a short fasted run-in with no meal",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "meal_glucose_curve",
+      "description": "Plasma glucose at 0, 60 and 120 min after the test meal before pitavastatin. Means are printed on the plot; SDs are read from the error bars (about ±2 mg/dL reading error).",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "test_meal_week0"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 92.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 10.6,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 109.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 38.0,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 86.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 13.0,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2(a), 0 week series; means printed on the plot, SDs read from the error bars (the 0 min SD is also in Table 1)",
+        "quote": "Changes in each parameters related to glucose after oral loading of E460F18 (a), Glucose; (b), immunoreactive insulin; Data are presented as mean ± standard deviation."
+      }
+    },
+    {
+      "id": "meal_insulin_curve",
+      "description": "Serum immunoreactive insulin at 0, 60 and 120 min after the test meal before pitavastatin. Means are printed on the plot; SDs are read from the error bars (about ±2 µU/mL reading error).",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "test_meal_week0"
+      ],
+      "unit": "μU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 11.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 9.0,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 49.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 32.0,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 17.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 12.5,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2(b), 0 week series; means printed on the plot, SDs read from the error bars",
+        "quote": "Changes in each parameters related to glucose after oral loading of E460F18 (a), Glucose; (b), immunoreactive insulin; Data are presented as mean ± standard deviation."
+      }
+    },
+    {
+      "id": "meal_triglyceride_curve",
+      "description": "Serum triglycerides at 0, 60 and 120 min after the test meal before pitavastatin. Means are printed on the plot; SDs are read from the error bars (about ±4 mg/dL reading error).",
+      "marker": "triglycerides",
+      "statistic": "curve",
+      "protocols": [
+        "test_meal_week0"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 120,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 60.0,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 168,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 81.0,
+            "n": 10
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 192,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 81.0,
+            "n": 10
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1(a), 0 week series; means printed on the plot, SDs read from the error bars",
+        "quote": "Changes in each parameters related to lipids after oral loading of E460F18 (a),triglycerides; (b),remnant-like protein cholesterol; (c), apolipoprotein E; Data are presented as mean ± standard deviation."
+      }
+    },
+    {
+      "id": "fasting_ffa_week0",
+      "description": "Fasting free fatty acids before pitavastatin, the fasted value of Table 1",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_week0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.52,
+      "unit": "mEq/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.19,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, row 'FFA (mEq/L)', column '0 Weeks'",
+        "quote": "FFA (mEq/L) | 0.52 ± 0.19"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose, insulin and triglyceride time courses, and fasting FFA, after 4 weeks of pitavastatin 2 mg daily (Figures 1 and 2, Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "pitavastatin"
+      }
+    },
+    {
+      "what": "Glucose incremental area 0-120 min at both visits (Table 2); the header prints mg/dL with no time unit, and the 0 week series is entered as a curve",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Triglyceride and insulin incremental areas, median and interquartile range (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Fasting insulin, triglycerides and HOMA-R as median and interquartile range (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Total, LDL and HDL cholesterol, remnant-like particle cholesterol, and apolipoproteins AI, B and E, fasting and after the meal (Table 1, Table 2, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Urinary 8-OHdG and isoprostane, fasting and after the meal (Table 1, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "isoprostane"
+      }
+    },
+    {
+      "what": "High-sensitivity CRP (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "crp"
+      }
+    },
+    {
+      "what": "Serum uric acid, creatinine, creatinine and uric acid clearances, eGFR and albumin/creatinine ratio (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "renal_function"
+      }
+    }
+  ]
+}

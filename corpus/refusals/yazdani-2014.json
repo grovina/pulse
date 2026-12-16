@@ -1,0 +1,74 @@
+{
+  "paper": "yazdani-2014",
+  "citation": {
+    "authors": "Yazdani S, Sharbatdaran M, Abedi Samakoosh M, et al.",
+    "title": "Glucose Tolerance and lipid profile changes after surgical menopause",
+    "journal": "Caspian Journal of Internal Medicine",
+    "year": 2014,
+    "pmid": "24778788",
+    "pmcid": "PMC3992239"
+  },
+  "reported": [
+    {
+      "what": "Fasting blood glucose before and 6 months after hysterectomy with bilateral salpingo-oophorectomy, printed as means with no spread",
+      "location": {
+        "where": "Table 1, row 'FBS (mg/dL)', columns Baseline and Six Months",
+        "quote": "FBS (mg/dL) | 89.4 | 92.6 | > 0.05"
+      }
+    },
+    {
+      "what": "Glucose in the 75 g oral glucose tolerance test (the text reads it as the 2-hour value) before and after surgery, means with no spread",
+      "location": {
+        "where": "Table 1, row 'GTT (mg/dL)', columns Baseline and Six Months",
+        "quote": "GTT (mg/dL) | 126.7 | 111.1 | 0.030"
+      }
+    },
+    {
+      "what": "Fasting insulin before and after surgery, means with no spread",
+      "location": {
+        "where": "Table 1, row 'Fasting Insulin (µUnit/ml)', columns Baseline and Six Months",
+        "quote": "Fasting Insulin (µUnit/ml) | 11.1 | 11.9 | > 0.05"
+      }
+    },
+    {
+      "what": "2-hour insulin in the oral glucose tolerance test before and after surgery, means with no spread",
+      "location": {
+        "where": "Table 1, row '2-Hour Insulin (µUnit/ml)', columns Baseline and Six Months",
+        "quote": "2-Hour Insulin (µUnit/ml) | 59.4 | 52.3 | > 0.05"
+      }
+    },
+    {
+      "what": "Serum triglycerides before and after surgery, means with no spread",
+      "location": {
+        "where": "Table 1, row 'TG (mg/dl)', columns Baseline and Six Months",
+        "quote": "TG (mg/dl) | 132.3 | 181.2 | 0.005"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol before and after surgery, means with no spread (the model also has no cholesterol series)",
+      "location": {
+        "where": "Table 1, row 'Total Cholesterol (mg/dl)' and the HDL and LDL rows below it",
+        "quote": "Total Cholesterol (mg/dl) | 177.4 | 206.7 | 0.0001"
+      }
+    },
+    {
+      "what": "Fasting insulin/glucose index and HOMA before and after surgery, derived indexes with no spread",
+      "location": {
+        "where": "Table 1, row 'HOMA', columns Baseline and Six Months",
+        "quote": "HOMA | 2.5 | 2.8 | > 0.05"
+      }
+    },
+    {
+      "what": "FSH before and after surgery, means with no spread (the model also has no FSH series)",
+      "location": {
+        "where": "Table 1, row 'FSH (mIU/ml)', columns Baseline and Six Months",
+        "quote": "FSH (mIU/ml) | 12.5 | 96.5 | 0.0001"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "Table 1 and the text give every outcome, before and after surgery, as a bare mean with at most a P value and no SD, SEM, CI or range (only age, parity and BMI carry a spread), so no glucose, insulin or triglyceride value can be entered as a finding."
+}

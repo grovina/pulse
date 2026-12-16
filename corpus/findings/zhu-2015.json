@@ -1,0 +1,370 @@
+{
+  "paper": "zhu-2015",
+  "citation": {
+    "authors": "Zhu C, Yang H, Geng Q, et al.",
+    "title": "Association of Oxidative Stress Biomarkers with Gestational Diabetes Mellitus in Pregnant Women: A Case-Control Study",
+    "journal": "PLoS ONE",
+    "year": 2015,
+    "doi": "10.1371/journal.pone.0126490",
+    "pmid": "25915047",
+    "pmcid": "PMC4411158"
+  },
+  "population": {
+    "n": 72,
+    "sex": "female",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 23.0,
+      "max": 40.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "72 pregnant women at about 24 to 28 weeks gestation in Guangzhou, China: 36 with gestational diabetes (GDM) and 36 matched non-GDM controls. The age range is the observed range for all 72. Age and BMI by group are in the protocol overrides. The BMI is the value Table 1 labels pre-pregnancy BMI; the Methods say it was determined at the first antenatal visit. Women with pre-existing diabetes, a hypertensive disorder, pre-eclampsia or a history of multiple pregnancies were excluded.",
+    "traits": [
+      {
+        "name": "pregnancy",
+        "what": "pregnant, about 24 to 28 weeks gestation",
+        "location": {
+          "where": "Results, Sociodemographic factors",
+          "quote": "with lengths of gestation ranging from 24 to 28 weeks"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_control",
+      "description": "75 g oral glucose after an overnight fast in non-GDM pregnant controls; 30 min fasted run-in, load at minute 30, samples before and 1 h after the load. The women ate a high carbohydrate diet for 3 days beforehand (grams not given, not entered).",
+      "duration_min": 91,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 30.44,
+          "sd": 3.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 20.45,
+          "sd": 2.18,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "ogtt_gdm",
+      "description": "The same 75 g OGTT in women diagnosed with gestational diabetes; 30 min fasted run-in, load at minute 30, samples before and 1 h after the load.",
+      "duration_min": 91,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 31.17,
+          "sd": 4.03,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 21.19,
+          "sd": 1.86,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "pregnancy",
+            "what": "pregnant, about 24 to 28 weeks gestation",
+            "location": {
+              "where": "Results, Sociodemographic factors",
+              "quote": "with lengths of gestation ranging from 24 to 28 weeks"
+            }
+          },
+          {
+            "name": "gestational_diabetes",
+            "what": "gestational diabetes mellitus diagnosed by 75 g OGTT (ADA 2011 criteria)",
+            "location": {
+              "where": "Materials and Methods, Study design",
+              "quote": "36 were diagnosed with GDM after overnight fasting followed by a 75 g glucose load"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose, non-GDM pregnant controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.31,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 2, row 'Plasma glucose (mmol/L)', Fasting, Control column",
+        "quote": "Plasma glucose (mmol/L) | 4.63 ± 0.55 | 4.20 ± 0.31"
+      }
+    },
+    {
+      "id": "control_1h_glucose",
+      "description": "Plasma glucose 1 h after 75 g glucose, non-GDM pregnant controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "value": 7.57,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.23,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 2, row 'Plasma glucose (mmol/L)', 1-h OGTT, Control column",
+        "quote": "Plasma glucose (mmol/L) | 4.63 ± 0.55 | 4.20 ± 0.31 | < 0.001 | 10.24 ± 1.33 | 7.57 ± 1.23"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting plasma insulin, non-GDM pregnant controls",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.8,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.79,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 2, row 'Insulin (μU/mL)', Fasting, Control column",
+        "quote": "Insulin (μU/mL) | 8.93 ± 3.80 | 6.80 ± 2.79"
+      }
+    },
+    {
+      "id": "control_1h_insulin",
+      "description": "Plasma insulin 1 h after 75 g glucose, non-GDM pregnant controls",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_control"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "value": 70.73,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 34.32,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 2, row 'Insulin (μU/mL)', 1-h OGTT, Control column",
+        "quote": "Insulin (μU/mL) | 8.93 ± 3.80 | 6.80 ± 2.79 | 0.008 | 89.18 ± 34.98 | 70.73 ± 34.32"
+      }
+    },
+    {
+      "id": "gdm_fasting_glucose",
+      "description": "Fasting plasma glucose, women with gestational diabetes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_gdm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.63,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.55,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 2, row 'Plasma glucose (mmol/L)', Fasting, Case column",
+        "quote": "Plasma glucose (mmol/L) | 4.63 ± 0.55"
+      }
+    },
+    {
+      "id": "gdm_1h_glucose",
+      "description": "Plasma glucose 1 h after 75 g glucose, women with gestational diabetes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_gdm"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "value": 10.24,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.33,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 2, row 'Plasma glucose (mmol/L)', 1-h OGTT, Case column",
+        "quote": "Plasma glucose (mmol/L) | 4.63 ± 0.55 | 4.20 ± 0.31 | < 0.001 | 10.24 ± 1.33"
+      }
+    },
+    {
+      "id": "gdm_fasting_insulin",
+      "description": "Fasting plasma insulin, women with gestational diabetes",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_gdm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.93,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.8,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 2, row 'Insulin (μU/mL)', Fasting, Case column",
+        "quote": "Insulin (μU/mL) | 8.93 ± 3.80"
+      }
+    },
+    {
+      "id": "gdm_1h_insulin",
+      "description": "Plasma insulin 1 h after 75 g glucose, women with gestational diabetes",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_gdm"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "value": 89.18,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 34.98,
+        "n": 36
+      },
+      "location": {
+        "where": "Table 2, row 'Insulin (μU/mL)', 1-h OGTT, Case column",
+        "quote": "Insulin (μU/mL) | 8.93 ± 3.80 | 6.80 ± 2.79 | 0.008 | 89.18 ± 34.98"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "HOMA-IR, HOMA-B, HOMA-ISI, insulinogenic index and corrected insulin response by group (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_insulin_index"
+      }
+    },
+    {
+      "what": "hs-CRP by group, fasting and 1 h after glucose (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "crp"
+      }
+    },
+    {
+      "what": "Ceruloplasmin, 3-nitrotyrosine and transferrin by group, fasting and 1 h (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "oxidative_stress_markers"
+      }
+    },
+    {
+      "what": "Red cell, reticulocyte, white cell and platelet counts and indices by group, fasting and 1 h (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "blood_cell_counts"
+      }
+    },
+    {
+      "what": "Spearman correlations of stress factors with HOMA-IR, HOMA-ISI and insulin in the pooled groups (Table 4)",
+      "missing": {
+        "kind": "operator",
+        "name": "spearman_correlation"
+      }
+    },
+    {
+      "what": "Pooled Pearson correlations among log-transformed insulin indices, fasting glucose and 1-h values (Results, Insulin function indices)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_of_log_values"
+      }
+    },
+    {
+      "what": "Logistic regression odds ratios for GDM and linear regression coefficients for ln(IR) and ln(ISI) (Tables 5 and 6)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    }
+  ]
+}

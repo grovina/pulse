@@ -1,0 +1,382 @@
+{
+  "paper": "weiss-2015",
+  "citation": {
+    "authors": "Weiss R, Magge SN, Santoro N, et al.",
+    "title": "Glucose Effectiveness in Obese Children: Relation to Degree of Obesity and Dysglycemia",
+    "journal": "Diabetes Care",
+    "year": 2015,
+    "doi": "10.2337/dc14-2183",
+    "pmid": "25633663",
+    "pmcid": "PMC4370330"
+  },
+  "population": {
+    "n": 1418,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "1,418 children and adolescents of the Yale Pathophysiology of Type 2 Diabetes in Youth Study (obese youth plus lean or overweight siblings), split by BMI z score into four weight categories. Age and BMI are given per arm from Table 1 (mean and SD).",
+    "traits": [
+      {
+        "name": "ancestry_white_african_american_and_hispanic",
+        "what": "Caucasian, African American and Hispanic",
+        "location": {
+          "where": "Table 1, row 'African American' under Ethnicity",
+          "quote": "African American | 24 | 35 | 223 | 250"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "lean_fasting",
+      "description": "Fasting sample before the OGTT, lean group (BMI z score below 1.65; 34 male, 53 female; all 87 with normal glucose tolerance)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 13.8,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.19,
+          "sd": 3.31,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy"
+      }
+    },
+    {
+      "name": "overweight_fasting",
+      "description": "Fasting sample before the OGTT, overweight group (BMI z score 1.65 to 2; 39 male, 92 female; 124 normal glucose tolerance, 7 IFG/IGT)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 13.4,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.95,
+          "sd": 2.64,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "moderately_obese_fasting",
+      "description": "Fasting sample before the OGTT, moderately obese group (BMI z score 2 to 2.5; 229 male, 392 female; 477 normal glucose tolerance, 126 IFG/IGT, 18 type 2 diabetes)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 13.4,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.97,
+          "sd": 4.3,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    },
+    {
+      "name": "severely_obese_fasting",
+      "description": "Fasting sample before the OGTT, severely obese group (BMI z score above 2.5; 285 male, 294 female; 440 normal glucose tolerance, 125 IFG/IGT, 13 type 2 diabetes)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 12.6,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 40.52,
+          "sd": 7.38,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "lean_fasting_glucose",
+      "description": "Fasting glucose, lean children and adolescents",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 90,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8,
+        "n": 87
+      },
+      "location": {
+        "where": "Table 1, column 'Lean (n = 87)'",
+        "quote": "Fasting glucose level (mg/dL) | 90 ± 8"
+      }
+    },
+    {
+      "id": "overweight_fasting_glucose",
+      "description": "Fasting glucose, overweight children and adolescents",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overweight_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 90,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7,
+        "n": 131
+      },
+      "location": {
+        "where": "Table 1, column 'Overweight (n = 131)'",
+        "quote": "Fasting glucose level (mg/dL) | 90 ± 8 | 90 ± 7"
+      }
+    },
+    {
+      "id": "moderately_obese_fasting_glucose",
+      "description": "Fasting glucose, moderately obese children and adolescents",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "moderately_obese_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 93,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9,
+        "n": 621
+      },
+      "location": {
+        "where": "Table 1, column 'Moderately obese (n = 621)'",
+        "quote": "Fasting glucose level (mg/dL) | 90 ± 8 | 90 ± 7 | 93 ± 9"
+      }
+    },
+    {
+      "id": "severely_obese_fasting_glucose",
+      "description": "Fasting glucose, severely obese children and adolescents",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "severely_obese_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 94,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10,
+        "n": 579
+      },
+      "location": {
+        "where": "Table 1, column 'Severely obese (n = 579)'",
+        "quote": "Fasting glucose level (mg/dL) | 90 ± 8 | 90 ± 7 | 93 ± 9 | 94 ± 10"
+      }
+    },
+    {
+      "id": "lean_fasting_insulin",
+      "description": "Fasting insulin, lean children and adolescents",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lean_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 18,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9,
+        "n": 87
+      },
+      "location": {
+        "where": "Table 1, column 'Lean (n = 87)'",
+        "quote": "Fasting insulin level (µU/mL) | 18 ± 9"
+      }
+    },
+    {
+      "id": "overweight_fasting_insulin",
+      "description": "Fasting insulin, overweight children and adolescents",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "overweight_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 25,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10,
+        "n": 131
+      },
+      "location": {
+        "where": "Table 1, column 'Overweight (n = 131)'",
+        "quote": "Fasting insulin level (µU/mL) | 18 ± 9 | 25 ± 10"
+      }
+    },
+    {
+      "id": "moderately_obese_fasting_insulin",
+      "description": "Fasting insulin, moderately obese children and adolescents",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "moderately_obese_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 34,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 23,
+        "n": 621
+      },
+      "location": {
+        "where": "Table 1, column 'Moderately obese (n = 621)'",
+        "quote": "Fasting insulin level (µU/mL) | 18 ± 9 | 25 ± 10 | 34 ± 23"
+      }
+    },
+    {
+      "id": "severely_obese_fasting_insulin",
+      "description": "Fasting insulin, severely obese children and adolescents",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "severely_obese_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 40,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 22,
+        "n": 579
+      },
+      "location": {
+        "where": "Table 1, column 'Severely obese (n = 579)'",
+        "quote": "Fasting insulin level (µU/mL) | 18 ± 9 | 25 ± 10 | 34 ± 23 | 40 ± 22"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "2-h OGTT glucose by weight category (Table 1); the glucose dose is not printed for the Yale cohort (1.75 g/kg up to 75 g is stated only for the CHOP validation cohort)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "OGTT-derived glucose effectiveness (oGE) by weight category and glucose tolerance, and IVGTT-derived GE in the validation cohort (Table 1, Results, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_effectiveness"
+      }
+    },
+    {
+      "what": "Insulinogenic index, Matsuda index and oral disposition index by weight category (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "2-h glucose by quartiles of oGE and oral disposition index (Figure 1)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Changes in oGE, weight, waist circumference and 2-h glucose over about 28 months of follow-up, and conversion to IGT (Results, Figure 3)",
+      "missing": {
+        "kind": "timescale",
+        "name": "months_of_follow_up"
+      }
+    },
+    {
+      "what": "Correlation of OGTT-derived with IVGTT-derived glucose effectiveness in the validation cohort (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "glucose_effectiveness"
+      }
+    }
+  ]
+}

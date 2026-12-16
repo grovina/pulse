@@ -1,0 +1,306 @@
+{
+  "paper": "wilson-2015",
+  "citation": {
+    "authors": "Wilson DA, Derraik JGB, Rowe DL, et al.",
+    "title": "Earlier Menarche Is Associated with Lower Insulin Sensitivity and Increased Adiposity in Young Adult Women",
+    "journal": "PLoS ONE",
+    "year": 2015,
+    "doi": "10.1371/journal.pone.0128427",
+    "pmid": "26061526",
+    "pmcid": "PMC4464528"
+  },
+  "population": {
+    "n": 54,
+    "sex": "female",
+    "age_years": {
+      "mean": 22.5,
+      "sd": 2.3,
+      "min": 20.1,
+      "max": 30.0
+    },
+    "bmi": {
+      "mean": 22.0,
+      "sd": 3.0,
+      "min": 18.0,
+      "max": 29.0
+    },
+    "status": "healthy",
+    "description": "54 healthy, childless, non-smoking young women in Auckland, with no oral contraceptives for 6 months and no obesity, studied in the early follicular phase (cycle days 5-10). 65% were New Zealand European; the rest included Asians, Indians and Pacific Islanders. Age and BMI are the pooled mean, SD and observed range. All three menarche arms use these pooled values because Table 1 fasting values are model-adjusted for age and total body fat percentage.",
+    "traits": [
+      {
+        "name": "ancestry_white_asian_indian_and_pacific_islander",
+        "what": "65% New Zealand European, the remainder including Asians, Indians and Pacific Islanders",
+        "location": {
+          "where": "Results, paragraph 1",
+          "quote": "Overall, 65% of participants were of New Zealand European ethnicity (with the remainder including Asians, Indians, and Pacific Islanders)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "average_menarche_fasting",
+      "description": "Fasting state before the FSIGT after a 12-hour overnight fast, women with menarche at >12.0 and <=13.0 years (n=28). The window spans the baseline samples at -20, -10 and 0 min.",
+      "duration_min": 21,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "early_menarche_fasting",
+      "description": "Fasting state before the FSIGT after a 12-hour overnight fast, women with menarche at <=11.0 years (n=13)",
+      "duration_min": 21,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "early_menarche",
+            "what": "age at menarche ≤11.0 years",
+            "location": {
+              "where": "Methods, Study design",
+              "quote": "participants were divided into three groups according to their age at menarche: Early (≤11.0 years)"
+            }
+          },
+          {
+            "name": "ancestry_white_asian_indian_and_pacific_islander",
+            "what": "65% New Zealand European, the remainder including Asians, Indians and Pacific Islanders",
+            "location": {
+              "where": "Results, paragraph 1",
+              "quote": "Overall, 65% of participants were of New Zealand European ethnicity (with the remainder including Asians, Indians, and Pacific Islanders)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "late_menarche_fasting",
+      "description": "Fasting state before the FSIGT after a 12-hour overnight fast, women with menarche at >=14.0 years (n=13)",
+      "duration_min": 21,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "late_menarche",
+            "what": "age at menarche ≥14.0 years",
+            "location": {
+              "where": "Abstract",
+              "quote": "Late (≥14.0 years, n=13)"
+            }
+          },
+          {
+            "name": "ancestry_white_asian_indian_and_pacific_islander",
+            "what": "65% New Zealand European, the remainder including Asians, Indians and Pacific Islanders",
+            "location": {
+              "where": "Results, paragraph 1",
+              "quote": "Overall, 65% of participants were of New Zealand European ethnicity (with the remainder including Asians, Indians, and Pacific Islanders)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "average_fasting_glucose",
+      "description": "Fasting plasma glucose, Average menarche group; back-transformed mean of log data, adjusted for age and total body fat percentage",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "average_menarche_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 21
+      },
+      "value": 4.7,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.5,
+        "high": 4.8,
+        "level": 95,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/l)', column Average",
+        "quote": "Glucose (mmol/l) | 4.7 (4.5–4.8)"
+      }
+    },
+    {
+      "id": "average_fasting_insulin",
+      "description": "Fasting plasma insulin, Average menarche group; back-transformed mean of log data, adjusted for age and total body fat percentage",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "average_menarche_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 21
+      },
+      "value": 4.5,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 3.8,
+        "high": 5.3,
+        "level": 95,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (mU/l)', column Average",
+        "quote": "Insulin (mU/l) | 4.5 (3.8–5.3)"
+      }
+    },
+    {
+      "id": "early_fasting_glucose",
+      "description": "Fasting plasma glucose, Early menarche group; back-transformed mean of log data, adjusted for age and total body fat percentage",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "early_menarche_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 21
+      },
+      "value": 4.7,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.5,
+        "high": 5.0,
+        "level": 95,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/l)', column Early",
+        "quote": "Glucose (mmol/l) | 4.7 (4.5–5.0)"
+      }
+    },
+    {
+      "id": "early_fasting_insulin",
+      "description": "Fasting plasma insulin, Early menarche group; back-transformed mean of log data, adjusted for age and total body fat percentage",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "early_menarche_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 21
+      },
+      "value": 5.0,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 3.9,
+        "high": 6.4,
+        "level": 95,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (mU/l)', column Early",
+        "quote": "Insulin (mU/l) | 5.0 (3.9–6.4)"
+      }
+    },
+    {
+      "id": "late_fasting_glucose",
+      "description": "Fasting plasma glucose, Late menarche group; back-transformed mean of log data, adjusted for age and total body fat percentage",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "late_menarche_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 21
+      },
+      "value": 4.6,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.4,
+        "high": 4.9,
+        "level": 95,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mmol/l)', column Late",
+        "quote": "Glucose (mmol/l) | 4.6 (4.4–4.9)"
+      }
+    },
+    {
+      "id": "late_fasting_insulin",
+      "description": "Fasting plasma insulin, Late menarche group; back-transformed mean of log data, adjusted for age and total body fat percentage",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "late_menarche_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 21
+      },
+      "value": 4.5,
+      "unit": "mU/l",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 3.5,
+        "high": 5.8,
+        "level": 95,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (mU/l)', column Late",
+        "quote": "Insulin (mU/l) | 4.5 (3.5–5.8)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Acute insulin response over the first 10 min of the FSIGT in the three groups (Results and Figure 1); printed in mU/l for an integrated quantity, with no time unit, sampling rule or baseline treatment",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Minimal-model insulin sensitivity, glucose effectiveness and disposition index in the three groups (Results and Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Total body fat, truncal fat and fat-free mass as percentages in the three groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_fat_percentage"
+      }
+    },
+    {
+      "what": "Linear regression slopes and r2 of insulin sensitivity, acute insulin response and adiposity measures on age at menarche (Results, Linear associations)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    }
+  ]
+}

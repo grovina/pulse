@@ -1,0 +1,162 @@
+{
+  "paper": "rydstedt-2013",
+  "citation": {
+    "authors": "Rydstedt LW, Devereux JJ",
+    "title": "Psychosocial Job Strain and Sleep Quality Interaction Leading to Insufficient Recovery",
+    "journal": "International Journal of Environmental Research and Public Health",
+    "year": 2013,
+    "doi": "10.3390/ijerph10115863",
+    "pmid": "24196305",
+    "pmcid": "PMC3863875"
+  },
+  "population": {
+    "n": 76,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 45.8,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "76 British white-collar employees (52 men, 24 women), mean age 45.8 years. No health screening is reported. Saliva was sampled at home over 7 consecutive days (working week and weekend).",
+    "traits": [
+      {
+        "name": "ancestry_british",
+        "what": "British employees in white-collar occupations",
+        "location": {
+          "where": "Section 2.1, Participants",
+          "quote": "The final sample for this study consisted of 76 British employees in white-collar occupations"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "evening_to_awakening",
+      "description": "An ordinary day at home: the arm starts at 21:00, the evening saliva sample is at 22:00 (minute 60), sleep runs from 23:00 to 07:00, and the awakening sample is at 07:00 (minute 600). Bed and waking times were kept in diaries but are not reported; meals are not reported and none are entered.",
+      "duration_min": 601,
+      "start_hour": 21.0,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 600,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "sleep_wake"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "awakening_salivary_cortisol",
+      "description": "Salivary cortisol on awakening, each person's mean over 7 days (nmol/L, unit from Methods). Outliers of 3 SD or more were replaced with the person's work-week mean.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "evening_to_awakening"
+      ],
+      "window": {
+        "start_min": 600,
+        "end_min": 601
+      },
+      "value": 19.99,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.69,
+        "n": 76
+      },
+      "location": {
+        "where": "Table 1, row '1 Morning Cortisol', columns M and Sd",
+        "quote": "1 Morning Cortisol | 19.99 | 5.69"
+      }
+    },
+    {
+      "id": "evening_salivary_cortisol_2200",
+      "description": "Salivary cortisol at 22:00, each person's mean over 7 days (nmol/L, unit from Methods)",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "evening_to_awakening"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 2.02,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.01,
+        "n": 76
+      },
+      "location": {
+        "where": "Table 1, row '2 Evening Cortisol', columns M and Sd",
+        "quote": "2 Evening Cortisol | 2.02 | 1.01"
+      }
+    },
+    {
+      "id": "awakening_salivary_cortisol_spread",
+      "description": "Between-person SD of the 7-day mean salivary cortisol on awakening",
+      "marker": "salivary_cortisol",
+      "statistic": "spread",
+      "protocols": [
+        "evening_to_awakening"
+      ],
+      "window": {
+        "start_min": 600,
+        "end_min": 601
+      },
+      "value": 5.69,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 76
+      },
+      "location": {
+        "where": "Table 1, row '1 Morning Cortisol', column Sd",
+        "quote": "1 Morning Cortisol | 19.99 | 5.69"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Between-person SD of the 7-day mean salivary cortisol at 22:00 (Table 1, row '2 Evening Cortisol', column Sd): the model's prediction did not move with its parameters at the admission gate",
+      "missing": {
+        "kind": "operator",
+        "name": "spread_not_moved_by_parameters"
+      }
+    },
+    {
+      "what": "Morning and evening cortisol by job strain and sleep quality groups, with their main and interaction effects (Table 2, Figure 1, Discussion)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Correlation of morning with evening salivary cortisol across people (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_between_windows"
+      }
+    },
+    {
+      "what": "Correlations of job strain and PSQI score with morning and evening cortisol (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_and_sleep_quality_scores"
+      }
+    }
+  ]
+}

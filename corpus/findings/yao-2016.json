@@ -1,0 +1,232 @@
+{
+  "paper": "yao-2016",
+  "citation": {
+    "authors": "Yao Z, Zhang L, Jiang C et al.",
+    "title": "Stronger cortisol response to acute psychosocial stress is correlated with larger decrease in temporal sensitivity",
+    "journal": "PeerJ",
+    "year": 2016,
+    "doi": "10.7717/peerj.2061",
+    "pmid": "27257544",
+    "pmcid": "PMC4888297"
+  },
+  "population": {
+    "n": 24,
+    "sex": "male",
+    "age_years": {
+      "mean": 21.21,
+      "sd": 1.22,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.48,
+      "sd": 2.05,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "The control group of healthy male students recruited from universities in Beijing (24 analysed of 27; three excluded for missing or outlying salivary cortisol). Age and BMI are the control group's mean and SD (Methods, Participants). The age range of 18-24 years is printed only for all 67 recruits."
+  },
+  "protocols": [
+    {
+      "name": "control_session",
+      "description": "Afternoon laboratory session of the control group. Minute 0 is arrival, 30 min before the control task (paper time -30). Quiet rest, then a computer time-perception task, then a non-stressful control task at paper time 0-15 min (article preparation, a speech alone to a camera, simple written arithmetic; not entered as an input), then follow-up to paper time +50 min. Participants had nothing but water for at least 2 h before; no meal is described or entered. Arm minute = paper time + 30.",
+      "duration_min": 80,
+      "start_hour": 15.0,
+      "meals": [],
+      "prefast_hours": 2,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_salivary_cortisol_curve",
+      "description": "Salivary cortisol in the control group at paper times -5, 15, 25 and 45 min relative to the start of the control task (arm minutes 25, 45, 55, 75). Means and SEM bars were read from the plot, to about 0.15 nmol/L.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "control_session"
+      ],
+      "unit": "nmol/l",
+      "points": [
+        {
+          "t_min": 25,
+          "value": 8.35,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.62,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 8.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.95,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 55,
+          "value": 7.85,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.71,
+            "n": 24
+          }
+        },
+        {
+          "t_min": 75,
+          "value": 6.75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.69,
+            "n": 24
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2, control group (grey dashed line), values and SEM bars read from the plot",
+        "quote": "Salivary cortisol concentrations across the experiment for the stress group and the control group.Error bars are SEM. * denotes significant group difference (p < 0.05)."
+      }
+    },
+    {
+      "id": "control_hr_pre",
+      "description": "Heart rate over 5 min of recording before the control task. The window is placed at paper time -10 to -5 min; the exact placement is inferred from Figure 1.",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_session"
+      ],
+      "window": {
+        "start_min": 20,
+        "end_min": 25
+      },
+      "value": 69.9,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.2,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, row 'HR (bmp), Control', column 'Pre'",
+        "quote": "HR (bmp) | Control | 69.9 (±10.2)"
+      }
+    },
+    {
+      "id": "control_hr_post1",
+      "description": "Heart rate over 5 min of recording immediately after the control task (window placed at paper time 15 to 20 min)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_session"
+      ],
+      "window": {
+        "start_min": 45,
+        "end_min": 50
+      },
+      "value": 71.5,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.3,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, row 'HR (bmp), Control', column 'Post1'",
+        "quote": "HR (bmp) | Control | 69.9 (±10.2) | 75.4 (±9.7) | 71.5 (±9.3)"
+      }
+    },
+    {
+      "id": "control_hr_post2",
+      "description": "Heart rate over 5 min of recording from 25 min after the onset of the control task (window placed at paper time 25 to 30 min)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_session"
+      ],
+      "window": {
+        "start_min": 55,
+        "end_min": 60
+      },
+      "value": 71.4,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.5,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, row 'HR (bmp), Control', column 'Post2'",
+        "quote": "HR (bmp) | Control | 69.9 (±10.2) | 75.4 (±9.7) | 71.5 (±9.3) | 71.4 (±9.5)"
+      }
+    },
+    {
+      "id": "control_hr_post3",
+      "description": "Heart rate over 5 min of recording from 45 min after the onset of the control task (window placed at paper time 45 to 50 min)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_session"
+      ],
+      "window": {
+        "start_min": 75,
+        "end_min": 80
+      },
+      "value": 70.3,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.2,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, row 'HR (bmp), Control', column 'Post3'",
+        "quote": "HR (bmp) | Control | 69.9 (±10.2) | 75.4 (±9.7) | 71.5 (±9.3) | 71.4 (±9.5) | 70.3 (±9.2)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Stress group salivary cortisol after the Trier Social Stress Test (Figure 2) and heart rate during and after it (Table 1), and the stress-versus-control comparisons",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Heart rate during the 15 min control task (speech and written arithmetic), Table 1, column 'During', control group",
+      "missing": {
+        "kind": "input",
+        "name": "mental_task"
+      }
+    },
+    {
+      "what": "Stress group pre-treatment salivary cortisol (Figure 2) and heart rate (Table 1): a randomised group in the same state as the control arm, which the model cannot tell apart from it",
+      "missing": {
+        "kind": "population",
+        "name": "randomised_parallel_group_baseline"
+      }
+    },
+    {
+      "what": "Correlations of salivary cortisol AUCi with changes in Weber ratio and bisection point (Results, Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "time_perception"
+      }
+    },
+    {
+      "what": "Temporal bisection performance: proportion of long responses, bisection point and Weber ratio (Table 2, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "time_perception"
+      }
+    }
+  ]
+}

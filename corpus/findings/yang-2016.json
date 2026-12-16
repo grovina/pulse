@@ -1,0 +1,141 @@
+{
+  "paper": "yang-2016",
+  "citation": {
+    "authors": "Yang HK, Ha HS, Rhee M, et al.",
+    "title": "Predictive Value of Glucose Parameters Obtained From Oral Glucose Tolerance Tests in Identifying Individuals at High Risk for the Development of Diabetes in Korean Population",
+    "journal": "Medicine",
+    "year": 2016,
+    "doi": "10.1097/md.0000000000003053",
+    "pmid": "26962830",
+    "pmcid": "PMC4998911"
+  },
+  "population": {
+    "n": 1009,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 65.3,
+      "sd": 10.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.2,
+      "sd": 3.18,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Diabetes nonconverters of the community-based Chungju Metabolic disease Cohort (rural Korea): no diabetes at the baseline OGTT or at the 4-year follow-up. n = 1126 total minus 117 converters. Baseline normal glucose tolerance in 56.6%, so the group includes impaired fasting glucose and impaired glucose tolerance. Age is that of all 1126 subjects (65.3 ± 0.3 years, mean ± SE; SD computed as SE x sqrt(1126)). BMI is the nonconverters' baseline value (24.2 ± 0.1 kg/m2; SD computed as SE x sqrt(1009)). Enrolment was at age 40 years or older.",
+    "traits": [
+      {
+        "name": "ancestry_korean",
+        "what": "Korean community cohort, rural area of Chungju City",
+        "location": {
+          "where": "Methods, Subjects and Methods",
+          "quote": "participants aged ≥ 40 years who are living in the rural area of Chungju City, Korea"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "Baseline 75 g oral glucose tolerance test after a fast of at least 12 hours; samples at 0, 30 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_insulin_curve_nonconverters",
+      "description": "Serum insulin at 30 and 120 min of the baseline 75 g OGTT in diabetes nonconverters (means ± standard errors), read from the plot. Means are read to about ±8 pmol/L. The SE of 7 pmol/L is an approximate reading of bars that extend only slightly beyond the markers. The 0 min point is omitted because its bar is hidden.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 198.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7.0,
+            "n": 1009
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 211.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7.0,
+            "n": 1009
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A, insulin panel, diabetes nonconverter (filled circles); read from the plot",
+        "quote": "The baseline profiles of glucose, insulin, and insulin-to-glucose ratio during a 75 g oral glucose tolerance test in diabetes converters and nonconverters (A)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose at 0, 30 and 120 min in diabetes nonconverters (Figure 1A): standard error bars are hidden inside the markers, so no uncertainty can be read",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Fasting (0 min) serum insulin in diabetes nonconverters (Figure 1A): standard error bar is hidden inside the marker",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Glucose, insulin and insulin-to-glucose ratio curves of the 117 diabetes converters (Figure 1A): a group separated from the nonconverters by later diabetes status, which sex, age and BMI cannot express",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Glucose and insulin curves by low and high 120-0 min glucose difference and by low and high 30 min glucose (Figure 1B and 1C)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Glucose and insulin areas under the curve, insulin secretion and sensitivity indices at baseline and 4-year follow-up, and baseline characteristics such as blood pressure and lipids (Tables 2, 3 and 5; the table bodies are absent from the supplied text)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "ROC areas, cutoff values and odds ratios for incident diabetes (Tables 1 and 4, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "threshold_crossing"
+      }
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "paper": "shimabukuro-2016",
+  "citation": {
+    "authors": "Shimabukuro M, Higa N, Masuzaki H et al.",
+    "title": "Impact of individual metabolic risk components or its clustering on endothelial and smooth muscle cell function in men",
+    "journal": "Cardiovascular Diabetology",
+    "year": 2016,
+    "doi": "10.1186/s12933-016-0394-5",
+    "pmid": "27188597",
+    "pmcid": "PMC4869187"
+  },
+  "population": {
+    "n": 37,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "37 men: 18 without metabolic syndrome (control) and 19 with metabolic syndrome (IDF definition, Japanese waist criterion). Both arms include men with type 2 diabetes. The Discussion prints 12/18 for the MS group and 4/19 for controls, denominators that do not match the group sizes. Pooled age and BMI are not printed, so each arm carries its own Table 1 values. Subjects on insulin or oral antidiabetic drugs were excluded."
+  },
+  "protocols": [
+    {
+      "name": "control_fasted",
+      "description": "Control men (no metabolic syndrome), fasted morning baseline values from Table 1 (time of sampling not stated)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 48.0,
+          "sd": 15.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.1,
+          "sd": 2.3,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "part of the control group has type 2 diabetes (printed as 4/19, 21 %)",
+            "location": {
+              "where": "Discussion, Impact of individual metabolic risk components",
+              "quote": "type 2 diabetes mellitus was prevalent in the MS group (12/18, 67 %) than in the control group (4/19, 21 %)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ms_fasted",
+      "description": "Men with metabolic syndrome, fasted morning baseline values from Table 1 (time of sampling not stated)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 51.0,
+          "sd": 9.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.8,
+          "sd": 2.7,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "metabolic_syndrome",
+            "what": "metabolic syndrome as per the IDF consensus statement",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "A subject was defined as having metabolic syndrome as per the guidelines outlined in the IDF consensus statement"
+            }
+          },
+          {
+            "name": "type_2_diabetes",
+            "what": "most of the metabolic syndrome group has type 2 diabetes (printed as 12/18, 67 %)",
+            "location": {
+              "where": "Discussion, Impact of individual metabolic risk components",
+              "quote": "type 2 diabetes mellitus was prevalent in the MS group (12/18, 67 %) than in the control group (4/19, 21 %)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_glucose",
+      "description": "Fasting glucose, control group (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.6,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Control column",
+        "quote": "Glucose (mmol/L) | 5.7 ± 1.6 | 7.5 ± 2.7"
+      }
+    },
+    {
+      "id": "ms_glucose",
+      "description": "Fasting glucose, metabolic syndrome group (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ms_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.7,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Metabolic syndrome column",
+        "quote": "Glucose (mmol/L) | 5.7 ± 1.6 | 7.5 ± 2.7"
+      }
+    },
+    {
+      "id": "control_insulin",
+      "description": "Fasting insulin, control group (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 44.5,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 28.9,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Control column",
+        "quote": "Insulin (pmol/L) | 44.5 ± 28.9 | 79.0 ± 42.0"
+      }
+    },
+    {
+      "id": "ms_insulin",
+      "description": "Fasting insulin, metabolic syndrome group (Table 1)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ms_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 79.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 42.0,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Metabolic syndrome column",
+        "quote": "Insulin (pmol/L) | 44.5 ± 28.9 | 79.0 ± 42.0"
+      }
+    },
+    {
+      "id": "control_triglycerides",
+      "description": "Fasting triglycerides, control group (Table 1)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.12,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.7,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Control column",
+        "quote": "Triglyceride (mmol/L) | 1.12 ± 0.70 | 2.53 ± 1.04"
+      }
+    },
+    {
+      "id": "ms_triglycerides",
+      "description": "Fasting triglycerides, metabolic syndrome group (Table 1)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ms_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.53,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.04,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Metabolic syndrome column",
+        "quote": "Triglyceride (mmol/L) | 1.12 ± 0.70 | 2.53 ± 1.04"
+      }
+    },
+    {
+      "id": "control_sbp",
+      "description": "Systolic blood pressure, control group (Table 1)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 121,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Control column",
+        "quote": "Systolic blood pressure (mm Hg) | 121 ± 13 | 134 ± 19"
+      }
+    },
+    {
+      "id": "ms_sbp",
+      "description": "Systolic blood pressure, metabolic syndrome group (Table 1)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ms_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 134,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 19,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Metabolic syndrome column",
+        "quote": "Systolic blood pressure (mm Hg) | 121 ± 13 | 134 ± 19"
+      }
+    },
+    {
+      "id": "control_dbp",
+      "description": "Diastolic blood pressure, control group (Table 1)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 74,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Control column",
+        "quote": "Diastolic blood pressure (mm Hg) | 74 ± 7 | 81 ± 10"
+      }
+    },
+    {
+      "id": "ms_dbp",
+      "description": "Diastolic blood pressure, metabolic syndrome group (Table 1)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ms_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 81,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Metabolic syndrome column",
+        "quote": "Diastolic blood pressure (mm Hg) | 74 ± 7 | 81 ± 10"
+      }
+    },
+    {
+      "id": "control_hr",
+      "description": "Heart rate, control group (Table 1)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 68,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Control column",
+        "quote": "Heart rate (beats/min) | 68 ± 8 | 68 ± 11"
+      }
+    },
+    {
+      "id": "ms_hr",
+      "description": "Heart rate, metabolic syndrome group (Table 1)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ms_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 68,
+      "unit": "beats/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, Metabolic syndrome column",
+        "quote": "Heart rate (beats/min) | 68 ± 8 | 68 ± 11"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Forearm blood flow responses to intra-arterial acetylcholine, with or without L-NMMA, and to sodium nitroprusside (Results, Fig. 1)",
+      "missing": {
+        "kind": "input",
+        "name": "intra_arterial_vasoactive_infusion"
+      }
+    },
+    {
+      "what": "Forearm blood flow as a measured quantity: basal, maximal and L-NMMA difference, by MS and by diabetes status (Results, Discussion, Fig. 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "forearm_blood_flow"
+      }
+    },
+    {
+      "what": "Whole-body insulin sensitivity M from the euglycemic clamp (Table 1); insulin is given as an infusion rate and no plasma insulin plateau is printed",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "HbA1c, LDL and HDL cholesterol, adiponectin, body weight, waist circumference (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Simple regressions of forearm blood flow on metabolic components, fat areas, adiponectin and M (Figs. 2 and 3), and multivariate regressions (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "forearm_blood_flow"
+      }
+    },
+    {
+      "what": "Vascular reactivity by number of metabolic components, with and without visceral obesity (Fig. 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "forearm_blood_flow"
+      }
+    }
+  ]
+}

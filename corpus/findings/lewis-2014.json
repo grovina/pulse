@@ -1,0 +1,307 @@
+{
+  "paper": "lewis-2014",
+  "citation": {
+    "authors": "Lewis JE, Lantigua L, Atlas SE, et al.",
+    "title": "A cross-sectional assessment to detect type 2 diabetes with endothelial and autonomic nervous system markers using a novel system",
+    "journal": "Journal of Diabetes and Metabolic Disorders",
+    "year": 2014,
+    "doi": "10.1186/s40200-014-0118-x",
+    "pmid": "25530952",
+    "pmcid": "PMC4271477"
+  },
+  "population": {
+    "n": 49,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "49 analysed subjects in two groups: 25 healthy controls (12 male, 13 female) and 24 patients with type 2 diabetes on standard treatment (12 male, 12 female). Age, BMI, status and traits are given per arm from Results and Table 1."
+  },
+  "protocols": [
+    {
+      "name": "healthy_fasted",
+      "description": "Healthy controls after a fast of at least 8 hours: fasting plasma glucose and blood pressure. The paper does not say when blood pressure was measured.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 37.0,
+          "sd": 17.5,
+          "min": 18.0,
+          "max": 78.0
+        },
+        "bmi": {
+          "mean": 26.1,
+          "sd": 5.6,
+          "min": 17.2,
+          "max": 43.6
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_hispanic_and_non_hispanic_white",
+            "what": "Hispanic 13 (52%), White, non-Hispanic 11 (44%), Middle Eastern 1 (4%)",
+            "location": {
+              "where": "Table 1, row 'Race/Ethnicity, Hispanic', column 'Healthy controls'",
+              "quote": "Race/Ethnicity | Hispanic | 13 (54%) | 13 (52%)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "t2d_fasted",
+      "description": "Patients with type 2 diabetes on their usual treatment, after a fast of at least 8 hours: fasting plasma glucose and blood pressure. The paper does not say when blood pressure was measured.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 48.9,
+          "sd": 11.0,
+          "min": 30.0,
+          "max": 72.0
+        },
+        "bmi": {
+          "mean": 34.6,
+          "sd": 8.3,
+          "min": 23.3,
+          "max": 56.1
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes mellitus patients currently undergoing standard treatment",
+            "location": {
+              "where": "Results, Sociodemographics and health variables",
+              "quote": "The twenty-four type 2 diabetes mellitus patients currently undergoing standard treatment"
+            }
+          },
+          {
+            "name": "glucose_lowering_medication",
+            "what": "metformin (68%), a secretagogue (28%), insulin (5%)",
+            "location": {
+              "where": "Results, Sociodemographics and health variables",
+              "quote": "The primary treatments for the type 2 diabetes mellitus patients were: metformin (68%; n = 16), a secretagogue (28%; n = 7), insulin (5%; n = 1)"
+            }
+          },
+          {
+            "name": "antihypertensive_medication",
+            "what": "an antihypertensive (36%; n = 9)",
+            "location": {
+              "where": "Results, Sociodemographics and health variables",
+              "quote": "and an antihypertensive (36%; n = 9)"
+            }
+          },
+          {
+            "name": "ancestry_hispanic_and_african_american",
+            "what": "Hispanic 13 (54%), Black, non-Hispanic 9 (38%), White, non-Hispanic 1 (4%), Asian 1 (4%)",
+            "location": {
+              "where": "Table 1, row 'Race/Ethnicity, Black, non-Hispanic', column 'Diabetes patients'",
+              "quote": "Race/Ethnicity | Black, non-Hispanic | 9 (38%) | 0"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "healthy_fasting_glucose",
+      "description": "Fasting plasma glucose in healthy controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "healthy_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 85.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.9,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, row 'FPG (mg/dL)', column 'Healthy controls (n = 25)'",
+        "quote": "FPG (mg/dL) | 85.2 ± 6.9 (72, 105)"
+      }
+    },
+    {
+      "id": "healthy_sbp",
+      "description": "Systolic blood pressure in healthy controls. The printed range minimum (4) is evidently a misprint; only the mean and SD are used.",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "healthy_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 120.4,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.2,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, row 'SBP (mm Hg)', column 'Healthy controls (n = 25)'",
+        "quote": "SBP (mm Hg) | 120.4 ± 14.2 (4, 165)"
+      }
+    },
+    {
+      "id": "healthy_dbp",
+      "description": "Diastolic blood pressure in healthy controls",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "healthy_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 75.1,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.5,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, row 'DBP (mm Hg)', column 'Healthy controls (n = 25)'",
+        "quote": "DBP (mm Hg) | 75.1 ± 12.5 (52, 104)"
+      }
+    },
+    {
+      "id": "t2d_fasting_glucose",
+      "description": "Fasting plasma glucose in treated patients with type 2 diabetes",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 131.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 50.1,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, row 'FPG (mg/dL)', column 'Diabetes patients (n = 24)'",
+        "quote": "FPG (mg/dL) | 131.7 ± 50.1 (79, 243)"
+      }
+    },
+    {
+      "id": "t2d_sbp",
+      "description": "Systolic blood pressure in treated patients with type 2 diabetes",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 138.1,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 18.6,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, row 'SBP (mm Hg)', column 'Diabetes patients (n = 24)'",
+        "quote": "SBP (mm Hg) | 138.1 ± 18.6 (102, 194)"
+      }
+    },
+    {
+      "id": "t2d_dbp",
+      "description": "Diastolic blood pressure in treated patients with type 2 diabetes",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 79.6,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.9,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 1, row 'DBP (mm Hg)', column 'Diabetes patients (n = 24)'",
+        "quote": "DBP (mm Hg) | 79.6 ± 8.9 (63, 96)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose, insulin and C-peptide from the 2-hour OGTT in healthy controls: no group means or spreads are printed, and the glucose load is not stated (Methods, Results)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Individual 120-min OGTT glucose values of the five controls with pre-diabetes or diabetes: a subgroup selected by the measurement itself (Results)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Correlations of 120-min glucose, insulin and C-peptide with the cardiometabolic risk score and the photoplethysmography index (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "cardiometabolic_risk_score"
+      }
+    },
+    {
+      "what": "Device-derived autonomic and vascular indices (PTGi, PTGVLFi) by group, and their ROC results (Results, Figures 4-6)",
+      "missing": {
+        "kind": "marker",
+        "name": "ptg_hrv_indices"
+      }
+    },
+    {
+      "what": "Glycated haemoglobin in the patients with type 2 diabetes (Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    }
+  ]
+}

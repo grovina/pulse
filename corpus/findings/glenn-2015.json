@@ -1,0 +1,151 @@
+{
+  "paper": "glenn-2015",
+  "citation": {
+    "authors": "Glenn TC, Martin NA, Horning MA, et al.",
+    "title": "Lactate: Brain Fuel in Human Traumatic Brain Injury: A Comparison with Normal Healthy Control Subjects",
+    "journal": "Journal of Neurotrauma",
+    "year": 2015,
+    "doi": "10.1089/neu.2014.3483",
+    "pmid": "25594628",
+    "pmcid": "PMC4530406"
+  },
+  "population": {
+    "n": 6,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 28.2,
+      "sd": 8.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "healthy",
+    "description": "Six healthy, nonsmoking, weight-stable control volunteers (5 male, 1 female), screened by health history questionnaire and physical examination; body weight 66.2±9.2 kg. The 12 traumatic brain injury patients are not entered."
+  },
+  "protocols": [
+    {
+      "name": "control_rest_tracer",
+      "description": "Healthy controls semisupine with arterial and jugular bulb catheters, primed continuous infusion of D2-glucose (2 mg/min) and [3-13C]lactate (priming bolus 23 times 2.5 mg/min); samples every 60 min for 3 h. The tracer doses are not entered as inputs. No meal or fasting state is reported for the controls; a fasted arm is assumed.",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_arterial_glucose",
+      "description": "Arterial blood glucose in resting healthy controls over the 3 h study (samples at 60, 120 and 180 min). Table 1 labels the spread SE, but the control range in Figure 1A (about 90-130 mg/dL, n=6) cannot give an SE of 11.7, so it is entered as SD.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_rest_tracer"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 181
+      },
+      "value": 107.6,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.7,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, row 'Arterial [glucose] (mg/dL)', column 'Healthy controls'; spread kind checked against Figure 1A",
+        "quote": "Arterial [glucose] (mg/dL) | 113.5±32.6 | 107.6±11.7"
+      }
+    },
+    {
+      "id": "control_arterial_lactate",
+      "description": "Arterial blood lactate in resting healthy controls over the 3 h study (samples at 60, 120 and 180 min). Table 1 labels the spread SE, but the control range in Figure 1B (about 5.4-15.5 mg/dL, n=6) cannot give an SE of 3.6, so it is entered as SD.",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_rest_tracer"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 181
+      },
+      "value": 10.3,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.6,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, row 'Arterial [lactate] (mg/dL)', column 'Healthy controls'; spread kind checked against Figure 1B",
+        "quote": "Arterial [lactate] (mg/dL) | 8.44±2.9 | 10.3±3.6"
+      }
+    },
+    {
+      "id": "control_arterial_o2_saturation",
+      "description": "Arterial oxygen saturation (SaO2, from arterial blood rather than pulse oximetry) in resting healthy controls over the study. Entered as SD: the table's SE label is contradicted by Figure 1 for other rows of the same table.",
+      "marker": "spo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_rest_tracer"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 181
+      },
+      "value": 98.1,
+      "unit": "%",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.8,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, row 'Sao2 (%)', column 'Healthy controls'",
+        "quote": "Sao2 (%) | 98.5±0.6 | 98.1±0.8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All traumatic brain injury patient values (Table 1, Figures 1-10): enteral feeding continued during the infusion at a rate the paper does not give",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Cerebral blood flow in controls and patients (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cerebral_blood_flow"
+      }
+    },
+    {
+      "what": "Cerebral oxygen, glucose, lactate and carbohydrate uptake or release, tracer-measured uptake, fractional extraction and lactate oxidation (Table 1, Figures 2, 4-10)",
+      "missing": {
+        "kind": "marker",
+        "name": "cerebral_metabolic_rate"
+      }
+    },
+    {
+      "what": "Jugular bulb glucose, lactate and oxygen saturation, and arteriovenous oxygen difference (Table 1, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "jugular_venous_concentration"
+      }
+    },
+    {
+      "what": "Arterial and jugular bulb glucose and lactate isotopic enrichments, and 13CO2 excretion (Table 1, Figures 3 and 9)",
+      "missing": {
+        "kind": "marker",
+        "name": "tracer_isotopic_enrichment"
+      }
+    }
+  ]
+}

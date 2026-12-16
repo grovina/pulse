@@ -1,0 +1,438 @@
+{
+  "paper": "zhu-2016",
+  "citation": {
+    "authors": "Zhu Q, Zhou H, Zhang A, et al.",
+    "title": "Serum LBP Is Associated with Insulin Resistance in Women with PCOS",
+    "journal": "PLoS ONE",
+    "year": 2016,
+    "doi": "10.1371/journal.pone.0145337",
+    "pmid": "26799617",
+    "pmcid": "PMC4723331"
+  },
+  "population": {
+    "n": 238,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "117 women with PCOS (Rotterdam 2003 criteria) and 121 women of similar age with normal menstrual cycles and no hyperandrogenism, recruited in a cross-sectional study. Pregnancy, a history of diabetes, and recent hormonal or antidiabetic drugs were excluded. Age and BMI are given per group on each protocol (Table 1, mean and SD)."
+  },
+  "protocols": [
+    {
+      "name": "control_fasting",
+      "description": "Fasting venous sample after an overnight fast, control women",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 26.0,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 20.4,
+          "sd": 1.7,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": []
+      }
+    },
+    {
+      "name": "pcos_fasting",
+      "description": "Fasting venous sample after an overnight fast, women with PCOS",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 25.1,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.3,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "polycystic_ovary_syndrome",
+            "what": "PCOS diagnosed by the 2003 Rotterdam consensus",
+            "location": {
+              "where": "Subjects and Methods, Diagnostic criteria",
+              "quote": "The diagnosis of PCOS was based on the 2003 Rotterdam consensus"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose, control women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.8,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 121
+      },
+      "location": {
+        "where": "Table 1, row 'FPG(mmol/l)', column Control",
+        "quote": "FPG(mmol/l) | 5.2±0.6 | 4.8±0.4"
+      }
+    },
+    {
+      "id": "pcos_fasting_glucose",
+      "description": "Fasting plasma glucose, women with PCOS",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 1, row 'FPG(mmol/l)', column PCOS",
+        "quote": "FPG(mmol/l) | 5.2±0.6 | 4.8±0.4"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting serum insulin, control women",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.2,
+      "unit": "mIU/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.4,
+        "n": 121
+      },
+      "location": {
+        "where": "Table 1, row 'FINS(mIU/l)', column Control",
+        "quote": "FINS(mIU/l) | 9.9±10.6 | 5.2±2.4"
+      }
+    },
+    {
+      "id": "pcos_fasting_insulin",
+      "description": "Fasting serum insulin, women with PCOS (skewed distribution; the printed arithmetic mean and SD)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.9,
+      "unit": "mIU/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.6,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 1, row 'FINS(mIU/l)', column PCOS",
+        "quote": "FINS(mIU/l) | 9.9±10.6 | 5.2±2.4"
+      }
+    },
+    {
+      "id": "control_fasting_triglycerides",
+      "description": "Fasting serum triglycerides, control women",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.79,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.32,
+        "n": 121
+      },
+      "location": {
+        "where": "Table 1, row 'TG(mmol/l)', column Control",
+        "quote": "TG(mmol/l) | 1.39±1.21 | 0.79±0.32"
+      }
+    },
+    {
+      "id": "pcos_fasting_triglycerides",
+      "description": "Fasting serum triglycerides, women with PCOS (skewed distribution; the printed arithmetic mean and SD)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.39,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.21,
+        "n": 117
+      },
+      "location": {
+        "where": "Table 1, row 'TG(mmol/l)', column PCOS",
+        "quote": "TG(mmol/l) | 1.39±1.21 | 0.79±0.32"
+      }
+    },
+    {
+      "id": "control_fasting_glucose_spread",
+      "description": "Between-person SD of fasting plasma glucose, control women",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.4,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 121
+      },
+      "location": {
+        "where": "Table 1, row 'FPG(mmol/l)', column Control (SD)",
+        "quote": "FPG(mmol/l) | 5.2±0.6 | 4.8±0.4"
+      }
+    },
+    {
+      "id": "pcos_fasting_glucose_spread",
+      "description": "Between-person SD of fasting plasma glucose, women with PCOS",
+      "marker": "glucose",
+      "statistic": "spread",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.6,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 117
+      },
+      "location": {
+        "where": "Table 1, row 'FPG(mmol/l)', column PCOS (SD)",
+        "quote": "FPG(mmol/l) | 5.2±0.6 | 4.8±0.4"
+      }
+    },
+    {
+      "id": "control_fasting_insulin_spread",
+      "description": "Between-person SD of fasting serum insulin, control women",
+      "marker": "insulin",
+      "statistic": "spread",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.4,
+      "unit": "mIU/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 121
+      },
+      "location": {
+        "where": "Table 1, row 'FINS(mIU/l)', column Control (SD)",
+        "quote": "FINS(mIU/l) | 9.9±10.6 | 5.2±2.4"
+      }
+    },
+    {
+      "id": "pcos_fasting_insulin_spread",
+      "description": "Between-person SD of fasting serum insulin, women with PCOS",
+      "marker": "insulin",
+      "statistic": "spread",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 10.6,
+      "unit": "mIU/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 117
+      },
+      "location": {
+        "where": "Table 1, row 'FINS(mIU/l)', column PCOS (SD)",
+        "quote": "FINS(mIU/l) | 9.9±10.6 | 5.2±2.4"
+      }
+    },
+    {
+      "id": "control_fasting_triglycerides_spread",
+      "description": "Between-person SD of fasting serum triglycerides, control women",
+      "marker": "triglycerides",
+      "statistic": "spread",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.32,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 121
+      },
+      "location": {
+        "where": "Table 1, row 'TG(mmol/l)', column Control (SD)",
+        "quote": "TG(mmol/l) | 1.39±1.21 | 0.79±0.32"
+      }
+    },
+    {
+      "id": "pcos_fasting_triglycerides_spread",
+      "description": "Between-person SD of fasting serum triglycerides, women with PCOS",
+      "marker": "triglycerides",
+      "statistic": "spread",
+      "protocols": [
+        "pcos_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.21,
+      "unit": "mmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 117
+      },
+      "location": {
+        "where": "Table 1, row 'TG(mmol/l)', column PCOS (SD)",
+        "quote": "TG(mmol/l) | 1.39±1.21 | 0.79±0.32"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Clamp M value, all groups and lean/overweight subgroups (Tables 1 and 2): insulin was infused at 120 mU/m2/min and the plasma insulin level reached is not reported",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "2-hour postload plasma glucose after the OGTT, both groups (Table 1): the glucose dose is not stated",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Serum lipopolysaccharide-binding protein, groups and lean/overweight subgroups (Tables 1 and 2, Fig 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "lipopolysaccharide_binding_protein"
+      }
+    },
+    {
+      "what": "Correlations and regression coefficients of M value and HOMA2-IR with LBP, hs-CRP and other variables (Results, Fig 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "lipopolysaccharide_binding_protein"
+      }
+    },
+    {
+      "what": "HOMA2-IR, both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "Total, LDL and HDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "SHBG, total testosterone and calculated free testosterone (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "High-sensitivity C-reactive protein (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "crp"
+      }
+    },
+    {
+      "what": "Waist circumference (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_circumference"
+      }
+    }
+  ]
+}

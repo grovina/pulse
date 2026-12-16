@@ -1,0 +1,82 @@
+{
+  "paper": "creegreen-2015",
+  "citation": {
+    "authors": "Cree-Green M, Newcomer BR, Brown MS et al.",
+    "title": "Delayed Skeletal Muscle Mitochondrial ADP Recovery in Youth With Type 1 Diabetes Relates to Muscle Insulin Resistance",
+    "journal": "Diabetes",
+    "year": 2015,
+    "doi": "10.2337/db14-0765",
+    "pmid": "25157095",
+    "pmcid": "PMC4303961"
+  },
+  "reported": [
+    {
+      "what": "Fasting FFA (mean ± SD) in 17 nondiabetic control youth and 21 youth with type 1 diabetes. The unit is printed as mmol/L, which gives impossible values, so it is not corrected here. The diabetic group had also received an overnight intravenous insulin infusion, which has no measured input.",
+      "location": {
+        "where": "Table 1, row 'FFA baseline (mmol/L)', columns Type 1 diabetes and Control",
+        "quote": "FFA baseline (mmol/L)* | 355.8 ± 226.3 | 563.9 ± 212.1"
+      }
+    },
+    {
+      "what": "End-clamp FFA, median (minimum, maximum), in both groups, with the same misprinted unit",
+      "location": {
+        "where": "Table 1, row 'FFA end clamp (mmol/L)'",
+        "quote": "FFA end clamp (mmol/L)* | 33.0 (7.5, 125.0) | 20.5 (15.0, 35.0)"
+      }
+    },
+    {
+      "what": "Plasma insulin at the end of the 80 mU/m2/min clamp, median (minimum, maximum). It is needed to enter the clamp arm, but it is printed in mmol/L here and as IU/mL in the Discussion.",
+      "location": {
+        "where": "Table 1, row 'Insulin end clamp (mmol/L)'",
+        "quote": "Insulin end clamp (mmol/L) | 181.0 (108.0, 812.0) | 213.3 (158.0, 252.0)"
+      }
+    },
+    {
+      "what": "Clamp glucose infusion rate per kg of lean mass, median (minimum, maximum). No body weight or lean mass is printed to convert it.",
+      "location": {
+        "where": "Table 1, row 'GIR (mg/kglean/min)'",
+        "quote": "GIR (mg/kglean/min)*** | 10.10 (3.01, 20.78) | 18.92 (9.39, 28.09)"
+      }
+    },
+    {
+      "what": "Tracer-derived glucose disposal (Rd) per kg of lean mass, mean ± SD, in a subset (9 with type 1 diabetes, 11 controls)",
+      "location": {
+        "where": "Table 1, row 'Rd (mg/kglean/min)'",
+        "quote": "Rd (mg/kglean/min)*** | 12.3 ± 4.4 | 19.9 ± 3.9"
+      }
+    },
+    {
+      "what": "Fasting triglycerides, median (minimum, maximum), in both groups",
+      "location": {
+        "where": "Table 1, row 'Triglycerides (mg/dL)'",
+        "quote": "Triglycerides (mg/dL) | 74.0 (42.0, 112.0) | 83.0 (44.0, 196.0)"
+      }
+    },
+    {
+      "what": "Muscle ADP recovery time constant after 90 s of isometric plantar flexion at 70% of maximal voluntary contraction. The model has neither this measurement nor this kind of exercise. The 45% bout and the PCr time constant are in the same table.",
+      "location": {
+        "where": "Table 2, 70% exercise, row 'ADP time constant (s)'",
+        "quote": "ADP time constant (s)** | 23.38 ± 5.26 | 18.80 ± 3.90"
+      }
+    },
+    {
+      "what": "Apparent mitochondrial capacity (Qmax) as an absolute muscle phosphorylation rate, median (minimum, maximum), not a multiple of a population mean. Oxidative phosphorylation, anaerobic glycolysis, CK flux and VPCr are also reported.",
+      "location": {
+        "where": "Table 2, 70% exercise, row 'Qmax (mmol/s)'",
+        "quote": "Qmax (mmol/s)* | 0.43 (0.09, 1.10) | 0.54 (0.41, 2.50)"
+      }
+    },
+    {
+      "what": "Time courses of muscle inorganic phosphate, phosphocreatine, ADP and intracellular pH before, during and after exercise. The model has no series for any of them.",
+      "location": {
+        "where": "Figure 3 caption (Figure 2 is the same for 45% exercise)",
+        "quote": "Average muscle metabolite concentrations before, during, and after 70% exercise. A: Inorganic phosphate. B: PCr concentrations. C: ADP concentrations. D: Intracellular pH."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_implausible"
+  },
+  "detail": "The one otherwise enterable number, the controls' fasting FFA (mean ± SD), and the clamp insulin level are printed in impossible units (mmol/L), while the other results use muscle measures, an isometric exercise, lean-mass units or medians that the contract cannot express."
+}

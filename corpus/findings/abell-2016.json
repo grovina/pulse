@@ -1,0 +1,175 @@
+{
+  "paper": "abell-2016",
+  "citation": {
+    "authors": "Abell JG, Shipley MJ, Ferrie JE, et al.",
+    "title": "Recurrent short sleep, chronic insomnia symptoms and salivary cortisol: A 10-year follow-up in the Whitehall II study",
+    "journal": "Psychoneuroendocrinology",
+    "year": 2016,
+    "doi": "10.1016/j.psyneuen.2016.02.021",
+    "pmid": "26963375",
+    "pmcid": "PMC4862960"
+  },
+  "population": {
+    "n": 3064,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 65.9,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.5,
+      "sd": 4.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Whitehall II phase 9 (2007-2009) participants, British civil service occupational cohort, 74.5% men (Table 1, column 'All'). Age SD is not printed. The cohort includes users of steroid medication (3.4%), sleeping tablets (1.2%) and anti-depressants (5.9%)."
+  },
+  "protocols": [
+    {
+      "name": "night_and_waking",
+      "description": "A night's sleep, waking at 07:00 on a normal weekday, with salivary samples at waking and 30 min later. The night is added so that the model wakes from sleep; no food is entered.",
+      "duration_min": 511,
+      "start_hour": 23.0,
+      "meals": [],
+      "prefast_hours": 4,
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 480,
+            "level": 0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "meals",
+        "prefast_hours",
+        "sleep_wake"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "salivary_cortisol_awakening",
+      "description": "Salivary cortisol at waking (07:00) and 30 min after waking, all participants; arithmetic mean and between-person SD",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "night_and_waking"
+      ],
+      "unit": "nmol/l",
+      "points": [
+        {
+          "t_min": 480,
+          "value": 14.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 7.3,
+            "n": 3064
+          }
+        },
+        {
+          "t_min": 510,
+          "value": 21.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 10.6,
+            "n": 3064
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, rows 'Waking (nmol/l)' and 'Waking + 30 min (nmol/l)', column 'All (N = 3064)'",
+        "quote": "Waking (nmol/l) | 14.8 (7.3) ; Waking + 30 min (nmol/l) | 21.3 (10.6)"
+      }
+    },
+    {
+      "id": "salivary_cortisol_waking_spread",
+      "description": "Between-person SD of salivary cortisol at waking, from a single sampling day",
+      "marker": "salivary_cortisol",
+      "statistic": "spread",
+      "protocols": [
+        "night_and_waking"
+      ],
+      "window": {
+        "start_min": 480,
+        "end_min": 481
+      },
+      "value": 7.3,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 3064
+      },
+      "location": {
+        "where": "Table 1, row 'Waking (nmol/l)', column 'All (N = 3064)', Mean (SD)",
+        "quote": "Waking (nmol/l) | 14.8 (7.3)"
+      }
+    },
+    {
+      "id": "salivary_cortisol_waking_30min_spread",
+      "description": "Between-person SD of salivary cortisol 30 min after waking, from a single sampling day",
+      "marker": "salivary_cortisol",
+      "statistic": "spread",
+      "protocols": [
+        "night_and_waking"
+      ],
+      "window": {
+        "start_min": 510,
+        "end_min": 511
+      },
+      "value": 10.6,
+      "unit": "nmol/l",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 3064
+      },
+      "location": {
+        "where": "Table 1, row 'Waking + 30 min (nmol/l)', column 'All (N = 3064)', Mean (SD)",
+        "quote": "Waking + 30 min (nmol/l) | 21.3 (10.6)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol at waking + 2.5 h, + 8 h, + 12 h and bedtime, all participants and by sleep group (Table 1); the food eaten on the sampling day is not described",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Salivary cortisol at waking and + 30 min by number of reports of recurrent short sleep (Table 1); the exposure is years of self-reported sleep of 5 h or less, with no sleep duration for the sampling night",
+      "missing": {
+        "kind": "timescale",
+        "name": "years_of_short_sleep"
+      }
+    },
+    {
+      "what": "Salivary cortisol by number of reports of high insomnia symptoms (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "chronic_insomnia"
+      }
+    },
+    {
+      "what": "Multilevel regression coefficients of ln(cortisol) on time since waking and sleep exposures (Tables 2 and 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Predicted ln(cortisol) curves by sleep group, from the authors' regression models, without error bars (Figures 1-3)",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    }
+  ]
+}

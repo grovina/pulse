@@ -1,0 +1,40 @@
+{
+  "paper": "harrison-2014",
+  "citation": {
+    "authors": "Harrison C, Ratcliffe JM, Mitchell M et al.",
+    "title": "Cortisol reactivity to psychosocial stress is greater in sexual risk takers",
+    "journal": "Health Psychology and Behavioral Medicine",
+    "year": 2014,
+    "doi": "10.1080/21642850.2014.889571",
+    "pmid": "25750779",
+    "pmcid": "PMC4346022"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol change from baseline at 5, 10, 20 and 40 min of the Trier Social Stress Test, by whether a recent sexual partner was someone just met (n = 5 high risk, n = 21 low risk). The values are plotted only, the error bars are not labelled as SD, SEM or CI, and the response is to a psychosocial stressor that no protocol input can express.",
+      "location": {
+        "where": "Figure 1 and its caption",
+        "quote": "Cortisol reactivity (change from baseline) to the TSST at each sampling time-point for those participants who reported that one of their most two recent sexual partners was someone whom they had just met (high risk; n = 5)"
+      }
+    },
+    {
+      "what": "Protocol: five saliva samples around the Trier Social Stress Test (speech preparation, public speaking and mental arithmetic before a panel) in 26 healthy young adults, tested at 1:00 or 2:00 pm. No absolute cortisol concentration is printed for any sample, including the baseline.",
+      "location": {
+        "where": "Method, Salivary cortisol",
+        "quote": "Saliva samples were taken from participants at five intervals throughout the TSST: baseline (0 minutes), after instructions were given (5 minutes), after the preparation period (10 minutes), immediately after the task (20 minutes) and following a 20-minute rest period (40 minutes)."
+      }
+    },
+    {
+      "what": "Correlations of the cortisol area under the curve with respect to increase with age at first intercourse and with number of lifetime partners",
+      "location": {
+        "where": "Results, Correlations between age at first sexual intercourse, number of lifetime intercourse partners and cortisol reactivity",
+        "quote": "No significant relationship was observed between cortisol reactivity (AUC) and (i) age at first sexual intercourse, r = −0.07, p = .74; or (ii) number of lifetime intercourse partners, r = 0.03, p = .87."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress"
+  },
+  "detail": "Every cortisol result is a response to the Trier Social Stress Test, which the protocol cannot express, and the paper prints no absolute baseline or resting cortisol level that could be entered without it."
+}

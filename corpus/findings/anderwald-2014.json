@@ -1,0 +1,191 @@
+{
+  "paper": "anderwald-2014",
+  "citation": {
+    "authors": "Anderwald CH, Tura A, Gessl A, et al.",
+    "title": "Whole-Body Insulin Sensitivity Rather than Body-Mass-Index Determines Fasting and Post-Glucose-Load Growth Hormone Concentrations",
+    "journal": "PLoS ONE",
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0115184",
+    "pmid": "25517727",
+    "pmcid": "PMC4269423"
+  },
+  "population": {
+    "n": 73,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 56.0,
+      "sd": 8.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.0,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "The insulin-sensitive non-acromegalic reference group (IS-NonACRO, Clamp-like Index at or above 5 mg/kg/min, 84% female): non-diabetic subjects seen at an endocrine outpatient ward, analysed retrospectively. Table 1 gives mean ± SEM: age 56±1 years, BMI 25±0 kg/m2. The age SD is computed as SEM x sqrt(73). The BMI SEM is printed as a rounded zero, so no BMI SD is given. Table 1 also reports 16% impaired fasting glucose and 2.7% glucose intolerance in this group."
+  },
+  "protocols": [
+    {
+      "name": "fasted_baseline",
+      "description": "Baseline examination and lab values on arrival in the fasting state (at least 10 h without food or drink except water), before the 75 g OGTT (not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 10,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "is_nonacro_sbp",
+      "description": "Baseline systolic blood pressure in insulin-sensitive non-acromegalic subjects",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 138,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3,
+        "n": 73
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure (mmHg)', column IS-NonACRO",
+        "quote": "Systolic blood pressure (mmHg) | 138±3"
+      }
+    },
+    {
+      "id": "is_nonacro_dbp",
+      "description": "Baseline diastolic blood pressure in insulin-sensitive non-acromegalic subjects",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 82,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1,
+        "n": 73
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure (mmHg)', column IS-NonACRO",
+        "quote": "Diastolic blood pressure (mmHg) | 82±1"
+      }
+    },
+    {
+      "id": "is_nonacro_fasting_triglycerides",
+      "description": "Baseline serum triglycerides in insulin-sensitive non-acromegalic subjects",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 102,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5,
+        "n": 73
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides (mg/dL)', column IS-NonACRO",
+        "quote": "Triglycerides (mg/dL) | 102±5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting and OGTT glucose, insulin and C-peptide levels, curves, total and dynamic areas, and impaired fasting glucose and glucose intolerance rates in all groups (Table 1, Figure 1). The groups were split by the Clamp-like Index, which is computed from the OGTT.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Clamp-like Index, OGIS, HOMA-IR, QUICKI, insulin secretion rate, beta-cell function and secretion indexes, and hepatic insulin extraction by group (Table 1, Figure 1). These are measures of, or closely tied to, the quantity that defined the groups.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Fasting endogenous glucose production by group (Table 1), calculated from a formula rather than measured with a tracer",
+      "missing": {
+        "kind": "source",
+        "name": "assay_not_comparable"
+      }
+    },
+    {
+      "what": "Blood pressure and triglycerides of the insulin-resistant non-acromegalic group, and of the BMI-matched subgroups, which overlap the two main groups (Table 1)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "All values of the acromegalic patients, split into insulin-resistant and insulin-sensitive groups (Table 1, Figure 1K-O)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Growth hormone fasting levels, OGTT time courses, total and dynamic areas, ratios to glucose, correlations and regressions (Tables 1-3, Figure 1D, i, N)",
+      "missing": {
+        "kind": "marker",
+        "name": "growth_hormone"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Serum TSH (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "tsh"
+      }
+    },
+    {
+      "what": "Serum creatinine (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "creatinine"
+      }
+    },
+    {
+      "what": "Correlations of Clamp-like Index and HOMA-IR with BMI across participants (Results, Correlation and regression analyses)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "paper": "katayama-2015",
+  "citation": {
+    "authors": "Katayama H, Tachibana D, Hamuro A, et al.",
+    "title": "Sustained Decrease of Early-Phase Insulin Secretion in Japanese Women with Gestational Diabetes Mellitus Who Developed Impaired Glucose Tolerance and Impaired Fasting Glucose Postpartum",
+    "journal": "Japanese Clinical Medicine",
+    "year": 2015,
+    "doi": "10.4137/jcm.s32743",
+    "pmid": "26688669",
+    "pmcid": "PMC4675641"
+  },
+  "reported": [
+    {
+      "what": "Postpartum 75 g OGTT fasting plasma glucose in the NGT group (n = 69), median (range); the 0.5, 1 and 2 h glucose and the IGT-IFG group (n = 16) are reported the same way",
+      "location": {
+        "where": "Table 2, postpartum period, row 'Fasting PG (mg/dL)', column NGT",
+        "quote": "Fasting PG (mg/dL) | 90 (73–109)"
+      }
+    },
+    {
+      "what": "Postpartum OGTT immunoreactive insulin at 0.5 h in the NGT group, median (range); fasting, 1 h and 2 h insulin and the IGT-IFG group are reported the same way",
+      "location": {
+        "where": "Table 2, postpartum period, row '0.5-h IRI', column NGT",
+        "quote": "0.5-h IRI | 40.6 (9.1–149)"
+      }
+    },
+    {
+      "what": "Antenatal 75 g OGTT 1 h plasma glucose in the NGT group (women with gestational diabetes), median (range); the other antenatal glucose and insulin samples are reported the same way",
+      "location": {
+        "where": "Table 2, antenatal period, row '1-h PG', column NGT",
+        "quote": "1-h PG | 178 (119–258)"
+      }
+    },
+    {
+      "what": "Insulinogenic index, HOMA-IR and HOMA-B, antenatal and postpartum, as medians with ranges (Table 2) and as box plots of medians and interquartile ranges (Figures 1-3)",
+      "location": {
+        "where": "Table 2, postpartum period, row 'Insulinogenic index', column NGT",
+        "quote": "Insulinogenic index | 0.68 (0.18–2.9)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_range"
+  },
+  "detail": "The paper states that continuous variables are presented as the median (range) and its box plots show medians and interquartile ranges, so no glucose, insulin or participant value has a mean, and no statistic in the contract holds a median."
+}

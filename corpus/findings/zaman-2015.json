@@ -1,0 +1,241 @@
+{
+  "paper": "zaman-2015",
+  "citation": {
+    "authors": "Zaman GS, Zaman F",
+    "title": "Relationship between postprandial endotoxemia in nonobese postmenopausal women and diabetic nonobese postmenopausal women",
+    "journal": "Journal of Natural Science, Biology, and Medicine",
+    "year": 2015,
+    "doi": "10.4103/0976-9668.149098",
+    "pmid": "25810642",
+    "pmcid": "PMC4367076"
+  },
+  "population": {
+    "n": 160,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "80 nonobese postmenopausal women (NoPoW) and 80 diabetic nonobese postmenopausal women (DNoPoW, also written DoPoW in the Results). Age is not reported in the text. BMI is given per group (Results: 'The mean BMI values were 23.0 ± 1.4 kg/m2 in NoPoW and 24.0 ± 2.1 kg/m2 in DoPoW') and is entered on each arm. The type of diabetes of the participants is not stated; diabetes was diagnosed on WHO criteria.",
+    "traits": [
+      {
+        "name": "postmenopausal",
+        "what": "nonobese postmenopausal women",
+        "location": {
+          "where": "Materials and Methods, Patients inclusion and exclusion criteria",
+          "quote": "Eighty nonobese postmenopausal women (NoPoW) and 80 diabetic NoPoW (DNoPoW) were selected for the study."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "nopow_visit",
+      "description": "Resting blood pressure on the morning of the study visit, before the study meal, in the nondiabetic nonobese postmenopausal women",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 23.0,
+          "sd": 1.4,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "dnopow_visit",
+      "description": "Resting blood pressure on the morning of the study visit, before the study meal, in the diabetic nonobese postmenopausal women",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 24.0,
+          "sd": 2.1,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "postmenopausal",
+            "what": "diabetic nonobese postmenopausal women",
+            "location": {
+              "where": "Materials and Methods, Patients inclusion and exclusion criteria",
+              "quote": "Eighty nonobese postmenopausal women (NoPoW) and 80 diabetic NoPoW (DNoPoW) were selected for the study."
+            }
+          },
+          {
+            "name": "diabetes",
+            "what": "diabetic, WHO criteria; type not stated",
+            "location": {
+              "where": "Materials and Methods, Preparation of patients and sample collection",
+              "quote": "The diagnosis of DM was based on WHO criteria"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "nopow_sbp",
+      "description": "Resting systolic blood pressure in nondiabetic nonobese postmenopausal women (mean and SD)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nopow_visit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 109.5,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16.4,
+        "n": 80
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "The mean systolic blood pressure (mmHg) was 115.6 ± 14.3 in DoPoW and 109.5 ± 16.4 in NoPoW"
+      }
+    },
+    {
+      "id": "dnopow_sbp",
+      "description": "Resting systolic blood pressure in diabetic nonobese postmenopausal women (mean and SD)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "dnopow_visit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 115.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.3,
+        "n": 80
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "The mean systolic blood pressure (mmHg) was 115.6 ± 14.3 in DoPoW and 109.5 ± 16.4 in NoPoW"
+      }
+    },
+    {
+      "id": "nopow_dbp",
+      "description": "Resting diastolic blood pressure in nondiabetic nonobese postmenopausal women (mean and SD)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nopow_visit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.8,
+        "n": 80
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "the diastolic blood pressure (mmHg) was 78.9 ± 4.9 in DoPoW and 71.9 ± 11.8 NoPoW"
+      }
+    },
+    {
+      "id": "dnopow_dbp",
+      "description": "Resting diastolic blood pressure in diabetic nonobese postmenopausal women (mean and SD)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "dnopow_visit"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 78.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.9,
+        "n": 80
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "the diastolic blood pressure (mmHg) was 78.9 ± 4.9 in DoPoW and 71.9 ± 11.8 NoPoW"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting and postprandial plasma glucose in both groups (Results, paragraph 1): no unit is printed with the values",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Serum LPS (endotoxin) at fasting and 1, 2, 3 and 4 h after the study meal in both groups (Results, paragraph 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "lipopolysaccharide"
+      }
+    },
+    {
+      "what": "Plasma LPS-binding protein at fasting and 1, 2, 3 and 4 h after the study meal in both groups (Results, paragraph 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "lipopolysaccharide_binding_protein"
+      }
+    },
+    {
+      "what": "Composition and amount of the study meal, needed for any postprandial arm",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Waist circumference in both groups (Results, paragraph 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "waist_circumference"
+      }
+    },
+    {
+      "what": "Insulin level and serum lipids, named as measured (Abstract; Methods) but with no values in the text",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Contents of Table 1 (patient characteristics) and Table 2 (endotoxin and LBP profile): only the titles are in the supplied text",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

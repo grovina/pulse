@@ -1,0 +1,284 @@
+{
+  "paper": "bjornstad-2015",
+  "citation": {
+    "authors": "Bjornstad P, Cree-Green M, Baumgartner A, et al.",
+    "title": "Renal Function Is Associated With Peak Exercise Capacity in Adolescents With Type 1 Diabetes",
+    "journal": "Diabetes Care",
+    "year": 2015,
+    "doi": "10.2337/dc14-1742",
+    "pmid": "25414156",
+    "pmcid": "PMC4274775"
+  },
+  "population": {
+    "n": 82,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 15.5,
+      "sd": 2.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.9,
+      "sd": 4.7,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "69 adolescents with type 1 diabetes and 13 nondiabetic controls, pubertal (Tanner stage >1) and sedentary (<3 h regular exercise/week), recruited at ages 12 to 19. The top-level age and BMI are those of the type 1 diabetes group; each arm gives its own. Both sexes were studied, but the proportions are not printed. Mostly non-Hispanic white (Table 1: 83% of controls, 86% of the diabetes group), with Black, Hispanic and other participants. VO2peak in each arm is from a graded cycle ergometer test to exhaustion (Table 1, 'VO2peak/kg (mL/kg ⋅ min)')."
+  },
+  "protocols": [
+    {
+      "name": "control_rest",
+      "description": "Resting blood pressure in the lean nondiabetic controls (diabetes excluded by 75 g OGTT). Table 1 does not say when it was measured; entered as a fasted morning.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 15.1,
+          "sd": 2.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 20.6,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 36.2,
+          "sd": 7.9,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_non_hispanic_white_and_black",
+            "what": "lean controls: 83% non-Hispanic white, 17% Black",
+            "location": {
+              "where": "Table 1, rows under 'Ethnicity (%)', column 'Lean control subjects (n = 13)'",
+              "quote": "Non-Hispanic white | 83 | 86"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "t1d_rest",
+      "description": "Resting blood pressure in the adolescents with type 1 diabetes. Table 1 does not say when it was measured; entered as a fasted morning.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "prefast_hours": 12,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 15.5,
+          "sd": 2.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.9,
+          "sd": 4.7,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 31.5,
+          "sd": 6.3,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_1_diabetes",
+            "what": "type 1 diabetes, 6.3 ± 3.8 years duration, insulin requirement",
+            "location": {
+              "where": "Research Design and Methods, Subjects",
+              "quote": "Type 1 diabetes was defined by American Diabetes Association criteria plus the presence of glutamic acid decarboxylase and islet cell or insulin autoantibodies, as well as an insulin requirement."
+            }
+          },
+          {
+            "name": "ancestry_non_hispanic_white_hispanic_and_black",
+            "what": "type 1 diabetes group: 86% non-Hispanic white, 7% Hispanic, 3% Black, 4% other",
+            "location": {
+              "where": "Table 1, rows under 'Ethnicity (%)', column 'Adolescents with type 1 diabetes (n = 69)'",
+              "quote": "Non-Hispanic white | 83 | 86"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_sbp",
+      "description": "Systolic blood pressure, nondiabetic controls. The ± is read as SD. The Table 1 footnote says 'LSMs ± SE, unless otherwise indicated', but this conflicts with the paper's own numbers: age in the same table (± 2.2 years) would imply an impossible spread if it were SE, and the raw VO2peak spreads (6.3, 7.9) are far wider than the adjusted LSM standard errors in the Results (1.0, 1.5).",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 109,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'SBP (mmHg)', column 'Lean control subjects (n = 13)'",
+        "quote": "SBP (mmHg) | 109 ± 6"
+      }
+    },
+    {
+      "id": "control_dbp",
+      "description": "Diastolic blood pressure, nondiabetic controls. The ± is read as SD, for the reason given under control_sbp.",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 62,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6,
+        "n": 13
+      },
+      "location": {
+        "where": "Table 1, row 'DBP (mmHg)', column 'Lean control subjects (n = 13)'",
+        "quote": "DBP (mmHg) | 62 ± 6"
+      }
+    },
+    {
+      "id": "t1d_sbp",
+      "description": "Systolic blood pressure, adolescents with type 1 diabetes. The ± is read as SD, for the reason given under control_sbp (a standard error of this size with 69 people would be implausible).",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 116,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12,
+        "n": 69
+      },
+      "location": {
+        "where": "Table 1, row 'SBP (mmHg)', column 'Adolescents with type 1 diabetes (n = 69)'",
+        "quote": "SBP (mmHg) | 109 ± 6 | 116 ± 12"
+      }
+    },
+    {
+      "id": "t1d_dbp",
+      "description": "Diastolic blood pressure, adolescents with type 1 diabetes. The ± is read as SD, for the reason given under control_sbp.",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 69,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8,
+        "n": 69
+      },
+      "location": {
+        "where": "Table 1, row 'DBP (mmHg)', column 'Adolescents with type 1 diabetes (n = 69)'",
+        "quote": "DBP (mmHg) | 62 ± 6 | 69 ± 8"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "VO2peak per kg and per lean kg in both groups, raw and adjusted (Table 1, Results). The per-kg raw values are entered only as each arm's vo2max; the graded test's stages and workloads are not printed.",
+      "missing": {
+        "kind": "input",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Glucose infusion rate during the hyperinsulinemic-euglycemic clamp in both groups (Table 1); no plasma insulin level was reported",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "HbA1c in both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "LDL cholesterol in both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "ldl_cholesterol"
+      }
+    },
+    {
+      "what": "Serum creatinine, cystatin C and estimated GFR, including the correlations of eGFR with VO2peak (Table 1, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "egfr"
+      }
+    },
+    {
+      "what": "Urinary albumin-to-creatinine ratio, median and interquartile range (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "albumin_creatinine_ratio"
+      }
+    },
+    {
+      "what": "Regression coefficients of VO2peak on eGFR, LnACR and covariates (Tables 2 and 3, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Adjusted VO2peak by eGFR tertile (Results, Figure 1); the groups are split by a measurement",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    }
+  ]
+}
