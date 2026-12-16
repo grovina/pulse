@@ -1,0 +1,47 @@
+{
+  "paper": "bianchi-2012",
+  "citation": {
+    "authors": "Bianchi C, Miccoli R, Bonadonna RC et al.",
+    "title": "Pathogenetic Mechanisms and Cardiovascular Risk",
+    "journal": "Diabetes Care",
+    "year": 2012,
+    "doi": "10.2337/dc11-2504",
+    "pmid": "22912427",
+    "pmcid": "PMC3507559"
+  },
+  "reported": [
+    {
+      "what": "Triglyceride and systolic and diastolic blood pressure (also HDL-C, LDL-C, BMI and waist) by HbA1c/OGTT concordance group, attributed by the text to Table 1, whose body is absent from the text that was read.",
+      "location": {
+        "where": "Results, CV risk profile paragraph (citing Table 1)",
+        "quote": "those who met the HbA1c or the OGTT criterion for prediabetes had greater BMIs and waist circumferences, lower values of HDL-C, and higher values of LDL-C, triglyceride, and systolic and diastolic blood pressure (Table 1)"
+      }
+    },
+    {
+      "what": "HOMA-IR and insulinogenic index in NGT, IGR and T2DM subjects with HbA1c below 5.7%. Neither is a model marker, and the group sizes are not printed.",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "Compared with NGT subjects, IGR and T2DM subjects both presented a higher HOMA-IR (1.37 ± 0.84 and 1.59 ± 0.25 vs. 1.13 ± 0.71, P < 0.01)"
+      }
+    },
+    {
+      "what": "Minimal-model basal insulin secretion, glucose sensitivity and stimulus-response secretion rates by concordance group, plotted per m² of body surface area without error bars.",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "Insulin secretion by minimal model in NGT subjects by HbA1c and OGTT criteria"
+      }
+    },
+    {
+      "what": "Adjusted odds ratios for insulin resistance, impaired insulin secretion and metabolic syndrome by diagnostic category.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Odds ratio (OR) and 95% CI, adjusted for age, sex, and BMI."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "not_yet_entered"
+  },
+  "detail": "The group values for series the model has (triglycerides, blood pressure) are attributed to Table 1, whose body is missing from the text that was read, so nothing can be entered until the table is retrieved."
+}

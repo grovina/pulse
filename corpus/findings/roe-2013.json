@@ -1,0 +1,216 @@
+{
+  "paper": "roe-2013",
+  "citation": {
+    "authors": "Roe JJ, Thompson CW, Aspinall PA et al.",
+    "title": "Green Space and Stress: Evidence from Cortisol Measures in Deprived Urban Communities",
+    "journal": "International Journal of Environmental Research and Public Health",
+    "year": 2013,
+    "doi": "10.3390/ijerph10094086",
+    "pmid": "24002726",
+    "pmcid": "PMC3799530"
+  },
+  "population": {
+    "n": 106,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 44.75,
+      "sd": 6.91,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Men and women not in work, aged 33-55 years by the Methods (35-55 in the Abstract), living in deprived areas of Dundee (Carstairs 5-7); 50% male and 50% female. Total sample 106; descriptive statistics, including age (mean, SD), are from 104 (Table 1). Smoking and antidepressant use were allowed; oral steroid users were excluded."
+  },
+  "protocols": [
+    {
+      "name": "waking_day_men",
+      "description": "Ordinary weekday, men; saliva at 3, 6 and 9 h after awakening, two consecutive weekdays averaged. Awakening clock time is not printed (07:00 assumed). The day's food is not reported and no meals are entered.",
+      "duration_min": 541,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours",
+        "meals"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 44.21,
+          "sd": 6.65,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "waking_day_women",
+      "description": "Ordinary weekday, women; saliva at 3, 6 and 9 h after awakening, two consecutive weekdays averaged. Awakening clock time is not printed (07:00 assumed). The day's food is not reported and no meals are entered.",
+      "duration_min": 541,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours",
+        "meals"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 45.28,
+          "sd": 7.2,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "salivary_cortisol_mean_men",
+      "description": "Average salivary cortisol over the 3, 6 and 9 h post-awakening samples across two days, men. The 180-540 min window mean approximates the average of the three samples. n=52 is half of 104, from the printed 50% male. The unit nmol/L is from Table 3.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "waking_day_men"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 541
+      },
+      "value": 6.54,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.54,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, row 'Cortisol mean concentration (over 2 days)', Male column",
+        "quote": "Cortisol mean concentration (over 2 days) | 6.54 (2.54)"
+      }
+    },
+    {
+      "id": "salivary_cortisol_mean_women",
+      "description": "Average salivary cortisol over the 3, 6 and 9 h post-awakening samples across two days, women. The 180-540 min window mean approximates the average of the three samples. n=52 is half of 104, from the printed 50% female. The unit nmol/L is from Table 3.",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "waking_day_women"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 541
+      },
+      "value": 5.58,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.08,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, row 'Cortisol mean concentration (over 2 days)', Male/Female columns: Female",
+        "quote": "Cortisol mean concentration (over 2 days) | 5.58 (3.08)"
+      }
+    },
+    {
+      "id": "salivary_cortisol_decline_men",
+      "description": "Cortisol slope, men: the fall from 3 h to 9 h after awakening, averaged over two days (Methods 2.5). Entered as the 3 h value (window) minus the 9 h value (baseline_window), so a positive number is a decline, as in the paper. n=52 is half of 104; the slope regression used 88 people. The unit nmol/L is from Table 3.",
+      "marker": "salivary_cortisol",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "waking_day_men"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 181
+      },
+      "baseline_window": {
+        "start_min": 540,
+        "end_min": 541
+      },
+      "value": 4.09,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.74,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, row 'Cortisol slope (mean slope over 2 days)', Male column",
+        "quote": "Cortisol slope (mean slope over 2 days) | 4.09 (4.74)"
+      }
+    },
+    {
+      "id": "salivary_cortisol_decline_women",
+      "description": "Cortisol slope, women: the fall from 3 h to 9 h after awakening, averaged over two days (Methods 2.5). Entered as the 3 h value (window) minus the 9 h value (baseline_window), so a positive number is a decline, as in the paper. n=52 is half of 104; the slope regression used 88 people. The unit nmol/L is from Table 3.",
+      "marker": "salivary_cortisol",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "waking_day_women"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 181
+      },
+      "baseline_window": {
+        "start_min": 540,
+        "end_min": 541
+      },
+      "value": 3.91,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.27,
+        "n": 52
+      },
+      "location": {
+        "where": "Table 1, row 'Cortisol slope (mean slope over 2 days)', Female column",
+        "quote": "Cortisol slope (mean slope over 2 days) | 3.91 (5.27)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Mean cortisol and cortisol slope by sex and low/high green space (Table 3); the model cannot be told green space exposure, and group sizes are not printed",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Cortisol time course at 3, 6 and 9 h post awakening by green space, and by sex and green space (Figures 1 and 2); the error bars are not labelled as SD or SEM",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Perceived stress (PSS), well-being (SWEMWBS) and physical activity scores (Tables 1 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "perceived_stress_score"
+      }
+    },
+    {
+      "what": "Regression effects of neighbourhood green space and other covariates (Table 4) and correlations with green space and questionnaire scores (Table 2)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Correlation between mean cortisol and cortisol slope (Table 2); mean cortisol was log transformed for it",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_between_derived_measures"
+      }
+    }
+  ]
+}

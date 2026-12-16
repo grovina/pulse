@@ -1,0 +1,47 @@
+{
+  "paper": "elling-2012",
+  "citation": {
+    "authors": "Elling L, Schupp H, Bayer J et al.",
+    "title": "The Impact of Acute Psychosocial Stress on Magnetoencephalographic Correlates of Emotional Attention and Exogenous Visual Attention",
+    "journal": "PLoS ONE",
+    "year": 2012,
+    "doi": "10.1371/journal.pone.0035767",
+    "pmid": "22701552",
+    "pmcid": "PMC3372507"
+  },
+  "reported": [
+    {
+      "what": "Heart rate was faster in the stress session than in the control session over three MEG runs (within-subject difference with SD, 19 men). Entering it needs a psychosocial stress input.",
+      "location": {
+        "where": "Results, Manipulation check: Stress-related measures",
+        "quote": "On average, during str, the heart rate was 7.2 beats per minute faster than during con (SD = 6.1 BPM)."
+      }
+    },
+    {
+      "what": "Stress-session salivary cortisol before induction and its rise by the sample taken after the stressor and MEG recordings. The rise needs the stress input. The absolute level was sampled after an undescribed diet, with only candy or ample meals restricted for 3 hours.",
+      "location": {
+        "where": "Results, Manipulation check: Stress-related measures",
+        "quote": "the mean cortisol concentration had at a baseline level of 8.4 nmol/L prior to the stress induction and was increased by additional 6.5 nmol/L thereafter."
+      }
+    },
+    {
+      "what": "Control-session salivary cortisol at both samples, with 95% confidence bars (Figure 1D). It is readable from the plot but left out because the food taken before the session is not described.",
+      "location": {
+        "where": "Figure 1D caption",
+        "quote": "Salivary cortisol concentration, sampled prior to (smp 1) and after the stress induction and MEG recordings (smp 2)."
+      }
+    },
+    {
+      "what": "Self-reported stress was higher in the stress session than in the control session, measured as a questionnaire sum score.",
+      "location": {
+        "where": "Results, Manipulation check: Stress-related measures",
+        "quote": "self-reported stress was, on average, MN = 14.4 points higher in str than in con (SD = 13.2)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress"
+  },
+  "detail": "The protocol cannot express the TSST-like social stressor with sustained anticipatory stress that the heart rate and cortisol responses depend on, and the absolute cortisol levels were sampled after food the paper does not describe."
+}

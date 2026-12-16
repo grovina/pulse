@@ -1,0 +1,226 @@
+{
+  "paper": "umeno-2013",
+  "citation": {
+    "authors": "Umeno A, Shichiri M, Ishida N et al.",
+    "title": "Singlet Oxygen Induced Products of Linoleates, 10- and 12-(Z,E)-Hydroxyoctadecadienoic Acids (HODE), Can Be Potential Biomarkers for Early Detection of Type 2 Diabetes",
+    "journal": "PLoS ONE",
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0063542",
+    "pmid": "23691063",
+    "pmcid": "PMC3655182"
+  },
+  "population": {
+    "n": 43,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 37.9,
+      "sd": 7.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.6,
+      "sd": 3.6,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Group N (normal-type by 75 g OGTT), 43 of 57 volunteers (16 men, 27 women). Age and BMI are mean (SD) from Table 1 for this group."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_group_n",
+      "description": "75 g oral glucose load after a fast of more than 10 h (Figure 1); blood collected every 30 min to 120 min, with Table 1 reporting 0, 60 and 120 min. The exact fasting duration and clock time are not stated.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "groupn_ogtt_glucose_curve",
+      "description": "Plasma glucose at 0, 60 and 120 min of the 75 g OGTT, Group N, mean and SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_group_n"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 90.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.1,
+            "n": 43
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 122.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 29.9,
+            "n": 43
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 101.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 16.9,
+            "n": 43
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Glucose rows, Group N column",
+        "quote": "0a | 90.8±5.1 ; 60b | 122.6±29.9 ; 120c | 101.3±16.9"
+      }
+    },
+    {
+      "id": "groupn_ogtt_insulin_curve",
+      "description": "Plasma insulin at 0, 60 and 120 min of the 75 g OGTT, Group N, mean and SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_group_n"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 3.2,
+            "n": 43
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 55.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 36.0,
+            "n": 43
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 43.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 33.2,
+            "n": 43
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Insulin rows, Group N column",
+        "quote": "5.6±3.2 ; 55.2±36.0 ; 43.7±33.2"
+      }
+    },
+    {
+      "id": "groupn_ogtt_leptin_curve",
+      "description": "Plasma leptin at 0, 60 and 120 min of the 75 g OGTT, Group N, mean and SD",
+      "marker": "leptin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_group_n"
+      ],
+      "unit": "ng/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 7.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.7,
+            "n": 43
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 7.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.5,
+            "n": 43
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.2,
+            "n": 43
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Leptin rows, Group N column",
+        "quote": "7.4±4.7 ; 7.3±4.5 ; 6.9±4.2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose, insulin and leptin in Groups HN, IGT and D (Table 1); groups were defined by their glucose values",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Plasma 10- and 12-(Z,E)-HODE, HODE/LA, HETE, 8-iso-PGF2a, linoleic acid and 7-OHCh (Figure 4, Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hode_lipid_peroxidation"
+      }
+    },
+    {
+      "what": "Adiponectin, IL-6 and TNF-alpha at 0, 60 and 120 min, and leptin/adiponectin ratio (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipokines_cytokines"
+      }
+    },
+    {
+      "what": "HbA1c and hs-CRP at entry (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Correlations of fasting HODE/LA with glucose, HbA1c, insulinogenic index and Matsuda index (Table 2, Figures 5-7)",
+      "missing": {
+        "kind": "marker",
+        "name": "hode_lipid_peroxidation"
+      }
+    },
+    {
+      "what": "HOMA-IR, insulinogenic index and Matsuda index by group (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    }
+  ]
+}

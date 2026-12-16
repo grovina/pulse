@@ -1,0 +1,420 @@
+{
+  "paper": "muneyuki-2012",
+  "citation": {
+    "authors": "Muneyuki T, Nakajima K, Aoki A et al.",
+    "title": "Latent associations of low serum amylase with decreased plasma insulin levels and insulin resistance in asymptomatic middle-aged adults",
+    "journal": "Cardiovascular Diabetology",
+    "year": 2012,
+    "doi": "10.1186/1475-2840-11-80",
+    "pmid": "22748134",
+    "pmcid": "PMC3439247"
+  },
+  "population": {
+    "n": 54,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 48.6,
+      "sd": 7.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "54 asymptomatic middle-aged subjects (44 men, 10 women) attending health checkups, not treated for diabetes and taking no antihypertensive or lipid-lowering agent. Five were suspected of type 2 diabetes by 2-h glucose of 200 mg/dl or more (4 in the low amylase group, 1 in the normal-to-high group). Age is the mean (SD) from the Abstract. BMI is given only by amylase group (Table 1), so it is entered per arm."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_low_amylase",
+      "description": "75 g OGTT after an overnight fast in the low serum amylase group (<60 IU/l, n=21); samples at 0, 60 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 47.1,
+          "sd": 7.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.5,
+          "sd": 3.9,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "low_serum_amylase",
+            "what": "serum amylase below 60 IU/l",
+            "location": {
+              "where": "Methods, Statistical analysis",
+              "quote": "Subjects were dichotomized according to the serum amylase level as either low (< 60 IU/l, n = 21) or high (≥ 60 IU/l, n = 33)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_normal_high_amylase",
+      "description": "75 g OGTT after an overnight fast in the normal-to-high serum amylase group (>=60 IU/l, n=33); samples at 0, 60 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 49.6,
+          "sd": 7.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.4,
+          "sd": 2.6,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_low_amylase",
+      "description": "Resting fasted morning measurement in the low serum amylase group (<60 IU/l, n=21)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 47.1,
+          "sd": 7.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.5,
+          "sd": 3.9,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "low_serum_amylase",
+            "what": "serum amylase below 60 IU/l",
+            "location": {
+              "where": "Methods, Statistical analysis",
+              "quote": "Subjects were dichotomized according to the serum amylase level as either low (< 60 IU/l, n = 21) or high (≥ 60 IU/l, n = 33)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_normal_high_amylase",
+      "description": "Resting fasted morning measurement in the normal-to-high serum amylase group (>=60 IU/l, n=33)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 49.6,
+          "sd": 7.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.4,
+          "sd": 2.6,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "low_amylase_ogtt_glucose_curve",
+      "description": "Plasma glucose at 0, 60 and 120 min of the 75 g OGTT in the low serum amylase group, mean and SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_low_amylase"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 102.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 11.0,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 144.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 40.0,
+            "n": 21
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 151.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 44.0,
+            "n": 21
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column 'Low serum amylase (< 60 IU/ml)', rows FPG, PG at 60 min, PG at 120 min",
+        "quote": "FPG (mg/dl) | 102 ± 11 ; PG at 60 min (mg/dl)* | 144 ± 40 ; PG at 120 min (mg/dl)* | 151 ± 44"
+      }
+    },
+    {
+      "id": "normal_high_amylase_ogtt_glucose_curve",
+      "description": "Plasma glucose at 0, 60 and 120 min of the 75 g OGTT in the normal-to-high serum amylase group, mean and SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_normal_high_amylase"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 98.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 7.6,
+            "n": 33
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 138.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 33.0,
+            "n": 33
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 119.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 35.0,
+            "n": 33
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column 'Normal to high serum amylase (≥ 60 IU/ml)', rows FPG, PG at 60 min, PG at 120 min",
+        "quote": "FPG (mg/dl) | 98 ± 7.6 ; PG at 60 min (mg/dl)* | 138 ± 33 ; PG at 120 min (mg/dl)* | 119 ± 35"
+      }
+    },
+    {
+      "id": "low_amylase_sbp",
+      "description": "Systolic blood pressure in the low serum amylase group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_low_amylase"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 119.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 18.5,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, column 'Low serum amylase (< 60 IU/ml)', row Systolic blood pressure",
+        "quote": "Systolic blood pressure (mmHg) | 119 ± 18.5"
+      }
+    },
+    {
+      "id": "normal_high_amylase_sbp",
+      "description": "Systolic blood pressure in the normal-to-high serum amylase group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_normal_high_amylase"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 118.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.0,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, column 'Normal to high serum amylase (≥ 60 IU/ml)', row Systolic blood pressure",
+        "quote": "Systolic blood pressure (mmHg) | 119 ± 18.5 | 118 ± 15.0"
+      }
+    },
+    {
+      "id": "low_amylase_dbp",
+      "description": "Diastolic blood pressure in the low serum amylase group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_low_amylase"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71.9,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.6,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, column 'Low serum amylase (< 60 IU/ml)', row Diastolic blood pressure",
+        "quote": "Diastolic blood pressure (mmHg) | 71.9 ± 11.6"
+      }
+    },
+    {
+      "id": "normal_high_amylase_dbp",
+      "description": "Diastolic blood pressure in the normal-to-high serum amylase group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_normal_high_amylase"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 73.8,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.5,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, column 'Normal to high serum amylase (≥ 60 IU/ml)', row Diastolic blood pressure",
+        "quote": "Diastolic blood pressure (mmHg) | 71.9 ± 11.6 | 73.8 ± 11.5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma insulin at 0, 60 and 120 min of the OGTT, FPI, HOMA-R, HOMA-beta, triglyceride, leptin and TNF-alpha, printed as median (IQR) (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Serum amylase as a measured marker, in groups and by HOMA-R, leptin and PI groups (Table 1, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "amylase"
+      }
+    },
+    {
+      "what": "Figures 1-3: amylase, HOMA-R and leptin bar charts by HOMA-R, leptin or PI group and lean or obese group",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Odds ratios for low amylase (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "odds_ratio"
+      }
+    },
+    {
+      "what": "Pearson correlations of amylase with glucose, insulin and other variables (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "amylase"
+      }
+    },
+    {
+      "what": "Pearson correlations of BMI with glucose, insulin and other variables in all 54 subjects (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_with_bmi"
+      }
+    },
+    {
+      "what": "QUICKI mean (SD) by amylase group (Table 1), a derived index",
+      "missing": {
+        "kind": "marker",
+        "name": "quicki"
+      }
+    },
+    {
+      "what": "HbA1c mean (SD) by amylase group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "HDL cholesterol mean (SD) by amylase group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}

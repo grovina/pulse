@@ -1,0 +1,54 @@
+{
+  "paper": "mathai-2012",
+  "citation": {
+    "authors": "Mathai S, Cutfield WS, Derraik JG et al.",
+    "title": "Insulin Sensitivity and β-Cell Function in Adults Born Preterm and Their Children",
+    "journal": "Diabetes",
+    "year": 2012,
+    "doi": "10.2337/db11-1672",
+    "pmid": "22596051",
+    "pmcid": "PMC3447901"
+  },
+  "reported": [
+    {
+      "what": "Fasting plasma glucose and insulin after an overnight fast in adults born preterm and at term; the text gives only the direction of the comparison, and the Table 2 values are not in the supplied text",
+      "location": {
+        "where": "Results, Adults (values in Table 2)",
+        "quote": "Adults born preterm had similar fasting plasma glucose concentrations but higher insulin concentrations than those born at term (P < 0.05)"
+      }
+    },
+    {
+      "what": "Clamp-derived insulin sensitivity (M/I x 100), mean ± SEM, in adults born preterm and at term; the hyperglycemic clamp's glucose level is not printed in the supplied text",
+      "location": {
+        "where": "Abstract",
+        "quote": "19.0 ± 2.5 vs. 36.3 ± 5.2"
+      }
+    },
+    {
+      "what": "First-phase insulin secretion during the hyperglycemic clamp, mean ± SEM, in adults born preterm and at term; the clamp's glucose level is not printed in the supplied text",
+      "location": {
+        "where": "Abstract",
+        "quote": "56.1 ± 8.5 vs. 25.3 ± 3.7 mU/L"
+      }
+    },
+    {
+      "what": "Insulin sensitivity adjusted for sex, age, BMI and antenatal steroid exposure in adults born preterm and at term, printed without uncertainty",
+      "location": {
+        "where": "Results, Adults",
+        "quote": "19.6 vs. 27.6 10−4/min/(mU/L)"
+      }
+    },
+    {
+      "what": "Correlation of children's insulin sensitivity with that of a parent born preterm, a parent-child correlation",
+      "location": {
+        "where": "Results, Children",
+        "quote": "Insulin sensitivity in children was positively correlated with parental insulin sensitivity if the parent was born preterm (r = 0.33, P < 0.05)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "not_yet_entered"
+  },
+  "detail": "The supplied text omits the values of Tables 1-3, including the adults' overnight-fasted glucose and insulin that a short fasted arm could hold, and it prints no glucose level for the hyperglycemic clamp, so no finding can be written from it."
+}

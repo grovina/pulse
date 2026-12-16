@@ -1,0 +1,308 @@
+{
+  "paper": "kern-2013",
+  "citation": {
+    "authors": "Kern S, Krause I, Horntrich A et al.",
+    "title": "Cortisol Awakening Response Is Linked to Disease Course and Progression in Multiple Sclerosis",
+    "journal": "PLoS ONE",
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0060647",
+    "pmid": "23613736",
+    "pmcid": "PMC3628870"
+  },
+  "population": {
+    "n": 111,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "55 RRMS patients, 22 SPMS patients and 34 healthy control (HC) subjects. Each arm carries its own age mean and range from Table 1. The top-level age is null because it is pooled over arms. Exclusion criteria included age >60 years, steroids, pregnancy and infection.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "car_hc",
+      "description": "Healthy controls: home salivary cortisol at awakening and 30, 45 and 60 min later, on two days averaged. Meals are not entered. Awakening time is assumed to be 07:00.",
+      "duration_min": 61,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 35.56,
+          "sd": null,
+          "min": 18.0,
+          "max": 59.0
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "car_rrms",
+      "description": "RRMS patients (N=55): home salivary cortisol at awakening and 30, 45 and 60 min later, on two days averaged. Awakening time is assumed to be 07:00.",
+      "duration_min": 61,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 36.56,
+          "sd": null,
+          "min": 20.0,
+          "max": 59.0
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "multiple_sclerosis",
+            "what": "relapsing-remitting MS (definite MS by revised McDonald criteria)",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Eighty-six patients with definite MS according to revised McDonald criteria"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "car_spms",
+      "description": "SPMS patients (N=22): home salivary cortisol at awakening and 30, 45 and 60 min later, on two days averaged. Awakening time is assumed to be 07:00.",
+      "duration_min": 61,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 45.91,
+          "sd": null,
+          "min": 31.0,
+          "max": 55.0
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "multiple_sclerosis",
+            "what": "secondary-progressive MS (definite MS by revised McDonald criteria)",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Eighty-six patients with definite MS according to revised McDonald criteria"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "hc_saliva_cortisol_car_curve",
+      "description": "Healthy controls' salivary cortisol after awakening, mean and SEM, read from the Figure 3a plot (about +/-0.5 to 1 nmol/L reading error on means, +/-0.3 on SEM)",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "car_hc"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 17.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.3,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 23.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 22.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.6,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 20.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 34
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3a (values read from the plot, HC triangles; y axis 'saliva cortisol in nmol/l'; error bars are SEM per caption); sampling times from Methods, Cortisol Sampling",
+        "quote": "four measurements were taken within the first hour after awakening (awakening, 30 minutes, 45 minutes, and 60 minutes after awakening)"
+      }
+    },
+    {
+      "id": "rrms_saliva_cortisol_car_curve",
+      "description": "RRMS patients' salivary cortisol after awakening, mean and SEM, read from the Figure 3a plot (about +/-0.5 to 1 nmol/L reading error on means, +/-0.3 on SEM)",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "car_rrms"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 22.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.3,
+            "n": 55
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 28.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 55
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 27.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.3,
+            "n": 55
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 23.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.4,
+            "n": 55
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3a (values read from the plot, RRMS circles; y axis 'saliva cortisol in nmol/l'; error bars are SEM per caption); sampling times from Methods, Cortisol Sampling",
+        "quote": "four measurements were taken within the first hour after awakening (awakening, 30 minutes, 45 minutes, and 60 minutes after awakening)"
+      }
+    },
+    {
+      "id": "spms_saliva_cortisol_car_curve",
+      "description": "SPMS patients' salivary cortisol after awakening, mean and SEM, read from the Figure 3a plot (about +/-0.5 to 1 nmol/L reading error on means, +/-0.3 on SEM)",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "car_spms"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 18.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.6,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 25.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.0,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 45,
+          "value": 23.3,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.8,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 20.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.6,
+            "n": 22
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3a (values read from the plot, SPMS squares; y axis 'saliva cortisol in nmol/l'; error bars are SEM per caption); sampling times from Methods, Cortisol Sampling",
+        "quote": "four measurements were taken within the first hour after awakening (awakening, 30 minutes, 45 minutes, and 60 minutes after awakening)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "AUCawakening (AUC with respect to ground over samples 1-4) mean and SD by group (Table 2). The unit is not printed and the AUC time unit is not stated.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Salivary cortisol at 3 pm and 10 pm (Figure 3). The meals and activity of the rest of the day are not described.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Curves for treated vs naive RRMS and for RRMS with EDSS progression vs stable (Figure 3b, 3c). These are subsets of the entered RRMS arm, split by treatment history or disease progression, which the model is not told.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Correlations of AUCawakening with EDSS, disease duration, depression and stress ratings (Table 3), and the regression predicting EDSS at follow-up",
+      "missing": {
+        "kind": "marker",
+        "name": "edss"
+      }
+    },
+    {
+      "what": "CES-D depression and TICS stress T-scores (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "questionnaire_score"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "paper": "tam-2012",
+  "citation": {
+    "authors": "Tam CS, Xie W, Johnson WD et al.",
+    "title": "Defining Insulin Resistance From Hyperinsulinemic-Euglycemic Clamps",
+    "journal": "Diabetes Care",
+    "year": 2012,
+    "doi": "10.2337/dc11-2339",
+    "pmid": "22511259",
+    "pmcid": "PMC3379600"
+  },
+  "reported": [
+    {
+      "what": "Subject characteristics of white subjects with and without diabetes, including glucose and LDL levels (Table 1). The table body is missing from the text read, so no fasting value could be entered.",
+      "location": {
+        "where": "Results, Subject characteristics (citing Table 1)",
+        "quote": "Subjects with diabetes were significantly older (age 57.2 ± 8.6 vs. 44.2 ± 13.2 years, P < 0.001) and had higher LDL (P = 0.05) and glucose levels (by study design; P < 0.001) than subjects without diabetes."
+      }
+    },
+    {
+      "what": "GDR at 120 mU/m2/min normalised to body weight, body surface area, FFM and FFM+17.7 in subjects with and without diabetes (Table 2). The table body is missing from the text read.",
+      "location": {
+        "where": "Results, Distribution and optimal cutoff (citing Table 2)",
+        "quote": "The distribution of GDR, whether it was adjusted for weight, BSA, FFM, or FFM+17.7 was bimodal (summarized in Table 2)."
+      }
+    },
+    {
+      "what": "Mean GDR per kg of FFM+17.7 in the 120 mU/m2/min clamp, without and with diabetes. No measured clamp insulin is given in the text, and the loader cannot convert this unit.",
+      "location": {
+        "where": "Results, Distribution and optimal cutoff for determination of insulin resistance",
+        "quote": "For GDRadj, the mean was 7.4 ± 2.7 mg/kgFFM+17.7 ⋅ min in subjects without diabetes and 4.6 ± 1.7 mg/kgFFM+17.7 ⋅ min in subjects with diabetes."
+      }
+    },
+    {
+      "what": "Mean GDR per kg of FFM+17.7 in the 80 mU/m2/min subanalysis, without and with diabetes (other data in supplementary tables).",
+      "location": {
+        "where": "Results, Distribution and optimal cutoff, 80 mU/m2/min subanalysis",
+        "quote": "In subjects without diabetes, the mean GDRadj was 8.2 ± 3.0 mg/kgFFM+17.7 ⋅ min compared with 3.3 ± 0.7 mg/kgFFM+17.7 ⋅ min in subjects with diabetes"
+      }
+    },
+    {
+      "what": "ROC-derived GDR cutoff for insulin resistance with its sensitivity, specificity and aROC. This is a classification threshold, not a measurement of a model marker.",
+      "location": {
+        "where": "Results, Distribution and optimal cutoff",
+        "quote": "A cutoff of 5.6 mg/kgFFM+17.7 ⋅ min provided the maximum theoretical sensitivity (75%) and specificity (71%) with an aROC of 80% for defining insulin resistance."
+      }
+    },
+    {
+      "what": "HbA1c in subjects with and without diabetes, from the subset of the whole cohort that had it (104 of 263).",
+      "location": {
+        "where": "Research Design and Methods",
+        "quote": "HbA1c levels were higher in subjects classified as having diabetes (6.1 ± 0.6%) compared with subjects classified as not having diabetes (5.4 ± 0.4%)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The text read omits the bodies of Tables 1 and 2, and its remaining numbers are GDR per kg of FFM+17.7 from clamps given only as insulin infusion rates, classification thresholds and HbA1c, so no finding can be entered until the tables are obtained."
+}

@@ -1,0 +1,210 @@
+{
+  "paper": "yalamanchi-2012",
+  "citation": {
+    "authors": "Yalamanchi SK, Sam S, Cardenas MO et al.",
+    "title": "Association of Fibrillin-3 and Transcription Factor-7-like 2 Gene Variants with Metabolic Phenotypes in PCOS",
+    "journal": "Obesity (Silver Spring, Md.)",
+    "year": 2012,
+    "doi": "10.1038/oby.2011.400",
+    "pmid": "22301903",
+    "pmcid": "PMC3346885"
+  },
+  "population": {
+    "n": 49,
+    "sex": "female",
+    "age_years": {
+      "mean": 29.0,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 34.2,
+      "sd": 7.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Forty-nine women studied: 31 Caucasian women of European ancestry with PCOS (NICHD criteria) and 18 reproductively normal control women, aged 18-40 y. The top-level age, BMI (mean and SD, Table 1) and traits are those of the PCOS group; the control arm overrides them.",
+    "traits": [
+      {
+        "name": "polycystic_ovary_syndrome",
+        "what": "polycystic ovary syndrome by NICHD criteria",
+        "location": {
+          "where": "Materials & Methods",
+          "quote": "PCOS was diagnosed according to the National Institute of Child Health and Human Development criteria"
+        }
+      },
+      {
+        "name": "ancestry_white",
+        "what": "Caucasian women of European ancestry",
+        "location": {
+          "where": "Materials & Methods",
+          "quote": "Thirty-one Caucasian women of European ancestry with PCOS"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "pcos_fasted",
+      "description": "Women with PCOS, morning after an overnight fast (body composition by DEXA)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "control_fasted",
+      "description": "Reproductively normal control women (normal glucose tolerance, n=18), morning after an overnight fast (body composition by DEXA)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 31.0,
+          "sd": 5.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.0,
+          "sd": 7.5,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "Caucasian women of European ancestry",
+            "location": {
+              "where": "Materials & Methods",
+              "quote": "18 reproductively normal control women of comparable age, weight and race/ethnicity"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "pcos_fat_mass",
+      "description": "Fat mass by DEXA in women with PCOS (n=28 with this measure). Entered on a fasted morning; the paper does not say when the scan was done.",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pcos_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 37.9,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16.1,
+        "n": 28
+      },
+      "location": {
+        "where": "Table 1, row FAT, PCOS column (sample size 28)",
+        "quote": "FATe (kg) | 37.9±16.1a"
+      }
+    },
+    {
+      "id": "control_fat_mass",
+      "description": "Fat mass by DEXA in control women (n=15 with this measure). Entered on a fasted morning; the paper does not say when the scan was done.",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 35.3,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.7,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row FAT, Control column (sample size 15)",
+        "quote": "FATe (kg) | 37.9±16.1a | 35.3±11.7a"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Post-absorptive endogenous glucose production in FBN3+ PCOS, FBN3- PCOS and control women (Results, Insulin Action), printed in mg/m2/min",
+      "missing": {
+        "kind": "input",
+        "name": "egp_in_mg_per_m2_min"
+      }
+    },
+    {
+      "what": "Basal insulin secretion rate in FBN3- PCOS, FBN3+ PCOS and control women (Results, Insulin Secretion), printed in pmol/min",
+      "missing": {
+        "kind": "input",
+        "name": "isr_in_pmol_per_min"
+      }
+    },
+    {
+      "what": "Euglycemic clamp insulin sensitivity M/I by genotype and in controls (Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Sequential insulin-dose euglycemic clamp protocol: infusion rates are given, but no steady-state plasma insulin is printed (Methods)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Fat-free mass by DEXA, PCOS and control (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "fat_free_mass"
+      }
+    },
+    {
+      "what": "Visceral adipose tissue area by CT, PCOS and control (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "visceral_adipose_tissue"
+      }
+    },
+    {
+      "what": "Testosterone, bioavailable testosterone, DHEAS and SHBG (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "androgens"
+      }
+    },
+    {
+      "what": "Regression partial r2 values for gene variants against insulin action measures (Results, Regression Analyses)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index_or_regression"
+      }
+    }
+  ]
+}

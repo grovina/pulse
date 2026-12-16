@@ -1,0 +1,363 @@
+{
+  "paper": "cizza-2013",
+  "citation": {
+    "authors": "Cizza G, Piaggi P, Lucassen EA et al.",
+    "title": "Obstructive Sleep Apnea Is a Predictor of Abnormal Glucose Metabolism in Chronically Sleep Deprived Obese Adults",
+    "journal": "PLoS ONE",
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0065400",
+    "pmid": "23734252",
+    "pmcid": "PMC3667085"
+  },
+  "population": {
+    "n": 96,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "96 obese (BMI 30-55) men and premenopausal women aged 18-50 who reported sleeping less than 6.5 h per night, baseline data from the Sleep Extension Study. They are split by respiratory disturbance index (RDI) into no sleep apnea (RDI<5, n=38) and sleep apnea (RDI>=5, n=58). No pooled age or BMI is printed, so each arm carries its own values from Table 1 (mean, SD). Enrolment: BMI 30-55 and age 18-50, which are not observed ranges. Both arms are mostly women (89.5% and 69.5%).",
+    "traits": [
+      {
+        "name": "habitual_short_sleep",
+        "what": "reported sleeping less than 6.5 h per night on average",
+        "location": {
+          "where": "Methods, first paragraph",
+          "quote": "who reported sleeping less than 6.5 h per night on average"
+        }
+      },
+      {
+        "name": "ancestry_african_american_and_white",
+        "what": "mostly Black and White subjects, with a few of other race (Table 1)",
+        "location": {
+          "where": "Table 1, row 'Black'",
+          "quote": "Black | 60.5% | 50.8%"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "no_osa_fasted",
+      "description": "Morning fasting samples after a 10-h overnight fast in obese short sleepers without sleep apnea (RDI<5, n=38); only the fasting values are entered",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 39.9,
+          "sd": 6.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 36.5,
+          "sd": 5.8,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "habitual_short_sleep",
+            "what": "reported sleeping less than 6.5 h per night on average",
+            "location": {
+              "where": "Methods, first paragraph",
+              "quote": "who reported sleeping less than 6.5 h per night on average"
+            }
+          },
+          {
+            "name": "ancestry_african_american_and_white",
+            "what": "Black 60.5%, White 34.2%, Other 5.3%",
+            "location": {
+              "where": "Table 1, row 'Black', column No sleep apnea",
+              "quote": "Black | 60.5% | 50.8%"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "osa_fasted",
+      "description": "Morning fasting samples after a 10-h overnight fast in obese short sleepers with sleep apnea (RDI>=5, n=58); only the fasting values are entered",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 42.5,
+          "sd": 5.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 38.9,
+          "sd": 6.2,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "obstructive_sleep_apnea",
+            "what": "RDI>=5 on a portable screening device",
+            "location": {
+              "where": "Abstract",
+              "quote": "Sixty % of subjects had an abnormal respiratory disturbance index (RDI≥5)"
+            }
+          },
+          {
+            "name": "habitual_short_sleep",
+            "what": "reported sleeping less than 6.5 h per night on average",
+            "location": {
+              "where": "Methods, first paragraph",
+              "quote": "who reported sleeping less than 6.5 h per night on average"
+            }
+          },
+          {
+            "name": "ancestry_african_american_and_white",
+            "what": "Black 50.8%, White 42.4%, Other 6.8%",
+            "location": {
+              "where": "Table 1, row 'Black', column Sleep apnea",
+              "quote": "Black | 60.5% | 50.8%"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "no_osa_fasting_glucose",
+      "description": "Fasting glucose after a 10-h fast, RDI<5 group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "no_osa_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.7,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose (mg/dL)', column No sleep apnea",
+        "quote": "Fasting glucose (mg/dL) | 84.9±6.7"
+      }
+    },
+    {
+      "id": "osa_fasting_glucose",
+      "description": "Fasting glucose after a 10-h fast, RDI>=5 group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "osa_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.3,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.5,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose (mg/dL)', column Sleep apnea",
+        "quote": "Fasting glucose (mg/dL) | 84.9±6.7 | 91.3±11.5"
+      }
+    },
+    {
+      "id": "no_osa_fasting_insulin",
+      "description": "Fasting serum insulin after a 10-h fast, RDI<5 group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "no_osa_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.8,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.4,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting insulin (mU/L)', column No sleep apnea",
+        "quote": "Fasting insulin (mU/L) | 8.8±6.4"
+      }
+    },
+    {
+      "id": "osa_fasting_insulin",
+      "description": "Fasting serum insulin after a 10-h fast, RDI>=5 group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "osa_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.7,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.7,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting insulin (mU/L)', column Sleep apnea",
+        "quote": "Fasting insulin (mU/L) | 8.8±6.4 | 11.7±6.7"
+      }
+    },
+    {
+      "id": "no_osa_morning_cortisol",
+      "description": "Morning serum total cortisol, RDI<5 group (clock hour assumed 08:00)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "no_osa_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.1,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.3,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 5, row 'Serum morning cortisol (µg/dL)', column No sleep apnea",
+        "quote": "Serum morning cortisol (µg/dL) | 9.1±4.3"
+      }
+    },
+    {
+      "id": "osa_morning_cortisol",
+      "description": "Morning serum total cortisol, RDI>=5 group (clock hour assumed 08:00)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "osa_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 10.0,
+      "unit": "ug/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.6,
+        "n": 58
+      },
+      "location": {
+        "where": "Table 5, row 'Serum morning cortisol (µg/dL)', column Sleep apnea",
+        "quote": "Serum morning cortisol (µg/dL) | 9.1±4.3 | 10.0±4.6"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose and insulin at 0, 30, 60, 90 and 120 min of the 75 g OGTT and their AUCs, by group (Figure 1; error bars not labelled)",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Peripheral oxygen saturation by group (Table 3); the measurement window is not stated",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Fasting glucose in the mild, moderate and severe apnea subgroups (Figure 2 caption), which are parts of the RDI>=5 arm",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_severity"
+      }
+    },
+    {
+      "what": "HOMA index, median (IQR), by group (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Plasma morning ACTH and serum GH, median (IQR) (Table 5)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Cytokines and CRP by group (Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "cytokines"
+      }
+    },
+    {
+      "what": "Correlations of log RDI with fasting glucose, insulin, HOMA and 120-min glucose (Figure 3, Abstract); RDI is not a supported correlation partner",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_with_rdi"
+      }
+    },
+    {
+      "what": "Urinary 24 h norepinephrine, epinephrine and dopamine (Table 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "urinary_catecholamines"
+      }
+    },
+    {
+      "what": "Urinary free cortisol, 24 h (Table 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "urinary_free_cortisol"
+      }
+    },
+    {
+      "what": "IGF-1 by group (Table 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "igf1"
+      }
+    },
+    {
+      "what": "HbA1c by group (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    }
+  ]
+}

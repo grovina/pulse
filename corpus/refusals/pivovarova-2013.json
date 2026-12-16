@@ -1,0 +1,47 @@
+{
+  "paper": "pivovarova-2013",
+  "citation": {
+    "authors": "Pivovarova O, Bernigau W, Bobbert T et al.",
+    "title": "Hepatic Insulin Clearance Is Closely Related to Metabolic Syndrome Components",
+    "journal": "Diabetes Care",
+    "year": 2013,
+    "doi": "10.2337/dc12-1203",
+    "pmid": "24026549",
+    "pmcid": "PMC3816867"
+  },
+  "reported": [
+    {
+      "what": "Clinical characteristics by metabolic syndrome status (Table 1), including fasting glucose, triglycerides and blood pressure; the table body was not available to the reader, so no values were entered",
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "These subjects had higher BMI, waist circumference, triglycerides, fasting glucose, and systolic and diastolic blood pressure, as well as surrogate markers of 1st-phase insulin secretion, and were more insulin resistant compared with subjects without metabolic syndrome."
+      }
+    },
+    {
+      "what": "OGTT-derived hepatic insulin clearance index from C-peptide (ratio of incremental AUCs, arbitrary units), without vs. with metabolic syndrome; the model has no series for this index",
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "HICC-peptide 6.7 ± 2.6 vs. 5.5 ± 2.3 arbitrary units [AU], P < 0.001"
+      }
+    },
+    {
+      "what": "Hepatic insulin clearance index from ISR in subjects with normal glucose tolerance, with vs. without metabolic syndrome",
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "HICISR 2.09 ± 0.86 vs. 2.21 ± 0.84 pmol/min, P < 0.05"
+      }
+    },
+    {
+      "what": "Correlation of the two hepatic insulin clearance indices with each other",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "Both HIC indices correlated significantly with each other (r = 0.94, P < 0.001)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "not_yet_entered"
+  },
+  "detail": "The hepatic insulin clearance indices are not the model's insulin_clearance in mL/kg/min, and the expressible measures the paper compares in Table 1 cannot be entered because the table body is missing from the supplied text."
+}

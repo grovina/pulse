@@ -1,0 +1,40 @@
+{
+  "paper": "daka-2012",
+  "citation": {
+    "authors": "Daka B, Rosen T, Jansson PA et al.",
+    "title": "Inverse association between serum insulin and sex hormone-binding globulin in a population survey in Sweden",
+    "journal": "Endocrine Connections",
+    "year": 2012,
+    "doi": "10.1530/ec-12-0057",
+    "pmid": "23781314",
+    "pmcid": "PMC3680959"
+  },
+  "reported": [
+    {
+      "what": "Standardised regression coefficients for the association of serum SHBG with fasting insulin in men and women without diabetes, in four nested models: adjusted for age; age and BMI; age, BMI and fasting plasma glucose; and those plus free testosterone (Table 1).",
+      "location": {
+        "where": "Table 1, Men, row 'Adjusted for age and BMI', columns β and P",
+        "quote": "Adjusted for age and BMI | −0.090 | 0.001"
+      }
+    },
+    {
+      "what": "Adjusted differences in serum SHBG between type 1 diabetes, type 2 diabetes and non-diabetic subjects, by sex, printed with P values and no interval or spread (Abstract).",
+      "location": {
+        "where": "Abstract",
+        "quote": "Subjects with T1D exhibited higher levels of SHBG than both T2D (men: δ=15.9 nmol/l, P<0.001; women: δ=71.1 nmol/l, P<0.001)"
+      }
+    },
+    {
+      "what": "Adjusted SHBG levels by sex and diabetes status, plotted as bars with error bars whose kind is not stated (Figure 1).",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "SHBG levels in healthy controls, type 1 and type 2 diabetes patients for both gender."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "shbg"
+  },
+  "detail": "The paper's findings are about serum SHBG, which the model has no series for; they are adjusted regression coefficients, adjusted group differences and figure-only adjusted levels from a cross-sectional survey, and no level of any modelled marker is printed."
+}

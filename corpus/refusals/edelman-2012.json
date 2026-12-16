@@ -1,0 +1,40 @@
+{
+  "paper": "edelman-2012",
+  "citation": {
+    "authors": "Edelman S, Shalev I, Uzefovsky F et al.",
+    "title": "Epigenetic and Genetic Factors Predict Women's Salivary Cortisol following a Threat to the Social Self",
+    "journal": "PLoS ONE",
+    "year": 2012,
+    "doi": "10.1371/journal.pone.0048597",
+    "pmid": "23155396",
+    "pmcid": "PMC3498240"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol time course (8 samples) around the Trier Social Stress Test, men and women. It is plotted as group means with no error bars, and no values are printed in the text or tables. The post-stress samples would also need a psychosocial stress input, which the protocol does not have.",
+      "location": {
+        "where": "Figure 1 and Results, 'Methylation of GR exon 1F in men and women'",
+        "quote": "in both men and women there is a significant increase (greater in males compared to females) in salivary cortisol levels following the TSST (Figure 1)"
+      }
+    },
+    {
+      "what": "Total cortisol output (AUC) around the TSST, men and women. It appears only as bars in the Figure 1 insert, and the error bars are not labelled as SD or SEM. The text prints no AUC values.",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "The rise in salivary cortisol is significant (SPSS GLM repeated measures) for men (F = 22.32 p<0.001) and for females (F = 9.04 p<0.001)."
+      }
+    },
+    {
+      "what": "Regression of AUC on GR exon 1F methylation, 5-HTTLPR and ESR1 genotype in women. These are the authors' own statistical model fits, not physiological measurements.",
+      "location": {
+        "where": "Table 1, column 3 (only females)",
+        "quote": "Adj. r square | 0.163 | 0.196 | 0.506"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The cortisol time course is given only as a figure with no error bars and the AUC bars' error bars are unlabelled, so no cortisol number can be entered; the post-stress response would additionally need a psychosocial stress (TSST) input that the protocol cannot express."
+}

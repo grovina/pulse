@@ -1,0 +1,269 @@
+{
+  "paper": "squires-2012",
+  "citation": {
+    "authors": "Squires EC, McClure HH, Martinez CR et al.",
+    "title": "Diurnal cortisol rhythms among Latino immigrants in Oregon, USA",
+    "journal": "Journal of Physiological Anthropology",
+    "year": 2012,
+    "doi": "10.1186/1880-6805-31-19",
+    "pmid": "22738123",
+    "pmcid": "PMC3541162"
+  },
+  "population": {
+    "n": 61,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 18.0,
+      "max": 69.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Sub-sample of 61 adult Latino farmworkers in Oregon who gave saliva samples (23 men, 38 women; three were U.S.-born). Non-probability community sample; females not pregnant. Age range as observed in this sub-sample; age and BMI by sex are on the arms (Table 1).",
+    "traits": [
+      {
+        "name": "ancestry_mexican",
+        "what": "96% of participants of Mexican origin",
+        "location": {
+          "where": "Methods, Study population",
+          "quote": "In the current study, 96% of participants reported being of Mexican origin"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_men",
+      "description": "Men at the health assessment after a fast of more than 8 h: finger-prick glucose and resting blood pressure",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 37.17,
+          "sd": 12.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.65,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasted_women",
+      "description": "Women at the health assessment after a fast of more than 8 h: finger-prick glucose and resting blood pressure",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 33.84,
+          "sd": 10.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.99,
+          "sd": 5.5,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_men",
+      "description": "Fasting finger-prick blood glucose, men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 76.61,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.5,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose', column Males (n = 23)",
+        "quote": "Glucose (mg/dL) | 76.61 (9.5)"
+      }
+    },
+    {
+      "id": "fasting_glucose_women",
+      "description": "Fasting finger-prick blood glucose, women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 80.55,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.2,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose', column Females (n = 38)",
+        "quote": "Glucose (mg/dL) | 76.61 (9.5) | 80.55 (14.2)"
+      }
+    },
+    {
+      "id": "sbp_men",
+      "description": "Systolic blood pressure at the health assessment (oscillometric, measured twice), men",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 115.91,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.1,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure', column Males (n = 23)",
+        "quote": "Systolic blood pressure (mm Hg)a | 115.91 (12.1)"
+      }
+    },
+    {
+      "id": "sbp_women",
+      "description": "Systolic blood pressure at the health assessment (oscillometric, measured twice), women",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 110.23,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 17.4,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure', column Females (n = 38)",
+        "quote": "Systolic blood pressure (mm Hg)a | 115.91 (12.1) | 110.23 (17.4)"
+      }
+    },
+    {
+      "id": "dbp_men",
+      "description": "Diastolic blood pressure at the health assessment (oscillometric, measured twice), men",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 72.71,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.7,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure', column Males (n = 23)",
+        "quote": "Diastolic blood pressure (mm Hg)a | 72.71 (8.7)"
+      }
+    },
+    {
+      "id": "dbp_women",
+      "description": "Diastolic blood pressure at the health assessment (oscillometric, measured twice), women",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 72.57,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.8,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure', column Females (n = 38)",
+        "quote": "Diastolic blood pressure (mm Hg)a | 72.71 (8.7) | 72.57 (9.8)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol AUCg for day 1, day 2 and their average, by sex (Table 1, Results), printed in mg/L in the text",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Clock times of the waking, +30 min and pre-sleep saliva samples that define the AUCg (Methods)",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Correlations of cortisol AUCg with anthropometry, age, time in residence and lifestyle incongruity (Tables 2 and 3, Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Total cholesterol by sex (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}

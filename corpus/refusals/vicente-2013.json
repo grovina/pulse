@@ -1,0 +1,40 @@
+{
+  "paper": "vicente-2013",
+  "citation": {
+    "authors": "Vicente TAR, Rocha ÍES, Salvatori R et al.",
+    "title": "Lifetime congenital isolated GH deficiency does not protect from the development of diabetes",
+    "journal": "Endocrine Connections",
+    "year": 2013,
+    "doi": "10.1530/ec-13-0014",
+    "pmid": "23795286",
+    "pmcid": "PMC3689269"
+  },
+  "reported": [
+    {
+      "what": "HOMA-IR in MUT/MUT (congenital IGHD) and BMI-matched MUT/N adults. This is a derived insulin-sensitivity index. The paper prints no glucose or insulin concentrations, and the model has no series for the index.",
+      "location": {
+        "where": "Table 1, row HOMA–IR",
+        "quote": "HOMA–IR | 0.55 (0.49) | 0.96 (0.57) | 0.004"
+      }
+    },
+    {
+      "what": "QUICKI, OGIS2, OGIS3, HOMA-β, insulinogenic index and insulin:glucose AUC ratio, all derived indices of insulin sensitivity or beta-cell function with no series in the model",
+      "location": {
+        "where": "Table 1, row HOMA-β",
+        "quote": "HOMA-β | 28.1 (14.52) | 52.24 (42.4) | 0.005"
+      }
+    },
+    {
+      "what": "Prevalence of diabetes and impaired glucose tolerance in the MUT/MUT cohort. These are proportions, and no glucose time course is printed.",
+      "location": {
+        "where": "Results, Experiment 1",
+        "quote": "The prevalence of DM was 15.7% (eight cases"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "insulin_sensitivity_indices"
+  },
+  "detail": "The paper prints only derived indices (HOMA-IR, QUICKI, OGIS, HOMA-β, IGI), prevalences and anthropometrics. The OGTT glucose and insulin values are not printed here, and the model has no series for these indices."
+}

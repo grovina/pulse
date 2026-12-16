@@ -1,0 +1,100 @@
+{
+  "paper": "herzog-2012",
+  "citation": {
+    "authors": "Herzog N, Friedrich A, Fujita N et al.",
+    "title": "Effects of Daytime Food Intake on Memory Consolidation during Sleep or Sleep Deprivation",
+    "journal": "PLoS ONE",
+    "year": 2012,
+    "doi": "10.1371/journal.pone.0040298",
+    "pmid": "22768272",
+    "pmcid": "PMC3386989"
+  },
+  "population": {
+    "n": 14,
+    "sex": "male",
+    "age_years": {
+      "mean": 23.3,
+      "sd": 1.87,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 22.97,
+      "sd": 1.76,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Fourteen healthy non-smoking male volunteers (age mean ± SEM 23.3±0.5 y; SD computed as SEM x sqrt(14)). BMI is from the high energy intake/sleep condition, 22.97±0.47 kg/m2 (SD computed as SEM x sqrt(14)); the other condition means differ from it by under 0.1."
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning_0800",
+      "description": "Blood draw at 0800 h on day 1 after an overnight fast, before the learning session and before the energy intake intervention; the day's meals are not entered",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_sleep_high",
+      "description": "Plasma glucose before learning (0800 h, day 1, overnight fasted), at the sleep/high energy intake visit, before any intervention",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning_0800"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 2, row 'Before Learning', column Sleep High energy intake",
+        "quote": "Before Learning | 5.0±0.2 | 5.1±0.1 | 4.8±0.1 | 5.0±0.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Pre-learning (0800 h, day 1) plasma glucose at the other three visits: sleep/low, TSD/high and TSD/low energy intake (Table 2); repeated pre-intervention draws in the same 14 men, so only one visit is entered",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    },
+    {
+      "what": "Plasma glucose before recall at 1030 h on day 2 in the four conditions (Table 2): the day-2 liquid breakfast is given only as energy (1256 kJ) with no macronutrients, and the maltodextrin added to each of the previous day's meals and drinks is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Word-pair and finger-tapping memory performance (Table 2, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "memory_performance"
+      }
+    },
+    {
+      "what": "Sleep architecture: total sleep time, sleep stages, latencies (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "sleep_stage_durations"
+      }
+    }
+  ]
+}

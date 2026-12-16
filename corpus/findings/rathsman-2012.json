@@ -1,0 +1,409 @@
+{
+  "paper": "rathsman-2012",
+  "citation": {
+    "authors": "Rathsman B, Rosfors S, Sjöholm Å et al.",
+    "title": "Early signs of atherosclerosis are associated with insulin resistance in non-obese adolescent and young adults with type 1 diabetes",
+    "journal": "Cardiovascular Diabetology",
+    "year": 2012,
+    "doi": "10.1186/1475-2840-11-145",
+    "pmid": "23185996",
+    "pmcid": "PMC3538551"
+  },
+  "population": {
+    "n": 40,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 18.0,
+      "sd": 1.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.15,
+      "sd": 3.9,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "20 adolescents and young adults with type 1 diabetes and 20 non-diabetic controls, aged 14-20 years (enrolment criterion), all Caucasian and without the metabolic syndrome. Age and BMI are approximate pooled values from the two Table 1 columns (age 18 ± 1.5 and 18 ± 1.7; BMI 23.5 ± 3.8 and 22.8 ± 4.0). Each arm carries its own values in the protocols."
+  },
+  "protocols": [
+    {
+      "name": "controls_fasted",
+      "description": "Non-diabetic controls, fasting samples after a 12 h overnight fast (the clamp is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 18.0,
+          "sd": 1.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.8,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": [
+          {
+            "name": "ancestry_white",
+            "what": "All 40 participants were of Caucasian ethnicity",
+            "location": {
+              "where": "Results, Group characteristics",
+              "quote": "All 40 participants were of Caucasian ethnicity."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "t1d_fasted",
+      "description": "Type 1 diabetes group, fasting samples after a 12 h overnight fast; CSII basal infusion continued, or long-acting insulin taken the day before, with no fast-acting insulin that morning (insulin is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 18.0,
+          "sd": 1.5,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.5,
+          "sd": 3.8,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_1_diabetes",
+            "what": "known type 1 diabetes, mean duration 7.3 years, on insulin",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "known type 1 diabetes (diabetes group)"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "All 40 participants were of Caucasian ethnicity",
+            "location": {
+              "where": "Results, Group characteristics",
+              "quote": "All 40 participants were of Caucasian ethnicity."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "controls_fasting_glucose",
+      "description": "Fasting plasma glucose in non-diabetic controls",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose', Controls column",
+        "quote": "Fasting plasma glucose (mmol/l) | 8.6 ± 3.6 | 4.6 ± 0.3"
+      }
+    },
+    {
+      "id": "t1d_fasting_glucose",
+      "description": "Fasting plasma glucose in the type 1 diabetes group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.6,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting plasma glucose', Type 1 diabetes column",
+        "quote": "Fasting plasma glucose (mmol/l) | 8.6 ± 3.6 | 4.6 ± 0.3"
+      }
+    },
+    {
+      "id": "controls_fasting_cpeptide",
+      "description": "Fasting C-peptide in non-diabetic controls",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.5,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting C-peptide', Controls column",
+        "quote": "Fasting C-peptide (nmol/l) | 0.1 ± 0.4 | 0.5 ± 0.2"
+      }
+    },
+    {
+      "id": "t1d_fasting_cpeptide",
+      "description": "Fasting C-peptide in the type 1 diabetes group (printed as mean ± SD with the SD above the mean, which suggests a skewed distribution)",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.1,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting C-peptide', Type 1 diabetes column",
+        "quote": "Fasting C-peptide (nmol/l) | 0.1 ± 0.4 | 0.5 ± 0.2"
+      }
+    },
+    {
+      "id": "controls_sbp",
+      "description": "Systolic blood pressure in controls (the paper does not give the time or conditions of measurement)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 116.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'sBP', Controls column",
+        "quote": "sBP (mmHg) | 116 ± 12 | 116 ± 13"
+      }
+    },
+    {
+      "id": "t1d_sbp",
+      "description": "Systolic blood pressure in the type 1 diabetes group (the paper does not give the time or conditions of measurement)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 116.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'sBP', Type 1 diabetes column",
+        "quote": "sBP (mmHg) | 116 ± 12 | 116 ± 13"
+      }
+    },
+    {
+      "id": "controls_dbp",
+      "description": "Diastolic blood pressure in controls (the paper does not give the time or conditions of measurement)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 73.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'dBP', Controls column",
+        "quote": "dBP (mmHg) | 72 ± 9 | 73 ± 8"
+      }
+    },
+    {
+      "id": "t1d_dbp",
+      "description": "Diastolic blood pressure in the type 1 diabetes group (the paper does not give the time or conditions of measurement)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 72.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'dBP', Type 1 diabetes column",
+        "quote": "dBP (mmHg) | 72 ± 9 | 73 ± 8"
+      }
+    },
+    {
+      "id": "controls_fasting_triglycerides",
+      "description": "Fasting triglycerides in controls",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "controls_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides', Controls column",
+        "quote": "Triglycerides (mmol/l) | 0.8 ± 0.3 | 0.8 ± 0.3"
+      }
+    },
+    {
+      "id": "t1d_fasting_triglycerides",
+      "description": "Fasting triglycerides in the type 1 diabetes group",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t1d_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides', Type 1 diabetes column",
+        "quote": "Triglycerides (mmol/l) | 0.8 ± 0.3 | 0.8 ± 0.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose infusion rate (GIR) and Si index during the hyperinsulinemic euglycemic clamp (Table 1); insulin was infused at a rate (40 mU/m2) and the plasma insulin plateau is not printed",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Carotid intima-media thickness, cross-sectional intima-media area and lumen diameter (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "carotid_intima_media_thickness"
+      }
+    },
+    {
+      "what": "Correlations of cIMT with Si, waist, BMI, sBP, triglycerides, HDL and HbA1c, the regression betas (Tables 2 and 3) and the per-group scatter of cIMT against Si (Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "carotid_intima_media_thickness"
+      }
+    },
+    {
+      "what": "HbA1c by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Total, LDL and HDL cholesterol by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "hsCRP by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "crp"
+      }
+    },
+    {
+      "what": "Insulin treatment (CSII or MDI) and daily insulin dose of the type 1 group (Table 1, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "exogenous_insulin_therapy"
+      }
+    }
+  ]
+}

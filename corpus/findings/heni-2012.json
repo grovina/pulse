@@ -1,0 +1,338 @@
+{
+  "paper": "heni-2012",
+  "citation": {
+    "authors": "Heni M, Ketterer C, Wagner R et al.",
+    "title": "Polymorphism rs11085226 in the Gene Encoding Polypyrimidine Tract-Binding Protein 1 Negatively Affects Glucose-Stimulated Insulin Secretion",
+    "journal": "PLoS ONE",
+    "year": 2012,
+    "doi": "10.1371/journal.pone.0046154",
+    "pmid": "23077502",
+    "pmcid": "PMC3471934"
+  },
+  "population": {
+    "n": 1502,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 39.0,
+      "sd": 13.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 28.5,
+      "sd": 7.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "1,502 non-diabetic German subjects from the Tübingen Family Study (997 women, 505 men), at increased risk of diabetes (69% with a family history). Glucose tolerance was NGT/IFG/IGT/IFG+IGT in 1095/151/146/110, so the group is not screened as normal. Age and BMI are mean ± SD from Table 1. Subjects on medication affecting glucose metabolism were excluded.",
+    "traits": [
+      {
+        "name": "ancestry_german",
+        "what": "German subjects",
+        "location": {
+          "where": "Abstract",
+          "quote": "We genotyped 1,502 healthy German subjects"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "75 g oral glucose at 08:00 after a 10 h overnight fast; venous samples at 0, 30, 60, 90 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": []
+    },
+    {
+      "name": "ogtt_rs11085226_aa",
+      "description": "The same 75 g OGTT, carriers of rs11085226 genotype AA",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [],
+      "population": {
+        "traits": [
+          {
+            "name": "ancestry_german",
+            "what": "German subjects",
+            "location": {
+              "where": "Abstract",
+              "quote": "We genotyped 1,502 healthy German subjects"
+            }
+          },
+          {
+            "name": "ptbp1_rs11085226_genotype",
+            "what": "AA",
+            "location": {
+              "where": "Table 3, row 'N', rs11085226 columns AA, AG, GG",
+              "quote": "1205 | 273 | 23"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_rs11085226_ag",
+      "description": "The same 75 g OGTT, carriers of rs11085226 genotype AG",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [],
+      "population": {
+        "traits": [
+          {
+            "name": "ancestry_german",
+            "what": "German subjects",
+            "location": {
+              "where": "Abstract",
+              "quote": "We genotyped 1,502 healthy German subjects"
+            }
+          },
+          {
+            "name": "ptbp1_rs11085226_genotype",
+            "what": "AG",
+            "location": {
+              "where": "Table 3, row 'N', rs11085226 columns AA, AG, GG",
+              "quote": "1205 | 273 | 23"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_rs11085226_gg",
+      "description": "The same 75 g OGTT, carriers of rs11085226 genotype GG",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [],
+      "population": {
+        "traits": [
+          {
+            "name": "ancestry_german",
+            "what": "German subjects",
+            "location": {
+              "where": "Abstract",
+              "quote": "We genotyped 1,502 healthy German subjects"
+            }
+          },
+          {
+            "name": "ptbp1_rs11085226_genotype",
+            "what": "GG",
+            "location": {
+              "where": "Table 3, row 'N', rs11085226 columns AA, AG, GG",
+              "quote": "1205 | 273 | 23"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Plasma glucose at 0 and 120 min of the OGTT, whole cohort, mean and SD (Table 1)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "mM",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.09,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.54,
+            "n": 1502
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.26,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.65,
+            "n": 1502
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, rows 'Fasting glucose' and 'Glucose, 120 min OGTT'",
+        "quote": "Fasting glucose (mM) | 5.09±0.54 ; Glucose, 120 min OGTT (mM) | 6.26±1.65"
+      }
+    },
+    {
+      "id": "ogtt_insulin_curve",
+      "description": "Plasma insulin at 0 and 30 min of the OGTT, whole cohort, mean and SD (Table 1)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "pM",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 62.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 52.4,
+            "n": 1502
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 430.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 460.0,
+            "n": 1502
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, rows 'Fasting insulin' and 'Insulin, 30 min OGTT'",
+        "quote": "Fasting insulin (pM) | 62.4±52.4 ; Insulin, 30 min OGTT (pM) | 430±460"
+      }
+    },
+    {
+      "id": "ogtt_c_peptide_30_rs11085226_aa",
+      "description": "Plasma C-peptide at 30 min of the OGTT, rs11085226 AA, mean and SD",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_rs11085226_aa"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 2055.0,
+      "unit": "pmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 890.0,
+        "n": 1205
+      },
+      "location": {
+        "where": "Table 3, row 'C-pep30 (pmol/l)', rs11085226 column AA",
+        "quote": "2055±890 | 2001±894 | 2085±783"
+      }
+    },
+    {
+      "id": "ogtt_c_peptide_30_rs11085226_ag",
+      "description": "Plasma C-peptide at 30 min of the OGTT, rs11085226 AG, mean and SD",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_rs11085226_ag"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 2001.0,
+      "unit": "pmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 894.0,
+        "n": 273
+      },
+      "location": {
+        "where": "Table 3, row 'C-pep30 (pmol/l)', rs11085226 column AG",
+        "quote": "2055±890 | 2001±894 | 2085±783"
+      }
+    },
+    {
+      "id": "ogtt_c_peptide_30_rs11085226_gg",
+      "description": "Plasma C-peptide at 30 min of the OGTT, rs11085226 GG, mean and SD",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_rs11085226_gg"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 31
+      },
+      "value": 2085.0,
+      "unit": "pmol/l",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 783.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 3, row 'C-pep30 (pmol/l)', rs11085226 column GG",
+        "quote": "2055±890 | 2001±894 | 2085±783"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "IVGTT (0.3 g/kg) insulin and glucose curves by rs11085226 genotype, Figure 2 (320-person subgroup): plotted only, and the n of each genotype arm is not printed, so the SEMs cannot be used",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "C-peptide at 30 min split by rs351974, rs736926 and rs123698 genotype (Tables 3 and 4): other divisions of the same 1,502 people already entered by rs11085226",
+      "missing": {
+        "kind": "population",
+        "name": "overlapping_partition_of_same_people"
+      }
+    },
+    {
+      "what": "HOMA-B, AUCIns0-30/AUCGlc0-30, IGI, CIR and AUCC-pep/AUCGlc by genotype (Tables 3 and 4)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "Proinsulin at 0 and 30 min, proinsulin AUC and proinsulin/insulin ratios by genotype (Tables 3 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "proinsulin"
+      }
+    }
+  ]
+}

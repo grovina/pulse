@@ -1,0 +1,40 @@
+{
+  "paper": "talbott-2013",
+  "citation": {
+    "authors": "Talbott SM, Talbott JA, George A et al.",
+    "title": "Effect of Tongkat Ali on stress hormones and psychological mood state in moderately stressed subjects",
+    "journal": "Journal of the International Society of Sports Nutrition",
+    "year": 2013,
+    "doi": "10.1186/1550-2783-10-28",
+    "pmid": "23705671",
+    "pmcid": "PMC3669033"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol, placebo and tongkat ali arms before and after 4 weeks, read only from bar heights with error bars. The bars are not labelled as SD or SEM, and the unit is printed as ug/ml (about 0.55 to 0.72), which is implausible for salivary cortisol.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Salivary cortisol levels were significantly lower (−16% compared to placebo, PL) following tongkat ali (TA) supplementation (200 mg/day for 4 weeks)."
+      }
+    },
+    {
+      "what": "Salivary testosterone, placebo and tongkat ali arms before and after 4 weeks, in bar charts only. The error bars are not labelled and the paper prints no numeric values.",
+      "location": {
+        "where": "Figure 3 caption",
+        "quote": "Salivary testosterone levels were significantly higher (+37% compared to placebo, PL) following tongkat ali (TA) supplementation (200 mg/day for 4 weeks)."
+      }
+    },
+    {
+      "what": "POMS mood-state subscales (Tension, Anger, Confusion and others), bar chart only. The error bars are not labelled and mood scores are not a physiological marker the model carries.",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "Daily supplementation (200 mg/day for 4 weeks) with tongkat ali (TA) resulted in significant improvements compared to placebo (PL) for indices of Tension (−11%), Anger (−12%), and Confusion (−15%) in moderately stressed adults (N = 63)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "All hormone and mood results are plotted as bars with unlabelled error bars (SD or SEM unstated in captions and methods), the cortisol unit is implausible, and the tongkat ali extract is an input the model lacks, so no placebo or baseline row can be entered with an honest uncertainty."
+}

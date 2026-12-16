@@ -1,0 +1,82 @@
+{
+  "paper": "lobley-2013",
+  "citation": {
+    "authors": "Lobley GE, Holtrop G, Bremner DM et al.",
+    "title": "Impact of Short Term Consumption of Diets High in Either Non-Starch Polysaccharides or Resistant Starch in Comparison with Moderate Weight Loss on Indices of Insulin Sensitivity in Subjects with Metabolic Syndrome",
+    "journal": "Nutrients",
+    "year": 2013,
+    "doi": "10.3390/nu5062144",
+    "pmid": "23752495",
+    "pmcid": "PMC3725498"
+  },
+  "reported": [
+    {
+      "what": "Overnight-fasted plasma glucose by diet (M, NSP, RS, WL) in 14 obese men with metabolic syndrome, with only an SED for the diet effect",
+      "location": {
+        "where": "Table 1, row 'Glucose mM', columns M, NSP, RS, WL, SED",
+        "quote": "Glucose mM | 6.13 | 6.01 | 5.91 | 6.03 | 0.127"
+      }
+    },
+    {
+      "what": "Overnight-fasted plasma insulin by diet, with only an SED (which also looks implausibly small for the differences shown)",
+      "location": {
+        "where": "Table 1, row 'Insulin pM'",
+        "quote": "Insulin pM | 94.9 a | 95.0 a | 81.8 a | 59.4 b | 1.109"
+      }
+    },
+    {
+      "what": "Overnight-fasted C-peptide on the M and WL diets, with only an SED",
+      "location": {
+        "where": "Table 1, row 'C-peptide pM'",
+        "quote": "C-peptide pM | 1505 | ND | ND | 1085 | 83.1"
+      }
+    },
+    {
+      "what": "Fasting endogenous glucose production per person by diet, in umol/min, with only an SED",
+      "location": {
+        "where": "Table 1, row 'EGP μmol/min'",
+        "quote": "EGP μmol/min 2 | 1041 a | 995 a | 996 a | 923 b | 30.6"
+      }
+    },
+    {
+      "what": "Mean plasma glucose by hour during and after a 37.5 g/h IV dextrose infusion (insulin bolus at 60 min), by diet, with only a diet main-effect SED; the 0-60 min row is shown",
+      "location": {
+        "where": "Table 3, row Glucose 0-60 min",
+        "quote": "Glucose | 0–60 | 10.49 | 10.46 | 10.46 | 10.74 | 0.38"
+      }
+    },
+    {
+      "what": "Mean plasma insulin by hour during and after the dextrose infusion, by diet, with only a diet main-effect SED; the 0-60 min row is shown",
+      "location": {
+        "where": "Table 3, row Insulin 0-60 min",
+        "quote": "Insulin | 0–60 | 294 a | 287 a,b | 294 a | 199 b | 45.6"
+      }
+    },
+    {
+      "what": "Body weight and body fat on the first three diets and their fall after the weight-loss diet, with no spread",
+      "location": {
+        "where": "Section 3.1",
+        "quote": "For the first 3 dietary interventions both mean body weight (121.1 kg) and body fat (49.0 kg) were similar"
+      }
+    },
+    {
+      "what": "Endogenous glucose production at 30 min of dextrose infusion, with an SEM but in whole-body mmol/min and not given for a single diet",
+      "location": {
+        "where": "Section 3.5, first paragraph",
+        "quote": "was reduced to less than 10% (0.09 SEM 0.017) mmol/min) at 30 min into the dextrose infusion"
+      }
+    },
+    {
+      "what": "Endogenous glucose production 1.5 h after the dextrose infusion ended (after the insulin bolus), with an SEM but in whole-body umol/min, averaged",
+      "location": {
+        "where": "Section 3.5, second paragraph",
+        "quote": "EGP was, on average, 410 (SEM 70) μmol/min"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "uncertainty_not_printed"
+  },
+  "detail": "The glucose and insulin means by diet come only with a standard error of the difference for the diet effect, not an SD, SEM or CI of any arm mean, so no value the model could otherwise take (fasting or first-hour dextrose values on the maintenance diet) has a usable uncertainty."
+}

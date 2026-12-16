@@ -1,0 +1,33 @@
+{
+  "paper": "gassling-2012",
+  "citation": {
+    "authors": "Gassling V, Holterhus PM, Herbers D et al.",
+    "title": "Stress-Coping and Cortisol Analysis in Patients with Non-Syndromic Cleft Lip and Palate: An Explorative Study",
+    "journal": "PLoS ONE",
+    "year": 2012,
+    "doi": "10.1371/journal.pone.0041015",
+    "pmid": "22911731",
+    "pmcid": "PMC3401206"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol course during the Trier Social Stress Test in 30 adults with cleft lip and palate and 30 controls, printed only as mean and SD of ln(cortisol + 1) in ln(nmol/L), at -2, +1, +10, +20, +30, +45 and +60 min. The paper prints no raw nmol/L values.",
+      "location": {
+        "where": "Table 2, row '+10' (CLP mean | SD | control mean | SD | p)",
+        "quote": "+10 | 2.217 | 0.762 | 2.231 | 0.576 | 0.937"
+      }
+    },
+    {
+      "what": "Between-group differences in the log-transformed salivary cortisol course at 45 and 60 min (also plotted in Figure 3 as mean ± SD in ln(nmol/l)); still only on the ln scale.",
+      "location": {
+        "where": "Results, Trier Social Stress Test",
+        "quote": "significant differences in cortisol concentrations were be detected between groups at 45th and 60th minute (t45: p = 0.018; t60: p = 0.011)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "ln_nmol_per_l_cortisol_unit"
+  },
+  "detail": "Cortisol is printed only as ln(cortisol + 1) in ln(nmol/L), a unit the loader cannot convert. Back-transforming would turn a log-scale mean into an arithmetic or geometric level the paper never printed, and the transformed SD is not a natural-log SD of cortisol. The TSST stressor is also not an input the protocol can express, and the SVF 120 questionnaire scores are not a model marker."
+}
