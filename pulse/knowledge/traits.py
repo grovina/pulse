@@ -32,6 +32,22 @@ ANCESTRY_SYNONYMS: dict[str, str] = {
     "ancestry_black_and_white_american": "ancestry_african_american_and_white",
 }
 
+# One name per property of the people, other than descent (that map is above). The reader takes a trait
+# from the paper's own words, and papers word one property several ways; these are the variants that name
+# the same property as the name on the right, which the gate asks for instead. A narrower group, the
+# opposite, or a different diagnosis is its own name and is not here.
+TRAIT_SYNONYMS: dict[str, str] = {
+    "pcos": "polycystic_ovary_syndrome",
+    "first_degree_relative_of_type_2_diabetes": "first_degree_relative_type_2_diabetes",
+    "prior_gestational_diabetes": "gestational_diabetes_history",
+    "previous_gestational_diabetes": "gestational_diabetes_history",
+    "history_of_gestational_diabetes": "gestational_diabetes_history",
+    "recent_gestational_diabetes": "gestational_diabetes_history",
+    "oral_antidiabetic_treatment": "oral_antidiabetic_medication",
+    "insulin_resistant": "insulin_resistance",
+    "physically_inactive": "sedentary",
+}
+
 
 def is_recorded(trait_name: str) -> bool:
     """True for a trait that is kept on the finding and trains as-is."""

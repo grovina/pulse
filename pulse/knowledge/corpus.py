@@ -54,7 +54,7 @@ from .cohort_types import (
     StatisticKind,
     StatisticWindow,
 )
-from .traits import ANCESTRY_SYNONYMS
+from .traits import ANCESTRY_SYNONYMS, TRAIT_SYNONYMS
 from .corpus_uncertainty import (
     ALLOWED_KINDS,
     UNCERTAINTY_KINDS,
@@ -542,8 +542,9 @@ def _traits(r: _Reader, raw: Any, where: str, check: str) -> tuple[Trait, ...] |
         if name is not None and not _TRAIT_NAME.fullmatch(name):
             r.add(check, f"{w} name {name!r} is not lowercase letters, digits and underscores")
             name = None
-        if name in ANCESTRY_SYNONYMS:
-            r.add(check, f"{w} name {name} is another word for {ANCESTRY_SYNONYMS[name]}: use {ANCESTRY_SYNONYMS[name]}, "
+        canonical = (ANCESTRY_SYNONYMS.get(name) or TRAIT_SYNONYMS.get(name)) if isinstance(name, str) else None
+        if canonical:
+            r.add(check, f"{w} name {name} is another word for {canonical}: use {canonical}, "
                          "and keep the paper's own words in `what` and the quote")
             name = None
         if name and what and loc is not None:

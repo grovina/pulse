@@ -392,6 +392,16 @@ errors together. Do not add keys; do not state `sigma`, `n_arm`, `weight`,
   the people (a condition, a genotype, a birth weight, a medication taken as usual). Do not
   name as a trait a group chosen by the measurement the finding is about (below), or the
   same people as another paper.
+* **One name per property.** Papers word one property several ways ("PCOS", "polycystic ovary
+  syndrome", "prior" and "a history of" gestational diabetes, "sedentary" and "physically inactive");
+  the gate refuses the second spelling and asks for the name already in use. It refuses `pcos` and asks
+  for `polycystic_ovary_syndrome`; `first_degree_relative_of_type_2_diabetes` for
+  `first_degree_relative_type_2_diabetes`; `prior_gestational_diabetes`, `previous_gestational_diabetes`,
+  `history_of_gestational_diabetes` and `recent_gestational_diabetes` for `gestational_diabetes_history`;
+  `oral_antidiabetic_treatment` for `oral_antidiabetic_medication`; `insulin_resistant` for
+  `insulin_resistance`; and `physically_inactive` for `sedentary`. Put the paper's own words in `what`
+  and the quote, which stay as printed. The names in use are listed by `python -m pulse.admit --traits`
+  (**reuse one**). A narrower group, the opposite, or a different diagnosis is its own name.
 * **Ancestry is a trait too, and it trains.** When the paper states who the people are by descent or
   community (an Old Order Amish cohort, a named national cohort, an ethnic group the paper reports),
   name it: `{"name": "old_order_amish", "what": "Old Order Amish volunteers", "location": {...}}`. These traits

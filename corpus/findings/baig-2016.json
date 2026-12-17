@@ -86,7 +86,7 @@
             }
           },
           {
-            "name": "insulin_resistant",
+            "name": "insulin_resistance",
             "what": "insulin-resistant obese men, HOMA-IR ≥ 2.5",
             "location": {
               "where": "Methods, Study approval and subjects",

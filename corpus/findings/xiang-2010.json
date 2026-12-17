@@ -28,7 +28,7 @@
     "description": "Sixty nondiabetic Hispanic (Latino) women with recent gestational diabetes at baseline (28 normal and 32 impaired glucose tolerance). Age and BMI are baseline mean (SD) and range from Table 1.",
     "traits": [
       {
-        "name": "recent_gestational_diabetes",
+        "name": "gestational_diabetes_history",
         "what": "Latino women managed for gestational diabetes mellitus, studied 15 to 30 months postpartum",
         "location": {
           "where": "Research Design and Methods",

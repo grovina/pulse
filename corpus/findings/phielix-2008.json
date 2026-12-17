@@ -120,7 +120,7 @@
         "status": "unselected",
         "traits": [
           {
-            "name": "first_degree_relative_of_type_2_diabetes",
+            "name": "first_degree_relative_type_2_diabetes",
             "what": "male first-degree relatives of type 2 diabetic patients, normoglycaemic by OGTT",
             "location": {
               "where": "Research Design and Methods, first paragraph",

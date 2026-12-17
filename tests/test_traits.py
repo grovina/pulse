@@ -225,6 +225,73 @@ def test_no_filed_finding_uses_a_synonym():
     assert not used, used
 
 
+# --- one name per property ------------------------------------------------------------------
+
+def _trait(name: str) -> dict:
+    return {"name": name, "what": "the property as the paper words it",
+            "location": {"where": "Methods", "quote": "women with polycystic ovary syndrome"}}
+
+
+@pytest.mark.parametrize("variant, name", [
+    ("pcos", "polycystic_ovary_syndrome"),
+    ("first_degree_relative_of_type_2_diabetes", "first_degree_relative_type_2_diabetes"),
+    ("prior_gestational_diabetes", "gestational_diabetes_history"),
+    ("previous_gestational_diabetes", "gestational_diabetes_history"),
+    ("history_of_gestational_diabetes", "gestational_diabetes_history"),
+    ("recent_gestational_diabetes", "gestational_diabetes_history"),
+    ("oral_antidiabetic_treatment", "oral_antidiabetic_medication"),
+    ("insulin_resistant", "insulin_resistance"),
+    ("physically_inactive", "sedentary"),
+])
+def test_a_synonym_of_a_trait_is_refused_with_the_name_to_use(variant, name):
+    data = _data()
+    data["population"]["traits"] = [_trait(variant)]
+    with pytest.raises(CorpusError) as err:
+        parse_finding(data)
+    assert variant in str(err.value) and name in str(err.value)
+
+
+def test_the_name_for_the_property_is_kept():
+    for name in set(traits_registry.TRAIT_SYNONYMS.values()):
+        data = _data()
+        data["population"]["traits"] = [_trait(name)]
+        assert [t.name for t in parse_finding(data).traits] == [name]
+
+
+def test_a_narrower_or_different_property_is_still_allowed():
+    for name in (
+        "gestational_diabetes", "positive_gestational_diabetes_screen",
+        "prediabetes", "impaired_glucose_tolerance", "impaired_fasting_glucose",
+        "family_history_type_2_diabetes", "parental_type_2_diabetes",
+        "diabetes", "type_2_diabetes", "metformin",
+        "hepatic_steatosis", "nafld", "masld",
+        "physically_active", "suspected_insulin_resistance",
+    ):
+        data = _data()
+        data["population"]["traits"] = [_trait(name)]
+        assert [t.name for t in parse_finding(data).traits] == [name]
+
+
+def test_every_trait_synonym_points_at_a_name_the_readme_lists():
+    readme = (Path(__file__).parent.parent / "corpus" / "README.md").read_text(encoding="utf-8")
+    for variant, name in traits_registry.TRAIT_SYNONYMS.items():
+        assert not variant.startswith("ancestry_") and not name.startswith("ancestry_")
+        assert variant != name and name not in traits_registry.TRAIT_SYNONYMS
+        assert variant not in traits_registry.ANCESTRY_SYNONYMS
+        assert f"`{name}`" in readme and f"`{variant}`" in readme
+
+
+def test_no_filed_finding_uses_a_trait_synonym():
+    root = Path(__file__).parent.parent / "corpus" / "findings"
+    used = {}
+    for path in sorted(root.glob("*.json")):
+        text = path.read_text(encoding="utf-8")
+        for variant in traits_registry.TRAIT_SYNONYMS:
+            if f'"{variant}"' in text:
+                used.setdefault(path.stem, []).append(variant)
+    assert not used, used
+
+
 # --- composite populations & learnable T2D trait shift ------------------------------------
 
 def test_composite_population_subgroups_and_stratified_sampling():

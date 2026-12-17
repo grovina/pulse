@@ -28,7 +28,7 @@
     "description": "22 physically inactive adults (10 women, 12 men) spanning a wide range of BMI and insulin resistance, with no history of or screening evidence for diabetes or heart, liver, kidney or gastrointestinal disease, and taking no medications or supplements. Age and BMI are mean and range (Table 1). VO2peak is printed only in ml/min and ml/kg fat-free mass/min, so vo2max is not given.",
     "traits": [
       {
-        "name": "physically_inactive",
+        "name": "sedentary",
         "what": "regular physical activity on no more than two days per week",
         "location": {
           "where": "Methods, Study Participants",
