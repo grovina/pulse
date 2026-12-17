@@ -96,7 +96,7 @@
         "status": "unselected",
         "traits": [
           {
-            "name": "pcos",
+            "name": "polycystic_ovary_syndrome",
             "what": "polycystic ovary syndrome by Rotterdam criteria",
             "location": {
               "where": "Methods, Subject selection",

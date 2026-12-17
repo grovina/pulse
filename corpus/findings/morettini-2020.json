@@ -143,7 +143,7 @@
         "status": "unselected",
         "traits": [
           {
-            "name": "previous_gestational_diabetes",
+            "name": "gestational_diabetes_history",
             "what": "women with previous gestational diabetes mellitus, early postpartum",
             "location": {
               "where": "Abstract",

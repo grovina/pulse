@@ -18,7 +18,7 @@
     "description": "237 women followed up 5.6 ± 0.5 years after a pregnancy with gestational diabetes (Gothenburg), grouped at follow-up as NGT (n=139), IGT including impaired fasting glucose (n=46), T2DM (n=44) and T1DM (n=8, not entered). Age at follow-up is not printed (Figure 1 gives age at partus only). BMI at follow-up is given per group (Table 1) and set on each arm.",
     "traits": [
       {
-        "name": "prior_gestational_diabetes",
+        "name": "gestational_diabetes_history",
         "what": "diagnosed with gestational diabetes mellitus 2005 to 2009, studied about 6 years after that pregnancy",
         "location": {
           "where": "Methods, 2.1 Subjects",
@@ -100,7 +100,7 @@
         },
         "traits": [
           {
-            "name": "prior_gestational_diabetes",
+            "name": "gestational_diabetes_history",
             "what": "diagnosed with gestational diabetes mellitus 2005 to 2009",
             "location": {
               "where": "Methods, 2.1 Subjects",
@@ -146,7 +146,7 @@
         },
         "traits": [
           {
-            "name": "prior_gestational_diabetes",
+            "name": "gestational_diabetes_history",
             "what": "diagnosed with gestational diabetes mellitus 2005 to 2009",
             "location": {
               "where": "Methods, 2.1 Subjects",
@@ -186,7 +186,7 @@
         },
         "traits": [
           {
-            "name": "prior_gestational_diabetes",
+            "name": "gestational_diabetes_history",
             "what": "diagnosed with gestational diabetes mellitus 2005 to 2009",
             "location": {
               "where": "Methods, 2.1 Subjects",
@@ -232,7 +232,7 @@
         },
         "traits": [
           {
-            "name": "prior_gestational_diabetes",
+            "name": "gestational_diabetes_history",
             "what": "diagnosed with gestational diabetes mellitus 2005 to 2009",
             "location": {
               "where": "Methods, 2.1 Subjects",

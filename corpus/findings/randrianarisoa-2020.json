@@ -28,7 +28,7 @@
     "description": "667 adults (417 women, 250 men) from the Tübingen Lifestyle Intervention Program, at increased risk for type 2 diabetes and free of known diabetes and macrovascular disease. Glucose tolerance on the study OGTT (Table 1): 421 NGT, 88 IFG, 67 IGT, 60 IFG+IGT, 31 newly diagnosed diabetes. Age and BMI are mean ± SD from Table 1.",
     "traits": [
       {
-        "name": "type_2_diabetes_risk",
+        "name": "increased_type_2_diabetes_risk",
         "what": "increased risk for type 2 diabetes: family history, BMI greater than 27, or previous impaired glucose tolerance or gestational diabetes",
         "location": {
           "where": "Methods, Participants and study design",

@@ -23,7 +23,7 @@
     "description": "100 postpartum Sri Lankan women with a history of GDM in the index pregnancy (intervention n=50, control n=50). Top-level age is the intervention group's, mean 33.0 (SD 5.1); the control group is 34.3 (6.5) and is given as an arm override. BMI is given only as medians in Figure 2, so it is not entered.",
     "traits": [
       {
-        "name": "prior_gestational_diabetes",
+        "name": "gestational_diabetes_history",
         "what": "postpartum women with a history of GDM in the index pregnancy",
         "location": {
           "where": "Methods, Study participants",

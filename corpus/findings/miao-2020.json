@@ -221,7 +221,7 @@
             }
           },
           {
-            "name": "oral_antidiabetic_treatment",
+            "name": "oral_antidiabetic_medication",
             "what": "5 of 13 (38.46%) on oral antidiabetic drugs",
             "location": {
               "where": "Table 1, row 'OAD treatment', DFU column",
@@ -290,7 +290,7 @@
             }
           },
           {
-            "name": "oral_antidiabetic_treatment",
+            "name": "oral_antidiabetic_medication",
             "what": "5 of 13 (38.46%) on oral antidiabetic drugs",
             "location": {
               "where": "Table 1, row 'OAD treatment', DFU column",

@@ -36,7 +36,7 @@
         }
       },
       {
-        "name": "diabetes_medication",
+        "name": "glucose_lowering_medication",
         "what": "control group: 90% used diabetes medication (metformin 85%, sulfonylurea derivatives 38%)",
         "location": {
           "where": "Table 1, row 'Use of diabetes medication', control group column",

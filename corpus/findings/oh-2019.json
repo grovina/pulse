@@ -28,7 +28,7 @@
     "description": "Korean women with previous gestational diabetes, examined 12 months after delivery, who had not developed diabetes at the 3-year follow-up (Table 2, 'Nondiabetes' column, n=108). Some had impaired fasting glucose and/or impaired glucose tolerance at baseline (Table 2: 30%). The paper reports no pooled values. The women who progressed to diabetes are left out.",
     "traits": [
       {
-        "name": "history_of_gestational_diabetes",
+        "name": "gestational_diabetes_history",
         "what": "previous gestational diabetes mellitus",
         "location": {
           "where": "Methods, Study protocol",
