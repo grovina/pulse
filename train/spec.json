@@ -1,9 +1,9 @@
 {
   "schemaVersion": "v1",
   "app": "pulse",
-  "iter": 123,
-  "hypothesis": "Cold-start training of Mechanistic v2 on the expanded 46-state / 23-observable model (992 parameters, 139 published numbers in 40 tables, zero legacy MLPs) and expanded literature corpus (2,825 training points across 328 papers, +86% more items than iter 121, covering all 9 newly wired observables: c_peptide, triglycerides, glycerol, norepinephrine, salivary_cortisol, stroke_volume, cardiac_output, minute_ventilation, tidal_volume, plus beta_rrp). Untrained v2 already sits at median |z| = 0.9502 on all 84 sealed papers (n=636) after fixing the four postprandial-TG, salivary-cortisol, stroke-volume, and ventilation laws. Training for 20 epochs (400 steps) at lr=0.0025 with 10% paper-level validation selection (32 validation papers, 270 items, val_draws=16) gives sparse scalars (k_lac, salivary cortisol / HPA decay, ve_lac_gain, c_peptide, lipids, catecholamines) ~4x more reach than iter 121 while guarding against drift.",
-  "expectedEffect": "Cold start (no --init-from). Runs cleanly inside the 12 h Spot ceiling with 120 min reserved for final validation, board scoring, and GCS upload. Acceptance is sealed-paper median |z| below untrained v2's 0.9502 (n=636 across 84 sealed papers) with improved exercise lactate, salivary cortisol, and new-observable calibration and zero regression on existing families.",
+  "iter": 124,
+  "hypothesis": "Same cold start as iter 123 (20 epochs, lr 0.0025, no teacher tape, 10% of papers held out to pick the epoch), on the corpus at this commit. Batches through 32 landed after iter 123. lee-2011 is sealed and gannon-2010 waits on hypertension, so neither trains.",
+  "expectedEffect": "Cold start (no --init-from). Stays inside the 12 h Spot ceiling, with 120 min reserved for the final validation, the board, and the upload. The sealed-paper median |z| is read against the untrained model at this commit.",
   "sourceRef": "HEAD",
   "params": {
     "trainArgs": [

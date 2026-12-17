@@ -1,0 +1,263 @@
+{
+  "paper": "gannon-2010",
+  "citation": {
+    "authors": "Gannon MC, Hoover H, Nuttall FQ",
+    "title": "Further decrease in glycated hemoglobin following ingestion of a LoBAG30 diet for 10 weeks compared to 5 weeks in people with untreated type 2 diabetes",
+    "journal": "Nutrition & Metabolism",
+    "year": 2010,
+    "doi": "10.1186/1743-7075-7-64",
+    "pmid": "20670414",
+    "pmcid": "PMC2923629"
+  },
+  "population": {
+    "n": 8,
+    "sex": "male",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 48.0,
+      "max": 69.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 23.8,
+      "max": 34.6
+    },
+    "status": "unselected",
+    "description": "Eight men with untreated type 2 diabetes who completed the study (twelve were recruited; four did not finish). Oral hypoglycemic medication was stopped and glycated hemoglobin allowed to stabilize before the study; none had taken insulin. Other medications were continued (Table 1; several were on an antihypertensive, one on none). The paper prints no group mean age or BMI: Table 1 lists each man, youngest 48 and oldest 69 years, BMI from 23.8 to 34.6. Initial mean body weight was 90 kg (range 75-109 kg). Every subject had hypertension (Table 1, HT).",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "untreated type 2 diabetes",
+        "location": {
+          "where": "Abstract",
+          "quote": "Eight men with untreated type 2 diabetes were studied over a 10-week period."
+        }
+      },
+      {
+        "name": "hypertension",
+        "what": "hypertension listed for every subject (Table 1, HT)",
+        "location": {
+          "where": "Table 1 footnote",
+          "quote": "HT: hypertension"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasting",
+      "description": "Overnight fasting sample at 0800 before breakfast, the start of the baseline 24-hour profile on the control diet, before the LoBAG30 diet",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Initial overnight fasting serum glucose before the LoBAG30 diet, mean ± SEM (n = 8). The mmol/L in the quote is the paper's conversion of the same mean; mg/dl is entered. Screening asked for a fasting glucose under 200 mg/dl; this is the study-day value.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 201,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 13,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Glucose",
+        "quote": "The initial mean fasting glucose concentration was 201 ± 13 mg/dl (11.2 ± 0.7 mmol/L) (Figure 1)."
+      }
+    },
+    {
+      "id": "baseline_fasting_glucagon",
+      "description": "Overnight fasting plasma glucagon at baseline, before the LoBAG30 diet, mean ± SEM. The quote lists baseline, 5 weeks and 10 weeks; the first value is entered.",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89,
+      "unit": "pg/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 20,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Glucagon",
+        "quote": "The mean fasting glucagon concentration was not significantly different at baseline, 5 weeks, or 10 weeks after the LoBAG30 diet (89 ± 20, 104 ± 19, and 85 ± 18 pg/ml, respectively)."
+      }
+    },
+    {
+      "id": "baseline_fasting_triglycerides",
+      "description": "Overnight fasting serum triacylglycerol at baseline, before the LoBAG30 diet, mean ± SEM in mg/dl. The 5-week value in the same sentence is not entered. The parenthetical mmol/L line mis-copies a figure and is not used.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 159,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 22,
+        "n": 8
+      },
+      "location": {
+        "where": "Results, Triacylglycerol",
+        "quote": "The mean fasting triacylglycerol concentration decreased from a baseline of 159 ± 22 to 119 ± 19 mg/dl at 5 weeks"
+      }
+    },
+    {
+      "id": "baseline_sbp",
+      "description": "Morning systolic blood pressure at baseline, before the LoBAG30 diet, mean ± SEM (Methods: data are means ± SEM; Table 2, n = 8). Several subjects were taking an antihypertensive, which was continued.",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 135,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.1,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row Blood Pressure (s), Baseline column",
+        "quote": "Blood Pressure (s) | 135 ± 4.1 mm Hg"
+      }
+    },
+    {
+      "id": "baseline_dbp",
+      "description": "Morning diastolic blood pressure at baseline, before the LoBAG30 diet, mean ± SEM (Methods: data are means ± SEM; Table 2, n = 8). Several subjects were taking an antihypertensive, which was continued.",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 82,
+      "unit": "mm Hg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.6,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, row Blood Pressure (d), Baseline column",
+        "quote": "Blood Pressure (d) | 82 ± 2.6 mm Hg"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucose, glucagon, triacylglycerol and blood pressure after 5 and 10 weeks on the LoBAG30 diet (Results, Glucose, Glucagon, Triacylglycerol; Table 2)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_diet"
+      }
+    },
+    {
+      "what": "24-hour profiles and net and total areas of glucose, glucagon and triacylglycerol on the baseline control-diet day and after 5 and 10 weeks, and 24-hour urinary glucose (Results, Figures 1-4, 7 and 8, Table 3). Breakfast, lunch, dinner and snack are not given as grams; 24-hour protein is a calculated total, and the sampling minutes of the areas are not listed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Fasting and 24-hour insulin (Figure 6) and NEFA (Figure 9); the text prints no concentration",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "C-peptide excursions (Results, Insulin: data not shown)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Total glycated hemoglobin at baseline and across the 10 weeks (Results, Glycated Hemoglobin; Figure 5; Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Fasting total, LDL and HDL cholesterol (Table 2; Results, Other Hormones and Metabolites)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Fasting IGF-1 at baseline and after 5 and 10 weeks (Results, IGF-1; Figure 13)",
+      "missing": {
+        "kind": "marker",
+        "name": "igf1"
+      }
+    },
+    {
+      "what": "Body weight at the start and end of the 10 weeks (Results, Weight)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_weight"
+      }
+    },
+    {
+      "what": "Fasting uric acid at baseline and after 5 and 10 weeks (Figure 12); the text prints no concentration",
+      "missing": {
+        "kind": "marker",
+        "name": "uric_acid"
+      }
+    },
+    {
+      "what": "Fasting and 24-hour alpha amino nitrogen (Figure 11); the text prints no concentration",
+      "missing": {
+        "kind": "marker",
+        "name": "alpha_amino_nitrogen"
+      }
+    },
+    {
+      "what": "Fasting and 24-hour plasma urea nitrogen (Figure 12); the text prints no concentration",
+      "missing": {
+        "kind": "marker",
+        "name": "urea_nitrogen"
+      }
+    }
+  ]
+}

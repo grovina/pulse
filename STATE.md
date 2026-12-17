@@ -16,12 +16,12 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 | Parameters | 994 at the default widths |
 | Published numbers | 141 in 41 tables, each learned from its published value |
 | Corrections | 2 |
-| Cohort specs | 3511 authored, 408 of them curves; 4051 training points and 847 held-out points |
+| Cohort specs | 3514 authored, 408 of them curves; 4051 training points and 850 held-out points |
 | Rules | 62 training, 0 held out |
 | Coupling priors | 32 |
-| Papers | 656, of which 119 are sealed |
+| Papers | 657, of which 120 are sealed |
 | Held-out items | 5 |
-| Corpus files | 684 papers as findings, 349 as refusals, 0 queued to be read |
+| Corpus files | 686 papers as findings, 349 as refusals, 0 queued to be read |
 | Queue | 23 (15 integrated, 7 blocked, 1 backlog, 0 ready) in the older Python queue |
 
 ## The model
@@ -1386,6 +1386,8 @@ Not rescored, from the board of 2026-10-29:
 
 ## The corpus
 
+- `gannon-2010` (untreated type 2 diabetes, eight men) files the baseline overnight fasting glucose 201 ± 13 mg/dl, glucagon 89 ± 20 pg/ml, triacylglycerol 159 ± 22 mg/dl, and blood pressure 135/82 mm Hg. Every subject has hypertension, which the model does not read, so the five items are filed at weight 0. The LoBAG30 weeks and the 24-hour profiles stay out.
+- `lee-2011` (sealed) is an Ensure liquid meal, 68.5 g carbohydrate, 17.5 g fat, 17.5 g protein. Type 2 diabetes (n = 539): fasting glucose 141.21 ± 47.2 mg/dL, 90 min glucose 255.30 ± 78.14 mg/dL, 90 min C-peptide 6.83 ± 4.93 µg/L. The impaired-fasting-glucose arm waits on that trait. Triglyceride and insulin are medians with quartiles and stay out.
 - A new paper is a file: `corpus/findings/<paper>.json` when the model can
   express it, `corpus/refusals/<paper>.json` naming the missing piece when it
   cannot, `corpus/queue/<paper>.json` while it waits to be read
