@@ -44,6 +44,8 @@ TRAIT_SYNONYMS: dict[str, str] = {
     "history_of_gestational_diabetes": "gestational_diabetes_history",
     "recent_gestational_diabetes": "gestational_diabetes_history",
     "oral_antidiabetic_treatment": "oral_antidiabetic_medication",
+    "diabetes_medication": "glucose_lowering_medication",
+    "type_2_diabetes_risk": "increased_type_2_diabetes_risk",
     "insulin_resistant": "insulin_resistance",
     "physically_inactive": "sedentary",
 }

@@ -398,8 +398,9 @@ errors together. Do not add keys; do not state `sigma`, `n_arm`, `weight`,
   for `polycystic_ovary_syndrome`; `first_degree_relative_of_type_2_diabetes` for
   `first_degree_relative_type_2_diabetes`; `prior_gestational_diabetes`, `previous_gestational_diabetes`,
   `history_of_gestational_diabetes` and `recent_gestational_diabetes` for `gestational_diabetes_history`;
-  `oral_antidiabetic_treatment` for `oral_antidiabetic_medication`; `insulin_resistant` for
-  `insulin_resistance`; and `physically_inactive` for `sedentary`. Put the paper's own words in `what`
+  `oral_antidiabetic_treatment` for `oral_antidiabetic_medication`; `diabetes_medication` for
+  `glucose_lowering_medication`; `type_2_diabetes_risk` for `increased_type_2_diabetes_risk`;
+  `insulin_resistant` for `insulin_resistance`; and `physically_inactive` for `sedentary`. Put the paper's own words in `what`
   and the quote, which stay as printed. The names in use are listed by `python -m pulse.admit --traits`
   (**reuse one**). A narrower group, the opposite, or a different diagnosis is its own name.
 * **Ancestry is a trait too, and it trains.** When the paper states who the people are by descent or
