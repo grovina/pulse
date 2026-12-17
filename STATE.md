@@ -359,6 +359,7 @@ the comparison with training everything is not measured; the unloaded step is
 
 | Execution | Iter | Started | Ended |
 |---|---|---|---|
+| `pulse-iter124-v2-804a20e` | 124, cold start, iter 123 recipe, corpus through batch 32 | 2026-12-17 20:32 UTC | scheduled. `e2-standard-4` Spot, 12 h ceiling about $0.49, image `804a20e`. Checkpoint `gs://grovina-pulse-data/training/jobs/iter124-v2-804a20e/model.pt` |
 | `trainer-42rqr` | 118, no teacher, gut reads meal details | 2026-11-16 | stopped by its 24 h deadline after epoch 26 of 28 (23 h 30 min), from the corpus of 2026-11-16 with the fasting and clamp topics: `--meal-details`, warm start; output `training/jobs/iter118-meals/` |
 | `trainer-ss2p8` | 118, no teacher | 2026-11-16 | finished in 18 h 23 min, the same run without `--meal-details`; output `training/jobs/iter118-base/` |
 | `trainer-c7m8g` | 119, no teacher, insulin follows absorbed nutrients | 2026-11-19 | stopped by its 24 h deadline (2026-11-20 19:09 UTC) on image `7c781a5`, warm start from `iter118-base` (the four new islet gains at their defaults), the corpus of 2026-11-19 with every topic read; output `training/jobs/iter119-insulin/` |
