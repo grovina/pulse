@@ -1,0 +1,40 @@
+{
+  "paper": "enk-2018",
+  "citation": {
+    "authors": "Šenk B, Goričar K, Kravos NA et al.",
+    "title": "SLC6A4 5HTTLPR Polymorphism Affects Insulin Secretion in Patients with Polycystic Ovary Syndrome",
+    "journal": "International Journal of Endocrinology",
+    "year": 2018,
+    "doi": "10.1155/2018/6130487",
+    "pmid": "30123264",
+    "pmcid": "PMC6079412"
+  },
+  "reported": [
+    {
+      "what": "Fasting and 30/60/90/120 min OGTT insulin by 5HTTLPR genotype (LL vs LS+SS), as median (25th-75th percentile) in obese women with PCOS",
+      "location": {
+        "where": "Table 3, row 5HTTLPR LL, columns fasting blood insulin and blood insulin 60 min",
+        "quote": "5HTTLPR | LL | 10.7 (5.98–17.1) | 0.657 | 45.8 (42–83.8) | 0.056 | 75.8 (37.3–106) | 0.030"
+      }
+    },
+    {
+      "what": "Fasting and OGTT glucose at 30/60/90/120 min and glucose AUC by genotype, medians with interquartile ranges",
+      "location": {
+        "where": "Table 2, row 5-HTTLPR LL",
+        "quote": "5-HTTLPR | LL | 5.3 (4.9–5.7) | 0.334 | 8.9 (6.9–10.4) | 0.601 | 9 (7.2–10.1)"
+      }
+    },
+    {
+      "what": "Whole-group median glucose, insulin, HOMA-IR, BMI and age, with interquartile ranges",
+      "location": {
+        "where": "Results, first paragraph",
+        "quote": "the median HOMAIR was 2.67 (1.42–4.30)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every number the paper reports is a median with an interquartile range, and the Figure 2 points and Figure 1 boxplot are the same medians and quartiles, so no mean-and-spread statistic can be entered without inventing a conversion."
+}

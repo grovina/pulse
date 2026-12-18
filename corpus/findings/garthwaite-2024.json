@@ -1,0 +1,317 @@
+{
+  "paper": "garthwaite-2024",
+  "citation": {
+    "authors": "Garthwaite T, Sjöros T, Laine S et al.",
+    "title": "Sedentary time associates detrimentally and physical activity beneficially with metabolic flexibility in adults with metabolic syndrome",
+    "journal": "American Journal of Physiology - Endocrinology and Metabolism",
+    "year": 2024,
+    "doi": "10.1152/ajpendo.00338.2023",
+    "pmid": "38416072",
+    "pmcid": "PMC11194051"
+  },
+  "population": {
+    "n": 64,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 58.3,
+      "sd": 6.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 31.6,
+      "sd": 4.3,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "traits": [
+      {
+        "name": "metabolic_syndrome",
+        "what": "fulfilment of metabolic syndrome criteria (at least three components)",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "fulfillment of metabolic syndrome criteria (15) including at least three of the following"
+        }
+      },
+      {
+        "name": "sedentary",
+        "what": "physically inactive (<120 min/week MVPA) with sedentary time ≥10 h/day or ≥60% of wear time",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "physical inactivity [<120 min/week of self-reported moderate-to-vigorous PA (MVPA)], sedentary time ≥10 h/day"
+        }
+      }
+    ],
+    "description": "Sixty-four sedentary, physically inactive adults aged 40-65 with metabolic syndrome (37 women, 27 men), no diagnosed diabetes. Age and BMI are mean (SD) from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "fasted_rest",
+      "description": "Resting fasted state after an overnight fast (fasting blood sample and resting indirect calorimetry)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "hec_40",
+      "description": "Hyperinsulinemic-euglycemic clamp after an overnight fast (insulin 40 mU/min/m2). Entered at the measured clamp plasma insulin 503.7 pmol/L and glucose 5.3 mmol/L (Table 2, HEC). Calorimetry started 29 (SD 8) min after the start and lasted 14 (SD 2) min, first 4 min discarded, so the window is 33-43 min.",
+      "duration_min": 60,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "unit": "pmol/L",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 503.7
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 60,
+            "level": 5.3
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose (the table does not state the sampling time; read as fasted morning)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 64
+      },
+      "location": {
+        "where": "Table 2, Glucose, Fasting, Total",
+        "quote": "Fasting | 5.9 (0.4)"
+      }
+    },
+    {
+      "id": "fasting_ffa",
+      "description": "Fasting free fatty acids",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 64
+      },
+      "location": {
+        "where": "Table 2, Free fatty acids, Fasting, Total",
+        "quote": "Fasting | 0.60 (0.20)"
+      }
+    },
+    {
+      "id": "fasting_vo2",
+      "description": "Fasting resting oxygen uptake by indirect calorimetry",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 240,
+      "unit": "mL/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 44,
+        "n": 62
+      },
+      "location": {
+        "where": "Table 2, VO2, Fasting (n = 62)",
+        "quote": "Fastingb | 240 (44)"
+      }
+    },
+    {
+      "id": "fasting_ee",
+      "description": "Fasting resting energy expenditure",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_rest"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1697,
+      "unit": "kcal/day",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 297,
+        "n": 62
+      },
+      "location": {
+        "where": "Table 2, EE, Fasting (n = 62)",
+        "quote": "Fastingb | 1,697 (297)"
+      }
+    },
+    {
+      "id": "hec_vo2",
+      "description": "Oxygen uptake during the clamp calorimetry period (n assumed 62, as for fasting; the table gives no n for HEC)",
+      "marker": "vo2",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hec_40"
+      ],
+      "window": {
+        "start_min": 33,
+        "end_min": 43
+      },
+      "value": 253,
+      "unit": "mL/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 44,
+        "n": 62
+      },
+      "location": {
+        "where": "Table 2, VO2, HEC",
+        "quote": "HEC | 253 (44)***"
+      }
+    },
+    {
+      "id": "hec_ee",
+      "description": "Energy expenditure during the clamp calorimetry period (n assumed 62, as for fasting; the table gives no n for HEC)",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hec_40"
+      ],
+      "window": {
+        "start_min": 33,
+        "end_min": 43
+      },
+      "value": 1788,
+      "unit": "kcal/day",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 300,
+        "n": 62
+      },
+      "location": {
+        "where": "Table 2, EE, HEC",
+        "quote": "HEC | 1,788 (300)***"
+      }
+    },
+    {
+      "id": "hec_rer",
+      "description": "Mean respiratory exchange ratio during the clamp calorimetry period (n assumed 62, as for fasting; the paper gives no n for HEC)",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hec_40"
+      ],
+      "window": {
+        "start_min": 33,
+        "end_min": 43
+      },
+      "value": 0.92,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.1,
+        "n": 62
+      },
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "the mean insulin-stimulated RER was 0.92 (SD 0.10)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "RER, VO2, EE and substrate oxidation at the 25 W low-intensity stage (Table 3): the fitness test followed a warm-up (Figure 1), and the paper states that the diet and time of day before the test were not controlled, so the pre-test fasting state cannot be written",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Carbohydrate and fat oxidation at fasting, during HEC and during exercise (Tables 2, 3), printed in mg/kg/min, which is not an accepted unit for the oxidation markers",
+      "missing": {
+        "kind": "input",
+        "name": "oxidation_rate_in_mg_per_kg_per_min"
+      }
+    },
+    {
+      "what": "Fasting RER, fasting insulin, HEC FFA and lactate, HOMA-IR and whole-body glucose uptake, ΔRER (all medians with quartiles, Tables 2 and 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Maximal exercise values (RER 1.12, VO2, EE, ΔRER 0.39) at a mean of 135 W with a ramp protocol of 25 W per 3 min until exhaustion (Table 3)",
+      "missing": {
+        "kind": "input",
+        "name": "graded_exercise_ramp_to_exhaustion"
+      }
+    },
+    {
+      "what": "Standardized regression coefficients and partial correlations of sedentary time, PA and fitness with metabolic flexibility (Tables 4-7, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    },
+    {
+      "what": "RER at each exercise load (Figure 1) and ΔRER by sedentary-time group (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Accelerometer-measured sedentary time, standing and physical activity as a person property",
+      "missing": {
+        "kind": "population",
+        "name": "habitual_activity_level"
+      }
+    }
+  ]
+}

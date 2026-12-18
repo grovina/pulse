@@ -1,0 +1,33 @@
+{
+  "paper": "bouter-2020",
+  "citation": {
+    "authors": "Bouter KEC, van Bommel EJM, Jansen H et al.",
+    "title": "The effect of dapagliflozin on apolipoprotein B and glucose fluxes in patients with type 2 diabetes and well‐controlled plasma LDL cholesterol",
+    "journal": "Diabetes, Obesity & Metabolism",
+    "year": 2020,
+    "doi": "10.1111/dom.13990",
+    "pmid": "32026592",
+    "pmcid": "PMC7318266"
+  },
+  "reported": [
+    {
+      "what": "Fasting plasma glucose, glucagon, insulin, EGP, FFA, clamp glucose disposal, hepatic insulin sensitivity, glycerol appearance and REE before and after 5 weeks of dapagliflozin, all as median (min-max) with Wilcoxon tests. There is no mean with SD or SEM for any of them.",
+      "location": {
+        "where": "Table 3, row 'Fasting plasma glucose (mmol/L)' (before and after dapagliflozin, median (min-max))",
+        "quote": "Fasting plasma glucose (mmol/L) | 8.2 (6.8–10.0) | 7.7 (6.0–11.3) | 0.06"
+      }
+    },
+    {
+      "what": "Plasma lipids (ApoB, ApoAI, total, LDL and HDL cholesterol, triglycerides) before rosuvastatin, after rosuvastatin and after dapagliflozin, as median (min-max)",
+      "location": {
+        "where": "Table 2, row 'LDLc, mmol/L' (median (min-max))",
+        "quote": "LDLc, mmol/L | 2.6 (1.7–3.4) | 1.5 (1.1–2.2) | <0.01 | 1.4 (0.9–1.9) | 0.23"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_range"
+  },
+  "detail": "Every numeric result in the tables and text is a median with a min-max range, and a median is not a mean with SD, SEM or CI. The only mean ± SD in the paper is the leucine enrichment curve in Figure 2B, which is a marker the model does not carry."
+}

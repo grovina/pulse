@@ -1,0 +1,39 @@
+{
+  "paper": "borer-2019",
+  "citation": {
+    "authors": "Borer K, Zheng Q, Jafari A et al.",
+    "title": "SUN-538 Osteogenic Markers in Postmenopausal Diabetics Respond to Higher Mechanical Loading during Exercise after Rather Than before the Meals",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2019,
+    "doi": "10.1210/js.2019-sun-538",
+    "pmcid": "PMC6553284"
+  },
+  "reported": [
+    {
+      "what": "Serum CTX (bone resorption marker) fell after meals in all five trials; the 7-h negative postprandial AUC was larger after the 10 h meal than after the 17 h meal",
+      "location": {
+        "where": "Abstract",
+        "quote": "A similar CTX decline in all 5 trials after the 10h meal was larger than after the 17 h meal (7h negative PP AUCs: 1.52 vs 1.37 ng/ml*h, respectively)"
+      }
+    },
+    {
+      "what": "CICP (bone formation marker) postprandial AUC after the 10 h meal, downhill-after-meal (DAM) vs downhill-before-meal (DBM) trial",
+      "location": {
+        "where": "Abstract",
+        "quote": "CICP rise in DAM trial was 44% greater than in DBM trial after 10h meal (AUCs, 685.9 vs 384.1 ng/ml*h, respectively)"
+      }
+    },
+    {
+      "what": "HOMA-IR from 7-h postprandial insulin and glucose AUCs, by exercise trial (downhill, uphill, sedentary)",
+      "location": {
+        "where": "Abstract",
+        "quote": "HOMA-IR in the two downhill trials (355.6) was reduced to 47% of that in two uphill trials (759.1) and to 62% of the SED trial (571.4)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "ctx"
+  },
+  "detail": "Only the abstract is available. Its main results are bone-turnover markers (CTX, CICP) that the model has no series for. It prints no standard deviation or standard error for any value, and the glucose and insulin results appear only as relative comparisons or HOMA-IR, with no values or uncertainties."
+}

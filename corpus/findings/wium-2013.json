@@ -1,0 +1,307 @@
+{
+  "paper": "wium-2013",
+  "citation": {
+    "authors": "Wium C, Gulseth HL, Eriksen EF et al.",
+    "title": "Characteristics of Glucose Metabolism in Nordic and South Asian Subjects with Type 2 Diabetes",
+    "journal": "PLoS ONE",
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0083983",
+    "pmid": "24391858",
+    "pmcid": "PMC3877129"
+  },
+  "population": {
+    "n": 62,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 58.3,
+      "sd": 8.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 33.2,
+      "sd": 4.7,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "patients with type 2 diabetes",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "Sixty-two patients with T2D and 25-hydroxyvitamin D ≤50 nM"
+        }
+      },
+      {
+        "name": "vitamin_d_deficiency",
+        "what": "25-hydroxyvitamin D ≤50 nM",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "25-hydroxyvitamin D ≤50 nM"
+        }
+      }
+    ],
+    "description": "Sixty-two Oslo patients with type 2 diabetes and 25-hydroxyvitamin D ≤50 nM, 43 Nordic and 19 South Asian. Top-level age and BMI are the Nordic group's (Table 2, Table 3); each arm overrides them with its own printed values. Indirect calorimetry was done in 38 Nordic and 14 South Asian patients."
+  },
+  "protocols": [
+    {
+      "name": "nor_basal",
+      "description": "Nordic T2D patients, fasted basal state at the end of the tracer equilibration period; 30-min indirect calorimetry steady state; oral antidiabetic drugs stopped 2 days and insulin 12 h before",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 58.3,
+          "sd": 8.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.2,
+          "sd": 4.7,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "patients with type 2 diabetes",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "Sixty-two patients with T2D and 25-hydroxyvitamin D ≤50 nM"
+            }
+          },
+          {
+            "name": "vitamin_d_deficiency",
+            "what": "25-hydroxyvitamin D ≤50 nM",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "25-hydroxyvitamin D ≤50 nM"
+            }
+          },
+          {
+            "name": "ancestry_nordic",
+            "what": "Nordic group: 40 Norwegians, 2 Danes and 1 Swede",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "The Nordic group consisted of 40 Norwegians, 2 Danes and 1 Swede."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sa_basal",
+      "description": "South Asian T2D patients, fasted basal state at the end of the tracer equilibration period; 30-min indirect calorimetry steady state; oral antidiabetic drugs stopped 2 days and insulin 12 h before",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 49.7,
+          "sd": 9.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.7,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "patients with type 2 diabetes",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "Sixty-two patients with T2D and 25-hydroxyvitamin D ≤50 nM"
+            }
+          },
+          {
+            "name": "vitamin_d_deficiency",
+            "what": "25-hydroxyvitamin D ≤50 nM",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "25-hydroxyvitamin D ≤50 nM"
+            }
+          },
+          {
+            "name": "ancestry_south_asian",
+            "what": "South Asian group: 11 Pakistanis, 7 Sri Lankans (all Tamil) and 1 Indian",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "The South Asian group consisted of 11 Pakistanis, 7 Sri Lankans (all Tamil) and 1 Indian."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "nor_ree",
+      "description": "Resting energy expenditure by indirect calorimetry, Nordic T2D patients, unadjusted",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nor_basal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7465.0,
+      "unit": "kJ/day",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1202.0,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 6, row REE, NOR column (n = 38)",
+        "quote": "REE | kJ/day | 7465±1202"
+      }
+    },
+    {
+      "id": "sa_ree",
+      "description": "Resting energy expenditure by indirect calorimetry, South Asian T2D patients, unadjusted",
+      "marker": "energy_expenditure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sa_basal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6104.0,
+      "unit": "kJ/day",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1214.0,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 6, row REE, SA column (n = 14)",
+        "quote": "REE | kJ/day | 6104±1214"
+      }
+    },
+    {
+      "id": "nor_rq_basal",
+      "description": "Basal respiratory quotient, Nordic T2D patients",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "nor_basal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.79,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.05,
+        "n": 38
+      },
+      "location": {
+        "where": "Table 6, row RQbasal, NOR column (n = 38)",
+        "quote": "RQbasal | 0.79±0.05"
+      }
+    },
+    {
+      "id": "sa_rq_basal",
+      "description": "Basal respiratory quotient, South Asian T2D patients",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sa_basal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.8,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.04,
+        "n": 14
+      },
+      "location": {
+        "where": "Table 6, row RQbasal, SA column (n = 14)",
+        "quote": "RQbasal | 0.80±0.04"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Basal and clamp endogenous glucose production, total glucose disposal, glucose infusion rate, per kg fat-free mass (Table 4; mostly median [IQR])",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Total glucose disposal and glucose infusion rate (mean ± SD) per kg fat-free mass during the hyperinsulinaemic clamp (Table 4)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Basal and clamp glucose oxidation, non-oxidative glucose consumption and fat oxidation per kg FFM (Table 6, Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Clamp energy expenditure and clamp RQ, and the clamp's serum insulin and glucose levels (Table 4, Table 6); the clamp insulin is median [IQR] and the clamp was run for a variable time (2.5 h or more)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Serum insulin curve and AIRg (AUC 0-8 and 0-30 min) in the IVGTT (0.3 g/kg bolus); AUCs are median [IQR], the curve is plotted only (Figure 1B, Table 4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting plasma glucose, insulin, C-peptide and HbA1c in Table 3 are medians with IQR",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Spearman correlations of EGP with clinical variables and of REE with EGP (Tables 5 and text)",
+      "missing": {
+        "kind": "operator",
+        "name": "spearman_rank_correlation"
+      }
+    }
+  ]
+}

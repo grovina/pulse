@@ -1,0 +1,385 @@
+{
+  "paper": "erikssonhogling-2019",
+  "citation": {
+    "authors": "Eriksson Hogling D, Bäckdahl J, Thorell A et al.",
+    "title": "Metabolic Impact of Body Fat Percentage Independent of Body Mass Index in Women with Obesity Remission After Gastric Bypass",
+    "journal": "Obesity Surgery",
+    "year": 2019,
+    "doi": "10.1007/s11695-019-04304-6",
+    "pmid": "31832934",
+    "pmcid": "PMC7347509"
+  },
+  "population": {
+    "n": 129,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "traits": [
+      {
+        "name": "roux_en_y_gastric_bypass",
+        "what": "women 2 years after Roux-en-Y gastric bypass with obesity remission (BMI < 30)",
+        "location": {
+          "where": "Methods, Clinical Cohort and Surgical Procedure",
+          "quote": "All patients underwent RYGB."
+        }
+      }
+    ],
+    "description": "129 women with obesity remission (BMI < 30 kg/m2) 2 years after RYGB, with DXA available (64 with body fat >= 35%, 65 with < 35%). The paper gives age and BMI per group, so they are entered per arm. The two groups are split by body fat percentage, which differs between them, so body fat itself is not entered as a finding."
+  },
+  "protocols": [
+    {
+      "name": "low_bf_fasting",
+      "description": "Morning fasting sample 2 years after RYGB, women with body fat < 35% (n = 65)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 43.0,
+          "sd": 8.7,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.2,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "roux_en_y_gastric_bypass",
+            "what": "women 2 years after Roux-en-Y gastric bypass with obesity remission (BMI < 30)",
+            "location": {
+              "where": "Methods, Clinical Cohort and Surgical Procedure",
+              "quote": "All patients underwent RYGB."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "high_bf_fasting",
+      "description": "Morning fasting sample 2 years after RYGB, women with body fat >= 35% (n = 64)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 46.4,
+          "sd": 10.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 27.4,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "roux_en_y_gastric_bypass",
+            "what": "women 2 years after Roux-en-Y gastric bypass with obesity remission (BMI < 30)",
+            "location": {
+              "where": "Methods, Clinical Cohort and Surgical Procedure",
+              "quote": "All patients underwent RYGB."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "low_bf_glucose",
+      "description": "Fasting glucose, body fat < 35%, 2 years after RYGB",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_bf_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 1, row Glucose, column Body fat < 35%",
+        "quote": "Glucose, mmol/l | 4.9 ± 0.4 | 5.1 ± 0.5"
+      }
+    },
+    {
+      "id": "high_bf_glucose",
+      "description": "Fasting glucose, body fat >= 35%, 2 years after RYGB",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_bf_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 64
+      },
+      "location": {
+        "where": "Table 1, row Glucose, column Body fat >= 35%",
+        "quote": "Glucose, mmol/l | 4.9 ± 0.4 | 5.1 ± 0.5"
+      }
+    },
+    {
+      "id": "low_bf_insulin",
+      "description": "Fasting serum insulin, body fat < 35%, 2 years after RYGB",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_bf_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.1,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.4,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 1, row Insulin, column Body fat < 35%",
+        "quote": "Insulin, mU/l | 4.1 ± 1.4 | 4.9 ± 2.1"
+      }
+    },
+    {
+      "id": "high_bf_insulin",
+      "description": "Fasting serum insulin, body fat >= 35%, 2 years after RYGB",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_bf_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.1,
+        "n": 64
+      },
+      "location": {
+        "where": "Table 1, row Insulin, column Body fat >= 35%",
+        "quote": "Insulin, mU/l | 4.1 ± 1.4 | 4.9 ± 2.1"
+      }
+    },
+    {
+      "id": "low_bf_triglycerides",
+      "description": "Fasting triglycerides, body fat < 35%, 2 years after RYGB",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_bf_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.76,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.28,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 1, row Triglycerides, column Body fat < 35%",
+        "quote": "Triglycerides, mmol/l | 0.76 ± 0.28 | 0.91 ± 0.34"
+      }
+    },
+    {
+      "id": "high_bf_triglycerides",
+      "description": "Fasting triglycerides, body fat >= 35%, 2 years after RYGB",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_bf_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.91,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.34,
+        "n": 64
+      },
+      "location": {
+        "where": "Table 1, row Triglycerides, column Body fat >= 35%",
+        "quote": "Triglycerides, mmol/l | 0.76 ± 0.28 | 0.91 ± 0.34"
+      }
+    },
+    {
+      "id": "low_bf_sbp",
+      "description": "Resting systolic blood pressure, body fat < 35%, 2 years after RYGB (unadjusted, includes treated patients)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_bf_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 119.8,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.1,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 1, row Systolic blood pressure, column Body fat < 35%",
+        "quote": "Systolic blood pressure, mmHg | 119.8 ± 15.1 | 121.3 ± 15.2"
+      }
+    },
+    {
+      "id": "high_bf_sbp",
+      "description": "Resting systolic blood pressure, body fat >= 35%, 2 years after RYGB (unadjusted, includes treated patients)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_bf_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 121.3,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.2,
+        "n": 64
+      },
+      "location": {
+        "where": "Table 1, row Systolic blood pressure, column Body fat >= 35%",
+        "quote": "Systolic blood pressure, mmHg | 119.8 ± 15.1 | 121.3 ± 15.2"
+      }
+    },
+    {
+      "id": "low_bf_dbp",
+      "description": "Resting diastolic blood pressure, body fat < 35%, 2 years after RYGB (unadjusted, includes treated patients)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "low_bf_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 73.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.7,
+        "n": 65
+      },
+      "location": {
+        "where": "Table 1, row Diastolic blood pressure, column Body fat < 35%",
+        "quote": "Diastolic blood pressure, mmHg | 73.0 ± 11.7 | 74.6 ± 8.6"
+      }
+    },
+    {
+      "id": "high_bf_dbp",
+      "description": "Resting diastolic blood pressure, body fat >= 35%, 2 years after RYGB (unadjusted, includes treated patients)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "high_bf_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 74.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.6,
+        "n": 64
+      },
+      "location": {
+        "where": "Table 1, row Diastolic blood pressure, column Body fat >= 35%",
+        "quote": "Diastolic blood pressure, mmHg | 73.0 ± 11.7 | 74.6 ± 8.6"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Clamp M value (mg/kg x min, and per lean body mass) in both groups (Table 1); the clamp's insulin plateau is not printed, only the infusion rate (0.12 units/m2/min)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Total cholesterol, HDL, LDL and apo B/apo A1 ratio (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Fat mass, body fat %, android-to-gynoid and EVAT ratios, fat cell volume and number (Table 1). Body fat % defines the groups, so it is not entered as a finding.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "HOMA-IR in both groups (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "BMI-adjusted multiple regression P values and the regressions in Fig. 3 and Table 2",
+      "missing": {
+        "kind": "operator",
+        "name": "adjusted_regression"
+      }
+    }
+  ]
+}

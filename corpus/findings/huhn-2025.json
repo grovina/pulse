@@ -1,0 +1,187 @@
+{
+  "paper": "huhn-2025",
+  "citation": {
+    "authors": "Huhn EA, Kotzaeridi G, Fischer T et al.",
+    "title": "The utility of early gestational OGTT and biomarkers for the development of gestational diabetes mellitus: an international prospective multicentre cohort study",
+    "journal": "Diabetologia",
+    "year": 2025,
+    "doi": "10.1007/s00125-025-06517-0",
+    "pmid": "40817933",
+    "pmcid": "PMC12534333"
+  },
+  "population": {
+    "n": 574,
+    "sex": "female",
+    "age_years": {
+      "mean": 32.1,
+      "sd": 5.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.8,
+      "sd": 4.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Pregnant women who remained normal glucose tolerant (NGT) at the later 24-28 week OGTT (n=574 of 657 enrolled), early OGTT at median 13.4 weeks (IQR 12.7-14.1). Age and BMI are the pre-pregnancy values for the NGT group from Table 1. The 83 women who later developed GDM are not entered as an arm.",
+    "traits": [
+      {
+        "name": "pregnancy",
+        "what": "pregnant women at about 13 weeks of gestation",
+        "location": {
+          "where": "Abstract",
+          "quote": "we included 657 pregnant women in six Central European centres"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "early_ogtt",
+      "description": "Blinded 75 g OGTT at about 13 weeks of gestation, glucose sampled at 0, 60 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted_sample",
+      "description": "Fasting serum sample drawn at the start of the early-pregnancy OGTT visit (no load entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "early_ogtt_glucose_curve_ngt",
+      "description": "Plasma glucose at 0, 60 and 120 min of the early-pregnancy 75 g OGTT in women who stayed NGT (mean and SD; n per point 572, 569, 565)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "early_ogtt"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.39,
+            "n": 572
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 5.97,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.71,
+            "n": 569
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 4.92,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.24,
+            "n": 565
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, OGTT glucose levels (mmol/l), NGT column",
+        "quote": "0 min | 572 | 4.40±0.39 ; 60 min | 569 | 5.97±1.71 ; 120 min | 565 | 4.92±1.24"
+      }
+    },
+    {
+      "id": "fasting_triglycerides_ngt",
+      "description": "Fasting serum triglycerides at the early-pregnancy visit in women who stayed NGT (mean and SD, n=535). Table 1 does not say when the sample was drawn; the Methods say fasting samples were taken at the baseline visit.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_sample"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.28,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.44,
+        "n": 535
+      },
+      "location": {
+        "where": "Table 1, NGT column",
+        "quote": "Triglycerides/triacylglycerols (mmol/l) | 535 | 1.28±0.44"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Early OGTT glucose at 0, 60 and 120 min in women who later developed GDM (Table 1). This group was defined by the later OGTT and cannot be entered as a separate arm.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Fasting insulin, adiponectin, lipocalin-2, glycated albumin and glycated fibronectin (Table 1), given as median (IQR) only",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "HDL-cholesterol, PlGF, vitamin D and fructosamine as mean±SD (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hdl_cholesterol"
+      }
+    },
+    {
+      "what": "Triglycerides, HDL-cholesterol and other biomarkers in women who later developed GDM (Table 1)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "AUROC and odds ratios for prediction of GDM and of GDM needing insulin (Tables 2 and 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "auroc_and_odds_ratio"
+      }
+    },
+    {
+      "what": "Spearman correlations of OGTT glucose with ISI-comp, AUC-I/AUC-G and ISSI-2 (Figure 2, Vienna subgroup)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

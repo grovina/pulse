@@ -1,0 +1,194 @@
+{
+  "paper": "bareja-2026",
+  "citation": {
+    "authors": "Bareja A, Adamczyk A, Seman A et al.",
+    "title": "Hormonal and metabolic profiles in teenagers and young adults with polycystic ovary syndrome (PCOS)",
+    "journal": "Endocrine",
+    "year": 2026,
+    "doi": "10.1007/s12020-025-04487-2",
+    "pmid": "41563606",
+    "pmcid": "PMC12823627"
+  },
+  "population": {
+    "n": 49,
+    "sex": "female",
+    "age_years": {
+      "mean": 18.87,
+      "sd": 0.34,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.9,
+      "sd": 5.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Teenagers (<20 yrs, n = 49) with PCOS by Rotterdam criteria, Krakow, Poland. Young adults (20-25 yrs, n = 43) are entered as a protocol arm override. Table 1 age and BMI are mean ± SD.",
+    "traits": [
+      {
+        "name": "polycystic_ovary_syndrome",
+        "what": "PCOS diagnosed by Rotterdam criteria",
+        "location": {
+          "where": "Methods, Study design and patients",
+          "quote": "All participants were diagnosed with PCOS based on the Rotterdam diagnostic criteria"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_teens",
+      "description": "75 g OGTT after overnight fast in teenagers with PCOS; glucose at 0, 60 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted_young_adults",
+      "description": "Fasting morning sample in young adults with PCOS (20-25 yrs); OGTT arm not entered because the 60 and 120 min SDs look misprinted",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "age_years": {
+          "mean": 22.86,
+          "sd": 1.47,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.29,
+          "sd": 6.44,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "teens_ogtt_glucose_curve",
+      "description": "Plasma glucose at fasting, 60 and 120 min of a 75 g OGTT in teenagers with PCOS, mean ± SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_teens"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.73,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.32,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 6.33,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.68,
+            "n": 49
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.22,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.12,
+            "n": 49
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Teenagers with PCOS column",
+        "quote": "Fasting Glu, mM/L | 4.73 ± 0.32 ; Glu 60, mM/L | 6.33 ± 1.68 ; Glu 120, mM/L | 5.22 ± 1.12"
+      }
+    },
+    {
+      "id": "young_adults_fasting_glucose",
+      "description": "Fasting plasma glucose in young adults with PCOS, mean ± SD",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_young_adults"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.62,
+        "n": 43
+      },
+      "location": {
+        "where": "Table 1, Young adults with PCOS column",
+        "quote": "Fasting Glu, mM/L | 4.73 ± 0.32 | 4.90 ± 0.62"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Young adults' glucose at 60 and 120 min of the OGTT (7.19 ± 9.56 and 6.07 ± 5.18 mM/L); the SDs are implausibly large for the means and look misprinted (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Insulin at fasting, 60 and 120 min as median [IQR] in both groups (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "HOMA-IR by group and by BMI strata (Table 1, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "Lipids (TC, TG, LDL-C, HDL-C), FAI, total testosterone, SHBG and DHEA-S (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "androgens_and_lipid_fractions"
+      }
+    },
+    {
+      "what": "Subgroups by FAI >5 vs <=5 and BMI >25 vs <=25, shown in Figures 1 and 2 only",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    }
+  ]
+}

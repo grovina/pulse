@@ -1,0 +1,389 @@
+{
+  "paper": "arnetz-2013",
+  "citation": {
+    "authors": "Arnetz L, Rajamand Ekberg N, Höybye C et al.",
+    "title": "Improved Insulin Sensitivity during Pioglitazone Treatment Is Associated with Changes in IGF-I and Cortisol Secretion in Type 2 Diabetes and Impaired Glucose Tolerance",
+    "journal": "ISRN Endocrinology",
+    "year": 2013,
+    "doi": "10.1155/2013/148497",
+    "pmid": "23401789",
+    "pmcid": "PMC3562586"
+  },
+  "population": {
+    "n": 20,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Twenty overweight men (BMI >= 28), 10 with type 2 diabetes and 10 with impaired glucose tolerance. Age and BMI are given per arm (Table 1, mean ± SEM; SD computed as SEM x sqrt(10)). All findings use the pre-treatment (week 0) values."
+  },
+  "protocols": [
+    {
+      "name": "t2d_fasting_week0",
+      "description": "T2D men, fasting morning sample before pioglitazone (week 0), 08:00 after an overnight fast, supine rest",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 54.0,
+          "sd": 6.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.0,
+          "sd": 2.2,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "men with type 2 diabetes, mean disease duration 4 years",
+            "location": {
+              "where": "Abstract",
+              "quote": "10 men with T2D and 10 with IGT received pioglitazone 30–45 mg for 12 weeks"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "igt_fasting_week0",
+      "description": "IGT men, fasting morning sample before pioglitazone (week 0), 08:00 after an overnight fast, supine rest",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 61.0,
+          "sd": 6.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.5,
+          "sd": 1.3,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "men with impaired glucose tolerance by the 1999 WHO criteria at the baseline OGTT",
+            "location": {
+              "where": "Methods 2.1",
+              "quote": "The diagnosis of IGT was ascertained in the study's baseline oral glucose tolerance test (OGTT) according to the 1999 WHO criteria"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "t2d_fasting_glucose_w0",
+      "description": "Fasting blood glucose, T2D, before pioglitazone",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasting_week0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.8,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, T2D Week 0 column",
+        "quote": "Blood glucose (mmol/L) | 8.7 ± 0.8"
+      }
+    },
+    {
+      "id": "igt_fasting_glucose_w0",
+      "description": "Fasting blood glucose, IGT, before pioglitazone",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_fasting_week0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, IGT Week 0 column",
+        "quote": "Blood glucose (mmol/L) | 8.7 ± 0.8 | 6.9 ± 0.4 | −1.7 ± 0.5 | 0.007 | 5.0 ± 0.2"
+      }
+    },
+    {
+      "id": "t2d_fasting_insulin_w0",
+      "description": "Fasting serum insulin (RIA), T2D, before pioglitazone",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasting_week0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 20.5,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, T2D Week 0 column",
+        "quote": "Serum insulin (mU/L) | 20.5 ± 2.4"
+      }
+    },
+    {
+      "id": "igt_fasting_insulin_w0",
+      "description": "Fasting serum insulin (RIA), IGT, before pioglitazone",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_fasting_week0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 26.5,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, IGT Week 0 column",
+        "quote": "Serum insulin (mU/L) | 20.5 ± 2.4 | 15.3 ± 1.4 | −5.2 ± 1.6 | 0.011 | 26.5 ± 7.0"
+      }
+    },
+    {
+      "id": "t2d_fasting_cortisol_w0",
+      "description": "Fasting baseline serum cortisol before the ACTH test, T2D, before pioglitazone",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasting_week0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 400.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 30.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, T2D Week 0 column",
+        "quote": "Serum cortisol, baseline (nmol/L) | 400 ± 30"
+      }
+    },
+    {
+      "id": "igt_fasting_cortisol_w0",
+      "description": "Fasting baseline serum cortisol before the ACTH test, IGT, before pioglitazone",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_fasting_week0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 402.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 21.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, IGT Week 0 column",
+        "quote": "Serum cortisol, baseline (nmol/L) | 400 ± 30 | 312 ± 25 | −88 ± 37 | 0.047 | 402 ± 21"
+      }
+    },
+    {
+      "id": "t2d_fasting_cpeptide_w0",
+      "description": "Fasting serum C-peptide (RIA), T2D, before pioglitazone",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasting_week0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.6,
+      "unit": "ug/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, T2D Week 0 column",
+        "quote": "Serum C-peptide (μg/L) | 1.6 ± 0.3"
+      }
+    },
+    {
+      "id": "igt_fasting_cpeptide_w0",
+      "description": "Fasting serum C-peptide (RIA), IGT, before pioglitazone",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_fasting_week0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.8,
+      "unit": "ug/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, IGT Week 0 column",
+        "quote": "Serum C-peptide (μg/L) | 1.6 ± 0.3 | 1.3 ± 0.3 | −0.3 ± 0.1 | 0.008 | 2.8 ± 0.4"
+      }
+    },
+    {
+      "id": "t2d_fasting_tg_w0",
+      "description": "Fasting serum triglycerides, T2D, before pioglitazone",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasting_week0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, T2D Week 0 column",
+        "quote": "Serum triglycerides (mmol/L) | 1.5 ± 0.2"
+      }
+    },
+    {
+      "id": "igt_fasting_tg_w0",
+      "description": "Fasting serum triglycerides, IGT, before pioglitazone",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "igt_fasting_week0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, IGT Week 0 column",
+        "quote": "Serum triglycerides (mmol/L) | 1.5 ± 0.2 | 1.1 ± 0.1 | −0.3 ± 0.2 | 0.021 | 1.1 ± 0.1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Week-12 values and changes after 12 weeks of pioglitazone 30-45 mg (Table 2: glucose, insulin, cortisol, C-peptide, IGF-I, triglycerides)",
+      "missing": {
+        "kind": "input",
+        "name": "pioglitazone"
+      }
+    },
+    {
+      "what": "Peak serum cortisol after 1 µg ACTH (Table 2, Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "acth_stimulation"
+      }
+    },
+    {
+      "what": "Serum IGF-I (SD score) and IGFBP1 (Table 2, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "igf1"
+      }
+    },
+    {
+      "what": "OGTT series (blood glucose, insulin, C-peptide at 30-min samples; D-AUCs); only D-AUC and fasting values are given",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Resting systolic and diastolic blood pressure and BMI by group (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Adipose tissue microdialysis interstitial glucose, pyruvate, lactate and glycerol during the OGTT (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "interstitial_glycerol"
+      }
+    },
+    {
+      "what": "HOMA-IR (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    }
+  ]
+}

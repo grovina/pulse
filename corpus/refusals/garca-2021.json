@@ -1,0 +1,40 @@
+{
+  "paper": "garca-2021",
+  "citation": {
+    "authors": "García A, Moscardó V, Ramos-Prol A et al.",
+    "title": "Effect of meal composition and alcohol consumption on postprandial glucose concentration in subjects with type 1 diabetes: a randomized crossover trial",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2021,
+    "doi": "10.1136/bmjdrc-2021-002399",
+    "pmid": "34620620",
+    "pmcid": "PMC8499260"
+  },
+  "reported": [
+    {
+      "what": "Plasma glucose and insulin curves over 6 h after a 70 g carbohydrate mixed meal in type 1 diabetes, with the meal given together with a subcutaneous prandial insulin aspart bolus (mean 10.6 U). The curves are plotted with SE bars in Figure 1 and are readable, but the injected insulin cannot be entered.",
+      "location": {
+        "where": "Research design and methods, Study procedures",
+        "quote": "At 10:30, just prior to meal consumption, prandial insulin aspart was injected in a periumbilical skinfold."
+      }
+    },
+    {
+      "what": "Effect of alcohol (beer, 0.7 g/kg) on plasma lactate, pH, free fatty acids and growth hormone. Ethanol has no input in the protocol, and the lactate and pH results are given as ratios and p values.",
+      "location": {
+        "where": "Results, paragraph 7",
+        "quote": "a mean of 44% higher than HPHF-W (95% CI 1.31 to 1.59) and 41% than LPLF-W (95% CI 1.28 to 1.55), p<0.0001"
+      }
+    },
+    {
+      "what": "Time in hypoglycemia by study arm. These depend on the exogenous insulin dose and on rescue glucose, and the ± value is ambiguous: the Methods say SD, but 6.1 looks like an SE next to a range of 0 to 150 min.",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "time in hypoglycemia was significantly greater in the LPLF-W study (71.6±6.1 min; 54.5 (0, 150) min)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "prandial_insulin_injection"
+  },
+  "detail": "Every arm is a type 1 diabetes meal test driven by a subcutaneous insulin aspart bolus (about 10.6 U), which the protocol cannot express (insulin_clamp is a plasma level, not a dose). Ethanol ingestion is also not an input, so the meal-composition and alcohol contrasts cannot be entered without misrepresenting the insulin supply."
+}

@@ -1,0 +1,225 @@
+{
+  "paper": "fanni-2023",
+  "citation": {
+    "authors": "Fanni G, Eriksson JW, Pereira MJ",
+    "title": "Several Metabolite Families Display Inflexibility during Glucose Challenge in Patients with Type 2 Diabetes: An Untargeted Metabolomics Study",
+    "journal": "Metabolites",
+    "year": 2023,
+    "doi": "10.3390/metabo13010131",
+    "pmid": "36677056",
+    "pmcid": "PMC9863788"
+  },
+  "population": {
+    "n": 40,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 58.0,
+      "sd": 11.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.8,
+      "sd": 4.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "20 control subjects and 20 subjects with T2D matched for sex, age and BMI (10 men and 10 women per group). Top-level age and BMI are the control group's (Table 1, mean (SD)); the T2D arm carries its own values. Controls were not screened by an OGTT, so status is unselected."
+  },
+  "protocols": [
+    {
+      "name": "control_fasting",
+      "description": "Control subjects, fasting morning blood sample after an overnight fast, before the 75 g OGTT (the OGTT itself is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "t2d_fasting",
+      "description": "Subjects with T2D on metformin only, fasting morning blood sample after an overnight fast, before the 75 g OGTT (the OGTT itself is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "age_years": {
+          "mean": 58.0,
+          "sd": 9.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.7,
+          "sd": 4.9,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "20 subjects with T2D diagnosed according to the ADA criteria",
+            "location": {
+              "where": "Methods 2.1",
+              "quote": "T2D was diagnosed according to the ADA criteria."
+            }
+          },
+          {
+            "name": "metformin",
+            "what": "metformin only for at least 3 months, 500 to 2500 mg",
+            "location": {
+              "where": "Methods 2.1",
+              "quote": "All subjects with T2D were on treatment with only metformin for at least 3 months before the study"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting plasma glucose in controls (Table 1, mean (SD))",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.7,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, Control column",
+        "quote": "Plasma glucose (mmol/L) | 6.0 (0.7)"
+      }
+    },
+    {
+      "id": "t2d_fasting_glucose",
+      "description": "Fasting plasma glucose in T2D on metformin (Table 1, mean (SD))",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.5,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, T2D column",
+        "quote": "Plasma glucose (mmol/L) | 8.2 (1.5) *"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting serum insulin in controls (Table 1, mean (SD))",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.5,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.2,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, Control column",
+        "quote": "Serum insulin (mU/L) | 11.5 (5.2)"
+      }
+    },
+    {
+      "id": "t2d_fasting_insulin",
+      "description": "Fasting serum insulin in T2D on metformin (Table 1, mean (SD))",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "t2d_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 15.5,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.0,
+        "n": 20
+      },
+      "location": {
+        "where": "Table 1, T2D column",
+        "quote": "Serum insulin (mU/L) | 15.5 (7.0) *"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose rise 90 min after the 75 g OGTT in T2D and controls (Figure 2, arbitrary units only; no mmol/L value printed)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Untargeted metabolomics: acylcarnitines, amino acids (BCAAs, glutamine, etc.), acyl ethanolamides, mannose, fructose, xanthine, fatty acids, fold changes at 90 min (Figures 1-2)",
+      "missing": {
+        "kind": "marker",
+        "name": "untargeted_metabolites"
+      }
+    },
+    {
+      "what": "Metformin plasma levels, fasting and 90 min post-OGTT (Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "metformin_dose_timing"
+      }
+    },
+    {
+      "what": "Adipose tissue metabolome before and after the OGTT",
+      "missing": {
+        "kind": "marker",
+        "name": "adipose_tissue_metabolome"
+      }
+    },
+    {
+      "what": "HbA1c and HOMA-IR in Table 1 and regression of PC1 on glucose AUC, HbA1c, HOMA-IR, BMI (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_on_pca_score"
+      }
+    }
+  ]
+}

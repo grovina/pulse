@@ -1,0 +1,121 @@
+{
+  "paper": "mssig-2010",
+  "citation": {
+    "authors": "Müssig K, Machicao F, Machann J et al.",
+    "title": "No association between variation in the NR4A1 gene locus and metabolic traits in white subjects at increased risk for type 2 diabetes",
+    "journal": "BMC Medical Genetics",
+    "year": 2010,
+    "doi": "10.1186/1471-2350-11-84",
+    "pmid": "20525362",
+    "pmcid": "PMC2894787"
+  },
+  "population": {
+    "n": 1066,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": {
+      "mean": 28.4,
+      "sd": 8.1,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Non-diabetic white German subjects at increased risk of type 2 diabetes. The 1495 genotyped subjects were 989 women and 506 men. The paper prints no pooled means, so the findings use the largest genotype group, rs744690 TT (n = 1066, BMI 28.4 ± 8.1 kg/m2 from Table 1). Age is not reported.",
+    "traits": [
+      {
+        "name": "increased_type_2_diabetes_risk",
+        "what": "non-diabetic subjects at increased risk of type 2 diabetes",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "non-diabetic white subjects at increased risk of type 2 diabetes mellitus"
+        }
+      },
+      {
+        "name": "ancestry_white",
+        "what": "white subjects from southern Germany",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "non-diabetic white subjects at increased risk of type 2 diabetes mellitus"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting blood sample before the OGTT. The paper gives no clock time, fast length or duration, so these are assumed.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_rs744690_tt",
+      "description": "Fasting plasma glucose in the rs744690 TT genotype group (n = 1066, the largest genotype group). Raw means ± SD from Table 1.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.09,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.55,
+        "n": 1066
+      },
+      "location": {
+        "where": "Table 1, rs744690 TT column, row 'Glucose, fasting (mM)'",
+        "quote": "Glucose, fasting (mM) | 5.09 ± 0.55"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose at 120 min of the OGTT by genotype (Tables 1 and 2). The glucose load is not stated in the paper.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "HOMA-IR, OGTT and clamp insulin sensitivity indices, insulin/glucose and C-peptide/glucose AUC ratios, insulinogenic index by genotype (Tables 1 and 2). The raw insulin and C-peptide series and sampling times are not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Intrahepatic and intramyocellular lipids and peak aerobic capacity",
+      "missing": {
+        "kind": "marker",
+        "name": "ectopic_lipid_content"
+      }
+    },
+    {
+      "what": "P values for additive and dominant genetic association tests",
+      "missing": {
+        "kind": "operator",
+        "name": "genetic_association_p_value"
+      }
+    },
+    {
+      "what": "Other genotype groups (rs2603751, rs2242107, rs2701124, rs1283155), which are the same people as the group entered",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    }
+  ]
+}

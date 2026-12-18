@@ -1,0 +1,148 @@
+{
+  "paper": "nabi-2021",
+  "citation": {
+    "authors": "Nabi T, Rafiq N, Trigotra S et al.",
+    "title": "Clinical Characteristics, Outcomes, and Progression to Type 2 Diabetes in Women with Hyperglycemia in Pregnancy",
+    "journal": "Indian Journal of Endocrinology and Metabolism",
+    "year": 2021,
+    "doi": "10.4103/ijem.ijem_440_21",
+    "pmid": "35355915",
+    "pmcid": "PMC8959204"
+  },
+  "population": {
+    "n": 178,
+    "sex": "female",
+    "age_years": {
+      "mean": 30.2,
+      "sd": 6.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "178 Indian women with hyperglycemia in pregnancy diagnosed after the first trimester (134 GDM by IADPSG criteria, 44 overt diabetes). Table 1 mean age 30.2 ± 6.1 years. The paper prints no BMI, only prepregnancy weight (62.7 ± 9.2 kg).",
+    "traits": [
+      {
+        "name": "pregnancy",
+        "what": "women with hyperglycemia in pregnancy, diagnosed after the first trimester (OGTT after 12 weeks of pregnancy)",
+        "location": {
+          "where": "Abstract",
+          "quote": "178 women with HIP diagnosed after the first trimester"
+        }
+      },
+      {
+        "name": "gestational_diabetes",
+        "what": "GDM present in 134 (75.3%) and overt diabetes in 44 (24.7%) of the cohort",
+        "location": {
+          "where": "Results",
+          "quote": "GDM was present in 134 (75.3%) and overt diabetes in 44 (24.7%) of study cohort."
+        }
+      },
+      {
+        "name": "ancestry_indian",
+        "what": "Indian women attending tertiary care hospitals in India",
+        "location": {
+          "where": "Methods, Study design and setting",
+          "quote": "prospective observational study of Indian women aged >18 years diagnosed as HIP"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_pregnancy",
+      "description": "75 g OGTT in a fasting state after 12 weeks of pregnancy at diagnosis of hyperglycemia in pregnancy; samples at 0, 1 and 2 h",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve_at_diagnosis",
+      "description": "Plasma glucose at 0, 60 and 120 min of the diagnostic 75 g OGTT in pregnancy (fasting, 1-h and 2-h values), mean and SD. Table 1 gives 1-h and 2-h as 'PG' (postload glucose). The OGTT time points are taken from the IADPSG 0/1/2 h description.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_pregnancy"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 110.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 23.7,
+            "n": 178
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 204.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 40.8,
+            "n": 178
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 189.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 48.1,
+            "n": 178
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Laboratory rows (mean±SD)",
+        "quote": "FPG (mg/dL) [mmol/L] | 110.8±23.7 [6.6±1.3] ; 1-h PG (mg/dL) [mmol/L] | 204.2±40.8 [11.3±2.3] ; 2-h PG (mg/dL) [mmol/L] | 189.6±48.1 [10.5±2.7]"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "HbA1c at diagnosis (6.6 ± 1.7 %, Table 1) and at 6 months postpartum by subgroup (Table 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Postpartum 75 g OGTT at 1 and 6 months: only the proportions of normal, impaired glucose and diabetes are reported (Table 4), with no mean glucose values",
+      "missing": {
+        "kind": "operator",
+        "name": "proportion_of_subjects"
+      }
+    },
+    {
+      "what": "Table 5 glucose values by 6-month postpartum outcome (normal vs diabetes). They are antepartum diagnostic values split by a later outcome, so the grouping is a later outcome, not a trait the model can use",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Maternal and neonatal outcomes (gestational hypertension, cesarean, birth weight, macrosomia, hypoglycemia etc., Tables 2 and 3) and logistic regression odds ratios (Table 6)",
+      "missing": {
+        "kind": "operator",
+        "name": "proportion_of_subjects"
+      }
+    }
+  ]
+}

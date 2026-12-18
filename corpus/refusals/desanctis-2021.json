@@ -1,0 +1,33 @@
+{
+  "paper": "desanctis-2021",
+  "citation": {
+    "authors": "de Sanctis V, Soliman AT, Daar S et al.",
+    "title": "Long-Term Follow-up of β-Transfusion-Dependent Thalassemia (TDT) Normoglycemic Patients with Reduced Insulin Secretion to Oral Glucose Tolerance Test (OGTT): A Pilot Study",
+    "journal": "Mediterranean Journal of Hematology and Infectious Diseases",
+    "year": 2021,
+    "doi": "10.4084/mjhid.2021.021",
+    "pmid": "33747402",
+    "pmcid": "PMC7938924"
+  },
+  "reported": [
+    {
+      "what": "Baseline 75 g OGTT plasma glucose and insulin at 0, 30, 60, 90, 120 and 180 min, printed only for each of the 7 patients (Table 2). No group mean or SD is printed for any time point. I did not compute means from the individual rows, because that would enter numbers the paper never printed.",
+      "location": {
+        "where": "Methods, Plasma glucose, insulin, and islet β-cell function indices from the OGTT; Table 2",
+        "quote": "Blood samples were collected from the venous catheter at 0, 30, 60, 90, 120, and 180 minutes for plasma glucose and insulin assessment."
+      }
+    },
+    {
+      "what": "Group mean ± SD of surrogate indices (HOMA1-IR, QUICKI, Matsuda ISIM, ISSI-2) before and after glucose dysregulation developed. The model has no series for these indices, and the 'after' state mixes IGT, IFG and DM diagnoses made at different times.",
+      "location": {
+        "where": "Table 4",
+        "quote": "1.14±0.58 | 1.54±0.37 | 0.38±0.03 | 0.34±0.02 | 12.35 ± 2.80 | 8.57 ± 2.42 | 204.7 ± 66.8 | 112.2 ± 34.5"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The paper prints OGTT glucose and insulin only as per-patient values for 7 patients, with no group mean and uncertainty at any time point. The group-level numbers it does print are surrogate indices the model has no series for."
+}

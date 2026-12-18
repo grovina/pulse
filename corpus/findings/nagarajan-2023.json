@@ -1,0 +1,217 @@
+{
+  "paper": "nagarajan-2023",
+  "citation": {
+    "authors": "Nagarajan SR, Livingstone EJ, Monfeuga T et al.",
+    "title": "MLX plays a key role in lipid and glucose metabolism in humans: Evidence from in vitro and in vivo studies",
+    "journal": "Metabolism",
+    "year": 2023,
+    "doi": "10.1016/j.metabol.2023.155563",
+    "pmid": "37088121",
+    "pmcid": "PMC10687193"
+  },
+  "population": {
+    "n": 7044,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 41.6,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.4,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Healthy Oxford Biobank participants aged 30-50 at enrolment (the enrolment range is not entered as min/max). n is the sum of the three rs632758 genotype groups in Table 1 (2247+3422+1375). Age is the geometric mean from Table 1 and BMI is the approximate geometric mean from Table 1 (25.38-25.59 kg/m2 across rs632758 groups). Diet before sampling was not standardised.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "fasted_rs632758_aa",
+      "description": "Fasting morning blood sample, MLX rs632758 A/A (wild type) carriers",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "traits": []
+      }
+    },
+    {
+      "name": "fasted_rs632758_cc",
+      "description": "Fasting morning blood sample, MLX rs632758 C/C (homozygous variant) carriers",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "mlx_rs632758_genotype",
+            "what": "MLX rs632758 C/C homozygous variant carriers",
+            "location": {
+              "where": "Abstract",
+              "quote": "individuals with the rs1474040-A and rs632758-C variants had lower fasting plasma insulin"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "insulin_rs632758_aa",
+      "description": "Fasting plasma insulin, rs632758 A/A, geometric mean with 95% CI read off Fig. 4a (n=2205 printed under the point); value about 11.85 mU/L, CI about 11.65 to 12.05",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasted_rs632758_aa"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.85,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 11.65,
+        "high": 12.05,
+        "level": 95,
+        "n": 2205
+      },
+      "location": {
+        "where": "Fig. 4a (read from the plot), caption and Methods, Genotyping",
+        "quote": "The genotype associations are presented as geometric mean ± 95 % confidence intervals."
+      }
+    },
+    {
+      "id": "insulin_rs632758_cc",
+      "description": "Fasting plasma insulin, rs632758 C/C, geometric mean with 95% CI read off Fig. 4a (n=1351 printed under the point); value about 11.48 mU/L, CI about 11.24 to 11.74",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasted_rs632758_cc"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.48,
+      "unit": "mU/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 11.24,
+        "high": 11.74,
+        "level": 95,
+        "n": 1351
+      },
+      "location": {
+        "where": "Fig. 4a (read from the plot), caption and Methods, Genotyping",
+        "quote": "The genotype associations are presented as geometric mean ± 95 % confidence intervals."
+      }
+    },
+    {
+      "id": "glucose_rs632758_aa",
+      "description": "Fasting plasma glucose, rs632758 A/A, geometric mean with 95% CI read off Fig. 4d (n=2247); value about 5.17 mmol/L, CI about 5.15 to 5.19",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasted_rs632758_aa"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.17,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 5.15,
+        "high": 5.19,
+        "level": 95,
+        "n": 2247
+      },
+      "location": {
+        "where": "Fig. 4d (read from the plot), caption and Methods, Genotyping",
+        "quote": "The genotype associations are presented as geometric mean ± 95 % confidence intervals."
+      }
+    },
+    {
+      "id": "glucose_rs632758_cc",
+      "description": "Fasting plasma glucose, rs632758 C/C, geometric mean with 95% CI read off Fig. 4d (n=1374); value about 5.155 mmol/L, CI about 5.13 to 5.18",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasted_rs632758_cc"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.155,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 5.13,
+        "high": 5.18,
+        "level": 95,
+        "n": 1374
+      },
+      "location": {
+        "where": "Fig. 4d (read from the plot), caption and Methods, Genotyping",
+        "quote": "The genotype associations are presented as geometric mean ± 95 % confidence intervals."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting plasma insulin, glucose and TG for rs1474040 and rs665268 genotype groups and for rs632758 TG and heterozygotes (Fig. 4)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "HOMA-IR by genotype (Table 1), geometric mean with 95% CI",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "DEXA fat mass, android and gynoid fat, android/gynoid ratio by genotype (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "regional_fat_mass"
+      }
+    },
+    {
+      "what": "Hepatic DNL (% VLDL-TG palmitate from 2H2O) by rs632758 genotype, and IHTG and gluconeogenesis (not printed)",
+      "missing": {
+        "kind": "marker",
+        "name": "hepatic_de_novo_lipogenesis"
+      }
+    },
+    {
+      "what": "Primary human hepatocyte MLX siRNA knockdown results (Figs. 1-3: DNL, fatty acid oxidation, glycolysis, glucose production, pAKT, transcriptome)",
+      "missing": {
+        "kind": "population",
+        "name": "in_vitro_cell_culture"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "paper": "chen-2026",
+  "citation": {
+    "authors": "Chen YW, Prasad R, Middleton PG et al.",
+    "title": "Triple combination cystic fibrosis transmembrane receptor modulator effects on glycaemia and insulin kinetics in cystic fibrosis with and without diabetes",
+    "journal": "Internal Medicine Journal",
+    "year": 2026,
+    "doi": "10.1111/imj.70471",
+    "pmid": "42340115",
+    "pmcid": "PMC13458249"
+  },
+  "reported": [
+    {
+      "what": "Median (IQR) OGTT glucose and insulin at 0, 30, 60 and 120 min before and after ETI in 38 adults with CF without CFRD. The paper prints medians with interquartile ranges because the data were non-parametric. No mean with SD, SEM or CI is given for any glucose or insulin value.",
+      "location": {
+        "where": "Results, non-CFRD paragraph; Table 2, non-CFRD group, 120 min row",
+        "quote": "Median glucose concentration decreased at 1 h (9.6 vs 9.2 mmol/L, P < 0.01) and 2 h (6.1 vs 4.8 mmol/L, P = 0.01), with a corresponding reduction in 2‐h insulin level (32.5 vs 22.5 mIU/L, P = 0.01)"
+      }
+    },
+    {
+      "what": "HbA1c and total daily insulin dose before and after ETI in the CFRD group, given as medians with IQR. HbA1c and insulin dose are also not markers the model carries.",
+      "location": {
+        "where": "Table 2, CFRD group, HbA1c row",
+        "quote": "HbA1c, % (IQR) | 6.6 (5.9, 7.6) | 6.1 (5.8, 7.3) | 0.19"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every glucose, insulin and HbA1c result is a median with IQR. The statistics cannot take a median as a mean, and the paper's only mean ± SD values (weight, BMI, FEV1) are for markers the model has no series for."
+}

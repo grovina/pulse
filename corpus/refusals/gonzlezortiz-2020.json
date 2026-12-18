@@ -1,0 +1,47 @@
+{
+  "paper": "gonzlezortiz-2020",
+  "citation": {
+    "authors": "González-Ortiz A, Xu H, Avesani CM et al.",
+    "title": "Plant-based diets, insulin sensitivity and inflammation in elderly men with chronic kidney disease",
+    "journal": "Journal of Nephrology",
+    "year": 2020,
+    "doi": "10.1007/s40620-020-00765-6",
+    "pmid": "32514991",
+    "pmcid": "PMC7557485"
+  },
+  "reported": [
+    {
+      "what": "Clamp glucose disposal rate (M) by quintile of plant-based diet index, printed as median (25th-75th centile) only",
+      "location": {
+        "where": "Table 1, row 'Glucose disposal rate' (Quintiles 1-5)",
+        "quote": "Glucose disposal rate | 4.9 (3.6–5.9) | 5.3 (4.1–6.8) | 5.5 (4.4–6.6) | 5.2 (3.9–7.0) | 5.6 (4.2–6.7)"
+      }
+    },
+    {
+      "what": "Insulin sensitivity index M/I by quintile of plant-based diet index, printed as median (25th-75th centile) only",
+      "location": {
+        "where": "Table 1, row 'Insulin sensitivity, mg/min/kg M/I' (Quintiles 1-5)",
+        "quote": "Insulin sensitivity, mg/min/kg M/I, 100 × mg/kg/min mU/L | 4.4 (3.1–5.9) | 4.6 (3.4–6.5) | 5.3 (3.9–6.3) | 4.6 (3.4–6.9) | 5.5 (3.7–7.1)"
+      }
+    },
+    {
+      "what": "CRP by quintile of plant-based diet index, printed as median (25th-75th centile) only",
+      "location": {
+        "where": "Table 1, row 'CRP, mg/L' (Quintiles 1-5)",
+        "quote": "CRP, mg/L | 2.6 (1.5–5.5) | 2.4 (1.5–4.7) | 2.2 (1.2–4.6) | 2.1 (1.1–4.4) | 1.6 (0.7–4.1)"
+      }
+    },
+    {
+      "what": "IL-6 by quintile of plant-based diet index, printed as median (25th-75th centile) only",
+      "location": {
+        "where": "Table 1, row 'IL-6 ng/L' (Quintiles 1-5)",
+        "quote": "IL-6 ng/L | 4.5 (2.5–9.2) | 4.1 (2.4–7.4) | 3.7 (2.2–5.9) | 3.4 (2.1–5.2) | 3.7 (2.1–7.4)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "The clamp M, M/I, CRP and IL-6 results are medians with interquartile ranges across diet-score quintiles, or regression betas on log-transformed outcomes, and the corpus holds neither statistic; the only mean ± SD marker rows are glucose (unit printed as mmol/L with values near 97, an implausible unit) and blood pressure (unit not printed)."
+}

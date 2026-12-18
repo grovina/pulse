@@ -1,0 +1,47 @@
+{
+  "paper": "engelhardt-2022",
+  "citation": {
+    "authors": "Engelhardt LJ, Grunow JJ, Wollersheim T et al.",
+    "title": "Sex-Specific Aspects of Skeletal Muscle Metabolism in the Clinical Context of Intensive Care Unit-Acquired Weakness",
+    "journal": "Journal of Clinical Medicine",
+    "year": 2022,
+    "doi": "10.3390/jcm11030846",
+    "pmid": "35160299",
+    "pmcid": "PMC8836746"
+  },
+  "reported": [
+    {
+      "what": "Insulin sensitivity index at steady state of the hyperinsulinemic-euglycemic clamp in critically ill women and men, given as median with IQR",
+      "location": {
+        "where": "Results 3.3.1",
+        "quote": "with a value of 0.024 (0.021/0.030) than in men, who had a value of 0.032 (0.023/0.052)"
+      }
+    },
+    {
+      "what": "Steady-state plasma insulin during the clamp in men and women, given as median with IQR",
+      "location": {
+        "where": "Results 3.3.1",
+        "quote": "Steady-state plasma insulin levels were 174.7 (138.4/202.4) in males and 234.0 (191.8/265.5) in females"
+      }
+    },
+    {
+      "what": "Baseline characteristics (BMI shown; age, insulin dose, caloric intake likewise), given as median with IQR",
+      "location": {
+        "where": "Table 1, row BMI",
+        "quote": "BMI (kg/m2) | 27.1 (23.4/29.8) | 27.0 (23.1/31.2)"
+      }
+    },
+    {
+      "what": "Myocyte cross-sectional area by fibre type in ICU men and women, given as median with IQR",
+      "location": {
+        "where": "Table 3, first row",
+        "quote": "3844.4 (2999.7/4929.6) | 2740.0 (2471.8/3591.1)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "All of the paper's own group results in ICU patients are medians with interquartile ranges, which the statistics cannot hold as a mean with an uncertainty."
+}

@@ -1,0 +1,283 @@
+{
+  "paper": "yang-2015",
+  "citation": {
+    "authors": "Yang HK, Kang B, Lee SH et al.",
+    "title": "Effects of 6-Month Sitagliptin Treatment on Insulin and Glucagon Responses in Korean Patients with Type 2 Diabetes Mellitus",
+    "journal": "Diabetes & Metabolism Journal",
+    "year": 2015,
+    "doi": "10.4093/dmj.2015.39.4.335",
+    "pmid": "26301196",
+    "pmcid": "PMC4543198"
+  },
+  "population": {
+    "n": 24,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 53.8,
+      "sd": 10.36,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 23.1,
+      "sd": 3.05,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "24 Korean patients with type 2 diabetes (14 men, 10 women) who began sitagliptin 100 mg/day and repeated the OGTT after 6 months. Age and BMI are mean and SD as printed in Results (Table 1 gives SE). Most had been on sulfonylurea (15), 3 were drug naive, 3 on insulin, 2 on metformin and 1 on acarbose. Sitagliptin, insulin and sulfonylurea were withdrawn for 3 days before each OGTT.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "patients with type 2 diabetes mellitus",
+        "location": {
+          "where": "Methods, Study population",
+          "quote": "patients who had begun sitagliptin therapy for type 2 diabetes"
+        }
+      },
+      {
+        "name": "ancestry_korean",
+        "what": "Korean patients",
+        "location": {
+          "where": "Introduction",
+          "quote": "in Korean patients with type 2 diabetes"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_baseline",
+      "description": "75 g OGTT after 12 h overnight fast before sitagliptin treatment (samples 0, 30, 60, 90, 120 min; insulin and sulfonylurea withdrawn 3 days before)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    },
+    {
+      "name": "ogtt_after_sitagliptin",
+      "description": "75 g OGTT after 12 h overnight fast after 6 months of sitagliptin 100 mg/day, with sitagliptin, insulin and sulfonylurea withdrawn 3 days before. The treatment itself is not entered as an input.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "glucose_120_baseline",
+      "description": "Plasma glucose at 120 min of the OGTT before sitagliptin, mean and SE",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 16.52,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.89,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, Glucose, mmol/L, 120 min, Baseline column",
+        "quote": "120 min | 16.52±0.89 | 15.08±1.03 | 0.072"
+      }
+    },
+    {
+      "id": "glucose_120_after",
+      "description": "Plasma glucose at 120 min of the OGTT after 6 months of sitagliptin (3-day washout), mean and SE",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_after_sitagliptin"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 15.08,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.03,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, Glucose, mmol/L, 120 min, After treatment column",
+        "quote": "120 min | 16.52±0.89 | 15.08±1.03 | 0.072"
+      }
+    },
+    {
+      "id": "insulin_120_baseline",
+      "description": "Plasma insulin at 120 min of the OGTT before sitagliptin, mean and SE",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 148.62,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 21.27,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, Insulin, pmol/L, 120 min, Baseline column",
+        "quote": "120 min | 148.62±21.27 | 234.06±29.88 | 0.001"
+      }
+    },
+    {
+      "id": "insulin_120_after",
+      "description": "Plasma insulin at 120 min of the OGTT after 6 months of sitagliptin (3-day washout), mean and SE",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_after_sitagliptin"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 234.06,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 29.88,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, Insulin, pmol/L, 120 min, After treatment column",
+        "quote": "120 min | 148.62±21.27 | 234.06±29.88 | 0.001"
+      }
+    },
+    {
+      "id": "cpeptide_120_baseline",
+      "description": "C-peptide at 120 min of the OGTT before sitagliptin, mean and SE",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 1.94,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.17,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, C-peptide, nmol/L, 120 min, Baseline column",
+        "quote": "120 min | 1.94±0.17 | 1.91±0.98 | 0.760"
+      }
+    },
+    {
+      "id": "glucagon_120_baseline",
+      "description": "Plasma glucagon at 120 min of the OGTT before sitagliptin, mean and SE",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 74.07,
+      "unit": "ng/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.26,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 2, Glucagon, ng/L, 120 min, Baseline column",
+        "quote": "120 min | 74.07±3.26 | 82.47±21.06 | 0.120"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "After-treatment C-peptide and glucagon at 0 and 120 min (Table 2): the printed 'SE' values (0.98 nmol/L; 17.32 and 21.06 ng/L) are many-fold the baseline ones and contradict the Fig. 1C error bars, so the uncertainty kind is doubtful",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Fasting (0 min) glucose, insulin, C-peptide and glucagon (Table 2); a value read only at minute 0 cannot be entered",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Glucose, insulin and glucagon at 30, 60 and 90 min, and the insulin/glucose and glucagon/insulin curves (Figure 1, plotted only; Fig. 1A glucose is plotted at about twice the Table 2 values)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Insulinogenic index, total AUC (insulin/glucose), total AUC (glucagon/insulin), HOMA-IR, Matsuda index, HOMA-beta (Table 2 and Table 3, including BMI and HbA1c subgroups)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "HbA1c before and after treatment (Table 2, Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "Subgroups split by baseline BMI and HbA1c (Table 3)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Percent change of glucagon/insulin ratio at 30 and 120 min (Figure 1F)",
+      "missing": {
+        "kind": "operator",
+        "name": "percent_change_of_ratio"
+      }
+    }
+  ]
+}

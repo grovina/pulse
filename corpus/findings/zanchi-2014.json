@@ -1,0 +1,133 @@
+{
+  "paper": "zanchi-2014",
+  "citation": {
+    "authors": "Zanchi A, Tappy L, Lê KA et al.",
+    "title": "Pioglitazone Improves Fat Distribution, the Adipokine Profile and Hepatic Insulin Sensitivity in Non-Diabetic End-Stage Renal Disease Subjects on Maintenance Dialysis: A Randomized Cross-Over Pilot Study",
+    "journal": "PLoS ONE",
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0109134",
+    "pmid": "25330088",
+    "pmcid": "PMC4199598"
+  },
+  "population": {
+    "n": 9,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 55.9,
+      "sd": 14.4,
+      "min": 39.0,
+      "max": 79.0
+    },
+    "bmi": {
+      "mean": 27.0,
+      "sd": 2.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Nine non-diabetic ESRD patients on maintenance dialysis (6 HD, 3 PD; 7 men, 2 women) who completed both phases. Age mean, SD and range were computed by me from the nine ages in Table 1. BMI is the placebo-phase value from Table 2 (27 ± 0.8 SEM, n = 9), with the SD computed as SEM x sqrt(9). The enrolment BMI range of 24.0-30.5 refers to all twelve subjects, so I left min and max null.",
+    "traits": [
+      {
+        "name": "chronic_kidney_disease",
+        "what": "non-diabetic end-stage renal disease on maintenance haemodialysis or peritoneal dialysis",
+        "location": {
+          "where": "Subjects and Methods",
+          "quote": "Non diabetic patients with ESRD treated for more than 3 months in the dialysis centre of the CHUV"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "placebo_fasted_morning",
+      "description": "Placebo phase (16 weeks), baseline blood sample on arrival at 07:00 after a 10 h overnight fast, before the clamp",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_fasting_glucose",
+      "description": "Fasting plasma glucose at the end of the placebo phase (Table 3 values are mean ± SEM, n = 9). The paper says blood was collected at baseline of the metabolic investigation, so the value is read as the fasted morning sample.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, Placebo column",
+        "quote": "Glucose (mmol/l) | 5.1±0.2"
+      }
+    },
+    {
+      "id": "placebo_fasting_insulin",
+      "description": "Fasting plasma insulin at the end of the placebo phase (mean ± SEM, n = 9)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 9.8,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.3,
+        "n": 9
+      },
+      "location": {
+        "where": "Table 3, Placebo column",
+        "quote": "Insulin (µU/ml) | 9.8±1.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All pioglitazone 45 mg/day arm values and placebo-versus-pioglitazone differences (fasting glucose, insulin, HOMA-IR, lipids, CRP, adipokines, body composition; Tables 2 and 3)",
+      "missing": {
+        "kind": "input",
+        "name": "pioglitazone"
+      }
+    },
+    {
+      "what": "2-step hyperinsulinemic euglycemic clamp (0.03 and 1 mU/kg/min): endogenous glucose production, glucose disposal and glucose oxidation, read as bars in Figure 3. Insulin was given as infusion rates with no measured plasma insulin plateau.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Placebo leptin 54.0 ng/mL, a level above the plausible range for the marker, and adiponectin and the leptin/adiponectin ratio (Table 3, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "Placebo-arm cholesterol, HDL, LDL, triglycerides, CRP, IL-6, albumin, creatinine, nPCR, DEXA and CT body composition (Tables 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}

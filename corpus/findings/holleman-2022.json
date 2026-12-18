@@ -1,0 +1,255 @@
+{
+  "paper": "holleman-2022",
+  "citation": {
+    "authors": "Holleman J, Adagunodo S, Kåreholt I et al.",
+    "title": "Cortisol, cognition and Alzheimer’s disease biomarkers among memory clinic patients",
+    "journal": "BMJ Neurology Open",
+    "year": 2022,
+    "doi": "10.1136/bmjno-2022-000344",
+    "pmid": "36277478",
+    "pmcid": "PMC9582323"
+  },
+  "population": {
+    "n": 155,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 62.8,
+      "sd": null,
+      "min": 46.0,
+      "max": 85.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "155 memory clinic patients at Karolinska University Hospital (60 SCI, 63 MCI, 32 AD dementia), 60% women. Age mean and range from Results, Characteristics of participants. Each diagnostic arm is entered as its own protocol with its own age mean and SD from Table 1."
+  },
+  "protocols": [
+    {
+      "name": "wake_sci",
+      "description": "Subjective cognitive impairment group: night in bed from an assumed 23:00, saliva sample immediately after awakening at the group's printed mean awakening time 07:11 (Table 1), i.e. minute 491",
+      "duration_min": 492,
+      "start_hour": 23.0,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 491,
+            "level": 0
+          }
+        ]
+      },
+      "population": {
+        "age_years": {
+          "mean": 60.2,
+          "sd": 6.46,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "subjective_cognitive_impairment",
+            "what": "patients diagnosed with subjective cognitive impairment (SCI)",
+            "location": {
+              "where": "Results, Characteristics of participants",
+              "quote": "60 SCI, 63 MCI and 32 AD dementia"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "sleep_wake",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "wake_mci",
+      "description": "Mild cognitive impairment group: night in bed from an assumed 23:00, saliva sample immediately after awakening at the group's printed mean awakening time 06:58 (Table 1), i.e. minute 478",
+      "duration_min": 479,
+      "start_hour": 23.0,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 478,
+            "level": 0
+          }
+        ]
+      },
+      "population": {
+        "age_years": {
+          "mean": 62.6,
+          "sd": 7.92,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "mild_cognitive_impairment",
+            "what": "patients diagnosed with mild cognitive impairment (MCI)",
+            "location": {
+              "where": "Results, Characteristics of participants",
+              "quote": "60 SCI, 63 MCI and 32 AD dementia"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "sleep_wake",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "wake_ad",
+      "description": "AD dementia group: night in bed from an assumed 23:00, saliva sample immediately after awakening at the group's printed mean awakening time 07:18 (Table 1), i.e. minute 498",
+      "duration_min": 499,
+      "start_hour": 23.0,
+      "meals": [],
+      "sleep_wake": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 498,
+            "level": 0
+          }
+        ]
+      },
+      "population": {
+        "age_years": {
+          "mean": 67.9,
+          "sd": 8.29,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "alzheimers_disease_dementia",
+            "what": "patients diagnosed with Alzheimer's disease dementia",
+            "location": {
+              "where": "Results, Characteristics of participants",
+              "quote": "60 SCI, 63 MCI and 32 AD dementia"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "sleep_wake",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "awakening_cortisol_sci",
+      "description": "Salivary cortisol immediately after awakening (t1), mean of two weekdays, SCI group",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wake_sci"
+      ],
+      "window": {
+        "start_min": 491,
+        "end_min": 492
+      },
+      "value": 8.2,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.48,
+        "n": 60
+      },
+      "location": {
+        "where": "Table 1, row 'Awakening cortisol (t1)', SCI column",
+        "quote": "Awakening cortisol (t1) (nmol/L, ANOVA) | 155 | 8.2 (4.48) | 9.1 (5.24) | 11.0 (5.78)"
+      }
+    },
+    {
+      "id": "awakening_cortisol_mci",
+      "description": "Salivary cortisol immediately after awakening (t1), mean of two weekdays, MCI group",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wake_mci"
+      ],
+      "window": {
+        "start_min": 478,
+        "end_min": 479
+      },
+      "value": 9.1,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.24,
+        "n": 63
+      },
+      "location": {
+        "where": "Table 1, row 'Awakening cortisol (t1)', MCI column",
+        "quote": "Awakening cortisol (t1) (nmol/L, ANOVA) | 155 | 8.2 (4.48) | 9.1 (5.24) | 11.0 (5.78)"
+      }
+    },
+    {
+      "id": "awakening_cortisol_ad",
+      "description": "Salivary cortisol immediately after awakening (t1), mean of two weekdays, AD dementia group",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wake_ad"
+      ],
+      "window": {
+        "start_min": 498,
+        "end_min": 499
+      },
+      "value": 11.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.78,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, row 'Awakening cortisol (t1)', AD dementia column",
+        "quote": "Awakening cortisol (t1) (nmol/L, ANOVA) | 155 | 8.2 (4.48) | 9.1 (5.24) | 11.0 (5.78)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Bedtime cortisol (t6) by diagnosis (Table 1); clock time of bedtime is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Cortisol awakening response, daily cortisol output and AM/PM ratio by diagnosis (Table 1); area measures over samples whose exact times are not printed (t2, t4, t5 vary), and the ratio has no unit",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Diurnal cortisol curves by diagnosis and by amyloid status (Figure 1), no values printed in text",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Regression coefficients between cortisol measures and cognition, follow-up change and CSF biomarkers (Tables 2-4)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    },
+    {
+      "what": "Cognitive z-scores and CSF Aβ42, T-Tau, P-Tau by diagnosis (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cognitive_score"
+      }
+    }
+  ]
+}

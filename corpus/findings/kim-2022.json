@@ -1,0 +1,154 @@
+{
+  "paper": "kim-2022",
+  "citation": {
+    "authors": "Kim B, Lee HS, Kim HJ et al.",
+    "title": "Momordica charantia (bitter melon) efficacy and safety on glucose metabolism in Korean prediabetes participants: a 12-week, randomized clinical study",
+    "journal": "Food Science and Biotechnology",
+    "year": 2022,
+    "doi": "10.1007/s10068-022-01214-9",
+    "pmid": "37009042",
+    "pmcid": "PMC10050654"
+  },
+  "population": {
+    "n": 65,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Korean adults aged 18-80 with prediabetes (fasting glucose 100-125 mg/dL or HbA1c 5.6-6.4%); 32 placebo and 33 bitter melon extract participants analysed. Only the baseline (week 0) values of Table 1 are entered, per arm. Age is given per arm; no pooled age is printed.",
+    "traits": [
+      {
+        "name": "prediabetes",
+        "what": "prediabetes (100-125 mg/dL fasting blood glucose or 5.6-6.4% HbA1c)",
+        "location": {
+          "where": "Methods, Study design",
+          "quote": "Participants who had prediabetes (100–125 mg/dL fasting blood glucose or 5.6–6.4% in HbA1C) and were aged 18–80 years were enrolled."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting_placebo_arm",
+      "description": "Baseline fasted morning sample (8 h fast before OGTT), placebo-arm participants (n=32, 16 M / 16 F, age 53.6 +/- 7.6 from Table 1)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 53.6,
+          "sd": 7.6,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasting_bme_arm",
+      "description": "Baseline fasted morning sample (8 h fast before OGTT), bitter melon arm participants (n=33, 10 M / 23 F, age 56.7 +/- 11.3 from Table 1), before treatment",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 8,
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 56.7,
+          "sd": 11.3,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose_placebo_arm",
+      "description": "Baseline fasting glucose, placebo arm (Table 1; data expressed as mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_placebo_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 107.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 19.6,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mg/dL)', column Placebo (n = 32)",
+        "quote": "Fasting glucose (mg/dL) | 107.1 ± 19.6"
+      }
+    },
+    {
+      "id": "baseline_fasting_glucose_bme_arm",
+      "description": "Baseline fasting glucose, bitter melon arm before treatment (Table 1; data expressed as mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_bme_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 101.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.3,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mg/dL)', column Bitter melon (n = 33)",
+        "quote": "Fasting glucose (mg/dL) | 107.1 ± 19.6 | 101.1 ± 12.3"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Within-group changes after 12 weeks of bitter melon extract (2.4 g/day) versus placebo in OGTT glucose, insulin, C-peptide, glucagon, Cmax and AUC (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "bitter_melon_extract"
+      }
+    },
+    {
+      "what": "Baseline 75 g OGTT curves of glucose, insulin, C-peptide and glucagon at 0, 30, 60/120 min (Figure 2); error bars are not labelled as SD or SEM in the caption",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "HOMA-IR, HOMA-beta, Matsuda and insulinogenic index changes (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "bitter_melon_extract"
+      }
+    },
+    {
+      "what": "Baseline lipids, liver enzymes, blood pressure (Table 1) and safety events (Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

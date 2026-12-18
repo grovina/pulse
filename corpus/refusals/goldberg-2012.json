@@ -1,0 +1,33 @@
+{
+  "paper": "goldberg-2012",
+  "citation": {
+    "authors": "Goldberg RJ, Ye C, Sermer M et al.",
+    "title": "Circadian Variation in the Response to the Glucose Challenge Test in Pregnancy",
+    "journal": "Diabetes Care",
+    "year": 2012,
+    "doi": "10.2337/dc11-2217",
+    "pmid": "22723584",
+    "pmcid": "PMC3379574"
+  },
+  "reported": [
+    {
+      "what": "Adjusted mean glucose AUC on the morning 3-h 100-g OGTT by time of day of the earlier positive GCT (four groups), plotted as bars with SE in Figure 1A. The AUC unit is not printed in the text, and Table 1's body, which carries the raw glucose values, is not in the packet.",
+      "location": {
+        "where": "Abstract and Figure 1A",
+        "quote": "A total of 927 women with positive GCTs underwent a 3-h 100-g OGTT."
+      }
+    },
+    {
+      "what": "Prevalence of GDM on the OGTT by GCT time-of-day group, with the OGTT given in the morning after the time-of-day exposure. This is a categorical proportion, not a marker the model carries.",
+      "location": {
+        "where": "Results, Glucose tolerance status on OGTT",
+        "quote": "the true prevalence of GDM on the OGTT progressively decreased from the ≤0900-h group (26.9%) to the 0900–1059-h group (25.0%) to the 1100–1259-h group (21.7%) to the ≥1300-h group (21.5%; overall P = 0.0022)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_not_printed"
+  },
+  "detail": "The OGTT results are either figure-only without a printed AUC unit or the table body is absent from the packet, and the GCT time-of-day grouping is a prior exposure the protocol cannot express, so no finding can be entered."
+}

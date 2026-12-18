@@ -1,0 +1,221 @@
+{
+  "paper": "sharma-2022",
+  "citation": {
+    "authors": "Sharma A, Krick B, Li Y et al.",
+    "title": "The Use of Ceramides to Predict Metabolic Response to Metformin in Women With PCOS",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2022,
+    "doi": "10.1210/jendso/bvac131",
+    "pmid": "36249411",
+    "pmcid": "PMC9557973"
+  },
+  "population": {
+    "n": 29,
+    "sex": "female",
+    "age_years": {
+      "mean": 29.0,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.0,
+      "sd": 7.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "29 women aged 18-40 years with PCOS by NIH criteria, a subset of an open-label single-arm metformin trial (NCT01389778). Age is from the abstract (29 ± 5 years) and BMI from Table 1 baseline (30 ± 7). Only baseline values before metformin are entered. None of the participants were on oral hypoglycemics, insulin modulators, insulin, lipid-lowering therapy, anti-inflammatory agents or hormonal medications.",
+    "traits": [
+      {
+        "name": "polycystic_ovary_syndrome",
+        "what": "women diagnosed with PCOS by the NIH criteria",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "diagnosed with PCOS by the National Institutes of Health (NIH) criteria"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_baseline",
+      "description": "Baseline fasting morning sample before metformin (Table 1 and Table 2 baseline column); the IVGTT that follows is not entered",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Basal glucose (Gb) from the IVGTT before metformin, after an overnight fast",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 81.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 2, row Gb, column Baseline (n = 29)",
+        "quote": "Gb, mg/dL | 81 ± 6"
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Basal insulin (Ib) from the IVGTT before metformin, after an overnight fast",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 10.0,
+      "unit": "mIU/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 2, row Ib, column Baseline (n = 29)",
+        "quote": "Ib, mIU/L | 10 ± 8"
+      }
+    },
+    {
+      "id": "baseline_triglycerides",
+      "description": "Fasting triglycerides before metformin",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 91.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 50.0,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row Triglycerides, column Baseline (n = 29)",
+        "quote": "Triglycerides, mg/dL | 91 ± 50"
+      }
+    },
+    {
+      "id": "baseline_sbp",
+      "description": "Resting systolic blood pressure before metformin",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 113.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.0,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row Systolic BP, column Baseline (n = 29)",
+        "quote": "Systolic BP, mmHg | 113 ± 15"
+      }
+    },
+    {
+      "id": "baseline_dbp",
+      "description": "Resting diastolic blood pressure before metformin",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 70.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 1, row Diastolic BP, column Baseline (n = 29)",
+        "quote": "Diastolic BP, mmHg | 70 ± 10"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All post-metformin (12-week) values and the change with treatment in Tables 1, 2 and 4, and Figure 1",
+      "missing": {
+        "kind": "input",
+        "name": "metformin"
+      }
+    },
+    {
+      "what": "IVGTT time course of glucose and insulin (0.3 g/kg glucose bolus, then 0.03 U/kg IV insulin at 20 min); only the model-derived indices are printed",
+      "missing": {
+        "kind": "input",
+        "name": "iv_insulin_bolus"
+      }
+    },
+    {
+      "what": "Serum ceramides, dihydrosphingomyelin, DAG and TAG concentrations (Table 4, Figure 2) and ROC analyses (Table 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "ceramides"
+      }
+    },
+    {
+      "what": "MinMod indices AIRg, Si, Sg, DI, HOMA-B and HOMA-IR (Table 2, Figure 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "minmod_model_indices"
+      }
+    },
+    {
+      "what": "Responders vs nonresponders, defined by the change in Sg, a measurement the findings would be about (Table 3, Figure 1)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Body composition, HbA1c, lipids other than triglycerides, androgens and SHBG at baseline (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "paper": "baratta-2008",
+  "citation": {
+    "authors": "Baratta R, Rossetti P, Prudente S et al.",
+    "title": "Role of the ENPP1 K121Q Polymorphism in Glucose Homeostasis",
+    "journal": "Diabetes",
+    "year": 2008,
+    "doi": "10.2337/db07-1830",
+    "pmid": "18776139",
+    "pmcid": "PMC2584144"
+  },
+  "population": {
+    "n": 764,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 37.1,
+      "sd": 12.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 35.5,
+      "sd": 10.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "764 unrelated adults (age 18-70 y; nonobese and obese pooled) from Eastern Sicily, fasting glucose <7.0 mmol/l, not on drugs interfering with glucose/lipid metabolism. Age and BMI are the KK group's Table 1 values (the largest group, 528 of 764), with SD computed as SEM x sqrt(n)."
+  },
+  "protocols": [
+    {
+      "name": "fasting_kk",
+      "description": "Fasting morning sample in adult K121Q KK carriers",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "enpp1_k121q_genotype",
+            "what": "KK genotype",
+            "location": {
+              "where": "Results, Baseline characteristics / Table 1",
+              "quote": "stratified according to the ENPP1 K121Q genotype"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "whites from Italy",
+            "location": {
+              "where": "Introduction, last paragraph",
+              "quote": "whites from Italy"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasting_kq",
+      "description": "Fasting morning sample in adult K121Q KQ carriers",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "enpp1_k121q_genotype",
+            "what": "KQ genotype",
+            "location": {
+              "where": "Results, Baseline characteristics / Table 1",
+              "quote": "stratified according to the ENPP1 K121Q genotype"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "whites from Italy",
+            "location": {
+              "where": "Introduction, last paragraph",
+              "quote": "whites from Italy"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasting_qq",
+      "description": "Fasting morning sample in adult K121Q QQ carriers",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "enpp1_k121q_genotype",
+            "what": "QQ genotype (homozygous Q121)",
+            "location": {
+              "where": "Introduction",
+              "quote": "carrying the QQ genotype"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "whites from Italy",
+            "location": {
+              "where": "Introduction, last paragraph",
+              "quote": "whites from Italy"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "kk_fasting_glucose",
+      "description": "Fasting plasma glucose, adult KK carriers (mean +/- SEM, Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_kk"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.17,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.03,
+        "n": 528
+      },
+      "location": {
+        "where": "Table 1, adult KK column",
+        "quote": "Plasma glucose (mmol/l) | 5.17 ± 0.03"
+      }
+    },
+    {
+      "id": "kq_fasting_glucose",
+      "description": "Fasting plasma glucose, adult KQ carriers (mean +/- SEM)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_kq"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.25,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 215
+      },
+      "location": {
+        "where": "Table 1, adult KQ column",
+        "quote": "Plasma glucose (mmol/l) | 5.17 ± 0.03 | 5.25 ± 0.05"
+      }
+    },
+    {
+      "id": "qq_fasting_glucose",
+      "description": "Fasting plasma glucose, adult QQ carriers (mean +/- SEM)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_qq"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.47,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.19,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, adult QQ column",
+        "quote": "Plasma glucose (mmol/l) | 5.17 ± 0.03 | 5.25 ± 0.05 | 5.47 ± 0.19*"
+      }
+    },
+    {
+      "id": "kk_fasting_insulin",
+      "description": "Fasting immunoreactive insulin, adult KK carriers (mean +/- SEM)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_kk"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 85.5,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.32,
+        "n": 528
+      },
+      "location": {
+        "where": "Table 1, adult KK column",
+        "quote": "IRI (pmol/l) | 85.5 ± 2.32"
+      }
+    },
+    {
+      "id": "kq_fasting_insulin",
+      "description": "Fasting immunoreactive insulin, adult KQ carriers (mean +/- SEM)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_kq"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 86.9,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.87,
+        "n": 215
+      },
+      "location": {
+        "where": "Table 1, adult KQ column",
+        "quote": "IRI (pmol/l) | 85.5 ± 2.32 | 86.9 ± 3.87"
+      }
+    },
+    {
+      "id": "qq_fasting_insulin",
+      "description": "Fasting immunoreactive insulin, adult QQ carriers (mean +/- SEM)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_qq"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 71.9,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.88,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, adult QQ column",
+        "quote": "IRI (pmol/l) | 85.5 ± 2.32 | 86.9 ± 3.87 | 71.9 ± 8.88"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma glucose and insulin curves during OGTT by genotype, adults and children (Figures 1A-B, 2A-B); OGTT load and sampling times are in the online appendix, not the paper text",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Insulinogenic index, insulin sensitivity index and disposition index by genotype (text and Figures 1C-E, 2C-E)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index_from_ogtt"
+      }
+    },
+    {
+      "what": "Fasting glucose, insulin, HDL cholesterol and triglycerides in overweight/obese children by genotype (Table 1); not entered, no child BMI in kg/m2",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "HDL cholesterol and triglycerides in adults by genotype (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "hdl_cholesterol"
+      }
+    }
+  ]
+}

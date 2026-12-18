@@ -1,0 +1,40 @@
+{
+  "paper": "liang-2017",
+  "citation": {
+    "authors": "Liang KW, Sheu WHH, Lee WJ et al.",
+    "title": "Post-challenge insulin concentration is useful for differentiating between coronary artery disease and cardiac syndrome X in subjects without known diabetes mellitus",
+    "journal": "Diabetology & Metabolic Syndrome",
+    "year": 2017,
+    "doi": "10.1186/s13098-017-0209-1",
+    "pmid": "28194232",
+    "pmcid": "PMC5299675"
+  },
+  "reported": [
+    {
+      "what": "OGTT 2 h insulin in CSX and CAD, median (IQR)",
+      "location": {
+        "where": "Table 3, row 'OGTT 2 h insulin (µIU/ml)'",
+        "quote": "OGTT 2 h insulin (µIU/ml) | 47.3 (34.6, 75.9) | 68.3 (40.1, 116.7)"
+      }
+    },
+    {
+      "what": "OGTT 2 h glucose in CSX and CAD, median (IQR)",
+      "location": {
+        "where": "Table 3, row 'OGTT 2 h glucose (mg/dl)'",
+        "quote": "OGTT 2 h glucose (mg/dl) | 127 (106, 155) | 143 (114, 186)"
+      }
+    },
+    {
+      "what": "Fasting glucose and fasting insulin at 0 min, and glucose and insulin at 30 min, as medians with IQR in both arms",
+      "location": {
+        "where": "Table 3",
+        "quote": "Fasting insulin (µIU/ml) | 8.3 (5.1, 13.8) | 9.4 (6.0, 15.7)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "The OGTT glucose and insulin values (fasting, 30 min, 120 min) are all medians with interquartile ranges, which the statistics cannot hold and which can't be turned into a mean with an SD, so no finding can be entered."
+}

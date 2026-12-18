@@ -1,0 +1,269 @@
+{
+  "paper": "martinez-2020",
+  "citation": {
+    "authors": "Martinez MM, Salami F, Larsson HE et al.",
+    "title": "Beta cell function in participants with single or multiple islet autoantibodies at baseline in the TEDDY Family Prevention Study: TEFA",
+    "journal": "Endocrinology, Diabetes & Metabolism",
+    "year": 2020,
+    "doi": "10.1002/edm2.198",
+    "pmid": "33855205",
+    "pmcid": "PMC8029501"
+  },
+  "population": {
+    "n": 46,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Participants positive for multiple islet autoantibodies (30 in Sweden, 16 in Finland), who underwent an IvGTT. They had no diabetes and took no anti-diabetic medication. Age and BMI are given per country on each protocol (Table 1, mean ± SD). Pooled values are not printed.",
+    "traits": [
+      {
+        "name": "multiple_islet_autoantibodies",
+        "what": "persistently positive for at least two islet autoantibodies",
+        "location": {
+          "where": "Methods, Study population",
+          "quote": "or were persistently positive for at least two autoantibodies"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "sweden_fasted_m10",
+      "description": "Fasting sample 10 min before the IvGTT glucose (M10), Swedish participants with multiple autoantibodies; short fasted arm (the IvGTT itself is not entered because the glucose dose is not printed)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 17.3,
+          "sd": 11.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 21.3,
+          "sd": 4.59,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "finland_fasted_m10",
+      "description": "Fasting sample 10 min before the IvGTT glucose (M10), Finnish participants with multiple autoantibodies; short fasted arm (the IvGTT itself is not entered because the glucose dose is not printed)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 8.87,
+          "sd": 7.99,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 16.6,
+          "sd": 2.72,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "sweden_bmi_glucose_corr",
+      "description": "Correlation of fasting (M10) glucose with BMI across Swedish participants with multiple autoantibodies; BMI is mapped to the adiposity factor",
+      "marker": "glucose",
+      "statistic": "correlation",
+      "protocols": [
+        "sweden_fasted_m10"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "partner": "adiposity",
+      "value": 0.049,
+      "unit": "r",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 30
+      },
+      "location": {
+        "where": "Table 4, Sweden columns",
+        "quote": "BMI – glucose (mmol/L) M10 | 30 (65%) | r = 0.0490"
+      }
+    },
+    {
+      "id": "sweden_bmi_insulin_corr",
+      "description": "Correlation of fasting (M10) insulin with BMI across Swedish participants with multiple autoantibodies",
+      "marker": "insulin",
+      "statistic": "correlation",
+      "protocols": [
+        "sweden_fasted_m10"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "partner": "adiposity",
+      "value": 0.439,
+      "unit": "r",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 30
+      },
+      "location": {
+        "where": "Table 4, Sweden columns",
+        "quote": "BMI – Insulin (mlU/L) M10 | 30 (65%) | r = 0.439"
+      }
+    },
+    {
+      "id": "sweden_bmi_cpeptide_corr",
+      "description": "Correlation of fasting (M10) C-peptide with BMI across Swedish participants with multiple autoantibodies",
+      "marker": "c_peptide",
+      "statistic": "correlation",
+      "protocols": [
+        "sweden_fasted_m10"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "partner": "adiposity",
+      "value": 0.445,
+      "unit": "r",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 30
+      },
+      "location": {
+        "where": "Table 4, Sweden columns",
+        "quote": "BMI – C‐Peptide (nmol/L) M10 | 30 (65%) | r = 0.445"
+      }
+    },
+    {
+      "id": "finland_bmi_glucose_corr",
+      "description": "Correlation of fasting (M10) glucose with BMI across Finnish participants with multiple autoantibodies",
+      "marker": "glucose",
+      "statistic": "correlation",
+      "protocols": [
+        "finland_fasted_m10"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "partner": "adiposity",
+      "value": 0.532,
+      "unit": "r",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 15
+      },
+      "location": {
+        "where": "Table 4, Finland columns",
+        "quote": "BMI – glucose (mmol/L) M10 | 30 (65%) | r = 0.0490 | .769 | 15 (33%) | r = 0.532"
+      }
+    },
+    {
+      "id": "finland_bmi_insulin_corr",
+      "description": "Correlation of fasting (M10) insulin with BMI across Finnish participants with multiple autoantibodies",
+      "marker": "insulin",
+      "statistic": "correlation",
+      "protocols": [
+        "finland_fasted_m10"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "partner": "adiposity",
+      "value": -0.161,
+      "unit": "r",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 8
+      },
+      "location": {
+        "where": "Table 4, Finland columns",
+        "quote": "BMI – Insulin (mlU/L) M10 | 30 (65%) | r = 0.439 | .0170 | 8 (17%) | r = −0.161"
+      }
+    },
+    {
+      "id": "finland_bmi_cpeptide_corr",
+      "description": "Correlation of fasting (M10) C-peptide with BMI across Finnish participants with multiple autoantibodies",
+      "marker": "c_peptide",
+      "statistic": "correlation",
+      "protocols": [
+        "finland_fasted_m10"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "partner": "adiposity",
+      "value": 0.796,
+      "unit": "r",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 8
+      },
+      "location": {
+        "where": "Table 4, Finland columns",
+        "quote": "BMI – C‐Peptide (nmol/L) M10 | 30 (65%) | r = 0.445 | .0160 | 8 (17%) | r = 0.796"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "OGTT glucose, insulin and C-peptide AUC (mean ± SD) in single-autoantibody participants (Table 2); the AUC units are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Fasting glucose, insulin and C-peptide as medians with ranges, by single or multiple autoantibodies and country (Table 5)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "IvGTT first-phase insulin response and K-values as medians with ranges (Table 3); the IvGTT glucose dose is not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "6-point OGTT glucose, insulin and C-peptide time courses (Supplementary Tables S4, S8; Figures S1-S6)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "HbA1c in single-autoantibody participants (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    }
+  ]
+}

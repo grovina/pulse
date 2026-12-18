@@ -1,0 +1,380 @@
+{
+  "paper": "laine-2024",
+  "citation": {
+    "authors": "Laine S, Sjöros T, Garthwaite T et al.",
+    "title": "Daily standing time, dietary fiber, and intake of unsaturated fatty acids are beneficially associated with hepatic insulin sensitivity in adults with metabolic syndrome",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2024,
+    "doi": "10.3389/fendo.2024.1272886",
+    "pmid": "38989003",
+    "pmcid": "PMC11233550"
+  },
+  "population": {
+    "n": 44,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 58.0,
+      "sd": 7.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "44 sedentary middle-aged adults with metabolic syndrome (19 men, 25 women), BMI 25-40 kg/m2 at enrolment, age 40-65 y enrolment. Age is the abstract's mean 58 (SD 7). Sex-specific age and BMI are given per arm from Table 2. Baseline data of an intervention trial (NCT03101228).",
+    "traits": [
+      {
+        "name": "metabolic_syndrome",
+        "what": "adults with metabolic syndrome",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "The participants were sedentary middle-aged adults with MetS"
+        }
+      },
+      {
+        "name": "sedentary",
+        "what": "sedentary middle-aged adults",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "The participants were sedentary middle-aged adults with MetS"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_men",
+      "description": "Fasted morning baseline in the men (venous sample after at least 10 h fasting, seated resting BP/HR); the 10 h is the lower bound entered as the fast length, not a stated value",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 58.0,
+          "sd": 6.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.8,
+          "sd": 4.7,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "fasted_women",
+      "description": "Fasted morning baseline in the women (venous sample after at least 10 h fasting, seated resting BP/HR); the 10 h is the lower bound entered as the fast length, not a stated value",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 57.0,
+          "sd": 7.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.5,
+          "sd": 4.1,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "men_fasting_glucose",
+      "description": "Fasting plasma glucose, men with metabolic syndrome (Table 2)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, row f-Glucose, Males column",
+        "quote": "f-Glucose, mmol/l | 5.9 (0.5) | 5.7 (0.2)"
+      }
+    },
+    {
+      "id": "women_fasting_glucose",
+      "description": "Fasting plasma glucose, women with metabolic syndrome (Table 2)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row f-Glucose, Females column",
+        "quote": "f-Glucose, mmol/l | 5.9 (0.5) | 5.7 (0.2)"
+      }
+    },
+    {
+      "id": "men_sbp",
+      "description": "Resting seated systolic blood pressure, men (Table 2)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 140.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 14.0,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, row Systolic blood pressure, Males column",
+        "quote": "Systolic blood pressure, mmHg | 140 (14) | 146 (13)"
+      }
+    },
+    {
+      "id": "women_sbp",
+      "description": "Resting seated systolic blood pressure, women (Table 2)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 146.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row Systolic blood pressure, Females column",
+        "quote": "Systolic blood pressure, mmHg | 140 (14) | 146 (13)"
+      }
+    },
+    {
+      "id": "men_dbp",
+      "description": "Resting seated diastolic blood pressure, men (Table 2)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, row Diastolic blood pressure, Males column",
+        "quote": "Diastolic blood pressure, mmHg | 89 (9) | 89 (6)"
+      }
+    },
+    {
+      "id": "women_dbp",
+      "description": "Resting seated diastolic blood pressure, women (Table 2)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row Diastolic blood pressure, Females column",
+        "quote": "Diastolic blood pressure, mmHg | 89 (9) | 89 (6)"
+      }
+    },
+    {
+      "id": "men_resting_hr",
+      "description": "Resting heart rate, men (Table 2)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 67.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, row Resting heart rate, Males column",
+        "quote": "Resting heart rate, bpm | 67 (6) | 68 (10)"
+      }
+    },
+    {
+      "id": "women_resting_hr",
+      "description": "Resting heart rate, women (Table 2)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 68.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row Resting heart rate, Females column",
+        "quote": "Resting heart rate, bpm | 67 (6) | 68 (10)"
+      }
+    },
+    {
+      "id": "men_triglycerides",
+      "description": "Fasting plasma triglycerides, men (Table 2)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, row Triglycerides, Males column",
+        "quote": "Triglycerides, mmol/l | 1.4 (0.5) | 1.3 (0.7)"
+      }
+    },
+    {
+      "id": "women_triglycerides",
+      "description": "Fasting plasma triglycerides, women (Table 2)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.7,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row Triglycerides, Females column",
+        "quote": "Triglycerides, mmol/l | 1.4 (0.5) | 1.3 (0.7)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Clamp M-value (whole-body glucose uptake) and EGP during the hyperinsulinemic-euglycemic clamp (Table 2); insulin was given as 40 mU/m2/min and no plasma insulin level is printed",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Hepatic glucose uptake by [18F]FDG PET (Table 2, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "hepatic_glucose_uptake"
+      }
+    },
+    {
+      "what": "Standardized regression coefficients of HGU and EGP with behaviour, diet, fitness and metabolic markers (Tables 3-5)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    },
+    {
+      "what": "EGP by standing-time and sedentary-time groups, and HGU by fibre-intake groups (Figures 2 and 3; clamp-state values and groups chosen by intake or behaviour)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Fasting insulin printed as µmol/l in Table 2 (and mU/l in Table 5), an implausible unit",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    }
+  ]
+}

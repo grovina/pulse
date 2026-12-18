@@ -1,0 +1,176 @@
+{
+  "paper": "sato-2021",
+  "citation": {
+    "authors": "Sato M, Tamura Y, Kaga H et al.",
+    "title": "Short-Term SGLT2 Inhibitor Administration Does Not Alter Systemic Insulin Clearance in Type 2 Diabetes",
+    "journal": "Biomedicines",
+    "year": 2021,
+    "doi": "10.3390/biomedicines9091154",
+    "pmid": "34572340",
+    "pmcid": "PMC8472728"
+  },
+  "population": {
+    "n": 12,
+    "sex": "male",
+    "age_years": {
+      "mean": 56.3,
+      "sd": 7.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.0,
+      "sd": 2.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twelve Japanese men with type 2 diabetes (HbA1c 6.5-10.0%, age 40-65, BMI 18.5-30), no diabetes drugs except alpha-glucosidase inhibitors. Age and BMI are mean (SD) from Table 1 (n = 12).",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "men with type 2 diabetes mellitus",
+        "location": {
+          "where": "Abstract",
+          "quote": "Study participants were 12 Japanese men with type 2 diabetes."
+        }
+      },
+      {
+        "name": "ancestry_japanese",
+        "what": "Japanese men",
+        "location": {
+          "where": "Abstract",
+          "quote": "Study participants were 12 Japanese men with type 2 diabetes."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_baseline",
+      "description": "Fasting blood sample after an overnight fast, baseline study, before any tofogliflozin",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "clamp_baseline",
+      "description": "Baseline study: [6,6-2H2] glucose tracer from -180 min (arm minute 0 = paper minute -180), then a 3 h hyperinsulinemic euglycemic clamp at paper minutes 180-360 (arm minutes 360-540). Insulin entered at the measured steady-state serum insulin of 503.7 pmol/L (Table 2, baseline). Glucose held at about 95 mg/dL. Tofogliflozin is not given in this arm.",
+      "duration_min": 541,
+      "start_hour": 5.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "init": "cold",
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 370,
+            "to_min": 541,
+            "level": 95.0
+          }
+        ]
+      },
+      "insulin_clamp": {
+        "unit": "pmol/L",
+        "segments": [
+          {
+            "from_min": 360,
+            "to_min": 541,
+            "level": 503.7
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_baseline",
+      "description": "Fasting plasma glucose at baseline in 12 men with type 2 diabetes (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.88,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.37,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, Fasting glucose row",
+        "quote": "Fasting glucose (mmol/L) | 8.88 ± 1.37"
+      }
+    },
+    {
+      "id": "clamp_egp_360min_baseline",
+      "description": "Endogenous glucose production at the end of the 3 h hyperinsulinemic euglycemic clamp (paper minute 360), baseline study, tracer-derived",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_baseline"
+      ],
+      "window": {
+        "start_min": 540,
+        "end_min": 541
+      },
+      "value": 0.21,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 2, Baseline Study column, EGP (360 min) row",
+        "quote": "EGP (360 min) (mg/kg·min−1) | 0.21 ± 0.20"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Metabolic clearance rate of insulin in the clamp (baseline, acute and 8-week), printed per m2 of body surface area (Tables 2 and 3, Figure 2)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_clearance_per_m2"
+      }
+    },
+    {
+      "what": "Single 20 mg dose of tofogliflozin (acute effect study) and 8 weeks of tofogliflozin treatment (chronic study), and all post-treatment values in Tables 2 and 3",
+      "missing": {
+        "kind": "input",
+        "name": "sglt2_inhibitor_tofogliflozin"
+      }
+    },
+    {
+      "what": "Fasting insulin in Table 1 (printed as pmol/mL, which is not a listed unit)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Tissue glucose uptake, Rd, urinary glucose excretion, HbA1c, adiposity, MRS fat and other clinical parameters in Tables 2 and 3",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

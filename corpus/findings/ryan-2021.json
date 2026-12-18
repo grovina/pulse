@@ -1,0 +1,477 @@
+{
+  "paper": "ryan-2021",
+  "citation": {
+    "authors": "Ryan AS, Li G, McMillin S et al.",
+    "title": "Pathways in Skeletal Muscle: Protein Signaling and Insulin Sensitivity after Exercise Training and Weight Loss Interventions in Middle-Aged and Older Adults",
+    "journal": "Cells",
+    "year": 2021,
+    "doi": "10.3390/cells10123490",
+    "pmid": "34943997",
+    "pmcid": "PMC8700073"
+  },
+  "population": {
+    "n": 35,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 60.35,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 34.0,
+      "sd": 4.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Overweight/obese, sedentary, weight-stable men and women aged 50-70 y (WL n=18, 10 M/8 F; AEX n=17, 9 M/8 F), free of diabetes and heart disease. Table 1 prints age 60.2 ± 1.3 (WL) and 60.5 ± 1.1 (AEX), BMI 35 ± 1 (WL) and 33 ± 1 (AEX); I read these as SEM (Methods: 'results are expressed as mean ± SEM') and computed SD = SEM x sqrt(n), about 5.5 and 4.5 for age and about 4.2 and 4.1 for BMI. The pooled age mean and SD are rounded approximations. BMI min and max are not printed. Table 1's footnote says 'mean ± SD', which conflicts with the Methods, so the uncertainty label is uncertain; see the findings' descriptions.",
+    "traits": [
+      {
+        "name": "sedentary",
+        "what": "sedentary (<20 min of structured physical activity 2x/week)",
+        "location": {
+          "where": "Methods, first paragraph",
+          "quote": "and sedentary (<20 min of structured physical activity"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "wl_pre_ogtt",
+      "description": "Weight-loss group before intervention: 12-h overnight fast, 30-min run-in, then 75 g oral glucose; samples at 0 and 120 min after the load",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 35.0,
+          "sd": 4.2,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "wl_post_ogtt",
+      "description": "Weight-loss group after 6 months (about 10% weight loss): 12-h fast, 30-min run-in, then 75 g oral glucose",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 33.0,
+          "sd": 4.2,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "aex_pre_ogtt",
+      "description": "Aerobic-exercise group before intervention: 12-h fast, 30-min run-in, then 75 g oral glucose",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 33.0,
+          "sd": 4.1,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "aex_post_ogtt",
+      "description": "Aerobic-exercise group after 6 months of training (tests 24-36 h after the last session): 12-h fast, 30-min run-in, then 75 g oral glucose",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 33.0,
+          "sd": 4.1,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "wl_pre_fasting_glucose",
+      "description": "Fasting plasma glucose, WL group before intervention (mean over the 30-min run-in). Read as SEM per the Methods; the Table 1 footnote says SD.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wl_pre_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.63,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.14,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Fasting glucose, WL Pre",
+        "quote": "Fasting glucose (mmol/L) | 5.63 ± 0.14"
+      }
+    },
+    {
+      "id": "wl_post_fasting_glucose",
+      "description": "Fasting plasma glucose, WL group after the intervention. Read as SEM per the Methods.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wl_post_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.19,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.09,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Fasting glucose, WL Post",
+        "quote": "Fasting glucose (mmol/L) | 5.63 ± 0.14 | 5.19 ± 0.09"
+      }
+    },
+    {
+      "id": "wl_pre_glucose_120",
+      "description": "Plasma glucose at 120 min of the 75 g OGTT, WL group before intervention. Read as SEM; n is 17 because one OGTT was missing in WL.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wl_pre_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 8.38,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.57,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, 120-min postprandial glucose, WL Pre",
+        "quote": "120-min postprandial glucose (mmol/L) | 8.38 ± 0.57"
+      }
+    },
+    {
+      "id": "wl_post_glucose_120",
+      "description": "Plasma glucose at 120 min of the 75 g OGTT, WL group after intervention. Read as SEM; n is 17.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wl_post_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 7.27,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.54,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, 120-min postprandial glucose, WL Post",
+        "quote": "120-min postprandial glucose (mmol/L) | 8.38 ± 0.57 | 7.27 ± 0.54"
+      }
+    },
+    {
+      "id": "wl_pre_fasting_insulin",
+      "description": "Fasting plasma insulin, WL group before intervention. Read as SEM.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wl_pre_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 113.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 11.0,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Fasting insulin, WL Pre",
+        "quote": "Fasting insulin (pmol/L) | 113 ± 11"
+      }
+    },
+    {
+      "id": "wl_post_fasting_insulin",
+      "description": "Fasting plasma insulin, WL group after intervention. Read as SEM.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wl_post_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 9.0,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Fasting insulin, WL Post",
+        "quote": "Fasting insulin (pmol/L) | 113 ± 11 | 84 ± 9"
+      }
+    },
+    {
+      "id": "wl_pre_insulin_120",
+      "description": "Plasma insulin at 120 min of the 75 g OGTT, WL group before intervention. Read as SEM; n is 17.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wl_pre_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 757.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 102.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, 120-min insulin, WL Pre",
+        "quote": "120-min insulin (pmol/L) | 757 ± 102"
+      }
+    },
+    {
+      "id": "wl_post_insulin_120",
+      "description": "Plasma insulin at 120 min of the 75 g OGTT, WL group after intervention. Read as SEM; n is 17.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "wl_post_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 521.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 60.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, 120-min insulin, WL Post",
+        "quote": "120-min insulin (pmol/L) | 757 ± 102 | 521 ± 60"
+      }
+    },
+    {
+      "id": "aex_pre_fasting_insulin",
+      "description": "Fasting plasma insulin, AEX group before intervention. Read as SEM.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "aex_pre_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 109.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 11.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, Fasting insulin, AEX Pre",
+        "quote": "Fasting insulin (pmol/L) | 113 ± 11 | 84 ± 9 ** | 109 ± 11"
+      }
+    },
+    {
+      "id": "aex_post_fasting_insulin",
+      "description": "Fasting plasma insulin, AEX group after training. Read as SEM.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "aex_post_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 97.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, Fasting insulin, AEX Post",
+        "quote": "Fasting insulin (pmol/L) | 113 ± 11 | 84 ± 9 ** | 109 ± 11 | 97 ± 10"
+      }
+    },
+    {
+      "id": "aex_pre_insulin_120",
+      "description": "Plasma insulin at 120 min of the 75 g OGTT, AEX group before intervention. Read as SEM; n is 15 because two OGTTs were missing in AEX.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "aex_pre_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 603.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 104.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, 120-min insulin, AEX Pre",
+        "quote": "120-min insulin (pmol/L) | 757 ± 102 | 521 ± 60 † | 603 ± 104"
+      }
+    },
+    {
+      "id": "aex_post_insulin_120",
+      "description": "Plasma insulin at 120 min of the 75 g OGTT, AEX group after training. Read as SEM; n is 15.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "aex_post_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 506.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 61.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, 120-min insulin, AEX Post",
+        "quote": "120-min insulin (pmol/L) | 757 ± 102 | 521 ± 60 † | 603 ± 104 | 506 ± 61"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "AEX-group fasting glucose, 120-min glucose and glucose AUCs (Table 1): the AEX SDs/SEMs (e.g. 5.48 ± 0.70, 7.38 ± 2.39) look like SDs while the WL columns look like SEMs, and the table's footnote says SD while the Methods say SEM. Most other columns (age, BMI, WL columns, M) are only plausible as SEM, so entered rows use SEM.",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Glucose and insulin at 180 min and the 120/180-min AUCs (Table 1). The OGTT is described as sampled for 2 h, so the 180-min values and their sampling times are unclear",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Clamp insulin sensitivity M (umol/kg/min and umol/kgFFM/min) pre and post WL and AEX (Table 1). The clamp is an 80 mU/m2/min insulin infusion with no measured plasma insulin level printed",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Skeletal-muscle phospho/total ratios of Akt, GSK-3b, p70S6K, ERK1/2, JNK, p38, IRS-1, IGF-1R and IR, basal and insulin-stimulated (Figures 1-4), and their correlations with M",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_protein_phosphorylation"
+      }
+    },
+    {
+      "what": "Body composition, fat distribution, waist/hip, VO2max (Table 1) before and after WL and AEX",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    }
+  ]
+}

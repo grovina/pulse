@@ -1,0 +1,33 @@
+{
+  "paper": "lucidi-2011",
+  "citation": {
+    "authors": "Lucidi P, Porcellati F, Rossetti P et al.",
+    "title": "Pharmacokinetics and Pharmacodynamics of Therapeutic Doses of Basal Insulins NPH, Glargine, and Detemir After 1 Week of Daily Administration at Bedtime in Type 2 Diabetic Subjects",
+    "journal": "Diabetes Care",
+    "year": 2011,
+    "doi": "10.2337/dc10-1911",
+    "pmid": "21498786",
+    "pmcid": "PMC3114339"
+  },
+  "reported": [
+    {
+      "what": "Glucose infusion rate AUC 0-32 h during a euglycemic clamp after a 0.4 U/kg subcutaneous bedtime injection of glargine, detemir or NPH in 18 type 2 diabetic subjects. The ± spread is not labelled as SD or SEM.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "1,538 ± 688; 1,081 ± 785; and 1,170 ± 703 mg/kg, respectively"
+      }
+    },
+    {
+      "what": "EGP, glucose utilization, FFA and beta-hydroxybutyrate time courses after each subcutaneous basal insulin. They appear only in Figure 1 and the online supplement.",
+      "location": {
+        "where": "Results, Figure 1",
+        "quote": "Endogenous glucose production (EGP) decreased after the subcutaneous insulin injection in all three treatments but to a greater extent with glargine (Fig. 1)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "subcutaneous_basal_insulin_injection"
+  },
+  "detail": "Every result follows a 0.4 U/kg subcutaneous injection of NPH, glargine or detemir. The protocol has no input for an exogenous long-acting insulin depot, and the clamp is driven by that injection, not by a stated plasma insulin level. The printed ± spreads are also unlabelled, and the other series are figure-only or in the supplement."
+}

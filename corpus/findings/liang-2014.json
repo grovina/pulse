@@ -1,0 +1,364 @@
+{
+  "paper": "liang-2014",
+  "citation": {
+    "authors": "Liang KW, Tsai IC, Lee WJ et al.",
+    "title": "Correlation between reduction of superior interventricular groove epicardial fat thickness and improvement of insulin resistance after weight loss in obese men",
+    "journal": "Diabetology & Metabolic Syndrome",
+    "year": 2014,
+    "doi": "10.1186/1758-5996-6-115",
+    "pmid": "25383099",
+    "pmcid": "PMC4223841"
+  },
+  "population": {
+    "n": 27,
+    "sex": "male",
+    "age_years": null,
+    "bmi": {
+      "mean": 33.5,
+      "sd": 4.1,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "27 obese non-diabetic men with metabolic syndrome (ATP-III) who lost more than 5% of body weight in a 3-month diet and exercise programme. BMI is the baseline value from Table 1. Age is not reported for this subgroup. The paper states no ethnicity of its participants, so no ancestry trait is entered.",
+    "traits": [
+      {
+        "name": "metabolic_syndrome",
+        "what": "men diagnosed with metabolic syndrome by ATP-III criteria, with central obesity",
+        "location": {
+          "where": "Methods, Study subjects",
+          "quote": "who were diagnosed with MetS using the ATP-III criteria"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_before",
+      "description": "Before weight loss: overnight-fasted 75 g OGTT with samples at 0, 30, 60, 90 and 120 min after the load. The model arm starts 30 min before the load, so the fasting level is a run-in mean. The load is at model minute 30 and samples are at minutes 30 to 150.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ogtt_after",
+      "description": "After the 3-month weight loss programme (BMI 29.9 +/- 4.2): the same overnight-fasted 75 g OGTT, with the load at model minute 30 and samples at minutes 30 to 150.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "population": {
+        "bmi": {
+          "mean": 29.9,
+          "sd": 4.2,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "metabolic_syndrome",
+            "what": "men diagnosed with metabolic syndrome by ATP-III criteria, with central obesity",
+            "location": {
+              "where": "Methods, Study subjects",
+              "quote": "who were diagnosed with MetS using the ATP-III criteria"
+            }
+          },
+          {
+            "name": "weight_reduced",
+            "what": "weight loss of more than 5% after a 3-month diet and exercise programme",
+            "location": {
+              "where": "Results, first paragraph",
+              "quote": "achieved weight loss of more than 5% (97 ± 14 to 87 ± 14 kg"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "before_fasting_glucose",
+      "description": "Fasting glucose before weight loss, taken as the run-in mean before the OGTT load",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_before"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 103.0,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.0,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column Before",
+        "quote": "Fasting glucose (mg/dl) | 103 ± 15 | 97 ± 10 | −5.7% | 0.002"
+      }
+    },
+    {
+      "id": "after_fasting_glucose",
+      "description": "Fasting glucose after weight loss, taken as the run-in mean before the OGTT load",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_after"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 97.0,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', column After",
+        "quote": "Fasting glucose (mg/dl) | 103 ± 15 | 97 ± 10 | −5.7% | 0.002"
+      }
+    },
+    {
+      "id": "before_fasting_insulin",
+      "description": "Fasting insulin before weight loss, taken as the run-in mean before the OGTT load",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_before"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 18.6,
+      "unit": "μIU/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.1,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', column Before",
+        "quote": "Fasting insulin (μIU/ml) | 18.6 ± 12.1 | 13.0 ± 7.3 | −25.8% | 0.005"
+      }
+    },
+    {
+      "id": "after_fasting_insulin",
+      "description": "Fasting insulin after weight loss, taken as the run-in mean before the OGTT load",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_after"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 13.0,
+      "unit": "μIU/ml",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.3,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', column After",
+        "quote": "Fasting insulin (μIU/ml) | 18.6 ± 12.1 | 13.0 ± 7.3 | −25.8% | 0.005"
+      }
+    },
+    {
+      "id": "before_glucose_auc",
+      "description": "OGTT glucose area under the curve before weight loss. The paper names no baseline rule, so it is read as the total trapezoidal area over the 0, 30, 60, 90 and 120 min samples.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_before"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 367.0,
+      "unit": "mg/dl",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 79.0,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, row 'OGTT glucose AUC', column Before",
+        "quote": "OGTT glucose AUC (mg/dl × h) | 367 ± 79 | 324 ± 55 | −9.8% | <0.001"
+      }
+    },
+    {
+      "id": "after_glucose_auc",
+      "description": "OGTT glucose area under the curve after weight loss, read as the total trapezoidal area over the 0, 30, 60, 90 and 120 min samples.",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_after"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 324.0,
+      "unit": "mg/dl",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 55.0,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, row 'OGTT glucose AUC', column After",
+        "quote": "OGTT glucose AUC (mg/dl × h) | 367 ± 79 | 324 ± 55 | −9.8% | <0.001"
+      }
+    },
+    {
+      "id": "before_insulin_auc",
+      "description": "OGTT insulin area under the curve before weight loss, read as the total trapezoidal area over the 0, 30, 60, 90 and 120 min samples.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_before"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 200.0,
+      "unit": "μIU/ml",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 99.0,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, row 'OGTT insulin AUC', column Before",
+        "quote": "OGTT insulin AUC (μIU/ml × h) | 200 ± 99 | 148 ± 75 | −21.1% | 0.002"
+      }
+    },
+    {
+      "id": "after_insulin_auc",
+      "description": "OGTT insulin area under the curve after weight loss, read as the total trapezoidal area over the 0, 30, 60, 90 and 120 min samples.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_after"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 148.0,
+      "unit": "μIU/ml",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 75.0,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 1, row 'OGTT insulin AUC', column After",
+        "quote": "OGTT insulin AUC (μIU/ml × h) | 200 ± 99 | 148 ± 75 | −21.1% | 0.002"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "HOMA-IR and OGTT-derived Matsuda insulin-sensitivity index before and after weight loss (Table 1). These are derived indices, not model markers.",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Correlations and regression coefficients between percentage changes of HOMA-IR or Matsuda ISI and percentage changes of EAT thickness, fat areas and leptin (Tables 3-5, Results). These are correlations of changes, not of window means.",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_of_percent_changes"
+      }
+    },
+    {
+      "what": "MRI-measured epicardial, subcutaneous and visceral fat thickness and areas before and after weight loss (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "epicardial_fat_thickness"
+      }
+    },
+    {
+      "what": "Serum leptin before and after weight loss (Table 1). The sampling time is not stated and the leptin assay is not comparable across papers.",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Triglyceride before and after weight loss (Table 1): the printed SD (515, 294) exceeds the mean, so the row is ambiguous and is not entered",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Total cholesterol, HDL-C, MCP-1, hs-CRP, adiponectin and PAI-1 (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "lipids_and_inflammatory_markers"
+      }
+    },
+    {
+      "what": "The 3-month weight-loss intervention itself (1200 kcal/day diet and light exercise) is not an input. Only the lower BMI of the after arm is entered.",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_weight_loss"
+      }
+    }
+  ]
+}

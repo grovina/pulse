@@ -1,0 +1,226 @@
+{
+  "paper": "suenaert-2026",
+  "citation": {
+    "authors": "Suenaert P, Segers A, Rymenans L et al.",
+    "title": "Effect of pasteurized Akkermansia muciniphila MucT on insulin sensitivity, body composition, and GLP-1 production in subjects with metabolic syndrome: impact of low baseline gut Akkermansia levels",
+    "journal": "Gut Microbes",
+    "year": 2026,
+    "doi": "10.1080/19490976.2026.2690689",
+    "pmid": "42343233",
+    "pmcid": "PMC13313273"
+  },
+  "population": {
+    "n": 142,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 61.0,
+      "sd": null,
+      "min": 24.0,
+      "max": 75.0
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "142 adults with overweight or obesity and metabolic syndrome (70 pasteurized A. muciniphila MucT, 72 placebo), with or without prediabetes, in Cork and Kiel. The age mean 61 y and range 24-75 y are the ITT population's (143 randomized, one later removed). Arm-level age and BMI are the Table 1 baseline mean (SD) values.",
+    "traits": [
+      {
+        "name": "metabolic_syndrome",
+        "what": "qualified for a diagnosis of metabolic syndrome by IDF 2006 criteria",
+        "location": {
+          "where": "Methods, Study population",
+          "quote": "who qualified for a diagnosis of metabolic syndrome according to the International Diabetes Federation (IDF 2006) criteria"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_active_arm",
+      "description": "Fasted baseline (D0) before treatment, A. muciniphila arm (Table 1, n = 70)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 62.0,
+          "sd": 11.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 32.34,
+          "sd": 3.79,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "baseline_placebo_arm",
+      "description": "Fasted baseline (D0) before treatment, placebo arm (Table 1, n = 72)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 60.0,
+          "sd": 10.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.54,
+          "sd": 3.51,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "active_baseline_triglycerides",
+      "description": "Baseline serum triglycerides, A. muciniphila arm (Table 1). Treated as a fasted morning value; the table does not give the draw time.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_active_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.46,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.73,
+        "n": 70
+      },
+      "location": {
+        "where": "Table 1, A. muciniphila column",
+        "quote": "Triglycerides (mmol/L) | 1.46 ± 0.73"
+      }
+    },
+    {
+      "id": "placebo_baseline_triglycerides",
+      "description": "Baseline serum triglycerides, placebo arm (Table 1). Treated as a fasted morning value; the table does not give the draw time.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_placebo_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.59,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.83,
+        "n": 72
+      },
+      "location": {
+        "where": "Table 1, Placebo column",
+        "quote": "Triglycerides (mmol/L) | 1.59 ± 0.83"
+      }
+    },
+    {
+      "id": "active_baseline_fat_mass",
+      "description": "Baseline total body fat mass by DEXA, A. muciniphila arm (Table 1)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_active_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 37.79,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.1,
+        "n": 70
+      },
+      "location": {
+        "where": "Table 1, A. muciniphila column",
+        "quote": "Total body fat mass (kg) | 37.79 ± 9.10"
+      }
+    },
+    {
+      "id": "placebo_baseline_fat_mass",
+      "description": "Baseline total body fat mass by DEXA, placebo arm (Table 1)",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_placebo_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 35.55,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.82,
+        "n": 72
+      },
+      "location": {
+        "where": "Table 1, Placebo column",
+        "quote": "Total body fat mass (kg) | 35.55 ± 7.82"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose, insulin and triglyceride at 0-180 min of the 75 g OGTT, and Matsuda, HOMA and iAUC values, as treatment-minus-placebo differences or in supplementary tables (Table 2, Tables S2-S5)",
+      "missing": {
+        "kind": "input",
+        "name": "pasteurized_akkermansia_supplement"
+      }
+    },
+    {
+      "what": "Plasma GLP-1 AUC after the OGTT at D0, D90 and D120, as differences only (Figure 4, Table S3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Changes in body weight, fat mass, trunk and android fat, and HOMA/Matsuda after 3-4 months of supplementation, overall and in the low-Akkermansia subgroup (Tables 2-3, Figure 6)",
+      "missing": {
+        "kind": "input",
+        "name": "pasteurized_akkermansia_supplement"
+      }
+    },
+    {
+      "what": "Baseline fasting glucose is printed only as a count of subjects at or above 5.6 mmol/L, and baseline HDL, LDL and total cholesterol have no model marker (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Subgroups split by median baseline Akkermansia gene count, which is a group chosen by a microbiome measurement the model has no input for",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    }
+  ]
+}

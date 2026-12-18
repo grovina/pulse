@@ -1,0 +1,40 @@
+{
+  "paper": "mostad-2023",
+  "citation": {
+    "authors": "Mostad IL, Grill V",
+    "title": "NEFA Dynamics in Adults With Severe Obesity and Insulin Resistance: No Coupling to the rs9939609 FTO Risk Allele",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2023,
+    "doi": "10.1210/jendso/bvad101",
+    "pmid": "37873504",
+    "pmcid": "PMC10590638"
+  },
+  "reported": [
+    {
+      "what": "Fasting NEFA, clamp NEFA (basal, insulin-suppressed) and meal-test NEFA at 0 to 150 min, all as medians with 25th and 75th percentiles (Tables 2 and 3). The tables give no mean, SD or SEM.",
+      "location": {
+        "where": "Statistics section; Table 2",
+        "quote": "Summary statistics are presented with medians and 25th and 75th percentile values due to the presence of outliers and skewed data."
+      }
+    },
+    {
+      "what": "NEFA suppression in the clamp and during the meal test, as medians with IQR",
+      "location": {
+        "where": "Table 3, row 'NEFA suppression from 0 to 120 minutes, mmol/L', column All",
+        "quote": "NEFA suppression from 0 to 120 minutes, mmol/L | .43 | .32, .57"
+      }
+    },
+    {
+      "what": "Spearman correlation of fasting NEFA with BMI and with fat mass. It is a rank correlation, not Pearson r, and BMI is not an available partner.",
+      "location": {
+        "where": "Results, Correlations",
+        "quote": "NEFA fasting concentrations did not correlate with BMI (Spearman's correlation coefficient −.014, P = .892)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every NEFA value in the paper is a median with a 25th–75th percentile range, which no statistic here can hold, and no mean with SD or SEM is printed for any arm. Figures 2 and 3 also plot medians only."
+}

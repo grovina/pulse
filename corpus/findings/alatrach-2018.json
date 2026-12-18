@@ -1,0 +1,463 @@
+{
+  "paper": "alatrach-2018",
+  "citation": {
+    "authors": "Alatrach M, Agyin C, Adams J et al.",
+    "title": "Glucose lowering and vascular protective effects of cycloset added to GLP-1 receptor agonists in patients with type 2 diabetes",
+    "journal": "Endocrinology, Diabetes & Metabolism",
+    "year": 2018,
+    "doi": "10.1002/edm2.34",
+    "pmid": "30815562",
+    "pmcid": "PMC6354804"
+  },
+  "population": {
+    "n": 15,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 57.0,
+      "sd": 9.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 33.4,
+      "sd": 4.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Fifteen poorly controlled (HbA1c >7.5%) type 2 diabetic patients (11 women, 4 men) on liraglutide 1.2-1.8 mg/d (all) plus metformin (n=12) and low-dose glargine (n=3); the paper calls them Hispanic (14 of 15 per the limitations). Age and BMI are printed as mean (±SEM) 57 ± 9 y and 33.4 ± 4.4 kg/m2; a SEM of 9 y at n=15 is implausible, so the spreads are entered as SDs. Only the pre-Cycloset (baseline) study is entered.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "poorly controlled type 2 diabetic patients",
+        "location": {
+          "where": "Study design and methods, Subjects",
+          "quote": "poorly controlled (HbA1c >7.5%) type 2 diabetic patients"
+        }
+      },
+      {
+        "name": "glucose_lowering_medication",
+        "what": "stable dose of liraglutide 1.2-1.8 mg/d (GLP-1RA), injected 30 min before the meal test",
+        "location": {
+          "where": "Study design and methods, Subjects",
+          "quote": "treated with a stable dose of liraglutide (1.2‐1.8 mg/d; n = 15)"
+        }
+      },
+      {
+        "name": "ancestry_hispanic",
+        "what": "Hispanic patients",
+        "location": {
+          "where": "Study design and methods, Subjects",
+          "quote": "Fifteen Hispanic (11 females; 4 males)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_mmt",
+      "description": "Pre-Cycloset double-tracer mixed meal test: 75 g glucose, 25 g fat, 20 g protein (600 kcal) eaten over 15-20 min after a 30 min run-in of fasting samples (-30 to 0 min). Observed 300 min after the meal. Subjects took liraglutide and metformin 30 min before the meal. Clock hour and fast length are assumed: arrival 07:00 after a 10-12 h fast, meal about 3 h later.",
+      "duration_min": 331,
+      "start_hour": 9.5,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 25.0,
+          "protein_g": 20.0
+        }
+      ],
+      "prefast_hours": 13,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_mean_postmeal_glucose",
+      "description": "Mean plasma glucose over the 300 min after the meal, before Cycloset",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_mmt"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 331
+      },
+      "value": 223.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "decreased from 223 ± 3 to 210 ± 4 mg/dL"
+      }
+    },
+    {
+      "id": "baseline_glucose_iauc",
+      "description": "Incremental glucose area above fasting over 300 min after the meal, before Cycloset. Trapezoid on 15-min samples; the handling of values below baseline is not stated.",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "baseline_mmt"
+      ],
+      "times": [
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180,
+        195,
+        210,
+        225,
+        240,
+        255,
+        270,
+        285,
+        300,
+        315,
+        330
+      ],
+      "below_baseline": "unstated",
+      "value": 23469.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2346.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "decreased from 23 469 ± 2346 to 18 482 ± 1848 mg/dL*300 min"
+      }
+    },
+    {
+      "id": "baseline_basal_egp",
+      "description": "Basal endogenous glucose production before Cycloset (taken over the pre-meal run-in)",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_mmt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.2,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "The basal rate of EGP was 2.2 ± 0.2 mg/kg min"
+      }
+    },
+    {
+      "id": "baseline_late_egp",
+      "description": "Mean EGP between 240 and 300 min after the meal, before Cycloset",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_mmt"
+      ],
+      "window": {
+        "start_min": 270,
+        "end_min": 331
+      },
+      "value": 1.1,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "decreased to 1.1 ± 0.1 (92 ± 8 mg/min)"
+      }
+    },
+    {
+      "id": "baseline_rao_mean",
+      "description": "Mean oral glucose appearance over 0-300 min after the meal, before Cycloset",
+      "marker": "oral_glucose_appearance",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_mmt"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 331
+      },
+      "value": 2.0,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "from a mean 2.0 ± 0.1 to 1.7 ± 0.2 mg/kg min"
+      }
+    },
+    {
+      "id": "baseline_total_disposal",
+      "description": "Mean total glucose disposal during the MMT, before Cycloset",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_mmt"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 331
+      },
+      "value": 3.3,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "3.3 ± 0.3 vs 3.0 ± 0.3 mg/kg min"
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Fasting plasma insulin before Cycloset",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_mmt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 20.0,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.1,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "20.0 ± 2.1 vs 22.2 ± 2.3"
+      }
+    },
+    {
+      "id": "baseline_mean_mmt_insulin",
+      "description": "Mean plasma insulin over the 300 min after the meal, before Cycloset",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_mmt"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 331
+      },
+      "value": 43.3,
+      "unit": "μU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.1,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "43.3 ± 6.1 vs 51.1 ± 8.0"
+      }
+    },
+    {
+      "id": "baseline_fasting_cpeptide",
+      "description": "Fasting plasma C-peptide before Cycloset",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_mmt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.8,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "4.8 ± 0.3 vs 4.6 ± 0.3 ng/mL"
+      }
+    },
+    {
+      "id": "baseline_mean_mmt_cpeptide",
+      "description": "Mean plasma C-peptide over the 300 min after the meal, before Cycloset",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_mmt"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 331
+      },
+      "value": 10.1,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.3,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "10.1 ± 1.3 vs 10.0 ± 1.3 ng/mL"
+      }
+    },
+    {
+      "id": "baseline_fasting_glucagon",
+      "description": "Fasting plasma glucagon before Cycloset",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_mmt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 61.2,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.1,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "61.2 ± 4.1 vs 55.4 ± 3.1 pg/mL"
+      }
+    },
+    {
+      "id": "baseline_mean_mmt_glucagon",
+      "description": "Mean plasma glucagon over the 300 min after the meal, before Cycloset",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_mmt"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 331
+      },
+      "value": 60.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.2,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "60.0 ± 7.2 vs 56.7 ± 6.2 pg/mL"
+      }
+    },
+    {
+      "id": "baseline_fasting_ffa",
+      "description": "Fasting plasma FFA before Cycloset",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_mmt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 530.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 12.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "530 ± 12 vs 510 ± 20 μmol/L"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Baseline fasting plasma glucose: Results text prints 145 ± 3 but the abstract prints 143 ± 4 and Figure 1 shows about 143 at minute 0, so the baseline value is inconsistent within the paper",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "All post-Cycloset (4 months bromocriptine-QR 3.2 mg/d) values: glucose, EGP, RaO, insulin, C-peptide, glucagon, FFA and the before/after differences",
+      "missing": {
+        "kind": "input",
+        "name": "bromocriptine_cycloset"
+      }
+    },
+    {
+      "what": "Two-day ambulatory blood pressure and pulse rate (systolic 134 ± 4, diastolic 78 ± 3, mean 97 ± 5, pulse pressure 54 ± 2 mmHg), worn over 24 h after the MMT",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Reactive hyperaemia index, augmentation index (arterial stiffness) and HbA1c",
+      "missing": {
+        "kind": "marker",
+        "name": "reactive_hyperaemia_index"
+      }
+    },
+    {
+      "what": "Time courses of glucose, EGP, RaO and Rd (Figures 1-4)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Total oral glucose appearance in peripheral blood in grams (53.1 ± 3.2 g) and splanchnic glucose uptake",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Insulin secretion indices, Matsuda index and disposition index",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    }
+  ]
+}

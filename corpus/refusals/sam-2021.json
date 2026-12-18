@@ -1,0 +1,40 @@
+{
+  "paper": "sam-2021",
+  "citation": {
+    "authors": "Sam S, Edelstein SL, Arslanian SA et al.",
+    "title": "Baseline Predictors of Glycemic Worsening in Youth and Adults With Impaired Glucose Tolerance or Recently Diagnosed Type 2 Diabetes in the Restoring Insulin Secretion (RISE) Study",
+    "journal": "Diabetes Care",
+    "year": 2021,
+    "doi": "10.2337/dc21-0027",
+    "pmid": "34131048",
+    "pmcid": "PMC8740917"
+  },
+  "reported": [
+    {
+      "what": "Cox hazard ratios (per 1 SD) of baseline HbA1c, glucose, clamp- and OGTT-derived insulin sensitivity and β-cell responses for glycemic worsening (HbA1c rise ≥0.5%) in youth, at M12 and M21",
+      "location": {
+        "where": "Table 2, row 'HbA1c (%)'",
+        "quote": "HbA1c (%) | 1.67 | 1.07 | 2.60 | 0.024"
+      }
+    },
+    {
+      "what": "Cox hazard ratios for the same baseline predictors in adults, and for treatment arms (LIRA+MET vs placebo)",
+      "location": {
+        "where": "Table 3, row 'LIRA+MET vs. placebo'",
+        "quote": "LIRA+MET vs. placebo | 0.21 | 0.05 | 0.96 | 0.044"
+      }
+    },
+    {
+      "what": "Proportion of youth and adults with glycemic worsening (HbA1c rise ≥0.5%) at M12 and M21, by arm. These are event proportions, not marker levels. The baseline glucose, HbA1c and clamp values sit only in Supplementary Table 1, which is not in the paper text.",
+      "location": {
+        "where": "Table 1, row 'Total' (Youth)",
+        "quote": "Total | 74 | 82.2 | 16 | 17.8 * | 57 | 63.3 | 33 | 36.7 †"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "hazard_ratio"
+  },
+  "detail": "The paper reports Cox hazard ratios and event proportions for HbA1c worsening. It prints no marker level, curve or protocol-timed measurement in its main text, and the baseline characteristics are only in the supplement."
+}

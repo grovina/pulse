@@ -1,0 +1,40 @@
+{
+  "paper": "mahr-2023",
+  "citation": {
+    "authors": "Mahr F, Waschbusch DA, Vgontzas A",
+    "title": "A Pilot Study on the Effectiveness of Prazosin as a Treatment of Post-Traumatic Stress Disorder-Related Nightmares in Women with Bulimia Nervosa",
+    "journal": "Cureus",
+    "year": 2023,
+    "doi": "10.7759/cureus.42433",
+    "pmid": "37637523",
+    "pmcid": "PMC10448916"
+  },
+  "reported": [
+    {
+      "what": "Diurnal salivary cortisol at 8:00, 12:00, 15:00, 18:00 and 21:00 in the baseline, placebo and prazosin conditions (mean and SD, n=8). No unit is printed in Table 2, the text or the Figure 1 and 2 axes, which are labelled only 'Cortisol Measurement'. The model cannot convert a number whose unit is missing.",
+      "location": {
+        "where": "Table 2, row 'Baseline' (columns 8:00 am to 9:00 pm)",
+        "quote": "Baseline | 20.4 (13.2) | 22.6 (17.0) | 16.2 (8.5) | 16.5 (14.5) | 9.9 (6.4) | 17.1 (12.7)"
+      }
+    },
+    {
+      "what": "Mean cortisol at 8 am and 9 pm across participants compared with normative values; no unit is printed",
+      "location": {
+        "where": "Results, Cortisol",
+        "quote": "the eight am cortisol value averaged across all participants (18.51) significantly differed from the normative am value (2.27)"
+      }
+    },
+    {
+      "what": "Prazosin effects on nightmare and sleep questionnaire scores (Sleep-50, CAPS, PCLC, PSQ). These are rating-scale scores, and prazosin is not an available input.",
+      "location": {
+        "where": "Table 1, row 'CAPS-Intensity'",
+        "quote": "CAPS-Intensity | 3.62 | 0.74 | 2.75 | 1.28 | 1.75 | 1.28 | 4.79 | 0.026"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_not_printed"
+  },
+  "detail": "The only physiological series the model carries is salivary cortisol (baseline and placebo arms). The paper prints no unit for it, and the loader does not guess units. The remaining outcomes are questionnaire scores under prazosin, which the model has neither a marker nor an input for."
+}

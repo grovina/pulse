@@ -1,0 +1,175 @@
+{
+  "paper": "hu-2022",
+  "citation": {
+    "authors": "Hu N, Long Q, Zhang D et al.",
+    "title": "Stress-induced impairment reveals the stage and features of post-error adaptive adjustment",
+    "journal": "Frontiers in Behavioral Neuroscience",
+    "year": 2022,
+    "doi": "10.3389/fnbeh.2022.1013170",
+    "pmid": "36439965",
+    "pmcid": "PMC9684606"
+  },
+  "population": {
+    "n": 26,
+    "sex": "male",
+    "age_years": {
+      "mean": 20.73,
+      "sd": 1.54,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.5,
+      "sd": 2.45,
+      "min": null,
+      "max": null
+    },
+    "status": "healthy",
+    "description": "Control-condition arm: 26 healthy, right-handed, non-smoking young men screened by questionnaires (LES < 20, BDI < 8). Age and BMI are the control group's mean (SD) from Table 1. The stress group (n = 24) is not entered because the model has no psychosocial stress input.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "control_tsst_afternoon",
+      "description": "Control version of the TSST (easier talk and counting, no camera) in the afternoon. Minute 0 is T1 (-30 min relative to the end of the induction), T2 = minute 30 (immediately after induction), T3 = minute 40 (10 min later), T4 = minute 70 (40 min later). No food is entered because the paper does not describe it. Sample times are read from the Figure 2 axis labels T1(-30), T2(0), T3(10) and T4(40) minute.",
+      "duration_min": 80,
+      "start_hour": 14.0,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_salivary_cortisol_curve",
+      "description": "Salivary cortisol in the control group at T1-T4, read off Figure 2A (mean with SEM bars). The values and bars are approximate plot readings; the uncertainty is a generous visual estimate of the SEM.",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "control_tsst_afternoon"
+      ],
+      "unit": "ng/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.9,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.3,
+            "n": 26
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 5.4,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 26
+          }
+        },
+        {
+          "t_min": 40,
+          "value": 4.7,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 26
+          }
+        },
+        {
+          "t_min": 70,
+          "value": 4.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 26
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A (values read from the plot, control group; sampling schedule from Methods, Experimental procedure)",
+        "quote": "After a 10-min rest waiting for the peak concentration of stress-level cortisol to be reached, we collected the third samples of salivary cortisol"
+      }
+    },
+    {
+      "id": "control_heart_rate_curve",
+      "description": "Heart rate in the control group at T1-T4, read off Figure 2B (mean with SEM bars). The values and bars are approximate plot readings; the uncertainty is a generous visual estimate of the SEM.",
+      "marker": "hr",
+      "statistic": "curve",
+      "protocols": [
+        "control_tsst_afternoon"
+      ],
+      "unit": "beats/min",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 78.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.0,
+            "n": 26
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 81.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.5,
+            "n": 26
+          }
+        },
+        {
+          "t_min": 40,
+          "value": 78.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.0,
+            "n": 26
+          }
+        },
+        {
+          "t_min": 70,
+          "value": 79.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.0,
+            "n": 26
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2B (values read from the plot, control group; sampling described in Methods, Stress induction and stress validation)",
+        "quote": "each heart rate sample was collected over 3 min"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Stress-group (TSST) salivary cortisol, heart rate, perceived stress and negative affect responses (Figure 2, Results 'Stress data')",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress_tsst"
+      }
+    },
+    {
+      "what": "Perceived stress level and positive/negative affect scores (Figure 2C-D)",
+      "missing": {
+        "kind": "marker",
+        "name": "psychological_questionnaire_scores"
+      }
+    },
+    {
+      "what": "Stroop accuracy, reaction times and post-error slowing/adjustment by RSI (Table 2, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "cognitive_task_performance"
+      }
+    }
+  ]
+}

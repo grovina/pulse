@@ -1,0 +1,40 @@
+{
+  "paper": "kasuga-2025",
+  "citation": {
+    "authors": "Kasuga Y, Kajikawa K, Ishikawa N et al.",
+    "title": "The Association Between Glucose Variability and Insulin Parameters in Gestational Diabetes Diagnosed After 24 Gestational Weeks",
+    "journal": "Nutrients",
+    "year": 2025,
+    "doi": "10.3390/nu17030440",
+    "pmid": "39940296",
+    "pmcid": "PMC11820587"
+  },
+  "reported": [
+    {
+      "what": "75 g OGTT fasting, 1 h and 2 h plasma glucose, as median and range, in the insulin-therapy and diet-therapy groups of women with late GDM",
+      "location": {
+        "where": "Table 1, row 'Fasting glucose level' (insulin therapy column)",
+        "quote": "Fasting glucose level | (mg/dL) | 89 | (66−138)"
+      }
+    },
+    {
+      "what": "Initial increase (1 h PG minus FPG) and subsequent decrease (1 h PG minus 2 h PG) in glucose, as median and range, by treatment group",
+      "location": {
+        "where": "Table 1, row 'Initial increase'",
+        "quote": "Initial increase | (mg/dL) | 101 | (23−155) | 85 | (11−157) | <0.001"
+      }
+    },
+    {
+      "what": "HOMA-R, ISOGTT, ISSI-2 and IGI, as median and range, by treatment group (Table 1 footnote: data are median with minimum and maximum)",
+      "location": {
+        "where": "Table 1, row 'HOMA-R'",
+        "quote": "HOMA-R | 1.59 | (0.49−5.11) | 1.38 | (0.36−6.16) | 0.017"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_range"
+  },
+  "detail": "Every number the paper gives for the OGTT is a median with a min–max range, with no mean, SD or SEM, and the correlations in Figure 1 are given only as p-values. No statistic here can hold a median with a range, and entering one as a mean would misstate it."
+}

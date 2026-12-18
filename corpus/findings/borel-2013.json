@@ -1,0 +1,256 @@
+{
+  "paper": "borel-2013",
+  "citation": {
+    "authors": "Borel AL, Monneret D, Tamisier R et al.",
+    "title": "The Severity of Nocturnal Hypoxia but Not Abdominal Adiposity Is Associated with Insulin Resistance in Non-Obese Men with Sleep Apnea",
+    "journal": "PLoS ONE",
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0071000",
+    "pmid": "23951064",
+    "pmcid": "PMC3741390"
+  },
+  "population": {
+    "n": 38,
+    "sex": "male",
+    "age_years": {
+      "mean": 49.0,
+      "sd": 11.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.6,
+      "sd": 2.7,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Thirty-eight non-obese men (BMI <30) with polysomnography-confirmed obstructive sleep apnea (AHI >15/h), without known diabetes, treated hypertension or treated dyslipidemia. Age and BMI are mean (SD) for all 38 men (Table 1). Split into 17 with low waist circumference (<=94 cm) and 21 with high waist circumference (>94 cm).",
+    "traits": [
+      {
+        "name": "obstructive_sleep_apnea",
+        "what": "men confirmed as suffering from OSA (AHI >15 events/h)",
+        "location": {
+          "where": "Materials and Methods",
+          "quote": "were prospectively included in the study if they were confirmed as suffering from OSA"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_lwc",
+      "description": "75 g OGTT after a 12 h overnight fast in apneic men with low waist circumference (n=17); samples at 0, 30, 60, 90, 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 48.0,
+          "sd": 9.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.9,
+          "sd": 2.4,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "ogtt_hwc",
+      "description": "75 g OGTT after a 12 h overnight fast in apneic men with high waist circumference (n=21); samples at 0, 30, 60, 90, 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 50.0,
+          "sd": 12.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 28.0,
+          "sd": 2.1,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "lwc_glucose_auc",
+      "description": "Trapezoid area under the plasma glucose curve 0-120 min (total area, samples 0, 30, 60, 90, 120), low waist circumference apneic men; SD as printed in Table 1",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_lwc"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 867.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 118.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'AUC glucose', column Apneic men with LWC",
+        "quote": "AUC glucose (mmol/L×120 min) | 913 (145) | 867 (118) | 951 (157)"
+      }
+    },
+    {
+      "id": "hwc_glucose_auc",
+      "description": "Trapezoid area under the plasma glucose curve 0-120 min (total area, samples 0, 30, 60, 90, 120), high waist circumference apneic men; SD as printed in Table 1",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_hwc"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 951.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 157.0,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'AUC glucose', column Apneic men with HWC",
+        "quote": "AUC glucose (mmol/L×120 min) | 913 (145) | 867 (118) | 951 (157)"
+      }
+    },
+    {
+      "id": "lwc_glucose_120min",
+      "description": "Plasma glucose at 120 min of the OGTT, low waist circumference apneic men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_lwc"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 6.13,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.3,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row '120 min OGTT-glucose', column Apneic men with LWC",
+        "quote": "120 min OGTT-glucose (mmol/L) | 6.47 (1.56) | 6.13 (1.30) | 6.74 (1.73)"
+      }
+    },
+    {
+      "id": "hwc_glucose_120min",
+      "description": "Plasma glucose at 120 min of the OGTT, high waist circumference apneic men",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_hwc"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 6.74,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.73,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row '120 min OGTT-glucose', column Apneic men with HWC",
+        "quote": "120 min OGTT-glucose (mmol/L) | 6.47 (1.56) | 6.13 (1.30) | 6.74 (1.73)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting plasma glucose by group (Table 1); a minute-0 value only",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Fasting insulin, AUC insulin, insulin secretion index and HOMA-IR, printed as median (IQR) (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Plasma glucose and insulin curves at 0-120 min by group (Figure 1A/B), plotted only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "ISI Matsuda by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "isi_matsuda"
+      }
+    },
+    {
+      "what": "Correlations and regressions of mean nocturnal SpO2, waist circumference and BMI with glucose/insulin indices (Tables 2-4, Figure 2); the indices are not OGTT window means",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    },
+    {
+      "what": "Lipid, inflammatory, redox, blood pressure and sleep characteristics (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

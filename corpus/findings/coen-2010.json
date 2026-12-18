@@ -1,0 +1,435 @@
+{
+  "paper": "coen-2010",
+  "citation": {
+    "authors": "Coen PM, Dubé JJ, Amati F et al.",
+    "title": "Insulin Resistance Is Associated With Higher Intramyocellular Triglycerides in Type I but Not Type II Myocytes Concomitant With Higher Ceramide Content",
+    "journal": "Diabetes",
+    "year": 2010,
+    "doi": "10.2337/db09-0988",
+    "pmid": "19833891",
+    "pmcid": "PMC2797948"
+  },
+  "population": {
+    "n": 22,
+    "sex": "female",
+    "age_years": {
+      "mean": 65.7,
+      "sd": 3.7,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.8,
+      "sd": 3.3,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 15.6,
+      "sd": 3.5,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "22 sedentary obese women aged 60-75 y (10 insulin-sensitive, 12 insulin-resistant by clamp), without type 2 diabetes. Table 1 gives mean ± SE for each group; I computed SD as SE x sqrt(n) (IS age 4.4, IR age 2.8; IS BMI 3.5, IR BMI 3.1; IS VO2peak 3.5, IR VO2peak 3.5). Top-level values are n-weighted pooled means, and the pooled SDs are approximate. VO2peak (ml/kg/min) is from the cycle ergometer test in Table 1. No glucose-tolerance screening as healthy, so status is unselected.",
+    "traits": [
+      {
+        "name": "sedentary",
+        "what": "sedentary (exercise ≤1 day/week)",
+        "location": {
+          "where": "Research Design and Methods, subjects",
+          "quote": "determined to be sedentary (exercise ≤1 day/week)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "is_fasted",
+      "description": "Insulin-sensitive obese women, fasted morning (biopsy and fasting blood before the clamp); short fasted arm",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 64.5,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.3,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 15.8,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "sedentary",
+            "what": "sedentary (exercise ≤1 day/week)",
+            "location": {
+              "where": "Research Design and Methods, subjects",
+              "quote": "determined to be sedentary (exercise ≤1 day/week)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ir_fasted",
+      "description": "Insulin-resistant obese women, fasted morning (biopsy and fasting blood before the clamp); short fasted arm",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 66.7,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.3,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 15.5,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "insulin_resistance",
+            "what": "classified as insulin-resistant by hyperinsulinemic-euglycemic clamp",
+            "location": {
+              "where": "Abstract",
+              "quote": "classified as insulin-resistant (IR; n = 12)"
+            }
+          },
+          {
+            "name": "sedentary",
+            "what": "sedentary (exercise ≤1 day/week)",
+            "location": {
+              "where": "Research Design and Methods, subjects",
+              "quote": "determined to be sedentary (exercise ≤1 day/week)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "is_ogtt",
+      "description": "Insulin-sensitive group, 2-h 75 g OGTT, glucose sampled at 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 64.5,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.3,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 15.8,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "sedentary",
+            "what": "sedentary (exercise ≤1 day/week)",
+            "location": {
+              "where": "Research Design and Methods, subjects",
+              "quote": "determined to be sedentary (exercise ≤1 day/week)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ir_ogtt",
+      "description": "Insulin-resistant group, 2-h 75 g OGTT, glucose sampled at 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 66.7,
+          "sd": 2.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.3,
+          "sd": 3.1,
+          "min": null,
+          "max": null
+        },
+        "vo2max": {
+          "mean": 15.5,
+          "sd": 3.5,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "insulin_resistance",
+            "what": "classified as insulin-resistant by hyperinsulinemic-euglycemic clamp",
+            "location": {
+              "where": "Abstract",
+              "quote": "classified as insulin-resistant (IR; n = 12)"
+            }
+          },
+          {
+            "name": "sedentary",
+            "what": "sedentary (exercise ≤1 day/week)",
+            "location": {
+              "where": "Research Design and Methods, subjects",
+              "quote": "determined to be sedentary (exercise ≤1 day/week)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "is_fasting_glucose",
+      "description": "Fasting plasma glucose, insulin-sensitive group (mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "is_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 94.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.1,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, IS group column",
+        "quote": "Fasting plasma glucose (mg/dl) | 94.1 ± 5.1"
+      }
+    },
+    {
+      "id": "ir_fasting_glucose",
+      "description": "Fasting plasma glucose, insulin-resistant group (mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ir_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 96.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, IR group column",
+        "quote": "Fasting plasma glucose (mg/dl) | 96.7 ± 5.0"
+      }
+    },
+    {
+      "id": "is_fasting_ffa",
+      "description": "Fasting plasma free fatty acids, insulin-sensitive group (mean ± SE)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "is_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 502.4,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 41.2,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, IS group column",
+        "quote": "Fasting plasma free fatty acids (μmol/l) | 502.4 ± 41.2"
+      }
+    },
+    {
+      "id": "ir_fasting_ffa",
+      "description": "Fasting plasma free fatty acids, insulin-resistant group (mean ± SE)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ir_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 543.3,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 41.7,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, IR group column",
+        "quote": "Fasting plasma free fatty acids (μmol/l) | 543.3 ± 41.7"
+      }
+    },
+    {
+      "id": "is_ogtt_glucose_120",
+      "description": "Plasma glucose at 120 min of a 75 g OGTT, insulin-sensitive group (mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "is_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 122.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, IS group column",
+        "quote": "Oral glucose tolerance test glucose at 120 min (mg/dl) | 122 ± 10"
+      }
+    },
+    {
+      "id": "ir_ogtt_glucose_120",
+      "description": "Plasma glucose at 120 min of a 75 g OGTT, insulin-resistant group (mean ± SE)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ir_ogtt"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 164.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 12.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, IR group column",
+        "quote": "Oral glucose tolerance test glucose at 120 min (mg/dl) | 164 ± 12*"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting plasma insulin by group (Table 1), printed in mU/ml, a unit the loader does not accept and one that would convert implausibly",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Clamp glucose disposal Rd by group (Table 1), in ml/kg fat-free mass/min, and its correlations with muscle variables (Table 3)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Muscle ceramide, sphingolipid and diacylglycerol content (Results text, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_ceramide"
+      }
+    },
+    {
+      "what": "Fibre-type-specific intramyocellular triglyceride (Figure 2) and fibre-type proportions and areas (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "intramyocellular_triglyceride"
+      }
+    },
+    {
+      "what": "Muscle gene expression by qPCR (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "muscle_gene_expression"
+      }
+    }
+  ]
+}

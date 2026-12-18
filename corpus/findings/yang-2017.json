@@ -1,0 +1,327 @@
+{
+  "paper": "yang-2017",
+  "citation": {
+    "authors": "Yang L, Ling W, Yang Y et al.",
+    "title": "Role of Purified Anthocyanins in Improving Cardiometabolic Risk Factors in Chinese Men and Women with Prediabetes or Early Untreated Diabetes—A Randomized Controlled Trial",
+    "journal": "Nutrients",
+    "year": 2017,
+    "doi": "10.3390/nu9101104",
+    "pmid": "28994705",
+    "pmcid": "PMC5691720"
+  },
+  "population": {
+    "n": 80,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 61.2,
+      "sd": 6.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.8,
+      "sd": 3.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Placebo arm (n = 80; 29 men, 51 women) of Chinese adults aged 40-75 y with prediabetes or early untreated diabetes. Age and BMI are the placebo arm's Table 1 mean ± SD. The anthocyanin arm (n = 80; 25 men, 55 women; age 60.8 ± 7.9, BMI 24.7 ± 3.2) is entered as its own protocol arm. Findings are each arm's pre-treatment baseline OGTT.",
+    "traits": [
+      {
+        "name": "prediabetes",
+        "what": "prediabetes or early untreated diabetes",
+        "location": {
+          "where": "Abstract",
+          "quote": "adults with prediabetes or early untreated diabetes"
+        }
+      },
+      {
+        "name": "ancestry_chinese",
+        "what": "Chinese men and women",
+        "location": {
+          "where": "2.1 Subject Recruitment",
+          "quote": "Participants were Chinese men and women aged 40–75 years"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_baseline",
+      "description": "Placebo arm baseline 3-h 75 g OGTT after an 8-10 h overnight fast, drawn 08:00-09:00. A 30 min fasted run-in precedes the load; load at minute 30; samples at 0, 30, 60, 120 and 180 min after the load.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ogtt_baseline_anthocyanin_arm",
+      "description": "Anthocyanin arm (randomized to 320 mg/day, but these are pre-treatment values) baseline 3-h 75 g OGTT, same procedure as the placebo arm: 30 min fasted run-in, load at minute 30.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 60.8,
+          "sd": 7.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.7,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_baseline_fasting_glucose",
+      "description": "Fasting serum glucose at baseline, placebo arm, before the OGTT load",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.11,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.61,
+        "n": 80
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose (mmol/L)', placebo Baseline column",
+        "quote": "Fasting glucose (mmol/L) | 6.11 ± 0.61"
+      }
+    },
+    {
+      "id": "placebo_baseline_2h_glucose",
+      "description": "2-h post-load serum glucose at baseline, placebo arm (minute 120 after the load, i.e. minute 150 of the arm)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 8.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.38,
+        "n": 80
+      },
+      "location": {
+        "where": "Table 2, row '2-h glucose (mmol/L)', placebo Baseline column",
+        "quote": "2-h glucose (mmol/L) | 8.90 ± 3.38"
+      }
+    },
+    {
+      "id": "placebo_baseline_fasting_insulin",
+      "description": "Fasting serum insulin at baseline, placebo arm, before the OGTT load",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.99,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.9,
+        "n": 80
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting insulin (μU/mL)', placebo Baseline column",
+        "quote": "Fasting insulin (μU/mL) | 11.99 ± 5.90"
+      }
+    },
+    {
+      "id": "placebo_baseline_fasting_cpeptide",
+      "description": "Fasting serum C-peptide at baseline, placebo arm, before the OGTT load",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.49,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.01,
+        "n": 80
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting C-Peptide (ng/mL)', placebo Baseline column",
+        "quote": "Fasting C-Peptide (ng/mL) | 2.49 ± 1.01"
+      }
+    },
+    {
+      "id": "anthocyanin_baseline_fasting_glucose",
+      "description": "Fasting serum glucose at baseline, anthocyanin arm (pre-treatment), before the OGTT load",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline_anthocyanin_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.15,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.87,
+        "n": 80
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose (mmol/L)', anthocyanins Baseline column",
+        "quote": "Fasting glucose (mmol/L) | 6.15 ± 0.87"
+      }
+    },
+    {
+      "id": "anthocyanin_baseline_2h_glucose",
+      "description": "2-h post-load serum glucose at baseline, anthocyanin arm (pre-treatment; minute 150 of the arm)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline_anthocyanin_arm"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 9.82,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 3.33,
+        "n": 80
+      },
+      "location": {
+        "where": "Table 2, row '2-h glucose (mmol/L)', anthocyanins Baseline column",
+        "quote": "2-h glucose (mmol/L) | 9.82 ± 3.33"
+      }
+    },
+    {
+      "id": "anthocyanin_baseline_fasting_insulin",
+      "description": "Fasting serum insulin at baseline, anthocyanin arm (pre-treatment), before the OGTT load",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline_anthocyanin_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 11.55,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.23,
+        "n": 80
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting insulin (μU/mL)', anthocyanins Baseline column",
+        "quote": "Fasting insulin (μU/mL) | 11.55 ± 6.23"
+      }
+    },
+    {
+      "id": "anthocyanin_baseline_fasting_cpeptide",
+      "description": "Fasting serum C-peptide at baseline, anthocyanin arm (pre-treatment), before the OGTT load",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline_anthocyanin_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.43,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.98,
+        "n": 80
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting C-Peptide (ng/mL)', anthocyanins Baseline column",
+        "quote": "Fasting C-Peptide (ng/mL) | 2.43 ± 0.98"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Purified anthocyanin supplement (320 mg/day for 12 weeks) arm and the placebo-adjusted net changes in HbA1c, glucose, insulin, C-peptide, lipids (Tables 2 and 3)",
+      "missing": {
+        "kind": "input",
+        "name": "anthocyanin_supplementation"
+      }
+    },
+    {
+      "what": "12-week follow-up values of both arms; a 12-week supplementation timescale",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_supplementation"
+      }
+    },
+    {
+      "what": "HbA1c, LDL-c, HDL-c, total cholesterol, apolipoproteins A1 and B, CRP, uric acid, ALT, AST, creatinine (Tables 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "OGTT AUCs for glucose, insulin and C-peptide (Table 3): no time unit or sampling-unit definition printed; the placebo 12-week glucose AUC repeats its baseline",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    }
+  ]
+}

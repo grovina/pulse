@@ -1,0 +1,643 @@
+{
+  "paper": "mullally-2019",
+  "citation": {
+    "authors": "Mullally JA, Febres GJ, Bessler M et al.",
+    "title": "Sleeve Gastrectomy and Roux-en-Y Gastric Bypass Achieve Similar Early Improvements in Beta-cell Function in Obese Patients with Type 2 Diabetes",
+    "journal": "Scientific Reports",
+    "year": 2019,
+    "doi": "10.1038/s41598-018-38283-y",
+    "pmid": "30755673",
+    "pmcid": "PMC6372630"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 44.0,
+      "sd": 8.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 45.2,
+      "sd": 6.3,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty obese patients with type 2 diabetes (10 sleeve gastrectomy, 10 Roux-en-Y gastric bypass), 13 women and 7 men. Age and BMI are the pooled means from the Results, 44.0 ± 2.0 years and 45.2 ± 1.4 kg/m2. These are SEMs, so SDs were computed as SEM x sqrt(20).",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "Subjects with T2DM, HbA1c 6.5-12%",
+        "location": {
+          "where": "Methods",
+          "quote": "Subjects with T2DM who were planning to undergo SG (N = 10) and RYGB (N = 10)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "sg_pre",
+      "description": "Fasting morning sample before sleeve gastrectomy (pre-surgery fsIVGTT visit; the IVGTT itself is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 43.7,
+          "sd": 7.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 44.2,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "Subjects with T2DM",
+            "location": {
+              "where": "Methods",
+              "quote": "Subjects with T2DM who were planning to undergo SG (N = 10)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "sg_post",
+      "description": "Fasting morning sample about 19 days after sleeve gastrectomy, at 5-12% weight loss. BMI is the Table 1 baseline of 44.2 minus the printed change of 3.9 kg/m2, so 40.3.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 43.7,
+          "sd": 7.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 40.3,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "Subjects with T2DM",
+            "location": {
+              "where": "Methods",
+              "quote": "Subjects with T2DM who were planning to undergo SG (N = 10)"
+            }
+          },
+          {
+            "name": "sleeve_gastrectomy",
+            "what": "studied after sleeve gastrectomy",
+            "location": {
+              "where": "Methods",
+              "quote": "planning to undergo SG (N = 10)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "rygb_pre",
+      "description": "Fasting morning sample before Roux-en-Y gastric bypass (pre-surgery fsIVGTT visit; the IVGTT itself is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 44.3,
+          "sd": 10.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 46.2,
+          "sd": 7.3,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "Subjects with T2DM",
+            "location": {
+              "where": "Methods",
+              "quote": "Subjects with T2DM who were planning to undergo SG (N = 10) and RYGB (N = 10)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "rygb_post",
+      "description": "Fasting morning sample about 23 days after Roux-en-Y gastric bypass, at 5-12% weight loss. BMI is the Table 1 baseline of 46.2 minus the printed change of 3.8 kg/m2, so 42.4.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 44.3,
+          "sd": 10.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 42.4,
+          "sd": 7.3,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "Subjects with T2DM",
+            "location": {
+              "where": "Methods",
+              "quote": "Subjects with T2DM who were planning to undergo SG (N = 10) and RYGB (N = 10)"
+            }
+          },
+          {
+            "name": "roux_en_y_gastric_bypass",
+            "what": "studied after Roux-en-Y gastric bypass",
+            "location": {
+              "where": "Methods",
+              "quote": "SG (N = 10) and RYGB (N = 10)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "sg_pre_glucose",
+      "description": "Fasting glucose before sleeve gastrectomy",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sg_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 156.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 18.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row Glucose, SG pre-surgery column",
+        "quote": "Glucose (mg/dL) | 156.0 ± 18.4 | 116.0 ± 12.1 | 149.7 ± 10.0 | 114.9 ± 7.7"
+      }
+    },
+    {
+      "id": "sg_post_glucose",
+      "description": "Fasting glucose after sleeve gastrectomy",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sg_post"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 116.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 12.1,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row Glucose, SG post-surgery column",
+        "quote": "Glucose (mg/dL) | 156.0 ± 18.4 | 116.0 ± 12.1 | 149.7 ± 10.0 | 114.9 ± 7.7"
+      }
+    },
+    {
+      "id": "rygb_pre_glucose",
+      "description": "Fasting glucose before Roux-en-Y gastric bypass",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rygb_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 149.7,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row Glucose, RYGB pre-surgery column",
+        "quote": "Glucose (mg/dL) | 156.0 ± 18.4 | 116.0 ± 12.1 | 149.7 ± 10.0 | 114.9 ± 7.7"
+      }
+    },
+    {
+      "id": "rygb_post_glucose",
+      "description": "Fasting glucose after Roux-en-Y gastric bypass",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rygb_post"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 114.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.7,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row Glucose, RYGB post-surgery column",
+        "quote": "Glucose (mg/dL) | 156.0 ± 18.4 | 116.0 ± 12.1 | 149.7 ± 10.0 | 114.9 ± 7.7"
+      }
+    },
+    {
+      "id": "sg_pre_insulin",
+      "description": "Fasting insulin before sleeve gastrectomy",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sg_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 37.1,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 12.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row Insulin, SG pre-surgery column",
+        "quote": "Insulin (uIU/mL) | 37.1 ± 12.5 | 17.7 ± 2.3 | 24.4 ± 3.6 | 17.7 ± 4.0"
+      }
+    },
+    {
+      "id": "sg_post_insulin",
+      "description": "Fasting insulin after sleeve gastrectomy",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sg_post"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 17.7,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row Insulin, SG post-surgery column",
+        "quote": "Insulin (uIU/mL) | 37.1 ± 12.5 | 17.7 ± 2.3 | 24.4 ± 3.6 | 17.7 ± 4.0"
+      }
+    },
+    {
+      "id": "rygb_pre_insulin",
+      "description": "Fasting insulin before Roux-en-Y gastric bypass",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rygb_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 24.4,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.6,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row Insulin, RYGB pre-surgery column",
+        "quote": "Insulin (uIU/mL) | 37.1 ± 12.5 | 17.7 ± 2.3 | 24.4 ± 3.6 | 17.7 ± 4.0"
+      }
+    },
+    {
+      "id": "rygb_post_insulin",
+      "description": "Fasting insulin after Roux-en-Y gastric bypass",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rygb_post"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 17.7,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row Insulin, RYGB post-surgery column",
+        "quote": "Insulin (uIU/mL) | 37.1 ± 12.5 | 17.7 ± 2.3 | 24.4 ± 3.6 | 17.7 ± 4.0"
+      }
+    },
+    {
+      "id": "sg_pre_cpeptide",
+      "description": "Fasting C-peptide before sleeve gastrectomy",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sg_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.1,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row C-peptide, SG pre-surgery column",
+        "quote": "C-peptide (ng/mL) | 5.3 ± 1.1 | 3.6 ± 0.3 | 4.1 ± 0.3 | 3.6 ± 0.5"
+      }
+    },
+    {
+      "id": "sg_post_cpeptide",
+      "description": "Fasting C-peptide after sleeve gastrectomy",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sg_post"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 3.6,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row C-peptide, SG post-surgery column",
+        "quote": "C-peptide (ng/mL) | 5.3 ± 1.1 | 3.6 ± 0.3 | 4.1 ± 0.3 | 3.6 ± 0.5"
+      }
+    },
+    {
+      "id": "rygb_pre_cpeptide",
+      "description": "Fasting C-peptide before Roux-en-Y gastric bypass",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rygb_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.1,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.3,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row C-peptide, RYGB pre-surgery column",
+        "quote": "C-peptide (ng/mL) | 5.3 ± 1.1 | 3.6 ± 0.3 | 4.1 ± 0.3 | 3.6 ± 0.5"
+      }
+    },
+    {
+      "id": "rygb_post_cpeptide",
+      "description": "Fasting C-peptide after Roux-en-Y gastric bypass",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rygb_post"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 3.6,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 2, row C-peptide, RYGB post-surgery column",
+        "quote": "C-peptide (ng/mL) | 5.3 ± 1.1 | 3.6 ± 0.3 | 4.1 ± 0.3 | 3.6 ± 0.5"
+      }
+    },
+    {
+      "id": "sg_pre_glucagon",
+      "description": "Fasting glucagon before sleeve gastrectomy",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sg_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 101.5,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 11.8,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, row Glucagon, SG pre-surgery column",
+        "quote": "Glucagon (pg/mL) | 101.5 ± 11.8 | 77.3 ± 6.0 | 79.0 ± 11.0 | 86.4 ± 15.0"
+      }
+    },
+    {
+      "id": "sg_post_glucagon",
+      "description": "Fasting glucagon after sleeve gastrectomy",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "sg_post"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 77.3,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, row Glucagon, SG post-surgery column",
+        "quote": "Glucagon (pg/mL) | 101.5 ± 11.8 | 77.3 ± 6.0 | 79.0 ± 11.0 | 86.4 ± 15.0"
+      }
+    },
+    {
+      "id": "rygb_pre_glucagon",
+      "description": "Fasting glucagon before Roux-en-Y gastric bypass",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rygb_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 79.0,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 11.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, row Glucagon, RYGB pre-surgery column",
+        "quote": "Glucagon (pg/mL) | 101.5 ± 11.8 | 77.3 ± 6.0 | 79.0 ± 11.0 | 86.4 ± 15.0"
+      }
+    },
+    {
+      "id": "rygb_post_glucagon",
+      "description": "Fasting glucagon after Roux-en-Y gastric bypass",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "rygb_post"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 86.4,
+      "unit": "pg/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 15.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 3, row Glucagon, RYGB post-surgery column",
+        "quote": "Glucagon (pg/mL) | 101.5 ± 11.8 | 77.3 ± 6.0 | 79.0 ± 11.0 | 86.4 ± 15.0"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Minimal-model indices from the fsIVGTT: AIR, Si, Sg and disposition index, before and after surgery (Table 2, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "minimal_model_indices"
+      }
+    },
+    {
+      "what": "The insulin-supplemented fsIVGTT time course itself: the glucose dose and sampling times are not printed, and no glucose or insulin curve is tabulated",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Acute C-peptide response, HOMA-IR, and insulin clearance (fasting C-peptide/insulin) (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    },
+    {
+      "what": "Fasting total ghrelin levels, before and after each surgery (Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Fasting total GLP-1 levels, before and after each surgery (Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Fasting PYY, and the insulin:GLP-1 and insulin:glucagon molar ratios (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "pyy"
+      }
+    },
+    {
+      "what": "Percent weight loss, excess weight loss, BMI change and weight-loss period (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_weight"
+      }
+    }
+  ]
+}

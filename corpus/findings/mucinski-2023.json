@@ -1,0 +1,136 @@
+{
+  "paper": "mucinski-2023",
+  "citation": {
+    "authors": "Mucinski JM, Perry AM, Fordham TM et al.",
+    "title": "Labeled breath tests in patients with NASH: Octanoate oxidation relates best to measures of glucose metabolism",
+    "journal": "Frontiers in Physiology",
+    "year": 2023,
+    "doi": "10.3389/fphys.2023.1172675",
+    "pmid": "37153214",
+    "pmcid": "PMC10160408"
+  },
+  "population": {
+    "n": 25,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 47.0,
+      "sd": 10.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "25 sedentary adults with biopsy-proven NASH (NAFLD activity score 4 or higher), 9 men and 16 women, body weight 113 +/- 23 kg (BMI not printed). 72% had type 2 diabetes. Age is mean +/- SD from Table 1, Part 1 baseline.",
+    "traits": [
+      {
+        "name": "nafld",
+        "what": "biopsy-confirmed NASH",
+        "location": {
+          "where": "Methods 2.1",
+          "quote": "Subjects (n = 25) with NASH were recruited following a diagnostic liver biopsy"
+        }
+      },
+      {
+        "name": "metabolic_syndrome",
+        "what": "characteristics of metabolic syndrome",
+        "location": {
+          "where": "Methods 2.1",
+          "quote": "possessing characteristics of metabolic syndrome"
+        }
+      },
+      {
+        "name": "sedentary",
+        "what": "<60 min/week of structured physical activity",
+        "location": {
+          "where": "Methods 2.1",
+          "quote": "being sedentary (<60 min/week of structured physical activity)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_baseline",
+      "description": "Fasted morning baseline after a 12 h overnight fast (Part 1, all subjects)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_baseline",
+      "description": "Fasting plasma glucose at Part 1 baseline, all 25 subjects with NASH (Table 1, mean +/- SD). The paper does not say on which visit it was drawn; it is entered as a fasted morning value.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 133.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 46.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 1, column Part 1 All subjects Baseline (n = 25)",
+        "quote": "Fasting glucose (mg/dL) | 133 ± 46"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "13C-octanoate oxidation (% dose per minute and total % dose) over 135 min (Figure 2A, Table 1, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "octanoate_oxidation"
+      }
+    },
+    {
+      "what": "Fasting endogenous glucose production per fat-free mass (Table 1, Figure 2D); it is per FFM, not per kg body weight",
+      "missing": {
+        "kind": "marker",
+        "name": "egp_per_ffm"
+      }
+    },
+    {
+      "what": "Follow-up (10 months) values after lifestyle treatment or standard of care, and changes in NAFLD score, steatosis, weight and glucose (Table 1, Figure 3)",
+      "missing": {
+        "kind": "timescale",
+        "name": "months_of_lifestyle_intervention"
+      }
+    },
+    {
+      "what": "Correlations of octanoate oxidation with fasting glucose, HbA1c and EGP (Figure 2B-D, Figure 3D-E)",
+      "missing": {
+        "kind": "marker",
+        "name": "octanoate_oxidation"
+      }
+    },
+    {
+      "what": "Fasting glucose in the standard-of-care and lifestyle subgroups at baseline and follow-up (Table 1); the groups are the same people as the pooled baseline",
+      "missing": {
+        "kind": "population",
+        "name": "same_people_as_other_paper"
+      }
+    },
+    {
+      "what": "HOMA-IR, AST, ALT, HbA1c, histology scores, MELD, INR, albumin, platelets (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

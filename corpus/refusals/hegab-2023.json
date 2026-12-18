@@ -1,0 +1,40 @@
+{
+  "paper": "hegab-2023",
+  "citation": {
+    "authors": "Hegab AM, Hasaballah SE, Mohamed MM",
+    "title": "Splitting Mealtime Insulin Doses for Mixed Fat and Protein Meals in Children and Adolescents with Type 1 Diabetes Using Multiple Daily Injection Regimen: A Randomized Cross-Over Trial",
+    "journal": "Pediatric Diabetes",
+    "year": 2023,
+    "doi": "10.1155/2023/7467652",
+    "pmid": "40303273",
+    "pmcid": "PMC12016955"
+  },
+  "reported": [
+    {
+      "what": "Total, early (0-3 hr) and late (3-6 hr) blood glucose AUC after a pizza lunch, by insulin dosing arm. Each arm is defined by subcutaneous insulin lispro or regular insulin given as split pre- and postmeal doses (Table 3).",
+      "location": {
+        "where": "Table 3, row 'Late (3–6 hr) blood glucose AUC', Intervention A column",
+        "quote": "Late (3–6 hr) blood glucose AUC (mg × hr/dL), mean ± SD | 457.43 ± 160.80"
+      }
+    },
+    {
+      "what": "The three dosing arms: 100% ICR lispro premeal, 130% ICR split lispro/lispro, and 130% ICR split lispro/regular insulin. The dose is given by subcutaneous injection at stated times.",
+      "location": {
+        "where": "Methods 2.5.3, Study Interventions",
+        "quote": "A 130% ICR dose split similar to Intervention B with the use of regular insulin as the postmeal portion of the dose."
+      }
+    },
+    {
+      "what": "Number of participants with postprandial hypoglycemia below 70 mg/dL, by arm",
+      "location": {
+        "where": "Table 4, first row",
+        "quote": "Participants with overall postprandial hypoglycemia (BG levels < 70 mg/dL), n (%) | 12 (27.9%) | 12 (27.9%) | 17 (39.5%)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "subcutaneous_insulin_bolus"
+  },
+  "detail": "Every arm is a type 1 diabetes patient given a subcutaneous bolus of lispro or regular insulin, with the dose split and timed. The protocol has no input for an injected insulin dose or insulin type, only plasma-level insulin clamps. The paper's medians and IQRs for premeal glucose are also not mean-based statistics, and no arm without insulin is reported."
+}

@@ -1,0 +1,415 @@
+{
+  "paper": "watanabe-2015",
+  "citation": {
+    "authors": "Watanabe T, Tamura Y, Kakehi S et al.",
+    "title": "Effects of sitagliptin on ectopic fat contents and glucose metabolism in type 2 diabetic patients with fatty liver: A pilot study",
+    "journal": "Journal of Diabetes Investigation",
+    "year": 2015,
+    "doi": "10.1111/jdi.12262",
+    "pmid": "25802724",
+    "pmcid": "PMC4364851"
+  },
+  "population": {
+    "n": 7,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 50.4,
+      "sd": 11.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 32.5,
+      "sd": 5.7,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Seven type 2 diabetes patients with fatty liver (5 men, 2 women), HbA1c 6.9 to 8.4% at screening, on metformin and/or sulfonylurea and/or alpha-glucosidase inhibitor. Age is from Results and BMI from Table 1 (baseline).",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "type 2 diabetes",
+        "location": {
+          "where": "Methods, Study Participants",
+          "quote": "type 2 diabetes with fatty liver determined by ultrasonography"
+        }
+      },
+      {
+        "name": "hepatic_steatosis",
+        "what": "fatty liver determined by ultrasonography",
+        "location": {
+          "where": "Methods, Study Participants",
+          "quote": "type 2 diabetes with fatty liver determined by ultrasonography"
+        }
+      },
+      {
+        "name": "glucose_lowering_medication",
+        "what": "metformin, sulfonylurea and/or alpha-glucosidase inhibitor continued at prestudy doses",
+        "location": {
+          "where": "Methods, Study Participants",
+          "quote": "Three participants were treated with metformin (MET) alone"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_baseline",
+      "description": "Pre-treatment double-tracer OGTT after an overnight fast: 0.7 g/kg glucose x 86.7 kg mean body weight (Table 1) = 60.7 g carbohydrate; tracer infusions are not entered",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 60.7,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "ogtt_sitagliptin",
+      "description": "Double-tracer OGTT after 12 weeks of sitagliptin 50-100 mg/day, none taken on the test day: 0.7 g/kg x 86.3 kg mean body weight (Table 1) = 60.4 g carbohydrate",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 60.4,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "population": {
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes",
+            "location": {
+              "where": "Methods, Study Participants",
+              "quote": "type 2 diabetes with fatty liver determined by ultrasonography"
+            }
+          },
+          {
+            "name": "hepatic_steatosis",
+            "what": "fatty liver determined by ultrasonography",
+            "location": {
+              "where": "Methods, Study Participants",
+              "quote": "type 2 diabetes with fatty liver determined by ultrasonography"
+            }
+          },
+          {
+            "name": "glucose_lowering_medication",
+            "what": "metformin, sulfonylurea and/or alpha-glucosidase inhibitor continued",
+            "location": {
+              "where": "Methods, Study Participants",
+              "quote": "Three participants were treated with metformin (MET) alone"
+            }
+          },
+          {
+            "name": "dpp4_inhibitor",
+            "what": "12 weeks of sitagliptin 50-100 mg/day",
+            "location": {
+              "where": "Methods, Study Design",
+              "quote": "all participants were treated with 50–100 mg/day sitagliptin for 12 weeks"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_glucose_auc_0_120",
+      "description": "Plasma glucose area under the curve 0-120 min at baseline, trapezoid on the tracer sampling minutes",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "value": 479.6,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 48.8,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 2, AUC-Plasma glucose 0-120 min, Baseline column",
+        "quote": "0–120 min | 479.6 ± 48.8"
+      }
+    },
+    {
+      "id": "sitagliptin_glucose_auc_0_120",
+      "description": "Plasma glucose area under the curve 0-120 min after 12 weeks of sitagliptin",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_sitagliptin"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "value": 430.0,
+      "unit": "mg/dL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 63.3,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 2, AUC-Plasma glucose 0-120 min, End of study column",
+        "quote": "0–120 min | 479.6 ± 48.8 | 430.0 ± 63.3*"
+      }
+    },
+    {
+      "id": "baseline_insulin_auc_0_120",
+      "description": "Plasma insulin area under the curve 0-120 min at baseline",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "value": 92.8,
+      "unit": "uU/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 60.6,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 2, AUC-plasma insulin 0-120 min, Baseline column",
+        "quote": "0–120 min | 92.8 ± 60.6"
+      }
+    },
+    {
+      "id": "sitagliptin_insulin_auc_0_120",
+      "description": "Plasma insulin area under the curve 0-120 min after 12 weeks of sitagliptin",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_sitagliptin"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "value": 98.8,
+      "unit": "uU/mL",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 71.8,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 2, AUC-plasma insulin 0-120 min, End of study column",
+        "quote": "0–120 min | 92.8 ± 60.6 | 98.8 ± 71.8"
+      }
+    },
+    {
+      "id": "baseline_raoral_auc_0_120",
+      "description": "Rate of oral glucose appearance, cumulative amount (area of the rate) 0-120 min at baseline, printed in mg/kg",
+      "marker": "oral_glucose_appearance",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "value": 488.2,
+      "unit": "mg/kg/min",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 54.6,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 2, AUC-Rate of oral glucose appearance 0-120 min, Baseline column",
+        "quote": "0–120 min | 488.2 ± 54.6"
+      }
+    },
+    {
+      "id": "sitagliptin_raoral_auc_0_120",
+      "description": "Rate of oral glucose appearance, cumulative amount 0-120 min after 12 weeks of sitagliptin, printed in mg/kg",
+      "marker": "oral_glucose_appearance",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_sitagliptin"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "value": 446.4,
+      "unit": "mg/kg/min",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 37.7,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 2, AUC-Rate of oral glucose appearance 0-120 min, End of study column",
+        "quote": "0–120 min | 488.2 ± 54.6 | 446.4 ± 37.7*"
+      }
+    },
+    {
+      "id": "baseline_egp_auc_0_120",
+      "description": "Endogenous glucose production, cumulative amount 0-120 min at baseline, printed in mg/kg",
+      "marker": "hepatic_output",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "value": 154.2,
+      "unit": "mg/kg/min",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 27.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 2, AUC-Endogenous glucose production 0-120 min, Baseline column",
+        "quote": "0–120 min | 154.2 ± 27.0"
+      }
+    },
+    {
+      "id": "sitagliptin_egp_auc_0_120",
+      "description": "Endogenous glucose production, cumulative amount 0-120 min after 12 weeks of sitagliptin, printed in mg/kg",
+      "marker": "hepatic_output",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_sitagliptin"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "value": 161.0,
+      "unit": "mg/kg/min",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 52.0,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 2, AUC-Endogenous glucose production 0-120 min, End of study column",
+        "quote": "0–120 min | 154.2 ± 27.0 | 161.0 ± 52.0"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Active GLP-1 AUC 0-120 min and GLP-1 curve at 0, 30, 60, 120 min (Table 2, Figure 1b); active form only",
+      "missing": {
+        "kind": "marker",
+        "name": "active_glp1"
+      }
+    },
+    {
+      "what": "Glucagon AUC in ng/mL h (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "C-peptide, glucose disappearance and clearance AUCs, and the 120-240 min and 0-240 min areas (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Glucose, GLP-1 and RaOral time courses (Figures 1 and 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Intrahepatic and intramyocellular lipid, HbA1c and other clinical parameters (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "intrahepatic_lipid"
+      }
+    }
+  ]
+}

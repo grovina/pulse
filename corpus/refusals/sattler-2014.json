@@ -1,0 +1,40 @@
+{
+  "paper": "sattler-2014",
+  "citation": {
+    "authors": "Sattler F, He J, Chukwuneke J et al.",
+    "title": "Testosterone Supplementation Improves Carbohydrate and Lipid Metabolism in Some Older Men with Abdominal Obesity",
+    "journal": "Journal of gerontology & geriatric research",
+    "year": 2014,
+    "doi": "10.4172/2167-7182.1000159",
+    "pmid": "25392748",
+    "pmcid": "PMC4225803"
+  },
+  "reported": [
+    {
+      "what": "Change in fasting triglycerides after 20 weeks of daily transdermal testosterone gel, as mean ± SD. This is a drug effect in a single-arm, uncontrolled study.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Triglycerides decreased by −0.40 ± 0.67mmol/L (p=0.02)"
+      }
+    },
+    {
+      "what": "Change in whole-body insulin sensitivity (Si) from the two-stage clamp after 20 weeks of testosterone. The paper prints no clamp glucose infusion rate or plasma insulin levels, only the Si index in dL/min per µU/mL.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Whole body (WB) Si improved by 21% (0.76 ± 1.57 dL/min per µU/mL, p=0.04)"
+      }
+    },
+    {
+      "what": "Baseline fasting glucose is given only as a median with min and max, not as a mean with SD or SEM, so it cannot be entered as a level. Other baseline characteristics (weight, BMI, lipids, HOMA-IR) are given the same way.",
+      "location": {
+        "where": "Table 1, column 'Total Subjects'",
+        "quote": "Fasting glucose, mmol/L | 5.86 (4.94, 6.66)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "testosterone_supplementation"
+  },
+  "detail": "The paper's only mean ± SD results are changes produced by 20 weeks of transdermal testosterone, which the protocol cannot express as an input. Its baseline values are medians with ranges, which have no uncertainty kind the format accepts."
+}

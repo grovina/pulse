@@ -1,0 +1,40 @@
+{
+  "paper": "schmalbach-2024",
+  "citation": {
+    "authors": "Schmalbach I, Witthöft M, Strauß B et al.",
+    "title": "The predictive value of cortisol in psychodynamic psychotherapy for social anxiety disorder: Extended results of the SOPHONET-Study",
+    "journal": "Translational Psychiatry",
+    "year": 2024,
+    "doi": "10.1038/s41398-024-02882-3",
+    "pmid": "38605013",
+    "pmcid": "PMC11009385"
+  },
+  "reported": [
+    {
+      "what": "Pre- and post-psychotherapy LSAS (fear, avoidance, total) scores in 23 patients with social anxiety disorder, and their paired differences. These are questionnaire scores, and the model has no series for them.",
+      "location": {
+        "where": "Table 2, row 'LSAS-total pre'",
+        "quote": "LSAS-total pre | 77.39 | 31.17 | 0.83"
+      }
+    },
+    {
+      "what": "Pre- and post-treatment Beck Depression Inventory scores, and the paired change after psychodynamic therapy. Again a questionnaire score the model cannot hold.",
+      "location": {
+        "where": "Table 2, rows 'BDI pre' and 'BDI post'",
+        "quote": "BDI pre | 16.42 | 7.97 | 0.86"
+      }
+    },
+    {
+      "what": "Regression of TSST cortisol AUCi (salivary, blood) on the change in BDI and LSAS scores. The paper prints no cortisol or ACTH levels, time course or AUCi values, only the standardised betas and p-values, and the scatter plots are not readable as group means.",
+      "location": {
+        "where": "Results, Predictions, Depression (BDI)",
+        "quote": "salivary cortisol (β = 0.67, t(17) = 3.70, p < 0.001), as well as blood cortisol (β = 0.68, t(15) = 3.56, p = 0.001) significantly and positively predicted changes in depression"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "psychometric_symptom_scores"
+  },
+  "detail": "The paper's results are questionnaire scores (LSAS, BDI) and regression betas linking them to stress-response AUCi. The model has no series for these scores, and the paper prints no cortisol or ACTH concentrations or curves that could be entered instead."
+}

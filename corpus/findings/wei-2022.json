@@ -1,0 +1,190 @@
+{
+  "paper": "wei-2022",
+  "citation": {
+    "authors": "Wei J, Chen J, Wei X et al.",
+    "title": "Long-term remission of type 2 diabetes after very-low-calorie restriction and related predictors",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2022,
+    "doi": "10.3389/fendo.2022.968239",
+    "pmid": "36171906",
+    "pmcid": "PMC9510590"
+  },
+  "population": {
+    "n": 44,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": {
+      "mean": 27.33,
+      "sd": 3.37,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "44 Chinese adults with recent-onset type 2 diabetes (19 men, 25 women) who completed a 9-day very-low-calorie restriction and were followed up. Age is a median with quartiles (45.00 [32.25, 49.00] years), so it is entered as null. The inclusion range was 18-65 years and BMI 18.5-40 kg/m2. BMI is mean ± SD from Table 1. Values entered are the pre-VLCR baseline.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "diagnosed as T2DM (according to 1999 WHO criteria), median duration 5 months",
+        "location": {
+          "where": "Methods, Study design and participants",
+          "quote": "diagnosed as T2DM (according to 1999 WHO criteria)"
+        }
+      },
+      {
+        "name": "ancestry_chinese",
+        "what": "Chinese T2DM patients",
+        "location": {
+          "where": "Introduction, last paragraph",
+          "quote": "analyze the long-term remission rate after VLCR in Chinese T2DM patients"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting_baseline",
+      "description": "Pre-VLCR baseline fasting sample in patients with T2DM; the paper does not state the sampling time, so a fasted morning is assumed",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Fasting blood glucose at baseline before VLCR, all 44 participants",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.74,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.71,
+        "n": 44
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting blood glucose (mmol/L)'",
+        "quote": "Fasting blood glucose (mmol/L) | 44 | 8.74 ± 1.71"
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Fasting insulin at baseline before VLCR, 37 participants with data",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 12.31,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.16,
+        "n": 37
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin (μU/mL)'",
+        "quote": "Fasting insulin (μU/mL) | 37 | 12.31 ± 5.16"
+      }
+    },
+    {
+      "id": "baseline_fat_mass",
+      "description": "Body fat mass at baseline before VLCR (Inbody 720), the 15 participants with body composition data; the table does not say when it was measured, so a fasted morning is assumed",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 21.87,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.21,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'Body composition, Fat mass(kg)'",
+        "quote": "Body composition | Fat mass(kg) | 15 | 21.87 ± 5.21"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "9-day very-low-calorie restriction (300-600 kcal/d, 55/25/20 % carbohydrate/fat/protein, plus levocarnitine infusion) and the post-VLCR values of glucose, insulin and weight (Tables 2-4)",
+      "missing": {
+        "kind": "input",
+        "name": "very_low_calorie_diet"
+      }
+    },
+    {
+      "what": "Responder versus non-responder comparisons. The groups are defined by remission status at a median 7.83 years, an outcome rather than a baseline property (Tables 2-7)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Follow-up values at a median of 7.8 years (FBG, HbA1c, fasting insulin, weight; Tables 6-7)",
+      "missing": {
+        "kind": "timescale",
+        "name": "years_of_follow_up"
+      }
+    },
+    {
+      "what": "IVGTT insulin curves, OGTT insulin and C-peptide curves before and after VLCR, shown only by responder status (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Insulin AUC in IVGTT and OGTT and AIR, printed as mean ± SD by responder group (Table 4); the sampling minutes for the areas are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "HOMA-β and HOMA-IR, printed as medians with quartiles; also baseline blood pressure and lipids printed as medians with quartiles (Tables 1, 4)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Baseline 2-hour postprandial glucose (n=38); the meal is not described (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Logistic regression odds ratios for predictors of remission (Tables 9-10)",
+      "missing": {
+        "kind": "operator",
+        "name": "odds_ratio"
+      }
+    }
+  ]
+}

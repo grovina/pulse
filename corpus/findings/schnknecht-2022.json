@@ -1,0 +1,822 @@
+{
+  "paper": "schnknecht-2022",
+  "citation": {
+    "authors": "Schönknecht YB, Crommen S, Stoffel-Wagner B et al.",
+    "title": "Influence of a proinflammatory state on postprandial outcomes in elderly subjects with a risk phenotype for cardiometabolic diseases",
+    "journal": "European Journal of Nutrition",
+    "year": 2022,
+    "doi": "10.1007/s00394-022-02870-7",
+    "pmid": "35352134",
+    "pmcid": "PMC9363402"
+  },
+  "population": {
+    "n": 60,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 70.0,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.9,
+      "sd": 3.1,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "60 older adults (34 men, 26 women), aged 60-80 y with BMI > 27 and traits of metabolic syndrome. Age and BMI are the abstract's pooled mean ± SD. They were split retrospectively by fasting CRP into high (>= 2.0 mg/L, n=30, 10 M/20 F) and low (< 2.0 mg/L, n=30, 24 M/6 F) inflammation groups. Each group's age and BMI are from Table 2 (SD).",
+    "traits": [
+      {
+        "name": "increased_cardiometabolic_risk",
+        "what": "cardiometabolic risk phenotype",
+        "location": {
+          "where": "Abstract",
+          "quote": "participants with a cardiometabolic risk phenotype"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "high_med",
+      "description": "High inflammation group (CRP >= 2 mg/L), Mediterranean-like breakfast, 4238 kJ, Table 1: 133 g carbohydrate (51 g mono- and disaccharides), 40 g fat, 26 g protein; sampled hourly 0-5 h",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 133.0,
+          "fat_g": 40.0,
+          "protein_g": 26.0,
+          "sugars_g": 51.0,
+          "fat_g_by_type": {
+            "saturated": 6.0,
+            "monounsaturated": 24.0,
+            "polyunsaturated": 9.0
+          }
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 70.4,
+          "sd": 5.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.0,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "high_wdhf",
+      "description": "High inflammation group, Western high-fat breakfast, 4230 kJ, Table 1: 94 g carbohydrate (45 g mono- and disaccharides), 59 g fat, 26 g protein",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 94.0,
+          "fat_g": 59.0,
+          "protein_g": 26.0,
+          "sugars_g": 45.0,
+          "fat_g_by_type": {
+            "saturated": 32.0,
+            "monounsaturated": 20.0,
+            "polyunsaturated": 4.0
+          }
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 70.4,
+          "sd": 5.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.0,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "high_wdhc",
+      "description": "High inflammation group, Western high-carbohydrate breakfast, 4241 kJ, Table 1: 145 g carbohydrate (87 g mono- and disaccharides), 34 g fat, 26 g protein",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 145.0,
+          "fat_g": 34.0,
+          "protein_g": 26.0,
+          "sugars_g": 87.0,
+          "fat_g_by_type": {
+            "saturated": 19.0,
+            "monounsaturated": 11.0,
+            "polyunsaturated": 2.0
+          }
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 70.4,
+          "sd": 5.8,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.0,
+          "sd": 3.3,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "low_med",
+      "description": "Low inflammation group (CRP < 2 mg/L), Mediterranean-like breakfast, 4238 kJ, Table 1: 133 g carbohydrate (51 g mono- and disaccharides), 40 g fat, 26 g protein",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 133.0,
+          "fat_g": 40.0,
+          "protein_g": 26.0,
+          "sugars_g": 51.0,
+          "fat_g_by_type": {
+            "saturated": 6.0,
+            "monounsaturated": 24.0,
+            "polyunsaturated": 9.0
+          }
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 69.2,
+          "sd": 4.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.9,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "low_wdhf",
+      "description": "Low inflammation group, Western high-fat breakfast, 4230 kJ, Table 1: 94 g carbohydrate (45 g mono- and disaccharides), 59 g fat, 26 g protein",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 94.0,
+          "fat_g": 59.0,
+          "protein_g": 26.0,
+          "sugars_g": 45.0,
+          "fat_g_by_type": {
+            "saturated": 32.0,
+            "monounsaturated": 20.0,
+            "polyunsaturated": 4.0
+          }
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 69.2,
+          "sd": 4.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.9,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "low_wdhc",
+      "description": "Low inflammation group, Western high-carbohydrate breakfast, 4241 kJ, Table 1: 145 g carbohydrate (87 g mono- and disaccharides), 34 g fat, 26 g protein",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 145.0,
+          "fat_g": 34.0,
+          "protein_g": 26.0,
+          "sugars_g": 87.0,
+          "fat_g_by_type": {
+            "saturated": 19.0,
+            "monounsaturated": 11.0,
+            "polyunsaturated": 2.0
+          }
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 69.2,
+          "sd": 4.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.9,
+          "sd": 3.0,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "high_med_glucose_iauc",
+      "description": "Glucose iAUC 0-5 h, high inflammation group, MED meal; hourly samples; handling of values below baseline not stated",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "high_med"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 4.8,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.2,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, glucose row, high inflammation MED column",
+        "quote": "Glucose iAUC (h*mmol/L) | 4.8 ± 1.2 | 3.6 ± 0.6 | 6.5 ± 1.3 | 3.8 ± 0.8 | 2.9 ± 0.5 | 3.9 ± 0.61"
+      }
+    },
+    {
+      "id": "high_wdhf_glucose_iauc",
+      "description": "Glucose iAUC 0-5 h, high inflammation group, WDHF meal; handling of values below baseline not stated",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "high_wdhf"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 3.6,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.6,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, glucose row, high inflammation WDHF column",
+        "quote": "Glucose iAUC (h*mmol/L) | 4.8 ± 1.2 | 3.6 ± 0.6 | 6.5 ± 1.3 | 3.8 ± 0.8 | 2.9 ± 0.5 | 3.9 ± 0.61"
+      }
+    },
+    {
+      "id": "high_wdhc_glucose_iauc",
+      "description": "Glucose iAUC 0-5 h, high inflammation group, WDHC meal; handling of values below baseline not stated",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "high_wdhc"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 6.5,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.3,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, glucose row, high inflammation WDHC column",
+        "quote": "Glucose iAUC (h*mmol/L) | 4.8 ± 1.2 | 3.6 ± 0.6 | 6.5 ± 1.3 | 3.8 ± 0.8 | 2.9 ± 0.5 | 3.9 ± 0.61"
+      }
+    },
+    {
+      "id": "low_med_glucose_iauc",
+      "description": "Glucose iAUC 0-5 h, low inflammation group, MED meal; handling of values below baseline not stated",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "low_med"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 3.8,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.8,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, glucose row, low inflammation MED column",
+        "quote": "Glucose iAUC (h*mmol/L) | 4.8 ± 1.2 | 3.6 ± 0.6 | 6.5 ± 1.3 | 3.8 ± 0.8 | 2.9 ± 0.5 | 3.9 ± 0.61"
+      }
+    },
+    {
+      "id": "low_wdhf_glucose_iauc",
+      "description": "Glucose iAUC 0-5 h, low inflammation group, WDHF meal; handling of values below baseline not stated",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "low_wdhf"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 2.9,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, glucose row, low inflammation WDHF column",
+        "quote": "Glucose iAUC (h*mmol/L) | 4.8 ± 1.2 | 3.6 ± 0.6 | 6.5 ± 1.3 | 3.8 ± 0.8 | 2.9 ± 0.5 | 3.9 ± 0.61"
+      }
+    },
+    {
+      "id": "low_wdhc_glucose_iauc",
+      "description": "Glucose iAUC 0-5 h, low inflammation group, WDHC meal; handling of values below baseline not stated",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "low_wdhc"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 3.9,
+      "unit": "mmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.61,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, glucose row, low inflammation WDHC column",
+        "quote": "Glucose iAUC (h*mmol/L) | 4.8 ± 1.2 | 3.6 ± 0.6 | 6.5 ± 1.3 | 3.8 ± 0.8 | 2.9 ± 0.5 | 3.9 ± 0.61"
+      }
+    },
+    {
+      "id": "high_med_insulin_iauc",
+      "description": "Insulin iAUC 0-5 h, high inflammation group, MED meal; handling of values below baseline not stated",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "high_med"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 1556.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 159.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, insulin row, high inflammation MED column",
+        "quote": "Insulin iAUC (h*pmol/L) | 1556 ± 159 | 1447 ± 127 | 2095 ± 229 | 1884 ± 266 | 1405 ± 139 | 2238 ± 275"
+      }
+    },
+    {
+      "id": "high_wdhf_insulin_iauc",
+      "description": "Insulin iAUC 0-5 h, high inflammation group, WDHF meal; handling of values below baseline not stated",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "high_wdhf"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 1447.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 127.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, insulin row, high inflammation WDHF column",
+        "quote": "Insulin iAUC (h*pmol/L) | 1556 ± 159 | 1447 ± 127 | 2095 ± 229 | 1884 ± 266 | 1405 ± 139 | 2238 ± 275"
+      }
+    },
+    {
+      "id": "high_wdhc_insulin_iauc",
+      "description": "Insulin iAUC 0-5 h, high inflammation group, WDHC meal; handling of values below baseline not stated",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "high_wdhc"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 2095.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 229.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, insulin row, high inflammation WDHC column",
+        "quote": "Insulin iAUC (h*pmol/L) | 1556 ± 159 | 1447 ± 127 | 2095 ± 229 | 1884 ± 266 | 1405 ± 139 | 2238 ± 275"
+      }
+    },
+    {
+      "id": "low_med_insulin_iauc",
+      "description": "Insulin iAUC 0-5 h, low inflammation group, MED meal; handling of values below baseline not stated",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "low_med"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 1884.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 266.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, insulin row, low inflammation MED column",
+        "quote": "Insulin iAUC (h*pmol/L) | 1556 ± 159 | 1447 ± 127 | 2095 ± 229 | 1884 ± 266 | 1405 ± 139 | 2238 ± 275"
+      }
+    },
+    {
+      "id": "low_wdhf_insulin_iauc",
+      "description": "Insulin iAUC 0-5 h, low inflammation group, WDHF meal; handling of values below baseline not stated",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "low_wdhf"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 1405.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 139.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, insulin row, low inflammation WDHF column",
+        "quote": "Insulin iAUC (h*pmol/L) | 1556 ± 159 | 1447 ± 127 | 2095 ± 229 | 1884 ± 266 | 1405 ± 139 | 2238 ± 275"
+      }
+    },
+    {
+      "id": "low_wdhc_insulin_iauc",
+      "description": "Insulin iAUC 0-5 h, low inflammation group, WDHC meal; handling of values below baseline not stated",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "low_wdhc"
+      ],
+      "times": [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300
+      ],
+      "below_baseline": "unstated",
+      "value": 2238.0,
+      "unit": "pmol/L",
+      "time_unit": "h",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 275.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 3, insulin row, low inflammation WDHC column",
+        "quote": "Insulin iAUC (h*pmol/L) | 1556 ± 159 | 1447 ± 127 | 2095 ± 229 | 1884 ± 266 | 1405 ± 139 | 2238 ± 275"
+      }
+    },
+    {
+      "id": "high_wdhc_glucose_curve",
+      "description": "Plasma glucose 0-5 h after the WDHC meal, high inflammation group, read from the plot (values about ±0.1 mmol/L, error bars ±0.05-0.1 mmol/L; Methods say data are mean ± SEM)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "high_wdhc"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.2,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.15,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 7.25,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 7.25,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.42,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 6.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.45,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 5.87,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.42,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 5.1,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.4,
+            "n": 30
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2 (read from the plot; caption)",
+        "quote": "**P < 0.01 for differences between high and low inflammation groups"
+      }
+    },
+    {
+      "id": "low_wdhc_glucose_curve",
+      "description": "Plasma glucose 0-5 h after the WDHC meal, low inflammation group, read from the plot (values about ±0.1 mmol/L; Methods say data are mean ± SEM)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "low_wdhc"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.57,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.12,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 7.25,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.5,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.75,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.35,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 5.95,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.22,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 5.13,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.22,
+            "n": 30
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 4.65,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.17,
+            "n": 30
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2 (read from the plot; caption)",
+        "quote": "**P < 0.01 for differences between high and low inflammation groups"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "IL-6 and IL-1β fasting and postprandial concentrations and iAUC (Fig. 1, Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "il6"
+      }
+    },
+    {
+      "what": "Soluble adhesion molecules sE-selectin, sICAM-1, sVCAM-1 iAUC (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "endothelial_adhesion_molecules"
+      }
+    },
+    {
+      "what": "Serum hs-CRP, triglycerides, cholesterol fractions at baseline (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "crp"
+      }
+    },
+    {
+      "what": "Fasting plasma glucose and serum insulin at baseline by group (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Glucose responses to MED and WDHF meals and insulin kinetics by group (data not shown)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "IL-6 time course in Fig. 1B by group",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

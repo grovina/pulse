@@ -1,0 +1,147 @@
+{
+  "paper": "farladanskygershnabel-2026",
+  "citation": {
+    "authors": "Farladansky-Gershnabel S, Weinberg M, Baram R et al.",
+    "title": "Impaired fasting glucose and elevated 180-minute OGTT values predict metformin failure in gestational diabetes mellitus: a retrospective cohort study",
+    "journal": "Archives of Gynecology and Obstetrics",
+    "year": 2026,
+    "doi": "10.1007/s00404-026-08528-7",
+    "pmid": "42481808",
+    "pmcid": "PMC13672451"
+  },
+  "population": {
+    "n": 425,
+    "sex": "female",
+    "age_years": {
+      "mean": 33.7,
+      "sd": 5.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 28.6,
+      "sd": 6.5,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "425 women with singleton pregnancies and gestational diabetes (ADA two-step, Carpenter-Coustan) who started metformin at Meir Medical Center, 2018-2023. Age and prepregnancy BMI are the total-cohort mean (SD) from Table 1. The OGTT was the diagnostic 100-g, 3-h test, done before metformin.",
+    "traits": [
+      {
+        "name": "gestational_diabetes",
+        "what": "women diagnosed with gestational diabetes mellitus",
+        "location": {
+          "where": "Materials and methods, Study design and population",
+          "quote": "Women with singleton pregnancies diagnosed with gestational diabetes mellitus who initiated metformin therapy were eligible for inclusion."
+        }
+      },
+      {
+        "name": "pregnancy",
+        "what": "singleton pregnancies",
+        "location": {
+          "where": "Materials and methods, Study design and population",
+          "quote": "Women with singleton pregnancies diagnosed with gestational diabetes mellitus who initiated metformin therapy were eligible for inclusion."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_100g_gdm",
+      "description": "Diagnostic 100-g, 3-h OGTT under fasting conditions in women with GDM, samples at fasting, 60, 120 and 180 min (Table 2). The 100 g load is the paper's test; the sampling times are read from the column labels.",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 100.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt100_glucose_curve_total",
+      "description": "Plasma glucose in the 100-g diagnostic OGTT at fasting, 60, 120 and 180 min, whole cohort, mean (SD)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_100g_gdm"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 98.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 11.5,
+            "n": 425
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 187.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 32.5,
+            "n": 425
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 148.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 36.1,
+            "n": 425
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 106.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 32.0,
+            "n": 425
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 2, column 'Total'",
+        "quote": "Fasting glucose, mg/dL | 98.1 (11.5) ; 60-min glucose, mg/dL | 187.2 (32.5) ; 120-min glucose, mg/dL | 148.2 (36.1) ; 180-min glucose, mg/dL | 106.7 (32.0)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "OGTT glucose at each time point split by later insulin need vs metformin only (Table 2); the groups are defined by a later outcome and the model cannot be given two different people for the same test",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Metformin failure (insulin initiation) as an outcome, and the adjusted odds ratios for IFG and abnormal 180-min value (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "odds_ratio"
+      }
+    },
+    {
+      "what": "Prevalence of IFG (30.4%) and abnormal 180-min value (9.4%), by group (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "proportion_above_threshold"
+      }
+    }
+  ]
+}

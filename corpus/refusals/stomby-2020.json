@@ -1,0 +1,33 @@
+{
+  "paper": "stomby-2020",
+  "citation": {
+    "authors": "Stomby A, Otten J, Ryberg M et al.",
+    "title": "Diet-induced weight loss alters hepatic glucocorticoid metabolism in type 2 diabetes mellitus",
+    "journal": "European Journal of Endocrinology",
+    "year": 2020,
+    "doi": "10.1530/eje-19-0901",
+    "pmid": "32069218",
+    "pmcid": "PMC7087495"
+  },
+  "reported": [
+    {
+      "what": "Plasma cortisol rise (AUC0-60, Ka, and the 4 h mean (SEM) curve in Figure 1A) after oral cortisone acetate preceded by oral dexamethasone, before and after 12 weeks of Paleolithic diet with or without exercise",
+      "location": {
+        "where": "Methods, Cortisone conversion test",
+        "quote": "One milligram of Dexamethasone (Dexamethason, Galepharm, Küssnacht, Germany) was taken orally at 2300 h."
+      }
+    },
+    {
+      "what": "Baseline and 12-week clinical measures (BMI, fasting glucose, HbA1c, liver fat, glucose disappearance) are given only as medians with IQR, in Table 1",
+      "location": {
+        "where": "Table 1, row 'Fasting glucose (mmol/L)', PD baseline and 12 weeks",
+        "quote": "Fasting glucose (mmol/L) | 7.8 (1.5)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "cortisone_conversion_test"
+  },
+  "detail": "The central outcome depends on oral dexamethasone and cortisone acetate doses, which the protocol inputs cannot express. The tabulated values are medians with IQR, which the statistics do not cover."
+}

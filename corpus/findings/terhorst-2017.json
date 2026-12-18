@@ -1,0 +1,206 @@
+{
+  "paper": "terhorst-2017",
+  "citation": {
+    "authors": "ter Horst KW, Gilijamse PW, Demirkiran A et al.",
+    "title": "The FGF21 response to fructose predicts metabolic health and persists after bariatric surgery in obese humans",
+    "journal": "Molecular Metabolism",
+    "year": 2017,
+    "doi": "10.1016/j.molmet.2017.08.014",
+    "pmid": "29107295",
+    "pmcid": "PMC5681276"
+  },
+  "population": {
+    "n": 40,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": {
+      "mean": 43.4,
+      "sd": 6.1,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Forty morbidly obese, treatment-naive adults (18 men) scheduled for Roux-en-Y gastric bypass. Age is given only as a median with IQR (49, 37-55), so it is entered as null. BMI is mean (SD) from Table 1. The post-surgery arm uses the 19 follow-up subjects."
+  },
+  "protocols": [
+    {
+      "name": "fasted_pre_surgery",
+      "description": "Overnight-fasted baseline before bariatric surgery (clamp basal period, no meal), n=40 (Table 1)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted_post_surgery",
+      "description": "Overnight-fasted baseline 1 year after Roux-en-Y gastric bypass, n=19 follow-up subjects (Table 2)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 31.5,
+          "sd": 5.4,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "roux_en_y_gastric_bypass",
+            "what": "1 year after Roux-en-Y gastric bypass",
+            "location": {
+              "where": "Methods, Follow-up",
+              "quote": "Subjects were only eligible for the follow-up study if they had undergone a Roux-en-Y gastric bypass procedure."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "pre_fasting_glucose",
+      "description": "Fasting plasma glucose before surgery, n=40 (Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_pre_surgery"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, Biochemical parameters",
+        "quote": "Glucose (mmol/l) | 5.1 ± 0.6"
+      }
+    },
+    {
+      "id": "pre_fasting_insulin",
+      "description": "Basal plasma insulin after an overnight fast before surgery, n=40 (Table 1, clamp basal)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_pre_surgery"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 159,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 107,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, Hyperinsulinemic-euglycemic clamp",
+        "quote": "Basal insulin (pmol/l)a | 159 ± 107"
+      }
+    },
+    {
+      "id": "post_fasting_glucose",
+      "description": "Fasting plasma glucose 1 year after gastric bypass, n=19 (Table 2)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_post_surgery"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.2,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, Biochemical parameters, After surgery column",
+        "quote": "Glucose (mmol/l) | 4.9 ± 0.5 | 4.5 ± 0.2"
+      }
+    },
+    {
+      "id": "post_fasting_insulin",
+      "description": "Basal plasma insulin after an overnight fast 1 year after gastric bypass, n=19 (Table 2, clamp basal)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_post_surgery"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 40,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 21,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 2, Clamp, basal, After surgery column",
+        "quote": "Insulin (pmol/l) | 142 ± 79 | 40 ± 21"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Serum FGF21 response to 75 g oral fructose (3-fold rise at 120 min), before and after surgery (Figures 1A, 3A-D)",
+      "missing": {
+        "kind": "marker",
+        "name": "fgf21"
+      }
+    },
+    {
+      "what": "Glucose and insulin curves after 75 g oral fructose, before and after surgery (Figures 1B-C, 3E-F)",
+      "missing": {
+        "kind": "input",
+        "name": "fructose_ingestion"
+      }
+    },
+    {
+      "what": "Basal EGP and glycerol Ra, and insulin suppression of EGP, glycerol Ra and glucose Rd, in the 2-step clamp (Tables 1-2); EGP is per kg fat-free mass and glycerol Ra has no series",
+      "missing": {
+        "kind": "marker",
+        "name": "glycerol_ra"
+      }
+    },
+    {
+      "what": "Correlations of FGF21 with EGP, lipolysis and insulin sensitivity (Figures 2, 3G-I)",
+      "missing": {
+        "kind": "marker",
+        "name": "fgf21"
+      }
+    },
+    {
+      "what": "Basal glucagon (median with IQR) before and after surgery (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    }
+  ]
+}

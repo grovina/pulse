@@ -1,0 +1,142 @@
+{
+  "paper": "malin-2024",
+  "citation": {
+    "authors": "Malin SK, Battillo DJ, Beeri MS et al.",
+    "title": "Two weeks of exercise alters neuronal extracellular vesicle insulin signaling proteins and pro‐BDNF in older adults with prediabetes",
+    "journal": "Aging Cell",
+    "year": 2024,
+    "doi": "10.1111/acel.14369",
+    "pmid": "39421964",
+    "pmcid": "PMC11709104"
+  },
+  "population": {
+    "n": 21,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 60.1,
+      "sd": 8.7,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 33.4,
+      "sd": 5.96,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty-one sedentary older adults with prediabetes (18 F, 3 M), pre-training visit. Age and BMI are from Table 1 (age 60.1 ± 1.9, BMI 33.4 ± 1.3). The SDs are computed as SE x sqrt(21), on the reading that Table 1 prints SEMs although its footnote says SD. The abstract gives age 60.0 ± 8.6 yrs.",
+    "traits": [
+      {
+        "name": "prediabetes",
+        "what": "adults with prediabetes by ADA criteria (75 g OGTT)",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "to determine prediabetes status"
+        }
+      },
+      {
+        "name": "sedentary",
+        "what": "sedentary (exercise <60 min/wk)",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "Participants were sedentary"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_pre_training",
+      "description": "75 g OGTT after an approximately 10 h fast, before the 2-week exercise training; plasma sampled at 0, 30, 60, 90 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "pre_training_insulin_tauc",
+      "description": "Plasma insulin total (trapezoidal) AUC 0-120 min of the 75 g OGTT before training, samples at 0, 30, 60, 90, 120 min. The table footnote says mean ± SD, and the row's SD of the pre-to-post delta matches the SD printed in the text. The area is the total area, not incremental.",
+      "marker": "insulin",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_pre_training"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120
+      ],
+      "value": 9958.7,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4905.9,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin tAUC', column Pre",
+        "quote": "Insulin tAUC (uU/mL‐120 min) | 9958.7 ± 4905.9"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Post-training OGTT values and all pre-to-post changes (glucose tAUC, insulin tAUC, SIis, HOMA-IR, fasting RER, VO2peak, weight) after 12 sessions of supervised cycling over 2 weeks (Table 1, Results)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Pre-training glucose tAUC, fasting and 2-h glucose, and fasting RER: Table 1 says mean ± SD, but the printed spreads behave like SEMs (the delta SD in the text is 2665.6 against 582 in the table)",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Table 1 fasting insulin (98.6 ± 64.0) and 2-h insulin (98.6 ± 14.0) are the same mean and implausible as printed",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Neuronal extracellular vesicle p-IRS-1, Akt, pAkt, pERK, pJNK, pp38 and pro-BDNF at 0 and 60 min of the OGTT (Figures 1-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "neuronal_extracellular_vesicle_proteins"
+      }
+    },
+    {
+      "what": "Correlations of nEV protein changes with HOMA-IR, weight, SIis and VO2peak (Results, Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "neuronal_extracellular_vesicle_proteins"
+      }
+    },
+    {
+      "what": "Plasma glucose and insulin at the individual OGTT time points are not tabulated; only the tAUC, fasting and 2-h values are",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "paper": "monteleone-2022",
+  "citation": {
+    "authors": "Monteleone AM, Cascino G, Ruzzi V et al.",
+    "title": "Non-verbal social communication in individuals with eating disorders: an ethological analysis in experimental setting",
+    "journal": "Eating and Weight Disorders",
+    "year": 2022,
+    "doi": "10.1007/s40519-022-01442-2",
+    "pmid": "35829898",
+    "pmcid": "PMC9803750"
+  },
+  "reported": [
+    {
+      "what": "Ethological Coding System for Interviews scores (submissiveness, flight, gesture and others, as proportion of 15-s intervals) in women with eating disorders and healthy women during the Trier Social Stress Test",
+      "location": {
+        "where": "Table 2, row 'Submissiveness' (columns: women with ED, healthy women)",
+        "quote": "Submissiveness | 7.55 ± 4.22 | 12.07 ± 6.72"
+      }
+    },
+    {
+      "what": "Regression associations of salivary cortisol and anxiety areas under the curve with behaviour scores. The salivary cortisol levels and the anxiety scores themselves are not printed as numbers, so they cannot be entered as findings.",
+      "location": {
+        "where": "Results, multivariate regression paragraph",
+        "quote": "submissiveness was positively associated with cortisol AUCg (β = 0.35, p = 0.03)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "ethological_nonverbal_behavior_scores"
+  },
+  "detail": "The paper's reported outcomes are observer-coded non-verbal behaviour scores, which the model has no series for. The salivary cortisol and anxiety time courses appear only as regression betas and are not printed as values, and the Trier Social Stress Test is an input the protocol cannot express."
+}

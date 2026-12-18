@@ -1,0 +1,40 @@
+{
+  "paper": "sosenko-2008",
+  "citation": {
+    "authors": "Sosenko JM, Palmer JP, Rafkin-Mervis L et al.",
+    "title": "Glucose and C-Peptide Changes in the Perionset Period of Type 1 Diabetes in the Diabetes Prevention Trial–Type 1",
+    "journal": "Diabetes Care",
+    "year": 2008,
+    "doi": "10.2337/dc08-0935",
+    "pmid": "18650369",
+    "pmcid": "PMC2571043"
+  },
+  "reported": [
+    {
+      "what": "Plasma glucose at fasting, 30, 60, 90 and 120 min and 2-h AUC for the initial and confirmatory diabetic OGTTs (n = 63), printed as medians with 25th and 75th percentiles",
+      "location": {
+        "where": "Table 1, footnote",
+        "quote": "Data are medians (25th, 75th percentiles). n = 63."
+      }
+    },
+    {
+      "what": "C-peptide at fasting, 30, 60, 90 and 120 min, peak, and 2-h AUC for the initial and confirmatory diabetic OGTTs, printed as medians with 25th and 75th percentiles",
+      "location": {
+        "where": "Table 2, row 'Peak'",
+        "quote": "Peak | 3.8 (2.7, 5.9) | 3.2 (2.2, 5.0) | <0.001"
+      }
+    },
+    {
+      "what": "Median percent change in peak C-peptide between OGTTs, and median rates of change in peak C-peptide before and after diagnosis, each given with a P value only",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "The median percent change in peak C-peptide levels was −14.3% (P < 0.001)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every glucose and C-peptide value is a median with 25th and 75th percentiles or a median percent change with a P value. No mean with SD or SEM is printed for any marker, so no finding can be entered without presenting a median as a mean."
+}

@@ -1,0 +1,125 @@
+{
+  "paper": "mcintyre-2010",
+  "citation": {
+    "authors": "McIntyre HD, Chang AM, Callaway LK et al.",
+    "title": "Hormonal and Metabolic Factors Associated With Variations in Insulin Sensitivity in Human Pregnancy",
+    "journal": "Diabetes Care",
+    "year": 2010,
+    "doi": "10.2337/dc09-1196",
+    "pmid": "19880583",
+    "pmcid": "PMC2809282"
+  },
+  "population": {
+    "n": 180,
+    "sex": "female",
+    "age_years": {
+      "mean": 29.1,
+      "sd": 5.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.0,
+      "sd": 5.9,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "180 pregnant women enrolled in HAPO at Cleveland and Brisbane, studied at 24-32 weeks' gestation (mean 27.9 weeks). Age is age at delivery; BMI is BMI at the OGTT visit (prepregnancy BMI was 26.2 ± 6.4). Both are mean ± SD from Table 1. Glucose results were blinded, and three women (NDDG criteria) or eight (Carpenter-Coustan criteria) would have been classed as gestational diabetes, so the group is not screened as healthy.",
+    "traits": [
+      {
+        "name": "pregnancy",
+        "what": "normal pregnant women at 24-32 weeks' gestation",
+        "location": {
+          "where": "Abstract",
+          "quote": "a prospective observational cross-sectional study of 180 normal pregnant women"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting_pregnancy",
+      "description": "Fasting morning blood sample at the OGTT visit in late second or early third trimester. The paper gives 8-10 h overnight fast; 10 h is assumed. The OGTT itself is not entered.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "leptin_vs_bmi",
+      "description": "Pearson correlation across women of fasting natural-log leptin with BMI at the OGTT visit. BMI stands in for the adiposity factor.",
+      "marker": "leptin",
+      "statistic": "correlation",
+      "partner": "adiposity",
+      "protocols": [
+        "fasting_pregnancy"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.55,
+      "unit": "r",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 180
+      },
+      "location": {
+        "where": "Table 2, row Leptin, column BMI at OGTT visit",
+        "quote": "Leptin | −0.437* | −0.519* | 0.448* | 0.550*"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting IGFBP1, IGFBP3, PGH, cholesterol, triglycerides, leptin, FFA, TNF-alpha, IGF1 and IGF2 levels, printed only as median (interquartile range) in Table 1",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Fasting and OGTT glucose and insulin means (0, 60, 120 min) and the ISOGTT and ISHOMA means are not printed in the text or tables",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Correlations of leptin and triglycerides with ISOGTT and ISHOMA (insulin-sensitivity indices, Table 2); not restated as insulin-resistance correlations because the paper does not report them that way",
+      "missing": {
+        "kind": "operator",
+        "name": "correlation_with_sensitivity_index"
+      }
+    },
+    {
+      "what": "Correlations of IGFBP1, IGFBP3, PGH, cholesterol, TNF-alpha, IGF1 and IGF2 with insulin sensitivity (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "igfbp1"
+      }
+    },
+    {
+      "what": "Standardized regression coefficients, partial correlations and R2 for ISOGTT (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    },
+    {
+      "what": "Correlations of free fatty acids with insulin sensitivity (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

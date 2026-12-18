@@ -1,0 +1,39 @@
+{
+  "paper": "kilberg-2019",
+  "citation": {
+    "authors": "Kilberg M, Sheikh S, De Leon-Crutchlow D et al.",
+    "title": "MON-184 Hypoglycemia During Mixed Meal Tolerance Testing and Early Glucose Dysregulation in Cystic Fibrosis",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2019,
+    "doi": "10.1210/js.2019-mon-184",
+    "pmcid": "PMC6550921"
+  },
+  "reported": [
+    {
+      "what": "Peak plasma glucose during the MMTT in non-diabetic people with pancreatic-insufficient CF, by hypoglycemia group: hypo(+) 215±21 vs hypo(-) 168±33 mg/dL. The meal's grams are not printed, and the spread and n per group are only partly given.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Peak plasma glucose was higher in hypo(+) vs hypo(-) (215±21 vs 168±33 mg/dL, p=0.0004)."
+      }
+    },
+    {
+      "what": "Early-phase insulin secretory rate AUC 15-45 min, hypo(+) vs hypo(-) in PI-NGT, derived by C-peptide deconvolution. The meal composition is not printed, and the quoted units (µU/mL) are not those of an insulin secretion rate AUC.",
+      "location": {
+        "where": "Abstract",
+        "quote": "early-phase ISR-AUC15-45 min was lower in hypo(+) vs hypo(-) PI-NGT (609±190 vs 1313±850 µU/mL, p=0.03)"
+      }
+    },
+    {
+      "what": "Late glucose incremental AUC 120-180 min, hypo(+) vs hypo(-) in PI-AGT. The meal composition and sampling times are not printed.",
+      "location": {
+        "where": "Abstract",
+        "quote": "glc-AUC120-180 min was lower in hypo(+) than hypo(-) PI-AGT (-785±1288mg·min/dL vs 750±1115 mg·min/dL, p=0.015)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "Only the abstract is available. It says a standardized mixed-meal tolerance test was given but prints no carbohydrate, fat or protein grams and no sampling times, so the protocol cannot be written. The group results also have no per-group n and no baseline row to enter."
+}

@@ -1,0 +1,150 @@
+{
+  "paper": "reeds-2011",
+  "citation": {
+    "authors": "Reeds DN, Patterson BW, Okunade A et al.",
+    "title": "Ginseng and Ginsenoside Re Do Not Improve β-Cell Function or Insulin Sensitivity in Overweight and Obese Subjects With Impaired Glucose Tolerance or Diabetes",
+    "journal": "Diabetes Care",
+    "year": 2011,
+    "doi": "10.2337/dc10-2299",
+    "pmid": "21411505",
+    "pmcid": "PMC3114517"
+  },
+  "population": {
+    "n": 15,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 46.0,
+      "sd": 11.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 31.0,
+      "sd": 2.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Fifteen overweight/obese adults (1 man, 14 women) with impaired glucose tolerance or newly diagnosed type 2 diabetes, randomized 5 per arm. Findings entered are for the placebo arm (n = 5; 1 man, 4 women), pre-treatment (Table 1). Age is for the pooled 15 (46 ± 3, mean ± SE; SD = SE x sqrt(15) = 11.6, computed here); the paper prints no age for the placebo arm alone. BMI is the placebo arm's Table 1 value, 31 ± 1 (SE); SD = 1 x sqrt(5) = 2.2, computed here.",
+    "traits": [
+      {
+        "name": "impaired_glucose_tolerance",
+        "what": "new diagnosis of type 2 diabetes or impaired glucose tolerance",
+        "location": {
+          "where": "Research design and methods, Study subjects",
+          "quote": "Subjects were required to have a new diagnosis of type 2 diabetes or impaired glucose tolerance and be overweight and/or obese."
+        }
+      },
+      {
+        "name": "sedentary",
+        "what": "sedentary for at least 3 months before the study",
+        "location": {
+          "where": "Research design and methods, Study subjects",
+          "quote": "Subjects had stable weight and were sedentary for at least 3 months before the study."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasting_morning",
+      "description": "Overnight-fasted morning blood sample before the baseline studies; the 30 min duration is a short run-in for a single sample",
+      "duration_min": 30,
+      "start_hour": 7.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_pre_fasting_glucose",
+      "description": "Fasting plasma glucose in the placebo arm before treatment (Table 1, mean ± SE, n = 5)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 94.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.8,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose (mg/dL)', placebo column, Before",
+        "quote": "Glucose (mg/dL) | 94.1 ± 1.8"
+      }
+    },
+    {
+      "id": "placebo_pre_fasting_insulin",
+      "description": "Fasting plasma insulin in the placebo arm before treatment (Table 1, mean ± SE, n = 5)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.3,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.4,
+        "n": 5
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (μU/mL)', placebo column, Before",
+        "quote": "Insulin (μU/mL) | 7.3 ± 1.4"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Ginseng root extract and ginsenoside Re arms (8 g/day and 250-500 mg/day for 4 weeks), including their Table 1 values",
+      "missing": {
+        "kind": "input",
+        "name": "ginseng_supplement"
+      }
+    },
+    {
+      "what": "FSOGTT glucose, insulin and C-peptide AUC, Si and disposition index by group before and after treatment (Figure 1 bars; DI and IS values printed only in the abstract)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Clamp glucose disposal, glucose Ra suppression and glycerol Ra suppression as percent change (Figure 2) and the hepatic insulin sensitivity index",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Basal glucose Ra and glycerol Ra in µmol/min (not per kg body mass) in the text of Results",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Plasma ginsenoside Re, Rb1 and Rb2 concentrations (not detectable)",
+      "missing": {
+        "kind": "marker",
+        "name": "ginsenoside"
+      }
+    }
+  ]
+}

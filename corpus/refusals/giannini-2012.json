@@ -1,0 +1,40 @@
+{
+  "paper": "giannini-2012",
+  "citation": {
+    "authors": "Giannini C, Weiss R, Cali A et al.",
+    "title": "Evidence for Early Defects in Insulin Sensitivity and Secretion Before the Onset of Glucose Dysregulation in Obese Youths",
+    "journal": "Diabetes",
+    "year": 2012,
+    "doi": "10.2337/db11-1111",
+    "pmid": "22315322",
+    "pmcid": "PMC3282810"
+  },
+  "reported": [
+    {
+      "what": "OGTT-derived disposition index (ODI) across 2-h glucose NGT categories and IGT in the 1,601-youth cohort. It is a derived index, not a marker the model carries.",
+      "location": {
+        "where": "Results, first subsection",
+        "quote": "ODI decreased significantly (11.30 ± 7.05, 8.04 ± 4.47, 5.75 ± 3.07, and 3.74 ± 1.91) across 2-h glucose NGT categories and IGT, respectively"
+      }
+    },
+    {
+      "what": "Clamp glucose disposal (M) in mg/m2/min, first-phase and second-phase glucose sensitivity, and CDI by group. These are shown only as bars without error bars in Figure 2, and M is per body surface area.",
+      "location": {
+        "where": "Figure 2 and Results, 'Insulin sensitivity and secretion from the clamp studies'",
+        "quote": "Whole-body insulin sensitivity decreased significantly across the 2-h glucose categories in NGT obese youth (Fig. 2)."
+      }
+    },
+    {
+      "what": "Fasting glucose, insulin, C-peptide and insulin/C-peptide AUC by group are in Tables 1 and 2, but the table contents are not in the supplied text.",
+      "location": {
+        "where": "Results, baseline parameters",
+        "quote": "Fasting insulin as well as the 2-h AUC for insulin and C-peptide were different among the four groups (P for trend ≤0.001) (Table 2)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The tables with the group means are empty in the supplied text, the figures are bars without error bars, and the only printed means are for ODI (an unmodelled index) and clamp glucose disposal (mg/m2/min, a unit the model cannot convert)."
+}

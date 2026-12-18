@@ -1,0 +1,40 @@
+{
+  "paper": "cameronpimblett-2025",
+  "citation": {
+    "authors": "Cameron-Pimblett A, La Rosa C, Davies MC et al.",
+    "title": "Characterization of Turner Syndrome-associated Diabetes Mellitus",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2025,
+    "doi": "10.1210/clinem/dgae357",
+    "pmid": "38961758",
+    "pmcid": "PMC12012693"
+  },
+  "reported": [
+    {
+      "what": "Fasting plasma glucose as median (interquartile range) in POI, TS with normal glucose tolerance, and TS with IGT/DM (Table 2). Median with IQR is not a mean with an SD, so no statistic covers it.",
+      "location": {
+        "where": "Table 2, row 'Fasting glucose, mmol/L' (footnote: median, interquartile range for biochemical outcomes)",
+        "quote": "Fasting glucose, mmol/L | 4.5 (4.4-4.8) | 4.4 (4.2-4.7) | 5.4 (4.5-7.4)"
+      }
+    },
+    {
+      "what": "Fasting insulin and C-peptide as median (IQR) in the same three groups (Table 2). Median with IQR again.",
+      "location": {
+        "where": "Table 2, row 'C-peptide, pmol/L'",
+        "quote": "C-peptide, pmol/L | 506 (453-566) | 422 (322.8-533) | 682 (450-1266)"
+      }
+    },
+    {
+      "what": "The 75 g OGTT was sampled at 0, 60 and 120 min, but the paper prints only the categories (normal glucose tolerance, IGT, DM) and no time-point glucose or insulin values.",
+      "location": {
+        "where": "Results, OGTT screening",
+        "quote": "56 (72.7%) participants had normal glucose tolerance, IGT was diagnosed in 15 of 77 (19.5%), and newly identified DM in 6 of 77 (7.6%)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "All biochemical values are medians with interquartile ranges, and the mean (SD) anthropometrics (BMI, waist, body fat %) are not model markers. No OGTT time-point values are printed, so nothing can be entered."
+}

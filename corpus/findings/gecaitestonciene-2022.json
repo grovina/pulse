@@ -1,0 +1,99 @@
+{
+  "paper": "gecaitestonciene-2022",
+  "citation": {
+    "authors": "Gecaite-Stonciene J, Hughes BM, Kazukauskiene N et al.",
+    "title": "Cortisol response to psychosocial stress, mental distress, fatigue and quality of life in coronary artery disease patients",
+    "journal": "Scientific Reports",
+    "year": 2022,
+    "doi": "10.1038/s41598-022-23712-w",
+    "pmid": "36371452",
+    "pmcid": "PMC9653469"
+  },
+  "population": {
+    "n": 98,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 52.92,
+      "sd": 7.17,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "98 patients with coronary artery disease 1-3 weeks after acute coronary syndrome, in inpatient cardiac rehabilitation (87.8% men). Age is mean ± SD from Table 1. 82.7% took beta-blockers and 43.9% were obese.",
+    "traits": [
+      {
+        "name": "coronary_artery_disease",
+        "what": "individuals with CAD after acute coronary syndrome",
+        "location": {
+          "where": "Methods, Study participants",
+          "quote": "individuals with CAD were recruited within 2–4 days of admission to the inpatient cardiac rehabilitation clinic"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "tsst_baseline_rest",
+      "description": "Seated rest of 10 min before the first saliva sample (T1) of the Trier Social Stress Test session, which ran between 14:30 and 15:30. The stress tasks are not entered. Start hour taken as 14:30 and the arm is cut after the baseline sample.",
+      "duration_min": 20,
+      "start_hour": 14.5,
+      "meals": [],
+      "init": "norm_center",
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "init"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_rest_salivary_cortisol",
+      "description": "Salivary cortisol at baseline rest (T1), after 10 min rest, before the TSST stressors",
+      "marker": "salivary_cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "tsst_baseline_rest"
+      ],
+      "window": {
+        "start_min": 10,
+        "end_min": 11
+      },
+      "value": 5.84,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.2,
+        "n": 98
+      },
+      "location": {
+        "where": "Table 1, Cortisol Measures (nmol/l) during Trier Social Stress Test, row Baseline rest",
+        "quote": "Baseline rest, mean ± SD | 5.84 ± 2.20"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol during and after the TSST (task instruction, public speech, arithmetic task, recovery) and the cortisol responses relative to baseline (Table 1, Figure 1)",
+      "missing": {
+        "kind": "input",
+        "name": "psychosocial_stress"
+      }
+    },
+    {
+      "what": "Regression and correlation of cortisol response with anxiety, Type D personality, fatigue and HRQoL scores (Tables 2-4)",
+      "missing": {
+        "kind": "marker",
+        "name": "questionnaire_scores"
+      }
+    },
+    {
+      "what": "Median with IQR of SF-36 role-limitation scores (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    }
+  ]
+}

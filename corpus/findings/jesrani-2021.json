@@ -1,0 +1,105 @@
+{
+  "paper": "jesrani-2021",
+  "citation": {
+    "authors": "Jesrani G, Gupta M, Kaur J et al.",
+    "title": "One-Hour Postload Plasma Glucose in Obese Indian Adults with Nonalcoholic Fatty Liver Disease: An Observational Study from North India",
+    "journal": "Indian Journal of Endocrinology and Metabolism",
+    "year": 2021,
+    "doi": "10.4103/ijem.ijem_357_21",
+    "pmid": "35300452",
+    "pmcid": "PMC8923315"
+  },
+  "population": {
+    "n": 101,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 38.8,
+      "sd": 8.05,
+      "min": 20.0,
+      "max": 50.0
+    },
+    "bmi": {
+      "mean": 29.7,
+      "sd": 3.34,
+      "min": 25.0,
+      "max": 39.9
+    },
+    "status": "unselected",
+    "description": "101 obese adults (59 women, 42 men) without known diabetes, recruited in a tertiary centre in North India. Age and BMI are mean ± SD with observed ranges from Table 1. Fasting glucose was below 100 mg/dl in all participants, but glucose tolerance was not screened by a test, so the group is unselected.",
+    "traits": [
+      {
+        "name": "nafld",
+        "what": "all participants had fatty liver on ultrasound",
+        "location": {
+          "where": "Abstract",
+          "quote": "All study subjects (100%) had an evidence of FL disease on ultrasound scan."
+        }
+      },
+      {
+        "name": "ancestry_indian",
+        "what": "North Indian adults",
+        "location": {
+          "where": "Discussion",
+          "quote": "indicates the NAFLD-prone body composition of North Indian adults"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Short fasted morning arm for the baseline laboratory values of Table 1; the paper does not state when or in what state they were drawn, so a fasted morning is assumed",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_triglycerides",
+      "description": "Triglycerides of the whole cohort, from the baseline characteristics table (sampling state not stated; entered on a fasted morning)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 206.6,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 83.4,
+        "n": 101
+      },
+      "location": {
+        "where": "Table 1, column 'Total population Mean±SD (range)'",
+        "quote": "TG (mg/dl) | 206.6±83.4 (65-475)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting, 1-hour and 2-hour OGTT plasma glucose: printed only as counts above or below cutoffs by fatty-liver grade (Table 4, Results text, Figure 1 bar chart)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Total cholesterol, HDL, HbA1c, AST, ALT and waist circumference as mean ± SD (Tables 1-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "total_cholesterol"
+      }
+    }
+  ]
+}

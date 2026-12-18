@@ -1,0 +1,125 @@
+{
+  "paper": "tharp-2023",
+  "citation": {
+    "authors": "Tharp WG, Breidenstein MW, Friend AF et al.",
+    "title": "The neuroendocrine stress response compensates for suppression of insulin secretion by volatile anesthetic agents: An observational study",
+    "journal": "Physiological Reports",
+    "year": 2023,
+    "doi": "10.14814/phy2.15603",
+    "pmid": "36808704",
+    "pmcid": "PMC9937792"
+  },
+  "population": {
+    "n": 16,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 59.0,
+      "sd": 11.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 28.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Sixteen adults (11 men, 5 women) scheduled for multi-level spine surgery; 3 had well-controlled type 2 diabetes and 5 had BMI of 30 or more. Age and BMI are mean (SD) from Table 1. Only the preoperative fasting samples are entered."
+  },
+  "protocols": [
+    {
+      "name": "preop_fasted",
+      "description": "Preoperative fasting blood sample taken in the preoperative hold after an overnight fast, before any anesthesia",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "preop_fasting_glucose",
+      "description": "Preoperative fasting glucose. The text prints '6.0 ± 0.2 mM' without a label. It is read as SEM because the Figure 2 caption says the data are mean ± SEM.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "preop_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, Perioperative circulating glucose, insulin, and cortisol concentrations (Figure 2a)",
+        "quote": "Preoperative fasting glucose averaged 6.0 ± 0.2 mM"
+      }
+    },
+    {
+      "id": "preop_fasting_insulin",
+      "description": "Preoperative baseline insulin. The text prints '74.2 ± 5.5 pm' without a label. It is read as SEM because the Figure 2 caption says the data are mean ± SEM.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "preop_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 74.2,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.5,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, Perioperative circulating glucose, insulin, and cortisol concentrations (Figure 2c)",
+        "quote": "baseline averages of 74.2 ± 5.5 pm"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose, insulin, C-peptide and cortisol during volatile-agent general anesthesia and surgery (suppressed insulin secretion, glucose rise to 7.8 mM in PACU; Figures 2 and 3)",
+      "missing": {
+        "kind": "input",
+        "name": "volatile_anesthesia"
+      }
+    },
+    {
+      "what": "Preoperative cortisol (375 ± 47 nM), where the text does not label the spread",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Insulin secretion rates by C-peptide deconvolution, hepatic insulin extraction and insulin-to-glucose ratio over time (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Targeted plasma metabolomics (tryptophan, taurine, glutamate, pyruvate and others; Tables 3 and 4, Figure 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "metabolomics_panel"
+      }
+    }
+  ]
+}

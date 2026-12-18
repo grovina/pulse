@@ -1,0 +1,32 @@
+{
+  "paper": "esme-2026",
+  "citation": {
+    "authors": "Esme C, Van Assche E, Hohoff C et al.",
+    "title": "OGTT-Defined Insulin Resistance in Adults With Schizophrenia and Schizoaffective Disorder: Comparing Clozapine versus other Antipsychotics",
+    "journal": "European Psychiatry",
+    "year": 2026,
+    "doi": "10.1192/j.eurpsy.2026.10532",
+    "pmcid": "PMC13441572"
+  },
+  "reported": [
+    {
+      "what": "Mean OGTT-derived insulin resistance index (MIR) across 379 patients with schizophrenia or schizoaffective disorder, mean 2.62 and SD 2.12. The text available is the abstract only. It prints no glucose or insulin values at any OGTT time point, and no index values for the clozapine and non-clozapine groups.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Insulin resistance was measured with OGTT (MIR= 2.62; SD = 2.12)."
+      }
+    },
+    {
+      "what": "Clozapine group against other-antipsychotic group on OGTT insulin resistance, adjusted for duration of illness, age and sex. The result is a test statistic only, with no group means.",
+      "location": {
+        "where": "Abstract",
+        "quote": "insulin resistance as measured with OGTT was not statistically significant between patients treated with clozapine and patients treated with other antipsychotics (F(1, 360) = 1.71; p > 0.10)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The text available is the abstract only and does not print the OGTT load or sampling times or any glucose or insulin value, so no protocol or finding can be written. The one number it gives is a composite MIR index with an unspecified definition."
+}

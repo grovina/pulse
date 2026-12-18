@@ -1,0 +1,327 @@
+{
+  "paper": "mixaki-2026",
+  "citation": {
+    "authors": "Mixaki I, Prokopakis MG, Dimakopoulos G et al.",
+    "title": "One-Hour Post-Load Glucose Is Associated with Multisystem Complications in People Living with Obesity",
+    "journal": "Biomolecules",
+    "year": 2026,
+    "doi": "10.3390/biom16020268",
+    "pmid": "41750337",
+    "pmcid": "PMC12938055"
+  },
+  "population": {
+    "n": 47,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 47.53,
+      "sd": 11.29,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 37.01,
+      "sd": 7.14,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "47 adults with obesity (BMI >=30) without type 2 diabetes, at their first visit to university-hospital obesity clinics. Sex split is not printed. Age and BMI are mean (SD) from Results 3.1. 42.6% had impaired glucose tolerance on OGTT.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "75 g anhydrous glucose in water after an overnight fast; venous plasma glucose and insulin at 0, 60 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt_hypertension",
+      "description": "The same 75 g OGTT in the 18 participants with arterial hypertension",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "population": {
+        "bmi": {
+          "mean": 40.9,
+          "sd": 7.75,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "hypertension",
+            "what": "arterial hypertension: prior clinical diagnosis or use of antihypertensive medication",
+            "location": {
+              "where": "Methods 2.2",
+              "quote": "arterial hypertension was defined by a prior clinical diagnosis or use of antihypertensive medication"
+            }
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt_no_hypertension",
+      "description": "The same 75 g OGTT in the 29 participants without arterial hypertension (47 minus 18)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "population": {
+        "bmi": {
+          "mean": 34.59,
+          "sd": 5.62,
+          "min": null,
+          "max": null
+        },
+        "traits": []
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Plasma glucose at fasting, 1 h and 2 h of the 75 g OGTT, mean and SD, whole cohort",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 102.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 20.0,
+            "n": 47
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 156.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 56.2,
+            "n": 47
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 108.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 45.2,
+            "n": 47
+          }
+        }
+      ],
+      "location": {
+        "where": "Results 3.1, paragraph 2",
+        "quote": "Mean fasting plasma glucose was 102.10 ± 20.00 mg/dL. During OGTT, plasma glucose concentrations increased to 156.90 ± 56.20 mg/dL at 1 h and declined to 108.50 ± 45.20 mg/dL at 2 h."
+      }
+    },
+    {
+      "id": "ogtt_insulin_curve",
+      "description": "Plasma insulin at fasting, 1 h and 2 h of the 75 g OGTT, mean and SD, whole cohort",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "μIU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 24.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 27.8,
+            "n": 47
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 125.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 153.9,
+            "n": 47
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 75.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 59.8,
+            "n": 47
+          }
+        }
+      ],
+      "location": {
+        "where": "Results 3.1, paragraph 2",
+        "quote": "from 24.30 ± 27.80 μIU/mL at fasting to 125.30 ± 153.90 μIU/mL at 1 h, remaining elevated at 75.00 ± 59.80 μIU/mL at 2 h"
+      }
+    },
+    {
+      "id": "htn_glucose_1h",
+      "description": "1 h post-load glucose in participants with arterial hypertension",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_hypertension"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 196.44,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 61.46,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 2, row 'Arterial hypertension', column Presence of Complication",
+        "quote": "Arterial hypertension | 132.38 ± 35.70 | 196.44 ± 61.46 | <0.001"
+      }
+    },
+    {
+      "id": "no_htn_glucose_1h",
+      "description": "1 h post-load glucose in participants without arterial hypertension",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_no_hypertension"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 132.38,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 35.7,
+        "n": 29
+      },
+      "location": {
+        "where": "Table 2, row 'Arterial hypertension', column Absence of Complication",
+        "quote": "Arterial hypertension | 132.38 ± 35.70 | 196.44 ± 61.46 | <0.001"
+      }
+    },
+    {
+      "id": "htn_insulin_2h",
+      "description": "2 h post-load insulin in participants with arterial hypertension",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_hypertension"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 108.91,
+      "unit": "μIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 74.91,
+        "n": 18
+      },
+      "location": {
+        "where": "Results 3.3, paragraph 1",
+        "quote": "108.91 ± 74.91 μIU/mL vs. 56.36 ± 40.02 μIU/mL, p = 0.017"
+      }
+    },
+    {
+      "id": "no_htn_insulin_2h",
+      "description": "2 h post-load insulin in participants without arterial hypertension",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_no_hypertension"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 56.36,
+      "unit": "μIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 40.02,
+        "n": 29
+      },
+      "location": {
+        "where": "Results 3.3, paragraph 1",
+        "quote": "108.91 ± 74.91 μIU/mL vs. 56.36 ± 40.02 μIU/mL, p = 0.017"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "1 h glucose by presence or absence of dyslipidemia, MASLD, IGT, OHS/COPD, urinary incontinence, CKD and PCOS (Table 2). These groups overlap with each other and with hypertension, and are not separate arms the model can tell apart.",
+      "missing": {
+        "kind": "population",
+        "name": "overlapping_complication_groups"
+      }
+    },
+    {
+      "what": "Fasting and 2 h glucose by complication status, and glucose curves by hypertension and MASLD status (Figures 1 and 2). Values are not printed in the text or tables, and the figures were not read.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Body weight, hematocrit, ESR, platelets, CRP, GGT and fibrosis score by complication (Results 3.4)",
+      "missing": {
+        "kind": "marker",
+        "name": "hematology_and_liver_enzymes"
+      }
+    }
+  ]
+}

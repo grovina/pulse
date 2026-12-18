@@ -1,0 +1,46 @@
+{
+  "paper": "shukla-2022",
+  "citation": {
+    "authors": "Shukla AP, Karan A, Graves M et al.",
+    "title": "LBSUN307 A Randomized Controlled Pilot Study Of The Food Order Behavioral Intervention In Prediabetes",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2022,
+    "doi": "10.1210/jendso/bvac150.604",
+    "pmcid": "PMC9629412"
+  },
+  "reported": [
+    {
+      "what": "Change in HbA1c over the 16-week food-order intervention, food-order (FO) group",
+      "location": {
+        "where": "Abstract, results paragraph",
+        "quote": "there was a trend towards improvement in HbA1c (-0.1 ±0.2, p=0. 054)"
+      }
+    },
+    {
+      "what": "Change in body weight over 16 weeks in the FO group",
+      "location": {
+        "where": "Abstract, results paragraph",
+        "quote": "Within FO group, body wt declined (-3.6 ±5.7 lbs, p=0. 017; -1.8% ±2.8, p=0. 012)"
+      }
+    },
+    {
+      "what": "Change in body weight and HbA1c over 16 weeks in the control group",
+      "location": {
+        "where": "Abstract, results paragraph",
+        "quote": "Control group wt changed (-2.6 ±6.8 lbs, p=0.102; -1.6% ±3.5, p=0. 048) without altering HbA1c (-0. 03 ±0.3, p=0.605)"
+      }
+    },
+    {
+      "what": "Oral glucose tolerance at baseline and week 16 was tested, but the abstract prints no glucose or insulin values.",
+      "location": {
+        "where": "Abstract, methods",
+        "quote": "Oral GT was tested at baseline and week 16."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "timescale",
+    "name": "weeks_of_training"
+  },
+  "detail": "The only numbers printed are changes in HbA1c and body weight over a 16-week behavioral intervention. The model has no HbA1c or body-weight series and does not simulate weeks-long interventions. The OGTT results are not printed in the abstract."
+}

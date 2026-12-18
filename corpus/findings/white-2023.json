@@ -1,0 +1,237 @@
+{
+  "paper": "white-2023",
+  "citation": {
+    "authors": "White SL, Koulman A, Ozanne SE et al.",
+    "title": "Towards Precision Medicine in Gestational Diabetes: Pathophysiology and Glycemic Patterns in Pregnant Women With Obesity",
+    "journal": "The Journal of Clinical Endocrinology and Metabolism",
+    "year": 2023,
+    "doi": "10.1210/clinem/dgad168",
+    "pmid": "36950879",
+    "pmcid": "PMC10807907"
+  },
+  "population": {
+    "n": 867,
+    "sex": "female",
+    "age_years": {
+      "mean": 30.3,
+      "sd": 5.7,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "867 pregnant women with obesity (BMI >=30) from the UPBEAT trial, assessed with a 75 g OGTT at about 28 weeks. Age is the euglycemic group's (Table 1), which is the larger group. BMI is printed only as median (IQR), so it is null.",
+    "traits": [
+      {
+        "name": "pregnancy",
+        "what": "pregnant women at about 28 weeks' gestation",
+        "location": {
+          "where": "Abstract",
+          "quote": "867 pregnant women with obesity (body mass index ≥ 30 kg/m2)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_euglycemic",
+      "description": "75 g OGTT at about 28 weeks' gestation after a fast of at least 10 h; glucose sampled at 0, 60 and 120 min. Euglycemic women (Group 1).",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 30.3,
+          "sd": 5.7,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "pregnancy",
+            "what": "pregnant women at about 28 weeks' gestation",
+            "location": {
+              "where": "Abstract",
+              "quote": "867 pregnant women with obesity (body mass index ≥ 30 kg/m2)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_gdm",
+      "description": "The same 75 g OGTT in women diagnosed with GDM (Groups 2-4 pooled) by IADPSG/WHO thresholds.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 31.9,
+          "sd": 4.7,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "pregnancy",
+            "what": "pregnant women at about 28 weeks' gestation",
+            "location": {
+              "where": "Abstract",
+              "quote": "867 pregnant women with obesity (body mass index ≥ 30 kg/m2)"
+            }
+          },
+          {
+            "name": "gestational_diabetes",
+            "what": "women who developed GDM (n = 241) by WHO criteria at the OGTT",
+            "location": {
+              "where": "Abstract",
+              "quote": "In women who developed GDM (n = 241)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "euglycemic_glucose_curve",
+      "description": "Plasma glucose at 0, 60 and 120 min of the 75 g OGTT in euglycemic women with obesity (mean, SD). The 1 h value is missing for 40 women across the cohort, so the group n is approximate.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_euglycemic"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.3,
+            "n": 626
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 7.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.4,
+            "n": 626
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.1,
+            "n": 626
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column Euglycaemic women (Group 1), glucose rows",
+        "quote": "Fasting glucose (mmol/L) | 4.5 (0.3) ; 1 hour glucose (mmol/L) | 7.2 (1.4) ; 2 hours glucose (mmol/L) | 5.5 (1.1)"
+      }
+    },
+    {
+      "id": "gdm_glucose_curve",
+      "description": "Plasma glucose at 0, 60 and 120 min of the 75 g OGTT in women with GDM (Groups 2-4 pooled; mean, SD). The 1 h value is missing for some women, so the group n is approximate.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_gdm"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.6,
+            "n": 241
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 10.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.1,
+            "n": 241
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 7.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.8,
+            "n": 241
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column Women with gestational diabetes (Groups 2-4), glucose rows",
+        "quote": "Fasting glucose (mmol/L) | 5.3 (0.6) ; 1 hour glucose (mmol/L) | 10.0 (2.1) ; 2 hours glucose (mmol/L) | 7.1 (1.8)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose at 0, 60 and 120 min in the three hyperglycemia-pattern subgroups (Table 1). The groups are defined by those same glucose values.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Fasting insulin, C-peptide, leptin, triglycerides and cholesterol, printed as median (IQR) (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "HOMA2b and HOMA2s insulin secretion and sensitivity indices by group (Table 1, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_indices"
+      }
+    },
+    {
+      "what": "Lipidomic species abundance by glycemia pattern (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "lipidomic_species"
+      }
+    }
+  ]
+}

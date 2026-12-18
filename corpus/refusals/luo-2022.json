@@ -1,0 +1,33 @@
+{
+  "paper": "luo-2022",
+  "citation": {
+    "authors": "Luo P, Fan Y, Xiong Y et al.",
+    "title": "Genetic variants of the GLP-1R gene affect the susceptibility and glucose metabolism of gestational diabetes mellitus: a two-center nested case-control study",
+    "journal": "Diabetology & Metabolic Syndrome",
+    "year": 2022,
+    "doi": "10.1186/s13098-022-00963-1",
+    "pmid": "36528605",
+    "pmcid": "PMC9759872"
+  },
+  "reported": [
+    {
+      "what": "OGTT fasting, 1-h and 2-h glucose and insulin, Matsuda index, IGI60 and DI by rs6458093 genotype (pooled GDM and NGT women). Figure 2 shows bars with axes carrying no units. Only a few bars are labelled in the image: 1hPG for AA and AG+GG, and DI and IGI60 as median (IQR). The n per genotype is not printed for the insulin-based measures.",
+      "location": {
+        "where": "Results, Effects of GLP-1R polymorphisms on glucose metabolism and beta cell function; Figure 2",
+        "quote": "genotype AG + GG of rs6458093 (A > G) showed significantly lower IGI60 and DI than genotype AA, as well as significantly higher 1hPG"
+      }
+    },
+    {
+      "what": "The same OGTT parameters by rs3765467 genotype, with no significant differences (bars only, no unit and no labels)",
+      "location": {
+        "where": "Results; Figure 3",
+        "quote": "No significant difference in metabolic parameters was found among different genotypes of rs3765467"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unit_not_printed"
+  },
+  "detail": "The OGTT glucose and insulin values by genotype appear only in figures whose axes print no unit, with no n per genotype for the insulin subset. A few labelled values are mean ± unlabelled spread or median (IQR). The text and tables hold only odds ratios and genotype counts."
+}

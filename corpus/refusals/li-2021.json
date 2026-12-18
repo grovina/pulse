@@ -1,0 +1,33 @@
+{
+  "paper": "li-2021",
+  "citation": {
+    "authors": "Li L, Spranger L, Stobäus N et al.",
+    "title": "Fetuin-B, a potential link of liver-adipose tissue cross talk during diet-induced weight loss–weight maintenance",
+    "journal": "Nutrition & Diabetes",
+    "year": 2021,
+    "doi": "10.1038/s41387-021-00174-z",
+    "pmid": "34611132",
+    "pmcid": "PMC8492646"
+  },
+  "reported": [
+    {
+      "what": "Circulating Fetuin-B fell during the 12-week dietary weight loss (median and IQR). Fetuin-B is the paper's main measured marker, and the model has no series for it.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Fetuin-B decreased during dietary weight loss (4.2 (3.5–4.9) vs. 3.8 (3.2–4.6) µg/ml; p = 2.1 × 10−5)."
+      }
+    },
+    {
+      "what": "Fetuin-B and Fetuin-A levels at months -3, 0, 12 and 18 as estimated marginal means with 95% CI. HOMA-IR, ISIClamp and FFASupp are given the same way. The clamp insulin level is not printed and no fasting glucose or insulin is given, so the clamp FFA suppression cannot be entered as a finding.",
+      "location": {
+        "where": "Table 2",
+        "quote": "Fetuin-B [µg/ml] | 4.4 (4.1–4.6)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "fetuin_b"
+  },
+  "detail": "The paper's findings are about circulating Fetuin-B, which the model has no series for. The other outputs are correlations of Fetuin-B changes with HOMA-IR and FFA suppression (Figure 1), model-adjusted estimated marginal means, and regression coefficients; none of these are enterable. The clamp insulin plateau is not printed, so the FFA suppression cannot be written as a protocol."
+}

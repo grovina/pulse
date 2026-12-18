@@ -1,0 +1,239 @@
+{
+  "paper": "guzman-2025",
+  "citation": {
+    "authors": "Guzman E, Edirisinghe I, Wilcox ML et al.",
+    "title": "Effects of Diets Containing Beef Compared with Poultry on Pancreatic β-Cell Function and Other Cardiometabolic Health Indicators in Males and Females with Prediabetes: A Randomized, Crossover Trial",
+    "journal": "Current Developments in Nutrition",
+    "year": 2025,
+    "doi": "10.1016/j.cdnut.2025.107589",
+    "pmid": "41377490",
+    "pmcid": "PMC12686909"
+  },
+  "population": {
+    "n": 24,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 46.4,
+      "sd": 13.8,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 29.9,
+      "sd": 3.97,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "24 evaluable adults (17 males, 7 females) with overweight or obesity and prediabetes (fasting glucose 100-125 mg/dL or HbA1c 5.7-6.4%), enrolled age 18-74 y and BMI 25.0-39.9. Age and BMI are the Table 1 overall mean (SEM). I computed SD as SEM x sqrt(24): age 2.82 -> 13.8, BMI 0.81 -> 3.97.",
+    "traits": [
+      {
+        "name": "prediabetes",
+        "what": "prediabetes (fasting plasma glucose of 100-125 mg/dL or HbA1c of 5.7%-6.4% at screening)",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "and prediabetes (fasting plasma glucose of 100–125 mg/dL or HbA1c of 5.7%–6.4% at screening)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_beef",
+      "description": "Overnight-fasted blood sample at the start of the MMTT visit after 28 d of beef entrees (sample taken 15 min before the test meal; the test meal is not entered). Short fasted arm.",
+      "duration_min": 15,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "fasted_poultry",
+      "description": "Overnight-fasted blood sample at the start of the MMTT visit after 28 d of poultry entrees (sample taken 15 min before the test meal; the test meal is not entered). Short fasted arm.",
+      "duration_min": 15,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "beef_fasting_glucose",
+      "description": "Fasting plasma glucose, end of beef condition, least squares geometric mean (95% CI). Model window is the 15 min fasted arm.",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasted_beef"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 117,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 114,
+        "high": 120,
+        "level": 95,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 4, row 'Fasting glucose', Beef column (LSGM, 95% CI)",
+        "quote": "Fasting glucose (mg/dL) | 112 (104, 121) | 117 (114, 120) | 114 (111, 117) | 0.172"
+      }
+    },
+    {
+      "id": "poultry_fasting_glucose",
+      "description": "Fasting plasma glucose, end of poultry condition, least squares geometric mean (95% CI). Model window is the 15 min fasted arm.",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasted_poultry"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 114,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 111,
+        "high": 117,
+        "level": 95,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 4, row 'Fasting glucose', Poultry column (LSGM, 95% CI)",
+        "quote": "Fasting glucose (mg/dL) | 112 (104, 121) | 117 (114, 120) | 114 (111, 117) | 0.172"
+      }
+    },
+    {
+      "id": "beef_fasting_insulin",
+      "description": "Fasting insulin, end of beef condition, least squares geometric mean (95% CI). Model window is the 15 min fasted arm.",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasted_beef"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 7.31,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 6.5,
+        "high": 8.22,
+        "level": 95,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 4, row 'Fasting insulin', Beef column (LSGM, 95% CI)",
+        "quote": "Fasting insulin (μIU/mL) | 7.41 (4.19, 13.1) | 7.31 (6.50, 8.22) | 7.37 (6.56, 8.29) | 0.890"
+      }
+    },
+    {
+      "id": "poultry_fasting_insulin",
+      "description": "Fasting insulin, end of poultry condition, least squares geometric mean (95% CI). Model window is the 15 min fasted arm.",
+      "marker": "insulin",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "fasted_poultry"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 15
+      },
+      "value": 7.37,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 6.56,
+        "high": 8.29,
+        "level": 95,
+        "n": 24
+      },
+      "location": {
+        "where": "Table 4, row 'Fasting insulin', Poultry column (LSGM, 95% CI)",
+        "quote": "Fasting insulin (μIU/mL) | 7.41 (4.19, 13.1) | 7.31 (6.50, 8.22) | 7.37 (6.56, 8.29) | 0.890"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Baseline-visit (pre-diet) fasting values and AUCs, printed as geometric mean (-1 SD, +1 SD) (Table 4). The interval is not a CI or an SD of the logs.",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Total AUC0-180 min of glucose and insulin by condition (Table 4). The Methods give samples at -15, 30, 60, 120 and 180 min, but Figure 3 plots 0, 30, 60, 120 and 180 min, and the paper does not say which minutes the AUC used.",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Incremental AUC of glucose, insulin, C-peptide, glucagon, GLP-1 and GIP, and the iAUC C-peptide/iAUC glucose primary outcome (Table 4). Incremental areas are given as geometric means, which the contract does not carry.",
+      "missing": {
+        "kind": "operator",
+        "name": "geometric_incremental_area"
+      }
+    },
+    {
+      "what": "Fasting C-peptide and fasting and total AUC of glucagon and GIP, and tAUC C-peptide (Table 4)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "GLP-1 fasting level, tAUC and iAUC (Table 4). The level is assay-dependent.",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Glucose, insulin and C-peptide post-meal time-course curves at 0, 30, 60, 120 and 180 min, as plotted (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "MISI, HOMA-IR, HOMA-beta and disposition indices (Table 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index"
+      }
+    },
+    {
+      "what": "Lipoprotein lipids (total, LDL, HDL and non-HDL cholesterol, triglycerides) and inflammation markers (hs-CRP, IL-6, fibrinogen, TNF-alpha) (Table 6)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "The 28-day beef versus poultry entree diet itself, free-living with its habitual diet, and the SFA and macronutrient differences between conditions (Table 3). The protocols enter only the fasted sample, not the 28-day diet.",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_dietary_intervention"
+      }
+    }
+  ]
+}

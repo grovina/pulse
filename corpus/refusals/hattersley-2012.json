@@ -1,0 +1,40 @@
+{
+  "paper": "hattersley-2012",
+  "citation": {
+    "authors": "Hattersley JG, Möhlig M, Roden M et al.",
+    "title": "Quantifying the Improvement of Surrogate Indices of Hepatic Insulin Resistance Using Complex Measurement Techniques",
+    "journal": "PLoS ONE",
+    "year": 2012,
+    "doi": "10.1371/journal.pone.0039029",
+    "pmid": "22761721",
+    "pmcid": "PMC3382235"
+  },
+  "reported": [
+    {
+      "what": "Fasting endogenous glucose production (tracer) in 77 overweight/obese people with the metabolic syndrome, printed as mean±value with no statement of whether the value is SD or SEM",
+      "location": {
+        "where": "Table 1, row 'Fasting EGP basal', Baseline column",
+        "quote": "Fasting EGP basal (mg·kg−1·min−1) | 1.65±0.02"
+      }
+    },
+    {
+      "what": "Fasting plasma glucose and insulin at baseline, with the same unlabelled ± spread",
+      "location": {
+        "where": "Table 1, rows 'Fasting plasma glucose' and 'Fasting plasma insulin', Baseline column",
+        "quote": "Fasting plasma glucose (mg/dl) | 86.1±0.9"
+      }
+    },
+    {
+      "what": "EGP under euglycemic-hyperinsulinemic clamp (insulin infused at 40 mU/m2/min, with no measured plasma insulin plateau printed) and basal EGP, with unlabelled ± spread",
+      "location": {
+        "where": "Methods, Stable Isotope Studies",
+        "quote": "1.64±0.02 mg·kg–1·min–1 (baseline) vs 0.26±0.03 mg·kg–1·min–1 (steady state)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "Every marker value in the paper carries a bare ± whose kind (SD or SEM) is never stated in the text, table footnotes or captions, so no finding can be entered without guessing the uncertainty."
+}

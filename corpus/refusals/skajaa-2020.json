@@ -1,0 +1,40 @@
+{
+  "paper": "skajaa-2020",
+  "citation": {
+    "authors": "Skajaa GO, Fuglsang J, Knorr S et al.",
+    "title": "Changes in insulin sensitivity and insulin secretion during pregnancy and post partum in women with gestational diabetes",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2020,
+    "doi": "10.1136/bmjdrc-2020-001728",
+    "pmid": "33115822",
+    "pmcid": "PMC7594208"
+  },
+  "reported": [
+    {
+      "what": "M-value (glucose infusion rate in the last 30 min of a hyperinsulinaemic euglycaemic clamp) in eight women with GDM in late pregnancy, early post partum and late post partum. The clamp is given as an insulin infusion rate only. The paper prints no plasma insulin level for it (steady-state insulin is only given inside the ISI ratio), so the insulin_clamp input cannot be set.",
+      "location": {
+        "where": "Methods, Design",
+        "quote": "The clamp was started at t=60 with an insulin infusion rate of 1.0 mU/kg/min (Insuman Rapid, Sanofi, France) until t=180 min."
+      }
+    },
+    {
+      "what": "Insulin sensitivity (M-value) by visit: late pregnancy 1.9±0.1, early post partum 3.8±0.4, late post partum 3.8±0.3. The SE label and the mg/kg/min unit are printed. It is the result of the clamp described above, so it cannot be entered without the plasma insulin level.",
+      "location": {
+        "where": "Results, Insulin sensitivity",
+        "quote": "MLP) (1.9±0.1) compared with insulin sensitivity post partum (MEPP=3.8±0.4 and MLPP=3.8±0.3"
+      }
+    },
+    {
+      "what": "Table 2 fasting baseline values (glucose, insulin, C-peptide, glucagon, leptin, blood pressure) by visit are printed as mean±SE with no unit. Figure 2 plots IVGTT insulin, C-peptide and glucose curves with no error bars, and the figure is too small to read values from.",
+      "location": {
+        "where": "Table 2",
+        "quote": "Plasma glucose | 5.2±0.1 | 5.1±0.1 | 5.0±0.1"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "insulin_infusion_rate"
+  },
+  "detail": "The clamp is described only by an insulin infusion rate (1.0 mU/kg/min) and no measured plasma insulin level is printed. Every other table value is printed without a unit and Figure 2 has no error bars, so nothing can be entered."
+}

@@ -1,0 +1,428 @@
+{
+  "paper": "beals-2019",
+  "citation": {
+    "authors": "Beals E, Kamita SG, Sacchi R et al.",
+    "title": "Addition of milk fat globule membrane-enriched supplement to a high-fat meal attenuates insulin secretion and induction of soluble epoxide hydrolase gene expression in the postprandial state in overweight and obese subjects",
+    "journal": "Journal of Nutritional Science",
+    "year": 2019,
+    "doi": "10.1017/jns.2019.11",
+    "pmid": "31080589",
+    "pmcid": "PMC6498758"
+  },
+  "population": {
+    "n": 36,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 42.9,
+      "sd": 13.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 31.7,
+      "sd": 2.6,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Thirty-six non-diabetic overweight or obese adults (17 men, 19 women, aged 18-65 y) with metabolic syndrome traits (overweight BMI 25-29.9 with at least two MetS traits, or obese BMI 30-39.9 with any number). Randomised, double-blind crossover. Age and BMI are the mean (SD) from Table 2."
+  },
+  "protocols": [
+    {
+      "name": "wc_meal",
+      "description": "Morning high-fat whipping cream smoothie (whey protein isolate, raspberry sorbet, anhydrous cream) plus a thin slice of bagel with preserves, eaten within 20 min after a 10-12 h fast; Table 1 means: 83.5 g carbohydrate, 68.0 g fat, 42.9 g protein. Blood at 0, 1, 3 and 6 h.",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 83.5,
+          "fat_g": 68.0,
+          "protein_g": 42.9,
+          "fat_g_by_type": {
+            "saturated": 41.6,
+            "monounsaturated": 19.4,
+            "polyunsaturated": 3.2
+          },
+          "fat_source": "anhydrous cream (99.8 % dairy fat)",
+          "protein_source": "mixed",
+          "form": "mixed",
+          "food": "whipping cream smoothie with whey, sorbet; bagel with preserves"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "wc_mfgm_meal",
+      "description": "The same meal with 10 % by weight BPC50 MFGM-enriched powder in the smoothie, replacing 31 % of the fat; Table 1 means: 84.0 g carbohydrate, 67.9 g fat, 43.4 g protein. Blood at 0, 1, 3 and 6 h.",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 84.0,
+          "fat_g": 67.9,
+          "protein_g": 43.4,
+          "fat_g_by_type": {
+            "saturated": 40.6,
+            "monounsaturated": 19.3,
+            "polyunsaturated": 3.7
+          },
+          "fat_source": "anhydrous cream plus BPC50 MFGM-enriched powder",
+          "protein_source": "mixed",
+          "form": "mixed",
+          "food": "WC+MFGM smoothie with whey, sorbet; bagel with preserves"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "wc_insulin_curve",
+      "description": "Serum insulin at 0, 1 and 3 h after the whipping cream meal, mean and SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "wc_meal"
+      ],
+      "unit": "μU/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 15.59,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 11.09,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 84.72,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 68.14,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 39.94,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 35.82,
+            "n": 36
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, row Insulin (columns Baseline, 1 h, 3 h)",
+        "quote": "Insulin (μU/ml)* | 15·59 | 11·09 | 84·72 | 68·14 | 39·94 | 35·82"
+      }
+    },
+    {
+      "id": "wc_mfgm_insulin_curve",
+      "description": "Serum insulin at 0, 1 and 3 h after the whipping cream + MFGM meal, mean and SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "wc_mfgm_meal"
+      ],
+      "unit": "μU/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 14.38,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.11,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 52.03,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 54.43,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 35.63,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 24.35,
+            "n": 36
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 4, row Insulin (columns Baseline, 1 h, 3 h)",
+        "quote": "Insulin (μU/ml)* | 14·38 | 8·11 | 52·03 | 54·43 | 35·63 | 24·35"
+      }
+    },
+    {
+      "id": "wc_glucose_curve",
+      "description": "Glucose at 0, 1, 3 and 6 h after the whipping cream meal, mean and SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "wc_meal"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 90.47,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 10.73,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 80.25,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 19.3,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 87.44,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 11.79,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 85.81,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.8,
+            "n": 36
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, row Glucose",
+        "quote": "Glucose (mg/dl)* | 90·47 | 10·73 | 80·25 | 19·30 | 87·44 | 11·79 | 85·81 | 5·80"
+      }
+    },
+    {
+      "id": "wc_mfgm_glucose_curve",
+      "description": "Glucose at 0, 1, 3 and 6 h after the whipping cream + MFGM meal, mean and SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "wc_mfgm_meal"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 87.88,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 16.33,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 75.06,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 21.84,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 88.83,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 9.83,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 88.33,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 7.23,
+            "n": 36
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 4, row Glucose",
+        "quote": "Glucose (mg/dl)* | 87·88 | 16·33 | 75·06 | 21·84 | 88·83 | 9·83 | 88·33 | 7·23"
+      }
+    },
+    {
+      "id": "wc_tag_curve",
+      "description": "Triglycerides at 0, 1, 3 and 6 h after the whipping cream meal, mean and SD",
+      "marker": "triglycerides",
+      "statistic": "curve",
+      "protocols": [
+        "wc_meal"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 135.08,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 78.62,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 193.64,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 88.41,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 248.08,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 138.4,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 202.97,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 110.45,
+            "n": 36
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, row TAG",
+        "quote": "TAG (mg/dl)* | 135·08 | 78·62 | 193·64 | 88·41 | 248·08 | 138·40 | 202·97 | 110·45"
+      }
+    },
+    {
+      "id": "wc_mfgm_tag_curve",
+      "description": "Triglycerides at 0, 1, 3 and 6 h after the whipping cream + MFGM meal, mean and SD",
+      "marker": "triglycerides",
+      "statistic": "curve",
+      "protocols": [
+        "wc_mfgm_meal"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 130.05,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 67.06,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 184.44,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 78.01,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 243.31,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 104.38,
+            "n": 36
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 206.06,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 106.93,
+            "n": 36
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 4, row TAG",
+        "quote": "TAG (mg/dl)* | 130·05 | 67·06 | 184·44 | 78·01 | 243·31 | 104·38 | 206·06 | 106·93"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Insulin iAUC 1-3 h, WC against WC+MFGM, plotted as means with SE bars (Figure 2); the tabulated insulin curves are entered instead",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Cytokines and vascular markers (IL-6, IL-8, IL-18, TNF-α, CRP, SAA, LBP, MCP-1, sICAM-1, sVCAM-1) at 0, 1, 3 and 6 h (Tables 3 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_cytokines"
+      }
+    },
+    {
+      "what": "Total, HDL, LDL and non-HDL cholesterol and Chol:HDL ratio at 0, 1, 3 and 6 h (Tables 3 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Lymphocyte gene expression fold changes, including EPHX2 and the Chol:HDL x treatment effect modification of CD14 and LTBR (Table 5, Figures 4 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "gene_expression"
+      }
+    },
+    {
+      "what": "Median EPHX2 fold change with interquartile range, and medians with ranges for IL-18 and LBP iAUC (Results, Figure 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Meal differences in fatty acid chain composition (butyric to linolenic acid, Table 1) and the MFGM phospholipid and protein components",
+      "missing": {
+        "kind": "input",
+        "name": "fatty_acid_detail"
+      }
+    }
+  ]
+}

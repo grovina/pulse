@@ -1,0 +1,120 @@
+{
+  "paper": "xu-2010",
+  "citation": {
+    "authors": "Xu P, Wu Y, Zhu Y et al.",
+    "title": "Prognostic Performance of Metabolic Indexes in Predicting Onset of Type 1 Diabetes",
+    "journal": "Diabetes Care",
+    "year": 2010,
+    "doi": "10.2337/dc10-0802",
+    "pmid": "20807869",
+    "pmcid": "PMC2992179"
+  },
+  "population": {
+    "n": 133,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 12.79,
+      "sd": 9.23,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "The 133 nonprogressors of the 186 placebo-arm DPT-1 subjects (ICA+ and IAA+ relatives of people with type 1 diabetes, normal FPIR and normal glucose tolerance). Age is the mean ± SD printed in Table 1 for this group. BMI is printed only as a z score, so it is left null. Nonprogressors are used as the arm because progressors are defined by a later outcome. Their sex split is 77 male and 56 female.",
+    "traits": [
+      {
+        "name": "islet_autoantibody_positive",
+        "what": "ICA+ and IAA+ relatives of people with type 1 diabetes, with normal glucose tolerance",
+        "location": {
+          "where": "Results, paragraph 1",
+          "quote": "By design, subjects were ICA+ and IAA+ with a normal FPIR and normal glucose tolerance (n = 186)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_fasting",
+      "description": "Fasting sample at the start of the OGTT, after an overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_fasting_glucose_nonprogressors",
+      "description": "Fasting plasma glucose at the OGTT in nonprogressors (mean ± SD, Table 1)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_fasting"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 86.18,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 7.85,
+        "n": 133
+      },
+      "location": {
+        "where": "Table 1, OGTT, row 'Fasting glucose (mg/dl)', Nonprogressor column",
+        "quote": "Fasting glucose (mg/dl) | 86.26 ± 7.69 | 86.18 ± 7.85"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "OGTT 2-h glucose (Table 1, 113.25 ± 18.71 in progressors and 102.75 ± 19.17 in nonprogressors). The dose was 1.75 g/kg to a maximum of 75 g, and the group's body weight is not printed, so the load in grams cannot be written.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Progressor arm values (Table 1), a group defined by later disease onset",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "IVGTT fasting glucose and insulin, FPIR, HOMA-IR and FPIR/HOMA-IR. The IVGTT bolus is 0.5 g/kg (max 35 g) and body weight is not printed. The fasting insulin and HOMA values are from minutes -10 and -4, so they are not clean baseline arms.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "OGTT peak C-peptide and AUC C-peptide (Table 1), with sampling times given only in Methods. The AUC C-peptide SD for nonprogressors is printed as 21.698, which is ambiguous.",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "ROC AUCs, optimal cutoffs, sensitivity, specificity, PPV, NPV and hazard ratios (Table 2, Results)",
+      "missing": {
+        "kind": "operator",
+        "name": "roc_auc_prognostic_statistics"
+      }
+    },
+    {
+      "what": "ICA and IAA titres, given as medians with IQR (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    }
+  ]
+}

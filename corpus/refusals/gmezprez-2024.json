@@ -1,0 +1,33 @@
+{
+  "paper": "gmezprez-2024",
+  "citation": {
+    "authors": "Gómez-Pérez AM, Muñoz-Garach A, Lasserrot-Cuadrado A et al.",
+    "title": "Microbiota Transplantation in Individuals with Type 2 Diabetes and a High Degree of Insulin Resistance",
+    "journal": "Nutrients",
+    "year": 2024,
+    "doi": "10.3390/nu16203491",
+    "pmid": "39458486",
+    "pmcid": "PMC11510444"
+  },
+  "reported": [
+    {
+      "what": "Fasting glucose, HbA1c, HOMA-IR, weight and other variables at baseline and 12 weeks in placebo, probiotic and FMT arms (n = 7 each), all as median (IQR) with no mean, SD or SEM",
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "Baseline glucose levels were 99.5 (87.8–111.5) mg/dL in the placebo group, 128 (99–134) mg/dL in the PB group, and 110 (99–129.5) mg/dL in the FMT group (p = 0.314)."
+      }
+    },
+    {
+      "what": "75 g OGTT glucose and insulin curves at baseline and 12 weeks, plotted per arm with no error bars and no stated statistic (Figure 1). Values could be read off the plot but no spread is printed. Median HbA1c changes in the FMT arm are also reported as median (IQR).",
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "or in the results of the OGTT regarding glucose and insulin (Figure 1) after the intervention."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every numeric result is a median with an interquartile range (the methods say non-parametric tests and medians were used), and the OGTT curves in Figure 1 carry no error bars or labelled statistic, so no mean-with-spread number can be entered; the FMT and probiotic interventions are also not expressible as inputs."
+}

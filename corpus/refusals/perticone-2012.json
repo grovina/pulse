@@ -1,0 +1,33 @@
+{
+  "paper": "perticone-2012",
+  "citation": {
+    "authors": "Perticone F, Sciacqua A, Perticone M et al.",
+    "title": "Serum Uric Acid and 1-h Postload Glucose in Essential Hypertension",
+    "journal": "Diabetes Care",
+    "year": 2012,
+    "doi": "10.2337/dc11-1727",
+    "pmid": "22011411",
+    "pmcid": "PMC3241313"
+  },
+  "reported": [
+    {
+      "what": "Correlation between serum uric acid and 1-h postload glucose in NGT subjects with 1-h glucose of 155 mg/dL or more (r = 0.503). Uric acid is not a marker the model carries, so it cannot be a correlation partner.",
+      "location": {
+        "where": "Results, Correlational analysis, paragraph 3",
+        "quote": "a strong relationship was observed between UA and 1-h postload glucose (r = 0.503; P < 0.0001)"
+      }
+    },
+    {
+      "what": "Share of the variation in 1-h postload glucose explained by uric acid in stepwise regression, for the whole population and for each glucose-tolerance group. These are regression statistics on uric acid, not model observables.",
+      "location": {
+        "where": "Results, Correlational analysis, Table 3",
+        "quote": "UA was the major predictor of 1-h postload glucose, explaining 26.0% of its variation (P < 0.0001)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "uric_acid"
+  },
+  "detail": "The paper's main results are about serum uric acid, which the model has no series for. The OGTT glucose and insulin means sit in Table 1, whose cells are not in the supplied text, so no glucose or insulin number could be quoted and entered."
+}

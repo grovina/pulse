@@ -1,0 +1,40 @@
+{
+  "paper": "kujawskaluczak-2014",
+  "citation": {
+    "authors": "Kujawska-Luczak M, Stankowiak-Kulpa H, Swora-Cwynar E et al.",
+    "title": "Obesity – should we revise indications for treatment with metformin?",
+    "journal": "Przegla̜d Menopauzalny = Menopause Review",
+    "year": 2014,
+    "doi": "10.5114/pm.2014.42713",
+    "pmid": "26327840",
+    "pmcid": "PMC4520349"
+  },
+  "reported": [
+    {
+      "what": "Fasting and 2-h OGTT glucose (mg/dL) in 50 obese premenopausal women, whole group and IR/non-IR subgroups. The 'SEM' column cannot be right: the paper labels it SEM, but the values behave like SDs.",
+      "location": {
+        "where": "Table II, rows 'Glucose 0' and 'Glucose 2' (columns Mean, SEM); Statistical analysis",
+        "quote": "Glucose 0 (mg/dL) | 92.3 | 11.3"
+      }
+    },
+    {
+      "what": "Fasting insulin, 2-h insulin and insulin AUC are printed in nmol/L. The values (22.8, 84.3, 107.1) are implausible in that unit. Their spreads also exceed the means, so the spread column is ambiguous.",
+      "location": {
+        "where": "Table II, rows 'Insulin 0', 'Insulin 2' and 'AUC Insulin'",
+        "quote": "Insulin 0 (nmol/L) | 22.8 | 52.6"
+      }
+    },
+    {
+      "what": "Table I gives age as 34.2 with an 'SEM' of 6.5 and BMI as 39.0 with an 'SEM' of 9.7. With n = 50 these would imply SDs of about 46 years and 69 kg/m2, which is impossible. The paper states that results are shown as mean ± SEM, so the column is not an SEM as labelled.",
+      "location": {
+        "where": "Table I, row 'Age (years)' (columns Mean, SEM); Statistical analysis states results are mean ± SEM",
+        "quote": "Age (years) | 34.2 | 6.5"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "table_ambiguous"
+  },
+  "detail": "The only OGTT arm is 75 g glucose with samples at 0 and 120 min, but the tables label their spread as SEM while the numbers are clearly SDs, and the insulin unit (nmol/L) is implausible. No sigma can be entered without guessing, so nothing was entered."
+}

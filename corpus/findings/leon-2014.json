@@ -1,0 +1,173 @@
+{
+  "paper": "leon-2014",
+  "citation": {
+    "authors": "Leon B, Miller BV, Zalos G et al.",
+    "title": "Weight Loss Programs May Have Beneficial or Adverse Effects on Fat Mass and Insulin Sensitivity in Overweight and Obese Black Women",
+    "journal": "Journal of Racial and Ethnic Health Disparities",
+    "year": 2014,
+    "doi": "10.1007/s40615-014-0006-6",
+    "pmid": "25110634",
+    "pmcid": "PMC4125812"
+  },
+  "population": {
+    "n": 54,
+    "sex": "female",
+    "age_years": {
+      "mean": 45.0,
+      "sd": 10.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 34.2,
+      "sd": 6.0,
+      "min": 25.9,
+      "max": 54.7
+    },
+    "status": "unselected",
+    "description": "54 overweight and obese nondiabetic black women (fasting glucose <126 mg/dL) who completed a 6-month worksite weight loss program. Age and BMI are the means and SDs of the 54 completers. The BMI range is from the Results.",
+    "traits": [
+      {
+        "name": "ancestry_black_self_identified",
+        "what": "black (by self-report) female employees of the NIH",
+        "location": {
+          "where": "Methods, Study population",
+          "quote": "black (by self-report) female employees"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasted",
+      "description": "Baseline visit after an overnight fast. The paper states a 12 h fast and an 8 AM test for the FSIGT. The table does not say when the other baseline values were drawn, so they are entered as fasted morning values.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fat_mass",
+      "description": "Baseline total fat mass by DXA, mean and SD",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 40.8,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.4,
+        "n": 54
+      },
+      "location": {
+        "where": "Table 1, row 'Total fat mass (kg)', Baseline column",
+        "quote": "Total fat mass (kg) | 40.8 ± 12.4"
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Baseline fasting insulin, mean and SD (Table 1, Insulin sensitivity block)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.2,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.4,
+        "n": 54
+      },
+      "location": {
+        "where": "Table 1, row 'Insulin (μU/ml)', Baseline column",
+        "quote": "Insulin (μU/ml) | 7.2 ± 5.4"
+      }
+    },
+    {
+      "id": "baseline_leptin",
+      "description": "Baseline serum leptin, mean and SD, as printed in Table 1 (values in the table are reported as mean ± SD)",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 61.1,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 37.1,
+        "n": 54
+      },
+      "location": {
+        "where": "Table 1, row 'Leptin (ng/ml)', Baseline column",
+        "quote": "Leptin (ng/ml) | 61.1 ± 37.1"
+      },
+      "unusual_value_ok": "Mean leptin of obese women, printed as 61.1 ng/ml, lies above the usual range."
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Six-month values of weight, fat mass, leptin, insulin and SI after the weight loss program, and the changes (Table 1, Results)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Baseline fasting glucose (91 ± 9). Table 1 prints its unit as μU/ml, which is implausible for glucose.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Insulin sensitivity index SI and AIRg from the minimal model, with change in SI by tertile of fat mass change (Table 1, Fig. 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index_si"
+      }
+    },
+    {
+      "what": "Insulin-modified FSIGT glucose and insulin curves (0.3 g/kg dextrose, insulin bolus at 20 min). The time courses are not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Correlations of SI with fat mass, leptin and VO2 peak (baseline and change). Most use SI, which is not a marker, and the others are adjusted or are changes over 6 months.",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_index_si"
+      }
+    },
+    {
+      "what": "Adiponectin, % truncal fat mass and peak VO2 levels (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    }
+  ]
+}

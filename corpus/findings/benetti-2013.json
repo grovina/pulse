@@ -1,0 +1,240 @@
+{
+  "paper": "benetti-2013",
+  "citation": {
+    "authors": "Benetti A, Del Puppo M, Crosignani A et al.",
+    "title": "Cholesterol Metabolism After Bariatric Surgery in Grade 3 Obesity",
+    "journal": "Diabetes Care",
+    "year": 2013,
+    "doi": "10.2337/dc12-1737",
+    "pmid": "23275360",
+    "pmcid": "PMC3661782"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Twenty Caucasian grade 3 obese subjects (10 biliointestinal bypass, BIBP; 10 adjustable gastric banding, AGB). Eligibility was BMI >40 kg/m2, or >35 with comorbidities, aged 18-65. Age and sex are not in the text (Table 1 is empty in the packet). BMI read from Figure 1 is about 46 before and 36-38 after surgery, as bars with no printed numbers, so it is not entered."
+  },
+  "protocols": [
+    {
+      "name": "bibp_pre",
+      "description": "BIBP group before surgery: early morning, recumbent, overnight fast, blood drawn before the infusions",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "agb_pre",
+      "description": "AGB group before surgery: early morning, recumbent, overnight fast, blood drawn before the infusions",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "bibp_post",
+      "description": "BIBP group 6 months after surgery: early morning, overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "bariatric_surgery",
+            "what": "6 months after biliointestinal bypass",
+            "location": {
+              "where": "Abstract",
+              "quote": "Evaluations were performed before and 6 months after surgery."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "agb_post",
+      "description": "AGB group 6 months after surgery: early morning, overnight fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "bariatric_surgery",
+            "what": "6 months after adjustable gastric banding",
+            "location": {
+              "where": "Abstract",
+              "quote": "Evaluations were performed before and 6 months after surgery."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "bibp_pre_triglycerides",
+      "description": "Fasting serum triglycerides before BIBP, read from the Figure 1 bar (black column, mean and SE bar). Read value about 143 mg/dL, SE about 15.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "bibp_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 143.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 15.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, triglycerides panel, BIBP baseline column (read from plot)",
+        "quote": "Means ± SE. n = 10 in each panel."
+      }
+    },
+    {
+      "id": "agb_pre_triglycerides",
+      "description": "Fasting serum triglycerides before AGB, read from the Figure 1 bar (black column). Read value about 161 mg/dL, SE about 18.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "agb_pre"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 161.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 18.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, triglycerides panel, AGB baseline column (read from plot)",
+        "quote": "Means ± SE. n = 10 in each panel."
+      }
+    },
+    {
+      "id": "bibp_post_triglycerides",
+      "description": "Fasting serum triglycerides 6 months after BIBP, read from the Figure 1 bar (white column). Read value about 101 mg/dL, SE about 6.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "bibp_post"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 101.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, triglycerides panel, BIBP post-surgery column (read from plot)",
+        "quote": "Means ± SE. n = 10 in each panel."
+      }
+    },
+    {
+      "id": "agb_post_triglycerides",
+      "description": "Fasting serum triglycerides 6 months after AGB, read from the Figure 1 bar (white column). Read value about 109 mg/dL, SE about 5.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "agb_post"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 109.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Figure 1, triglycerides panel, AGB post-surgery column (read from plot)",
+        "quote": "Means ± SE. n = 10 in each panel."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Total, LDL, HDL and non-HDL cholesterol before and after surgery (Figures 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    },
+    {
+      "what": "Serum sitosterol, campesterol and lathosterol (Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "plant_sterols"
+      }
+    },
+    {
+      "what": "7-alpha-OH-cholesterol and 27-OH-cholesterol serum levels and rates of appearance after deuterated oxysterol infusion (Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "oxysterols"
+      }
+    },
+    {
+      "what": "Blood glucose and insulin before and after surgery (stated as not shown)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "HOMA-IR and BMI before and after surgery: HOMA-IR is not a model marker, and BMI is a population input. Read from Figure 1 only.",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "Table 1 clinical and metabolic data, empty in the packet",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    }
+  ]
+}

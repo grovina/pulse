@@ -1,0 +1,356 @@
+{
+  "paper": "tura-2012",
+  "citation": {
+    "authors": "Tura A, Grassi A, Winhofer Y et al.",
+    "title": "Progression to Type 2 Diabetes in Women with Former Gestational Diabetes: Time Trajectories of Metabolic Parameters",
+    "journal": "PLoS ONE",
+    "year": 2012,
+    "doi": "10.1371/journal.pone.0050419",
+    "pmid": "23185618",
+    "pmcid": "PMC3503894"
+  },
+  "population": {
+    "n": 76,
+    "sex": "female",
+    "age_years": {
+      "mean": 34.0,
+      "sd": 4.36,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.9,
+      "sd": 5.23,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "76 Central European women with former gestational diabetes, non-diabetic 4-6 months postpartum (baseline visit). Age and BMI are the whole-cohort mean±SE from Table 1; I computed the SD as SE x sqrt(76).",
+    "traits": [
+      {
+        "name": "gestational_diabetes_history",
+        "what": "former gestational diabetes (fGDM), 4-6 months after delivery",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "A group of 76 Central European fGDM women, diagnosed according to the criteria of the 4th Workshop Conference of Gestational Diabetes"
+        }
+      },
+      {
+        "name": "ancestry_central_european",
+        "what": "Central European women",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "A group of 76 Central European fGDM women"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_prog",
+      "description": "Baseline 75 g OGTT after an overnight fast in the women who later progressed to diabetes (PROG). A 30 min run-in precedes the load, so the fasting sample is a run-in mean, and the load is given at minute 30. Samples run to 180 min after the load.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 36.0,
+          "sd": 4.79,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.7,
+          "sd": 6.54,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "ogtt_nonprog",
+      "description": "Baseline 75 g OGTT after an overnight fast in the women who remained non-diabetic (NONPROG). A 30 min run-in precedes the load, so the fasting sample is a run-in mean, and the load is given at minute 30.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 33.3,
+          "sd": 4.53,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 25.3,
+          "sd": 3.78,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "prog_fasting_glucose",
+      "description": "Baseline fasting plasma glucose in PROG (run-in mean before the load)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_prog"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.44,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.14,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', PROG column",
+        "quote": "Fasting glucose (mmol/l) | 5.44±0.14 *,† | 4.78±0.05 | 4.92±0.06"
+      }
+    },
+    {
+      "id": "nonprog_fasting_glucose",
+      "description": "Baseline fasting plasma glucose in NONPROG (run-in mean before the load)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_nonprog"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.78,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 57
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', NONPROG column",
+        "quote": "Fasting glucose (mmol/l) | 5.44±0.14 *,† | 4.78±0.05 | 4.92±0.06"
+      }
+    },
+    {
+      "id": "prog_2h_glucose",
+      "description": "Baseline 2 h OGTT glucose in PROG (minute 150 of the arm, 120 min after the load)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_prog"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 8.19,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.41,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, row '2 h glucose', PROG column",
+        "quote": "2 h glucose (mmol/l) | 8.19±0.41 *,† | 5.99±0.16 | 6.54±0.20"
+      }
+    },
+    {
+      "id": "nonprog_2h_glucose",
+      "description": "Baseline 2 h OGTT glucose in NONPROG (minute 150 of the arm, 120 min after the load)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_nonprog"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 5.99,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.16,
+        "n": 57
+      },
+      "location": {
+        "where": "Table 1, row '2 h glucose', NONPROG column",
+        "quote": "2 h glucose (mmol/l) | 8.19±0.41 *,† | 5.99±0.16 | 6.54±0.20"
+      }
+    },
+    {
+      "id": "prog_fasting_insulin",
+      "description": "Baseline fasting insulin in PROG (run-in mean)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_prog"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 78.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 11.0,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', PROG column",
+        "quote": "Fasting insulin (pmol/l) | 78±11 *,† | 49±4 | 56±4"
+      }
+    },
+    {
+      "id": "nonprog_fasting_insulin",
+      "description": "Baseline fasting insulin in NONPROG (run-in mean)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_nonprog"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 49.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 57
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting insulin', NONPROG column",
+        "quote": "Fasting insulin (pmol/l) | 78±11 *,† | 49±4 | 56±4"
+      }
+    },
+    {
+      "id": "prog_fasting_cpeptide",
+      "description": "Baseline fasting C-peptide in PROG (run-in mean)",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_prog"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 810.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 79.0,
+        "n": 19
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting C-peptide', PROG column",
+        "quote": "Fasting C-peptide (pmol/l) | 810±79 *,† | 544±28 | 602±32"
+      }
+    },
+    {
+      "id": "nonprog_fasting_cpeptide",
+      "description": "Baseline fasting C-peptide in NONPROG (run-in mean)",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_nonprog"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 544.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 28.0,
+        "n": 57
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting C-peptide', NONPROG column",
+        "quote": "Fasting C-peptide (pmol/l) | 810±79 *,† | 544±28 | 602±32"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Yearly time trajectories (year -5 to 0) of fasting, 2 h and mean glucose, OGIS, HOMA-R, beta-cell function and BMI, synchronised to diabetes onset (Figures 1-2)",
+      "missing": {
+        "kind": "timescale",
+        "name": "years_of_followup"
+      }
+    },
+    {
+      "what": "Mean OGTT glucose, mean insulin and mean C-peptide (Table 1); the paper does not state the sampling times or weighting of these means",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Cox hazard ratios per SD, Kaplan-Meier plots and log-rank statistics (Results; Figure 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "hazard_ratio"
+      }
+    },
+    {
+      "what": "Model-derived beta-cell glucose sensitivity, rate sensitivity, insulin secretion, potentiation, OGIS, IVGTT SI, AIR, ACPR, IGI and HOMA-R (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Baseline BMI, blood pressure, triglycerides, cholesterol and HDL by group (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Baseline IVGTT with an insulin infusion at minute 20 (Methods, Tests); no IVGTT time-course values are printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

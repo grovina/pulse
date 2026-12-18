@@ -1,0 +1,39 @@
+{
+  "paper": "grewal-2019",
+  "citation": {
+    "authors": "Grewal S, Sharma S, McGlotten R et al.",
+    "title": "OR28-6 Short-Term Mifepristone Treatment Improves Hepatic and Adipose Tissue Insulin Sensitivity in Overweight and Obese Subjects with Glucose Intolerance",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2019,
+    "doi": "10.1210/js.2019-or28-6",
+    "pmcid": "PMC6554765"
+  },
+  "reported": [
+    {
+      "what": "Fasting insulin after one week of mifepristone minus placebo (crossover difference with 95% CI). The unit is not printed.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "significantly decreased fasting insulin levels when compared with placebo [mean (95%CI): -40.7 (-68.53 to -12.91), p=0.007]"
+      }
+    },
+    {
+      "what": "Mifepristone-minus-placebo differences in HIRI, Adipo-IR and Adipose-SI, with 95% CI. The index units are not convertible.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "GR blockade reduced HIRI [-19.80 (-40.76 to 1.15), p=0.05], Adipo-IR [-15.54 (-31.47 to 0.37), p=0.04], and improved Adipose-SI [-19.75 (-31.41 to -8.08), p=0.003]"
+      }
+    },
+    {
+      "what": "No effect of mifepristone on body weight, fasting glucose, FSIVGTT-Si, Matsuda index or OGIS. Only p-values are printed.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "GR blockade did not affect body weight (p=0.56) or fasting glucose (p=0.67)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "mifepristone_glucocorticoid_receptor_blockade"
+  },
+  "detail": "Every reported number is a mifepristone-minus-placebo contrast under glucocorticoid receptor blockade (50 mg every 6 h for one week), which the protocol cannot express. This is an abstract only, with no absolute placebo-arm or baseline values and no printed units for fasting insulin, so no arm can be entered on its own."
+}

@@ -1,0 +1,33 @@
+{
+  "paper": "gudbrandsen-2019",
+  "citation": {
+    "authors": "Gudbrandsen OA, Dankel SN, Skumsnes L et al.",
+    "title": "Short-term effects of Vertical sleeve gastrectomy and Roux-en-Y gastric bypass on glucose homeostasis",
+    "journal": "Scientific Reports",
+    "year": 2019,
+    "doi": "10.1038/s41598-019-51347-x",
+    "pmid": "31616017",
+    "pmcid": "PMC6794318"
+  },
+  "reported": [
+    {
+      "what": "OGTT (75 g, samples at 0, 30 and 120 min) glucose, insulin, GLP-1, PYY, glucagon and NEFA the day before and six days after SG or RYGB, given as medians with 25th-75th percentiles and plotted in Figure 1. The figure was not opened. The paper states these are medians with IQR, so no mean, SD, SEM, CI or range is available.",
+      "location": {
+        "where": "Statistical analyses; Figure 1 caption",
+        "quote": "Data are expressed as median (25th–75th percentiles)."
+      }
+    },
+    {
+      "what": "Fasting HOMA-IR, IGF1, IGF-BP3, lipids, total bile acids, albumin, ALT, GGT, ALP and CRP before and six days after surgery, all as median (25th-75th percentiles). Example: HOMA-IR in the SG group, 3.5 (2.0-7.8) before surgery and 2.6 (1.8-4.1) after.",
+      "location": {
+        "where": "Table 2, row HOMA-IR",
+        "quote": "HOMA-IR | 3.5 (2.0–7.8) | 2.6 (1.8–4.1)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every number in the paper is a median with 25th-75th percentiles, and the contract's uncertainty kinds (sd, sem, ci, range) cannot hold an interquartile range. Entering a median as a mean would misstate the paper."
+}

@@ -1,0 +1,33 @@
+{
+  "paper": "schleh-2024",
+  "citation": {
+    "authors": "Schleh MW, Ryan BJ, Ahn C et al.",
+    "title": "Impaired suppression of fatty acid release by insulin is a strong predictor of reduced whole-body insulin-mediated glucose uptake and skeletal muscle insulin receptor activation",
+    "journal": "Acta Physiologica (Oxford, England)",
+    "year": 2024,
+    "doi": "10.1111/apha.14249",
+    "pmid": "39487600",
+    "pmcid": "PMC11674998"
+  },
+  "reported": [
+    {
+      "what": "Fasting plasma insulin, glucose and fatty acids by HIGH and LOW insulin-sensitivity cohort. The cohorts were formed by clamp glucose Rd/I, which is tied to insulin, so they cannot be entered as two arms. No pooled value is printed.",
+      "location": {
+        "where": "Table 1",
+        "quote": "Fasting plasma insulin (μU/mL) | 6.3 ± 2.5 | 16.8 ± 4.7*"
+      }
+    },
+    {
+      "what": "Participants were stratified by their clamp glucose Rd/I into LOW and HIGH cohorts",
+      "location": {
+        "where": "Methods, Participant stratification by glucose rate of disappearance",
+        "quote": "LOW (n = 10): glucose Rd/I <400 nmol/kg FFM/min/(μU/mL) and HIGH (n = 7): glucose Rd/I >550 nmol/kg FFM/min/(μU/mL)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "population",
+    "name": "group_split_by_measurement"
+  },
+  "detail": "The two arms are separated by insulin sensitivity (clamp Rd/I), which the model cannot take as an arm attribute, and the paper prints no pooled group values, so nothing can be entered."
+}

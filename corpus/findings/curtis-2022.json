@@ -1,0 +1,168 @@
+{
+  "paper": "curtis-2022",
+  "citation": {
+    "authors": "Curtis PJ, Berends L, van der Velpen V et al.",
+    "title": "Blueberry anthocyanin intake attenuates the postprandial cardiometabolic effect of an energy-dense food challenge: Results from a double blind, randomized controlled trial in metabolic syndrome participants",
+    "journal": "Clinical Nutrition (Edinburgh, Scotland)",
+    "year": 2022,
+    "doi": "10.1016/j.clnu.2021.11.030",
+    "pmid": "34883305",
+    "pmcid": "PMC8757535"
+  },
+  "population": {
+    "n": 45,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 63.4,
+      "sd": 7.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 31.4,
+      "sd": 3.1,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Adults with metabolic syndrome (64% male), aged 50-75 y, BMI >= 25. Age and BMI are for all 45 completers (Table 1). The glucose findings use the placebo arm (n = 22), whose age was 63.2 +/- 8.8 y and BMI 31.5 +/- 2.9.",
+    "traits": [
+      {
+        "name": "metabolic_syndrome",
+        "what": "adults with metabolic syndrome (>=3 criteria)",
+        "location": {
+          "where": "Methods, Study design and participant population",
+          "quote": "conducted in adults with metabolic syndrome (MetS) (meeting ≥3 metabolic syndrome criterion [32], BMI ≥25 kg/m2, aged 50–75 yr)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "placebo_meal",
+      "description": "Placebo arm: after an overnight fast, a 500 g high-fat/high-sugar milkshake drink (969 kcal, 64.5 g fat, 84.5 g carbohydrate, 17.85 g protein) plus 26 g placebo powder. The placebo is isocaloric and carbohydrate matched to the blueberry powder, which adds 0.6 g fat, 23.6 g carbohydrate and 1.1 g protein. Totals are therefore 108.1 g carbohydrate, 65.1 g fat and 18.95 g protein. These are summed from the printed blueberry-powder values and are not printed for the placebo. Fat types are those of the meal alone (25.8 g saturated, 30.3 g monounsaturated, 8.15 g polyunsaturated). No food until 6 h.",
+      "duration_min": 361,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 108.1,
+          "fat_g": 65.1,
+          "protein_g": 18.95,
+          "fat_g_by_type": {
+            "saturated": 25.8,
+            "monounsaturated": 30.3,
+            "polyunsaturated": 8.15
+          },
+          "form": "liquid",
+          "food": "milkshake-like emulsion with placebo powder"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_glucose_60min",
+      "description": "Baseline-adjusted plasma glucose at 60 min after the energy-dense meal with placebo (model-adjusted mean, 95% CI)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_meal"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 6.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 6.4,
+        "high": 7.4,
+        "level": 95,
+        "n": 22
+      },
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "relative to placebo (6.9 mmol/L, 95%CI: 6.4, 7.4)"
+      }
+    },
+    {
+      "id": "placebo_glucose_180min",
+      "description": "Baseline-adjusted plasma glucose at 3 h after the energy-dense meal with placebo (model-adjusted mean, 95% CI)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "placebo_meal"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 181
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.6,
+        "high": 5.6,
+        "level": 95,
+        "n": 22
+      },
+      "location": {
+        "where": "Abstract",
+        "quote": "placebo [5.1 mmol/L, 95%CI: 4.6, 5.6]"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Blueberry arm (26 g freeze-dried blueberry, 364 mg anthocyanin) glucose, insulin, lipids and vascular results (Results, Fig. 2, Tables 2-3). The model cannot tell its meal from the placebo meal.",
+      "missing": {
+        "kind": "input",
+        "name": "anthocyanin_blueberry_intake"
+      }
+    },
+    {
+      "what": "Insulin at 3 h and the glucose and insulin curves (Fig. 2). The unit is printed as pmol/L in the abstract but mU/L in the figure caption, and the plot is not read.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Placebo total cholesterol, HDL-C, Apo-A1 and HDL particle concentrations (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hdl_cholesterol"
+      }
+    },
+    {
+      "what": "24 h glucose of 4.9 mmol/L (4.4, 5.4), equal in both arms (Fig. 2 caption). The 24 h arm would need an overnight sleep schedule the paper does not describe.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Vascular measures (FMD, PWV, AIx, office BP) at 0, 3, 6 and 24 h in the placebo arm (Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Serum and urinary anthocyanin-derived phenolic metabolites (Tables 4 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "phenolic_metabolites"
+      }
+    }
+  ]
+}

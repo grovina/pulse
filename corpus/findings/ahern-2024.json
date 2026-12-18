@@ -1,0 +1,189 @@
+{
+  "paper": "ahern-2024",
+  "citation": {
+    "authors": "Ahern MM, Artegoitia VM, Bosviel R et al.",
+    "title": "Fat burning capacity in a mixed macronutrient meal protocol does not reflect metabolic flexibility in women who are overweight or obese",
+    "journal": "medRxiv",
+    "year": 2024,
+    "doi": "10.1101/2024.08.29.24312791",
+    "pmid": "39252930",
+    "pmcid": "PMC11383504"
+  },
+  "population": {
+    "n": 13,
+    "sex": "female",
+    "age_years": {
+      "mean": 47.1,
+      "sd": 9.5,
+      "min": 21.0,
+      "max": 64.0
+    },
+    "bmi": {
+      "mean": 32.4,
+      "sd": 3.9,
+      "min": 25.2,
+      "max": 39.8
+    },
+    "status": "unselected",
+    "description": "Overweight/obese insulin-resistant women (McAuley index) from the iMAPS trial. The findings use the low (n=6) and high (n=7) fat burner groups, 13 of the 44 women. Age and BMI here are for the whole 44-woman cohort (Results), and each arm overrides them with its own Table 1 values. The Methods text lists HB n=6 and LB n=7, but the abstract, Figure 2A and the Table 1 menopausal counts give LB n=6 and HB n=7. The latter is used.",
+    "traits": [
+      {
+        "name": "insulin_resistance",
+        "what": "insulin resistant by McAuley's index (>5.8)",
+        "location": {
+          "where": "Methods, Study design and participants",
+          "quote": "they were insulin resistant based on screening tests to calculate McAuley’s insulin sensitivity index"
+        }
+      },
+      {
+        "name": "sedentary",
+        "what": "sedentary lifestyle, activity under 150 min/week",
+        "location": {
+          "where": "Methods, Study design and participants",
+          "quote": "maintenance of a sedentary lifestyle with activity monitoring"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "lb_fasted_week0",
+      "description": "Low fat burner group, fasted morning at week 0 (after 12 h fast), body composition by DXA",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 57.0,
+          "sd": 6.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.26,
+          "sd": 1.65,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "hb_fasted_week0",
+      "description": "High fat burner group, fasted morning at week 0 (after 12 h fast), body composition by DXA",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 42.7,
+          "sd": 13.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 35.15,
+          "sd": 2.96,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "lb_fat_mass_week0",
+      "description": "Fat mass (DXA) of the low fat burner group at week 0",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lb_fasted_week0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 31.17,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.8,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 1, Week 0, LB mean (SD) column",
+        "quote": "Fat Mass (kg) | 31.17 (4.80) | 42.53 (4.70)"
+      }
+    },
+    {
+      "id": "hb_fat_mass_week0",
+      "description": "Fat mass (DXA) of the high fat burner group at week 0",
+      "marker": "fat_mass",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hb_fasted_week0"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 42.53,
+      "unit": "kg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.7,
+        "n": 7
+      },
+      "location": {
+        "where": "Table 1, Week 0, HB mean (SD) column",
+        "quote": "Fat Mass (kg) | 31.17 (4.80) | 42.53 (4.70)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fat oxidation, carbohydrate oxidation, RMR and RER time courses (0, 60, 180, 360 min) after the high-fat mixed meal, by diet and by fat-burner group (Figures 1 and 2)",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Clinical time courses (glucose, insulin, triglycerides, cholesterol, HDL, LDL) by fat-burner group (Figure 3)",
+      "missing": {
+        "kind": "source",
+        "name": "unlabelled_uncertainty"
+      }
+    },
+    {
+      "what": "Week 8 fat mass, total mass and lean mass in Table 1, where the LB and HB fat-mass cells look swapped",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Plasma acylcarnitines, lysophosphatidylcholines, fatty acids and amino acids with appearance/disappearance rates from a pharmacokinetic fit (Table 2, Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "lipidomic_metabolomic_panel"
+      }
+    },
+    {
+      "what": "Percent of ingested fat burned over 6 h (fat burner classification)",
+      "missing": {
+        "kind": "operator",
+        "name": "fraction_of_ingested_fat_oxidised"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "paper": "castle-2015",
+  "citation": {
+    "authors": "Castle JR, El Youssef J, Bakhtiani PA et al.",
+    "title": "Effect of Repeated Glucagon Doses on Hepatic Glycogen in Type 1 Diabetes: Implications for a Bihormonal Closed-Loop System",
+    "journal": "Diabetes Care",
+    "year": 2015,
+    "doi": "10.2337/dc15-0754",
+    "pmid": "26341131",
+    "pmcid": "PMC4613914"
+  },
+  "reported": [
+    {
+      "what": "Estimated hepatic glycogen (13C MRS, g/L) in the fasting and fed state before and after eight subcutaneous glucagon doses of 2 µg/kg. The glucagon doses cannot be entered as an input. The glycogen unit g/L is not in the unit table, which lists liver glycogen in g. The pre-glucagon baseline fall after an overnight fast (-19 g/L) is also in g/L, so it cannot be converted either.",
+      "location": {
+        "where": "Results, Glycogen Stores After Repeated Doses of Glucagon",
+        "quote": "In the fasting state, glycogen averaged 21 ± 3 g/L before glucagon administration and 25 ± 4 g/L after glucagon administration"
+      }
+    },
+    {
+      "what": "90-min incremental glucose AUC after the first versus the last glucagon dose, from a model-based subtraction of meal, dextrose and insulin effects. It depends on subcutaneous glucagon doses, and the AUC is a model-derived quantity.",
+      "location": {
+        "where": "Results, Glucose Response to Glucagon Administration After Repeated Doses of Glucagon",
+        "quote": "2,209 ± 757 vs. 3,018 ± 415 mg ⋅ min ⋅ dL−1, P = NS"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "glucagon_injection"
+  },
+  "detail": "Every outcome depends on repeated subcutaneous glucagon doses, which the protocol cannot express. The glycogen values are in g/L, a unit the model cannot convert. Glucose appears only as medians with interquartile ranges in Figure 1, which no statistic covers."
+}

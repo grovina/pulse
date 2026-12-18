@@ -1,0 +1,32 @@
+{
+  "paper": "mulla-2019",
+  "citation": {
+    "authors": "Mulla C, Zavitsanou S, Laguna Sanz A et al.",
+    "title": "OR22-3 Closed-Loop Glucagon Pump: A Novel and Effective Strategy for Post-Bariatric Hypoglycemia",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2019,
+    "doi": "10.1210/js.2019-or22-3",
+    "pmcid": "PMC6555051"
+  },
+  "reported": [
+    {
+      "what": "Nadir plasma glucose after the mixed meal, glucagon-pump visit vs vehicle-pump visit (n=12). The meal's fat content is not printed, so neither arm can be written. The nadir is a per-person minimum, which is not an available statistic, and rescue IV dextrose was given in some visits.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Nadir plasma glucose was higher in study visits with glucagon vs. vehicle delivery (67.4±2.7 vs. 58.5±1.9 mg/dL, p=0.004)."
+      }
+    },
+    {
+      "what": "Plasma glucagon after automated delivery, glucagon vs vehicle. The 30-minute values are timed from each person's own alert, not from the meal, and the glucagon arm needs a mini-dose glucagon input.",
+      "location": {
+        "where": "Abstract",
+        "quote": "Glucagon levels were not elevated at time of alert (14.6±1.4 pg/mL) but rose after glucagon delivery (1231±187 vs. vehicle 16 ±1.4 pg/mL at 30 minutes, p = 0.001)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The mixed meal (Ensure Compact, 64 g CHO, 18 g protein) has no printed fat content, so no arm can be written; the glucagon arm additionally needs a CGM-triggered mini-dose glucagon input (glucagon_infusion) and the nadir is not an available statistic."
+}

@@ -1,0 +1,40 @@
+{
+  "paper": "nielsen-2023",
+  "citation": {
+    "authors": "Nielsen BU, Mathiesen IHM, Møller R et al.",
+    "title": "Characterization of impaired beta and alpha cell function in response to an oral glucose challenge in cystic fibrosis: a cross-sectional study",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2023,
+    "doi": "10.3389/fendo.2023.1249876",
+    "pmid": "37720541",
+    "pmcid": "PMC10501799"
+  },
+  "reported": [
+    {
+      "what": "Glucose, insulin secretion rate, proinsulin appearance and glucagon curves during the extended 75 g OGTT, by glucose tolerance group (NGT, EGI, IGT, CFRD). They are plotted only. The 95% CI bands (and glucagon IQR bands) are too faint to read, and the text and tables print no group means with a spread. The insulin secretion rate is in pmol/L/min, which is not an accepted unit.",
+      "location": {
+        "where": "Figure 1A-D and caption",
+        "quote": "Insulin secretion rate (B, E–H) and proinsulin appearance (C, E–H) were presented with means (95% confidence interval) for each minute."
+      }
+    },
+    {
+      "what": "Associations between hypoglycaemia and glucose or hormone levels, given as back-transformed percentage differences from a mixed model. Examples are glucose at 60 min and glucagon at 180 min. They are adjusted ratio estimates, not levels in an arm.",
+      "location": {
+        "where": "Table 3",
+        "quote": "Glucagon (pmol/L) | 180 min | 37 | 80.3 | 14.9 | 182.9 | 0.010"
+      }
+    },
+    {
+      "what": "Baseline characteristics are printed only as median (IQR), which is not a mean and SD. No fasting hormone levels are printed.",
+      "location": {
+        "where": "Table 1",
+        "quote": "Body mass index (kg/m²) | 22.6 (21.0, 24.3)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "figure_only"
+  },
+  "detail": "The glucose, insulin secretion, proinsulin and glucagon results are shown only as plotted curves with unreadable error bands, and the text and tables give only medians, IQRs and adjusted percentage differences, so no entry with a printed number and spread is possible."
+}

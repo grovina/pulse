@@ -1,0 +1,40 @@
+{
+  "paper": "porcellati-2011",
+  "citation": {
+    "authors": "Porcellati F, Lucidi P, Rossetti P et al.",
+    "title": "Differential Effects of Adiposity on Pharmacodynamics of Basal Insulins NPH, Glargine, and Detemir in Type 2 Diabetes Mellitus",
+    "journal": "Diabetes Care",
+    "year": 2011,
+    "doi": "10.2337/dc11-1064",
+    "pmid": "21972412",
+    "pmcid": "PMC3220859"
+  },
+  "reported": [
+    {
+      "what": "GIR AUC 0-32 h after subcutaneous NPH, detemir or glargine in T2DM, split by BMI below and above 29 kg/m2",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "598 ± 604 and 1,564 ± 649 mg/kg, respectively; P = 0.03"
+      }
+    },
+    {
+      "what": "Residual endogenous glucose production during the 32 h clamp after subcutaneous basal insulin, split by BMI group",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "7.8 ± 1.8 vs. 4.1 ± 2.1 μmol/kg/min, P = 0.001"
+      }
+    },
+    {
+      "what": "Correlations of BMI with GIR and with residual EGP, by basal insulin",
+      "location": {
+        "where": "Results, paragraph 1",
+        "quote": "r = −0.68, P = 0.003"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "basal_insulin_injection"
+  },
+  "detail": "Every result follows a subcutaneous injection of 0.4 units/kg NPH, detemir or glargine, which the protocol cannot express. The paper prints no plasma insulin levels, so a clamp input cannot stand in for the injection."
+}

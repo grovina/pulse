@@ -1,0 +1,33 @@
+{
+  "paper": "weinstein-2025",
+  "citation": {
+    "authors": "Weinstein DA, Derks TG, Rodriguez-Buritica DF et al.",
+    "title": "Safety and Efficacy of DTX401, an AAV8-Mediated Liver-Directed Gene Therapy, in Adults With Glycogen Storage Disease Type I a (GSDIa)",
+    "journal": "Journal of Inherited Metabolic Disease",
+    "year": 2025,
+    "doi": "10.1002/jimd.70014",
+    "pmid": "40064185",
+    "pmcid": "PMC11893205"
+  },
+  "reported": [
+    {
+      "what": "Baseline (pre-treatment) time in hours to the first hypoglycemic event (glucose < 54 mg/dL or < 60 mg/dL, depending on the protocol amendment) during the overnight controlled fasting challenge in 12 adults with GSDIa.",
+      "location": {
+        "where": "Results, Efficacy Outcomes, paragraph 2",
+        "quote": "Mean (standard deviation [SD]) time in hours to first hypoglycemic event during the CFC was 3.4 (1.4) at baseline"
+      }
+    },
+    {
+      "what": "Baseline time to hypoglycemia per gram of pre-challenge carbohydrate, in minutes/g. The post-gene-therapy values at Weeks 12, 24 and 52 depend on a treatment the model cannot take as an input.",
+      "location": {
+        "where": "Results, Efficacy Outcomes, paragraph 3",
+        "quote": "the mean (SD) time in minutes/g of carbohydrate to hypoglycemia was 5.0 (1.6) at baseline"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "threshold_crossing"
+  },
+  "detail": "The paper's only pre-treatment fasting endpoint is the time at which glucose first falls below a threshold (a threshold crossing), which none of the statistics express."
+}

@@ -1,0 +1,460 @@
+{
+  "paper": "ramosroman-2022",
+  "citation": {
+    "authors": "Ramos-Roman MA, Syed-Abdul MM, Casey BM et al.",
+    "title": "Lactation alters the relationship between liver lipid synthesis and hepatic fat stores in the postpartum period",
+    "journal": "Journal of Lipid Research",
+    "year": 2022,
+    "doi": "10.1016/j.jlr.2022.100288",
+    "pmid": "36162520",
+    "pmcid": "PMC9619182"
+  },
+  "population": {
+    "n": 28,
+    "sex": "female",
+    "age_years": {
+      "mean": 34.0,
+      "sd": 4.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "28 women at 6-week postpartum (18 lactating, 10 formula-feeding), BMI 25-35 at 2-week postpartum, normal glucose tolerance or diet-treated GDM in pregnancy. Age is mean (SD) from Table 1, which gives the same 34 +/- 4 for both groups. BMI is given per arm.",
+    "traits": [
+      {
+        "name": "postpartum",
+        "what": "women at 6-week postpartum",
+        "location": {
+          "where": "Table 1 footnote",
+          "quote": "Subjects were women at 6-week postpartum who were either lactating or feeding their infants with formula."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "lactating_fasted",
+      "description": "Lactating women at 6-week postpartum, fasted morning (paper: 12-14 h fast; 12 h entered) before the clamp visit; fasting values from Table 1",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 29.8,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "postpartum",
+            "what": "women at 6-week postpartum",
+            "location": {
+              "where": "Table 1 footnote",
+              "quote": "Subjects were women at 6-week postpartum who were either lactating or feeding their infants with formula."
+            }
+          },
+          {
+            "name": "lactating",
+            "what": "lactating women (feed mostly breast milk)",
+            "location": {
+              "where": "Methods, Subjects",
+              "quote": "intention to either feed mostly breast milk (≤6 oz of formula per day) or formula only"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "formula_fasted",
+      "description": "Formula-feeding women at 6-week postpartum, fasted morning (paper: 12-14 h fast; 12 h entered) before the clamp visit; fasting values from Table 1",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 30.6,
+          "sd": 2.0,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "postpartum",
+            "what": "women at 6-week postpartum",
+            "location": {
+              "where": "Table 1 footnote",
+              "quote": "Subjects were women at 6-week postpartum who were either lactating or feeding their infants with formula."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "lact_fasting_glucose",
+      "description": "Fasting glucose, lactating women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lactating_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 84.0,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Lactating column",
+        "quote": "Fasting glucose (mg/dl) | 84 ± 8"
+      }
+    },
+    {
+      "id": "form_fasting_glucose",
+      "description": "Fasting glucose, formula-feeding women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "formula_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 86.0,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 5.0,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, Formula column",
+        "quote": "Fasting glucose (mg/dl) | 84 ± 8 | 86 ± 5"
+      }
+    },
+    {
+      "id": "lact_fasting_insulin",
+      "description": "Fasting insulin, lactating women",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lactating_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.6,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.1,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Lactating column",
+        "quote": "Fasting insulin (μU/ml) | 2.6 ± 2.1"
+      }
+    },
+    {
+      "id": "form_fasting_insulin",
+      "description": "Fasting insulin, formula-feeding women",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "formula_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.5,
+      "unit": "uU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.4,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, Formula column",
+        "quote": "Fasting insulin (μU/ml) | 2.6 ± 2.1 | 4.5 ± 2.4"
+      }
+    },
+    {
+      "id": "lact_fasting_ffa",
+      "description": "Fasting FFA, lactating women",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lactating_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.14,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Lactating column",
+        "quote": "FFA (mmol/l) | 0.60 ± 0.14"
+      }
+    },
+    {
+      "id": "form_fasting_ffa",
+      "description": "Fasting FFA, formula-feeding women",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "formula_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.59,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.13,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, Formula column",
+        "quote": "FFA (mmol/l) | 0.60 ± 0.14 | 0.59 ± 0.13"
+      }
+    },
+    {
+      "id": "lact_fasting_tg",
+      "description": "Fasting total plasma triglycerides, lactating women",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lactating_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Lactating column",
+        "quote": "Total plasma TG (mmol/l) | 1.4 ± 0.6"
+      }
+    },
+    {
+      "id": "form_fasting_tg",
+      "description": "Fasting total plasma triglycerides, formula-feeding women",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "formula_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.1,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, Formula column",
+        "quote": "Total plasma TG (mmol/l) | 1.4 ± 0.6 | 2.0 ± 1.1"
+      }
+    },
+    {
+      "id": "lact_fasting_leptin",
+      "description": "Fasting leptin, lactating women",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lactating_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.0,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Lactating column",
+        "quote": "Leptin (ng/ml) | 5.1 ± 4.0"
+      }
+    },
+    {
+      "id": "form_fasting_leptin",
+      "description": "Fasting leptin, formula-feeding women",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "formula_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.8,
+      "unit": "ng/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.5,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, Formula column",
+        "quote": "Leptin (ng/ml) | 5.1 ± 4.0 | 6.8 ± 2.5"
+      }
+    },
+    {
+      "id": "lact_fasting_rq",
+      "description": "Fasting respiratory quotient, lactating women",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "lactating_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.82,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.08,
+        "n": 18
+      },
+      "location": {
+        "where": "Table 1, Lactating column",
+        "quote": "Fasting RQa | 0.82 ± 0.08"
+      }
+    },
+    {
+      "id": "form_fasting_rq",
+      "description": "Fasting respiratory quotient, formula-feeding women",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "formula_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.85,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.04,
+        "n": 10
+      },
+      "location": {
+        "where": "Table 1, Formula column",
+        "quote": "Fasting RQa | 0.82 ± 0.08 | 0.85 ± 0.04"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Plasma insulin, glucose and glucose infusion rate time courses during the 10 mU/m2/min low-dose clamp (Figure 1), and clamp RQ (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Insulin, glucose and glucose infusion rate curves in Figure 1, and VLDL-TG and DNL group means in Figure 3, are plotted with SD bars (mean +/- SD)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting and clamp endogenous glucose production, normalised per kg fat-free mass (Table 1, Figure 2A)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "RaFFA fasting and clamp (Figure 2B)",
+      "missing": {
+        "kind": "marker",
+        "name": "rafa_ffa"
+      }
+    },
+    {
+      "what": "VLDL-TG concentration and fractional/absolute de novo lipogenesis (Table 1, Figure 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "vldl_tg_and_dnl"
+      }
+    },
+    {
+      "what": "Intrahepatic triacylglycerol by 1H-MRS (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "intrahepatic_triglyceride"
+      }
+    },
+    {
+      "what": "Prolactin, estradiol, progesterone, adiponectin, HDL cholesterol, HbA1c",
+      "missing": {
+        "kind": "marker",
+        "name": "prolactin"
+      }
+    },
+    {
+      "what": "Spearman correlations of prolactin, DNL, RaFFA with IHTG and VLDL-TG (Figures 4 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "intrahepatic_triglyceride"
+      }
+    },
+    {
+      "what": "Derived indices: HOMA-IR, Adipo-IR, Matsuda, Stumvoll, insulin secretion-sensitivity index",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    }
+  ]
+}

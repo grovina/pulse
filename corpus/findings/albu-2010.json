@@ -1,0 +1,500 @@
+{
+  "paper": "albu-2010",
+  "citation": {
+    "authors": "Albu JB, Heilbronn LK, Kelley DE et al.",
+    "title": "Metabolic Changes Following a 1-Year Diet and Exercise Intervention in Patients With Type 2 Diabetes",
+    "journal": "Diabetes",
+    "year": 2010,
+    "doi": "10.2337/db09-1239",
+    "pmid": "20028945",
+    "pmcid": "PMC2828653"
+  },
+  "population": {
+    "n": 58,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 60.1,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 33.7,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "58 obese volunteers with type 2 diabetes (26 men, 32 women) from the intensive lifestyle arm of Look AHEAD. Age is the n-weighted pooled mean of the printed 61.6 (men) and 58.9 (women), which I computed. The printed 'SD' values (1.5, 1.3) are implausibly small, so no SD is entered. Baseline BMI is the n-weighted pooled mean of Table 1, which I computed. Each arm overrides sex and BMI with its own Table 1 mean. Arm BMI SDs are SE x sqrt(n), which I computed.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "type 2 diabetes, fasting plasma glucose below 180 mg/dl, no insulin or thiazolidinedione",
+        "location": {
+          "where": "Research design and methods, Research volunteers",
+          "quote": "Fifty-eight volunteers with type 2 diabetes (43 non-Hispanic whites, 12 African Americans, and 3 Hispanics)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "men_baseline",
+      "description": "Men before the intervention: overnight fast, 60 min of fasting measures, then a hyperinsulinemic-euglycemic clamp. Insulin plateau is the measured steady-state insulin of 834.3 pmol/l. Glucose target is the 100 mg/dl in the methods.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "male",
+        "bmi": {
+          "mean": 32.4,
+          "sd": 2.55,
+          "min": null,
+          "max": null
+        }
+      },
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 241,
+            "level": 834.3
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 241,
+            "level": 100
+          }
+        ],
+        "unit": "mg/dL"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "glucose_clamp"
+      ]
+    },
+    {
+      "name": "men_1year",
+      "description": "Men after 1 year of lifestyle intervention: same fasting and clamp design. Measured steady-state insulin is 820.1 pmol/l.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "male",
+        "bmi": {
+          "mean": 28.4,
+          "sd": 2.55,
+          "min": null,
+          "max": null
+        }
+      },
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 241,
+            "level": 820.1
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 241,
+            "level": 100
+          }
+        ],
+        "unit": "mg/dL"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "glucose_clamp"
+      ]
+    },
+    {
+      "name": "women_baseline",
+      "description": "Women before the intervention: same design. Measured steady-state insulin is 982.9 pmol/l.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "female",
+        "bmi": {
+          "mean": 34.8,
+          "sd": 3.39,
+          "min": null,
+          "max": null
+        }
+      },
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 241,
+            "level": 982.9
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 241,
+            "level": 100
+          }
+        ],
+        "unit": "mg/dL"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "glucose_clamp"
+      ]
+    },
+    {
+      "name": "women_1year",
+      "description": "Women after 1 year of lifestyle intervention: same design. Measured steady-state insulin is 859.5 pmol/l.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "population": {
+        "sex": "female",
+        "bmi": {
+          "mean": 32.0,
+          "sd": 3.39,
+          "min": null,
+          "max": null
+        }
+      },
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 241,
+            "level": 859.5
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 60,
+            "to_min": 241,
+            "level": 100
+          }
+        ],
+        "unit": "mg/dL"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min",
+        "glucose_clamp"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "men_base_fasting_insulin",
+      "description": "Fasting plasma insulin in men before the intervention",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 71.1,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 7.2,
+        "n": 26
+      },
+      "location": {
+        "where": "Table 2, postabsorptive state, men baseline",
+        "quote": "Insulin (pmol/l)* | 71.1 ± 7.2"
+      }
+    },
+    {
+      "id": "men_1y_fasting_insulin",
+      "description": "Fasting plasma insulin in men after 1 year",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_1year"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 52.5,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.9,
+        "n": 26
+      },
+      "location": {
+        "where": "Table 2, postabsorptive state, men 1 year",
+        "quote": "Insulin (pmol/l)* | 71.1 ± 7.2 | 52.5 ± 8.9"
+      }
+    },
+    {
+      "id": "women_base_fasting_insulin",
+      "description": "Fasting plasma insulin in women before the intervention",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 91.5,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.5,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 2, postabsorptive state, women baseline",
+        "quote": "Insulin (pmol/l)* | 71.1 ± 7.2 | 52.5 ± 8.9 | 91.5 ± 6.5"
+      }
+    },
+    {
+      "id": "women_1y_fasting_insulin",
+      "description": "Fasting plasma insulin in women after 1 year",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_1year"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 80.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.0,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 2, postabsorptive state, women 1 year",
+        "quote": "Insulin (pmol/l)* | 71.1 ± 7.2 | 52.5 ± 8.9 | 91.5 ± 6.5 | 80.0 ± 8.0"
+      }
+    },
+    {
+      "id": "men_base_fasting_ffa",
+      "description": "Fasting plasma FFA in men before the intervention",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 0.56,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 26
+      },
+      "location": {
+        "where": "Table 2, postabsorptive state, men baseline",
+        "quote": "FFAs (mmol/l)* | 0.56 ± 0.02"
+      }
+    },
+    {
+      "id": "men_1y_fasting_ffa",
+      "description": "Fasting plasma FFA in men after 1 year",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_1year"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 0.45,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.03,
+        "n": 26
+      },
+      "location": {
+        "where": "Table 2, postabsorptive state, men 1 year",
+        "quote": "FFAs (mmol/l)* | 0.56 ± 0.02 | 0.45 ± 0.03"
+      }
+    },
+    {
+      "id": "women_base_fasting_ffa",
+      "description": "Fasting plasma FFA in women before the intervention",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 0.79,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.03,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 2, postabsorptive state, women baseline",
+        "quote": "FFAs (mmol/l)* | 0.56 ± 0.02 | 0.45 ± 0.03 | 0.79 ± 0.03"
+      }
+    },
+    {
+      "id": "women_1y_fasting_ffa",
+      "description": "Fasting plasma FFA in women after 1 year",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_1year"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 60
+      },
+      "value": 0.63,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 2, postabsorptive state, women 1 year",
+        "quote": "FFAs (mmol/l)* | 0.56 ± 0.02 | 0.45 ± 0.03 | 0.79 ± 0.03 | 0.63 ± 0.02"
+      }
+    },
+    {
+      "id": "men_base_clamp_ffa",
+      "description": "Plasma FFA at clamp steady state (last 30 min of the clamp) in men before the intervention",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "men_baseline"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 240
+      },
+      "value": 0.03,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 26
+      },
+      "location": {
+        "where": "Table 2, steady state during clamp, men baseline",
+        "quote": "FFAs (mmol/l)* | 0.03 ± 0.01"
+      }
+    },
+    {
+      "id": "women_1y_clamp_ffa",
+      "description": "Plasma FFA at clamp steady state (last 30 min of the clamp) in women after 1 year",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "women_1year"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 240
+      },
+      "value": 0.02,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.003,
+        "n": 32
+      },
+      "location": {
+        "where": "Table 2, steady state during clamp, women 1 year",
+        "quote": "FFAs (mmol/l)* | 0.03 ± 0.01 | 0.01 ± 0.00 | 0.05 ± 0.06 | 0.02 ± 0.003"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting and clamp glucose (Table 2): the unit is printed as μmol/l, which cannot be right for values of 5.7 to 8.2",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "GDR, glucose oxidation and glucose storage in mg per kg FFM per min (Table 2): the unit is per fat-free mass",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Clamp FFA for men at 1 year (0.01 ± 0.00, zero uncertainty) and for women at baseline (0.05 ± 0.06, SE larger than the mean)",
+      "missing": {
+        "kind": "source",
+        "name": "zero_uncertainty"
+      }
+    },
+    {
+      "what": "Body composition, regional fat depots, organ fat attenuation and adipocyte size and number (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipose_tissue_distribution"
+      }
+    },
+    {
+      "what": "Correlations and regression models of changes in GDR, fasting glucose and clamp FFA with changes in weight, fat and the liver-to-spleen ratio (Figure 2, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "adipose_tissue_distribution"
+      }
+    },
+    {
+      "what": "Respiratory-chamber fuel oxidation during the clamp is entered only as the glucose oxidation and storage rows, which are per FFM (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    }
+  ]
+}

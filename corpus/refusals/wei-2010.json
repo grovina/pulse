@@ -1,0 +1,40 @@
+{
+  "paper": "wei-2010",
+  "citation": {
+    "authors": "Wei C, Lunn DJ, Acerini CL et al.",
+    "title": "Measurement delay associated with the Guardian® RT continuous glucose monitoring system",
+    "journal": "Diabetic Medicine",
+    "year": 2010,
+    "doi": "10.1111/j.1464-5491.2009.02887.x",
+    "pmid": "20121899",
+    "pmcid": "PMC3427888"
+  },
+  "reported": [
+    {
+      "what": "Population median time delay between blood glucose and Guardian RT sensor glucose, with individual delays by subject (Table 1). This is a property of the sensor device, not a physiological state.",
+      "location": {
+        "where": "Results, Population analysis",
+        "quote": "The population median delay is 15.8 min, with an IQR of (15.2, 16.5) min."
+      }
+    },
+    {
+      "what": "Calibration scale factor and shift of the sensor relative to blood glucose. These are device calibration parameters, given as median with IQR.",
+      "location": {
+        "where": "Results, Population analysis",
+        "quote": "Population medians (IQR) for the scale and shift are 0.800 (0.777, 0.823) (unitless) and 1.66 (1.47, 1.84) mmol/l, respectively."
+      }
+    },
+    {
+      "what": "Overall mean reference blood glucose over the 19 h study in T1D. The two meals (18:00 and 08:00) have no printed carbohydrate, fat or protein amounts, and prandial insulin doses are not given, so the protocol cannot be written.",
+      "location": {
+        "where": "Results, Glucose profiles, glucose kinetics, and model fit",
+        "quote": "The reference blood glucose levels were 8.0 ± 2.8 mmol/l (mean ± sd) ranging from 3.0 to 18.0 mmol/l."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "marker",
+    "name": "cgm_sensor_glucose_delay"
+  },
+  "detail": "The paper's main result is the measurement delay and calibration of a subcutaneous CGM sensor, a device property the model has no series for, and its only blood-glucose number comes from meals with no printed grams."
+}

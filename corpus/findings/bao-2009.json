@@ -1,0 +1,426 @@
+{
+  "paper": "bao-2009",
+  "citation": {
+    "authors": "Bao S, Briscoe VJ, Tate DB et al.",
+    "title": "Effects of Differing Antecedent Increases of Plasma Cortisol on Counterregulatory Responses During Subsequent Exercise in Type 1 Diabetes",
+    "journal": "Diabetes",
+    "year": 2009,
+    "doi": "10.2337/db09-0382",
+    "pmid": "19509020",
+    "pmcid": "PMC2731524"
+  },
+  "population": {
+    "n": 22,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 27.0,
+      "sd": 9.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.0,
+      "sd": 4.7,
+      "min": null,
+      "max": null
+    },
+    "vo2max": {
+      "mean": 34.0,
+      "sd": 9.4,
+      "min": 24.0,
+      "max": 51.0
+    },
+    "status": "unselected",
+    "description": "22 type 1 diabetic subjects (11 men, 11 women), age 27 ± 2 y, BMI 24 ± 1 kg/m2 (mean ± SE; SD computed as SE x sqrt(22)). Mean VO2max 34 ± 2 ml/kg/min (range 24-51), from the incremental cycle ergometer test (Methods). Findings are from the day 2 exercise after antecedent euglycemia (anteEugly), the control arm.",
+    "traits": [
+      {
+        "name": "type_1_diabetes",
+        "what": "type 1 diabetes, diagnosed 12 ± 2 years earlier",
+        "location": {
+          "where": "Research Design and Methods",
+          "quote": "We studied 22 patients with type 1 diabetes (11 men and 11 women)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "day2_exercise_anteeugly",
+      "description": "Day 2 after antecedent euglycemic clamps: 120 min tracer equilibration and basal period, then 90 min cycling at 80% of anaerobic threshold (~47% VO2max). Activity level derived as 0.47 x 34 = 16.0 mL/kg/min, (16.0 - 3.7)/31.7 = 0.39. Glucose clamped at about 5.2 mmol/L (anteEugly basal 5.2). Insulin held near 90 pmol/L (basal 98, exercise 82, anteEugly).",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "activity": {
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 211,
+            "level": 0.39
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 211,
+            "level": 5.2
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 0,
+            "to_min": 211,
+            "level": 90.0
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "insulin_clamp"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "hr_basal",
+      "description": "Heart rate in the basal period before exercise, anteEugly (average of samples at 110 and 120 min)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_exercise_anteeugly"
+      ],
+      "window": {
+        "start_min": 110,
+        "end_min": 121
+      },
+      "value": 70.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 4, Heart rate, anteEugly, basal period",
+        "quote": "anteEugly | 70 ± 3 | 136 ± 4*"
+      }
+    },
+    {
+      "id": "hr_exercise_final30",
+      "description": "Heart rate during the final 30 min of exercise, anteEugly (samples at 180, 195 and 210 min)",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_exercise_anteeugly"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 211
+      },
+      "value": 136.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 4, Heart rate, anteEugly, final 30 min of exercise",
+        "quote": "anteEugly | 70 ± 3 | 136 ± 4*"
+      }
+    },
+    {
+      "id": "sbp_basal",
+      "description": "Systolic blood pressure in the basal period, anteEugly",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_exercise_anteeugly"
+      ],
+      "window": {
+        "start_min": 110,
+        "end_min": 121
+      },
+      "value": 113.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 4, Systolic blood pressure, anteEugly, basal period",
+        "quote": "anteEugly | 113 ± 3 | 134 ± 4*"
+      }
+    },
+    {
+      "id": "sbp_exercise_final30",
+      "description": "Systolic blood pressure during the final 30 min of exercise, anteEugly",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_exercise_anteeugly"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 211
+      },
+      "value": 134.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 4, Systolic blood pressure, anteEugly, final 30 min of exercise",
+        "quote": "anteEugly | 113 ± 3 | 134 ± 4*"
+      }
+    },
+    {
+      "id": "epinephrine_increment",
+      "description": "Incremental increase of epinephrine over basal during the final 30 min of exercise, anteEugly",
+      "marker": "epinephrine",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "day2_exercise_anteeugly"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 211
+      },
+      "baseline_window": {
+        "start_min": 110,
+        "end_min": 121
+      },
+      "value": 582.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 101.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Results, Day 2, hormone levels",
+        "quote": "compared with anteEugly (582 ± 101 pmol/l; P < 0.05; Fig. 3)"
+      }
+    },
+    {
+      "id": "norepinephrine_increment",
+      "description": "Exercise-induced increment of norepinephrine, final 30 min over basal, anteEugly",
+      "marker": "norepinephrine",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "day2_exercise_anteeugly"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 211
+      },
+      "baseline_window": {
+        "start_min": 110,
+        "end_min": 121
+      },
+      "value": 4.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 22
+      },
+      "location": {
+        "where": "Results, Day 2, hormone levels",
+        "quote": "compared with anteEugly (4.0 ± 0.5 nmol/l; P < 0.05; Fig. 3)"
+      }
+    },
+    {
+      "id": "glucagon_increment",
+      "description": "Incremental increase of glucagon over basal during the final 30 min of exercise, anteEugly",
+      "marker": "glucagon",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "day2_exercise_anteeugly"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 211
+      },
+      "baseline_window": {
+        "start_min": 110,
+        "end_min": 121
+      },
+      "value": 9.0,
+      "unit": "ng/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Results, Day 2, hormone levels",
+        "quote": "compared with anteEugly (9 ± 2 ng/l; P < 0.05; Fig. 2)"
+      }
+    },
+    {
+      "id": "cortisol_increment",
+      "description": "Exercise-induced increment of cortisol, final 30 min over basal, anteEugly",
+      "marker": "cortisol",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "day2_exercise_anteeugly"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 211
+      },
+      "baseline_window": {
+        "start_min": 110,
+        "end_min": 121
+      },
+      "value": 204.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 63.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Results, Day 2, hormone levels",
+        "quote": "compared with anteEugly (204 ± 63 nmol/l) (Fig. 2)"
+      }
+    },
+    {
+      "id": "egp_exercise_final30",
+      "description": "Endogenous glucose production during the final 30 min of exercise, anteEugly (tracer, Wall method)",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_exercise_anteeugly"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 211
+      },
+      "value": 22.0,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Results, Day 2, Glucose kinetics",
+        "quote": "compared with anteEugly (22 ± 3 μmol · kg−1 · min−1; P < 0.05; Fig. 4)"
+      }
+    },
+    {
+      "id": "lactate_exercise_final30",
+      "description": "Blood lactate during the final 30 min of exercise, anteEugly",
+      "marker": "lactate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_exercise_anteeugly"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 211
+      },
+      "value": 1.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 3, Lactate, anteEugly, final 30 min of exercise",
+        "quote": "anteEugly | 0.8 ± 0.1 | 1.9 ± 0.2*"
+      }
+    },
+    {
+      "id": "nefa_exercise_final30",
+      "description": "Blood NEFA during the final 30 min of exercise, anteEugly",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_exercise_anteeugly"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 211
+      },
+      "value": 383.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 72.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 3, NEFA, anteEugly, final 30 min of exercise",
+        "quote": "anteEugly | 143 ± 25 | 383 ± 72*"
+      }
+    },
+    {
+      "id": "glycerol_exercise_final30",
+      "description": "Blood glycerol during the final 30 min of exercise, anteEugly",
+      "marker": "glycerol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "day2_exercise_anteeugly"
+      ],
+      "window": {
+        "start_min": 180,
+        "end_min": 211
+      },
+      "value": 145.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 18.0,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 3, Glycerol, anteEugly, final 30 min of exercise",
+        "quote": "anteEugly | 44 ± 9 | 145 ± 18*"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Day 1 hypoglycemic clamps (anteHypo) and the day 2 exercise responses that follow them (Results, Day 2; Tables 2-4)",
+      "missing": {
+        "kind": "input",
+        "name": "antecedent_hypoglycemia_prior_day"
+      }
+    },
+    {
+      "what": "Day 1 hydrocortisone infusions (anteCort1 and anteCort2) and their carry-over to day 2 exercise (Results, Day 2)",
+      "missing": {
+        "kind": "input",
+        "name": "hydrocortisone_infusion"
+      }
+    },
+    {
+      "what": "Pancreatic polypeptide and growth hormone responses to exercise (Table 2; Figures 2-3)",
+      "missing": {
+        "kind": "marker",
+        "name": "pancreatic_polypeptide"
+      }
+    },
+    {
+      "what": "Exogenous glucose infusion rate, glucose utilization and alanine and beta-hydroxybutyrate during exercise (Fig. 4, Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

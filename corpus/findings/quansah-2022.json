@@ -1,0 +1,289 @@
+{
+  "paper": "quansah-2022",
+  "citation": {
+    "authors": "Quansah DY, De Giorgi S, Le Dizes O et al.",
+    "title": "Reactive hypoglycaemia during the OGTT after gestational diabetes mellitus: Metabolic implications and evolution",
+    "journal": "Diabetic Medicine",
+    "year": 2022,
+    "doi": "10.1111/dme.14920",
+    "pmid": "35870144",
+    "pmcid": "PMC9804199"
+  },
+  "population": {
+    "n": 1237,
+    "sex": "female",
+    "age_years": {
+      "mean": 33.1,
+      "sd": 5.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.7,
+      "sd": 5.41,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Women with previous gestational diabetes studied at 6-8 weeks postpartum (Table 1 age, Table 2 BMI at 6-8 weeks pp, whole cohort n=1237). Peak-time findings come from the nested subcohort (n=137 with complete data at both visits, Table 5); age and BMI are not printed for that subcohort, so the whole-cohort values are used.",
+    "traits": [
+      {
+        "name": "gestational_diabetes_history",
+        "what": "women with previous GDM",
+        "location": {
+          "where": "Abstract",
+          "quote": "women with previous GDM undergoing an OGTT at 6–8 weeks postpartum"
+        }
+      },
+      {
+        "name": "postpartum",
+        "what": "6-8 weeks postpartum",
+        "location": {
+          "where": "Abstract",
+          "quote": "women with previous GDM undergoing an OGTT at 6–8 weeks postpartum"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_pp",
+      "description": "75 g OGTT after overnight fast at 6-8 weeks postpartum; glucose and insulin every 30 min for 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "fasted_pp",
+      "description": "Fasting morning sample (before the OGTT) at 6-8 weeks postpartum",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_pp",
+      "description": "Fasting plasma glucose at 6-8 weeks postpartum, all women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_pp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.01,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.54,
+        "n": 1237
+      },
+      "location": {
+        "where": "Table 2, column All, 6-8 weeks pp",
+        "quote": "Fasting glucose (mmol/l) | 5.01 ± 0.54"
+      }
+    },
+    {
+      "id": "glucose_2h_pp",
+      "description": "2-h plasma glucose during the 75 g OGTT at 6-8 weeks postpartum, all women",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_pp"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 5.52,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.64,
+        "n": 1237
+      },
+      "location": {
+        "where": "Table 2, column All, 6-8 weeks pp",
+        "quote": "2 h glucose (mmol/l) | 5.52 ± 1.64"
+      }
+    },
+    {
+      "id": "sbp_pp",
+      "description": "Systolic blood pressure at 6-8 weeks postpartum visit, all women (time of day not stated)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_pp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 112.68,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 12.47,
+        "n": 1237
+      },
+      "location": {
+        "where": "Table 2, column All",
+        "quote": "SBP (mmHg) | 112.68 ± 12.47"
+      }
+    },
+    {
+      "id": "dbp_pp",
+      "description": "Diastolic blood pressure at 6-8 weeks postpartum visit, all women (time of day not stated)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_pp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 73.41,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.85,
+        "n": 1237
+      },
+      "location": {
+        "where": "Table 2, column All",
+        "quote": "DBP (mmHg) | 73.41 ± 9.85"
+      }
+    },
+    {
+      "id": "triglycerides_pp",
+      "description": "Fasting triglycerides at 6-8 weeks postpartum, all women (arithmetic mean SD as printed)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_pp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.32,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.87,
+        "n": 1237
+      },
+      "location": {
+        "where": "Table 2, column All",
+        "quote": "Triglycerides (mmol/l) | 1.32 ± 0.87"
+      }
+    },
+    {
+      "id": "glucose_peak_time_pp",
+      "description": "Time of each woman's highest OGTT glucose, subcohort with complete data at both visits, 6-8 weeks postpartum",
+      "marker": "glucose",
+      "statistic": "time_to_peak",
+      "protocols": [
+        "ogtt_pp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 40.5,
+      "unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 17.6,
+        "n": 137
+      },
+      "location": {
+        "where": "Table 5, 6-8 weeks postpartum column",
+        "quote": "Glucose peak time point (min) | 40.50 ± 17.60"
+      }
+    },
+    {
+      "id": "insulin_peak_time_pp",
+      "description": "Time of each woman's highest OGTT insulin, subcohort with complete data at both visits, 6-8 weeks postpartum",
+      "marker": "insulin",
+      "statistic": "time_to_peak",
+      "protocols": [
+        "ogtt_pp"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 56.54,
+      "unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 26.31,
+        "n": 137
+      },
+      "location": {
+        "where": "Table 5, 6-8 weeks postpartum column",
+        "quote": "Insulin peak time point (min) | 56.54 ± 26.31"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose, insulin and insulin/glucose time courses in RH+ and RH- women (Figure 2); RH+ is defined by the 2-h glucose, so its 2-h value cannot be a finding",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Glucose and insulin OGTT curves of the nested subcohort as plotted (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Matsuda, HOMA-IR, ISSI-2, IGI and AUCins/glu (Tables 3 and 5)",
+      "missing": {
+        "kind": "marker",
+        "name": "insulin_sensitivity_indices"
+      }
+    },
+    {
+      "what": "1-year postpartum fasting glucose and metabolic outcomes (Tables 4 and 5); the 1-year visit has no OGTT",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Lipids other than triglycerides, HbA1c, weight and waist circumference (Tables 2 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    }
+  ]
+}

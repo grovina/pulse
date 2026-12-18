@@ -1,0 +1,39 @@
+{
+  "paper": "mehta-2019",
+  "citation": {
+    "authors": "Mehta S, Albano A, Brar P",
+    "title": "OR31-5 Characterization of the One-Hour Plasma Glucose and Plasma Insulin during an Oral Glucose Tolerance Test (OGTT) in Obese Hispanic Children and Adolescents Diagnosed with Prediabetes (Hba1c ≥ 5.7% & ≤ 6.4%)",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2019,
+    "doi": "10.1210/js.2019-or31-5",
+    "pmcid": "PMC6555057"
+  },
+  "reported": [
+    {
+      "what": "Plasma glucose at 1 h and 2 h of the OGTT, split by HOMA-IR group. The ± is not labelled as SD or SEM, and the group sizes are not printed.",
+      "location": {
+        "where": "Abstract, Results b",
+        "quote": "PG: grp#1: 1hr=108 ± 27, 2hr=107 ± 33 mg/dl; grp #2: 1hr=136 ± 33, 2hr=120 ± 32."
+      }
+    },
+    {
+      "what": "Plasma insulin at 1 h and 2 h of the OGTT, split by HOMA-IR group. The ± is unlabelled, group sizes are not printed, and the groups are defined by fasting insulin.",
+      "location": {
+        "where": "Abstract, Results b",
+        "quote": "PI: grp#1: 1hr= 80 ± 61, 2hr= 78 ± 70; grp#2: 1hr= 213 ±171, 2hr= 99 ± 375."
+      }
+    },
+    {
+      "what": "Pooled cohort characteristics. Age and BMI carry unlabelled ± values. The pooled OGTT glucose and insulin levels are not printed, only counts of abnormal results.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Forty-three obese Hispanic youths; 7-18 years of age; mean age of 11.5 ± 0.7; BMI=42.2 ± 4.9"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The abstract does not say whether the ± values are SD or SEM, and it gives no n for either HOMA-IR group. No glucose or insulin number can therefore be entered with a valid uncertainty, and the pooled group has no OGTT levels."
+}

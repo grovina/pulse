@@ -1,0 +1,349 @@
+{
+  "paper": "sjros-2023",
+  "citation": {
+    "authors": "Sjöros T, Laine S, Garthwaite T, et al.",
+    "title": "Reducing Sedentary Time and Whole-Body Insulin Sensitivity in Metabolic Syndrome: A 6-Month Randomized Controlled Trial",
+    "journal": "Medicine and Science in Sports and Exercise",
+    "year": 2023,
+    "doi": "10.1249/mss.0000000000003054",
+    "pmid": "36251378",
+    "pmcid": "PMC9924963"
+  },
+  "population": {
+    "n": 64,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 58.0,
+      "sd": 7.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 31.6,
+      "sd": 4.3,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Sixty-four sedentary, physically inactive middle-aged adults with overweight and metabolic syndrome (27 men), randomised to an intervention group (n=33) and a control group (n=31). Age and BMI are the pooled mean (SD) from the Abstract. Enrolment was age 40-65 yr and BMI 25-40 kg/m2, with diagnosed diabetes excluded.",
+    "traits": [
+      {
+        "name": "metabolic_syndrome",
+        "what": "fulfilling the criteria of MetS (excluding diagnosed diabetes)",
+        "location": {
+          "where": "Methods, Study participants",
+          "quote": "fulfilling the criteria of MetS (31) (excluding diagnosed diabetes)"
+        }
+      },
+      {
+        "name": "sedentary",
+        "what": "self-reported physical inactivity (<150 min of moderate-intensity PA per week)",
+        "location": {
+          "where": "Methods, Study participants",
+          "quote": "self-reported physical inactivity (<150 min of moderate-intensity PA per week)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "int_baseline",
+      "description": "Intervention group at baseline (Table 1): fasted morning venous sample and seated resting measures, short arm",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 59.0,
+          "sd": 6.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.5,
+          "sd": 4.0,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "cont_baseline",
+      "description": "Control group at baseline (Table 1): fasted morning venous sample and seated resting measures, short arm",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 57.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.7,
+          "sd": 4.6,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "int_fasting_glucose",
+      "description": "Baseline fasting plasma glucose, intervention group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "int_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row fP-Glucose, column Intervention (INT)",
+        "quote": "fP-Glucose, mmol·L−1 | 5.9 (0.5) | 5.8 (0.4)"
+      }
+    },
+    {
+      "id": "cont_fasting_glucose",
+      "description": "Baseline fasting plasma glucose, control group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "cont_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, row fP-Glucose, column Control (CONT)",
+        "quote": "fP-Glucose, mmol·L−1 | 5.9 (0.5) | 5.8 (0.4)"
+      }
+    },
+    {
+      "id": "int_sbp",
+      "description": "Baseline seated systolic blood pressure, intervention group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "int_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 146.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.0,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row SBP, column Intervention (INT)",
+        "quote": "SBP, mm Hg | 146 (15) | 139 (16)"
+      }
+    },
+    {
+      "id": "cont_sbp",
+      "description": "Baseline seated systolic blood pressure, control group",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "cont_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 139.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 16.0,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, row SBP, column Control (CONT)",
+        "quote": "SBP, mm Hg | 146 (15) | 139 (16)"
+      }
+    },
+    {
+      "id": "int_dbp",
+      "description": "Baseline seated diastolic blood pressure, intervention group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "int_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.0,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row DBP, column Intervention (INT)",
+        "quote": "DBP, mm Hg | 89 (8) | 88 (9)"
+      }
+    },
+    {
+      "id": "cont_dbp",
+      "description": "Baseline seated diastolic blood pressure, control group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "cont_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 88.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 9.0,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, row DBP, column Control (CONT)",
+        "quote": "DBP, mm Hg | 89 (8) | 88 (9)"
+      }
+    },
+    {
+      "id": "int_hr",
+      "description": "Baseline resting heart rate, intervention group",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "int_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 69.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 10.0,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 1, row HR, column Intervention (INT)",
+        "quote": "HR, bpm | 69 (10) | 66 (6)"
+      }
+    },
+    {
+      "id": "cont_hr",
+      "description": "Baseline resting heart rate, control group",
+      "marker": "hr",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "cont_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 66.0,
+      "unit": "bpm",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.0,
+        "n": 31
+      },
+      "location": {
+        "where": "Table 1, row HR, column Control (CONT)",
+        "quote": "HR, bpm | 69 (10) | 66 (6)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting plasma insulin at baseline, given as median (Q1, Q3) (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Clamp M-value at baseline, given as median (Q1, Q3) (Table 1), and HOMA-IR medians",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Six-month effects of the sedentary-time reduction intervention on fasting insulin, M-value, glucose, HbA1c and body composition (Figures 3-6, Table S2)",
+      "missing": {
+        "kind": "timescale",
+        "name": "months_of_behavioural_intervention"
+      }
+    },
+    {
+      "what": "Correlations between changes in M-value, body mass, SB and other markers across the intervention (Table 2)",
+      "missing": {
+        "kind": "timescale",
+        "name": "months_of_behavioural_intervention"
+      }
+    },
+    {
+      "what": "Insulin and glucose values during the hyperinsulinemic euglycemic clamp (Table S1, supplement only)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Accelerometer-measured sedentary time, standing, LPA, MVPA, steps and breaks, and the figure-only model-based means with CIs (Figures 1-6)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Baseline body mass, body fat %, FFM and waist circumference (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "body_mass"
+      }
+    }
+  ]
+}

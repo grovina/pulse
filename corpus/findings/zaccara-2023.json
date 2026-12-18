@@ -1,0 +1,137 @@
+{
+  "paper": "zaccara-2023",
+  "citation": {
+    "authors": "Zaccara TA, Mikami FCF, Paganoti CF et al.",
+    "title": "Predicting insulin use among women with gestational diabetes diagnosed in oral glucose tolerance test",
+    "journal": "BMC Pregnancy and Childbirth",
+    "year": 2023,
+    "doi": "10.1186/s12884-023-05746-8",
+    "pmid": "37268897",
+    "pmcid": "PMC10236572"
+  },
+  "population": {
+    "n": 724,
+    "sex": "female",
+    "age_years": {
+      "mean": 32.6,
+      "sd": 6.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.8,
+      "sd": 5.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Diet-only group (724 of 869) of pregnant women with gestational diabetes diagnosed by an abnormal 75 g OGTT at 24-32 weeks. Age and BMI are mean (SD) from Table 1. BMI is pre-pregnancy, with 854 of 869 women recorded across both groups.",
+    "traits": [
+      {
+        "name": "gestational_diabetes",
+        "what": "abnormal glucose levels on 75g-OGTT performed between 24 and 32 weeks",
+        "location": {
+          "where": "Methods, first paragraph",
+          "quote": "abnormal glucose levels on 75g-OGTT (75 grams oral glucose tolerance test) performed between 24 and 32 weeks of gestational age"
+        }
+      },
+      {
+        "name": "pregnancy",
+        "what": "singleton pregnancy",
+        "location": {
+          "where": "Methods, first paragraph",
+          "quote": "all patients with a singleton pregnancy"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_gdm_diet",
+      "description": "75 g OGTT at 24-32 weeks with samples at fasting, 1 h and 2 h; the diet-only group. Pregnancy is carried as a trait.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "diet_group_ogtt_glucose_curve",
+      "description": "Plasma glucose at fasting, 1 h and 2 h of the 75 g OGTT in the diet-only GDM group (mean, SD). The n is the group size, and the 1 h and 2 h values were recorded in slightly fewer women across both groups.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_gdm_diet"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 89.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 10.5,
+            "n": 724
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 160.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 30.7,
+            "n": 724
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 150.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 29.0,
+            "n": 724
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Diet column",
+        "quote": "Fasting plasma glucose-OGTT (mg/dL) (n = 869) | 89.3 ± 10.5 ; 1-h plasma glucose (1h-PG)(mg/dL) (n = 852) | 160.9 ± 30.7 ; 2-h plasma glucose (2h-PG) (mg/dL) (n = 854) | 150.7 ± 29.0"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "OGTT glucose at fasting, 1 h and 2 h in the insulin-treated group (Table 1). The model cannot enter a group defined by later treatment need as a second arm of the same people.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Fasting glucose at the first appointment (Table 1). The paper does not state the time or fasting state of the sample.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Logistic regression odds ratios, regression coefficients, ROC AUC and cut-off sensitivity, specificity, PPV, NPV and accuracy (Tables 1-3, Fig. 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "logistic_regression_odds_ratio"
+      }
+    }
+  ]
+}

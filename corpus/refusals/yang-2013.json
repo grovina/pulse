@@ -1,0 +1,33 @@
+{
+  "paper": "yang-2013",
+  "citation": {
+    "authors": "Yang SJ, Kim TN, Baik SH et al.",
+    "title": "Insulin secretion and insulin resistance in Korean women with gestational diabetes mellitus and impaired glucose tolerance",
+    "journal": "The Korean Journal of Internal Medicine",
+    "year": 2013,
+    "doi": "10.3904/kjim.2013.28.3.306",
+    "pmid": "23682224",
+    "pmcid": "PMC3654128"
+  },
+  "reported": [
+    {
+      "what": "Glucose and insulin curves during the 100-g OGTT (fasting, 1, 2 and 3 h) in NGT, GIGT and GDM groups. Values can be read off the plot, but its error bars are not labelled as SD or SEM in the caption or methods, so no uncertainty can be entered.",
+      "location": {
+        "where": "Figure 1 caption",
+        "quote": "Glucose and (B) insulin levels during 100-g oral glucose tolerance tests according to glucose tolerance status during pregnancy."
+      }
+    },
+    {
+      "what": "HOMA-IR, ISOGTT and ISSI as medians with interquartile ranges by group. These are medians with IQR, not entered, and they are indices rather than model markers. The table bodies are not in the supplied text.",
+      "location": {
+        "where": "Results, Metabolic parameters based on the 100-g OGTT",
+        "quote": "HOMA-IR gave the following results: NGT 2.0 (1.5 to 2.6) versus GIGT 2.3 (1.8 to 3.0) versus GDM 2.3 (1.7 to 2.9)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "unlabelled_uncertainty"
+  },
+  "detail": "The only entry-able numbers are the Figure 1 OGTT curves, and their error bars are unlabelled; the other results are medians with IQR in indices the model does not carry, and the table bodies are absent from the supplied text."
+}

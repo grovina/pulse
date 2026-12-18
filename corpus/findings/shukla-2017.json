@@ -1,0 +1,355 @@
+{
+  "paper": "shukla-2017",
+  "citation": {
+    "authors": "Shukla AP, Andono J, Touhamy SH et al.",
+    "title": "Carbohydrate-last meal pattern lowers postprandial glucose and insulin excursions in type 2 diabetes",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2017,
+    "doi": "10.1136/bmjdrc-2017-000440",
+    "pmid": "28989726",
+    "pmcid": "PMC5604719"
+  },
+  "population": {
+    "n": 16,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 57.7,
+      "sd": 7.6,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 32.8,
+      "sd": 3.3,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Sixteen metformin-treated adults with type 2 diabetes (9 women, 7 men), HbA1c 6.5 ± 0.7%, diabetes duration 3.8 ± 2.4 years. Enrolment was aged 35-65 and BMI 25-40, so min and max are left null. One participant had no sandwich data.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "type 2 diabetes mellitus on a stable dose of metformin",
+        "location": {
+          "where": "Results, first paragraph",
+          "quote": "16 participants with overweight/obesity (nine female and seven male) with T2DM on a stable dose of metformin"
+        }
+      },
+      {
+        "name": "metformin",
+        "what": "metformin-treated T2DM",
+        "location": {
+          "where": "Methods, inclusion criteria",
+          "quote": "metformin-treated T2DM of less than 10 years duration with HbA1c ≤8% were included in the study"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "carb_first",
+      "description": "Carbohydrate first: orange juice and ciabatta (Table 1 carbohydrate 64.47 g) over 10 min, 10 min rest, then chicken and vegetables (protein 55.30 g, fat 9.62 g) over 10 min. Carbohydrate is entered at minute 0 and protein and fat at minute 20. All the fat is placed with the protein course (assumed; some is in the bread and butter). Pre-meal sample at minute 0, then every 30 min to 180.",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 64.47,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "mixed"
+        },
+        {
+          "t_min": 20,
+          "carbs_g": 0.0,
+          "fat_g": 9.62,
+          "protein_g": 55.3,
+          "protein_source": "meat",
+          "form": "solid",
+          "food": "grilled chicken and salad"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "meals"
+      ]
+    },
+    {
+      "name": "carb_last",
+      "description": "Carbohydrate last: chicken and vegetables (protein 55.30 g, fat 9.62 g) over 10 min, 10 min rest, then carbohydrate (64.47 g) over 10 min. Protein and fat are entered at minute 0 and carbohydrate at minute 20. All the fat is placed with the protein course (assumed).",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 0.0,
+          "fat_g": 9.62,
+          "protein_g": 55.3,
+          "protein_source": "meat",
+          "form": "solid",
+          "food": "grilled chicken and salad"
+        },
+        {
+          "t_min": 20,
+          "carbs_g": 64.47,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "mixed"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "meals"
+      ]
+    },
+    {
+      "name": "sandwich",
+      "description": "All components together as a sandwich, each half eaten with half the orange juice over 10 min, with a 10 min interval between halves. Half the Table 1 totals are entered at minute 0 and half at minute 20 (carbohydrate 32.235 g, protein 27.65 g, fat 4.81 g each).",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 32.235,
+          "fat_g": 4.81,
+          "protein_g": 27.65,
+          "protein_source": "meat",
+          "form": "mixed"
+        },
+        {
+          "t_min": 20,
+          "carbs_g": 32.235,
+          "fat_g": 4.81,
+          "protein_g": 27.65,
+          "protein_source": "meat",
+          "form": "mixed"
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "glucose_iauc_carb_first",
+      "description": "Glucose incremental area 0-180 min, carbohydrate-first meal. Samples were drawn every 30 min. Below-baseline handling is not stated. The paper prints the unit as mg/dL×180 min, but the numbers match mg/dL×min (Table 2 gives 372.0 mmol/L×min for CF).",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "carb_first"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "below_baseline": "unstated",
+      "value": 6703.5,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 904.6,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "3124.7±501.2 vs 6703.5±904.6 mg/dL×180 min, p<0.001"
+      }
+    },
+    {
+      "id": "glucose_iauc_carb_last",
+      "description": "Glucose incremental area 0-180 min, carbohydrate-last meal",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "carb_last"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "below_baseline": "unstated",
+      "value": 3124.7,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 501.2,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "3124.7±501.2 vs 6703.5±904.6 mg/dL×180 min, p<0.001"
+      }
+    },
+    {
+      "id": "glucose_iauc_sandwich",
+      "description": "Glucose incremental area 0-180 min, sandwich meal",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "sandwich"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "below_baseline": "unstated",
+      "value": 5587.1,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 828.7,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "3124.7±501.2 vs 5587.1±828.7 mg/dL×180 min, p=0.003"
+      }
+    },
+    {
+      "id": "insulin_iauc_carb_first",
+      "description": "Insulin incremental area 0-180 min, carbohydrate-first meal. The paper prints the unit as µU/mL×180 min, read as µU/mL×min (the abstract writes µU/mL×min). The SI table value (67850.6 pmol/L×min) does not convert to this number at 6 pmol/L per µU/mL, so the text value is used.",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "carb_first"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "below_baseline": "unstated",
+      "value": 9769.7,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1002.1,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "7354.1±897.3 vs 9769.7±1002.1 µU/mL×180 min, p=0.003"
+      }
+    },
+    {
+      "id": "insulin_iauc_carb_last",
+      "description": "Insulin incremental area 0-180 min, carbohydrate-last meal",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "carb_last"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "below_baseline": "unstated",
+      "value": 7354.1,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 897.3,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "7354.1±897.3 vs 9769.7±1002.1 µU/mL×180 min, p=0.003"
+      }
+    },
+    {
+      "id": "insulin_iauc_sandwich",
+      "description": "Insulin incremental area 0-180 min, sandwich meal",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "sandwich"
+      ],
+      "times": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180
+      ],
+      "below_baseline": "unstated",
+      "value": 8861.2,
+      "unit": "uU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1050.5,
+        "n": 15
+      },
+      "location": {
+        "where": "Results, paragraph 3",
+        "quote": "7354.1±897.3 vs 8861.2±1050.5 µU/mL×180 min, p=0.137"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Incremental glucose peaks (CF 75.0±6.5, CL 34.7±4.1, S 58.2±5.9 mg/dL, SEM). This is the peak minus baseline, which no statistic expresses.",
+      "missing": {
+        "kind": "operator",
+        "name": "incremental_peak"
+      }
+    },
+    {
+      "what": "Active GLP-1 iAUC and curves (Table 2, Figure 1). Absolute active-GLP-1 areas are assay-dependent, and the Table 2 areas are in pmol/L×min.",
+      "missing": {
+        "kind": "source",
+        "name": "assay_dependent_level"
+      }
+    },
+    {
+      "what": "Glucagon excursions were not significantly different between the meal conditions, and no values are printed.",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Glucose, insulin and GLP-1 curves every 30 min by meal order (Figure 1), read only as a plot with error bars that are hard to read.",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

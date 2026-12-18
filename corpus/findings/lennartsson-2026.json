@@ -1,0 +1,482 @@
+{
+  "paper": "lennartsson-2026",
+  "citation": {
+    "authors": "Lennartsson AK, Jonsdottir IH, Jansson PA et al.",
+    "title": "Insulin sensitivity in individuals with burnout is associated with physical activity level – a study using oral glucose tolerance test",
+    "journal": "Frontiers in Psychiatry",
+    "year": 2026,
+    "doi": "10.3389/fpsyt.2026.1664680",
+    "pmid": "41726827",
+    "pmcid": "PMC12917505"
+  },
+  "population": {
+    "n": 38,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "38 individuals with stress-related burnout (13 men, 25 women), aged 24-55 (enrolment range), BMI 18.5-30 kg/m2 by exclusion criteria. Split by self-reported physical activity into Sedentary (n=11) and Active (n=27, light plus moderate/hard activity merged). Arm-level age and BMI are given in the protocols. The Active BMI SD (3.4) is pooled by me from Table 1 groups (3.0 and 3.7). The Active age SD (8) is taken from Table 1 (8 and 8).",
+    "traits": [
+      {
+        "name": "clinical_burnout",
+        "what": "individuals with burnout (SMBQ >= 4.4 and self-rated exhaustion disorder)",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "Inclusion criteria for burnout cases were a mean score ≥4.4 on the Shirom-Melamed Burnout Questionnaire (SMBQ)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_sedentary",
+      "description": "75 g oral glucose after an overnight fast in sedentary burnout cases. The fasting sample is taken directly before the load, so a 30 min run-in precedes the load at minute 30 and samples fall at 60, 90, 120 and 150 min.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 39.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.2,
+          "sd": 3.2,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "clinical_burnout",
+            "what": "individuals with burnout",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Inclusion criteria for burnout cases were a mean score ≥4.4 on the Shirom-Melamed Burnout Questionnaire (SMBQ)"
+            }
+          },
+          {
+            "name": "sedentary",
+            "what": "reported a sedentary lifestyle (Saltin-Grimby level 1)",
+            "location": {
+              "where": "Methods, Questionnaires",
+              "quote": "The first level corresponds to a sedentary lifestyle"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_active",
+      "description": "75 g oral glucose after an overnight fast in physically active burnout cases (light to hard activity merged). The fasting sample is taken directly before the load, so a 30 min run-in precedes the load at minute 30. Age 43 and BMI 22.0 are the printed text values for the Active group.",
+      "duration_min": 151,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 43.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 22.0,
+          "sd": 3.4,
+          "min": null,
+          "max": null
+        },
+        "traits": [
+          {
+            "name": "clinical_burnout",
+            "what": "individuals with burnout",
+            "location": {
+              "where": "Methods, Participants",
+              "quote": "Inclusion criteria for burnout cases were a mean score ≥4.4 on the Shirom-Melamed Burnout Questionnaire (SMBQ)"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "sed_glucose_fasting_gm",
+      "description": "Geometric mean fasting plasma glucose, sedentary burnout cases (sample drawn directly before the load; entered over the run-in). Unit mmol/L is taken from the text's use of mmol/L for glucose.",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_sedentary"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 5.1,
+        "high": 5.6,
+        "level": 95,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, row 'Glucose 0 min', column Sedentary",
+        "quote": "Glucose 0 min | 5.3 (5.1-5.6) | 5.1 (4.9-5.3)"
+      }
+    },
+    {
+      "id": "sed_glucose_30_gm",
+      "description": "Geometric mean plasma glucose 30 min after the load, sedentary",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_sedentary"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 8.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 7.3,
+        "high": 9.0,
+        "level": 95,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, row '30 min' (glucose), column Sedentary",
+        "quote": "30 min | 8.1 (7.3-9.0) | 7.2 (6.6-7.8)"
+      }
+    },
+    {
+      "id": "sed_glucose_60_gm",
+      "description": "Geometric mean plasma glucose 60 min after the load, sedentary",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_sedentary"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "value": 6.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 5.7,
+        "high": 8.2,
+        "level": 95,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, row '60 min' (glucose), column Sedentary",
+        "quote": "60 min | 6.8 (5.7-8.2) | 6.1 (5.5-6.8)"
+      }
+    },
+    {
+      "id": "sed_glucose_90_gm",
+      "description": "Geometric mean plasma glucose 90 min after the load, sedentary",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_sedentary"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 5.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.9,
+        "high": 6.9,
+        "level": 95,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, row '90 min' (glucose), column Sedentary",
+        "quote": "90 min | 5.8 (4.9-6.9) | 5.4 (4.8-6.0)"
+      }
+    },
+    {
+      "id": "sed_glucose_120_gm",
+      "description": "Geometric mean plasma glucose 120 min after the load, sedentary",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_sedentary"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 5.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.9,
+        "high": 6.3,
+        "level": 95,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, row '120 min' (glucose), column Sedentary",
+        "quote": "120 min | 5.6 (4.9-6.3) | 5.3 (4.8-5.9)"
+      }
+    },
+    {
+      "id": "act_glucose_fasting_gm",
+      "description": "Geometric mean fasting plasma glucose, active burnout cases (sample drawn directly before the load; entered over the run-in)",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_active"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.9,
+        "high": 5.3,
+        "level": 95,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 2, row 'Glucose 0 min', column Active",
+        "quote": "Glucose 0 min | 5.3 (5.1-5.6) | 5.1 (4.9-5.3)"
+      }
+    },
+    {
+      "id": "act_glucose_30_gm",
+      "description": "Geometric mean plasma glucose 30 min after the load, active",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_active"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 7.2,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 6.6,
+        "high": 7.8,
+        "level": 95,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 2, row '30 min' (glucose), column Active",
+        "quote": "30 min | 8.1 (7.3-9.0) | 7.2 (6.6-7.8)"
+      }
+    },
+    {
+      "id": "act_glucose_60_gm",
+      "description": "Geometric mean plasma glucose 60 min after the load, active",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_active"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 91
+      },
+      "value": 6.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 5.5,
+        "high": 6.8,
+        "level": 95,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 2, row '60 min' (glucose), column Active",
+        "quote": "60 min | 6.8 (5.7-8.2) | 6.1 (5.5-6.8)"
+      }
+    },
+    {
+      "id": "act_glucose_90_gm",
+      "description": "Geometric mean plasma glucose 90 min after the load, active",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_active"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.8,
+        "high": 6.0,
+        "level": 95,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 2, row '90 min' (glucose), column Active",
+        "quote": "90 min | 5.8 (4.9-6.9) | 5.4 (4.8-6.0)"
+      }
+    },
+    {
+      "id": "act_glucose_120_gm",
+      "description": "Geometric mean plasma glucose 120 min after the load, active",
+      "marker": "glucose",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "ogtt_active"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 5.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 4.8,
+        "high": 5.9,
+        "level": 95,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 2, row '120 min' (glucose), column Active",
+        "quote": "120 min | 5.6 (4.9-6.3) | 5.3 (4.8-5.9)"
+      }
+    },
+    {
+      "id": "sed_glucose_auc_gm",
+      "description": "Geometric mean total trapezoidal glucose AUC over samples 0, 30, 60, 90, 120 min after the load (load at minute 30), sedentary. The table is geometric means and the paper log-transformed AUC glucose.",
+      "marker": "glucose",
+      "statistic": "geometric_area",
+      "protocols": [
+        "ogtt_sedentary"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 791.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 713.0,
+        "high": 877.0,
+        "level": 95,
+        "n": 11
+      },
+      "location": {
+        "where": "Table 2, row 'AUC glucose', column Sedentary",
+        "quote": "AUC glucose | 791 (713-877) | 740 (706-777)"
+      }
+    },
+    {
+      "id": "act_glucose_auc_gm",
+      "description": "Geometric mean total trapezoidal glucose AUC over samples 0, 30, 60, 90, 120 min after the load (load at minute 30), active",
+      "marker": "glucose",
+      "statistic": "geometric_area",
+      "protocols": [
+        "ogtt_active"
+      ],
+      "times": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ],
+      "value": 740.0,
+      "unit": "mmol/L",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "ci",
+        "low": 706.0,
+        "high": 777.0,
+        "level": 95,
+        "n": 27
+      },
+      "location": {
+        "where": "Table 2, row 'AUC glucose', column Active",
+        "quote": "AUC glucose | 791 (713-877) | 740 (706-777)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Insulin geometric means at 0-120 min and AUC insulin, sedentary vs active (Table 2); no insulin unit is printed in the table or text",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "HOMA-IR and Matsuda Index geometric means (Table 2, Figures 3-4)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir_matsuda_index"
+      }
+    },
+    {
+      "what": "Three-group (sedentary, light, moderate/hard activity) glucose and insulin curves (Figures 1-2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Regression models of AUC insulin, Matsuda Index and HOMA-IR on age, BMI, sex and activity (Table 3)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    }
+  ]
+}

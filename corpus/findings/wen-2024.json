@@ -1,0 +1,365 @@
+{
+  "paper": "wen-2024",
+  "citation": {
+    "authors": "Wen X, Wang L, Li F et al.",
+    "title": "Effects of vitamin D supplementation on metabolic parameters in women with polycystic ovary syndrome: a randomized controlled trial",
+    "journal": "Journal of Ovarian Research",
+    "year": 2024,
+    "doi": "10.1186/s13048-024-01473-6",
+    "pmid": "39014475",
+    "pmcid": "PMC11251207"
+  },
+  "population": {
+    "n": 57,
+    "sex": "female",
+    "age_years": {
+      "mean": 26.7,
+      "sd": 9.3,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 25.2,
+      "sd": 7.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Women with PCOS (Rotterdam criteria) and vitamin D deficiency or insufficiency, aged 21-34 years (enrolment criterion). Top-level age and BMI are the vitamin D group's baseline (Table 1); the control group's are given on its protocol. Diabetes was an exclusion.",
+    "traits": [
+      {
+        "name": "polycystic_ovary_syndrome",
+        "what": "PCOS by Rotterdam criteria",
+        "location": {
+          "where": "Materials and methods, Study design and participants",
+          "quote": "Sixty-eight PCOS women were enrolled in this study."
+        }
+      },
+      {
+        "name": "vitamin_d_deficiency",
+        "what": "vitamin D deficiency or insufficiency (25(OH)D below 30 ng/mL)",
+        "location": {
+          "where": "Materials and methods, Study design and participants",
+          "quote": "sixty PCOS women with vitamin D deficiency or insufficiency were randomly divided into vitamin D group or control group"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_vitd_baseline",
+      "description": "Baseline 83 g oral glucose test (OGTT) in the vitamin D group, before supplementation; samples at fasting, 1, 2 and 3 h",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 83.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt_control_baseline",
+      "description": "Baseline 83 g oral glucose test (OGTT) in the control group; samples at fasting, 1, 2 and 3 h",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 83.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 25.3,
+          "sd": 8.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.9,
+          "sd": 7.9,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "vitd_baseline_glucose_curve",
+      "description": "Baseline blood glucose during the OGTT, vitamin D group (mean, SD)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_vitd_baseline"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.9,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 9.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.3,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 6.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.0,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.8,
+            "n": 28
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, BGC (mmol/L), vitamin D group column",
+        "quote": "Fasting | 4.1 ± 0.9 ; 1 h after OGTT | 9.2 ± 1.3 ; 2 h after OGTT | 6.7 ± 1.0 ; 3 h after OGTT | 4.3 ± 0.8"
+      }
+    },
+    {
+      "id": "control_baseline_glucose_curve",
+      "description": "Baseline blood glucose during the OGTT, control group (mean, SD)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control_baseline"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 4.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.8,
+            "n": 29
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 9.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.4,
+            "n": 29
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 7.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.1,
+            "n": 29
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.7,
+            "n": 29
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, BGC (mmol/L), control group column",
+        "quote": "Fasting | 4.2 ± 0.8 ; 1 h after OGTT | 9.8 ± 1.4 ; 2 h after OGTT | 7.2 ± 1.1 ; 3 h after OGTT | 4.2 ± 0.7"
+      }
+    },
+    {
+      "id": "vitd_baseline_insulin_curve",
+      "description": "Baseline serum insulin during the OGTT, vitamin D group (mean, SD; radioimmunoassay, printed in mIU/L)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_vitd_baseline"
+      ],
+      "unit": "mIU/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 27.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.8,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 312.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 56.4,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 206.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 44.3,
+            "n": 28
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 61.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 10.4,
+            "n": 28
+          }
+        }
+      ],
+      "unusual_value_ok": "values printed as mIU/L in Table 1; marked hyperinsulinaemia in PCOS, and the HOMA-IR in the table is consistent with the fasting value",
+      "location": {
+        "where": "Table 1, Insulin level (mIU/L), vitamin D group column",
+        "quote": "Fasting | 27.7 ± 5.8 ; 1 h after OGTT | 312.5 ± 56.4 ; 2 h after OGTT | 206.8 ± 44.3 ; 3 h after OGTT | 61.5 ± 10.4"
+      }
+    },
+    {
+      "id": "control_baseline_insulin_curve",
+      "description": "Baseline serum insulin during the OGTT, control group (mean, SD; radioimmunoassay, printed in mIU/L)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_control_baseline"
+      ],
+      "unit": "mIU/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 29.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.9,
+            "n": 29
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 297.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 49.0,
+            "n": 29
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 187.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 40.2,
+            "n": 29
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 58.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 11.2,
+            "n": 29
+          }
+        }
+      ],
+      "unusual_value_ok": "values printed as mIU/L in Table 1; marked hyperinsulinaemia in PCOS, and the HOMA-IR in the table is consistent with the fasting value",
+      "location": {
+        "where": "Table 1, Insulin level (mIU/L), control group column",
+        "quote": "Fasting | 29.4 ± 8.9 ; 1 h after OGTT | 297.6 ± 49.0 ; 2 h after OGTT | 187.5 ± 40.2 ; 3 h after OGTT | 58.3 ± 11.2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Vitamin D 2000 IU/day supplementation for 12 weeks and the post-treatment OGTT glucose, insulin and HOMA-IR (text and Figures 2-3)",
+      "missing": {
+        "kind": "input",
+        "name": "vitamin_d_supplementation"
+      }
+    },
+    {
+      "what": "Serum 25(OH)D concentrations at baseline and 4, 8 and 12 weeks (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "vitamin_d_25ohd"
+      }
+    },
+    {
+      "what": "Post-treatment glucose, insulin, HOMA-IR and lipid values, which appear only as unlabelled bars in Figures 2 and 3, not in the text or tables",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "BMI, WHR, SBP and DBP after 12 weeks of treatment (Table 3), which follow 12 weeks of supplementation that the model does not simulate",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_supplementation"
+      }
+    },
+    {
+      "what": "Baseline fasting TG, TC, LDL-C and HDL-C (Table 1) and baseline SBP and DBP (Tables 1 and 3), each given only as a single fasting-morning value; not entered",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Sex hormones and AMH at baseline (Table 1) and HOMA-IR at OGTT time points. The HOMA-IR values at 1-3 h are not a standard index.",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Subgroups by obesity and by HOMA-IR (Figures 3 and 4), which are chosen by a measurement the model does not take as an input",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "paper": "dong-2022",
+  "citation": {
+    "authors": "Dong F, Aryal S, Hodgson N",
+    "title": "DIURNAL CORTISOL SECRETION AND SELF-REPORTED AND CAREGIVER-REPORTED QUALITY OF LIFE IN PEOPLE LIVING WITH DEMENTIA",
+    "journal": "Innovation in Aging",
+    "year": 2022,
+    "doi": "10.1093/geroni/igac059.2313",
+    "pmcid": "PMC9767105"
+  },
+  "reported": [
+    {
+      "what": "Flatter wake-to-bedtime salivary cortisol slope was associated with poorer self-reported QoL-AD. This is a regression coefficient against a questionnaire score, not a cortisol level. The abstract prints no cortisol concentration, CAR or slope value.",
+      "location": {
+        "where": "Abstract, results paragraph",
+        "quote": "Flattened cortisol slope was significantly correlated with overall poorer self-reported QoL (β=0.43, p=0.017)"
+      }
+    },
+    {
+      "what": "Cortisol awakening response and diurnal mean cortisol were derived from saliva samples at wake-up, 30 min after waking and bedtime on two days. No values are printed, and no relationship with QoL was found.",
+      "location": {
+        "where": "Abstract, methods paragraph",
+        "quote": "provided three saliva samples at wake-up (AM1), 30 minutes (AM2) after waking, and bedtime (PM) on two consecutive days"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "Only the conference abstract is available. It gives no cortisol levels, no uncertainty and no protocol timing for any arm, only a regression coefficient against QoL scores, so no finding can be entered."
+}

@@ -1,0 +1,659 @@
+{
+  "paper": "terhorst-2015",
+  "citation": {
+    "authors": "ter Horst KW, Gilijamse PW, de Weijer BA et al.",
+    "title": "Sexual Dimorphism in Hepatic, Adipose Tissue, and Peripheral Tissue Insulin Sensitivity in Obese Humans",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2015,
+    "doi": "10.3389/fendo.2015.00182",
+    "pmid": "26635731",
+    "pmcid": "PMC4659894"
+  },
+  "population": {
+    "n": 46,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": {
+      "mean": 41.0,
+      "sd": 4.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "46 age- and BMI-matched severely obese (BMI >35) men (n=23) and women (n=23) with no glucose tolerance test. Table 1 prints BMI 41 +/- 1 SEM in both sexes. The SD is SEM x sqrt(23), computed by the reader. Age is given per arm. Two women were postmenopausal and one woman had type 2 diabetes treated with oral hypoglycemic agents."
+  },
+  "protocols": [
+    {
+      "name": "clamp_men",
+      "description": "Men: overnight fast, 2 h tracer equilibration (0-120 min), then two-step euglycemic hyperinsulinemic clamp, 2 h per step (insulin 20 then 60 mU/m2/min). Plasma insulin entered as the measured step means (255 and 723 pmol/L, Table 2). Glucose held at 5.0 mmol/L. Basal samples are assumed to fall in the last 20 min of equilibration, and step samples in the last 20 min of each step.",
+      "duration_min": 360,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 240,
+            "level": 255.0
+          },
+          {
+            "from_min": 240,
+            "to_min": 360,
+            "level": 723.0
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 360,
+            "level": 5.0
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 48.0,
+          "sd": 9.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 41.0,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "clamp_women",
+      "description": "Women: the same overnight fast, 2 h tracer equilibration and two-step clamp (20 then 60 mU/m2/min insulin). Measured plasma insulin was 278 and 740 pmol/L (Table 2). Glucose held at 5.0 mmol/L. Basal samples are assumed to fall in the last 20 min of equilibration, and step samples in the last 20 min of each step.",
+      "duration_min": 360,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 240,
+            "level": 278.0
+          },
+          {
+            "from_min": 240,
+            "to_min": 360,
+            "level": 740.0
+          }
+        ],
+        "unit": "pmol/L"
+      },
+      "glucose_clamp": {
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 360,
+            "level": 5.0
+          }
+        ],
+        "unit": "mmol/L"
+      },
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 46.0,
+          "sd": 9.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 41.0,
+          "sd": 4.8,
+          "min": null,
+          "max": null
+        }
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "men_basal_glucose",
+      "description": "Basal plasma glucose, men, after an overnight fast",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_men"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 5.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Basal, Men column",
+        "quote": "Glucose (mmol/l) | 5.5 ± 0.1 | 5.6 ± 0.2 | 0.728"
+      }
+    },
+    {
+      "id": "women_basal_glucose",
+      "description": "Basal plasma glucose, women, after an overnight fast",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_women"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 5.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.2,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Basal, Women column",
+        "quote": "Glucose (mmol/l) | 5.5 ± 0.1 | 5.6 ± 0.2 | 0.728"
+      }
+    },
+    {
+      "id": "men_basal_insulin",
+      "description": "Basal plasma insulin, men",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_men"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 105.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 9.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Basal, Men column",
+        "quote": "Insulin (pmol/l) | 105 ± 9 | 103 ± 9 | 0.882"
+      }
+    },
+    {
+      "id": "women_basal_insulin",
+      "description": "Basal plasma insulin, women",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_women"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 103.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 9.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Basal, Women column",
+        "quote": "Insulin (pmol/l) | 105 ± 9 | 103 ± 9 | 0.882"
+      }
+    },
+    {
+      "id": "men_basal_ffa",
+      "description": "Basal plasma FFA, men",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_men"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 0.57,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.03,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Basal, Men column",
+        "quote": "FFA (mmol/l) | 0.57 ± 0.03 | 0.77 ± 0.03 | <0.001"
+      }
+    },
+    {
+      "id": "women_basal_ffa",
+      "description": "Basal plasma FFA, women",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_women"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 0.77,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.03,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Basal, Women column",
+        "quote": "FFA (mmol/l) | 0.57 ± 0.03 | 0.77 ± 0.03 | <0.001"
+      }
+    },
+    {
+      "id": "men_basal_glucagon",
+      "description": "Basal plasma glucagon, men",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_men"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 83.0,
+      "unit": "ng/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Basal, Men column",
+        "quote": "Glucagon (ng/l) | 83 ± 5 | 66 ± 4 | 0.011"
+      }
+    },
+    {
+      "id": "women_basal_glucagon",
+      "description": "Basal plasma glucagon, women",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_women"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 66.0,
+      "unit": "ng/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Basal, Women column",
+        "quote": "Glucagon (ng/l) | 83 ± 5 | 66 ± 4 | 0.011"
+      }
+    },
+    {
+      "id": "men_basal_cortisol",
+      "description": "Basal plasma cortisol, men",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_men"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 300.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 36.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Basal, Men column",
+        "quote": "Cortisol (nmol/l) | 300 ± 36 | 241 ± 22 | 0.153"
+      }
+    },
+    {
+      "id": "women_basal_cortisol",
+      "description": "Basal plasma cortisol, women",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_women"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 241.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 22.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Basal, Women column",
+        "quote": "Cortisol (nmol/l) | 300 ± 36 | 241 ± 22 | 0.153"
+      }
+    },
+    {
+      "id": "men_step1_glucagon",
+      "description": "Plasma glucagon during clamp step 1, men",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_men"
+      ],
+      "window": {
+        "start_min": 220,
+        "end_min": 240
+      },
+      "value": 76.0,
+      "unit": "ng/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Clamp step 1, Men column",
+        "quote": "Glucagon (ng/l) | 76 ± 5 | 60 ± 4 | 0.018"
+      }
+    },
+    {
+      "id": "women_step1_glucagon",
+      "description": "Plasma glucagon during clamp step 1, women",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_women"
+      ],
+      "window": {
+        "start_min": 220,
+        "end_min": 240
+      },
+      "value": 60.0,
+      "unit": "ng/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Clamp step 1, Women column",
+        "quote": "Glucagon (ng/l) | 76 ± 5 | 60 ± 4 | 0.018"
+      }
+    },
+    {
+      "id": "men_step2_glucagon",
+      "description": "Plasma glucagon during clamp step 2, men",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_men"
+      ],
+      "window": {
+        "start_min": 340,
+        "end_min": 360
+      },
+      "value": 61.0,
+      "unit": "ng/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Clamp step 2, Men column",
+        "quote": "Glucagon (ng/l) | 61 ± 4 | 52 ± 5 | 0.163"
+      }
+    },
+    {
+      "id": "women_step2_glucagon",
+      "description": "Plasma glucagon during clamp step 2, women",
+      "marker": "glucagon",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_women"
+      ],
+      "window": {
+        "start_min": 340,
+        "end_min": 360
+      },
+      "value": 52.0,
+      "unit": "ng/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 5.0,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Clamp step 2, Women column",
+        "quote": "Glucagon (ng/l) | 61 ± 4 | 52 ± 5 | 0.163"
+      }
+    },
+    {
+      "id": "men_step2_rd",
+      "description": "Insulin-stimulated glucose disappearance (Rd) during clamp step 2, men, per kg body weight",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_men"
+      ],
+      "window": {
+        "start_min": 340,
+        "end_min": 360
+      },
+      "value": 26.2,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.1,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Clamp step 2, Men column",
+        "quote": "Rd (μmol · kg−1 · min−1) | 26.2 ± 2.1 | 22.7 ± 1.7 | 0.211"
+      }
+    },
+    {
+      "id": "women_step2_rd",
+      "description": "Insulin-stimulated glucose disappearance (Rd) during clamp step 2, women, per kg body weight",
+      "marker": "glucose_disposal",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "clamp_women"
+      ],
+      "window": {
+        "start_min": 340,
+        "end_min": 360
+      },
+      "value": 22.7,
+      "unit": "umol/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.7,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Clamp step 2, Women column",
+        "quote": "Rd (μmol · kg−1 · min−1) | 26.2 ± 2.1 | 22.7 ± 1.7 | 0.211"
+      }
+    },
+    {
+      "id": "men_egp_step1_ratio",
+      "description": "EGP during clamp step 1 over basal EGP, men. The paper prints 61.7% suppression, so the ratio is 1 - 0.617 = 0.383. The SEM of 4.1 percentage points is 0.041 as a ratio.",
+      "marker": "hepatic_output",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "clamp_men"
+      ],
+      "window": {
+        "start_min": 220,
+        "end_min": 240
+      },
+      "baseline_window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 0.383,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.041,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Clamp step 1, Men column",
+        "quote": "Suppression of EGP (%) | 61.7 ± 4.1 | 72.8 ± 2.5 | 0.028"
+      }
+    },
+    {
+      "id": "women_egp_step1_ratio",
+      "description": "EGP during clamp step 1 over basal EGP, women. The paper prints 72.8% suppression, so the ratio is 1 - 0.728 = 0.272. The SEM of 2.5 percentage points is 0.025 as a ratio.",
+      "marker": "hepatic_output",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "clamp_women"
+      ],
+      "window": {
+        "start_min": 220,
+        "end_min": 240
+      },
+      "baseline_window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 0.272,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.025,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Clamp step 1, Women column",
+        "quote": "Suppression of EGP (%) | 61.7 ± 4.1 | 72.8 ± 2.5 | 0.028"
+      }
+    },
+    {
+      "id": "men_ffa_step1_ratio",
+      "description": "FFA during clamp step 1 over basal FFA, men. The paper prints 71.6% suppression, so the ratio is 1 - 0.716 = 0.284. The SEM of 3.6 percentage points is 0.036 as a ratio.",
+      "marker": "ffa",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "clamp_men"
+      ],
+      "window": {
+        "start_min": 220,
+        "end_min": 240
+      },
+      "baseline_window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 0.284,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.036,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Clamp step 1, Men column",
+        "quote": "Suppression of FFA (%) | 71.6 ± 3.6 | 76.1 ± 2.6 | 0.314"
+      }
+    },
+    {
+      "id": "women_ffa_step1_ratio",
+      "description": "FFA during clamp step 1 over basal FFA, women. The paper prints 76.1% suppression, so the ratio is 1 - 0.761 = 0.239. The SEM of 2.6 percentage points is 0.026 as a ratio.",
+      "marker": "ffa",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "clamp_women"
+      ],
+      "window": {
+        "start_min": 220,
+        "end_min": 240
+      },
+      "baseline_window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 0.239,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.026,
+        "n": 23
+      },
+      "location": {
+        "where": "Table 2, Clamp step 1, Women column",
+        "quote": "Suppression of FFA (%) | 71.6 ± 3.6 | 76.1 ± 2.6 | 0.314"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Basal EGP expressed per kg fat-free mass (Table 2, Figure 1A) and Rd per kg FFM (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_fat_free_mass"
+      }
+    },
+    {
+      "what": "Intrahepatic triglyceride content by 1H-MRS in a subset (men n=8, women n=19; Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "liver_fat"
+      }
+    },
+    {
+      "what": "C-reactive protein, body fat content, lipids (Table 1, Results)",
+      "missing": {
+        "kind": "marker",
+        "name": "crp"
+      }
+    },
+    {
+      "what": "Cortisol during clamp steps 1 and 2 (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

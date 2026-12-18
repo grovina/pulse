@@ -1,0 +1,40 @@
+{
+  "paper": "othman-2015",
+  "citation": {
+    "authors": "Othman NA, Docherty PD, Krebs JD et al.",
+    "title": "The necessity of identifying the basal glucose set-point in the IVGTT for patients with Type 2 Diabetes",
+    "journal": "BioMedical Engineering OnLine",
+    "year": 2015,
+    "doi": "10.1186/s12938-015-0015-7",
+    "pmid": "25881031",
+    "pmcid": "PMC4350631"
+  },
+  "reported": [
+    {
+      "what": "Fasting glucose G0 against model-identified basal glucose GB-ID in 36 IM-IVGTTs of people with T2D. Only a scatter plot is given, with no printed means or SDs. The identified GB is a model parameter, not a measured marker.",
+      "location": {
+        "where": "Results, paragraph 1 and Figure 1",
+        "quote": "there were significant differences between the G0 and GB-ID values in this cohort"
+      }
+    },
+    {
+      "what": "Measured glucose profiles during the insulin-modified IVGTT (0.2 g/kg bolus, stepped insulin infusion), shown only as individual fitted curves for 3 participants and as residual plots (Figures 3 and 4). No glucose or insulin values are printed in the text or tables.",
+      "location": {
+        "where": "Clinical procedure; Figures 3 and 4",
+        "quote": "A 0.2 g · kg−1 glucose bolus was administered at t = 1 minute"
+      }
+    },
+    {
+      "what": "Counts of identified GB and G0 values in the normal range: 14 of 36 GB values against 2 of 36 G0 values. These are counts, with no mean or uncertainty.",
+      "location": {
+        "where": "Discussion, paragraph 1",
+        "quote": "14 of the 36 GB values identified were in the normal reference range of 4–5.6 mmol∙L−1 [32] while only two of 36 G0 values were in that range"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "figure_only"
+  },
+  "detail": "The paper prints no glucose or insulin mean with an uncertainty. Its numbers are counts, correlations of model-identified parameters, and p-values, and the glucose data appear only in scatter and residual plots. The stepped insulin infusion is also an infusion rate, not a plasma level."
+}

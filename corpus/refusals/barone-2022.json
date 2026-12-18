@@ -1,0 +1,32 @@
+{
+  "paper": "barone-2022",
+  "citation": {
+    "authors": "Barone E, Carfagno M, Monteleone A et al.",
+    "title": "Vulnerability to acute psychosocial stress in subjects with eating disorders and history of childhood trauma: experimental evidence of a “Maltreated Ecophenotype”",
+    "journal": "European Psychiatry",
+    "year": 2022,
+    "doi": "10.1192/j.eurpsy.2022.406",
+    "pmcid": "PMC9563535"
+  },
+  "reported": [
+    {
+      "what": "Cortisol, anxiety and hunger responses to the Trier Social Stress Test in 48 women with anorexia or bulimia nervosa. The text supplied is only the abstract, so no cortisol values, sampling times or uncertainty are available.",
+      "location": {
+        "where": "Abstract",
+        "quote": "48 women with ED completed the Childhood Trauma Questionnaire (CTQ)."
+      }
+    },
+    {
+      "what": "Split of the 48 women by childhood maltreatment (29 with, 19 without). Cortisol was reported only as qualitatively higher in AN regardless of trauma, and in BN with emotional trauma. The abstract gives no numbers for these comparisons.",
+      "location": {
+        "where": "Abstract",
+        "quote": "29 participants (14 with Anorexia Nervosa [AN] and 15 with Bulimia Nervosa [BN]) reported an history of childhood maltreatment, while 19 (11 with AN and 8 with BN) did not."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "The main intervention is the Trier Social Stress Test, an acute psychosocial stressor that the protocol cannot express. The supplied text is only the abstract, which prints no cortisol numbers, and its comparisons are qualitative."
+}

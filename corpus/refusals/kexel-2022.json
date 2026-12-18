@@ -1,0 +1,40 @@
+{
+  "paper": "kexel-2022",
+  "citation": {
+    "authors": "Kexel AK, Kluwe-Schiavon B, Baumgartner MR et al.",
+    "title": "Cue-induced cocaine craving enhances psychosocial stress and vice versa in chronic cocaine users",
+    "journal": "Translational Psychiatry",
+    "year": 2022,
+    "doi": "10.1038/s41398-022-02204-5",
+    "pmid": "36220809",
+    "pmcid": "PMC9554190"
+  },
+  "reported": [
+    {
+      "what": "Plasma cortisol, ACTH and noradrenaline responses to the Trier Social Stress Test (TSST) in cocaine users and controls. They are plotted only as changes from T1 (cortisol in ng/l, ACTH and noradrenaline as ln values) with SEM bars, and no raw levels are printed.",
+      "location": {
+        "where": "Figure 2 caption",
+        "quote": "Values were normalized by subtracting the stress levels measured at T1 (−20 min) from all other values"
+      }
+    },
+    {
+      "what": "Baseline ACTH was lower in cocaine users than in controls. It is printed only as ln values with no unit, and the exact baseline sampling time is not given.",
+      "location": {
+        "where": "Results, Baseline (T0)",
+        "quote": "CU (M = 3.54, SD = 0.51, n = 42) had lower baseline ACTH levels than HC (M = 3.88, SD = 0.59, n = 36)"
+      }
+    },
+    {
+      "what": "Cortisol, ACTH and noradrenaline during the cocaine-cue video are reported only as mixed-model coefficients and T1-normalized curves. Craving and subjective stress ratings are on a 0-10 scale and are shown only as normalized curves.",
+      "location": {
+        "where": "Results, Cocaine-Cue-Video, Neuroendocrine response",
+        "quote": "Noradrenaline (time: b = −0.06, t(298) = −2.30, p < 0.05; time2: b = 0.01, t(298) = 3.72, p < 0.01)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_tsst"
+  },
+  "detail": "The paper's main arms need a Trier Social Stress Test or a cocaine-cue video, which the protocol cannot express. Its only numeric outputs are T1-normalized or ln-transformed values (cortisol in ng/l is not an accepted unit), so no level can be entered."
+}

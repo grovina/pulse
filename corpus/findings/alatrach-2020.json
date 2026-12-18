@@ -1,0 +1,226 @@
+{
+  "paper": "alatrach-2020",
+  "citation": {
+    "authors": "Alatrach M, Laichuthai N, Martinez R et al.",
+    "title": "Evidence Against an Important Role of Plasma Insulin and Glucagon Concentrations in the Increase in EGP Caused by SGLT2 Inhibitors",
+    "journal": "Diabetes",
+    "year": 2020,
+    "doi": "10.2337/db19-0770",
+    "pmid": "31915153",
+    "pmcid": "PMC7085246"
+  },
+  "population": {
+    "n": 12,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 53.0,
+      "sd": 6.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 32.2,
+      "sd": 5.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Placebo group (n = 12; 8 men, 4 women) of patients with type 2 diabetes (Abstract: 'Thirty-eight patients with type 2 diabetes'), on metformin, metformin plus sulfonylurea, or drug naive. Age and BMI are mean ± SEM from Table 1 (53 ± 2 y; 32.2 ± 1.5 kg/m2). I computed the SD as SEM x sqrt(12). Background medications were withheld on the study morning. The study 1 placebo glucose change uses the text SEM of 4; Table 2 prints 3. The study 2 clamp level is the placebo group's FPG (Table 1, 126 mg/dL), the paper's target being 'the fasting level'.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "patients with type 2 diabetes",
+        "location": {
+          "where": "Abstract",
+          "quote": "Thirty-eight patients with type 2 diabetes received an 8-h measurement of EGP"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "placebo_fasting_egp",
+      "description": "Study 1 placebo arm: fasted, [3-3H]glucose tracer equilibrated, placebo given at time zero (minute 30 of the arm), plasma sampled -30 to 0 min before and for 300 min after. Fasting began 10 h before 6:00 a.m. and the arm starts at 8:30, so the fast at minute 0 is 12.5 h (derived).",
+      "duration_min": 331,
+      "start_hour": 8.5,
+      "meals": [],
+      "prefast_hours": 12.5,
+      "assumed": [
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "placebo_glucose_clamp_egp",
+      "description": "Study 2 placebo arm: as study 1 but plasma glucose clamped at the fasting level from time zero (minute 30) with variable 20% dextrose. The paper gives the target only as 'the fasting level'; the clamp level of 126 mg/dL is the placebo group's FPG printed in Table 1 (study 2 placebo glucose change was +1 mg/dL, Table 2).",
+      "duration_min": 331,
+      "start_hour": 8.5,
+      "meals": [],
+      "prefast_hours": 12.5,
+      "glucose_clamp": {
+        "unit": "mg/dL",
+        "segments": [
+          {
+            "from_min": 30,
+            "to_min": 331,
+            "level": 126.0
+          }
+        ]
+      },
+      "assumed": [
+        "prefast_hours",
+        "glucose_clamp"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_study1_egp_change",
+      "description": "Change in EGP from the pre-drug baseline (-30 to 0 min) to the last hour (240-300 min after time zero) in placebo-treated patients, study 1",
+      "marker": "hepatic_output",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "placebo_fasting_egp"
+      ],
+      "window": {
+        "start_min": 270,
+        "end_min": 330
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -0.56,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.11,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, paragraph 2 (study 1)",
+        "quote": "compared with a −0.56 ± 0.11 mg/kg/min decrease (−19.6%) in subjects receiving placebo"
+      }
+    },
+    {
+      "id": "placebo_study2_egp_change_glucose_clamp",
+      "description": "Change in EGP from baseline to the last hour (240-300 min) in placebo-treated patients under the glucose clamp, study 2",
+      "marker": "hepatic_output",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "placebo_glucose_clamp_egp"
+      ],
+      "window": {
+        "start_min": 270,
+        "end_min": 330
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -1.28,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.17,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, paragraph 3 (study 2)",
+        "quote": "was −1.28 ± 0.17 mg/kg/min (−46.6% decrease) below the fasting EGP"
+      }
+    },
+    {
+      "id": "placebo_study1_glucose_change",
+      "description": "Change in plasma glucose from baseline to the last hour (240-300 min) in placebo-treated patients, study 1. The text prints ±4 and Table 2 prints ±3; I entered the text value.",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "placebo_fasting_egp"
+      ],
+      "window": {
+        "start_min": 270,
+        "end_min": 330
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -17.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 4.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Results, paragraph 2 (study 1)",
+        "quote": "compared with a 17 ± 4 mg/dL decrease in subjects receiving placebo"
+      }
+    },
+    {
+      "id": "placebo_study1_insulin_change",
+      "description": "Change in plasma insulin from baseline to the last hour in placebo-treated patients, study 1. Table 3 prints baseline 12 ± 2 and last hour 9 ± 1 µU/mL, and ∆Insulin (baseline minus last hour) of 3 ± 1, so the change is -3.",
+      "marker": "insulin",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "placebo_fasting_egp"
+      ],
+      "window": {
+        "start_min": 270,
+        "end_min": 330
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": -3.0,
+      "unit": "µU/mL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 3, EGP block, row 'Placebo' (columns Baseline, Last hour, P value, ∆Insulin)",
+        "quote": "Placebo | 12 ± 2 | 9 ± 1 | 0.02 | 3 ± 1"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All dapagliflozin 10 mg arms in studies 1-3 (EGP, glucose, insulin, glucagon, UGE; Tables 2-3). The model's sglt2 input is empagliflozin 25 mg/day steady state, not an acute dapagliflozin dose.",
+      "missing": {
+        "kind": "input",
+        "name": "dapagliflozin_acute_dose"
+      }
+    },
+    {
+      "what": "Study 3 placebo and dapagliflozin arms under somatostatin infusion with basal insulin and glucagon replacement (Table 2, Table 3)",
+      "missing": {
+        "kind": "input",
+        "name": "somatostatin_infusion"
+      }
+    },
+    {
+      "what": "Plasma glucagon concentrations (Table 3), printed in ng/mL, which is not an accepted glucagon unit. The placebo change is also not significant.",
+      "missing": {
+        "kind": "input",
+        "name": "glucagon_unit_ng_per_ml"
+      }
+    },
+    {
+      "what": "Time courses of plasma glucose and of EGP as a fraction of baseline in the placebo arms (Figures 1 and 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Urinary glucose excretion, C-peptide, and glucose infusion rate in the dapagliflozin and placebo arms (Results)",
+      "missing": {
+        "kind": "input",
+        "name": "dapagliflozin_acute_dose"
+      }
+    }
+  ]
+}

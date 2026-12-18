@@ -1,0 +1,226 @@
+{
+  "paper": "vanderzijl-2011",
+  "citation": {
+    "authors": "van der Zijl NJ, Moors CC, Goossens GH et al.",
+    "title": "Valsartan Improves β-Cell Function and Insulin Sensitivity in Subjects With Impaired Glucose Metabolism",
+    "journal": "Diabetes Care",
+    "year": 2011,
+    "doi": "10.2337/dc10-2224",
+    "pmid": "21330640",
+    "pmcid": "PMC3064038"
+  },
+  "population": {
+    "n": 39,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 57.9,
+      "sd": 6.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 29.5,
+      "sd": 5.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Placebo arm (n = 39) of a randomized trial in subjects with impaired fasting glucose and/or impaired glucose tolerance (56.4% male). Baseline (pre-treatment) values are entered. Age is 57.9 ± 1.1 (SE) years from Figure 1; the SD is computed as SE 1.1 x sqrt(39). BMI SD is computed as SE 0.8 x sqrt(39).",
+    "traits": [
+      {
+        "name": "impaired_glucose_regulation",
+        "what": "impaired fasting glucose and/or impaired glucose tolerance",
+        "location": {
+          "where": "Research Design and Methods",
+          "quote": "patients with IFG and/or IGT were randomly assigned to valsartan (n = 40) or placebo (n = 39)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Baseline fasted morning measurement before treatment (placebo arm)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "ogtt_75g",
+      "description": "75 g 2-h OGTT at baseline (placebo arm)",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "placebo_baseline_fpg",
+      "description": "Baseline fasting plasma glucose, placebo group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 39
+      },
+      "location": {
+        "where": "Table 1, FPG, Baseline, placebo column",
+        "quote": "Baseline | 6.4 ± 0.1 | 6.3 ± 0.1"
+      }
+    },
+    {
+      "id": "placebo_baseline_fpi",
+      "description": "Baseline fasting plasma insulin, placebo group",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 87.4,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.3,
+        "n": 39
+      },
+      "location": {
+        "where": "Table 1, FPI, Baseline, placebo column",
+        "quote": "Baseline | 90.4 ± 8.0 | 87.4 ± 8.3"
+      }
+    },
+    {
+      "id": "placebo_baseline_sbp",
+      "description": "Baseline systolic blood pressure, placebo group (resting after 15 min)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 130.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.8,
+        "n": 39
+      },
+      "location": {
+        "where": "Table 1, Systolic blood pressure, Baseline, placebo column",
+        "quote": "Baseline | 131 ± 1.6 | 130 ± 1.8"
+      }
+    },
+    {
+      "id": "placebo_baseline_dbp",
+      "description": "Baseline diastolic blood pressure, placebo group",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 83.0,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 39
+      },
+      "location": {
+        "where": "Table 1, Diastolic blood pressure, Baseline, placebo column",
+        "quote": "Baseline | 83 ± 1.2 | 83 ± 0.9"
+      }
+    },
+    {
+      "id": "placebo_baseline_2h_glucose",
+      "description": "Baseline 2-h postload glucose in the 75 g OGTT, placebo group",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 8.1,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.4,
+        "n": 39
+      },
+      "location": {
+        "where": "Table 1, 2-h Postload glucose, Baseline, placebo column",
+        "quote": "Baseline | 8.4 ± 0.4 | 8.1 ± 0.4"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Valsartan arm (320 mg daily, 26 weeks) and all treatment effects on glucose, insulin, blood pressure (Table 1, Figs 2-3)",
+      "missing": {
+        "kind": "input",
+        "name": "valsartan"
+      }
+    },
+    {
+      "what": "Hyperinsulinemic-euglycemic and hyperglycemic clamp with arginine: M value, first- and second-phase insulin AUC, AIRarg, disposition index (insulin infusion given as a rate, not a plasma level)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Changes in insulin secretion and sensitivity plotted in Figures 2 and 3, and insulinogenic index and ISIcomp",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Cholesterol, HDL, LDL, HbA1c, waist, and the valsartan-group baseline values (same pre-treatment people type, not entered twice)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

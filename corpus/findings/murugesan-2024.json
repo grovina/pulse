@@ -1,0 +1,285 @@
+{
+  "paper": "murugesan-2024",
+  "citation": {
+    "authors": "Murugesan R, Kumar J, Thiruselvam S et al.",
+    "title": "Food order affects blood glucose and insulin levels in women with gestational diabetes",
+    "journal": "Frontiers in Nutrition",
+    "year": 2024,
+    "doi": "10.3389/fnut.2024.1512231",
+    "pmid": "39777075",
+    "pmcid": "PMC11703717"
+  },
+  "population": {
+    "n": 25,
+    "sex": "female",
+    "age_years": {
+      "mean": 26.18,
+      "sd": 2.29,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.26,
+      "sd": 3.14,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty-five women with gestational diabetes (24-28 weeks, on lifestyle modification, no insulin or glucose-lowering drugs). Age and BMI are mean (SD) from Table 1.",
+    "traits": [
+      {
+        "name": "gestational_diabetes",
+        "what": "Twenty-five women with gestational diabetes mellitus",
+        "location": {
+          "where": "Methodology, Study participants",
+          "quote": "Twenty-five women with gestational diabetes mellitus were recruited from an obstetric clinic"
+        }
+      },
+      {
+        "name": "pregnancy",
+        "what": "gestational age of 26.52 weeks",
+        "location": {
+          "where": "Methodology, Study participants",
+          "quote": "a gestational age of 26.52 ± 0.72 weeks"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "food_order_meal",
+      "description": "Week-4 standardized meal (339 kcal, 56.1 g carbohydrate, 16.4 g protein, 3.4 g fat) eaten in the food order (vegetables, protein, then carbohydrate) after a 12 h overnight fast; samples at 0, 60 and 120 min. The eating order is not entered.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 56.1,
+          "fat_g": 3.4,
+          "protein_g": 16.4
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "food_order_glucose_curve",
+      "description": "Blood glucose at 0, 60 and 120 min after the standardized meal eaten in food order (week 4)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "food_order_meal"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 98.76,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.0,
+            "n": 25
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 141.08,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.2,
+            "n": 25
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 122.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.6,
+            "n": 25
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, column 'Measurements at 4th week (food order diet)'",
+        "quote": "Blood glucose (mg/dl)a | 0 | 98.76 ± 5 ; Blood glucose (mg/dl)a | 60 | 141.08 ± 5.2 ; Blood glucose (mg/dl)a | 120 | 122.2 ± 4.6"
+      }
+    },
+    {
+      "id": "food_order_insulin_curve",
+      "description": "Serum insulin at 0, 60 and 120 min after the standardized meal eaten in food order (week 4)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "food_order_meal"
+      ],
+      "unit": "uIU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 17.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.8,
+            "n": 25
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 73.68,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 3.4,
+            "n": 25
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 53.84,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 7.1,
+            "n": 25
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, column 'Measurements at 4th week (food order diet)'",
+        "quote": "Serum insulin (μIU/mL)a | 0 | 17.2 ± 0.8 ; Serum insulin (μIU/mL)a | 60 | 73.68 ± 3.4 ; Serum insulin (μIU/mL)a | 120 | 53.84 ± 7.1"
+      }
+    },
+    {
+      "id": "food_order_glucose_iauc_0_60",
+      "description": "Glucose incremental AUC 0-60 min, food order week 4; the paper does not say how area below baseline is handled",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "food_order_meal"
+      ],
+      "times": [
+        0,
+        60
+      ],
+      "below_baseline": "unstated",
+      "value": 1269.6,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 209.05,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose iAUC 0-60', week 4 column",
+        "quote": "Glucose iAUC (mg/dL × min)b | 0–60 | 1441.2 ± 209.89 | 1473.6 ± 210.05 | 1269.6 ± 209.05"
+      }
+    },
+    {
+      "id": "food_order_glucose_iauc_0_120",
+      "description": "Glucose incremental AUC 0-120 min, samples at 0, 60, 120 min, food order week 4; the paper does not say how area below baseline is handled",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "food_order_meal"
+      ],
+      "times": [
+        0,
+        60,
+        120
+      ],
+      "below_baseline": "unstated",
+      "value": 3242.4,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 503.63,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 3, row 'Glucose iAUC 0-120', week 4 column",
+        "quote": "Glucose iAUC (mg/dL × min)b | 0–120 | 3784.7 ± 573.83 | 3826.8 ± 579.27 | 3242.4 ± 503.63"
+      }
+    },
+    {
+      "id": "food_order_insulin_iauc_0_60",
+      "description": "Insulin incremental AUC 0-60 min, food order week 4; the paper does not say how area below baseline is handled",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "food_order_meal"
+      ],
+      "times": [
+        0,
+        60
+      ],
+      "below_baseline": "unstated",
+      "value": 1694.0,
+      "unit": "uIU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 96.48,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin iAUC 0-60', week 4 column",
+        "quote": "Insulin iAUC (μIU/mL × min)b | 0–60 | 1825.5 ± 92.66 | 1875.6 ± 82.66 | 1,694 ± 96.48"
+      }
+    },
+    {
+      "id": "food_order_insulin_iauc_0_120",
+      "description": "Insulin incremental AUC 0-120 min, samples at 0, 60, 120 min, food order week 4; the paper does not say how area below baseline is handled",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "food_order_meal"
+      ],
+      "times": [
+        0,
+        60,
+        120
+      ],
+      "below_baseline": "unstated",
+      "value": 4488.0,
+      "unit": "uIU/mL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 304.34,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 3, row 'Insulin iAUC 0-120', week 4 column",
+        "quote": "Insulin iAUC (μIU/mL × min)b | 0–120 | 4876.1 ± 238.91 | 5037.6 ± 246.91 | 4,488 ± 304.34"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Baseline (week 0) and regular-diet (week 2) glucose, insulin and iAUC curves (Table 3): the usual meal eaten at those visits is not described with grams",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Effect of eating order (vegetables, protein, carbohydrate last) versus the regular diet on glucose and insulin; percent changes and p-values (Table 3, Results)",
+      "missing": {
+        "kind": "input",
+        "name": "food_order_sequence"
+      }
+    },
+    {
+      "what": "Habitual nutrient intake in the regular and food-order phases (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

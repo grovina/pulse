@@ -1,0 +1,40 @@
+{
+  "paper": "jacobsen-2014",
+  "citation": {
+    "authors": "Jacobsen HB, Bjørngaard JH, Hara KW et al.",
+    "title": "The Role of Stress in Absenteeism: Cortisol Responsiveness among Patients on Long-Term Sick Leave",
+    "journal": "PLoS ONE",
+    "year": 2014,
+    "doi": "10.1371/journal.pone.0096048",
+    "pmid": "24788346",
+    "pmcid": "PMC4008526"
+  },
+  "reported": [
+    {
+      "what": "Salivary cortisol at 7 time points through the Trier Social Stress Test for Groups, as a percent change from measure point 1 (Table 2). Absolute nmol/L means with 95% CI error bars are in Figure 2 only. The curve is driven entirely by the psychosocial stressor.",
+      "location": {
+        "where": "Results, Participant characteristics",
+        "quote": "Our participants showed a 26% (95% CI, 0.21–0.32) higher cortisol level at the 4th time point, when compared with the first (Table 2)."
+      }
+    },
+    {
+      "what": "Heart rate rose from the clinic baseline to the TSST-G exposure phase. The baseline was a separate standing recording at the outpatient clinic, not part of the stress arm.",
+      "location": {
+        "where": "Results, Heart rate stress responses",
+        "quote": "Our participants demonstrated an averaged increase of 41.2 beats/min (95% CI, 36.8–45.5) from the baseline measure to the TSST-G exposure phase."
+      }
+    },
+    {
+      "what": "Visual analogue scale ratings of avoidance, anxiety and tension before and during the stressor. The model has no marker for these.",
+      "location": {
+        "where": "Results, Psychological stress responses",
+        "quote": "The rating of anxiety increased from 30.4 points (95%CI, 24.1–36.8) to 61.2 points (95%CI, 54.7–67.8)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "psychosocial_stress_test"
+  },
+  "detail": "Every cortisol and heart-rate result is a response to the Trier Social Stress Test for Groups, and the protocol cannot express psychosocial stress. A stress-free arm would be wrong, and the only pre-stress cortisol sample is taken at the start of exposure, at an unstated clock time of 13:00-15:30 or 16:30-19:00, so no baseline arm could be written."
+}

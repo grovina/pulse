@@ -1,0 +1,32 @@
+{
+  "paper": "livadas-2020",
+  "citation": {
+    "authors": "Livadas S, Bothou C, Kuliczkowska-Płaksej J et al.",
+    "title": "MON-030 Intermediate Hyperglycemia and Type 2 Diabetes in Women with Polycystic Ovary Syndrome: Findings from Large Caucasian Cohort",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2020,
+    "doi": "10.1210/jendso/bvaa046.1202",
+    "pmcid": "PMC7207502"
+  },
+  "reported": [
+    {
+      "what": "Prevalence of T2D, IGT and IFG in 1614 women with PCOS (2.2%, 9.5%, 12.4%) and in 359 controls (1.11%, 7.5%, 8.9%)",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "In the PCOS group 2.2%, 9.5% and 12,4% of subjects had T2D, IGT and IFG, respectively."
+      }
+    },
+    {
+      "what": "Correlation of T2D diagnosis with Free Androgen Index (r 0.469); associations of IFG and IGT with BMI, WHR, FAI and HOMA-IR. These are associations with a diagnosis category, not with a measured marker, and no marker values are printed.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Diagnosis of T2D was significantly associated with Free Androgen Index (r: 0.469, p<0.05)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "prevalence_proportion"
+  },
+  "detail": "The record is a conference abstract that prints only prevalences (proportions of subjects in diagnostic categories) and associations with a diagnosis. It gives no glucose, insulin or other marker values from the OGTT, and the model has no statistic for a proportion of people."
+}

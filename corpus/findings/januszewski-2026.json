@@ -1,0 +1,142 @@
+{
+  "paper": "januszewski-2026",
+  "citation": {
+    "authors": "Januszewski AS, Snaith JR, Kowalski GM et al.",
+    "title": "Interactive online calculator for estimation of muscle and hepatic insulin sensitivity in adults with Type 1 diabetes using clinical and research biomarkers",
+    "journal": "Diabetes, Obesity & Metabolism",
+    "year": 2026,
+    "doi": "10.1111/dom.70517",
+    "pmid": "41623155",
+    "pmcid": "PMC12992206"
+  },
+  "population": {
+    "n": 40,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 38.0,
+      "sd": 9.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 26.4,
+      "sd": 3.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "40 adults with Type 1 diabetes in the INTIMET trial (Table 1: age 38 ± 9 y, BMI 26.4 ± 3.8 kg/m2). The paper does not state the sex split, so 'mixed' is assumed.",
+    "traits": [
+      {
+        "name": "type_1_diabetes",
+        "what": "adults with Type 1 diabetes, mean duration 23 ± 9 years",
+        "location": {
+          "where": "Methods, first paragraph",
+          "quote": "40 adults with Type 1 diabetes enrolled in the INTIMET trial"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_fasted",
+      "description": "Baseline characterisation on a fasted morning. The paper does not say when blood pressure was measured, so a short fasted arm is used.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_map",
+      "description": "Mean arterial pressure of adults with Type 1 diabetes at baseline (Table 1, mean ± SD)",
+      "marker": "mean_arterial_pressure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 88.2,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.6,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row MAP, column 'Mean ± SD or median (LQ, UQ)'",
+        "quote": "MAP (mmHg) | 88.2 ± 8.6"
+      }
+    },
+    {
+      "id": "baseline_pulse_pressure",
+      "description": "Pulse pressure of adults with Type 1 diabetes at baseline (Table 1, mean ± SD)",
+      "marker": "pulse_pressure",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 45.8,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 8.2,
+        "n": 40
+      },
+      "location": {
+        "where": "Table 1, row PP, column 'Mean ± SD or median (LQ, UQ)'",
+        "quote": "PP (mmHg) | 45.8 ± 8.2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "EGP during the low-dose clamp and GIR during the high-dose clamp (Table 1, Results). They are printed per kg fat-free mass, a unit the loader does not accept, and the clamp insulin is given as an infusion rate (20 and 60 mU/m2/min), not a plasma level.",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_infusion_rate"
+      }
+    },
+    {
+      "what": "Total daily insulin dose, triglycerides, HDL-C, liver enzymes, adiponectin and other biomarkers reported as median (LQ, UQ) (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Spearman correlations of EGP and GIR with biomarkers (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "spearman_correlation"
+      }
+    },
+    {
+      "what": "Logistic regression formulae, AUROC, sensitivity and specificity for unfavourable EGP and GIR (Results, Figure 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "classification_model_statistics"
+      }
+    },
+    {
+      "what": "Cholesterol, uric acid, IGF-1 and other markers with no series in the model (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "cholesterol"
+      }
+    }
+  ]
+}

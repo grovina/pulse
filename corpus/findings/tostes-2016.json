@@ -1,0 +1,240 @@
+{
+  "paper": "tostes-2016",
+  "citation": {
+    "authors": "Tostes GCU, Cunha MR, Fukui RT et al.",
+    "title": "Effects of nateglinide and rosiglitazone on pancreatic alpha- and beta-cells, GLP-1 secretion and inflammatory markers in patients with type 2 diabetes: randomized crossover clinical study",
+    "journal": "Diabetology & Metabolic Syndrome",
+    "year": 2016,
+    "doi": "10.1186/s13098-015-0120-6",
+    "pmid": "26734075",
+    "pmcid": "PMC4700605"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 51.82,
+      "sd": 8.05,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.9,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Patients with type 2 diabetes (ADA criteria) treated by diet only in the previous 2 months, diabetes duration 1.9 +/- 2.1 years. 22 were enrolled (16 F:6 M) and 20 were analysed. Age is from the Abstract (20 patients); BMI (printed as 'IMC') is the enrolment-group mean.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "patients with type 2 diabetes according to ADA criteria, diet-treated",
+        "location": {
+          "where": "Methods, Subjects",
+          "quote": "A prospective study was performed in 22 patients with type 2 diabetes according to ADA criteria"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_breakfast_test",
+      "description": "Untreated (pre-drug baseline) 500-kcal mixed breakfast tolerance test after a 12 h fast, sampled for 5 h. Grams derived from 500 kcal at 60/20/20 % of energy: carbohydrate 500*0.6/4 = 75 g, fat 500*0.2/9 = 11.1 g, protein 500*0.2/4 = 25 g.",
+      "duration_min": 301,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 11.1,
+          "protein_g": 25.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_glucose_curve",
+      "description": "Plasma glucose through the 500-kcal breakfast test at baseline (N1 curve, before nateglinide), read from the plot. The caption says graphs are mean and standard error. Values and error bars are read by eye with a generous SEM.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "baseline_breakfast_test"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 143.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 235.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 200.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 160.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 130.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 117.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1, glucose panel, N1 curve (read from the plot)",
+        "quote": "N1 and N2 before and after 4 months of nateglinide therapy."
+      }
+    },
+    {
+      "id": "baseline_insulin_curve",
+      "description": "Plasma insulin through the 500-kcal breakfast test at baseline (N1 curve), read from the plot. The caption says graphs are mean and standard error. Values and error bars are read by eye with a generous SEM.",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "baseline_breakfast_test"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 10.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 2.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 44.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 46.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 8.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 25.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 17.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 20
+          }
+        },
+        {
+          "t_min": 300,
+          "value": 11.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.0,
+            "n": 20
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1, insulin panel, N1 curve (read from the plot)",
+        "quote": "N1 and N2 before and after 4 months of nateglinide therapy."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All post-treatment results (nateglinide 120 mg tid or rosiglitazone 4-8 mg/day for 4 months): Table 1, Table 2 and Figures 1-2",
+      "missing": {
+        "kind": "input",
+        "name": "nateglinide_or_rosiglitazone_treatment"
+      }
+    },
+    {
+      "what": "Table 1 and Table 2 baseline values (glucose, insulin, proinsulin, glucagon, GLP-1, TG and FFA AUCs, HbA1c, lipids) are medians with 25th-75th percentiles",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Baseline proinsulin, glucagon, GLP-1, FFA and triglyceride curves (Figures 1-2)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Inflammatory and haemostatic markers (CRP, IL-6, TNF-alpha, TGF-beta, leptin, sICAM, PAI-1, fibrinogen, platelet aggregation)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_markers"
+      }
+    },
+    {
+      "what": "Proinsulin (pM)",
+      "missing": {
+        "kind": "marker",
+        "name": "proinsulin"
+      }
+    }
+  ]
+}

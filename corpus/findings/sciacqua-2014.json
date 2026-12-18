@@ -1,0 +1,224 @@
+{
+  "paper": "sciacqua-2014",
+  "citation": {
+    "authors": "Sciacqua A, Perticone M, Grillo N et al.",
+    "title": "Vitamin D and 1-hour post-load plasma glucose in hypertensive patients",
+    "journal": "Cardiovascular Diabetology",
+    "year": 2014,
+    "doi": "10.1186/1475-2840-13-48",
+    "pmid": "24555478",
+    "pmcid": "PMC3931918"
+  },
+  "population": {
+    "n": 300,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 52.9,
+      "sd": 9.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 28.1,
+      "sd": 4.2,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "300 consecutive Caucasian, never-treated hypertensive outpatients (160 men, 140 women) from the CATAMERIS study. The whole pooled group is entered: 230 had NGT, 44 IGT and 26 newly diagnosed type 2 diabetes. Age and BMI are the mean and SD for All in Table 1. The text gives an age range of 36-58 years, which conflicts with the SD, so min and max are left null.",
+    "traits": [
+      {
+        "name": "hypertension",
+        "what": "newly diagnosed, never-treated hypertensive outpatients",
+        "location": {
+          "where": "Methods, Study population",
+          "quote": "we enrolled, during the spring, 300 consecutive hypertensive never-treated outpatients"
+        }
+      },
+      {
+        "name": "ancestry_white",
+        "what": "All subjects were Caucasian",
+        "location": {
+          "where": "Methods, Study population",
+          "quote": "All subjects were Caucasian"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt",
+      "description": "75 g oral glucose after a 12-h fast; plasma sampled at 0, 30, 60, 90 and 120 min. The paper tabulates only the 0, 60 and 120 min values.",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ogtt_glucose_curve",
+      "description": "Plasma glucose at 0, 60 and 120 min of the 75 g OGTT, whole population, mean and SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "mg/dl",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 94.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 11.5,
+            "n": 300
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 152.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 48.4,
+            "n": 300
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 124.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 38.3,
+            "n": 300
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column All (n = 300)",
+        "quote": "Fasting glucose,mg/dl | 94.8 ± 11.5 ; 1-h glucose,mg/dl | 152.3 ± 48.4 ; 2-h glucose,mg/dl | 124.7 ± 38.3"
+      }
+    },
+    {
+      "id": "ogtt_insulin_curve",
+      "description": "Plasma insulin at 0, 60 and 120 min of the 75 g OGTT, whole population, mean and SD",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt"
+      ],
+      "unit": "uU/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 13.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 7.1,
+            "n": 300
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 111.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 62.1,
+            "n": 300
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 85.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 56.1,
+            "n": 300
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column All (n = 300)",
+        "quote": "Fasting insulin,μU/ml | 13.5 ± 7.1 ; 1-h insulin,μU/ml | 111.6 ± 62.1 ; 2-h insulin,μU/ml | 85.0 ± 56.1"
+      }
+    },
+    {
+      "id": "glucose_1h_age_correlation",
+      "description": "Pearson correlation across people between 1-h post-load glucose and age, whole population",
+      "marker": "glucose",
+      "statistic": "correlation",
+      "protocols": [
+        "ogtt"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "partner": "age",
+      "value": 0.187,
+      "unit": "r",
+      "uncertainty": {
+        "kind": "n_only",
+        "n": 300
+      },
+      "location": {
+        "where": "Table 2, column All (r)",
+        "quote": "Age,years | 0.187 | 0.001"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose and insulin by glucose-tolerance group (NGT<155, NGT>=155, IGT, DM; Table 1). The groups are defined by the OGTT glucose itself.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "25(OH)D levels, given as median and IQR (Table 1), and the correlations and regressions of 1-h glucose with 25(OH)D (Tables 2 and 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "vitamin_d"
+      }
+    },
+    {
+      "what": "Parathyroid hormone, hs-CRP, e-GFR, creatinine, calcium and phosphorus (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "parathyroid_hormone"
+      }
+    },
+    {
+      "what": "Correlation of 1-h glucose with the Matsuda index, a derived index. It is also given with other covariates (Table 2) and in stepwise regression partial R2 values (Table 3).",
+      "missing": {
+        "kind": "operator",
+        "name": "stepwise_regression_partial_r2"
+      }
+    },
+    {
+      "what": "Vitamin D status prevalence by group (Figure 1)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Glucose and insulin at 30 and 90 min were sampled but not printed",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "paper": "albayyari-2025",
+  "citation": {
+    "authors": "Al-Bayyari N, Alhameedy M, Omoush R et al.",
+    "title": "Exploring the effects of high protein versus high fat snacks on satiety, gut hormones and insulin secretion in women with overweight and obesity: A randomized clinical trial",
+    "journal": "Obesity Pillars",
+    "year": 2025,
+    "doi": "10.1016/j.obpill.2025.100212",
+    "pmid": "41079153",
+    "pmcid": "PMC12513319"
+  },
+  "population": {
+    "n": 50,
+    "sex": "female",
+    "age_years": {
+      "mean": 35.6,
+      "sd": 3.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.95,
+      "sd": 3.15,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Fifty women aged 30-40 y with BMI 25-35 kg/m2 (25 per snack arm). Age and BMI are the average of the two arm means and SDs in Table 2 (yogurt 35.2 ± 3.4 y and 31.1 ± 3.2; peanut 36.04 ± 3.5 y and 30.8 ± 3.1), not a pooled value printed by the paper. No glucose tolerance screening was reported, so the group is entered as unselected."
+  },
+  "protocols": [
+    {
+      "name": "yogurt_snack",
+      "description": "Greek yogurt snack at 13:00 (380 g; Table 1: 13.5 g carbohydrate, 0 g fat, 30 g protein, 0 g fibre), 4 h after a 09:00 breakfast. Blood drawn at 0 and 60 min.",
+      "duration_min": 61,
+      "start_hour": 13.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 13.5,
+          "fat_g": 0.0,
+          "protein_g": 30.0,
+          "fibre_g": 0.0,
+          "protein_source": "dairy",
+          "form": "solid",
+          "food": "plain Greek yogurt, 380 g"
+        }
+      ],
+      "prefast_hours": 4,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "peanut_snack",
+      "description": "Roasted unsalted peanut snack at 13:00 (35 g; Table 1: carbohydrate 7.6 g, fibre 2.5 g, fat 17.5 g, protein 8.4 g). Available carbohydrate is entered as 7.6 - 2.5 = 5.1 g. Taken 4 h after a 09:00 breakfast. Blood drawn at 0 and 60 min.",
+      "duration_min": 61,
+      "start_hour": 13.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 5.1,
+          "fat_g": 17.5,
+          "protein_g": 8.4,
+          "fibre_g": 2.5,
+          "fat_g_by_type": {
+            "saturated": 2.5
+          },
+          "protein_source": "plant",
+          "form": "solid",
+          "food": "roasted unsalted peanuts, 35 g"
+        }
+      ],
+      "prefast_hours": 4,
+      "assumed": [
+        "duration_min",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "yogurt_insulin_curve",
+      "description": "Serum insulin before and 60 min after the Greek yogurt snack, mean and SD, unit printed as pg/ml",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "yogurt_snack"
+      ],
+      "unit": "pg/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 583.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 182.4,
+            "n": 25
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 1067.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 529.3,
+            "n": 25
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 5, row Insulin, Greek yogurt group, Before and After columns",
+        "quote": "Insulin (pg/ml) | 583.1 ± 182.4 | 1067.9 ± 529.3"
+      }
+    },
+    {
+      "id": "peanut_insulin_curve",
+      "description": "Serum insulin before and 60 min after the peanut snack, mean and SD, unit printed as pg/ml",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "peanut_snack"
+      ],
+      "unit": "pg/ml",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 457.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 371.5,
+            "n": 25
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 503.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 395.6,
+            "n": 25
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 5, row Insulin, Peanut group, Before and After columns",
+        "quote": "Insulin (pg/ml) | 457.0 ± 371.5 | 503.6 ± 395.6"
+      }
+    },
+    {
+      "id": "yogurt_glp1_ratio",
+      "description": "GLP-1 at 60 min over baseline after the yogurt snack: 143.5/172.6. The paper does not say whether the ELISA reads total or active GLP-1. SE of the ratio is propagated from the SDs (97.0 and 42.1, n=25), taking the two as independent, which overstates the error of a paired design.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "yogurt_snack"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.831,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.105,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 5, row GLP-1, Greek yogurt group",
+        "quote": "GLP-1 (pg/ml) | 172.6 ± 97.0 | 143.5 ± 42.1"
+      }
+    },
+    {
+      "id": "peanut_glp1_ratio",
+      "description": "GLP-1 at 60 min over baseline after the peanut snack: 165.8/163.3. The paper does not say whether the ELISA reads total or active GLP-1. SE of the ratio is propagated from the SDs (94.9 and 77.0, n=25), taking the two as independent, which overstates the error of a paired design.",
+      "marker": "glp1",
+      "statistic": "ratio_to_baseline",
+      "protocols": [
+        "peanut_snack"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 1.015,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.151,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 5, row GLP-1, Peanut group",
+        "quote": "GLP-1 (pg/ml) | 163.3 ± 94.9 | 165.8 ± 77.0"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "CCK before and after snacks (Table 5), printed in pg/ml",
+      "missing": {
+        "kind": "input",
+        "name": "cck_in_pg_per_ml"
+      }
+    },
+    {
+      "what": "Ghrelin (ng/ml) and PYY (pg/ml) before and after snacks (Table 5); the ELISA ghrelin level is assay-dependent and PYY has no series",
+      "missing": {
+        "kind": "marker",
+        "name": "pyy"
+      }
+    },
+    {
+      "what": "VAS hunger, fullness, satiety, desire to eat and prospective food consumption at 0, 30 and 60 min (Fig. 2, Table 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "appetite_vas"
+      }
+    },
+    {
+      "what": "Correlations of baseline ghrelin and CCK with anthropometry (Table S1, supplementary)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

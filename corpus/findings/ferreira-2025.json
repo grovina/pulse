@@ -1,0 +1,271 @@
+{
+  "paper": "ferreira-2025",
+  "citation": {
+    "authors": "Ferreira DH, Ryan R, Smyth N et al.",
+    "title": "The longitudinal impact of low-dose morphine on diurnal cortisol profiles in people with chronic breathlessness and chronic obstructive pulmonary disease (COPD): an exploratory study",
+    "journal": "Respiratory Research",
+    "year": 2025,
+    "doi": "10.1186/s12931-025-03230-9",
+    "pmid": "40269943",
+    "pmcid": "PMC12020152"
+  },
+  "population": {
+    "n": 20,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Twenty mostly elderly, mostly female former smokers with COPD and chronic breathlessness (mMRC 3-4), in a sub-study of the BEAMS morphine trial. Age and BMI are given per arm in Table 1 and entered on each arm's protocol. The baseline samples were taken before any study drug.",
+    "traits": [
+      {
+        "name": "chronic_obstructive_pulmonary_disease",
+        "what": "chronic breathlessness associated with COPD",
+        "location": {
+          "where": "Methods, first paragraph",
+          "quote": "chronic breathlessness associated with chronic obstructive pulmonary disease (COPD)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_placebo_arm",
+      "description": "Baseline saliva samples (before study drug) at 3, 6 and 12 h after waking, in the group later allocated to placebo. Waking is taken as 07:00, so the samples fall at minutes 180, 360 and 720.",
+      "duration_min": 721,
+      "start_hour": 7.0,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 71.8,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 30.0,
+          "sd": 5.3,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "baseline_morphine8_arm",
+      "description": "Baseline saliva samples (before study drug) at 3, 6 and 12 h after waking, in the group later allocated to SR morphine 8 mg. Waking is taken as 07:00.",
+      "duration_min": 721,
+      "start_hour": 7.0,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 68.3,
+          "sd": 8.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.9,
+          "sd": 7.5,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "baseline_morphine16_arm",
+      "description": "Baseline saliva samples (before study drug) at 3, 6 and 12 h after waking, in the group later allocated to SR morphine 16 mg. Waking is taken as 07:00.",
+      "duration_min": 721,
+      "start_hour": 7.0,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 72.0,
+          "sd": 12.4,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 24.8,
+          "sd": 8.2,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_placebo_arm_salivary_cortisol",
+      "description": "Baseline salivary cortisol at 3, 6 and 12 h after waking, placebo-allocated group (mean, SD, n=6)",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "baseline_placebo_arm"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 180,
+          "value": 4.99,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.7,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 5.69,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 4.5,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 720,
+          "value": 2.28,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.2,
+            "n": 6
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, Placebo column",
+        "quote": "3-hour cortisol(nmol/L) | 4.99 ± 4.7 ; 6-hour cortisol(nmol/L) | 5.69 ± 4.5 ; 12-hour cortisol(nmol/L) | 2.28 ± 1.2"
+      }
+    },
+    {
+      "id": "baseline_morphine8_arm_salivary_cortisol",
+      "description": "Baseline salivary cortisol at 3, 6 and 12 h after waking, group later allocated to SR morphine 8 mg (mean, SD, n=8)",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "baseline_morphine8_arm"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 180,
+          "value": 8.69,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 5.6,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 4.01,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.1,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 720,
+          "value": 2.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 2.1,
+            "n": 8
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, SR Morphine 8 mg column",
+        "quote": "3-hour cortisol(nmol/L) | 8.69 ± 5.6 ; 6-hour cortisol(nmol/L) | 4.01 ± 2.1 ; 12-hour cortisol(nmol/L) | 2.90 ± 2.1"
+      }
+    },
+    {
+      "id": "baseline_morphine16_arm_salivary_cortisol",
+      "description": "Baseline salivary cortisol at 3, 6 and 12 h after waking, group later allocated to SR morphine 16 mg (mean, SD, n=6)",
+      "marker": "salivary_cortisol",
+      "statistic": "curve",
+      "protocols": [
+        "baseline_morphine16_arm"
+      ],
+      "unit": "nmol/L",
+      "points": [
+        {
+          "t_min": 180,
+          "value": 6.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 3.3,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 360,
+          "value": 4.62,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.8,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 720,
+          "value": 2.53,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 1.34,
+            "n": 6
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, SR Morphine 16 mg column",
+        "quote": "3-hour cortisol(nmol/L) | 6.10 ± 3.3 ; 6-hour cortisol(nmol/L) | 4.62 ± 1.8 ; 12-hour cortisol(nmol/L) | 2.53 ± 1.34"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Salivary cortisol at 3, 6 and 12 h after waking at the end of week 1 on placebo, 8 mg or 16 mg SR morphine (Table 4), and the week 3 and week 12 values",
+      "missing": {
+        "kind": "input",
+        "name": "morphine_administration"
+      }
+    },
+    {
+      "what": "Ln diurnal slope and Ln AUCg of cortisol at baseline and week 1 (Tables 3 and 4). The paper prints them only as Ln-transformed arithmetic means, and the slope is a derived regression number",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Correlations of the Ln diurnal slope with breathlessness, AKPS, sleep, HADS and global impression of change (Table 5), and of Ln-AUCg with CCI and age (text). The partner measures are questionnaire scores or comorbidity indices that the model does not carry",
+      "missing": {
+        "kind": "marker",
+        "name": "questionnaire_scores"
+      }
+    },
+    {
+      "what": "Week 3 means (placebo n=1 with no SD, 8 mg n=4, 16 mg n=6) of the Ln slope and Ln AUCg",
+      "missing": {
+        "kind": "input",
+        "name": "morphine_administration"
+      }
+    }
+  ]
+}

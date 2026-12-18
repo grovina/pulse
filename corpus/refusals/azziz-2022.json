@@ -1,0 +1,32 @@
+{
+  "paper": "azziz-2022",
+  "citation": {
+    "authors": "Azziz R, Chen IY, Ezeh U",
+    "title": "PMON244 Alterations in Nonesterified Free Fatty Acids (NEFA) Trafficking Rather Than Hyperandrogenism Contribute to Variations in Insulin Sensitivity Among Obese Women with Polycystic Ovary Syndrome",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2022,
+    "doi": "10.1210/jendso/bvac150.1435",
+    "pmcid": "PMC9627729"
+  },
+  "reported": [
+    {
+      "what": "Group comparisons of oGTT glucose and insulin between obese PCOS women split by HOMA-IR (MU-PCOS against MH-PCOS), reported only as 'higher', with no means or spreads printed",
+      "location": {
+        "where": "Abstract, Methods/Results",
+        "quote": "MU-PCOS had higher mean HOMA-β%, levels of fasting, 1-hr and 2-hr. glucose and insulin, and peak insulin during the oGTT"
+      }
+    },
+    {
+      "what": "mFSIVGTT-derived Si, NEFAnadir, TIMEnadir, %NEFAsupp, KNEFA, SNEFA and Adipo-IR, reported only as 'lower', 'higher', 'smaller', 'longer' or 'similar' between insulin-sensitive and insulin-resistant obese PCOS subgroups (n=8 each). Only the Si enrolment thresholds are printed, and no measured values are.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "Assessing IR dynamically, subjects were subdivided into MU-PCOS by an insulin sensitivity index [Si] ≤1.7 [mU/L]−1·min−1 (n=8)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "This is a conference abstract with no measured values or uncertainties for any marker: only group counts, HOMA-IR and Si enrolment thresholds, and qualitative comparisons are printed, and the groups were chosen by the very measurements they are compared on."
+}

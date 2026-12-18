@@ -1,0 +1,33 @@
+{
+  "paper": "tucholski-2019",
+  "citation": {
+    "authors": "Tucholski K, Sokołowska M, Tucholska D et al.",
+    "title": "Assessment of optimal insulin administration timing for standard carbohydrates-rich meals using continuous glucose monitoring in children with type 1 diabetes: A cross-over randomized study",
+    "journal": "Journal of Diabetes Investigation",
+    "year": 2019,
+    "doi": "10.1111/jdi.13027",
+    "pmid": "30768859",
+    "pmcid": "PMC6717813"
+  },
+  "reported": [
+    {
+      "what": "Time to peak glucose after a carbohydrate-rich breakfast in 30 children with type 1 diabetes on a pump, with the rapid-acting insulin bolus given 0, 10 or 20 min before the meal (interstitial glucose from continuous monitoring)",
+      "location": {
+        "where": "Results, Glucose Profiles Analysis",
+        "quote": "Peak glucose concentrations occurred after 65 min in group 0’, after 70 min in group 10’ and after 95 min in group 20’."
+      }
+    },
+    {
+      "what": "Mean and peak glucose, glucose at 120 and 180 min, and areas under the glucose curve for the three bolus timings (Tables 6-9), all from continuous glucose monitoring",
+      "location": {
+        "where": "Table 8, row Gmax",
+        "quote": "185.52 ± 48.52 [9.01]"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "input",
+    "name": "subcutaneous_insulin_bolus"
+  },
+  "detail": "Every arm differs only in the timing of a subcutaneous pump insulin bolus, which the protocol inputs cannot express, and all glucose values are interstitial CGM readings that the corpus leaves out."
+}

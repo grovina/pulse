@@ -1,0 +1,339 @@
+{
+  "paper": "victoriamontesinos-2021",
+  "citation": {
+    "authors": "Victoria-Montesinos D, Sánchez-Macarro M, Gabaldón-Hernández JA et al.",
+    "title": "Effect of Dietary Supplementation with a Natural Extract of Sclerocarya birrea on Glycemic Metabolism in Subjects with Prediabetes: A Randomized Double-Blind Placebo-Controlled Study",
+    "journal": "Nutrients",
+    "year": 2021,
+    "doi": "10.3390/nu13061948",
+    "pmid": "34204042",
+    "pmcid": "PMC8229573"
+  },
+  "population": {
+    "n": 67,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 32.3,
+      "sd": 14.1,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "67 completers (36 men, 31 women) with prediabetes by ADA criteria, aged 18-65 y (enrolment criterion), BMI 20-35 kg/m2 (enrolment criterion). Age is mean ± SD for all completers. Baseline (pre-intervention) values are entered for the control group (n = 34 per Table 2) and the experimental group (n = 33).",
+    "traits": [
+      {
+        "name": "prediabetes",
+        "what": "diagnosed with prediabetes according to ADA criteria",
+        "location": {
+          "where": "2.1 Study Design and Participants",
+          "quote": "diagnosed with prediabetes according to ADA criteria"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_baseline",
+      "description": "Baseline 75 g OGTT after 12 h overnight fast, capillary samples at 0, 15, 30, 45, 60, 90, 120 min, before the intervention",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "control_baseline_glucose_1h",
+      "description": "Control group, baseline 1 h post-OGTT glucose",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 161.09,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 36.07,
+        "n": 34
+      },
+      "location": {
+        "where": "Table 2, 1 h post-OGTT glucose, Control group, Baseline column",
+        "quote": "Control group (n = 34) | 161.09 ± 36.07"
+      }
+    },
+    {
+      "id": "control_baseline_glucose_2h",
+      "description": "Control group, baseline 2 h post-OGTT glucose",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 121.35,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 23.86,
+        "n": 34
+      },
+      "location": {
+        "where": "Table 2, 2 h post-OGTT glucose, Control group, Baseline column",
+        "quote": "Control group (n = 34) | 121.35 ± 23.86"
+      }
+    },
+    {
+      "id": "control_baseline_glucose_peak",
+      "description": "Control group, baseline glucose peak at OGTT",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 179.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 29.0,
+        "n": 34
+      },
+      "location": {
+        "where": "Table 2, Glucose peak at OGTT, Control group, Baseline column",
+        "quote": "Control group (n = 34) | 179 ± 29"
+      }
+    },
+    {
+      "id": "experimental_baseline_glucose_1h",
+      "description": "Experimental group, baseline (before supplement) 1 h post-OGTT glucose",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 61
+      },
+      "value": 168.52,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 39.1,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 2, 1 h post-OGTT glucose, Experimental group, Baseline column",
+        "quote": "Experimental group (n = 33) | 168.52 ± 39.10"
+      }
+    },
+    {
+      "id": "experimental_baseline_glucose_2h",
+      "description": "Experimental group, baseline (before supplement) 2 h post-OGTT glucose",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 125.79,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 23.27,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 2, 2 h post-OGTT glucose, Experimental group, Baseline column",
+        "quote": "Experimental group (n = 33) | 125.79 ± 23.27"
+      }
+    },
+    {
+      "id": "experimental_baseline_glucose_peak",
+      "description": "Experimental group, baseline (before supplement) glucose peak at OGTT",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 121
+      },
+      "value": 181.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 34.0,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 2, Glucose peak at OGTT, Experimental group, Baseline column",
+        "quote": "Experimental group (n = 33) | 181 ± 34"
+      }
+    },
+    {
+      "id": "control_baseline_auc_total",
+      "description": "Control group, baseline OGTT glucose AUC over the x-axis (at 0 mg/dL), trapezoid on the seven samples 0-120 min (Methods 2.3)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "value": 17401.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2284.0,
+        "n": 34
+      },
+      "location": {
+        "where": "Table 2, AUC of OGTT, mg·min/dL (at 0 mg/dL), Control group, Baseline column",
+        "quote": "Control group (n = 34) | 17,401 ± 2284"
+      }
+    },
+    {
+      "id": "experimental_baseline_auc_total",
+      "description": "Experimental group, baseline OGTT glucose AUC over the x-axis (at 0 mg/dL), trapezoid on the seven samples 0-120 min (Methods 2.3)",
+      "marker": "glucose",
+      "statistic": "area_under_curve",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "value": 17809.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2534.0,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 2, AUC of OGTT, mg·min/dL (at 0 mg/dL), Experimental group, Baseline column",
+        "quote": "Experimental group (n = 33) | 17,809 ± 2534"
+      }
+    },
+    {
+      "id": "control_baseline_auc_fasting",
+      "description": "Control group, baseline OGTT glucose AUC calculated on the fasting serum glucose (incremental over the fasting level), trapezoid on the seven samples; the paper does not say how values below fasting are handled",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "below_baseline": "unstated",
+      "value": 4755.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2265.0,
+        "n": 34
+      },
+      "location": {
+        "where": "Table 2, AUC of OGTT, mg·min/dL (at fasting serum glucose), Control group, Baseline column",
+        "quote": "Control group (n = 34) | 4755 ± 2265"
+      }
+    },
+    {
+      "id": "experimental_baseline_auc_fasting",
+      "description": "Experimental group, baseline OGTT glucose AUC calculated on the fasting serum glucose (incremental over the fasting level), trapezoid on the seven samples; the paper does not say how values below fasting are handled",
+      "marker": "glucose",
+      "statistic": "incremental_area",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "times": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        90,
+        120
+      ],
+      "below_baseline": "unstated",
+      "value": 5286.0,
+      "unit": "mg/dL",
+      "time_unit": "min",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2260.0,
+        "n": 33
+      },
+      "location": {
+        "where": "Table 2, AUC of OGTT, mg·min/dL (at fasting serum glucose), Experimental group, Baseline column",
+        "quote": "Experimental group (n = 33) | 5286 ± 2260"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Effects of 90 days of Sclerocarya birrea extract (100 mg/day) versus placebo on OGTT glucose, AUC, insulin, HOMA-IR, QUICKI, lipids, BP, FMD, E-selectin (Tables 2-5, Figures 3-4)",
+      "missing": {
+        "kind": "input",
+        "name": "sclerocarya_birrea_extract"
+      }
+    },
+    {
+      "what": "Fasting glucose, HbA1c, fasting insulin, HOMA, lipids, anthropometry, IL-6, E-selectin and blood pressure at baseline and in the placebo arm (Tables 2-5)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

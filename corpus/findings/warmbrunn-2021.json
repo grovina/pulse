@@ -1,0 +1,169 @@
+{
+  "paper": "warmbrunn-2021",
+  "citation": {
+    "authors": "Warmbrunn MV, Koopen AM, de Clercq NC et al.",
+    "title": "Metabolite Profile of Treatment-Naive Metabolic Syndrome Subjects in Relation to Cardiovascular Disease Risk",
+    "journal": "Metabolites",
+    "year": 2021,
+    "doi": "10.3390/metabo11040236",
+    "pmid": "33924347",
+    "pmcid": "PMC8069178"
+  },
+  "population": {
+    "n": 132,
+    "sex": "male",
+    "age_years": {
+      "mean": 53.83,
+      "sd": 9.38,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "132 treatment-naive Caucasian men with metabolic syndrome (BMI > 28 kg/m2, no medication). Age is mean (SD) from Table 1. BMI is given only as a median [IQR] (33.91 [31.45, 37.05]), so it is entered as null.",
+    "traits": [
+      {
+        "name": "metabolic_syndrome",
+        "what": "men meeting three or more NCEP ATP III criteria for metabolic syndrome",
+        "location": {
+          "where": "Methods 4.1",
+          "quote": "Caucasian males meeting three or more of the National Cholesterol Education Program (NCEP) Adult Treatment Panel (ATP III) criteria for metabolic syndrome"
+        }
+      },
+      {
+        "name": "ancestry_white",
+        "what": "Caucasian males",
+        "location": {
+          "where": "Methods 4.1",
+          "quote": "In a cross-sectional study design, Caucasian males meeting three or more"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasted morning baseline in treatment-naive men with metabolic syndrome. Table 1 baseline values are taken as an overnight-fasted morning state (plasma samples were collected from overnight fasted subjects).",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_overall",
+      "description": "Fasting plasma glucose, all 132 MetSyn men, mean (SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.72,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.66,
+        "n": 132
+      },
+      "location": {
+        "where": "Table 1, column Overall",
+        "quote": "Gluc (mmol/L) | 5.72 (0.66)"
+      }
+    },
+    {
+      "id": "baseline_sbp_overall",
+      "description": "Systolic blood pressure, all 132 MetSyn men, mean (SD); time of measurement not stated, entered on a fasted morning",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 143.61,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 18.2,
+        "n": 132
+      },
+      "location": {
+        "where": "Table 1, column Overall",
+        "quote": "Syst (mmHg) | 143.61 (18.20)"
+      }
+    },
+    {
+      "id": "baseline_dbp_overall",
+      "description": "Diastolic blood pressure, all 132 MetSyn men, mean (SD); time of measurement not stated, entered on a fasted morning",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.45,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.11,
+        "n": 132
+      },
+      "location": {
+        "where": "Table 1, column Overall",
+        "quote": "Diast (mmHg) | 89.45 (11.11)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Untargeted plasma metabolomics (917 annotated metabolites), group comparisons and correlations with Framingham score (Figures 1-2, Tables 2, S1-S2)",
+      "missing": {
+        "kind": "marker",
+        "name": "untargeted_metabolites"
+      }
+    },
+    {
+      "what": "Fasting insulin, HOMA-IR, Rd, lipids, REE, CRP and BMI reported as median [IQR] (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Insulin-resistant (Rd < 37.3) versus non-insulin-resistant arms; the groups are split by the clamp measurement, so they cannot be entered as separate arms",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Two-step hyperinsulinemic euglycemic clamp with glycerol tracer in 39 men, median glycerol Ra suppression 68.1% (Results 2.4)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Framingham score correlations and AUC of the machine-learning classifiers",
+      "missing": {
+        "kind": "marker",
+        "name": "framingham_score"
+      }
+    }
+  ]
+}

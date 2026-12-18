@@ -1,0 +1,363 @@
+{
+  "paper": "stentz-2022",
+  "citation": {
+    "authors": "Stentz FB, Lawson D, Tucker S et al.",
+    "title": "Decreased cardiovascular risk factors and inflammation with remission of type 2 diabetes in adults with obesity using a high protein diet: Randomized control trial",
+    "journal": "Obesity Pillars",
+    "year": 2022,
+    "doi": "10.1016/j.obpill.2022.100047",
+    "pmid": "37990670",
+    "pmcid": "PMC10661976"
+  },
+  "population": {
+    "n": 12,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": {
+      "mean": 37.5,
+      "sd": 4.3,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twelve adults with obesity and recently diagnosed type 2 diabetes, 6 randomised to a high-protein (HP) diet and 6 to a high-carbohydrate (HC) diet; age 20-60 y is an enrolment criterion only. BMI is the pooled mean of the two arms' baselines (HP 39 and HC 36 kg/m2, Table 1). The SD of 4.3 is SE x sqrt(6) from the printed SEs (1.8 and 1.7), averaged across the two arms, and was computed by the reader. Both arms are entered at baseline, before any diet."
+  },
+  "protocols": [
+    {
+      "name": "ogtt_baseline",
+      "description": "Standard 75 g OGTT after an overnight fast at study baseline, before the diet; glucose sampled at 0, 30, 60, 90 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes diagnosed within the past two years or at screening",
+            "location": {
+              "where": "Research design and methods, Patients",
+              "quote": "diagnosed with type 2 diabetes with the past two years or diagnosed at this study screening visit"
+            }
+          },
+          {
+            "name": "ancestry_african_american_and_white",
+            "what": "Ethnicity AA/C 3/3 in each arm",
+            "location": {
+              "where": "Table 1, row 'Ethnicity AA/C'",
+              "quote": "Ethnicity AA/C | 3/3"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_baseline",
+      "description": "Fasting blood sample at study baseline, before the diet (overnight fast, per Methods)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "traits": [
+          {
+            "name": "type_2_diabetes",
+            "what": "type 2 diabetes diagnosed within the past two years or at screening",
+            "location": {
+              "where": "Research design and methods, Patients",
+              "quote": "diagnosed with type 2 diabetes with the past two years or diagnosed at this study screening visit"
+            }
+          },
+          {
+            "name": "ancestry_african_american_and_white",
+            "what": "Ethnicity AA/C 3/3 in each arm",
+            "location": {
+              "where": "Table 1, row 'Ethnicity AA/C'",
+              "quote": "Ethnicity AA/C | 3/3"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "hp_baseline_ogtt_glucose_curve",
+      "description": "Plasma glucose during the baseline 75 g OGTT in the arm later randomised to the HP diet. Read from the plotted curve (blue dashed line, HP-Baseline). Error bars are mean +/- SE per the caption; the SE of about 15 mg/dL is a generous reading off the plot.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 135.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 15.0,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 187.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 15.0,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 227.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 15.0,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 250.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 20.0,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 230.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 20.0,
+            "n": 6
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A (OGTT glucose, HP-Baseline curve), values read from the plot",
+        "quote": "Shows the mean ± SE of glucose and insulin for the 2 h OGTTs and MTTs for the 6 HP diet subjects and the 6 HC diets subjects."
+      }
+    },
+    {
+      "id": "hc_baseline_ogtt_glucose_curve",
+      "description": "Plasma glucose during the baseline 75 g OGTT in the arm later randomised to the HC diet. Read from the plotted curve (green dashed line, HC-Baseline). Error bars are mean +/- SE per the caption; the SE of about 20 mg/dL is a generous reading off the plot.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 142.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 20.0,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 198.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 20.0,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 260.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 22.0,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 275.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 22.0,
+            "n": 6
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 246.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 22.0,
+            "n": 6
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 2A (OGTT glucose, HC-Baseline curve), values read from the plot",
+        "quote": "Shows the mean ± SE of glucose and insulin for the 2 h OGTTs and MTTs for the 6 HP diet subjects and the 6 HC diets subjects."
+      }
+    },
+    {
+      "id": "hp_baseline_fasting_ffa",
+      "description": "Baseline FFA in the arm later randomised to the HP diet, entered as the fasted morning value (the table does not state when it was drawn)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.73,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'FFA (mmol/L)', HP baseline column (mean ± SE)",
+        "quote": "FFA (mmol/L) | 0.73 ± 0.05"
+      }
+    },
+    {
+      "id": "hc_baseline_fasting_ffa",
+      "description": "Baseline FFA in the arm later randomised to the HC diet, entered as the fasted morning value (the table does not state when it was drawn)",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.71,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.04,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'FFA (mmol/L)', HC baseline column (mean ± SE)",
+        "quote": "FFA (mmol/L) | 0.71 ± 0.04"
+      }
+    },
+    {
+      "id": "hp_baseline_fasting_tg",
+      "description": "Baseline triglycerides in the arm later randomised to the HP diet, entered as the fasted morning value (the table does not state when it was drawn)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 139.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 14.0,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'TG (mg/dl)', HP baseline column (mean ± SE)",
+        "quote": "TG (mg/dl) | 139 ± 14"
+      }
+    },
+    {
+      "id": "hc_baseline_fasting_tg",
+      "description": "Baseline triglycerides in the arm later randomised to the HC diet, entered as the fasted morning value (the table does not state when it was drawn)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_baseline"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 155.0,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 13.0,
+        "n": 6
+      },
+      "location": {
+        "where": "Table 2, row 'TG (mg/dl)', HC baseline column (mean ± SE)",
+        "quote": "TG (mg/dl) | 155 ± 13"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All 6-month values (OGTT glucose curves, FFA, triglycerides, BP, lipids, HOMA-IR, Matsuda ISI, beta-cell function): measured after 6 months on a controlled high-protein or high-carbohydrate diet",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Mixed meal tolerance test (300 kcal HP or HC meal) glucose and insulin curves, baseline and 6 months (Fig. 2B, 2D); the meal macronutrient grams are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "OGTT insulin curves, baseline and 6 months (Fig. 2C), and the glucose and insulin AUCs, which are given only as p-values in the caption",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "HbA1c, inflammatory cytokines (TNFa, IL-6, IL-1b, MCP-1, IFN-g), hsCRP, oxidative stress markers (DCF, MDA), HOMA-IR, Matsuda index, beta-cell function (Tables 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_cytokines"
+      }
+    },
+    {
+      "what": "Percent change in lean and fat mass at 6 months (Fig. 3), printed without any uncertainty",
+      "missing": {
+        "kind": "source",
+        "name": "uncertainty_not_printed"
+      }
+    },
+    {
+      "what": "Baseline cholesterol, LDL, HDL, blood pressure, BMI and waist (Tables 1 and 2); a fasting state and time of draw are not stated for them",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

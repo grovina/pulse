@@ -1,0 +1,280 @@
+{
+  "paper": "stentz-2016",
+  "citation": {
+    "authors": "Stentz FB, Brewer A, Wan J et al.",
+    "title": "Remission of pre-diabetes to normal glucose tolerance in obese adults with high protein versus high carbohydrate diet: randomized control trial",
+    "journal": "BMJ Open Diabetes Research & Care",
+    "year": 2016,
+    "doi": "10.1136/bmjdrc-2016-000258",
+    "pmid": "27843552",
+    "pmcid": "PMC5093372"
+  },
+  "population": {
+    "n": 24,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 42.1,
+      "sd": 5.2,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 38.95,
+      "sd": 6.1,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "24 obese adults with pre-diabetes (12 HP, 12 HC; 19 women, 5 men; 19 African-American and 5 Caucasian), aged 20-50 y, BMI 30-55 enrolled. Age and BMI are pooled means of the two arms (Table 1, mean±SE). SDs are computed as SE x sqrt(12) per arm and pooled. Only baseline (pre-diet) values are entered.",
+    "traits": [
+      {
+        "name": "prediabetes",
+        "what": "pre-diabetes (2-h OGTT glucose 140-199 mg/dL, HbA1c 5.7-6.4%)",
+        "location": {
+          "where": "Research design and methods, Patients",
+          "quote": "with pre-diabetes for a total of 24 participants"
+        }
+      },
+      {
+        "name": "ancestry_african_american_and_white",
+        "what": "Ethnicity African-American/Caucasian 10/2 (HP) and 9/3 (HC)",
+        "location": {
+          "where": "Table 1, Ethnicity row",
+          "quote": "Ethnicity AA/C | 10/2"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_hp_arm",
+      "description": "Baseline fasting measurement before the diet, group later randomized to the high protein diet",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 40.5,
+          "sd": 6.2,
+          "min": null,
+          "max": null
+        },
+        "age_years": {
+          "mean": 43.1,
+          "sd": 4.5,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "baseline_hc_arm",
+      "description": "Baseline fasting measurement before the diet, group later randomized to the high carbohydrate diet",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "duration_min",
+        "prefast_hours"
+      ],
+      "population": {
+        "bmi": {
+          "mean": 37.4,
+          "sd": 5.9,
+          "min": null,
+          "max": null
+        },
+        "age_years": {
+          "mean": 41.1,
+          "sd": 5.9,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "hp_baseline_triglycerides",
+      "description": "Baseline triglycerides, HP-arm group (mean±SE)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_hp_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 106.9,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 10,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, HP Baseline column",
+        "quote": "TG (mg/dL) | 106.9±10"
+      }
+    },
+    {
+      "id": "hc_baseline_triglycerides",
+      "description": "Baseline triglycerides, HC-arm group (mean±SE)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_hc_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 110.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 11,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, HC Baseline column",
+        "quote": "TG (mg/dL) | 110.1±11"
+      }
+    },
+    {
+      "id": "hp_baseline_sbp",
+      "description": "Baseline systolic blood pressure, HP-arm group (mean±SE)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_hp_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 130,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, HP Baseline column",
+        "quote": "BP (systolic/diastolic) | 130/81±3/2"
+      }
+    },
+    {
+      "id": "hp_baseline_dbp",
+      "description": "Baseline diastolic blood pressure, HP-arm group (mean±SE)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_hp_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 81,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, HP Baseline column",
+        "quote": "BP (systolic/diastolic) | 130/81±3/2"
+      }
+    },
+    {
+      "id": "hc_baseline_sbp",
+      "description": "Baseline systolic blood pressure, HC-arm group (mean±SE)",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_hc_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 126,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, HC Baseline column",
+        "quote": "BP (systolic/diastolic) | 126/81±3/2"
+      }
+    },
+    {
+      "id": "hc_baseline_dbp",
+      "description": "Baseline diastolic blood pressure, HC-arm group (mean±SE)",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_hc_arm"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 81,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, HC Baseline column",
+        "quote": "BP (systolic/diastolic) | 126/81±3/2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose and insulin during 75 g OGTT and 300 kcal mixed meal tolerance test at baseline (Figure 2, read only from plots; group legend symbols ambiguous)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "All 6-month post-diet values (weight, BMI, glucose/insulin curves, TG, BP, remission rate) after a 6-month controlled hypocaloric HP or HC diet",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_diet"
+      }
+    },
+    {
+      "what": "HOMA-IR, Matsuda ISI, HbA1c, LDL, cholesterol, HDL, TNFa, IL-6, adiponectin, ROS (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "inflammatory_cytokines"
+      }
+    },
+    {
+      "what": "Percent lean and fat mass changes (Figure 3), urinary urea nitrogen",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    }
+  ]
+}

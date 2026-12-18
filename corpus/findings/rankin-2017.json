@@ -1,0 +1,150 @@
+{
+  "paper": "rankin-2017",
+  "citation": {
+    "authors": "Rankin KC, O'Brien LC, Segal L et al.",
+    "title": "Liver Adiposity and Metabolic Profile in Individuals with Chronic Spinal Cord Injury",
+    "journal": "BioMed Research International",
+    "year": 2017,
+    "doi": "10.1155/2017/1364818",
+    "pmid": "28948164",
+    "pmcid": "PMC5602482"
+  },
+  "population": {
+    "n": 22,
+    "sex": "male",
+    "age_years": {
+      "mean": 36.1,
+      "sd": 10.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 24.6,
+      "sd": 3.9,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Twenty-two men aged 18-50 with motor complete spinal cord injury (AIS A or B, level C5 to T11, more than one year since injury); age and BMI are mean (SD) from Table 1. Uncontrolled type II diabetes and known cardiovascular disease were excluded. Baseline data before a clinical trial intervention.",
+    "traits": [
+      {
+        "name": "chronic_spinal_cord_injury",
+        "what": "motor complete SCI (AIS A or B), more than one year since injury",
+        "location": {
+          "where": "Methods 2.1, Participants",
+          "quote": "Twenty-two men ages 18–50 with motor complete SCI were recruited for the study."
+        }
+      },
+      {
+        "name": "ancestry_african_american_and_white",
+        "what": "14 Caucasian and 8 African American participants",
+        "location": {
+          "where": "Table 1, rows 'Caucasian, n' and 'African American, n', column Total",
+          "quote": "Caucasian, n | 14"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting blood sample on a morning after an overnight fast (the paper says fasted lipid profile and fasting samples were taken before the glucose injection; timing not given)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose",
+      "description": "Fasting plasma glucose in men with chronic motor complete SCI (n = 21; one participant's value was lost)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 107.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 13.0,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose (mg/dl)', column Total",
+        "quote": "Fasting glucose (mg/dl) | 107.1 ± 13.0, n = 21"
+      }
+    },
+    {
+      "id": "fasting_triglycerides",
+      "description": "Fasting serum triglycerides in men with chronic motor complete SCI",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 111.1,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 54.5,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 2, row 'TG (mg/dl)', column Total",
+        "quote": "TG (mg/dl) | 111.1 ± 54.5"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Frequently sampled IVGTT (0.3 g/kg glucose, insulin 0.02 U/kg injected at 20 min) derived insulin sensitivity Si and glucose effectiveness Sg (Table 2); the insulin bolus and minimal-model indices are not expressible and no curves are printed",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_bolus_injection"
+      }
+    },
+    {
+      "what": "Fasting free fatty acids (363.7 ± 188.8 µM/L), unit spelling not in the accepted list (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Testosterone, HbA1c, TNF-α, IL-6, VAT, SAT, liver fat signal fraction, cholesterol fractions (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "liver_fat_signal_fraction"
+      }
+    },
+    {
+      "what": "Correlations of liver FSF with metabolic variables, and partial correlations (Tables 3 and 4, Figures 2-4)",
+      "missing": {
+        "kind": "marker",
+        "name": "liver_fat_signal_fraction"
+      }
+    },
+    {
+      "what": "Tetraplegia versus paraplegia subgroup values (Table 2); level of injury is not an input the model reads",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_injury_level"
+      }
+    }
+  ]
+}

@@ -1,0 +1,574 @@
+{
+  "paper": "samkani-2018",
+  "citation": {
+    "authors": "Samkani A, Skytte MJ, Anholm C et al.",
+    "title": "The acute effects of dietary carbohydrate reduction on postprandial responses of non-esterified fatty acids and triglycerides: a randomized trial",
+    "journal": "Lipids in Health and Disease",
+    "year": 2018,
+    "doi": "10.1186/s12944-018-0953-8",
+    "pmid": "30591062",
+    "pmcid": "PMC6309080"
+  },
+  "population": {
+    "n": 16,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 62.0,
+      "sd": 6.9,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 30.0,
+      "sd": 4.4,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Sixteen well-controlled type 2 diabetes patients on metformin monotherapy (14 men, 2 women; 10 on statins). Age and BMI are mean (SD) from Table 1.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "well-controlled T2DM",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "Sixteen participants with well-controlled T2DM in metformin mono-therapy were included in the study"
+        }
+      },
+      {
+        "name": "metformin",
+        "what": "metformin mono-therapy",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "Sixteen participants with well-controlled T2DM in metformin mono-therapy were included in the study"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "cd_diet",
+      "description": "Conventional diabetes diet (54/16/30 E% carbohydrate/protein/fat). Breakfast at 0 min and lunch at 270 min, each 30% of TEE, sampled to 450 min. Meal grams derived from the Table 1 mean TEE of 10 MJ/day (2390 kcal at 4.184 kJ/kcal); each meal is 717 kcal. Carbohydrate is 717 x 0.54 / 4 = 96.8 g, protein 717 x 0.16 / 4 = 28.7 g, and fat 717 x 0.30 / 9 = 23.9 g.",
+      "duration_min": 451,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 96.8,
+          "fat_g": 23.9,
+          "protein_g": 28.7
+        },
+        {
+          "t_min": 270,
+          "carbs_g": 96.8,
+          "fat_g": 23.9,
+          "protein_g": 28.7
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "crhp_diet",
+      "description": "Carbohydrate-reduced high-protein diet (31/29/40 E% carbohydrate/protein/fat). Breakfast at 0 min and lunch at 270 min, each 30% of TEE, sampled to 450 min. Meal grams derived from the Table 1 mean TEE of 10 MJ/day (2390 kcal); each meal is 717 kcal. Carbohydrate is 717 x 0.31 / 4 = 55.6 g, protein 717 x 0.29 / 4 = 52.0 g, and fat 717 x 0.40 / 9 = 31.9 g.",
+      "duration_min": 451,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 55.6,
+          "fat_g": 31.9,
+          "protein_g": 52.0
+        },
+        {
+          "t_min": 270,
+          "carbs_g": 55.6,
+          "fat_g": 31.9,
+          "protein_g": 52.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "cd_nefa_breakfast_net_auc",
+      "description": "NEFA net AUC after breakfast, CD diet. The table prints the area as a time-averaged level (AUC values near 400 umol/L over 270 min), so it is entered per span. Samples 0-270 min; baseline is the 0-min sample here, where the paper used the mean of -10 and 0 min; negative areas subtracted.",
+      "marker": "ffa",
+      "statistic": "incremental_area",
+      "protocols": [
+        "cd_diet"
+      ],
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        45,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": -298.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 48.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, NEFA responses, CD diet column",
+        "quote": "Breakfast net AUC (μmol/L × 270 min) | -298 | 48"
+      }
+    },
+    {
+      "id": "crhp_nefa_breakfast_net_auc",
+      "description": "NEFA net AUC after breakfast, CRHP diet (per span; baseline at the 0-min sample; negative areas subtracted)",
+      "marker": "ffa",
+      "statistic": "incremental_area",
+      "protocols": [
+        "crhp_diet"
+      ],
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        45,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": -201.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 38.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, NEFA responses, CRHP diet column",
+        "quote": "Breakfast net AUC (μmol/L × 270 min) | -298 | 48 | -201 | 38"
+      }
+    },
+    {
+      "id": "cd_nefa_lunch_net_auc",
+      "description": "NEFA net AUC after lunch, CD diet (per span; baseline is the 270-min sample, as the paper states)",
+      "marker": "ffa",
+      "statistic": "incremental_area",
+      "protocols": [
+        "cd_diet"
+      ],
+      "times": [
+        270,
+        280,
+        290,
+        300,
+        315,
+        330,
+        360,
+        390,
+        420,
+        450
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": 88.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 31.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, NEFA responses, CD diet column",
+        "quote": "Lunch net AUC (μmol/L × 180 min) | 88 | 31"
+      }
+    },
+    {
+      "id": "crhp_nefa_lunch_net_auc",
+      "description": "NEFA net AUC after lunch, CRHP diet (per span; baseline is the 270-min sample)",
+      "marker": "ffa",
+      "statistic": "incremental_area",
+      "protocols": [
+        "crhp_diet"
+      ],
+      "times": [
+        270,
+        280,
+        290,
+        300,
+        315,
+        330,
+        360,
+        390,
+        420,
+        450
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": -53.0,
+      "unit": "umol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 27.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, NEFA responses, CRHP diet column",
+        "quote": "Lunch net AUC (μmol/L × 180 min) | 88 | 31 | −53 | 27"
+      }
+    },
+    {
+      "id": "cd_tg_breakfast_net_auc",
+      "description": "Triglyceride net AUC after breakfast, CD diet (per span; baseline at the 0-min sample; negative areas subtracted)",
+      "marker": "triglycerides",
+      "statistic": "incremental_area",
+      "protocols": [
+        "cd_diet"
+      ],
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        45,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": 0.36,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, Triglyceride responses, CD diet column",
+        "quote": "Breakfast net AUC (mmol/L × 270 min) | 0.36 | 0.05"
+      }
+    },
+    {
+      "id": "crhp_tg_breakfast_net_auc",
+      "description": "Triglyceride net AUC after breakfast, CRHP diet (per span)",
+      "marker": "triglycerides",
+      "statistic": "incremental_area",
+      "protocols": [
+        "crhp_diet"
+      ],
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        45,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": 0.44,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.04,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, Triglyceride responses, CRHP diet column",
+        "quote": "Breakfast net AUC (mmol/L × 270 min) | 0.36 | 0.05 | 0.44 | 0.04"
+      }
+    },
+    {
+      "id": "cd_tg_lunch_net_auc",
+      "description": "Triglyceride net AUC after lunch, CD diet (per span; baseline is the 270-min sample)",
+      "marker": "triglycerides",
+      "statistic": "incremental_area",
+      "protocols": [
+        "cd_diet"
+      ],
+      "times": [
+        270,
+        280,
+        290,
+        300,
+        315,
+        330,
+        360,
+        390,
+        420,
+        450
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": 0.24,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.06,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, Triglyceride responses, CD diet column",
+        "quote": "Lunch net AUC (mmol/L × 180 min) | 0.24 | 0.06"
+      }
+    },
+    {
+      "id": "crhp_tg_lunch_net_auc",
+      "description": "Triglyceride net AUC after lunch, CRHP diet (per span; baseline is the 270-min sample)",
+      "marker": "triglycerides",
+      "statistic": "incremental_area",
+      "protocols": [
+        "crhp_diet"
+      ],
+      "times": [
+        270,
+        280,
+        290,
+        300,
+        315,
+        330,
+        360,
+        390,
+        420,
+        450
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": -0.08,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.05,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, Triglyceride responses, CRHP diet column",
+        "quote": "Lunch net AUC (mmol/L × 180 min) | 0.24 | 0.06 | −0.08 | 0.05"
+      }
+    },
+    {
+      "id": "cd_insulin_breakfast_net_auc",
+      "description": "Insulin net AUC after breakfast, CD diet (per span; baseline at the 0-min sample)",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "cd_diet"
+      ],
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        45,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": 224.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 23.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, Insulin responses, CD diet column",
+        "quote": "Breakfast net AUC (pmol/L × 270 min) | 224 | 23"
+      }
+    },
+    {
+      "id": "crhp_insulin_breakfast_net_auc",
+      "description": "Insulin net AUC after breakfast, CRHP diet (per span)",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "crhp_diet"
+      ],
+      "times": [
+        0,
+        10,
+        20,
+        30,
+        45,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": 153.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 17.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, Insulin responses, CRHP diet column",
+        "quote": "Breakfast net AUC (pmol/L × 270 min) | 224 | 23 | 153 | 17"
+      }
+    },
+    {
+      "id": "cd_insulin_lunch_net_auc",
+      "description": "Insulin net AUC after lunch, CD diet (per span; baseline is the 270-min sample)",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "cd_diet"
+      ],
+      "times": [
+        270,
+        280,
+        290,
+        300,
+        315,
+        330,
+        360,
+        390,
+        420,
+        450
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": 171.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 23.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, Insulin responses, CD diet column",
+        "quote": "Lunch net AUC (pmol/L × 180 min) | 171 | 23"
+      }
+    },
+    {
+      "id": "crhp_insulin_lunch_net_auc",
+      "description": "Insulin net AUC after lunch, CRHP diet (per span; baseline is the 270-min sample)",
+      "marker": "insulin",
+      "statistic": "incremental_area",
+      "protocols": [
+        "crhp_diet"
+      ],
+      "times": [
+        270,
+        280,
+        290,
+        300,
+        315,
+        330,
+        360,
+        390,
+        420,
+        450
+      ],
+      "below_baseline": "subtracted",
+      "per_span": true,
+      "value": 80.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 18.0,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 2, Insulin responses, CRHP diet column",
+        "quote": "Lunch net AUC (pmol/L × 180 min) | 171 | 23 | 80 | 18"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Total (non-incremental) AUCs of NEFA, triglyceride and insulin over breakfast, lunch and the whole 450 min (Table 2); the net AUCs were entered instead",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "NEFA nadir concentration and time to nadir after breakfast (text)",
+      "missing": {
+        "kind": "operator",
+        "name": "nadir_value_and_time"
+      }
+    },
+    {
+      "what": "NEFA, incremental triglyceride and insulin concentration curves at individual timepoints (Figures 1-3); values are plotted only",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Fasting triglyceride as median (IQR), CD vs CRHP (Results, Triglyceride)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Fasting cortisol, CD vs CRHP (Table 2); no fasting-hour protocol is described for it",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Peak insulin after breakfast and lunch by diet (text)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

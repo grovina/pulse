@@ -1,0 +1,246 @@
+{
+  "paper": "yu-2014",
+  "citation": {
+    "authors": "Yu H, Jia W, Guo Z",
+    "title": "Reducing Liver Fat by Low Carbohydrate Caloric Restriction Targets Hepatic Glucose Production in Non-Diabetic Obese Adults with Non-Alcoholic Fatty Liver Disease",
+    "journal": "Journal of Clinical Medicine",
+    "year": 2014,
+    "doi": "10.3390/jcm3031050",
+    "pmid": "25411646",
+    "pmcid": "PMC4234060"
+  },
+  "population": {
+    "n": 8,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 37.0,
+      "sd": 8.5,
+      "min": 21.0,
+      "max": 52.0
+    },
+    "bmi": {
+      "mean": 32.0,
+      "sd": 2.0,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Eight non-diabetic obese adults (3 men, 5 women) with liver fat above 5.6%. Age is 37 ± 3 SE (Table 1 footnote), so the SD of 8.5 is SE x sqrt(8), computed by me. The 21-52 range is from Methods 2.1. BMI is 32.0 ± 0.7 SE at baseline (Table 1), so the SD of 2.0 is SE x sqrt(8), computed by me. All findings here are the pre-intervention (baseline) values.",
+    "traits": [
+      {
+        "name": "nafld",
+        "what": "obese, non-diabetic adults with liver fat content >5.6% (non-alcoholic fatty liver disease)",
+        "location": {
+          "where": "Methods 2.1 Study Participants",
+          "quote": "Individuals who are obese (BMI >30 kg/m2), non-diabetic with a liver fat content of >5.6%"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_ogtt",
+      "description": "Baseline isotope-assisted 75 g OGTT (2 g of the glucose was 6,6-d2-glucose) after an overnight fast. A 30 min run-in stands for the fasting sample drawn at 0 min, and the drink is given at minute 30. Blood was drawn at 0, 30, 60, 90, 120, 150 and 180 min after the drink.",
+      "duration_min": 211,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid"
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Fasting plasma glucose before the intervention. The paper does not say when the fasting sample was drawn, so it is entered as the run-in mean.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.41,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.23,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row FPG, column Before (mean ± SE)",
+        "quote": "FPG, mmol/L | 5.41 ± 0.23"
+      }
+    },
+    {
+      "id": "baseline_2h_glucose",
+      "description": "Plasma glucose at 2 h of the baseline 75 g OGTT (minute 150 of the arm)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 8.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.8,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 2hPG, column Before (mean ± SE)",
+        "quote": "2hPG, mmol/L | 8.0 ± 0.8"
+      }
+    },
+    {
+      "id": "baseline_fasting_insulin",
+      "description": "Fasting plasma insulin before the intervention. It is entered as the run-in mean because the draw time is not stated.",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 127.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 38.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row FINS, column Before (mean ± SE)",
+        "quote": "FINS, pmol/L | 127 ± 38"
+      }
+    },
+    {
+      "id": "baseline_2h_insulin",
+      "description": "Plasma insulin at 2 h of the baseline 75 g OGTT (minute 150 of the arm)",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 150,
+        "end_min": 151
+      },
+      "value": 762.0,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 179.0,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row 2hINS, column Before (mean ± SE)",
+        "quote": "2hINS, pmol/L | 762 ± 179"
+      }
+    },
+    {
+      "id": "baseline_fasting_ffa",
+      "description": "Fasting plasma free fatty acids before the intervention. It is entered as the run-in mean because the draw time is not stated.",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.73,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.03,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row FFA, column Before (mean ± SE)",
+        "quote": "FFA, mmol/L | 0.73 ± 0.03"
+      }
+    },
+    {
+      "id": "baseline_fasting_tg",
+      "description": "Fasting plasma triglycerides before the intervention. It is entered as the run-in mean because the draw time is not stated.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.85,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.59,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 1, row TG, column Before (mean ± SE)",
+        "quote": "TG, mmol/L | 1.85 ± 0.59"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Post-intervention values after 8 weeks of 800 kcal/day, very low carbohydrate restriction: glucose, insulin, FFA and TG (Table 1, column After)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_diet_intervention"
+      }
+    },
+    {
+      "what": "Hepatic glucose production and glucose disposal as AUC from the isotope OGTT (Table 2). The unit is not printed and the values are arbitrary AUC numbers, not mg/kg/min.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Liver fat %, body weight, BMI, waist, abdominal subcutaneous and visceral fat, HDL, LDL, HOMA-IR (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "liver_fat_content"
+      }
+    },
+    {
+      "what": "Correlations of liver fat with HGP and glucose disposal (Table 2, Figure 2). Both measures are the unit-less AUC values above, and the correlation partner is a marker the model lacks.",
+      "missing": {
+        "kind": "marker",
+        "name": "liver_fat_content"
+      }
+    },
+    {
+      "what": "Per-subject time courses of plasma glucose, insulin and d2-glucose enrichment at 30-minute intervals. They are not printed in the text or tables.",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    }
+  ]
+}

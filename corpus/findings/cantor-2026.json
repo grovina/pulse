@@ -1,0 +1,193 @@
+{
+  "paper": "cantor-2026",
+  "citation": {
+    "authors": "Cantor SL, Zeng Y, Davis FS et al.",
+    "title": "OCT1 Variants Are Associated with Metformin Clearance and Gluconeogenesis: Mechanistic Insights for Youth-Onset Type 2 Diabetes in the MIGHTY Study",
+    "journal": "medRxiv",
+    "year": 2026,
+    "doi": "10.64898/2026.05.27.26354152",
+    "pmid": "42245022",
+    "pmcid": "PMC13232362"
+  },
+  "population": {
+    "n": 30,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 15.6,
+      "sd": 2.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 38.8,
+      "sd": 7.7,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Thirty African American youth with type 2 diabetes (16 female), aged 12-25 years at enrolment, diagnosed within 5 years, baseline HbA1c 9% or lower. Baseline values (Table 2) were taken after a 5-7 day metformin washout for those previously on it. Age and BMI are mean (SD) from Table 2.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "youth-onset type 2 diabetes diagnosed by ADA criteria within 5 years",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "diagnosed with Y-T2D by the American Diabetes Association criteria within ≤5 years"
+        }
+      },
+      {
+        "name": "ancestry_african_american",
+        "what": "African American youth",
+        "location": {
+          "where": "Introduction",
+          "quote": "African American Y-T2D at increased risk for treatment failure"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Short fasted arm for baseline fasting values after an overnight fast of 10-12 h (10 h entered), before the OGTT or the tracer study",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "ogtt_75g",
+      "description": "75 g oral glucose tolerance test after an overnight 10-12 h fast (10 h entered), samples 0, 15, 30, 60, 90, 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_fasting_glucose",
+      "description": "Baseline fasting plasma glucose of the 30 youth, mean (SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 7.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 2.0,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 2, row 'Fasting glucose (mmol/L)'",
+        "quote": "Fasting glucose (mmol/L) | 7.0 ± 2.0"
+      }
+    },
+    {
+      "id": "baseline_2h_glucose",
+      "description": "Plasma glucose at 120 min of the 75 g OGTT, mean (SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_75g"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 13.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 4.6,
+        "n": 30
+      },
+      "location": {
+        "where": "Table 2, row '2-hour glucose (mmol/L)'",
+        "quote": "2-hour glucose (mmol/L) | 13.5 ± 4.6"
+      }
+    },
+    {
+      "id": "baseline_fractional_gng",
+      "description": "Baseline post-absorptive fractional gluconeogenesis (deuterated water), n=22 with data. The Day 2 fasting duration is not printed, so the same fasted arm is used.",
+      "marker": "gng_fraction",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 66.4,
+      "unit": "%",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 11.4,
+        "n": 22
+      },
+      "location": {
+        "where": "Table 2, row 'Fractional Gluconeogenesis† (%)', footnote n=22",
+        "quote": "Fractional Gluconeogenesis† (%) | 66.4 ± 11.4"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Frequently sampled OGTT glucose and insulin curves (0-120 min); no values are printed in the text or tables",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Metformin plasma and RBC concentrations, population PK parameters (Ka, CL/F, Vd/F), and 3-month metformin or metformin+liraglutide treatment arms (Table 3, Figures 2-3)",
+      "missing": {
+        "kind": "input",
+        "name": "metformin"
+      }
+    },
+    {
+      "what": "Liraglutide treatment arm effects on fasting glucose and gluconeogenesis",
+      "missing": {
+        "kind": "input",
+        "name": "liraglutide"
+      }
+    },
+    {
+      "what": "Genotype associations (OCT1 rs628031 and rs622342, TCF7L2 rs7903146) with clearance, fasting glucose and gluconeogenesis; regression betas (Table 4)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    },
+    {
+      "what": "HbA1c, eGFR, blood pressure, creatinine and genetic risk score at baseline (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    }
+  ]
+}

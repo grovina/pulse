@@ -1,0 +1,413 @@
+{
+  "paper": "naderi-2026",
+  "citation": {
+    "authors": "Naderi P, Hellwig B, van Baal L et al.",
+    "title": "Metabolic dysfunction in women with PCOS is more closely linked to BMI than to hyperandrogenism",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2026,
+    "doi": "10.3389/fendo.2026.1923923",
+    "pmid": "42741014",
+    "pmcid": "PMC13572115"
+  },
+  "population": {
+    "n": 71,
+    "sex": "female",
+    "age_years": {
+      "mean": 29.9,
+      "sd": 7.4,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "71 women with PCOS (Rotterdam criteria), University Hospital Essen, no known diabetes, no oral contraceptives; 37 non-obese (BMI <30) and 34 obese (BMI >=30). Pooled age mean is the n-weighted mean of the two group means in Table 1 (28.1, 31.8) and the SD is approximate; BMI is entered per arm. Some women took metformin (24% and 44%) or levothyroxine (16% and 41%); these are not entered.",
+    "traits": [
+      {
+        "name": "polycystic_ovary_syndrome",
+        "what": "women with PCOS diagnosed by Rotterdam criteria",
+        "location": {
+          "where": "Abstract",
+          "quote": "71 women with PCOS underwent a standardized 3-hour oral glucose tolerance test"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_nonobese",
+      "description": "75 g OGTT after 12 h overnight fast, samples 0, 30, 60, 90, 120, 180 min; non-obese women with PCOS (BMI <30)",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 28.1,
+          "sd": 7.3,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 23.8,
+          "sd": 2.9,
+          "min": null,
+          "max": null
+        }
+      }
+    },
+    {
+      "name": "ogtt_obese",
+      "description": "75 g OGTT after 12 h overnight fast, samples 0, 30, 60, 90, 120, 180 min; obese women with PCOS (BMI >=30)",
+      "duration_min": 181,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "age_years": {
+          "mean": 31.8,
+          "sd": 7.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 37.0,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "nonobese_glucose_curve",
+      "description": "Plasma glucose during the OGTT, non-obese women with PCOS. The 0 min point is the Table 1 fasting value (SEM = SD/sqrt(37)); the other points are read from Figure 1A with about 2 mg/dL reading uncertainty added to the SEM.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_nonobese"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 91.6,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.3,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 135.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 121.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 105.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 100.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.5,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 86.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.5,
+            "n": 37
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A (read from plot); 0 min from Table 1, row 'Fasting blood glucose (mg/dL)'; caption of Figure 1",
+        "quote": "Time-course data are presented as means ± SEM; summary indices are box plots with individual data points. n = 37 (non-obese) and n = 34 (obese)."
+      }
+    },
+    {
+      "id": "obese_glucose_curve",
+      "description": "Plasma glucose during the OGTT, obese women with PCOS. The 0 min point is the Table 1 fasting value (SEM = SD/sqrt(34)); the other points are read from Figure 1A with about 2 mg/dL reading uncertainty added to the SEM.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_obese"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 96.8,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.9,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 150.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 148.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 136.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 7.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 119.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 87.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.0,
+            "n": 34
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A (read from plot); 0 min from Table 1, row 'Fasting blood glucose (mg/dL)'; caption of Figure 1",
+        "quote": "Time-course data are presented as means ± SEM; summary indices are box plots with individual data points. n = 37 (non-obese) and n = 34 (obese)."
+      }
+    },
+    {
+      "id": "nonobese_insulin_curve",
+      "description": "Serum insulin during the OGTT, non-obese women with PCOS, read from Figure 1B (means with SEM bars; generous reading uncertainty)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_nonobese"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 1.5,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 56.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 9.0,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 61.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 58.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 51.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.5,
+            "n": 37
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 35.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 6.0,
+            "n": 37
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B (read from plot); caption of Figure 1",
+        "quote": "Time-course data are presented as means ± SEM; summary indices are box plots with individual data points. n = 37 (non-obese) and n = 34 (obese)."
+      }
+    },
+    {
+      "id": "obese_insulin_curve",
+      "description": "Serum insulin during the OGTT, obese women with PCOS, read from Figure 1B (means with SEM bars; generous reading uncertainty)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_obese"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 19.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 3.5,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 118.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 12.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 130.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 13.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 127.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 17.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 126.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 18.0,
+            "n": 34
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 58.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 10.0,
+            "n": 34
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1B (read from plot); caption of Figure 1",
+        "quote": "Time-course data are presented as means ± SEM; summary indices are box plots with individual data points. n = 37 (non-obese) and n = 34 (obese)."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Regression coefficients of BMI, age and testosterone on log(Matsuda), log(HOMA-IR) and AUCglucose (Table 2, text)",
+      "missing": {
+        "kind": "operator",
+        "name": "regression_coefficient"
+      }
+    },
+    {
+      "what": "AUCglucose, log(HOMA-IR), log(Matsuda) and AUCins/AUCglu by group, shown only as box plots (Figure 1C-F)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Androgen, gonadotropin, thyroid and other hormones (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "C-peptide during the OGTT (measured, not reported in the text or tables)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

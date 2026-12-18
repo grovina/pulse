@@ -1,0 +1,40 @@
+{
+  "paper": "almahroos-2005",
+  "citation": {
+    "authors": "Al Mahroos S, Nagalla DS, Yousif W et al.",
+    "title": "A population-based screening for gestational diabetes mellitus in non-diabetic women in Bahrain",
+    "journal": "Annals of Saudi Medicine",
+    "year": 2005,
+    "doi": "10.5144/0256-4947.2005.129",
+    "pmid": "15977691",
+    "pmcid": "PMC6147961"
+  },
+  "reported": [
+    {
+      "what": "Post-delivery HOMA-IR (6 weeks) in 235 women with GDM, printed only as two groups split by the HOMA-IR value itself (>2 and <2), each with a mean ± spread and a proportion. No pooled mean or SD is printed.",
+      "location": {
+        "where": "Table 4, Post-gravid insulin resistance by HOMA-IR group",
+        "quote": ">2 | 2.7±0.3 | 78 (33%)"
+      }
+    },
+    {
+      "what": "The 75-g OGTT is reported only as diagnostic cut-offs (fasting ≥5.3, 1 h ≥10.0, 2 h ≥8.6, 3 h ≥7.8 mmol/L) and as counts and proportions of women screened positive or diagnosed with GDM. No glucose mean, SD or curve is printed.",
+      "location": {
+        "where": "Table 1 and Tables 2-3",
+        "quote": "2 hours after 75-g oral glucose challenge | ≥ 8.6 (155 mg/dL)"
+      }
+    },
+    {
+      "what": "Prevalences of a positive 50-g challenge test, of GDM and of macrosomia (6.5%, 91 children). These are proportions, not physiological level statistics.",
+      "location": {
+        "where": "Results, paragraph 2",
+        "quote": "suggesting a rate of macrosomia among women with gestational diabetes of 6.5% in Bahrain"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "population",
+    "name": "group_split_by_measurement"
+  },
+  "detail": "The only numeric physiology (post-delivery HOMA-IR means) is given for groups defined by the HOMA-IR value itself, which says who fell into each group, not what the body does. All other results are prevalence proportions or diagnostic cut-offs, with no level, SD or time course to enter."
+}

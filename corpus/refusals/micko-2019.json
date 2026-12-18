@@ -1,0 +1,32 @@
+{
+  "paper": "micko-2019",
+  "citation": {
+    "authors": "Micko A, Schernthaner-Reiter M, Marculescu R et al.",
+    "title": "SAT-431 Parameters of Glucose Metabolism Independently Predict Post Glucose Load Growth Hormone Concentrations in Patients with Acromegaly",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2019,
+    "doi": "10.1210/js.2019-sat-431",
+    "pmcid": "PMC6552076"
+  },
+  "reported": [
+    {
+      "what": "Nadir GH during a 75 g OGTT in 134 acromegaly patients (410 OGTTs), and its regression relationships with glucose metabolism indices, IGF-1, age and HDL-cholesterol. The abstract prints only P values and directions of association. It prints no means, SDs, glucose or insulin values, or any other measured level.",
+      "location": {
+        "where": "Abstract, Methods",
+        "quote": "analysing data from 410 OGTTs performed in 134 patients with acromegaly in a tertiary care center"
+      }
+    },
+    {
+      "what": "Positive and negative correlations of nadir GH with fasting GH, IGF-1, glucose, insulin, C-peptide, age and HDL-cholesterol. These are given as P values only, with no correlation coefficients.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "nadir GH concentrations were neither related to gender, nor to BMI, but positively correlated to fasting GH (P=0.000), IGF-1 (P=0.000)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "value_not_printed"
+  },
+  "detail": "The record holds only a conference abstract. It prints no measured levels, correlation coefficients or uncertainties, only P values and directions of association, so no finding can be entered. GH nadir would also be an unmodelled marker."
+}

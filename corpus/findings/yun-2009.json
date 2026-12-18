@@ -1,0 +1,163 @@
+{
+  "paper": "yun-2009",
+  "citation": {
+    "authors": "Yun JW, Cho YK, Park JH et al.",
+    "title": "Abnormal glucose tolerance in young male patients with nonalcoholic fatty liver disease",
+    "journal": "Liver International",
+    "year": 2009,
+    "doi": "10.1111/j.1478-3231.2008.01920.x",
+    "pmid": "19323780",
+    "pmcid": "PMC2711255"
+  },
+  "population": {
+    "n": 39,
+    "sex": "male",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 19.0,
+      "max": 26.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 21.0,
+      "max": 34.0
+    },
+    "status": "unselected",
+    "description": "The 39 young male NAFLD patients (elevated ALT, fatty liver on ultrasound) whose OGTT was normal (NGT arm). Age and BMI ranges are from Table 1 (medians 21 y and 24 kg/m2, so no mean or SD is entered). The whole cohort was 75 men, mean age 23.5±3.7 y, mean BMI 26.8±4.9 kg/m2.",
+    "traits": [
+      {
+        "name": "nafld",
+        "what": "nonalcoholic fatty liver disease with elevated ALT, diagnosed by ultrasonography",
+        "location": {
+          "where": "Methods, Patients",
+          "quote": "All the enrolled patients who were referred to our outpatient clinic showed an elevated alanine aminotransferase (ALT) level and a fatty liver, as diagnosed by ultrasonography."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_ngt",
+      "description": "75 g OGTT after an 8-h fast; samples at 0, 30, 60, 90 and 120 min; arm = NAFLD patients with normal glucose tolerance",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 8,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ngt_ogtt_glucose_curve",
+      "description": "Mean plasma glucose during the 75 g OGTT in NAFLD patients with normal glucose tolerance. Means are the labels printed on Fig. 1. The 95% CI limits were read off the plot error bars, so they are approximate. This group was classed as NGT by this same OGTT, which is a diagnostic-threshold screen.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ngt"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 90.3,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 77.0,
+            "high": 103.0,
+            "level": 95,
+            "n": 39
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 160.0,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 145.0,
+            "high": 181.0,
+            "level": 95,
+            "n": 39
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 141.9,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 128.0,
+            "high": 165.0,
+            "level": 95,
+            "n": 39
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 113.9,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 103.0,
+            "high": 131.0,
+            "level": 95,
+            "n": 39
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 104.6,
+          "uncertainty": {
+            "kind": "ci",
+            "low": 97.0,
+            "high": 115.0,
+            "level": 95,
+            "n": 39
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1 (NGT series; values read from the plot labels, error bars read from the plot)",
+        "quote": "Data are presented as means with 95% confidence intervals."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose time course in the IGT/diabetic group (Figure 1). The group was defined by the OGTT result, and the plotted fasting label (102.4) does not match the marker position.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Table 1 characteristics (blood pressure, lipids, liver enzymes, fasting insulin, HOMA-IR, 120-min glucose), given as median (range)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Liver enzymes, bilirubin and cholesterol fractions (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "liver_enzymes"
+      }
+    },
+    {
+      "what": "Odds ratios for predictors of abnormal glucose tolerance (Table 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "odds_ratio"
+      }
+    }
+  ]
+}

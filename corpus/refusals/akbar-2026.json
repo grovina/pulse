@@ -1,0 +1,47 @@
+{
+  "paper": "akbar-2026",
+  "citation": {
+    "authors": "Akbar MN, Smith TJ, Chinnarasu S et al.",
+    "title": "A one-week reduced-carbohydrate diet lowers insulin requirements and shifts the IGF axis with no detectable short-term change in endothelial function in a randomized, crossover trial of adults with type 1 diabetes",
+    "journal": "Cardiovascular diabetology. Endocrinology reports",
+    "year": 2026,
+    "doi": "10.1186/s40842-026-00276-6",
+    "pmid": "41882799",
+    "pmcid": "PMC13020340"
+  },
+  "reported": [
+    {
+      "what": "Fasting and clamp plasma insulin after the reduced-carbohydrate and standard-carbohydrate diets, as medians with 25th-75th percentiles",
+      "location": {
+        "where": "Results, Insulin, glucose, and inflammatory marker concentrations during experiments",
+        "quote": "Fasting plasma insulin concentrations were similar between interventions (56 pmol/L [40–74] after RCD vs. 63 pmol/L [43–83] after SCD)."
+      }
+    },
+    {
+      "what": "Fasting and clamp plasma glucose after each diet, as medians with 25th-75th percentiles",
+      "location": {
+        "where": "Results, Insulin, glucose, and inflammatory marker concentrations during experiments",
+        "quote": "Fasting plasma glucose concentrations were also similar (124 mg/dL [113–131] after RCD vs. 115 mg/dL [101–140] after SCD)"
+      }
+    },
+    {
+      "what": "Fasting beta-hydroxybutyrate after each diet, as medians with 25th-75th percentiles",
+      "location": {
+        "where": "Results, Food consumption",
+        "quote": "fasting β-hydroxybutyrate levels were higher after the RCD (260 µmol/L [137–282]) than after the SCD (123 µmol/L [79–205]"
+      }
+    },
+    {
+      "what": "IGFBP-1, IGFBP-2, IGFBP-3, total IGF-1 and free IGF-1, basal and during the clamp, as medians with IQR. The model has no series for these markers.",
+      "location": {
+        "where": "Results, IGFBP-1 was higher following RCD during basal and insulin-stimulated conditions",
+        "quote": "Baseline plasma IGFBP-1 concentrations were significantly higher on the RCD compared to the SCD (5,509 pg/mL [5,043 − 6,010] vs. 2,492 pg/mL [1,964-3,501]"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "Every value the paper prints is a median with 25th-75th percentiles (Wilcoxon signed-rank test, 'Data are summarized as medians [25th -75th percentiles]'), and the model has no median-with-IQR statistic. The IGF-axis markers are also markers it does not carry. A median cannot honestly be entered as a mean with an SD."
+}

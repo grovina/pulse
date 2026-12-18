@@ -1,0 +1,33 @@
+{
+  "paper": "benhalima-2016",
+  "citation": {
+    "authors": "Benhalima K, Jegers K, Devlieger R et al.",
+    "title": "Glucose Intolerance after a Recent History of Gestational Diabetes Based on the 2013 WHO Criteria",
+    "journal": "PLoS ONE",
+    "year": 2016,
+    "doi": "10.1371/journal.pone.0157272",
+    "pmid": "27285104",
+    "pmcid": "PMC4902304"
+  },
+  "reported": [
+    {
+      "what": "OGTT-derived beta-cell function and insulin sensitivity indices (ISSI-2, Matsuda, 1/HOMA-IR, insulinogenic index/HOMA-IR) at about 14 weeks postpartum, in women with normal OGTT versus glucose intolerance. They are reported as medians with interquartile ranges.",
+      "location": {
+        "where": "Abstract; Table 4",
+        "quote": "ISSI-2 1.6 (1.2–2.1) vs. 1.9 (1.7–2.4)"
+      }
+    },
+    {
+      "what": "HbA1c at the time of the pregnancy OGTT, as median with interquartile range, in the normal and glucose-intolerant groups",
+      "location": {
+        "where": "Results, paragraph 5",
+        "quote": "higher median HbA1c [(5.1% (5.0–5.4) vs. 5.0%(4.8–5.2), p = 0.001]"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "The paper is a retrospective record review that prints no time-resolved glucose or insulin values from the OGTT. Its physiological outcomes are medians with interquartile ranges of derived indices, and the other data are prevalences, odds ratios and age or BMI means, which the model has no statistic or marker for."
+}

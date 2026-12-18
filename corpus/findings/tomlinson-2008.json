@@ -1,0 +1,507 @@
+{
+  "paper": "tomlinson-2008",
+  "citation": {
+    "authors": "Tomlinson JW, Finney J, Gay C et al.",
+    "title": "Impaired Glucose Tolerance and Insulin Resistance Are Associated With Increased Adipose 11β-Hydroxysteroid Dehydrogenase Type 1 Expression and Elevated Hepatic 5α-Reductase Activity",
+    "journal": "Diabetes",
+    "year": 2008,
+    "doi": "10.2337/db08-0495",
+    "pmid": "18633104",
+    "pmcid": "PMC2551674"
+  },
+  "population": {
+    "n": 101,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 48.0,
+      "sd": 7.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 34.4,
+      "sd": 4.3,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "101 obese volunteers (66 women, 35 men) recruited by local advertisement, with no significant past medical history. Age and BMI are mean ± SD for the whole cohort. Each arm's own values are in the protocol overrides."
+  },
+  "protocols": [
+    {
+      "name": "fasted_women_ngt",
+      "description": "Fasting morning blood sample (9 a.m.) in obese women with normal glucose tolerance",
+      "duration_min": 30,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 48.0,
+          "sd": 7.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 34.3,
+          "sd": 4.4,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "fasted_women_igt",
+      "description": "Fasting morning blood sample (9 a.m.) in obese women with impaired glucose tolerance",
+      "duration_min": 30,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "female",
+        "age_years": {
+          "mean": 46.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 36.4,
+          "sd": 3.8,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "IGT on 75 g OGTT (2-h glucose >7.8 and <11.1 mmol/l)",
+            "location": {
+              "where": "Results, first paragraph",
+              "quote": "IGT with normal fasting glucose concentrations was observed in 15 women (22.7%) and 10 men (28.6%)."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "fasted_men_ngt",
+      "description": "Fasting morning blood sample (9 a.m.) in obese men with normal glucose tolerance",
+      "duration_min": 30,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 48.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 33.4,
+          "sd": 5.1,
+          "min": null,
+          "max": null
+        },
+        "status": "healthy",
+        "traits": []
+      }
+    },
+    {
+      "name": "fasted_men_igt",
+      "description": "Fasting morning blood sample (9 a.m.) in obese men with impaired glucose tolerance",
+      "duration_min": 30,
+      "start_hour": 9.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "prefast_hours",
+        "duration_min"
+      ],
+      "population": {
+        "sex": "male",
+        "age_years": {
+          "mean": 53.0,
+          "sd": 8.0,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 34.7,
+          "sd": 3.9,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "IGT on 75 g OGTT (2-h glucose >7.8 and <11.1 mmol/l)",
+            "location": {
+              "where": "Results, first paragraph",
+              "quote": "IGT with normal fasting glucose concentrations was observed in 15 women (22.7%) and 10 men (28.6%)."
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_women_ngt",
+      "description": "Fasting glucose, obese women with normal glucose tolerance (Table 1, Women Normal column, mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', Women Normal column",
+        "quote": "Fasting glucose (mmol/l) | 4.6 ± 0.6 | 5.0 ± 0.4 | 0.02 | 4.8 ± 0.5 | 5.4 ± 0.6* | 0.009"
+      }
+    },
+    {
+      "id": "fasting_glucose_women_igt",
+      "description": "Fasting glucose, obese women with IGT (Table 1, Women IGT column, mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', Women IGT column",
+        "quote": "Fasting glucose (mmol/l) | 4.6 ± 0.6 | 5.0 ± 0.4 | 0.02 | 4.8 ± 0.5 | 5.4 ± 0.6* | 0.009"
+      }
+    },
+    {
+      "id": "fasting_glucose_men_ngt",
+      "description": "Fasting glucose, obese men with normal glucose tolerance (Table 1, Men Normal column, mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.8,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', Men Normal column",
+        "quote": "Fasting glucose (mmol/l) | 4.6 ± 0.6 | 5.0 ± 0.4 | 0.02 | 4.8 ± 0.5 | 5.4 ± 0.6* | 0.009"
+      }
+    },
+    {
+      "id": "fasting_glucose_men_igt",
+      "description": "Fasting glucose, obese men with IGT (Table 1, Men IGT column, mean ± SD)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 5.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Fasting glucose', Men IGT column",
+        "quote": "Fasting glucose (mmol/l) | 4.6 ± 0.6 | 5.0 ± 0.4 | 0.02 | 4.8 ± 0.5 | 5.4 ± 0.6* | 0.009"
+      }
+    },
+    {
+      "id": "cortisol_women_ngt",
+      "description": "Serum cortisol at 9 a.m. fasting, obese women with normal glucose tolerance (Table 1, Women Normal column, mean ± SD)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 216.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 103.0,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 1, row 'Cortisol (nmol/l)', Women Normal column",
+        "quote": "Cortisol (nmol/l) | 216 ± 103 | 204 ± 102 | 0.70 | 320 ± 163‡ | 239 ± 80 | 0.12"
+      }
+    },
+    {
+      "id": "cortisol_women_igt",
+      "description": "Serum cortisol at 9 a.m. fasting, obese women with IGT (Table 1, Women IGT column, mean ± SD)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 204.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 102.0,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'Cortisol (nmol/l)', Women IGT column",
+        "quote": "Cortisol (nmol/l) | 216 ± 103 | 204 ± 102 | 0.70 | 320 ± 163‡ | 239 ± 80 | 0.12"
+      }
+    },
+    {
+      "id": "cortisol_men_ngt",
+      "description": "Serum cortisol at 9 a.m. fasting, obese men with normal glucose tolerance (Table 1, Men Normal column, mean ± SD)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 320.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 163.0,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'Cortisol (nmol/l)', Men Normal column",
+        "quote": "Cortisol (nmol/l) | 216 ± 103 | 204 ± 102 | 0.70 | 320 ± 163‡ | 239 ± 80 | 0.12"
+      }
+    },
+    {
+      "id": "cortisol_men_igt",
+      "description": "Serum cortisol at 9 a.m. fasting, obese men with IGT (Table 1, Men IGT column, mean ± SD)",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 239.0,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 80.0,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Cortisol (nmol/l)', Men IGT column",
+        "quote": "Cortisol (nmol/l) | 216 ± 103 | 204 ± 102 | 0.70 | 320 ± 163‡ | 239 ± 80 | 0.12"
+      }
+    },
+    {
+      "id": "triglycerides_women_ngt",
+      "description": "Fasting serum triglycerides, obese women with normal glucose tolerance (Table 1, Women Normal column, mean ± SD)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 48
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides (mmol/l)', Women Normal column",
+        "quote": "Triglycerides (mmol/l) | 1.3 ± 0.6 | 1.6 ± 0.6 | 0.11 | 2.0 ± 1.8* | 1.7 ± 0.8 | 0.57"
+      }
+    },
+    {
+      "id": "triglycerides_women_igt",
+      "description": "Fasting serum triglycerides, obese women with IGT (Table 1, Women IGT column, mean ± SD)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_women_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.6,
+        "n": 15
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides (mmol/l)', Women IGT column",
+        "quote": "Triglycerides (mmol/l) | 1.3 ± 0.6 | 1.6 ± 0.6 | 0.11 | 2.0 ± 1.8* | 1.7 ± 0.8 | 0.57"
+      }
+    },
+    {
+      "id": "triglycerides_men_ngt",
+      "description": "Fasting serum triglycerides, obese men with normal glucose tolerance (Table 1, Men Normal column, mean ± SD)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men_ngt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.8,
+        "n": 17
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides (mmol/l)', Men Normal column",
+        "quote": "Triglycerides (mmol/l) | 1.3 ± 0.6 | 1.6 ± 0.6 | 0.11 | 2.0 ± 1.8* | 1.7 ± 0.8 | 0.57"
+      }
+    },
+    {
+      "id": "triglycerides_men_igt",
+      "description": "Fasting serum triglycerides, obese men with IGT (Table 1, Men IGT column, mean ± SD)",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_men_igt"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.8,
+        "n": 12
+      },
+      "location": {
+        "where": "Table 1, row 'Triglycerides (mmol/l)', Men IGT column",
+        "quote": "Triglycerides (mmol/l) | 1.3 ± 0.6 | 1.6 ± 0.6 | 0.11 | 2.0 ± 1.8* | 1.7 ± 0.8 | 0.57"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting and 2-h insulin and insulin AUC by sex and glucose tolerance (Table 1). The unit is printed as IU/l, which is not a listed unit, and read as U/L it would be implausible.",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "2-h glucose by sex and glucose tolerance (Table 1). The groups were split by this measurement, so it only shows who was admitted to each group.",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Glucose and insulin at 30, 60 and 90 min of the 75 g OGTT. The samples were taken, but only the fasting and 2-h values are printed (Table 1).",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Urinary glucocorticoid metabolites, 5α-reductase and 11β-HSD1 activity ratios, and adipose mRNA expression (Tables 2-4, Figures 1-2)",
+      "missing": {
+        "kind": "marker",
+        "name": "urinary_cortisol_metabolites"
+      }
+    },
+    {
+      "what": "Correlations of 5αR activity with insulin and HOMA indices (Table 3). The partner is urinary metabolite ratios, which are not a model factor.",
+      "missing": {
+        "kind": "marker",
+        "name": "five_alpha_reductase_activity"
+      }
+    },
+    {
+      "what": "Serum cortisone at 9 a.m. fasting (Table 1). Cortisone has no series in the model.",
+      "missing": {
+        "kind": "marker",
+        "name": "cortisone"
+      }
+    },
+    {
+      "what": "Supine systolic and diastolic blood pressure by sex and glucose tolerance (Table 1). The paper does not say when in the visit the pressure was taken.",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    }
+  ]
+}

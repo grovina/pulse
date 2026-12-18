@@ -1,0 +1,374 @@
+{
+  "paper": "mai-2022",
+  "citation": {
+    "authors": "Mai S, Fintini D, Mele C et al.",
+    "title": "Circulating Irisin in Children and Adolescents With Prader-Willi Syndrome: Relation With Glucose Metabolism",
+    "journal": "Frontiers in Endocrinology",
+    "year": 2022,
+    "doi": "10.3389/fendo.2022.918467",
+    "pmid": "35774143",
+    "pmcid": "PMC9238350"
+  },
+  "population": {
+    "n": 50,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "25 children and adolescents with Prader-Willi syndrome (PWS) and 25 age-, gender- and BMI SDS-matched controls with common obesity. Each arm's own age is given in the protocol overrides. The age SD is computed as SEM x sqrt(25) from Table 1 (mean ± SEM). Age min and max are the printed age ranges of each group. BMI is not given in kg/m2, only as BMI SDS.",
+    "traits": []
+  },
+  "protocols": [
+    {
+      "name": "pws_fasted",
+      "description": "PWS children and adolescents, morning blood sample at 08:00 after a 12 h fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 11.1,
+          "sd": 3.0,
+          "min": 6.6,
+          "max": 17.8
+        },
+        "traits": [
+          {
+            "name": "prader_willi_syndrome",
+            "what": "25 PWS children and adolescents, diagnosis confirmed by molecular genetic studies (15q11-q13 deletion in 15, UPD15 in 10)",
+            "location": {
+              "where": "Materials and Methods, Patients",
+              "quote": "This study enrolled 50 patients, consisting of 25 PWS children and adolescents"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "control_fasted",
+      "description": "Age- and BMI SDS-matched control children and adolescents with common obesity, morning blood sample at 08:00 after a 12 h fast",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 12,
+      "assumed": [
+        "duration_min"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 12.6,
+          "sd": 3.5,
+          "min": 6.8,
+          "max": 18.0
+        },
+        "traits": []
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "pws_fasting_glucose",
+      "description": "Fasting (OGTT 0 min) glucose in PWS children",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pws_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 83.3,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.5,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row Glucose OGTT0, PWS column",
+        "quote": "Glucose OGTT0 (mg/dL) | 83.3. ± 1.5"
+      }
+    },
+    {
+      "id": "control_fasting_glucose",
+      "description": "Fasting (OGTT 0 min) glucose in obese control children",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 83.8,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.8,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row Glucose OGTT0, Controls column",
+        "quote": "Glucose OGTT0 (mg/dL) | 83.3. ± 1.5 | 83.8. ± 1.8"
+      }
+    },
+    {
+      "id": "pws_fasting_insulin",
+      "description": "Fasting (OGTT 0 min) insulin in PWS children",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pws_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 10.1,
+      "unit": "mIU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row Insulin OGTT0, PWS column",
+        "quote": "Insulin OGTT0 (mIU/L) | 10.1 ± 1.0"
+      }
+    },
+    {
+      "id": "control_fasting_insulin",
+      "description": "Fasting (OGTT 0 min) insulin in obese control children",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 19.0,
+      "unit": "mIU/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.5,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row Insulin OGTT0, Controls column",
+        "quote": "Insulin OGTT0 (mIU/L) | 10.1 ± 1.0 | 19.0 ± 1.5"
+      }
+    },
+    {
+      "id": "pws_fasting_cpeptide",
+      "description": "Fasting C-peptide in PWS children",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pws_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.4,
+      "unit": "ug/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row C-Peptide, PWS column",
+        "quote": "C-Peptide (μg/L) | 1.4 ± 0.1"
+      }
+    },
+    {
+      "id": "control_fasting_cpeptide",
+      "description": "Fasting C-peptide in obese control children",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 2.1,
+      "unit": "ug/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.1,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row C-Peptide, Controls column",
+        "quote": "C-Peptide (μg/L) | 1.4 ± 0.1 | 2.1 ± 0.1"
+      }
+    },
+    {
+      "id": "pws_fasting_triglycerides",
+      "description": "Fasting triglycerides in PWS children",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pws_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 80.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 9.8,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row TG, PWS column",
+        "quote": "TG (mg/dL) | 80.4 ± 9.8"
+      }
+    },
+    {
+      "id": "control_fasting_triglycerides",
+      "description": "Fasting triglycerides in obese control children",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 95.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 8.2,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row TG, Controls column",
+        "quote": "TG (mg/dL) | 80.4 ± 9.8 | 95.4 ± 8.2"
+      }
+    },
+    {
+      "id": "pws_fasting_leptin",
+      "description": "Fasting serum leptin in PWS children",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pws_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 31.2,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 3.7,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row Leptin, PWS column",
+        "quote": "Leptin (ng/ml) | 31.2 ± 3.7"
+      }
+    },
+    {
+      "id": "control_fasting_leptin",
+      "description": "Fasting serum leptin in obese control children",
+      "marker": "leptin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "control_fasted"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 27.9,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 2.0,
+        "n": 25
+      },
+      "location": {
+        "where": "Table 2, row Leptin, Controls column",
+        "quote": "Leptin (ng/ml) | 31.2 ± 3.7 | 27.9 ± 2.0"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "2-hour OGTT glucose and insulin (Table 2, Glucose OGTT120 and Insulin OGTT120). The glucose load is not printed.",
+      "missing": {
+        "kind": "source",
+        "name": "input_not_printed"
+      }
+    },
+    {
+      "what": "Serum irisin levels: whole groups, obese subgroups, DEL15 and UPD15 subgroups, by sex and by pubertal stage (Table 2, Results, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "irisin"
+      }
+    },
+    {
+      "what": "Adiponectin levels (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "adiponectin"
+      }
+    },
+    {
+      "what": "HOMA-IR (Table 2), a derived index",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    },
+    {
+      "what": "Correlations of irisin with insulin, C-peptide and HOMA-IR, and the regression analyses (Tables 3 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "irisin"
+      }
+    },
+    {
+      "what": "DXA body composition: fat mass, fat-free mass, trunk fat (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "HbA1c, AST, ALT, GGT, total, LDL and HDL cholesterol (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "hba1c"
+      }
+    },
+    {
+      "what": "16 of the PWS patients were on growth hormone treatment, which is not entered as an input or a trait",
+      "missing": {
+        "kind": "input",
+        "name": "growth_hormone_treatment"
+      }
+    }
+  ]
+}

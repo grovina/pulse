@@ -1,0 +1,295 @@
+{
+  "paper": "bhattacharya-2015",
+  "citation": {
+    "authors": "Bhattacharya K, Mundy H, Lilburn MF et al.",
+    "title": "A pilot longitudinal study of the use of waxy maize heat modified starch in the treatment of adults with glycogen storage disease type I: a randomized double-blind cross-over study",
+    "journal": "Orphanet Journal of Rare Diseases",
+    "year": 2015,
+    "doi": "10.1186/s13023-015-0229-6",
+    "pmid": "25758258",
+    "pmcid": "PMC4340332"
+  },
+  "population": {
+    "n": 10,
+    "sex": "mixed",
+    "age_years": {
+      "mean": null,
+      "sd": null,
+      "min": 16.0,
+      "max": 38.0
+    },
+    "bmi": {
+      "mean": null,
+      "sd": null,
+      "min": 19.7,
+      "max": 34.6
+    },
+    "status": "unselected",
+    "description": "Ten adults (six male) with GSD Ia or Ib recruited; paired glucose curves come from seven paired starch loads (six subjects completed both phases). Age range from the abstract and BMI range from Table 2.",
+    "traits": [
+      {
+        "name": "glycogen_storage_disease_type_i",
+        "what": "GSD Ia and Ib (glucose-6-phosphatase / translocase deficiency)",
+        "location": {
+          "where": "Abstract",
+          "quote": "A double-blind cross-over study of 10 adults (aged 16 – 38 years, six male) with GSD Ia and Ib."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "uccs_load",
+      "description": "50 g uncooked corn-starch (41 g carbohydrate per Discussion) taken after an individualised fast when glucose was below 4.5 mmol/L; sampled to 240 min. Starch entered as 41 g carbohydrate.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 41.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "uncooked corn-starch in cold water"
+        }
+      ],
+      "prefast_hours": 6,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "wmhms_load",
+      "description": "50 g waxy maize heat modified starch (41 g carbohydrate per Discussion) taken after an individualised fast when glucose was below 4.5 mmol/L; sampled to 240 min. Starch entered as 41 g carbohydrate.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 41.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0,
+          "form": "liquid",
+          "food": "waxy maize heat modified starch in cold water"
+        }
+      ],
+      "prefast_hours": 6,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "uccs_glucose_curve",
+      "description": "Mean plasma glucose after 50 g UCCS, seven paired loads, read off Figure 3a (approximate; SD read from error bars with generous uncertainty)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "uccs_load"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 3.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.7,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 5.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.9,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 5.45,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.9,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 5.4,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.9,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 5.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.7,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.6,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.5,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 4.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.4,
+            "n": 7
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3a (values read from the plot; caption quoted)",
+        "quote": "Figure 3 Mean (+ /- SD) profile for seven paired starch loads for a) glucose"
+      }
+    },
+    {
+      "id": "wmhms_glucose_curve",
+      "description": "Mean plasma glucose after 50 g WMHMS, seven paired loads, read off Figure 3a (approximate; SD read from error bars with generous uncertainty)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "wmhms_load"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 3.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.8,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 30,
+          "value": 4.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.9,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 4.75,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.9,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 4.85,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.9,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 4.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.8,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 4.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.5,
+            "n": 7
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 4.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 0.4,
+            "n": 7
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 3a (values read from the plot; caption quoted)",
+        "quote": "Figure 3 Mean (+ /- SD) profile for seven paired starch loads for a) glucose"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Starch type (WMHMS versus UCCS) at equal carbohydrate grams; the two protocols are identical to the model",
+      "missing": {
+        "kind": "input",
+        "name": "starch_structure"
+      }
+    },
+    {
+      "what": "Insulin mean (SD) profiles, Figure 3b, plotted in IU/L which is not a listed unit",
+      "missing": {
+        "kind": "source",
+        "name": "unit_implausible"
+      }
+    },
+    {
+      "what": "Median and IQR of 0-4 h areas under glucose, insulin and lactate curves (Results, Starch loads)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Median test duration of fasting after starch (5 versus 7.5 h), Kaplan-Meier (Figure 2)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Lactate profile after starch loads",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Triglycerides, cholesterol, uric acid, ALT, CRP baseline and median change after 16 weeks (Table 1)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Weekly starch use, weight change and energy intake over 16 weeks (Table 3, Figures 3-4)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    }
+  ]
+}

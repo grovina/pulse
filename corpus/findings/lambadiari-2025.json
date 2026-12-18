@@ -1,0 +1,150 @@
+{
+  "paper": "lambadiari-2025",
+  "citation": {
+    "authors": "Lambadiari V, Pililis S, Lampsas S et al.",
+    "title": "Endothelial Function and Matrix Metalloproteinase 9 (MMP9) in Women with Polycystic Ovary Syndrome (PCOS)",
+    "journal": "International Journal of Molecular Sciences",
+    "year": 2025,
+    "doi": "10.3390/ijms26125488",
+    "pmid": "40564951",
+    "pmcid": "PMC12192708"
+  },
+  "population": {
+    "n": 40,
+    "sex": "female",
+    "age_years": {
+      "mean": 30.0,
+      "sd": 3.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 33.8,
+      "sd": 9.1,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "Forty premenopausal women with PCOS (Rotterdam criteria), aged 18-45 years at enrolment. Diabetes was excluded. Age is from Results 2.1. BMI is the baseline mean (SD) in Table 2, all participants. Measurements were taken in the follicular phase. Treatment arms (metformin n=20, GLP1-RA n=10, oral contraceptive n=10) are not used at baseline.",
+    "traits": [
+      {
+        "name": "polycystic_ovary_syndrome",
+        "what": "women diagnosed with PCOS by Rotterdam criteria",
+        "location": {
+          "where": "Methods 4.1 Study Population",
+          "quote": "This prospective observational cohort included 40 women diagnosed with polycystic ovary syndrome (PCOS)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "baseline_ogtt",
+      "description": "Baseline 75 g OGTT after an overnight fast, samples at 0, 60 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_ogtt_glucose_curve",
+      "description": "Plasma glucose at 0, 60 and 120 min of the baseline 75 g OGTT in women with PCOS, mean and SD",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "baseline_ogtt"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 83.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 12.0,
+            "n": 40
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 112.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 16.0,
+            "n": 40
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 96.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 14.0,
+            "n": 40
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, Glucose (mg/dL) column",
+        "quote": "0 min | 1.10 ± 0.1 | 83 ± 12 ; 60 min | 1.19 ± 0.1 § | 112 ± 16 § ; 120 min | 1.15 ± 0.1 * | 96 ± 14 *"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Perfused Boundary Region (PBR5-9) of sublingual microvessels during the OGTT and at 6 months (Tables 1 and 2, Figure 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "perfused_boundary_region"
+      }
+    },
+    {
+      "what": "MMP9 levels at baseline and 6 months, overall and by treatment group (Table 2, Figure 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "mmp9"
+      }
+    },
+    {
+      "what": "Testosterone at baseline and 6 months (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "testosterone"
+      }
+    },
+    {
+      "what": "6-month follow-up arms on metformin, liraglutide (GLP1-RA) or drospirenone/ethinyl estradiol, including BMI, HOMA and Matsuda indices (Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "weeks_of_treatment_months_follow_up"
+      }
+    },
+    {
+      "what": "Insulin at 0, 60 and 120 min of the OGTT; only HOMA and Matsuda indices are printed, with inconsistent baseline HOMA values (text 7 +/- 1.9 vs Table 2 5.3 +/- 1.8)",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    },
+    {
+      "what": "Correlations of PBR, MMP9, HOMA and Matsuda with testosterone and glucose change (Results 2.1)",
+      "missing": {
+        "kind": "marker",
+        "name": "perfused_boundary_region"
+      }
+    }
+  ]
+}

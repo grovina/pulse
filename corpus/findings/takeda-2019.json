@@ -1,0 +1,231 @@
+{
+  "paper": "takeda-2019",
+  "citation": {
+    "authors": "Takeda Y, Fujita Y, Bessho R et al.",
+    "title": "Increment of plasma glucose by exogenous glucagon is associated with present and future renal function in type 2 diabetes:a retrospective study from glucagon stimulation test",
+    "journal": "BMC Endocrine Disorders",
+    "year": 2019,
+    "doi": "10.1186/s12902-019-0428-6",
+    "pmid": "31615494",
+    "pmcid": "PMC6792190"
+  },
+  "population": {
+    "n": 209,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 60.7,
+      "sd": 14.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 27.5,
+      "sd": 5.8,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "Japanese patients with T2DM",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "Japanese patients with T2DM"
+        }
+      },
+      {
+        "name": "ancestry_japanese",
+        "what": "Japanese patients",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "Japanese patients with T2DM"
+        }
+      }
+    ],
+    "description": "209 Japanese inpatients with type 2 diabetes (108 men, 101 women) who underwent a glucagon stimulation test. Age and BMI are mean ± SEM in Table 1 (60.7 ± 1.0 years; 27.5 ± 0.4 kg/m2). SDs were computed as SEM x sqrt(209). 77.5% were on insulin, and fasting glucose was brought to 140 mg/dl or less before the test."
+  },
+  "protocols": [
+    {
+      "name": "fasting_morning",
+      "description": "Fasting morning sample at 08:00 after an overnight fast, before the 1 mg IV glucagon injection (the injection is not entered). A short fasted arm, since the fasting sample depends on no later events.",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "duration_min",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_t2d",
+      "description": "Fasting plasma glucose (0 min) before glucagon injection in patients with type 2 diabetes. The paper reports this value as the 0 min sample. The window is a short fasted run-in.",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 122.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 1.6,
+        "n": 209
+      },
+      "location": {
+        "where": "Table 1, row 'Glucose at 0 min (mg/dl)'",
+        "quote": "Glucose at 0 min (mg/dl) | 122.2 ± 1.6"
+      }
+    },
+    {
+      "id": "fasting_cpeptide_t2d",
+      "description": "Fasting serum C-peptide immunoreactivity (0 min) before glucagon injection. Table 1 prints ng/ml.",
+      "marker": "c_peptide",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 1.84,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.08,
+        "n": 209
+      },
+      "location": {
+        "where": "Table 1, row 'Serum CPR at 0 min (ng/ml)'",
+        "quote": "Serum CPR at 0 min (ng/ml) | 1.84 ± 0.08"
+      }
+    },
+    {
+      "id": "fasting_ffa_t2d",
+      "description": "Fasting serum free fatty acids, from overnight-fast blood samples. Table 1 prints mEq/l (Table 2 prints mg/dl for the same variable; Table 1 is used).",
+      "marker": "ffa",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 0.56,
+      "unit": "meq/l",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.02,
+        "n": 209
+      },
+      "location": {
+        "where": "Table 1, row 'Free Fatty Acid (mEq/l)'",
+        "quote": "Free Fatty Acid (mEq/l) | 0.56 ± 0.02"
+      }
+    },
+    {
+      "id": "fasting_triglycerides_t2d",
+      "description": "Fasting serum triglyceride, from overnight-fast blood samples.",
+      "marker": "triglycerides",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 146.1,
+      "unit": "mg/dl",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 6.3,
+        "n": 209
+      },
+      "location": {
+        "where": "Table 1, row 'Triglyceride (mg/dl)'",
+        "quote": "Triglyceride (mg/dl) | 146.1 ± 6.3"
+      }
+    },
+    {
+      "id": "baseline_sbp_t2d",
+      "description": "Systolic blood pressure from the participants' Table 1. The paper does not say when it was measured; entered on the fasted morning arm with duration_min assumed.",
+      "marker": "sbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 116.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.9,
+        "n": 209
+      },
+      "location": {
+        "where": "Table 1, row 'Systolic blood pressure (mmHg)'",
+        "quote": "Systolic blood pressure (mmHg) | 116.6 ± 0.9"
+      }
+    },
+    {
+      "id": "baseline_dbp_t2d",
+      "description": "Diastolic blood pressure from the participants' Table 1. The paper does not say when it was measured; entered on the fasted morning arm with duration_min assumed.",
+      "marker": "dbp",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasting_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 67.6,
+      "unit": "mmHg",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.7,
+        "n": 209
+      },
+      "location": {
+        "where": "Table 1, row 'Diastolic blood pressure (mmHg)'",
+        "quote": "Diastolic blood pressure (mmHg) | 67.6 ± 0.7"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Glucose 6 min after 1 mg IV glucagon, the glucose increment (Δglucose), and the C-peptide response after glucagon (Table 1)",
+      "missing": {
+        "kind": "input",
+        "name": "glucagon_injection"
+      }
+    },
+    {
+      "what": "Correlations of Δglucose with FFA, eGFR, creatinine, cystatin C and other clinical parameters (Table 2, Fig. 1), and the multiple regression on eGFR at 1 year (Table 3)",
+      "missing": {
+        "kind": "input",
+        "name": "glucagon_injection"
+      }
+    },
+    {
+      "what": "Renal function measures (eGFR, creatinine, cystatin C) and urinary albumin (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "egfr"
+      }
+    }
+  ]
+}

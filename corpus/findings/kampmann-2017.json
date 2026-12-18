@@ -1,0 +1,437 @@
+{
+  "paper": "kampmann-2017",
+  "citation": {
+    "authors": "Kampmann U, Mathiassen ON, Christensen KL et al.",
+    "title": "Effects of Renal Denervation on Insulin Sensitivity and Inflammatory Markers in Nondiabetic Patients with Treatment-Resistant Hypertension",
+    "journal": "Journal of Diabetes Research",
+    "year": 2017,
+    "doi": "10.1155/2017/6915310",
+    "pmid": "29082259",
+    "pmcid": "PMC5610868"
+  },
+  "population": {
+    "n": 8,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 62.5,
+      "sd": 7.21,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Eight nondiabetic patients with treatment-resistant hypertension (6 men, 2 postmenopausal women). Age is 62.5 +/- 2.55 SE (Table 2). The SD of 7.21 was computed as SE x sqrt(8). BMI is given only as a median with IQR (28.9; 26.6 to 34.0), so it is left null. Findings use the pre-denervation study day only.",
+    "traits": [
+      {
+        "name": "hypertension",
+        "what": "treatment-resistant hypertension",
+        "location": {
+          "where": "Methods 2.1, Study Participants",
+          "quote": "Eight patients with treatment-resistant hypertension (6 males and 2 females)"
+        }
+      },
+      {
+        "name": "antihypertensive_medication",
+        "what": "on stable multi-drug antihypertensive treatment",
+        "location": {
+          "where": "Results 3.1",
+          "quote": "Medication for cardiovascular disease and hypertension comprised the following"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "pre_rdn_clamp_day",
+      "description": "Study day before renal denervation: fasted overnight, 2 h basal period with 3-3H glucose tracer (0-120 min), then 2 h hyperinsulinemic euglycemic clamp (120-240 min), entered at the measured plasma insulin of about 500 pmol/L and glucose of 5 mmol/L",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "insulin_clamp": {
+        "unit": "pmol/L",
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 241,
+            "level": 500.0
+          }
+        ]
+      },
+      "glucose_clamp": {
+        "unit": "mmol/L",
+        "segments": [
+          {
+            "from_min": 120,
+            "to_min": 241,
+            "level": 5.0
+          }
+        ]
+      },
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    },
+    {
+      "name": "pre_rdn_fasted_morning",
+      "description": "Fasted morning sample before renal denervation (Table 2 fasting glucose; Table 3 basal insulin and cortisol, footnote: basal at t = 0), written as a short fasted arm",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "pre_rdn_m_value",
+      "description": "Clamp M-value (glucose infusion rate at steady state, last 30 min of the clamp) before renal denervation; SE as stated in Methods",
+      "marker": "glucose_infusion_rate",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pre_rdn_clamp_day"
+      ],
+      "window": {
+        "start_min": 210,
+        "end_min": 240
+      },
+      "value": 2.68,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.28,
+        "n": 8
+      },
+      "location": {
+        "where": "Results 3.2 and Table 3, M-value row, clamp column",
+        "quote": "Insulin sensitivity expressed as M-value improved nonsignificantly from 2.68 ± 0.28 to 3.07 ± 0.41 mg/kg/min"
+      }
+    },
+    {
+      "id": "pre_rdn_egp_basal",
+      "description": "Endogenous glucose production at the end of the basal period (t = 100-120 min) before renal denervation",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pre_rdn_clamp_day"
+      ],
+      "window": {
+        "start_min": 100,
+        "end_min": 120
+      },
+      "value": 1.73,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.16,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row EGP, baseline basal column",
+        "quote": "EGP (mg/kg/min) | 1.73 ± 0.16 | 0.62 ± 0.14"
+      }
+    },
+    {
+      "id": "pre_rdn_egp_clamp",
+      "description": "Endogenous glucose production during the last 20 min of the clamp (t = 220-240 min) before renal denervation",
+      "marker": "hepatic_output",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pre_rdn_clamp_day"
+      ],
+      "window": {
+        "start_min": 220,
+        "end_min": 240
+      },
+      "value": 0.62,
+      "unit": "mg/kg/min",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.14,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row EGP, baseline clamp column",
+        "quote": "EGP (mg/kg/min) | 1.73 ± 0.16 | 0.62 ± 0.14"
+      }
+    },
+    {
+      "id": "pre_rdn_cpeptide_curve",
+      "description": "Plasma C-peptide at basal (t = 0) and at the end of the clamp (t = 240) before renal denervation",
+      "marker": "c_peptide",
+      "statistic": "curve",
+      "protocols": [
+        "pre_rdn_clamp_day"
+      ],
+      "unit": "pmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 795.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 121.8,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 466.0,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 89.86,
+            "n": 8
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, row P-C-peptide, baseline basal and clamp columns",
+        "quote": "P-C-peptide (pmol/l) | 795.0 ± 121.8 | 466.0 ± 89.86"
+      }
+    },
+    {
+      "id": "pre_rdn_glucagon_curve",
+      "description": "Plasma glucagon at basal (t = 0) and at the end of the clamp (t = 240) before renal denervation",
+      "marker": "glucagon",
+      "statistic": "curve",
+      "protocols": [
+        "pre_rdn_clamp_day"
+      ],
+      "unit": "pg/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 67.13,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 5.81,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 48.63,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 4.35,
+            "n": 8
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, row P-glucagon, baseline basal and clamp columns",
+        "quote": "P-glucagon (pg/ml) | 67.13 ± 5.81 | 48.63 ± 4.35"
+      }
+    },
+    {
+      "id": "pre_rdn_ffa_curve",
+      "description": "Plasma free fatty acids at basal (t = 0) and at the end of the clamp (t = 240) before renal denervation",
+      "marker": "ffa",
+      "statistic": "curve",
+      "protocols": [
+        "pre_rdn_clamp_day"
+      ],
+      "unit": "mmol/L",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 0.52,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.05,
+            "n": 8
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 0.06,
+          "uncertainty": {
+            "kind": "sem",
+            "value": 0.009,
+            "n": 8
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 3, row P-FFA, baseline basal and clamp columns",
+        "quote": "P-FFA (mmol/l) | 0.52 ± 0.05 | 0.06 ± 0.009"
+      }
+    },
+    {
+      "id": "pre_rdn_rq_clamp",
+      "description": "Respiratory quotient by indirect calorimetry during the last 25 min of the clamp before renal denervation (Methods: mean of the last 25 min; table footnote dates it to t = 240)",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pre_rdn_clamp_day"
+      ],
+      "window": {
+        "start_min": 215,
+        "end_min": 240
+      },
+      "value": 0.88,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row RQ, baseline clamp column",
+        "quote": "RQ | 0.82 ± 0.01 | 0.88 ± 0.01"
+      }
+    },
+    {
+      "id": "pre_rdn_rq_basal",
+      "description": "Respiratory quotient by indirect calorimetry during the last 25 min of the basal period (t = 95-120) before renal denervation (Methods 2.6: mean of the last 25 min of the last 30 min of the basal period)",
+      "marker": "rq",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pre_rdn_clamp_day"
+      ],
+      "window": {
+        "start_min": 95,
+        "end_min": 120
+      },
+      "value": 0.82,
+      "unit": "ratio",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.01,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row RQ, baseline basal column",
+        "quote": "RQ | 0.82 ± 0.01 | 0.88 ± 0.01"
+      }
+    },
+    {
+      "id": "pre_rdn_fasting_glucose",
+      "description": "Fasting plasma glucose before renal denervation (Table 2 does not say when it was drawn; entered on a fasted morning)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pre_rdn_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 6.31,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.35,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 2, Baseline column",
+        "quote": "Fasting plasma glucose (mmol/l) | 6.31 ± 0.35"
+      }
+    },
+    {
+      "id": "pre_rdn_fasting_insulin",
+      "description": "Basal plasma insulin (t = 0, fasted) before renal denervation",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pre_rdn_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 81.88,
+      "unit": "pmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 13.41,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row P-insulin, baseline basal column",
+        "quote": "P-insulin (pmol/l) | 81.88 ± 13.41"
+      }
+    },
+    {
+      "id": "pre_rdn_fasting_cortisol",
+      "description": "Basal plasma cortisol (t = 0, fasted) before renal denervation, printed in ng/ml",
+      "marker": "cortisol",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "pre_rdn_fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 137.3,
+      "unit": "ng/ml",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 15.72,
+        "n": 8
+      },
+      "location": {
+        "where": "Table 3, row P-cortisol, baseline basal column",
+        "quote": "P-cortisol (ng/ml) | 137.3 ± 15.72"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "All values 6 months after renal denervation (M-value 3.07, EGP, hormones, RQ, blood pressure; Table 3 and Table 4)",
+      "missing": {
+        "kind": "input",
+        "name": "renal_denervation"
+      }
+    },
+    {
+      "what": "Inflammatory markers, adiponectin, IGF-I and hsCRP (Table 3)",
+      "missing": {
+        "kind": "marker",
+        "name": "cytokines_inflammatory_markers"
+      }
+    },
+    {
+      "what": "Glucose, lipid and protein oxidation in mg/kg/min (Table 3); this unit is not in the accepted list",
+      "missing": {
+        "kind": "input",
+        "name": "oxidation_in_mg_per_kg_per_min"
+      }
+    },
+    {
+      "what": "Energy expenditure printed as 'kcal' with no time unit (Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "unit_not_printed"
+      }
+    },
+    {
+      "what": "Office and ambulatory blood pressure before and after RDN (Table 4). Office readings were taken 30 min after the study day, and the baseline arm is not otherwise expressed.",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Correlation of the M-value change with BMI (r = 0.75, Figure 2); it involves post-denervation data",
+      "missing": {
+        "kind": "input",
+        "name": "renal_denervation"
+      }
+    },
+    {
+      "what": "Lipids, HbA1c, electrolytes and blood counts (Table 2), far from the physiology the model covers",
+      "missing": {
+        "kind": "marker",
+        "name": "routine_clinical_chemistry"
+      }
+    }
+  ]
+}

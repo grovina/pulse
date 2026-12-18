@@ -1,0 +1,40 @@
+{
+  "paper": "hernndezgmez-2024",
+  "citation": {
+    "authors": "Hernández-Gómez KG, Velázquez-Villegas LA, Granados-Portillo O et al.",
+    "title": "Acute Effects of Dietary Protein Consumption on the Postprandial Metabolic Response, Amino Acid Levels and Circulating MicroRNAs in Patients with Obesity and Insulin Resistance",
+    "journal": "International Journal of Molecular Sciences",
+    "year": 2024,
+    "doi": "10.3390/ijms25147716",
+    "pmid": "39062958",
+    "pmcid": "PMC11276941"
+  },
+  "reported": [
+    {
+      "what": "Insulin, glucose and glucagon curves and AUCs after a caseinate or soy protein shake (Figure 1). The results text gives only p-values, not means or errors, and the values appear only in the plot.",
+      "location": {
+        "where": "Results 2.2 and Figure 1 caption",
+        "quote": "The group that consumed AP had higher insulin concentrations at 15, 30, and 45 min (p = 0.013, p = 0.010 and p = 0.028, respectively)"
+      }
+    },
+    {
+      "what": "The shake dose is given per kilogram of body weight. The paper prints no body weight in the text, and age and BMI are medians with IQR, so the protein grams cannot be derived. Baseline characteristics are in Table S1, which is not available.",
+      "location": {
+        "where": "Methods 4.2 Study Design",
+        "quote": "in a single dose (1 g/kg body weight protein)"
+      }
+    },
+    {
+      "what": "Plasma amino acid curves and AUCs, and circulating miRNA levels over time (Figures 2-5). The model has no series for these, and they are plotted only.",
+      "location": {
+        "where": "Results 2.3 and 2.4",
+        "quote": "The AP group had higher AUCs for valine (p = 0.005), isoleucine (p = 0.02) and leucine (p = 0.007)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The protein dose is given only per kg body weight and the paper prints no body weight, so the shake's grams cannot be written; the glucose, insulin and glucagon values are also plotted only."
+}

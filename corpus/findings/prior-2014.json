@@ -1,0 +1,133 @@
+{
+  "paper": "prior-2014",
+  "citation": {
+    "authors": "Prior SJ, Blumenthal JB, Katzel LI et al.",
+    "title": "Increased Skeletal Muscle Capillarization After Aerobic Exercise Training and Weight Loss Improves Insulin Sensitivity in Adults With IGT",
+    "journal": "Diabetes Care",
+    "year": 2014,
+    "doi": "10.2337/dc13-2358",
+    "pmid": "24595633",
+    "pmcid": "PMC3994928"
+  },
+  "population": {
+    "n": 16,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 63.0,
+      "sd": 8.0,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "Eight men and eight postmenopausal women, sedentary, overweight-obese (BMI 27-35 enrolment range), with IGT by OGTT. Age is mean 63 +/- 2 (SEM, per Statistical Analyses); SD = 2 x sqrt(16) = 8 computed by the reader. Tables 1 and 2 were not available in the text provided, so BMI is not entered.",
+    "traits": [
+      {
+        "name": "impaired_glucose_tolerance",
+        "what": "IGT by OGTT according to ADA criteria",
+        "location": {
+          "where": "Research Design and Methods, Subjects",
+          "quote": "Data from eight men and eight women (mean age 63 ± 2 years) with IGT"
+        }
+      },
+      {
+        "name": "sedentary",
+        "what": "sedentary (<20 min of aerobic exercise two times per week)",
+        "location": {
+          "where": "Research Design and Methods, Subjects",
+          "quote": "sedentary (<20 min of aerobic exercise two times per week)"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_baseline",
+      "description": "Baseline 75 g glucose OGTT after a 12 h overnight fast, before the 6-month AEX+WL; samples at 0, 30, 60, 90 and 120 min",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "baseline_g120",
+      "description": "Plasma glucose 120 min after 75 g glucose at baseline (before AEX+WL) in older adults with IGT; mean +/- SEM (Statistical Analyses states data are means +/- SEM)",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "ogtt_baseline"
+      ],
+      "window": {
+        "start_min": 120,
+        "end_min": 121
+      },
+      "value": 9.35,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sem",
+        "value": 0.5,
+        "n": 16
+      },
+      "location": {
+        "where": "Abstract (baseline value)",
+        "quote": "G120 decreased 16% (9.35 ± 0.5 vs. 7.85 ± 0.5 mmol/L, P = 0.008)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Post-intervention G120 (7.85 +/- 0.5 mmol/L), insulin, GAUC, IAUC, fasting values and M after 6 months of aerobic exercise training plus weight loss (Abstract, Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "aerobic_exercise_training_and_weight_loss_program"
+      }
+    },
+    {
+      "what": "Six-month training and weight-loss intervention (3 sessions/week up to 45 min at about 85% heart-rate reserve, 300-500 kcal/day restriction)",
+      "missing": {
+        "kind": "timescale",
+        "name": "weeks_of_training"
+      }
+    },
+    {
+      "what": "Insulin sensitivity M from the hyperinsulinemic-euglycemic clamp, 42.4 +/- 4.0 umol/kg FFM/min at baseline; unit per kg fat-free mass is not an accepted unit",
+      "missing": {
+        "kind": "input",
+        "name": "unit_per_body_mass"
+      }
+    },
+    {
+      "what": "Skeletal muscle capillary density, capillary contacts, capillary-to-fiber ratio, perimeter exchange index and fiber type (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "capillary_density"
+      }
+    },
+    {
+      "what": "Correlations of capillary density with M and G120, at baseline and as changes after AEX+WL (Figures 1 and 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "capillary_density"
+      }
+    },
+    {
+      "what": "Table 1 body composition and VO2max, and Table 2 OGTT values: the table contents are not in the text provided",
+      "missing": {
+        "kind": "source",
+        "name": "table_ambiguous"
+      }
+    }
+  ]
+}

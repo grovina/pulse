@@ -1,0 +1,40 @@
+{
+  "paper": "ho-2020",
+  "citation": {
+    "authors": "Ho RTH, Fong TCT, Yau JCY et al.",
+    "title": "Diurnal Cortisol Slope Mediates the Association Between Affect and Memory Retrieval in Older Adults With Mild Cognitive Impairment: A Path-Analytical Study",
+    "journal": "Frontiers in Aging Neuroscience",
+    "year": 2020,
+    "doi": "10.3389/fnagi.2020.00035",
+    "pmid": "32153385",
+    "pmcid": "PMC7047326"
+  },
+  "reported": [
+    {
+      "what": "Mean salivary cortisol (SD) at five home-collected samples across one day (wake-up, 1 h after wake-up, noon, 5 pm, 9 pm) in 189 older adults with MCI. The paper does not say what the participants ate or did between samples, so a day-long protocol cannot be written without inventing meals.",
+      "location": {
+        "where": "Results, Sample Characteristics, paragraph 2",
+        "quote": "The mean cortisol levels of the five saliva samples were 6.92 nmol/L (SD = 5.63), 8.72 (SD = 7.15), 4.55 (SD = 4.45), 3.57 (SD = 3.73), and 2.81 (SD = 2.99), respectively."
+      }
+    },
+    {
+      "what": "Mean collection times of the five samples (06:05, 07:09, 11:52, 16:55, 20:58 h). They were self-reported at home, and diet and activity between samples were not recorded.",
+      "location": {
+        "where": "Methods, Measurements, Cortisol",
+        "quote": "The mean collection times of the saliva samples were 06:05 h (SD = 62 min), 07:09 h (SD = 75 min), 11:52 h (SD = 37 min), 16:55 (SD = 44 min) and 20:58 h (SD = 35 min), respectively."
+      }
+    },
+    {
+      "what": "Average diurnal cortisol slope from the latent growth model, -4.35 nmol/L/day (SD 2.09). This is a model-derived slope, not a statistic the contract covers.",
+      "location": {
+        "where": "Results, Sample Characteristics, paragraph 2",
+        "quote": "The mean cortisol level throughout the day was 4.64 nmol/L (SD = 2.55) and the average diurnal cortisol slope was −4.35 nmol/L/day (SD = 2.09)."
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "The paper gives home-collected daily salivary cortisol means with SDs but no meals or activity for the day. The wake-up and 1 h samples are not stated to be fasted either. A protocol would have to assume the day's food, and the other results are path-model coefficients, not physiology the model can take."
+}

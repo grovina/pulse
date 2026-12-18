@@ -1,0 +1,39 @@
+{
+  "paper": "dias-2020",
+  "citation": {
+    "authors": "Dias JP, Carlson O, Brown TT et al.",
+    "title": "SUN-LB100 GDF15 May Be Regulated by Cortisol After Sleeve Bariatric Surgery GDF15 May Be Regulated by Cortisol After Sleeve Bariatric Surgery",
+    "journal": "Journal of the Endocrine Society",
+    "year": 2020,
+    "doi": "10.1210/jendso/bvaa046.1982",
+    "pmcid": "PMC7208331"
+  },
+  "reported": [
+    {
+      "what": "Serum cortisol, plasma insulin and glucose time courses after a meal tolerance test, in adults with and without weight regain after sleeve gastrectomy. The meal's carbohydrate, fat and protein content is not printed, so no protocol can be written.",
+      "location": {
+        "where": "Abstract, Methods",
+        "quote": "Plasma GDF15, insulin, glucose and serum cortisol were measured at 0, 15, 30, 45, 60, 90, 120, 240 minutes after MTT"
+      }
+    },
+    {
+      "what": "Cortisol rises of about 7 and about 3 ug/dL over 0 to 60 min in the two groups. The abstract does not say which value belongs to which group, and it says the weight-regain group had the reduced, flat response. The values are approximate, with no uncertainty printed.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "The serum cortisol increased differently from 0 to 60 minutes ~7 ug/dL,p=0.05) and ~3 ug/dL in the both groups respectively"
+      }
+    },
+    {
+      "what": "BMI by group (38.6±7.6 vs 30.3±3.5) and insulin AUC by group (6289±3432 vs 3025±2089). The insulin AUC has no printed unit or sampling times, and the ± spread is not labelled as SD or SEM.",
+      "location": {
+        "where": "Abstract, Results",
+        "quote": "WR:38.6±7.6 vs without-WR:30.3±3.5, p=0.02) and in overall insulin secretion (WR AUC 6289±3432 vs without-WR AUC 3025±2089, p=0.04)"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "source",
+    "name": "input_not_printed"
+  },
+  "detail": "Only the abstract is available. It gives no meal composition for the MTT, no unit for the insulin AUC and no label for the ± values. GDF15 is also a marker the model does not carry."
+}

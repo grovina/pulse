@@ -1,0 +1,634 @@
+{
+  "paper": "sciacqua-2011",
+  "citation": {
+    "authors": "Sciacqua A, Miceli S, Carullo G et al.",
+    "title": "One-Hour Postload Plasma Glucose Levels and Left Ventricular Mass in Hypertensive Patients",
+    "journal": "Diabetes Care",
+    "year": 2011,
+    "doi": "10.2337/dc11-0155",
+    "pmid": "21515837",
+    "pmcid": "PMC3114345"
+  },
+  "population": {
+    "n": 767,
+    "sex": "mixed",
+    "age_years": {
+      "mean": 49.6,
+      "sd": 8.5,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "767 never-treated Caucasian hypertensive outpatients (CATAMERIS), aged 40-70 years (enrolment range, not observed min/max); mean ± SD age 49.6 ± 8.5. Each arm below overrides sex, age and BMI with its own Table 1 values.",
+    "traits": [
+      {
+        "name": "hypertension",
+        "what": "never-treated hypertensive outpatients",
+        "location": {
+          "where": "Research Design and Methods, Study population",
+          "quote": "We enrolled 767 Caucasian hypertensive outpatients"
+        }
+      },
+      {
+        "name": "ancestry_white",
+        "what": "Caucasian",
+        "location": {
+          "where": "Research Design and Methods, Study population",
+          "quote": "We enrolled 767 Caucasian hypertensive outpatients"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_ngt_low",
+      "description": "75 g OGTT after a 12 h fast, samples 0, 30, 60, 90, 120 min; hypertensive patients with NGT and 1-h glucose <155 mg/dL",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 48.6,
+          "sd": 9.6,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 29.9,
+          "sd": 5.6,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "hypertension",
+            "what": "never-treated hypertensive outpatients",
+            "location": {
+              "where": "Research Design and Methods, Study population",
+              "quote": "We enrolled 767 Caucasian hypertensive outpatients"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "Caucasian",
+            "location": {
+              "where": "Research Design and Methods, Study population",
+              "quote": "We enrolled 767 Caucasian hypertensive outpatients"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_ngt_high",
+      "description": "75 g OGTT after a 12 h fast, samples 0, 30, 60, 90, 120 min; hypertensive patients with NGT and 1-h glucose >=155 mg/dL",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 50.9,
+          "sd": 7.9,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.1,
+          "sd": 6.1,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "hypertension",
+            "what": "never-treated hypertensive outpatients",
+            "location": {
+              "where": "Research Design and Methods, Study population",
+              "quote": "We enrolled 767 Caucasian hypertensive outpatients"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "Caucasian",
+            "location": {
+              "where": "Research Design and Methods, Study population",
+              "quote": "We enrolled 767 Caucasian hypertensive outpatients"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_igt",
+      "description": "75 g OGTT after a 12 h fast, samples 0, 30, 60, 90, 120 min; hypertensive patients with impaired glucose tolerance",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 49.7,
+          "sd": 6.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.1,
+          "sd": 5.3,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "hypertension",
+            "what": "never-treated hypertensive outpatients",
+            "location": {
+              "where": "Research Design and Methods, Study population",
+              "quote": "We enrolled 767 Caucasian hypertensive outpatients"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "Caucasian",
+            "location": {
+              "where": "Research Design and Methods, Study population",
+              "quote": "We enrolled 767 Caucasian hypertensive outpatients"
+            }
+          },
+          {
+            "name": "impaired_glucose_tolerance",
+            "what": "168 had IGT by WHO criteria on OGTT",
+            "location": {
+              "where": "Results, Study population",
+              "quote": "168 had IGT"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "ogtt_t2d",
+      "description": "75 g OGTT after a 12 h fast, samples 0, 30, 60, 90, 120 min; hypertensive patients with newly diagnosed type 2 diabetes",
+      "duration_min": 121,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 12,
+      "assumed": [
+        "start_hour"
+      ],
+      "population": {
+        "sex": "mixed",
+        "age_years": {
+          "mean": 49.7,
+          "sd": 6.2,
+          "min": null,
+          "max": null
+        },
+        "bmi": {
+          "mean": 31.1,
+          "sd": 5.4,
+          "min": null,
+          "max": null
+        },
+        "status": "unselected",
+        "traits": [
+          {
+            "name": "hypertension",
+            "what": "never-treated hypertensive outpatients",
+            "location": {
+              "where": "Research Design and Methods, Study population",
+              "quote": "We enrolled 767 Caucasian hypertensive outpatients"
+            }
+          },
+          {
+            "name": "ancestry_white",
+            "what": "Caucasian",
+            "location": {
+              "where": "Research Design and Methods, Study population",
+              "quote": "We enrolled 767 Caucasian hypertensive outpatients"
+            }
+          },
+          {
+            "name": "type_2_diabetes",
+            "what": "newly diagnosed type 2 diabetes",
+            "location": {
+              "where": "Results, Study population",
+              "quote": "85 had newly diagnosed type 2 diabetes"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "ngt_low_glucose_curve",
+      "description": "Plasma glucose at 0 and 120 min of the OGTT, NGT with 1-h glucose <155 mg/dL (mean ± SD). The 60 min point is omitted because the group is defined by 1-h glucose.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ngt_low"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 91.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 10.3,
+            "n": 356
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 101.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 19.7,
+            "n": 356
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column NGT <155",
+        "quote": "Fasting glucose (mg/dL) | 91.5 ± 10.3 ; 2-hour glucose (mg/dL) | 101.2 ± 19.7"
+      }
+    },
+    {
+      "id": "ngt_low_insulin_curve",
+      "description": "Plasma insulin at 0, 60, 120 min of the OGTT, NGT with 1-h glucose <155 mg/dL (mean ± SD)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ngt_low"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 11.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 6.2,
+            "n": 356
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 94.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 63.6,
+            "n": 356
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 64.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 49.4,
+            "n": 356
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column NGT <155",
+        "quote": "Fasting insulin (μU/mL) | 11.3 ± 6.2 ; 1-hour insulin (μU/mL) | 94.5 ± 63.6 ; 2-hour insulin (μU/mL) | 64.1 ± 49.4"
+      }
+    },
+    {
+      "id": "ngt_high_glucose_curve",
+      "description": "Plasma glucose at 0 and 120 min of the OGTT, NGT with 1-h glucose >=155 mg/dL (mean ± SD). The 60 min point is omitted because the group is defined by 1-h glucose.",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ngt_high"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 94.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 11.1,
+            "n": 158
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 114.3,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 17.5,
+            "n": 158
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column NGT ≥155",
+        "quote": "Fasting glucose (mg/dL) | 94.7 ± 11.1 ; 2-hour glucose (mg/dL) | 114.3 ± 17.5"
+      }
+    },
+    {
+      "id": "ngt_high_insulin_curve",
+      "description": "Plasma insulin at 0, 60, 120 min of the OGTT, NGT with 1-h glucose >=155 mg/dL (mean ± SD)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_ngt_high"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 12.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 6.9,
+            "n": 158
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 105.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 61.4,
+            "n": 158
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 76.2,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 52.6,
+            "n": 158
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column NGT ≥155",
+        "quote": "Fasting insulin (μU/mL) | 12.7 ± 6.9 ; 1-hour insulin (μU/mL) | 105.2 ± 61.4 ; 2-hour insulin (μU/mL) | 76.2 ± 52.6"
+      }
+    },
+    {
+      "id": "igt_glucose_curve",
+      "description": "Plasma glucose at 0, 60, 120 min of the OGTT, IGT group (mean ± SD)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_igt"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 98.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 13.1,
+            "n": 168
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 188.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 34.3,
+            "n": 168
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 162.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 16.2,
+            "n": 168
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column IGT",
+        "quote": "Fasting glucose (mg/dL) | 98.1 ± 13.1 ; 1-hour glucose (mg/dL) | 188.7 ± 34.3 ; 2-hour glucose (mg/dL) | 162.1 ± 16.2"
+      }
+    },
+    {
+      "id": "igt_insulin_curve",
+      "description": "Plasma insulin at 0, 60, 120 min of the OGTT, IGT group (mean ± SD)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_igt"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 15.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 9.8,
+            "n": 168
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 100.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 49.8,
+            "n": 168
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 128.5,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 76.9,
+            "n": 168
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column IGT",
+        "quote": "Fasting insulin (μU/mL) | 15.5 ± 9.8 ; 1-hour insulin (μU/mL) | 100.8 ± 49.8 ; 2-hour insulin (μU/mL) | 128.5 ± 76.9"
+      }
+    },
+    {
+      "id": "t2d_glucose_curve",
+      "description": "Plasma glucose at 0, 60, 120 min of the OGTT, newly diagnosed type 2 diabetes (mean ± SD)",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_t2d"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 120.7,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 33.8,
+            "n": 85
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 245.8,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 45.8,
+            "n": 85
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 242.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 46.1,
+            "n": 85
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column Type 2 diabetes",
+        "quote": "Fasting glucose (mg/dL) | 120.7 ± 33.8 ; 1-hour glucose (mg/dL) | 245.8 ± 45.8 ; 2-hour glucose (mg/dL) | 242.1 ± 46.1"
+      }
+    },
+    {
+      "id": "t2d_insulin_curve",
+      "description": "Plasma insulin at 0, 60, 120 min of the OGTT, newly diagnosed type 2 diabetes (mean ± SD)",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_t2d"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 0,
+          "value": 15.9,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 10.1,
+            "n": 85
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 88.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 56.1,
+            "n": 85
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 110.1,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 65.2,
+            "n": 85
+          }
+        }
+      ],
+      "location": {
+        "where": "Table 1, column Type 2 diabetes",
+        "quote": "Fasting insulin (μU/mL) | 15.9 ± 10.1 ; 1-hour insulin (μU/mL) | 88.1 ± 56.1 ; 2-hour insulin (μU/mL) | 110.1 ± 65.2"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Echocardiographic parameters (LVMI, LV wall thickness, LVID, RWT, LVH prevalence) by glucose tolerance group and sex (Table 2)",
+      "missing": {
+        "kind": "marker",
+        "name": "left_ventricular_mass"
+      }
+    },
+    {
+      "what": "Correlations of LVMI with glucose, insulin and other covariates, and stepwise regression R2 (Tables 3 and 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "left_ventricular_mass"
+      }
+    },
+    {
+      "what": "1-h glucose of the two NGT groups (120.2 and 184.4, Table 1): the groups are split at 1-h glucose 155 mg/dL, so these values are selection outcomes",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Resting SBP and DBP, BMI, waist, lipids and hs-CRP by group (Table 1)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Matsuda index by group (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "derived_index"
+      }
+    }
+  ]
+}

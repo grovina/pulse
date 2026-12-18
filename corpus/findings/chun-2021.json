@@ -1,0 +1,143 @@
+{
+  "paper": "chun-2021",
+  "citation": {
+    "authors": "Chun S",
+    "title": "Predictive capability of fasting-state glucose and insulin measurements for abnormal glucose tolerance in women with polycystic ovary syndrome",
+    "journal": "Clinical and Experimental Reproductive Medicine",
+    "year": 2021,
+    "doi": "10.5653/cerm.2020.04308",
+    "pmid": "34078009",
+    "pmcid": "PMC8176159"
+  },
+  "population": {
+    "n": 129,
+    "sex": "female",
+    "age_years": {
+      "mean": 26.35,
+      "sd": 5.16,
+      "min": null,
+      "max": null
+    },
+    "bmi": {
+      "mean": 21.83,
+      "sd": 5.06,
+      "min": null,
+      "max": null
+    },
+    "status": "unselected",
+    "description": "129 South Korean women with PCOS (Rotterdam criteria) whose 2-hour postload glucose after a 75 g OGTT was below 140 mg/dL. Age and BMI are mean (SD) for this subgroup from Table 1. The other 24 women (2-hr PG of 140 mg/dL or more) are not entered.",
+    "traits": [
+      {
+        "name": "polycystic_ovary_syndrome",
+        "what": "women with PCOS diagnosed by the Rotterdam consensus criteria",
+        "location": {
+          "where": "Methods, 1. Subjects",
+          "quote": "were diagnosed with PCOS according to the Rotterdam consensus diagnostic criteria"
+        }
+      },
+      {
+        "name": "ancestry_korean",
+        "what": "South Korean women",
+        "location": {
+          "where": "Methods, 1. Subjects",
+          "quote": "South Korean women between the ages of 18 and 35 years"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "fasted_morning",
+      "description": "Fasting blood sample after overnight fast, before the 75 g OGTT (the OGTT itself is not entered)",
+      "duration_min": 30,
+      "start_hour": 8.0,
+      "meals": [],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "fasting_glucose_2hpg_below_140",
+      "description": "Fasting glucose in PCOS women with 2-hr postload glucose below 140 mg/dL",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 89.53,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.61,
+        "n": 129
+      },
+      "location": {
+        "where": "Table 1, column '2-hr PG <140 mg/dL (n= 129)'",
+        "quote": "Fasting glucose (mg/dL) | 89.53±6.61"
+      }
+    },
+    {
+      "id": "fasting_insulin_2hpg_below_140",
+      "description": "Fasting insulin in PCOS women with 2-hr postload glucose below 140 mg/dL",
+      "marker": "insulin",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "fasted_morning"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 8.16,
+      "unit": "uIU/mL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 6.79,
+        "n": 129
+      },
+      "location": {
+        "where": "Table 1, column '2-hr PG <140 mg/dL (n= 129)'",
+        "quote": "Fasting insulin (μIU/mL) | 8.16±6.79"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Fasting glucose and insulin in the 24 women with 2-hr PG of 140 mg/dL or more (Table 1)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "2-hr postload glucose values themselves (only the 140 mg/dL threshold is printed) and correlations of 2-hr PG with fasting parameters (Table 2)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "ROC analysis: AUC, cutoff, sensitivity and specificity of fasting parameters (Table 3, Figure 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "roc_auc"
+      }
+    },
+    {
+      "what": "HOMA-IR, GIR and QUICKI values by group (Table 1)",
+      "missing": {
+        "kind": "marker",
+        "name": "homa_ir"
+      }
+    }
+  ]
+}

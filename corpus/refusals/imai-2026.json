@@ -1,0 +1,40 @@
+{
+  "paper": "imai-2026",
+  "citation": {
+    "authors": "Imai S, Kajiyama S, Higuchi Y et al.",
+    "title": "Medical Nutrition Therapy with Meal Sequence and Divided Carbohydrate Intake: Associations with Ketonuria Resolution and Neonatal Outcomes in Gestational Diabetes Mellitus",
+    "journal": "Nutrients",
+    "year": 2026,
+    "doi": "10.3390/nu18162665",
+    "pmid": "42654245",
+    "pmcid": "PMC13516716"
+  },
+  "reported": [
+    {
+      "what": "75-g OGTT plasma glucose at 0, 60 and 120 min in 517 Japanese women with GDM (all, ketone-positive and ketone-negative groups), printed as median (IQR). Only the median and IQR are given, with no mean, SD or SEM.",
+      "location": {
+        "where": "Table 1, row '60 min (mg/dL)', all-participants column",
+        "quote": "60 min (mg/dL) | 177 (156–191)"
+      }
+    },
+    {
+      "what": "Energy, carbohydrate, fat, protein and fibre intake before pregnancy, after GDM diagnosis and after MNT, by ketone group. These are dietary records and also median (IQR) only, and they are not model markers.",
+      "location": {
+        "where": "Table 2A, row 'Energy (kcal)'",
+        "quote": "Energy (kcal) | 1275 (1232–1356) | 978 (892–1032) a*** | 1481 (1448–1533) b***c***"
+      }
+    },
+    {
+      "what": "HbA1c, glycated albumin, birth weight and other maternal and neonatal outcomes, printed as median (IQR) or n (%).",
+      "location": {
+        "where": "Table 3, row 'Birth weight (g)'",
+        "quote": "Birth weight (g) | 3032 (2752–3285) | 3072 (2818–3275) | 3013 (2740–3289) | 0.327"
+      }
+    }
+  ],
+  "missing": {
+    "kind": "operator",
+    "name": "median_with_iqr"
+  },
+  "detail": "The paper states that all data are median and interquartile range because normality failed, and it prints no mean with SD or SEM. The only model-relevant numbers are the OGTT glucose values at 0, 60 and 120 min, and none of them can be written as a finding. The dietary intakes and urinary ketone counts have no matching model marker."
+}

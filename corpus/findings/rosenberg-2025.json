@@ -1,0 +1,197 @@
+{
+  "paper": "rosenberg-2025",
+  "citation": {
+    "authors": "Rosenberg EA, Thaweethai T, Soria-Contreras DC et al.",
+    "title": "Impact of fat and protein on postprandial glycemia in gestational diabetes: A randomized pilot crossover trial",
+    "journal": "Pregnancy",
+    "year": 2025,
+    "doi": "10.1002/pmf2.70182",
+    "pmid": "42597028",
+    "pmcid": "PMC13344686"
+  },
+  "population": {
+    "n": 16,
+    "sex": "female",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "Sixteen pregnant women with diet-controlled gestational diabetes who had complete CGM primary outcome data. Age and BMI are printed only as medians with IQR (age 36.2, IQR 33.5-38.6; BMI 26.5, IQR 24.2-30.0), so they are entered as null.",
+    "traits": [
+      {
+        "name": "gestational_diabetes",
+        "what": "diet-controlled gestational diabetes mellitus",
+        "location": {
+          "where": "Methods, Participants",
+          "quote": "Pregnant individuals, age 18 and older, with GDM were included."
+        }
+      },
+      {
+        "name": "pregnancy",
+        "what": "pregnant, median 31.2 weeks' gestation at study visit",
+        "location": {
+          "where": "Results, Participant characteristics",
+          "quote": "Median gestational age on day 1 of the study was 31.2 weeks’ gestation"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "high_fat_breakfast",
+      "description": "Breakfast test meal after an 8 h fast (Table 1: 411 kcal, 46 g carbohydrate, 19 g fat, 15 g protein), eaten at home. A 30 min run-in precedes the meal, which is at minute 30. CGM is followed for 3 h after the meal.",
+      "duration_min": 211,
+      "start_hour": 7.5,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 46.0,
+          "fat_g": 19.0,
+          "protein_g": 15.0
+        }
+      ],
+      "prefast_hours": 8,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    },
+    {
+      "name": "high_protein_breakfast",
+      "description": "Breakfast test meal after an 8 h fast (Table 1: 390 kcal, 45 g carbohydrate, 9 g fat, 35 g protein), eaten at home. A 30 min run-in precedes the meal, which is at minute 30. CGM is followed for 3 h after the meal.",
+      "duration_min": 211,
+      "start_hour": 7.5,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 45.0,
+          "fat_g": 9.0,
+          "protein_g": 35.0
+        }
+      ],
+      "prefast_hours": 8,
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "high_fat_cgm_peak",
+      "description": "Peak postprandial CGM glucose within 3 h after the high-fat meal (mean of each person's peak)",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "high_fat_breakfast"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 210
+      },
+      "value": 146.4,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 19.7,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 3, row 'Peak postprandial glucose (CGM)', high-fat column",
+        "quote": "Peak postprandial glucose (CGM) (mg/dL) (N = 16) | 146.4 (19.7) (135.9, 156.9)"
+      }
+    },
+    {
+      "id": "high_protein_cgm_peak",
+      "description": "Peak postprandial CGM glucose within 3 h after the high-protein meal (mean of each person's peak)",
+      "marker": "glucose",
+      "statistic": "peak_value",
+      "protocols": [
+        "high_protein_breakfast"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 210
+      },
+      "value": 137.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 21.1,
+        "n": 16
+      },
+      "location": {
+        "where": "Table 3, row 'Peak postprandial glucose (CGM)', high-protein column",
+        "quote": "Peak postprandial glucose (CGM) (mg/dL) (N = 16) | 146.4 (19.7) (135.9, 156.9) | 137.2 (21.1) (125.9, 148.4)"
+      }
+    },
+    {
+      "id": "peak_fat_minus_protein",
+      "description": "Paired difference in peak CGM glucose, high-fat minus high-protein meal, as printed by the paper (protocols ordered protein first, fat second). The SD is that of the paired differences.",
+      "marker": "glucose",
+      "statistic": "delta_peaks",
+      "protocols": [
+        "high_protein_breakfast",
+        "high_fat_breakfast"
+      ],
+      "window": {
+        "start_min": 30,
+        "end_min": 210
+      },
+      "value": 9.2,
+      "unit": "mg/dL",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 15.9,
+        "n": 16
+      },
+      "location": {
+        "where": "Results, Primary outcome",
+        "quote": "(mean difference, 9.2 [15.9] mg/dL; 95% CI, 0.78, 148.4)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "CGM glucose AUC over 3 h after each meal and their difference (Table 3); the CGM sampling minutes used for the trapezoid are not printed",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Glycemic excursion (peak minus pre-meal glucose) by CGM and by glucometer (Table 3); the model has no peak-minus-baseline statistic",
+      "missing": {
+        "kind": "operator",
+        "name": "peak_minus_baseline"
+      }
+    },
+    {
+      "what": "Glucometer 1-h postprandial glucose after each meal (Table 3, N = 18, a different set of people from the CGM N = 16); the exact timing relative to the meal is not controlled",
+      "missing": {
+        "kind": "source",
+        "name": "time_not_printed"
+      }
+    },
+    {
+      "what": "Time to peak glucose (median with IQR), percent time at or above 120 and 140 mg/dL, and day mean glucose (Results, Secondary outcomes)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Glucose time course after each meal (Figure 3), as a smoothed LOESS curve with standard-error bands",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Subtype contrast insulin-resistant vs insulin-deficient GDM (Results, Primary outcome), groups chosen by fasting glucose and insulin",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    }
+  ]
+}

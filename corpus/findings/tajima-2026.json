@@ -1,0 +1,245 @@
+{
+  "paper": "tajima-2026",
+  "citation": {
+    "authors": "Tajima T, Kaga H, Ito N et al.",
+    "title": "Dual action of imeglimin on insulin secretion and sensitivity in type 2 diabetes",
+    "journal": "Diabetes, Obesity & Metabolism",
+    "year": 2026,
+    "doi": "10.1111/dom.70449",
+    "pmid": "41491607",
+    "pmcid": "PMC12992193"
+  },
+  "population": {
+    "n": 22,
+    "sex": "male",
+    "age_years": null,
+    "bmi": null,
+    "status": "unselected",
+    "description": "22 Japanese men with type 2 diabetes (mITT), HbA1c 6.5 to <10%, on no antidiabetic drug other than metformin (54.5% took metformin, continued unchanged). Age and BMI are printed only as median [IQR] (57.5 [52.0-62.0] y; 24.8 [22.3-26.9] kg/m2), so they are left null. Only the week-0 (before imeglimin) OGTT curves are entered.",
+    "traits": [
+      {
+        "name": "type_2_diabetes",
+        "what": "22 Japanese men with type 2 diabetes",
+        "location": {
+          "where": "Abstract",
+          "quote": "22 Japanese men with type 2 diabetes"
+        }
+      },
+      {
+        "name": "ancestry_japanese",
+        "what": "Japanese men",
+        "location": {
+          "where": "Abstract",
+          "quote": "22 Japanese men with type 2 diabetes"
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "ogtt_week0",
+      "description": "75 g oral glucose after an overnight fast, before imeglimin (week 0), sampled to 240 min after the load. The 3 h [6,6-2H2]-glucose tracer infusion before the load is not entered. Metformin, taken by about half the group, is continued and not entered.",
+      "duration_min": 241,
+      "start_hour": 8.0,
+      "meals": [
+        {
+          "t_min": 0,
+          "carbs_g": 75.0,
+          "fat_g": 0.0,
+          "protein_g": 0.0
+        }
+      ],
+      "prefast_hours": 10,
+      "assumed": [
+        "start_hour",
+        "prefast_hours"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "week0_ogtt_glucose_curve",
+      "description": "Plasma glucose during the 75 g OGTT at week 0 in type 2 diabetes, mean and SD (caption: mean ± standard deviation). Values were read off the plotted grey curve in Figure 1A (read from the plot, approximate to about +/-10 mg/dL for the mean, and the error bars to about +/-10 mg/dL).",
+      "marker": "glucose",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_week0"
+      ],
+      "unit": "mg/dL",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 245.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 45.0,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 320.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 55.0,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 345.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 55.0,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 330.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 60.0,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 245.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 60.0,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 160.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 65.0,
+            "n": 22
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1A (week 0, grey; values read from the plot), caption",
+        "quote": "Participants ingested 75 g of glucose at time 0."
+      }
+    },
+    {
+      "id": "week0_ogtt_insulin_curve",
+      "description": "Plasma insulin during the 75 g OGTT at week 0 in type 2 diabetes, mean and SD (caption: mean ± standard deviation). Values were read off the plotted grey curve in Figure 1C (read from the plot, approximate to about +/-4 uU/mL).",
+      "marker": "insulin",
+      "statistic": "curve",
+      "protocols": [
+        "ogtt_week0"
+      ],
+      "unit": "uU/mL",
+      "points": [
+        {
+          "t_min": 30,
+          "value": 18.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 12.0,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 60,
+          "value": 32.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 20.0,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 90,
+          "value": 41.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 25.0,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 120,
+          "value": 40.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 25.0,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 180,
+          "value": 28.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 20.0,
+            "n": 22
+          }
+        },
+        {
+          "t_min": 240,
+          "value": 14.0,
+          "uncertainty": {
+            "kind": "sd",
+            "value": 8.0,
+            "n": 22
+          }
+        }
+      ],
+      "location": {
+        "where": "Figure 1C (week 0, grey; values read from the plot), caption",
+        "quote": "Participants ingested 75 g of glucose at time 0."
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Medians with IQR for OGTT glucose, insulin, C-peptide, GLP-1 and GIP AUC0-3h and other indices at weeks 0, 1 and 20 (Table 2); clinical characteristics (Table 1)",
+      "missing": {
+        "kind": "operator",
+        "name": "median_with_iqr"
+      }
+    },
+    {
+      "what": "Effects of imeglimin 2000 mg/day (1000 mg given 30 min before the OGTT) at weeks 1 and 20 on every OGTT marker (Figures 1 and 2, Table 2)",
+      "missing": {
+        "kind": "input",
+        "name": "imeglimin"
+      }
+    },
+    {
+      "what": "Oral glucose appearance, EGP and Rd time courses and AUCs during the double-tracer OGTT (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Two-step hyperinsulinemic-euglycemic clamp results (tissue glucose uptake, hepatic, muscle and adipose insulin sensitivity, MCRI) before and after imeglimin (Figure 3, box plots, no tabulated values)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Week-0 OGTT C-peptide, FFA, glucagon, GLP-1 and GIP time courses (Figure 1E-M)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Intramyocellular and intrahepatic lipid, oxidised albumin, UACR",
+      "missing": {
+        "kind": "marker",
+        "name": "intramyocellular_lipid"
+      }
+    }
+  ]
+}

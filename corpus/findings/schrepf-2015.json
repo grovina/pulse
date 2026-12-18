@@ -1,0 +1,111 @@
+{
+  "paper": "schrepf-2015",
+  "citation": {
+    "authors": "Schrepf A, Thaker PH, Goodheart MJ et al.",
+    "title": "Diurnal Cortisol and Survival in Epithelial Ovarian Cancer",
+    "journal": "Psychoneuroendocrinology",
+    "year": 2015,
+    "doi": "10.1016/j.psyneuen.2015.01.010",
+    "pmid": "25647344",
+    "pmcid": "PMC4440672"
+  },
+  "population": {
+    "n": 113,
+    "sex": "female",
+    "age_years": {
+      "mean": 57.99,
+      "sd": 11.73,
+      "min": null,
+      "max": null
+    },
+    "bmi": null,
+    "status": "unselected",
+    "description": "113 women with primary invasive epithelial ovarian, peritoneal or fallopian tube carcinoma, sampled before surgery and any treatment. Age is mean (SD) from Table 1.",
+    "traits": [
+      {
+        "name": "ovarian_cancer",
+        "what": "primary invasive epithelial ovarian, primary peritoneal, or fallopian tube carcinoma, before treatment",
+        "location": {
+          "where": "Methods 2.1 Participants",
+          "quote": "Participants were eligible if histology confirmed primary invasive epithelial ovarian, primary peritoneal, or fallopian tube carcinoma."
+        }
+      }
+    ]
+  },
+  "protocols": [
+    {
+      "name": "bedtime_sample",
+      "description": "Self-collected bedtime saliva sample (acceptable window 2000h-2400h), averaged over the 3 pre-surgery days. Clock hour 22:00 is assumed.",
+      "duration_min": 30,
+      "start_hour": 22.0,
+      "meals": [],
+      "assumed": [
+        "start_hour",
+        "duration_min"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "night_salivary_cortisol_gm",
+      "description": "Geometric mean of bedtime salivary cortisol. The paper prints the mean of ln cortisol (1.44 ln nmol/L), so the entered value is exp(1.44) = 4.22 nmol/L. The SD of ln values (0.787) is from the Table 3 footnote: 'Greater hazard reflects 1 SD increase night cortisol (.787 nmol/L, (ln))'. The paper says cortisol values were ln-transformed.",
+      "marker": "salivary_cortisol",
+      "statistic": "geometric_mean",
+      "protocols": [
+        "bedtime_sample"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 30
+      },
+      "value": 4.22,
+      "unit": "nmol/L",
+      "uncertainty": {
+        "kind": "sd_log",
+        "value": 0.787,
+        "n": 113
+      },
+      "location": {
+        "where": "Results 3.3 Cortisol and survival",
+        "quote": "nocturnal cortisol was 1.44 nmol/L (the mean for in this sample)"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Night cortisol (ln) by disease stage, tumor grade and histology (Table 2)",
+      "missing": {
+        "kind": "population",
+        "name": "group_split_by_measurement"
+      }
+    },
+    {
+      "what": "Cortisol slope (ln nmol/L per hour) and variability (percent decline from morning to night) (Table 2, Results 3.3)",
+      "missing": {
+        "kind": "operator",
+        "name": "slope"
+      }
+    },
+    {
+      "what": "Cox hazard ratios and Kaplan-Meier median survival by cortisol (Tables 3-4, Figures 2-3)",
+      "missing": {
+        "kind": "operator",
+        "name": "hazard_ratio"
+      }
+    },
+    {
+      "what": "Ascites and plasma IL-6 and their regression on cortisol (Section 3.4, Figure 4)",
+      "missing": {
+        "kind": "marker",
+        "name": "il6"
+      }
+    },
+    {
+      "what": "Morning and afternoon salivary cortisol means, which the paper does not print",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "paper": "barouti-2023",
+  "citation": {
+    "authors": "Barouti AA, Björklund A, Catrina SB et al.",
+    "title": "Effect of Isocaloric Meals on Postprandial Glycemic and Metabolic Markers in Type 1 Diabetes—A Randomized Crossover Trial",
+    "journal": "Nutrients",
+    "year": 2023,
+    "doi": "10.3390/nu15143092",
+    "pmid": "37513510",
+    "pmcid": "PMC10386239"
+  },
+  "population": {
+    "n": 21,
+    "sex": "mixed",
+    "age_years": null,
+    "bmi": null,
+    "status": "healthy",
+    "description": "Control group of 21 healthy subjects (12 women, 9 men) who each ate all four test meals. Age (median 57, IQR 42-64) and BMI (median 23.5, IQR 21.2-26.8) are given only as medians with IQR, so they are entered as null. The type 1 diabetes group (n=17) is not entered, because the model cannot take its meal insulin doses. Meal grams: HP carbohydrate is the paper's printed 43 g (Conclusion: 'lower carbohydrate content (43 g, 33% EI)'). HC and HC-fiber carbohydrate are derived from the printed energy and %EI with fibre subtracted, because the paper prints only a pooled 75-79 g for them. Protein and fat grams are derived from energy and %EI for all meals."
+  },
+  "protocols": [
+    {
+      "name": "hc_meal",
+      "description": "High-carbohydrate reference meal at about 11:00, with samples from 30 min before the meal (arm starts at -30 min, meal at t=30). Grams derived from Table 1: 638 kcal; carbohydrate 54% EI = 638*0.54/4 = 86.1 g total, minus 13 g fibre = 73.1 g (the paper's pooled HC/HC-fiber figure is 75-79 g); protein 18% = 28.7 g; fat 28% = 638*0.28/9 = 19.9 g. A standardized breakfast was eaten 4 h before the meal (not entered); prefast is 4.5 h at arm start.",
+      "duration_min": 271,
+      "start_hour": 10.5,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 73.1,
+          "fat_g": 19.9,
+          "protein_g": 28.7,
+          "fibre_g": 13.0,
+          "form": "solid",
+          "food": "red meat, potatoes, vegetables, berries with ice cream/whipped cream"
+        }
+      ],
+      "prefast_hours": 4.5,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "hc_fiber_meal",
+      "description": "High-carbohydrate meal with extra fibre. Grams derived from Table 1: 640 kcal; carbohydrate 53% EI = 640*0.53/4 = 84.8 g total, minus 18 g fibre = 66.8 g (the paper's pooled HC/HC-fiber figure is 75-79 g); protein 22% = 35.2 g; fat 25% = 640*0.25/9 = 17.8 g. Arm starts at -30 min, meal at t=30. The standardized breakfast 4 h before is not entered.",
+      "duration_min": 271,
+      "start_hour": 10.5,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 66.8,
+          "fat_g": 17.8,
+          "protein_g": 35.2,
+          "fibre_g": 18.0,
+          "form": "solid",
+          "food": "red meat, potatoes, vegetables and legumes, berries with cream"
+        }
+      ],
+      "prefast_hours": 4.5,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "hp_meal",
+      "description": "Low-carbohydrate high-protein meal. Carbohydrate is the printed 43 g (Conclusion: 'lower carbohydrate content (43 g, 33% EI)'). Protein and fat derived from Table 1: 600 kcal; protein 36% = 600*0.36/4 = 54.0 g; fat 31% = 600*0.31/9 = 20.7 g. Fibre 11 g as printed. Arm starts at -30 min, meal at t=30. The standardized breakfast 4 h before is not entered.",
+      "duration_min": 271,
+      "start_hour": 10.5,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 43.0,
+          "fat_g": 20.7,
+          "protein_g": 54.0,
+          "fibre_g": 11.0,
+          "protein_source": "meat",
+          "form": "solid",
+          "food": "avocado and shrimp starter, red meat, potatoes, vegetables"
+        }
+      ],
+      "prefast_hours": 4.5,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    },
+    {
+      "name": "hf_meal",
+      "description": "Low-carbohydrate high-fat meal. Grams derived from Table 1: 606 kcal; carbohydrate 32% EI = 606*0.32/4 = 48.5 g total, minus 11 g fibre = 37.5 g; protein 18% = 27.3 g; fat 50% = 606*0.5/9 = 33.7 g. Arm starts at -30 min, meal at t=30. The standardized breakfast 4 h before is not entered.",
+      "duration_min": 271,
+      "start_hour": 10.5,
+      "meals": [
+        {
+          "t_min": 30,
+          "carbs_g": 37.5,
+          "fat_g": 33.7,
+          "protein_g": 27.3,
+          "fibre_g": 11.0,
+          "form": "solid",
+          "food": "red meat, potatoes, vegetables"
+        }
+      ],
+      "prefast_hours": 4.5,
+      "assumed": [
+        "start_hour",
+        "prefast_hours",
+        "meals"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "ctrl_hc_glucose_pre",
+      "description": "Control group preprandial glucose before the HC meal. Taken as the mean of the -30 and -5 min samples (the paper does not say how the table's preprandial level was formed).",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hc_meal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 26
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, Glucose, Preprandial level, control group HC column",
+        "quote": "Preprandial level (mmol/L) | 5.8 (3.0) | 8.0 (4.0) | 7.0 (3.8) | 6.9 (3.8) | 4.9 (0.4) | 4.9 (0.4) | 4.9 (0.3) | 5.0 (0.4)"
+      }
+    },
+    {
+      "id": "ctrl_hcf_glucose_pre",
+      "description": "Control group preprandial glucose before the HC-fiber meal (same note as for HC).",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hc_fiber_meal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 26
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, Glucose, Preprandial level, control group HC-Fiber column",
+        "quote": "Preprandial level (mmol/L) | 5.8 (3.0) | 8.0 (4.0) | 7.0 (3.8) | 6.9 (3.8) | 4.9 (0.4) | 4.9 (0.4) | 4.9 (0.3) | 5.0 (0.4)"
+      }
+    },
+    {
+      "id": "ctrl_hp_glucose_pre",
+      "description": "Control group preprandial glucose before the HP meal (same note as for HC).",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hp_meal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 26
+      },
+      "value": 4.9,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, Glucose, Preprandial level, control group HP column",
+        "quote": "Preprandial level (mmol/L) | 5.8 (3.0) | 8.0 (4.0) | 7.0 (3.8) | 6.9 (3.8) | 4.9 (0.4) | 4.9 (0.4) | 4.9 (0.3) | 5.0 (0.4)"
+      }
+    },
+    {
+      "id": "ctrl_hf_glucose_pre",
+      "description": "Control group preprandial glucose before the HF meal (same note as for HC).",
+      "marker": "glucose",
+      "statistic": "mean_in_window",
+      "protocols": [
+        "hf_meal"
+      ],
+      "window": {
+        "start_min": 0,
+        "end_min": 26
+      },
+      "value": 5.0,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, Glucose, Preprandial level, control group HF column",
+        "quote": "Preprandial level (mmol/L) | 5.8 (3.0) | 8.0 (4.0) | 7.0 (3.8) | 6.9 (3.8) | 4.9 (0.4) | 4.9 (0.4) | 4.9 (0.3) | 5.0 (0.4)"
+      }
+    },
+    {
+      "id": "ctrl_hc_glucose_excursion",
+      "description": "Control group mean postprandial glucose excursion after the HC meal: mean of the 30-240 min postprandial samples minus the preprandial value.",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "hc_meal"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 271
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 26
+      },
+      "value": 0.6,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.8,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, Glucose, Mean postprandial excursion, control group HC column",
+        "quote": "Mean postprandial excursion (mmol/L) | 1.1 (3.5) | 0.8 (4.6) | −0.5 (3.7) a b | 0.4 (2.5) | 0.6 (0.8) | 0.7 (1.0) | 0.4 (0.5) | 0.4 (0.7)"
+      }
+    },
+    {
+      "id": "ctrl_hcf_glucose_excursion",
+      "description": "Control group mean postprandial glucose excursion after the HC-fiber meal.",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "hc_fiber_meal"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 271
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 26
+      },
+      "value": 0.7,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 1.0,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, Glucose, Mean postprandial excursion, control group HC-Fiber column",
+        "quote": "Mean postprandial excursion (mmol/L) | 1.1 (3.5) | 0.8 (4.6) | −0.5 (3.7) a b | 0.4 (2.5) | 0.6 (0.8) | 0.7 (1.0) | 0.4 (0.5) | 0.4 (0.7)"
+      }
+    },
+    {
+      "id": "ctrl_hp_glucose_excursion",
+      "description": "Control group mean postprandial glucose excursion after the HP meal.",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "hp_meal"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 271
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 26
+      },
+      "value": 0.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.5,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, Glucose, Mean postprandial excursion, control group HP column",
+        "quote": "Mean postprandial excursion (mmol/L) | 1.1 (3.5) | 0.8 (4.6) | −0.5 (3.7) a b | 0.4 (2.5) | 0.6 (0.8) | 0.7 (1.0) | 0.4 (0.5) | 0.4 (0.7)"
+      }
+    },
+    {
+      "id": "ctrl_hf_glucose_excursion",
+      "description": "Control group mean postprandial glucose excursion after the HF meal.",
+      "marker": "glucose",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "hf_meal"
+      ],
+      "window": {
+        "start_min": 60,
+        "end_min": 271
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 26
+      },
+      "value": 0.4,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.7,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, Glucose, Mean postprandial excursion, control group HF column",
+        "quote": "Mean postprandial excursion (mmol/L) | 1.1 (3.5) | 0.8 (4.6) | −0.5 (3.7) a b | 0.4 (2.5) | 0.6 (0.8) | 0.7 (1.0) | 0.4 (0.5) | 0.4 (0.7)"
+      }
+    },
+    {
+      "id": "ctrl_hc_tg_excursion",
+      "description": "Control group mean postprandial triglyceride excursion after the HC meal: mean of the hourly samples from 60 to 240 min after the meal minus the preprandial (-30 min) value.",
+      "marker": "triglycerides",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "hc_meal"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 271
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.3,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, Triglycerides, Mean postprandial excursion, control group HC column",
+        "quote": "Mean postprandial excursion (mmol/L) | 0.4 (0.3) | 0.4 (0.4) | 0.3 (0.3) | 0.5 (0.5) c | 0.3 (0.3) | 0.3 (0.4) | 0.3 (0.4) | 0.5 (0.4) c"
+      }
+    },
+    {
+      "id": "ctrl_hcf_tg_excursion",
+      "description": "Control group mean postprandial triglyceride excursion after the HC-fiber meal.",
+      "marker": "triglycerides",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "hc_fiber_meal"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 271
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, Triglycerides, Mean postprandial excursion, control group HC-Fiber column",
+        "quote": "Mean postprandial excursion (mmol/L) | 0.4 (0.3) | 0.4 (0.4) | 0.3 (0.3) | 0.5 (0.5) c | 0.3 (0.3) | 0.3 (0.4) | 0.3 (0.4) | 0.5 (0.4) c"
+      }
+    },
+    {
+      "id": "ctrl_hp_tg_excursion",
+      "description": "Control group mean postprandial triglyceride excursion after the HP meal.",
+      "marker": "triglycerides",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "hp_meal"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 271
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.3,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, Triglycerides, Mean postprandial excursion, control group HP column",
+        "quote": "Mean postprandial excursion (mmol/L) | 0.4 (0.3) | 0.4 (0.4) | 0.3 (0.3) | 0.5 (0.5) c | 0.3 (0.3) | 0.3 (0.4) | 0.3 (0.4) | 0.5 (0.4) c"
+      }
+    },
+    {
+      "id": "ctrl_hf_tg_excursion",
+      "description": "Control group mean postprandial triglyceride excursion after the HF meal.",
+      "marker": "triglycerides",
+      "statistic": "change_from_baseline",
+      "protocols": [
+        "hf_meal"
+      ],
+      "window": {
+        "start_min": 90,
+        "end_min": 271
+      },
+      "baseline_window": {
+        "start_min": 0,
+        "end_min": 1
+      },
+      "value": 0.5,
+      "unit": "mmol/L",
+      "uncertainty": {
+        "kind": "sd",
+        "value": 0.4,
+        "n": 21
+      },
+      "location": {
+        "where": "Table 3, Triglycerides, Mean postprandial excursion, control group HF column",
+        "quote": "Mean postprandial excursion (mmol/L) | 0.4 (0.3) | 0.4 (0.4) | 0.3 (0.3) | 0.5 (0.5) c | 0.3 (0.3) | 0.3 (0.4) | 0.3 (0.4) | 0.5 (0.4) c"
+      }
+    }
+  ],
+  "left_out": [
+    {
+      "what": "Entire type 1 diabetes arm (n=17): glucose, triglyceride and glucagon outcomes after each meal, which depend on a rapid-acting insulin meal bolus (median 4-6 IU) (Table 3, Figures 1-3)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_bolus_dose"
+      }
+    },
+    {
+      "what": "Control-group peak excursion and time to peak for glucose and triglycerides (Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Control-group preprandial triglyceride levels and 2 h postprandial glucose excursion (Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Glucagon preprandial level and mean excursion (samples at -30, 60 and 180 min only) (Table 3)",
+      "missing": {
+        "kind": "source",
+        "name": "not_yet_entered"
+      }
+    },
+    {
+      "what": "Control-group mean glucose, lipid and glucagon excursion curves plotted by meal (Figures 1-3)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Total, HDL and LDL cholesterol excursions (Figure 2)",
+      "missing": {
+        "kind": "source",
+        "name": "figure_only"
+      }
+    },
+    {
+      "what": "Control-group insulin concentrations (measured, but values not printed)",
+      "missing": {
+        "kind": "source",
+        "name": "value_not_printed"
+      }
+    },
+    {
+      "what": "Hypoglycemic events per meal in the T1D group (Table 3)",
+      "missing": {
+        "kind": "input",
+        "name": "insulin_bolus_dose"
+      }
+    }
+  ]
+}
