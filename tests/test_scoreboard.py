@@ -367,3 +367,27 @@ def test_the_command_line_can_ask_for_the_untrained_baseline(monkeypatch, tmp_pa
     assert seen["baseline"] is True and seen["identifiability"] is False
     assert cli.main(["scoreboard", "--checkpoint", checkpoint]) == 0
     assert seen["baseline"] is False and seen["identifiability"] is True
+
+
+def test_on_sealed_ready_emits_sealed_board_and_matches_full_board():
+    m = ModularPhysiologyNetwork()
+    sealed_spec = _spec("sealed_fast", paper="sealed-2020", sealed=True)
+    train_spec = _spec("train_fast", paper="train-2020", sealed=False)
+    emitted: list[dict] = []
+
+    full_with_cb = scoreboard(
+        m, n_draws=2, seed=0, identifiability=False,
+        sealed_specs=[sealed_spec], sealed_rules=[],
+        training_specs=[train_spec], training_rules=[],
+        on_sealed_ready=emitted.append,
+    )
+    full_direct = scoreboard(
+        m, n_draws=2, seed=0, identifiability=False,
+        sealed_specs=[sealed_spec], sealed_rules=[],
+        training_specs=[train_spec], training_rules=[],
+    )
+    assert len(emitted) == 1
+    assert emitted[0]["evidence"]["sealed"] == full_direct["evidence"]["sealed"]
+    assert emitted[0]["literature_fit"]["training"]["n"] == 0
+    assert [i["name"] for i in emitted[0]["items"]] == ["sealed_fast"]
+    assert full_with_cb == full_direct

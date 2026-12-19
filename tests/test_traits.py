@@ -338,17 +338,18 @@ def test_composite_subgroup_pending_trait_holds_finding():
 def test_t2d_shift_is_masked_idempotent_and_receives_gradients():
     import torch
 
-    from pulse.knowledge.cohort_types import T2D_COL, factor_index
+    from pulse.knowledge.cohort_types import T2D_COL, TRAIT_COLS, factor_index
     from pulse.model import ModularPhysiologyNetwork, integrate
     from pulse.types import EMBEDDING_DIM, NORM_CENTER
 
     m = ModularPhysiologyNetwork()
-    # Non-zero metabolic IR/beta weights so d(loss)/d(trait_shifts) is active
+    # Non-zero metabolic IR/beta/fitness weights so d(loss)/d(trait_shifts) is active
     with torch.no_grad():
         m.metabolic.glucose_baseline_net[0].weight[0, factor_index("insulin_resistance")] = 0.25
         m.metabolic.beta_cell_gain_net[0].weight[0, factor_index("beta_cell")] = 0.25
+        m.metabolic.glucose_baseline_net[0].weight[0, factor_index("fitness")] = 0.25
 
-    # Non-T2D embedding is untouched by resolve_traits
+    # Plain embedding is untouched by resolve_traits
     plain = torch.zeros(2, EMBEDDING_DIM)
     assert m.resolve_traits(plain) is plain
 
@@ -362,16 +363,25 @@ def test_t2d_shift_is_masked_idempotent_and_receives_gradients():
     assert float(resolved[1, T2D_COL].detach()) == 0.0
     assert torch.equal(m.resolve_traits(resolved), resolved)
 
-    # _CodeMask hides T2D_COL from all organ projections
+    # Every read trait slot is consumed by resolve_traits and masked by _CodeMask
+    all_traits_emb = torch.zeros(len(TRAIT_COLS), EMBEDDING_DIM)
+    for row_idx, col in enumerate(TRAIT_COLS.values()):
+        all_traits_emb[row_idx, col] = 1.0
+    resolved_all = m.resolve_traits(all_traits_emb)
+    for col in TRAIT_COLS.values():
+        assert bool((resolved_all[:, col] == 0.0).all())
+    assert torch.equal(m.resolve_traits(resolved_all), resolved_all)
     for proj in m.embedding_projections.values():
-        assert float(proj(t2d_emb)[1, T2D_COL].detach()) == 0.0
+        projected = proj(all_traits_emb)
+        for col in TRAIT_COLS.values():
+            assert bool((projected[:, col] == 0.0).all())
 
-    # End-to-end postprandial rollout flows gradients into both learned T2D shift parameters
+    # End-to-end postprandial rollout flows gradients into every learned trait shift
     from pulse.modules.gut import MealEvent
 
-    init = torch.tensor(NORM_CENTER, dtype=torch.float32).unsqueeze(0).expand(2, -1)
+    init = torch.tensor(NORM_CENTER, dtype=torch.float32).unsqueeze(0).expand(len(TRAIT_COLS), -1)
     traj = integrate(
-        m, init, t2d_emb, n_steps=45, start_time_minutes=480.0,
+        m, init, all_traits_emb, n_steps=45, start_time_minutes=480.0,
         meals=[MealEvent(time=0.0, carbs=75.0, fats=0.0, proteins=0.0)],
     )
     traj.sum().backward()

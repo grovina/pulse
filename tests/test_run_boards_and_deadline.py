@@ -21,8 +21,10 @@ def _run(monkeypatch, tmp_path, *flags):
     """``main()`` on a tiny recipe with a stub board and upload; returns (board calls, uploads)."""
     calls, uploads = [], []
 
-    def stub_board(model, *, previous, identifiability):
+    def stub_board(model, *, previous, identifiability, on_sealed_ready=None):
         calls.append(identifiability)
+        if identifiability:
+            assert callable(on_sealed_ready)
         return {"identifiability": identifiability}
 
     monkeypatch.setattr(train, "score_on_board", stub_board)
@@ -97,7 +99,7 @@ def test_the_ceiling_covers_the_final_scoring_with_a_reserve(monkeypatch, tmp_pa
         clock.now += 100.0
         return real_accumulate(*a, **k)
 
-    def board(model, *, previous, identifiability):
+    def board(model, *, previous, identifiability, on_sealed_ready=None):
         clock.now += 34 * 60.0
         finished["at"] = clock.now
         return {}

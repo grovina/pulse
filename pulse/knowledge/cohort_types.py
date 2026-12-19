@@ -120,16 +120,32 @@ FACTORS: tuple[str, ...] = (
 
 
 # Dedicated person-code slots that are NOT read directly by organ linear heads
-# (``_CodeMask`` zeroes both before handing the code to any module):
-# - ``T2D_COL`` carries the binary type 2 diabetes trait indicator (1 for T2D, 0
-#   otherwise); ``ModularPhysiologyNetwork.resolve_traits`` translates it into
-#   learned shifts on ``insulin_resistance`` and ``beta_cell`` so T2D people live
-#   in the same unified factor space with zero free authority on other organs.
+# (``_CodeMask`` and ``_CodeLinear`` zero all ``RESERVED_CODE_COLS`` before
+# handing the code to any module):
+# - ``TRAIT_COLS`` maps each read population trait (``T2D_COL`` for
+#   ``type_2_diabetes``, then descending slots) to a binary indicator coordinate;
+#   ``ModularPhysiologyNetwork.resolve_traits`` translates active indicators into
+#   learned shifts on unified ``FACTORS`` coordinates and zeroes the indicators,
+#   so traits act strictly through shared physiology with zero free authority.
 # - ``HR_FITNESS_COL`` carries the fitness (in SD) that only the heart-rate path
 #   reads (``body_quantities["fitness_z"]``), so a printed VO2max cannot move
 #   glucose, insulin or any other marker except through ``hr_fit_gain``.
-T2D_COL = EMBEDDING_DIM - 2
 HR_FITNESS_COL = EMBEDDING_DIM - 1
+T2D_COL = EMBEDDING_DIM - 2
+TRAIT_COLS: dict[str, int] = {
+    "type_2_diabetes": T2D_COL,
+    "prediabetes": EMBEDDING_DIM - 3,
+    "impaired_glucose_tolerance": EMBEDDING_DIM - 4,
+    "insulin_resistance": EMBEDDING_DIM - 5,
+    "metabolic_syndrome": EMBEDDING_DIM - 6,
+    "nafld": EMBEDDING_DIM - 7,
+    "sedentary": EMBEDDING_DIM - 8,
+    "polycystic_ovary_syndrome": EMBEDDING_DIM - 9,
+    "gestational_diabetes_history": EMBEDDING_DIM - 10,
+    "family_history_type_2_diabetes": EMBEDDING_DIM - 11,
+    "first_degree_relative_type_2_diabetes": EMBEDDING_DIM - 12,
+}
+RESERVED_CODE_COLS: tuple[int, ...] = tuple(sorted({*TRAIT_COLS.values(), HR_FITNESS_COL}))
 
 
 def factor_index(name: str) -> int:

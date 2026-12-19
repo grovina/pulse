@@ -42,12 +42,69 @@ from .modules import (
 from .modules.base import PhysiologyModule, compute_time_features
 from .modules.food import MealReader, meal_feature_table
 from .modules.gut import MealEvent
-from .knowledge.cohort_types import T2D_COL, factor_index
+from .knowledge.cohort_types import RESERVED_CODE_COLS, TRAIT_COLS, factor_index
 from .published import Published, PublishedNumbers
 
 _IR_COL = factor_index("insulin_resistance")
 _BETA_COL = factor_index("beta_cell")
+_FITNESS_COL = factor_index("fitness")
 _SEX_COL = factor_index("sex")
+
+# Declarative mapping from read population traits to signed, strictly positive
+# learnable shifts on unified person-factor coordinates:
+# (trait_name, shift_param_name, factor_col, sign, Published(prior, study)).
+_TRAIT_SHIFT_SPECS: tuple[tuple[str, str, int, float, Published], ...] = (
+    ("type_2_diabetes", "t2d_ir_shift", _IR_COL, +1.0, Published(
+        2.0, "DeFronzo 1988; Ferrannini 1998: insulin_resistance shift (SD) of type 2 diabetes")),
+    ("type_2_diabetes", "t2d_beta_shift", _BETA_COL, -1.0, Published(
+        2.0, "Kahn 2003; Ferrannini 2005: beta_cell reduction (SD) of type 2 diabetes")),
+    ("prediabetes", "prediabetes_ir_shift", _IR_COL, +1.0, Published(
+        1.0, "Abdul-Ghani 2006; Tabak 2012: insulin_resistance shift (SD) of prediabetes")),
+    ("prediabetes", "prediabetes_beta_shift", _BETA_COL, -1.0, Published(
+        0.8, "Abdul-Ghani 2006; Kahn 2003: beta_cell reduction (SD) of prediabetes")),
+    ("impaired_glucose_tolerance", "igt_ir_shift", _IR_COL, +1.0, Published(
+        1.2, "Abdul-Ghani 2006: insulin_resistance shift (SD) of impaired glucose tolerance")),
+    ("impaired_glucose_tolerance", "igt_beta_shift", _BETA_COL, -1.0, Published(
+        1.0, "Abdul-Ghani 2006; Ferrannini 2005: beta_cell reduction (SD) of IGT")),
+    ("insulin_resistance", "ir_trait_ir_shift", _IR_COL, +1.0, Published(
+        1.5, "Reaven 1988; Ferrannini 1998: insulin_resistance shift (SD) of insulin-resistant cohorts")),
+    ("metabolic_syndrome", "mets_ir_shift", _IR_COL, +1.0, Published(
+        1.2, "Reaven 1988; Alberti 2009: insulin_resistance shift (SD) of metabolic syndrome")),
+    ("metabolic_syndrome", "mets_beta_shift", _BETA_COL, -1.0, Published(
+        0.4, "Alberti 2009: modest beta_cell reduction (SD) of metabolic syndrome")),
+    ("metabolic_syndrome", "mets_fit_shift", _FITNESS_COL, -1.0, Published(
+        0.5, "LaMonte 2005: cardiorespiratory fitness reduction (SD) of metabolic syndrome")),
+    ("nafld", "nafld_ir_shift", _IR_COL, +1.0, Published(
+        1.2, "Marchesini 2001; Bugianesi 2005: insulin_resistance shift (SD) of NAFLD")),
+    ("nafld", "nafld_beta_shift", _BETA_COL, -1.0, Published(
+        0.3, "Gastaldelli 2009: modest beta_cell reduction (SD) of NAFLD")),
+    ("sedentary", "sedentary_fit_shift", _FITNESS_COL, -1.0, Published(
+        1.0, "Booth 2012; Krogh-Madsen 2010: fitness reduction (SD) of sedentary adults")),
+    ("polycystic_ovary_syndrome", "pcos_ir_shift", _IR_COL, +1.0, Published(
+        1.0, "Dunaif 1997; Diamanti-Kandarakis 2012: intrinsic insulin_resistance shift (SD) of PCOS")),
+    ("gestational_diabetes_history", "gdm_hist_ir_shift", _IR_COL, +1.0, Published(
+        0.8, "Buchanan & Xiang 2005: chronic insulin_resistance shift (SD) after GDM")),
+    ("gestational_diabetes_history", "gdm_hist_beta_shift", _BETA_COL, -1.0, Published(
+        0.6, "Buchanan & Xiang 2005: residual beta_cell reduction (SD) after GDM")),
+    ("family_history_type_2_diabetes", "fh_t2d_ir_shift", _IR_COL, +1.0, Published(
+        0.3, "Warram 1990; Vaag 1995: subclinical insulin_resistance shift (SD) with family history of T2D")),
+    ("family_history_type_2_diabetes", "fh_t2d_beta_shift", _BETA_COL, -1.0, Published(
+        0.2, "Vaag 1995: early beta_cell reduction (SD) with family history of T2D")),
+    ("first_degree_relative_type_2_diabetes", "fdr_t2d_ir_shift", _IR_COL, +1.0, Published(
+        0.35, "Perseghin 1997; Eriksson 1989: subclinical insulin_resistance shift (SD) in first-degree relatives of T2D")),
+    ("first_degree_relative_type_2_diabetes", "fdr_t2d_beta_shift", _BETA_COL, -1.0, Published(
+        0.25, "Eriksson 1989: early beta_cell reduction (SD) in first-degree relatives of T2D")),
+)
+
+# Group shift specs by trait indicator column for fast resolution.
+_TRAIT_SHIFTS_BY_COL: tuple[tuple[int, tuple[tuple[str, int, float], ...]], ...] = tuple(
+    (
+        col,
+        tuple((pname, fcol, sign) for t, pname, fcol, sign, _ in _TRAIT_SHIFT_SPECS if t == trait),
+    )
+    for trait, col in TRAIT_COLS.items()
+)
+_TRAIT_COL_INDICES: tuple[int, ...] = tuple(col for col, _ in _TRAIT_SHIFTS_BY_COL)
 
 
 # Iter 97: markers the integrator steps MULTIPLICATIVELY, `x·exp(rate·dt/x)`, so they
@@ -264,11 +321,23 @@ def euler_step(
     return new_state
 
 
+def _code_mask_tensor(width: int, code_dim: int, *, dtype: torch.dtype, device: torch.device) -> torch.Tensor:
+    mask = torch.ones(width, dtype=dtype, device=device)
+    for col in RESERVED_CODE_COLS:
+        if col < code_dim and col < width:
+            mask[col] = 0.0
+    if code_dim >= 1 and (code_dim - 1) < width:
+        mask[code_dim - 1] = 0.0
+    if code_dim >= 2 and (code_dim - 2) < width:
+        mask[code_dim - 2] = 0.0
+    return mask
+
+
 class _CodeMask(nn.Module):
     """Parameter-free person-code view that translates dedicated trait slots
-    (``T2D_COL``) into unified factor shifts and masks out ``T2D_COL`` and
-    ``HR_FITNESS_COL`` (the last two coordinates), so organ heads read only
-    unified person factors and never raw trait or VO2max slots."""
+    (``TRAIT_COLS``) into unified factor shifts and masks out all
+    ``RESERVED_CODE_COLS`` (trait slots + ``HR_FITNESS_COL``), so organ heads
+    read only unified person factors and never raw trait or VO2max slots."""
 
     def __init__(self, code_dim: int, resolve_traits_fn=None) -> None:
         super().__init__()
@@ -278,21 +347,15 @@ class _CodeMask(nn.Module):
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         if self._resolve_traits is not None:
             x = self._resolve_traits(x)
-        mask = torch.ones(x.shape[-1], dtype=x.dtype, device=x.device)
-        mask[self.code_dim - 1] = 0.0
-        if self.code_dim >= 2:
-            mask[self.code_dim - 2] = 0.0
+        mask = _code_mask_tensor(x.shape[-1], self.code_dim, dtype=x.dtype, device=x.device)
         return x * mask
 
 
 class _CodeLinear(nn.Linear):
-    """A linear layer on the person code that masks out ``T2D_COL`` and ``HR_FITNESS_COL``."""
+    """A linear layer on the person code that masks out all ``RESERVED_CODE_COLS``."""
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        mask = torch.ones(self.in_features, dtype=x.dtype, device=x.device)
-        mask[self.code_dim - 1] = 0.0
-        if self.code_dim >= 2:
-            mask[self.code_dim - 2] = 0.0
+        mask = _code_mask_tensor(self.in_features, self.code_dim, dtype=x.dtype, device=x.device)
         return super().forward(x * mask)
 
     def __init__(self, in_features: int, out_features: int, code_dim: int) -> None:
@@ -322,16 +385,9 @@ class ModularPhysiologyNetwork(nn.Module):
 
         # Learnable population trait shifts in unified factor coordinates.
         # Kept strictly positive in log-space (PublishedNumbers); signs are
-        # applied inside ``_CodeMask`` / ``resolve_traits`` (+IR, -beta_cell for T2D).
+        # applied inside ``_CodeMask`` / ``resolve_traits``.
         self.trait_shifts = PublishedNumbers({
-            "t2d_ir_shift": Published(
-                2.0,
-                "DeFronzo 1988; Ferrannini 1998: insulin_resistance shift (SD) of type 2 diabetes",
-            ),
-            "t2d_beta_shift": Published(
-                2.0,
-                "Kahn 2003; Ferrannini 2005: beta_cell reduction (SD) of type 2 diabetes",
-            ),
+            pname: pub for _, pname, _, _, pub in _TRAIT_SHIFT_SPECS
         })
 
         # Parameter-free masked views of the person code: each organ's own linear
@@ -619,23 +675,31 @@ class ModularPhysiologyNetwork(nn.Module):
         return cached
 
     def resolve_traits(self, embedding: torch.Tensor) -> torch.Tensor:
-        """Translate dedicated trait indicators (e.g. ``T2D_COL``) into learned
+        """Translate dedicated trait indicators (``TRAIT_COLS``) into learned
         shifts on the unified factor coordinates.
 
-        Idempotent: consumes the trait indicator slot after applying the shift so
-        nested calls (e.g. ``body_quantities`` inside ``_CompiledPlan``) never
-        double-apply it. Zero-overhead no-op when no trait indicator is active.
+        Idempotent: consumes every trait indicator slot after applying its
+        shifts so nested calls (e.g. ``body_quantities`` inside
+        ``_CompiledPlan``) never double-apply them. Zero-overhead no-op when no
+        trait indicator is active.
         """
-        if embedding.shape[-1] <= T2D_COL:
+        width = embedding.shape[-1]
+        active_cols = [c for c in _TRAIT_COL_INDICES if c < width]
+        if not active_cols:
             return embedding
-        t2d = embedding[..., T2D_COL]
-        if not bool((t2d != 0).any()):
+        if not bool((embedding[..., active_cols] != 0).any()):
             return embedding
         shifts = self.trait_shifts()
         out = embedding.clone()
-        out[..., _IR_COL] = out[..., _IR_COL] + t2d * shifts["t2d_ir_shift"]
-        out[..., _BETA_COL] = out[..., _BETA_COL] - t2d * shifts["t2d_beta_shift"]
-        out[..., T2D_COL] = 0.0
+        for col, entries in _TRAIT_SHIFTS_BY_COL:
+            if col >= width:
+                continue
+            ind = embedding[..., col]
+            if not bool((ind != 0).any()):
+                continue
+            for pname, fcol, sign in entries:
+                out[..., fcol] = out[..., fcol] + (sign * ind) * shifts[pname]
+            out[..., col] = 0.0
         return out
 
     def body_quantities(self, embedding: torch.Tensor) -> dict[str, torch.Tensor]:

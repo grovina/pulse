@@ -1469,10 +1469,17 @@ def train(
 
     board = None
     if scoreboard:
+        def _save_sealed_first(sealed_board: dict) -> None:
+            print("\n[BOARD] Sealed board ready; writing before training pass...", flush=True)
+            print(render_scoreboard(sealed_board), flush=True)
+            sealed_board["validation"] = validation
+            _write_board(sealed_board, output_path, gcs_bucket, gcs_object)
+
         board = score_on_board(
             model,
             previous=_previous_board(init_from or resume_from),
             identifiability=scoreboard_identifiability,
+            on_sealed_ready=_save_sealed_first,
         )
         # The benchmark forks this process. Writing first means a scorer that
         # dies there still leaves the board, which is the expensive part.
@@ -1510,12 +1517,16 @@ def score_on_board(
     *,
     previous: dict | None,
     identifiability: bool,
+    on_sealed_ready=None,
 ) -> dict:
     """The checkpoint on the PLAN section 4 board (``pulse.scoreboard``)."""
     print("\nScoring on the board (sealed literature, training literature"
           + (", identifiability" if identifiability else "") + ")...", flush=True)
     board = scoreboard(
-        model, previous=previous, identifiability=identifiability,
+        model,
+        previous=previous,
+        identifiability=identifiability,
+        on_sealed_ready=on_sealed_ready,
     )
     print(render_scoreboard(board), flush=True)
     return board
@@ -2789,8 +2800,14 @@ def main():
             args.benchmark_report_path, args.gcs_bucket,
         )
         if args.scoreboard:
+            def _save_sealed_first(sealed_board: dict) -> None:
+                if report is not None:
+                    sealed_board = attach_individual_skill(sealed_board, report["individual_skill"])
+                _write_board(sealed_board, ckpt_local, args.gcs_bucket, args.gcs_object)
+
             board = score_on_board(
                 model, previous=None, identifiability=args.scoreboard_identifiability,
+                on_sealed_ready=_save_sealed_first,
             )
             if report is not None:
                 board = attach_individual_skill(board, report["individual_skill"])

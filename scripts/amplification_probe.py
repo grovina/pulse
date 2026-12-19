@@ -144,6 +144,7 @@ import torch
 import pulse
 from pulse.benchmark import BenchmarkEpisode, load_benchmark_dataset, sigma_obs_for, subject_of
 from pulse.calibration import CalibrationSettings, MeasurementPoint, calibrate_embedding
+from pulse.knowledge.cohort_types import RESERVED_CODE_COLS
 from pulse.model import ModularPhysiologyNetwork, integrate
 from pulse.modules.gut import MealEvent
 from pulse.types import (
@@ -572,7 +573,11 @@ def draw_embeddings(
         elif pm is not None:
             out.append((pm + scale * ps * z).float())
         else:
-            out.append((emb_sd * z).float())
+            e = (emb_sd * z).float()
+            for col in RESERVED_CODE_COLS:
+                if col < e.shape[-1]:
+                    e[col] = 0.0
+            out.append(e)
     return out
 
 

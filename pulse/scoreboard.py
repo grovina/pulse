@@ -39,7 +39,7 @@ import math
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from statistics import median
-from typing import Any, Sequence
+from typing import Any, Callable, Sequence
 
 import numpy as np
 import torch
@@ -450,6 +450,36 @@ def _score_all(
     ]
 
 
+def _assemble_board(
+    rows: Sequence[ItemResidual],
+    *,
+    sealed_specs: Sequence[CohortStatisticSpec],
+    sealed_rules: Sequence[PhysiologyRule],
+    training_specs: Sequence[CohortStatisticSpec],
+    training_rules: Sequence[PhysiologyRule],
+    n_draws: int,
+    reference: dict[str, Any] | None,
+    openness: dict[str, Any] | None,
+    conflicts: list[dict[str, Any]],
+    previous: dict[str, Any] | None,
+) -> dict[str, Any]:
+    return {
+        "evidence": {
+            "sealed": _fingerprint(sealed_specs, sealed_rules),
+            "training": _fingerprint(training_specs, training_rules),
+        },
+        "n_population": max(int(n_draws), 0),
+        "literature_fit": _lines(rows),
+        "held_out_items": _held_out_detail(rows),
+        "baseline": reference,
+        "individual_skill": None,
+        "openness": openness,
+        "conflicts": conflicts,
+        "breaks": breaks(previous["items"], rows) if previous else [],
+        "items": [asdict(r) for r in rows],
+    }
+
+
 def scoreboard(
     model: ModularPhysiologyNetwork,
     *,
@@ -463,11 +493,16 @@ def scoreboard(
     sealed_rules: Sequence[PhysiologyRule] = SEALED_PHYSIOLOGY_RULES,
     training_specs: Sequence[CohortStatisticSpec] = ALL_COHORT_STATISTICS,
     training_rules: Sequence[PhysiologyRule] = PHYSIOLOGY_RULES,
+    on_sealed_ready: Callable[[dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
     """Score ``model`` on the board. ``previous`` is an earlier board, for breaks.
 
     ``baseline`` also scores the untrained student (``_reference_model``) on the
-    same items and people, which doubles the cost.
+    same items and people, which doubles the cost. When ``on_sealed_ready`` is
+    provided and training items are also being scored, sealed items are scored
+    first and passed to ``on_sealed_ready`` before the much larger training pass
+    starts, so a job killed near its wall-clock ceiling still leaves its sealed
+    board on disk / GCS without scoring any sealed item twice.
     """
     model.to(device)
     was_training = model.training
@@ -476,7 +511,36 @@ def scoreboard(
 
     specs = [*sealed_specs, *training_specs]
     rules = [*sealed_rules, *training_rules]
-    rows = _score_all(model, specs, rules, n_draws, seed, device)
+    if on_sealed_ready is not None and (training_specs or training_rules):
+        members, _n = population_members(n_draws, seed, device=device)
+        sealed_spec_rows = score_cohorts(model, sealed_specs, n_draws, seed, device=device)
+        sealed_rule_rows = score_rules(
+            model, sealed_rules, members, init, first_index=len(specs),
+        )
+        sealed_rows = [*sealed_spec_rows, *sealed_rule_rows]
+        on_sealed_ready(_assemble_board(
+            sealed_rows,
+            sealed_specs=sealed_specs,
+            sealed_rules=sealed_rules,
+            training_specs=(),
+            training_rules=(),
+            n_draws=n_draws,
+            reference=None,
+            openness=None,
+            conflicts=target_conflicts(sealed_specs),
+            previous=previous,
+        ))
+        training_spec_rows = score_cohorts(model, training_specs, n_draws, seed, device=device)
+        training_rule_rows = score_rules(
+            model, training_rules, members, init,
+            first_index=len(specs) + len(sealed_rules),
+        )
+        rows = [
+            *sealed_spec_rows, *training_spec_rows,
+            *sealed_rule_rows, *training_rule_rows,
+        ]
+    else:
+        rows = _score_all(model, specs, rules, n_draws, seed, device)
 
     reference = None
     if baseline:
@@ -504,21 +568,18 @@ def scoreboard(
         conflicts.extend(report["conflicts"])
     model.train(was_training)
 
-    return {
-        "evidence": {
-            "sealed": _fingerprint(sealed_specs, sealed_rules),
-            "training": _fingerprint(training_specs, training_rules),
-        },
-        "n_population": max(int(n_draws), 0),
-        "literature_fit": _lines(rows),
-        "held_out_items": _held_out_detail(rows),
-        "baseline": reference,
-        "individual_skill": None,
-        "openness": openness,
-        "conflicts": conflicts,
-        "breaks": breaks(previous["items"], rows) if previous else [],
-        "items": [asdict(r) for r in rows],
-    }
+    return _assemble_board(
+        rows,
+        sealed_specs=sealed_specs,
+        sealed_rules=sealed_rules,
+        training_specs=training_specs,
+        training_rules=training_rules,
+        n_draws=n_draws,
+        reference=reference,
+        openness=openness,
+        conflicts=conflicts,
+        previous=previous,
+    )
 
 
 def attach_individual_skill(board: dict[str, Any], skill: dict[str, Any]) -> dict[str, Any]:

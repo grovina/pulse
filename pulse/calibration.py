@@ -58,6 +58,7 @@ from typing import Any, Sequence
 import torch
 
 from .measurement import INTERSTITIAL_LAG_MIN, interstitial_glucose
+from .knowledge.cohort_types import RESERVED_CODE_COLS
 from .training.factors import calibration_prior_nll, project_point_mass
 from .model import ModularPhysiologyNetwork, integrate, precompute_gut_outputs
 from .modules.gut import MEAL_ACTIVE_WINDOW_MIN, MealEvent
@@ -621,8 +622,13 @@ def calibrate_embedding(
             break
         optimizer.zero_grad()
         objective.backward()
-        if step < st.window_settle_steps and emb.grad is not None:
-            emb.grad = None
+        if emb.grad is not None:
+            if step < st.window_settle_steps:
+                emb.grad = None
+            else:
+                for col in RESERVED_CODE_COLS:
+                    if col < emb.grad.shape[-1]:
+                        emb.grad[..., col] = 0.0
         optimizer.step()
         steps_run = step + 1
         with torch.no_grad():

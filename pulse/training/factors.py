@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 import torch
 
-from ..knowledge.cohort_types import FACTORS, HR_FITNESS_COL, T2D_COL, Population, factor_index
+from ..knowledge.cohort_types import FACTORS, HR_FITNESS_COL, TRAIT_COLS, Population, factor_index
 from ..types import EMBEDDING_DIM
 
 # Code units. Zero is the reference median.
@@ -187,8 +187,11 @@ def draw_factor_codes(
     codes[:, factor_index("age")] = (_years(rng, n, population) - AGE_CENTER_YEARS) / AGE_SCALE_YEARS
     codes[:, factor_index("adiposity")] = (_bmi(rng, n, population) - BMI_CENTER) / BMI_SCALE
     codes[:, factor_index("sex")] = _sex_code(rng, n, population)
-    if population is not None and "type_2_diabetes" in population.traits:
-        codes[:, T2D_COL] = 1.0
+    if population is not None and population.traits:
+        for trait in population.traits:
+            col = TRAIT_COLS.get(trait)
+            if col is not None:
+                codes[:, col] = 1.0
     codes[:, HR_FITNESS_COL] = codes[:, factor_index("fitness")]
     if population is not None and population.vo2max is not None:
         lo, hi = population.vo2max

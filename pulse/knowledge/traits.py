@@ -10,7 +10,9 @@ here switches those findings on, with no re-reading of any paper.
 
 from __future__ import annotations
 
-READ_TRAITS: frozenset[str] = frozenset({"type_2_diabetes"})
+from .cohort_types import TRAIT_COLS
+
+READ_TRAITS: frozenset[str] = frozenset(TRAIT_COLS)
 
 # Traits that are recorded but train as-is: they say who the people are (an ancestry, a community)
 # without changing what the model should predict for them today, so they never hold an item.

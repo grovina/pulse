@@ -259,7 +259,7 @@ class TestZeroAndNegative(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.model = _model()
-        cls.patient = _patient(cls.model, scale=0.5)
+        cls.patient = _patient(cls.model, scale=0.5, seed=3)
         cls.prior = amp.prior_embedding(cls.model)
         cls.a, cls.b = ("glucose",), ["insulin", "ghrelin", "sbp"]
 
@@ -556,9 +556,14 @@ class TestCheckpointPath(unittest.TestCase):
         self.assertTrue(torch.allclose(calls[0]["kw"]["prior_std"], ps))
 
     def test_without_a_prior_patients_are_n0_sd_and_the_baseline_is_zeros(self) -> None:
+        from pulse.knowledge.cohort_types import RESERVED_CODE_COLS
+
         m = _model()
         e = torch.stack(amp.draw_embeddings(m, 400, seed=0, emb_sd=0.1))
-        self.assertAlmostEqual(float(e.std()), 0.1, delta=0.005)
+        reserved = set(RESERVED_CODE_COLS)
+        free = [i for i in range(EMBEDDING_DIM) if i not in reserved]
+        self.assertAlmostEqual(float(e[:, free].std()), 0.1, delta=0.005)
+        self.assertTrue(bool((e[:, sorted(reserved)] == 0.0).all()))
         self.assertTrue(torch.equal(amp.prior_embedding(m), torch.zeros(EMBEDDING_DIM)))
 
 

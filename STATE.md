@@ -13,13 +13,13 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 | Modules | 9 (metabolic 18 states, stress 6, appetite 5, cardiovascular 5, hepatobiliary 4, gastric 3, respiratory 2, circadian 2, thermoreg 1) |
 | States | 46 |
 | Observables | 23 |
-| Parameters | 994 at the default widths |
-| Published numbers | 141 in 41 tables, each learned from its published value |
+| Parameters | 1012 at the default widths |
+| Published numbers | 159 in 41 tables, each learned from its published value |
 | Corrections | 2 |
-| Cohort specs | 3659 authored, 429 of them curves; 4216 training points and 908 held-out points |
+| Cohort specs | 4100 authored, 457 of them curves; 4615 training points and 1039 held-out points |
 | Rules | 62 training, 0 held out |
 | Coupling priors | 32 |
-| Papers | 687, of which 126 are sealed |
+| Papers | 739, of which 134 are sealed |
 | Held-out items | 5 |
 | Corpus files | 784 papers as findings, 412 as refusals, 0 queued to be read |
 | Queue | 23 (15 integrated, 7 blocked, 1 backlog, 0 ready) in the older Python queue |
@@ -29,6 +29,27 @@ to be re-read by hand. Where pulse is going is [`PLAN.md`](PLAN.md).
 One network of nine modules over 46 states, stepped by explicit Euler at one
 minute for every state. A person is a 32-number embedding; the median person
 is the zero embedding.
+
+**Generalized metabolic/fitness `TRAIT_COLS` + sealed-first scoreboard write (2026-12-19):**
+- Generalized `T2D_COL` into `TRAIT_COLS` / `RESERVED_CODE_COLS` (`pulse/knowledge/cohort_types.py`,
+  `pulse/knowledge/traits.py` `READ_TRAITS = frozenset(TRAIT_COLS)`, `pulse/training/factors.py`,
+  `pulse/model.py`), adding 10 metabolic/fitness traits (`prediabetes`, `impaired_glucose_tolerance`,
+  `insulin_resistance`, `metabolic_syndrome`, `nafld`, `sedentary`, `polycystic_ovary_syndrome`,
+  `gestational_diabetes_history`, `family_history_type_2_diabetes`,
+  `first_degree_relative_type_2_diabetes`) mapped strictly onto unified `FACTORS`
+  (`insulin_resistance`, `beta_cell`, `fitness`) via 18 new learnable `PublishedNumbers`
+  shifts (`+18` params → `1012` total, `159` published numbers in `41` tables). `_CodeMask`
+  and `_CodeLinear` mask every slot in `RESERVED_CODE_COLS` so no organ head reads raw
+  trait indicators; `iter124` checkpoints load cleanly with zero shape mismatches.
+- Unlocks **+441 authored specs across +52 already-ingested papers** (`4,216 → 4,615`
+  training points, `908 → 1,039` held-out points; `687 → 739` active papers, `126 → 134`
+  sealed; pending specs `1,284 → 843`). Zero-shot on the 399 newly unlocked training
+  specs (`iter124` ep 9, `n_draws = 4`), published trait priors improve `median |z|` from
+  `0.717` (`66% <= 1σ`) to **`0.661` (`71% <= 1σ`)**.
+- Added `on_sealed_ready` to `pulse.scoreboard.scoreboard` and wired it in `pulse.train`
+  so sealed items are scored first and written/uploaded to `model.scoreboard.json` BEFORE
+  the 4,615-item training pass starts (zero duplicate sealed work; identical final board),
+  preventing Cloud Batch 12 h ceilings from losing sealed scores as happened on `iter124`.
 
 **Composite populations + learnable `type_2_diabetes` trait representation (2026-12-12):**
 - Added `Population.components` (stratified mixture sampling in `draw_factor_codes`)
@@ -359,7 +380,7 @@ the comparison with training everything is not measured; the unloaded step is
 
 | Execution | Iter | Started | Ended |
 |---|---|---|---|
-| `pulse-iter124-v2-804a20e` | 124, cold start, iter 123 recipe, corpus through batch 32 | 2026-12-17 20:32 UTC | scheduled. `e2-standard-4` Spot, 12 h ceiling about $0.49, image `804a20e`. Checkpoint `gs://grovina-pulse-data/training/jobs/iter124-v2-804a20e/model.pt` |
+| `pulse-iter124-v2-804a20e` | 124, cold start, iter 123 recipe, corpus through batch 32 | 2026-12-17 20:32 UTC | killed 2026-12-18 08:43 UTC at the 12 h ceiling (exit 50005) while scoring the full board. Validation median \|z\| 0.808 (epoch 1), 0.738 (3), **0.732 (5, kept)**, 0.775 (7), 0.751 (9). Scored locally 2026-12-19 at `n_draws=64, seed=0` on all 126 pre-unlock sealed papers (`n=896`, `sealed=92fc9a3fad21f5b3`): untrained v2 `0.94`; `iter124` ep 5 (`model.pt`) **`0.87 [0.78, 0.95]`** (`56% <= 1σ`, `83% <= 2σ`); `iter124` ep 9 (`model_last.pt`) **`0.86 [0.77, 0.94]`** (`57% <= 1σ`, `81% <= 2σ`, beating untrained in all 8/8 families: clamp `0.87`, exercise `1.11`, fasting `0.77`, iv_glucose `0.71`, mixed_meal `0.92`, oral_glucose `0.99`, resting `0.64`, sleep `0.84`); apples-to-apples `iter123` ep 9 **`0.85 [0.73, 0.95]`** (`57% <= 1σ`, `82% <= 2σ`). `gs://grovina-pulse-data/training/jobs/iter124-v2-804a20e/` |
 | `trainer-42rqr` | 118, no teacher, gut reads meal details | 2026-11-16 | stopped by its 24 h deadline after epoch 26 of 28 (23 h 30 min), from the corpus of 2026-11-16 with the fasting and clamp topics: `--meal-details`, warm start; output `training/jobs/iter118-meals/` |
 | `trainer-ss2p8` | 118, no teacher | 2026-11-16 | finished in 18 h 23 min, the same run without `--meal-details`; output `training/jobs/iter118-base/` |
 | `trainer-c7m8g` | 119, no teacher, insulin follows absorbed nutrients | 2026-11-19 | stopped by its 24 h deadline (2026-11-20 19:09 UTC) on image `7c781a5`, warm start from `iter118-base` (the four new islet gains at their defaults), the corpus of 2026-11-19 with every topic read; output `training/jobs/iter119-insulin/` |
