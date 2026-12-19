@@ -1,9 +1,9 @@
 {
   "schemaVersion": "v1",
   "app": "pulse",
-  "iter": 124,
-  "hypothesis": "Same cold start as iter 123 (20 epochs, lr 0.0025, no teacher tape, 10% of papers held out to pick the epoch), on the corpus at this commit. Batches through 32 landed after iter 123. lee-2011 is sealed and gannon-2010 waits on hypertension, so neither trains.",
-  "expectedEffect": "Cold start (no --init-from). Stays inside the 12 h Spot ceiling, with 120 min reserved for the final validation, the board, and the upload. The sealed-paper median |z| is read against the untrained model at this commit.",
+  "iter": 125,
+  "hypothesis": "Cold start (20 epochs, lr 0.0025, no teacher tape, 10% of papers held out to pick the epoch) on the expanded 4,615-spec / 11-trait corpus (batches through 39 + 10 newly unlocked metabolic/fitness traits via TRAIT_COLS) with sealed-first scoreboard writing.",
+  "expectedEffect": "Cold start (no --init-from). Stays inside the 12 h Spot ceiling, with 120 min reserved for final validation, sealed-first board upload (guaranteed sealed score on all 134 sealed papers), full board, checkpoint and uploads.",
   "sourceRef": "HEAD",
   "params": {
     "trainArgs": [
